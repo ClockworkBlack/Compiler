@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 6 need a label first, 125 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 131 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -54,7 +54,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. How to read the runner's heat lines | **not cited yet** |
 | 3. Every five-second summary | **not cited yet**; staged as HAD8 |
 | 4. Timeline | **not cited yet**; staged as HAD1, TAD2, TAD3, TAD4 |
-| 5. Why 3 to 5 fps | **not cited yet** |
+| 5. Why 3 to 5 fps | **not cited yet**; staged as TGD1 |
 | 6. What was making heat during the session | **not cited yet**; staged as HAD2, TAD5 |
 | 7. Headroom in degrees | **not cited yet**; staged as QAD1 |
 | 8. The day's sessions side by side | D11.4 |
@@ -85,11 +85,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Where the text lines go | D4.31 |
-| 2. First test: two lines | **not cited yet** |
+| 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | **not cited yet**; staged as TAD13, TAD14, TAD15 |
 | 5. The one-off warm-up | **not cited yet**; staged as TKD1, TKD2, TKD3, TKD4 … |
-| 6. Do not use these for cooling | **not cited yet** |
+| 6. Do not use these for cooling | **not cited yet**; staged as TGD2, TGD3, TGD4, TGD5 … |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
 | 8. Reading the result | **not cited yet**; staged as TAD11, TAD17, TAD18 |
 
@@ -153,7 +153,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. What the phone can shed | D5.9 |
 | 2. What the chip can produce | **not cited yet**; staged as GD75, TBD17, TBD18 |
 | 3. What the game needs | **not cited yet**; staged as TBD19 |
-| 4. The estimate | **not cited yet** |
+| 4. The estimate | **not cited yet**; staged as TGD10, TGD7, TGD8, TGD9 |
 | 5. How fast the phone heats and cools | **not cited yet**; staged as QAD14, TBD20, TBD21, TBD22 … |
 | 6. Readings that replace the estimate | **not cited yet**; staged as QAD10, TBD24 |
 
@@ -197,7 +197,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. What happened on 1 December | **not cited yet**; staged as SAD1, SAD2, SAD3, research-12-fold7-heat-fix-link5 |
 | 3. Where the heat comes from | **not cited yet**; staged as QAD1, TCD1, TCD2, TCD3 … |
 | 4. The fix, in order | **not cited yet**; staged as TAD6, TCD5, TCD6, TCD7 |
-| 5. What to expect | **not cited yet** |
+| 5. What to expect | **not cited yet**; staged as QAD19 |
 | 6. What not to do | **not cited yet**; staged as SAD4, SAD5, XCD1, XCD2 |
 | 7. Other runners on this phone | **not cited yet**; staged as QAD1 |
 | 8. Open questions | **not cited yet**; staged as QAD1 |
@@ -237,7 +237,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · (a) At start: a notice, never a block | **not cited yet**; staged as QAD36, TAD23, TCD13, TCD14 |
 | · (b) In play: 30 to 20 fps through the frame step | **not cited yet**; staged as TAD23, TCD15 |
 | · (c) Background compiles | **not cited yet**; staged as TAD23, TCD16 |
-| · (d) GPU clock floor | **not cited yet**; staged as TAD23 |
+| · (d) GPU clock floor | **not cited yet**; staged as TAD23, TGD11 |
 | · The sampler | **not cited yet**; staged as GD7, TAD23, TCD17 |
 | 3. Files and functions | **not cited yet** |
 | 4. Switches | **not cited yet**; staged as TAD23, TCD18 |
@@ -250,7 +250,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · (d) Floor | **not cited yet**; staged as QAD23 |
 | · General | **not cited yet**; staged as TDD4, TDD5 |
 | 8. How to prove it on the phone | **not cited yet**; staged as QAD36, TDD6 |
-| 9. Variant without PR #710's pick | **not cited yet** |
+| 9. Variant without PR #710's pick | **not cited yet**; staged as TGD12 |
 | 10. What I chose not to do | **not cited yet**; staged as TAD7, TDD7 |
 | 11. Could not determine from the tree | **not cited yet**; staged as QAD1 |
 

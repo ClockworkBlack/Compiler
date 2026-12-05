@@ -2,14 +2,14 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 213,
-  "sections": 2201,
-  "data": 3206,
-  "logic": 421,
-  "open": 201,
-  "checked_src": 1550,
-  "checked_repo": 420,
-  "contradictions": 35
+  "slices": 224,
+  "sections": 2267,
+  "data": 3276,
+  "logic": 429,
+  "open": 210,
+  "checked_src": 1593,
+  "checked_repo": 425,
+  "contradictions": 36
  },
  "slices": [
   {
@@ -97265,6 +97265,576 @@
    ]
   },
   {
+   "file": "chain-inbox/2026-12-04-queue-labels/expert-link12-01.md",
+   "slice": "expert-link12-01",
+   "prefix": "JK",
+   "title": "expert, link 12: the stack note's symptom map and pitfalls, and the conventions on anchors and writing",
+   "sections": [
+    {
+     "section": "9. Which file to read for a symptom",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "9",
+       "heading": "",
+       "found_at_line": 137
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Pitfalls",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "Pitfalls",
+       "found_at_line": 160
+      }
+     ],
+     "staged_as": [
+      "QDD1",
+      "QDD13",
+      "QDD15",
+      "QED4",
+      "QED6"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.60",
+      "L12.14"
+     ]
+    },
+    {
+     "section": "4. Anchors, and the checker",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 66
+      }
+     ],
+     "staged_as": [
+      "QCD5"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "5. Writing for an AI reader",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 90
+      }
+     ],
+     "staged_as": [
+      "JKD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": []
+    }
+   ],
+   "lines": [
+    {
+     "id": "JKD1",
+     "kind": "D",
+     "line": 20,
+     "text": "Turnip at Mesa's pin (`d6cc2dc2e495`): when a draw's depth-compare direction differs from the last known one (greater against less), `tu6_calculate_lrz_state()` in `src/freedreno/vulkan/tu_lrz.cc` invalidates LRZ only if the draw writes depth (\"Depth write + compare-op direction change\"; the file's header says LRZ stays disabled until the depth attachment is cleared); a draw that does not write depth only skips LRZ for itself (\"Skipping LRZ due to direction change\"). Compare ops ALWAYS and NOT_EQUAL give no direction.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 90
+      }
+     ],
+     "source_text": "[expert/CONVENTIONS](../../expert/CONVENTIONS.md), section 5",
+     "belongs_to": "link 12; adds to L12.10 and O12.2 (the LRZ arm B2: Turnip can turn LRZ off by itself mid-pass, so LRZ on is not LRZ used in every pass)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "L12.10",
+      "O12.2"
+     ],
+     "contradicts": []
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/expert-link13-01.md",
+   "slice": "expert-link13-01",
+   "prefix": "JL",
+   "title": "expert, link 13: the stack note's model, terms and gaps, and the folder's entry for a session",
+   "sections": [
+    {
+     "section": "1. The model in one screen",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 8
+      }
+     ],
+     "staged_as": [
+      "QDD1",
+      "QDD3",
+      "QDD7",
+      "QDD9",
+      "QDD12",
+      "QDD13",
+      "QED1",
+      "QED4",
+      "QED7"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.42",
+      "D12.60",
+      "D14.5",
+      "L11.26"
+     ]
+    },
+    {
+     "section": "Terms",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "Terms",
+       "found_at_line": 182
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Not covered",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "Not covered",
+       "found_at_line": 191
+      }
+     ],
+     "staged_as": [
+      "QFD11",
+      "QFD12"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "For an AI session: start here",
+     "source": [
+      {
+       "file": "expert/README.md",
+       "section": "",
+       "heading": "start here",
+       "found_at_line": 42
+      }
+     ],
+     "staged_as": [
+      "QCD5"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md",
+   "slice": "expert-link14-01",
+   "prefix": "JM",
+   "title": "expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin",
+   "sections": [
+    {
+     "section": "2. Map",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 34
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "How to check",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "How to check",
+       "found_at_line": 168
+      }
+     ],
+     "staged_as": [
+      "JMD1",
+      "QDD17",
+      "QOD9",
+      "VPD7"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D14.31",
+      "D14.32",
+      "D8.27"
+     ]
+    },
+    {
+     "section": "In flux at the pin",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "In flux at the pin",
+       "found_at_line": 176
+      }
+     ],
+     "staged_as": [
+      "JMD2",
+      "WID12"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D14.1",
+      "D16.7"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "JMD1",
+     "kind": "D",
+     "line": 19,
+     "text": "DXVK's \"Build: <target> <compiler> <version>\" log line, printed at instance creation after \"Game:\" and \"DXVK:\" (`src/dxvk/dxvk_instance.cpp`; the target is meson's `cpu_family`, set in `meson.build` through `buildenv.h.in`), came with commit `8bca3646` (\"Log build target and compiler used\", 10 Nov 2024), first in tag v2.5 and not an ancestor of v2.4.1; so a log from a build on 2.4.1, as GameNative's default 2.4.1-gplasync most likely is, has no line naming its target, and whether its DXVK code is x86-64 (run by FEX) or ARM64EC cannot be read from its log.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "How to check",
+       "found_at_line": 168
+      }
+     ],
+     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), \"How to check\"",
+     "belongs_to": "link 14; adds to D14.32 and to the staged VPD7 (which lists the \"Build:\" line without its version); bears on C14.4 and QED6 (a DXVK A/B can change version and translation at once)",
+     "links": [
+      14
+     ],
+     "chain_ids": [
+      "C14.4",
+      "D14.32"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JMD2",
+     "kind": "D",
+     "line": 20,
+     "text": "Mesa commits `1eda96238b` (\"tu: use struct u_cnd_monotonic for timeline_cond\", updating `kgsl_syncobj_wait()`) and `03cb1ebc72` (\"tu: use mtx_t for submit_mutex\"), both from merge request 47007 and both touching `src/freedreno/vulkan/tu_knl_kgsl.cc`, were written on 18 Nov 2026 but landed on Mesa main on 3 Dec 2026, the day of the pin (`d6cc2dc2e495`); no Mesa tag holds them yet. Their messages call them \"More cross-platform friendly\".",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "expert/01-stack-on-the-fold7.md",
+       "section": "",
+       "heading": "In flux at the pin",
+       "found_at_line": 176
+      }
+     ],
+     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), \"In flux at the pin\"",
+     "belongs_to": "link 12; adds to D12.60 (V30's base of 25 Apr has neither) and D12.66 (26.3.2's queue)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D12.60",
+      "D12.66"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JML1",
+     "kind": "L",
+     "line": 26,
+     "text": "To know whether a DXVK arm's code was translated by FEX, the DXVK log is not enough on 2.4.1-gplasync; the package itself (the PE machine type of its `d3d11.dll` and `dxgi.dll`) has to be read, or the comparison arm has to be 2.5 or newer on both sides",
+     "from_chain": [
+      "C14.4"
+     ],
+     "from_staged": [
+      "JMD1",
+      "QED6"
+     ],
+     "belongs_to": "link 14 (C14.4)",
+     "links": [
+      14
+     ]
+    },
+    {
+     "id": "JMO1",
+     "kind": "O",
+     "line": 32,
+     "text": "The machine type (x86-64 or ARM64EC) of the `d3d11.dll` and `dxgi.dll` in each DXVK package GameNative offers, 2.4.1-gplasync first",
+     "how": "Read the PE header of each DLL from the container's system folders, or from GameNative's downloaded component archive, on a pc (`file` or `objdump -f`). Expected: x86-64 for 2.4.1-gplasync, as on the AYN Thor (QED4)",
+     "needs": "the phone or the component archive; a pc",
+     "decides": "whether a DXVK A/B (C14.4) also changes what FEX translates"
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/expert-link19.md",
+   "slice": "expert-link19",
+   "prefix": "JP",
+   "title": "expert, link 19: the expert notes' extra rule for Dolphin",
+   "sections": [
+    {
+     "section": "7. Dolphin: one extra rule",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "7",
+       "heading": "",
+       "found_at_line": 113
+      }
+     ],
+     "staged_as": [
+      "QMD6",
+      "QPD17",
+      "QPD19",
+      "QZD6",
+      "QZD7"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/expert-link4.md",
+   "slice": "expert-link4",
+   "prefix": "JN",
+   "title": "expert, link 4: how the expert notes stay correct, and the four projects' licences",
+   "sections": [
+    {
+     "section": "How it stays correct",
+     "source": [
+      {
+       "file": "expert/README.md",
+       "section": "",
+       "heading": "How it stays correct",
+       "found_at_line": 32
+      }
+     ],
+     "staged_as": [
+      "JND1",
+      "QCD1",
+      "QCD6",
+      "VAD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D4.23"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "JND1",
+     "kind": "D",
+     "line": 17,
+     "text": "Mesa at the pin (`d6cc2dc2e495`), `docs/license.rst`: the core Mesa library is under the MIT licence and most of Mesa's code is MIT, but \"individual files may have their own licenses\"; all the licences used are in the tree's `licenses/` folder (Apache-2.0, BSL-1.0, GPL-1.0-or-later, GPL-2.0-only, MIT, SGI-B-2.0 and exceptions). Turnip's files carry their own SPDX line (`tu_lrz.cc`: MIT).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "expert/README.md",
+       "section": "",
+       "heading": "How it stays correct",
+       "found_at_line": 32
+      }
+     ],
+     "source_text": "[expert/README](../../expert/README.md), \"How it stays correct\"",
+     "belongs_to": "link 4; adds to D4.23, which lists the licences of GameNative, Dolphin, Wine and FEX but not Mesa's (a shipped Turnip build keeps Mesa's notices)",
+     "links": [
+      4
+     ],
+     "chain_ids": [
+      "D4.23"
+     ],
+     "contradicts": []
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/expert-nolink.md",
+   "slice": "expert-nolink",
+   "prefix": "JJ",
+   "title": "expert, no link: how the expert notes are written, checked and refreshed",
+   "sections": [
+    {
+     "section": "1. Who reads these files",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 5
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "3. The shape of a file",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 36
+      }
+     ],
+     "staged_as": [
+      "QCD1"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "8. Keeping the files current",
+     "source": [
+      {
+       "file": "expert/CONVENTIONS.md",
+       "section": "8",
+       "heading": "",
+       "found_at_line": 121
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "What the assistant may do in each project",
+     "source": [
+      {
+       "file": "expert/README.md",
+       "section": "",
+       "heading": "may do in each project",
+       "found_at_line": 19
+      }
+     ],
+     "staged_as": [
+      "QFD1",
+      "QFD2",
+      "QFD3",
+      "QZD6",
+      "QZD7",
+      "VWD3",
+      "WLD5",
+      "WLD24",
+      "WUD19"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.34"
+     ]
+    },
+    {
+     "section": "1. The model in one screen",
+     "source": [
+      {
+       "file": "expert/REFRESH.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 7
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "2. Steps",
+     "source": [
+      {
+       "file": "expert/REFRESH.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 17
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "3. What goes stale first",
+     "source": [
+      {
+       "file": "expert/REFRESH.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 51
+      }
+     ],
+     "staged_as": [
+      "WMD1",
+      "WUD19"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "4. Doing a large refresh with several agents",
+     "source": [
+      {
+       "file": "expert/REFRESH.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 61
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    }
+   ],
+   "lines": []
+  },
+  {
    "file": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md",
    "slice": "research-12-fold7-heat-fix-link10",
    "prefix": "TF",
@@ -98986,7 +99556,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-     "belongs_to": "link 7, also link 18; a second same-chip device under 20 fps in Kokiri Forest, this one on Turnip (beside D7.2's Odin 3 on Qualcomm's driver); an automatic floor saves nothing in a GPU-bound view (D18.46, D18.47); adds to D5.13 and staged YFD15, which hold the issue's Xenoblade X reading",
+     "belongs_to": "link 7, also link 18; a second same-chip device under 20 fps in Kokiri Forest, this one on Turnip (beside D7.2's Odin 3 on Qualcomm's driver); an automatic floor saves nothing in a GPU-bound view (D18.46, D18.47); adds to D5.13 and staged YFD15, which hold the issue's Xenoblade X reading; the same Ocarina reading is staged a second time in this batch as TED17 (from evidence W8): keep one",
      "links": [
       7,
       18
@@ -99077,7 +99647,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-     "belongs_to": "link 6, also link 18; limits the use evidence L4 makes of line 1419 (see Corrections found)",
+     "belongs_to": "link 6, also link 18; limits the use evidence L4 makes of line 1419 (see Corrections found); overlaps TBD24 (line 1419: 1,211 draws and 333 render passes a frame over frames 1,501 to 1,800)",
      "links": [
       6,
       18
@@ -102253,7 +102823,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 3",
-     "belongs_to": "link 5; read in evidence W10, row W10-5; the same basis and limits are staged in this batch as TJD2 and TJD3, written from the same row with DisplayMate's second panel and its wall-side caveat: fold in once, from those; the basis of XVD5 (staged: 0.9 and 1.5 W between 200 nits and the manual maximum)",
+     "belongs_to": "link 5; read in evidence W10, row W10-5; the same basis and limits are staged in this batch as TJD2 and TJD3, written from the same row with DisplayMate's second panel and its wall-side caveat: fold in once, from those; the basis of XVD5 (staged: 0.9 and 1.5 W between 200 nits and the manual maximum); staged again as TJD2 (with TJD3)",
      "links": [
       5
      ],
@@ -102280,7 +102850,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
-     "belongs_to": "link 5; quotes read in evidence W6, row W6-1; the same restart and limits are staged in this batch as TJD1, the kernel's side of the limit as TED1: fold in once; adds the restart to D5.35 and XZD6 (staged): the \"limit holding\" arm of run G (D5.31) charges again about 2 % under the limit; the same page's Basic mode (stop at 100 %, start again at 95 %) is staged in this batch as TTD32",
+     "belongs_to": "link 5; quotes read in evidence W6, row W6-1; the same restart and limits are staged in this batch as TJD1, the kernel's side of the limit as TED1: fold in once; adds the restart to D5.35 and XZD6 (staged): the \"limit holding\" arm of run G (D5.31) charges again about 2 % under the limit; the same page's Basic mode (stop at 100 %, start again at 95 %) is staged in this batch as TTD32; staged again as TJD1",
      "links": [
       5
      ],
@@ -103475,7 +104045,7 @@
      "id": "TCD1",
      "kind": "D",
      "line": 36,
-     "text": "Stock Android 16 holds scheduled background jobs back by thermal status, as read in AOSP's job scheduler (`ThermalStatusRestriction.java`, public mirror aosp-mirror/platform_frameworks_base, ref android16-release): at status 1 (light) it holds minimum-priority jobs and low-priority jobs not yet running; at status 2 (moderate) only user-initiated jobs, expedited jobs on their first run and high-priority jobs already running go on; from status 3 (severe) every job is held but those of the app in front. The rule covers scheduled jobs only, not foreground services, and Samsung's copy on the phone is unread.",
+     "text": "Stock Android 16 holds scheduled background jobs back by thermal status, as read in AOSP's job scheduler (`ThermalStatusRestriction.java`, public mirror aosp-mirror/platform_frameworks_base, ref android16-release): at status 1 (light) it holds minimum-priority jobs and low-priority jobs not yet running; at status 2 (moderate) only user-initiated jobs, expedited jobs on their first run and high-priority jobs already running go on; from status 3 (severe) every job is held except those of the app in front (and, with one build flag off, of apps running a foreground service). The rule covers scheduled jobs only, not foreground services themselves, and Samsung's copy on the phone is unread.",
      "label": "[doc]",
      "labels": [
       "[doc]"
@@ -103687,7 +104257,7 @@
      "id": "TCD8",
      "kind": "D",
      "line": 43,
-     "text": "How far report 12's own check went, by its evidence index: 17 angles (six from local evidence, eleven from the web) with 12 findings each, 204 in all. A second pass that reopened every cited source left 114 confirmed and 90 corrected (44 %), none refuted and none unchecked.",
+     "text": "How far report 12's own check went, by its evidence index: 17 angles (six from local evidence, eleven from the web) with 12 findings each, 204 in all. A second pass that reopened every cited source left 114 confirmed and 90 corrected (44 %), none refuted and none unchecked. Most corrected, 9 of 12 each: what this repository had already said (L6), Samsung's settings on One UI 8 (W2) and chip power and the thermal budget (W5); the coolers angle (W7) had 8; only the GPU clock floor angle (L2) needed none.",
      "label": "[doc]",
      "labels": [
       "[doc]"
@@ -103742,7 +104312,7 @@
      "id": "TCD10",
      "kind": "D",
      "line": 45,
-     "text": "The frame step's own log line measures game speed on the owner's phone (`[nvn] frame step: game time X s in Y s (R of real time)`, one line per 1,800 frames; stored logs of 3 and 4 Dec 2026, F7 build 4). R was 1.000 on all 17 title-screen lines. At the 30 cap in Link's house it was 0.974–1.006 in 22 of 24 windows while the frame rate ran 21.4–30.0 fps (the first window of each run read 0.899 and 0.950): late frames were made up by longer game steps. At the 20 cap facing the village it was 0.586–0.639 in all 12 windows of runs A and E (90.00 s of game time in 140.9–153.6 s, 11.7–12.8 fps): about three fifths of real speed, with the cooler and without.",
+     "text": "The frame step's own log line measures game speed on the owner's phone (`[nvn] frame step: game time X s in Y s (R of real time)`, one line per 1,800 frames; stored logs of 3 and 4 Dec 2026, F7 build 4). R was 1.000 on all 17 title-screen lines. At the 30 cap (from the save load through the minutes in Link's house) it was 0.974–1.006 in 22 of 24 windows while the frame rate ran 21.4–30.0 fps (the first window after the title read 0.899 in run A and 0.950 in run E): late frames were made up by longer game steps. At the 20 cap facing the village it was 0.586–0.639 in all 12 windows of runs A and E (90.00 s of game time in 140.9–153.6 s, 11.7–12.8 fps): about three fifths of real speed, with the cooler and without.",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -103893,7 +104463,7 @@
      "id": "TCD15",
      "kind": "D",
      "line": 50,
-     "text": "The frame-step half of the rejected heat governor is in F7 build 4 after all, behind another trigger. Patch 0015 (Automatic settings) makes the same change to `dm/host/hle_fpslock.c` as report 12's draft: a held step that `dm_fps_limit_step()` and `steps_cap()` read through a new `limit_step_now()`, a setter, and a lock in `dm_fps_step_fold()`, with `dm_fps_auto_step_set` where the draft has `dm_fps_heat_step_set`; its message calls it \"the step the thermal governor of report 12 designed\". It holds 20 fps in an open area or while the phone is warm (D6.23), not from thermal status 3 or headroom 1.0. None of the five stored logs has a line of patch 0015's (`automatic settings`, `DM_VK_ADAPT`), so this code has not yet run on the phone.",
+     "text": "The frame-step half of the rejected heat governor is in F7 build 4 after all, behind another trigger. Patch 0015 (Automatic settings) makes the same change to `dm/host/hle_fpslock.c` as report 12's draft, under other names: a held step that `dm_fps_limit_step()` and `steps_cap()` read through a new `limit_step_now()`, a setter, and a lock in `dm_fps_step_fold()`, with `dm_fps_auto_step_set` where the draft has `dm_fps_heat_step_set`; its message calls it \"the step the thermal governor of report 12 designed\". It holds 20 fps in an open area or while the phone is warm (D6.23), not from thermal status 3 or headroom 1.0. By the patch's own comment everything that reads the limit's step follows the hold (the state page, the frame step's cap function, the performance-hint target, frame generation), and the player's cap comes back when the hold lets go; when it acts the log reads `main: automatic settings: the frame step holds at most 20 fps`. None of the five stored logs has a line of patch 0015's (`automatic settings`, `DM_VK_ADAPT`), so this code has not yet run on the phone.",
      "label": "[doc]",
      "labels": [
       "[doc]"
@@ -103908,13 +104478,14 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(b) In play: 30 to 20 fps through the frame step\"",
-     "belongs_to": "link 18, also link 5 and link 6; re-read in `banana/patches/0015-…patch` against the stored draft patch, and by a search of the five stored logs; narrows B18.7: of the governor's host parts only the held prewarm, the one-at-a-time compiles and the heat marks stay rejected; adds to D6.23 and L5.13",
+     "belongs_to": "link 18, also link 5 and link 6; re-read in `banana/patches/0015-…patch` against the stored draft patch, and by a search of the five stored logs; adds to B18.6 and D6.23 where the hold's code comes from; so B18.7's 20 fps step on heat is in build 4 after all, on Automatic settings' own marks and off by default (as L5.13 notes), and only the held prewarm and the one-at-a-time compiles are in no build",
      "links": [
       5,
       6,
       18
      ],
      "chain_ids": [
+      "B18.6",
       "B18.7",
       "D6.23",
       "L5.13"
@@ -103925,7 +104496,7 @@
      "id": "TCD16",
      "kind": "D",
      "line": 51,
-     "text": "With Background pipelines on (two threads, `DM_VK_PSO_ASYNC=2`) in all five stored sessions of the owner's phone, 1 to 4 Dec 2026, those threads were handed one pipeline in all: in run A, made in 37 ms while five draws were skipped. Pipelines that the prewarm had not reached were made on the frame path instead: 32 by frame 1,800 on 1 Dec, all for targets not drawn every frame; 161 by frame 1,200 on 2 Dec, 7 of them for such targets, nearly all taking 1–2 ms because the driver's cache already held them, three compiled in 374, 332 and 327 ms; and 1 or 2 in each session of 3–4 Dec. Read from each log's last `pipelines up to frame` line.",
+     "text": "What made the pipelines the prewarm had not yet reached, by the five stored logs of the owner's phone, 1 to 4 Dec 2026 (Background pipelines on, two threads, `DM_VK_PSO_ASYNC=2`, in all five). On the frame path: 32 by frame 1,800 on 1 Dec, all for targets not drawn every frame; 161 by frame 1,200 on 2 Dec, 155 of them between frames 600 and 900 while the prewarm was still running, 7 for such targets; and 1 or 2 in each session of 3–4 Dec. By the background threads, on the logs' `pipeline made in the background` lines: 11 on 1 Dec (0.6–106.3 ms each), 1 on 2 Dec (42.0 ms), none on 3 Dec, 2 in run A (66.8 and 341.9 ms) and 1 in run E (68.1 ms); the three of 4 Dec were shaders first met in that run. Only run A skipped draws while one was made: 5 draws in all.",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -103940,7 +104511,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(c) Background compiles\"",
-     "belongs_to": "link 18, also link 6; re-read in the stored logs (the last tally lines 1413, 1266, 1715, 17329 and 14472; line 30 of each; 2 Dec lines 1006–1017); adds to D18.22 and D18.43 (Background pipelines on or off): with a warm cache the switch had one pipeline to act on in five sessions; bears on B18.7's held prewarm; beside D6.22",
+     "belongs_to": "link 18, also link 6; re-read in the stored logs (each log's last `pipelines up to frame` line: lines 1413, 1266, 1715, 17329 and 14472; line 30 of each; the per-pipeline lines); supports the reason B18.7 gives for rejecting a held prewarm (compiles move onto the frame path): with the list unfinished on 2 Dec, 161 pipelines were made on the frame path against 1 in the background; adds to D18.22 and D18.43 (Background pipelines on or off): with the cache warm the switch decided three pipelines in runs A and E; beside D6.22",
      "links": [
       6,
       18
@@ -104140,7 +104711,7 @@
      "id": "TCL4",
      "kind": "L",
      "line": 64,
-     "text": "Had the draft governor's host part run in run A, two of its four parts would have acted, and run A gives no reason to reopen B18.7 [inferred]. Its 20 fps step would have held from status 3, 2 min 55 s in (QAD19), to the end (QAD20): in Link's house that turns a median 21.9 fps at full game speed (QAD21, TCD10) into a held 20, and at the village the player's own cap was already 20, at 12.2 fps (QAD22). Its floor rule would have handed the GPU clock to the driver's governor from 10 s after the save load, at status 1 (QAD19), where build 4 asked for the top clock all through play (QAD23); what that does to heat and frame rate here is unmeasured (O9.5). Its two compile parts had nothing to act on: the prewarm ended in 3.5 s at the start (QAD11) and one pipeline was compiled in the background (TCD16).",
+     "text": "Had the draft governor's host part run in run A, two of its four parts would have acted, and run A gives no reason to reopen B18.7 [inferred]. Its 20 fps step would have held from status 3, 2 min 55 s in (QAD19), to the end (QAD20): in Link's house that turns a median 21.9 fps at full game speed (QAD21, TCD10) into a held 20, and at the village the player's own cap was already 20, at 12.2 fps (QAD22). Its floor rule would have handed the GPU clock to the driver's governor from 10 s after the save load, at status 1 (QAD19), where build 4 asked for the top clock all through play (QAD23); what that does to heat and frame rate here is unmeasured (O9.5). Its two compile parts had almost nothing to act on: the prewarm ended in 3.5 s at the start (QAD11), the gate was already at one compile at a time by memory, and two pipelines were compiled in the background in the whole run (TCD16).",
      "from_chain": [
       "B18.7",
       "L5.13",
@@ -104167,7 +104738,7 @@
      "id": "TCL5",
      "kind": "L",
      "line": 65,
-     "text": "Build 4 carries the governor's 20 fps hold untested: no build job compiles a test of `hle_fpslock.c` (TCD9) and no stored session has had Automatic settings on (TCD15). The first session with the switch on is therefore the first test of that code, and the log's `frame step: game time` line is its check: 1.000 wherever the phone reaches 20 fps (TCD10) [inferred]. Staged XWL5 expects the hold to fire at thermal status 0 in Link's house, so that first session should be a run of its own, not a floor verdict.",
+     "text": "Build 4 carries the governor's 20 fps hold with no automated test in the build and no run on the phone: no job compiles a test of `hle_fpslock.c` (TCD9); the draft's own `t_fpslock` checks of the same hunk ran once, with stand-ins for the platform layer, and their output is not stored (the design's sections 0 and 6); and no stored session has had Automatic settings on (TCD15). The first session with the switch on is therefore the first real test of that code, and the log's `frame step: game time` line is its check: 1.000 wherever the phone reaches 20 fps (TCD10) [inferred]. Staged XWL5 expects the hold to fire at thermal status 0 in Link's house, so that first session should be a run of its own, not a floor verdict.",
      "from_chain": [
       "C6.4",
       "D6.23"
@@ -104208,8 +104779,9 @@
      "id": "TCL7",
      "kind": "L",
      "line": 67,
-     "text": "The design's picture of a held prewarm (pipelines then made on demand by the two background threads, within bounded waits) is not how this phone's sessions ran: the frame path made what the prewarm had not reached, mostly out of the driver's cache in 1–2 ms, and the background threads got one pipeline in five sessions (TCD16). With the cache warm (QAD11), neither a held prewarm nor the Background pipelines switch has much left to decide here [inferred].",
+     "text": "With the cache warm (QAD11), the Background pipelines switch had three pipelines to decide in runs A and E together (TCD16): shaders first met in that run, made in 67–342 ms. Off, each would have held one frame for well under half a second instead of costing up to 5 skipped draws; D18.43 puts the same choice at a hitch of seconds on an Odin 3 [inferred]. With the list unfinished the picture differs: on 2 Dec most pipelines the prewarm had not reached were made on the frame path whatever the switch said, which is B18.7's reason for not holding the prewarm.",
      "from_chain": [
+      "B18.7",
       "D18.43",
       "D6.22"
      ],
@@ -104758,7 +105330,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(b) Cap\"",
-     "belongs_to": "link 7 (and link 18); the first phone reading of D7.33's rule that the step keeps real time down to 20 fps; the frame rates themselves are staged as QAD21 and QAD30",
+     "belongs_to": "link 7 (and link 18); the first phone reading of D7.33's rule that the step keeps real time down to 20 fps; the frame rates themselves are staged as QAD21 and QAD30; overlaps TCD10 (the game-time lines at the 30 cap in Link's house)",
      "links": [
       7,
       18
@@ -104877,7 +105449,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"General\"",
-     "belongs_to": "link 18 (and link 7); explains D18.42 and qualifies S18.3's note (\"at 30 the opening movie played at half speed\"): the cap is not the cause, and upstream has a cure; D7.33",
+     "belongs_to": "link 18 (and link 7); explains D18.42 and qualifies S18.3's note (\"at 30 the opening movie played at half speed\"): the cap is not the cause, and upstream has a cure; D7.33; overlaps TCD12 (the same function: a movie is stepped at 30 whatever the cap)",
      "links": [
       7,
       18
@@ -104908,7 +105480,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 8",
-     "belongs_to": "link 7; measures what XXL4 and UCL1 (staged) infer and what D7.33 reads in the source (\"below 20 the game slows\"); with QAD22 and QAD31 (staged: the frame rates) it bears on C7.1's \"20 before open areas\": at Draw distance Auto the view is in slow motion, cooled or not",
+     "belongs_to": "link 7; measures what XXL4 and UCL1 (staged) infer and what D7.33 reads in the source (\"below 20 the game slows\"); with QAD22 and QAD31 (staged: the frame rates) it bears on C7.1's \"20 before open areas\": at Draw distance Auto the view is in slow motion, cooled or not; overlaps TCD10 (the frame step's game-time lines at the 20 cap: 0.586 to 0.639 of real time in runs A and E)",
      "links": [
       7
      ],
@@ -104966,7 +105538,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build](../../research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md), \"Found by the re-check\"",
-     "belongs_to": "link 18 (and link 6); adds to B18.6 (\"run once with it off, never on\") and D6.23: the first session with Automatic settings on is also the hold's first test of any kind",
+     "belongs_to": "link 18 (and link 6); adds to B18.6 (\"run once with it off, never on\") and D6.23: the first session with Automatic settings on is also the hold's first test of any kind; overlaps TCD9 (no automated test covers the frame step or the 20 fps hold: `t_fpslock` is not among the host tests and cannot be built on the workflow's Linux)",
      "links": [
       6,
       18
@@ -105382,7 +105954,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis](../../research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md), \"Found by the re-check\"",
-     "belongs_to": "link 18; adds the controls to D18.27 and HAD7 (staged: the readings): the one place where a touch layout and a rise to 120 Hz meet in a log; no proof of cause",
+     "belongs_to": "link 18; adds the controls to D18.27 and HAD7 (staged: the readings): the one place where a touch layout and a rise to 120 Hz meet in a log; no proof of cause; overlaps ULD22 and UHD3 (the same log lines, 1469 to 1478: the refresh readings after the unfold)",
      "links": [
       18
      ],
@@ -105442,7 +106014,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget](../../research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md), \"Found by the re-check\"",
-     "belongs_to": "link 5; adds the second point to D5.9; fits D5.10's steep rise of power with clock",
+     "belongs_to": "link 5; adds the second point to D5.9; fits D5.10's steep rise of power with clock; staged again as UGD4",
      "links": [
       5
      ],
@@ -106157,7 +106729,7 @@
       }
      ],
      "source_text": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
-     "belongs_to": "link 5; adds to D5.8 (another lab's S25 Ultra kept 54.9 % and 50.6 %): on this chip Samsung's policy, not only the Fold 7's thin body, halves the score; overlaps TBD4 (PhoneArena's S25 Ultra 6,200 to about 3,000, OnePlus 13 nearly 4,500)",
+     "belongs_to": "link 5; adds to D5.8 (another lab's S25 Ultra kept 54.9 % and 50.6 %): on this chip Samsung's policy, not only the Fold 7's thin body, halves the score; overlaps TBD4 (PhoneArena's S25 Ultra 6,200 to about 3,000, OnePlus 13 nearly 4,500); staged again as TBD4",
      "links": [
       5
      ],
@@ -106601,6 +107173,1681 @@
      "how": "When Samsung's source portal serves the SM-F966U1 kernel package (O10.9), read the same four properties in its board file. Expected: the same 38.0 / 40.0 / 42.0 / 50.0 °C, as the S25 family shares the driver",
      "needs": "a computer",
      "decides": "Whether TED4's figures hold for this phone (D5.35, L5.18)"
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md",
+   "slice": "research-12-fold7-heat-fix-link7",
+   "prefix": "TG",
+   "title": "research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part",
+   "sections": [
+    {
+     "section": "5. Why 3 to 5 fps",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/01-log-analysis.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 86
+      }
+     ],
+     "staged_as": [
+      "TGD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.6",
+      "D18.17",
+      "D5.21",
+      "D5.36",
+      "D5.5",
+      "D7.1",
+      "D7.33",
+      "D7.34",
+      "L5.14",
+      "L5.2"
+     ]
+    },
+    {
+     "section": "2. First test: two lines",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 22
+      }
+     ],
+     "staged_as": [
+      "HAD2",
+      "QAD23",
+      "THD10",
+      "TKD8",
+      "XUD1",
+      "YFD15"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "C5.2",
+      "D18.24",
+      "D18.44",
+      "D18.46",
+      "D5.11",
+      "D5.13",
+      "D5.28",
+      "D5.29"
+     ]
+    },
+    {
+     "section": "6. Do not use these for cooling",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 99
+      }
+     ],
+     "staged_as": [
+      "TGD2",
+      "TGD3",
+      "TGD4",
+      "TGD5",
+      "TGD6"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D18.23",
+      "D18.46",
+      "D18.47",
+      "D5.25",
+      "D5.27",
+      "D6.32"
+     ]
+    },
+    {
+     "section": "4. The estimate",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/07-power-budget.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 52
+      }
+     ],
+     "staged_as": [
+      "TGD7",
+      "TGD8",
+      "TGD9",
+      "TGD10",
+      "TGL1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C5.13",
+      "D3.8",
+      "D5.10",
+      "D5.13",
+      "D5.33",
+      "D5.36",
+      "D5.4",
+      "D5.9",
+      "D7.20",
+      "D7.4",
+      "L5.4"
+     ]
+    },
+    {
+     "section": "5. What to expect",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/README.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 77
+      }
+     ],
+     "staged_as": [
+      "QAD19",
+      "QAD21",
+      "QAD22",
+      "QAD30",
+      "QAD31"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "C5.13",
+      "C5.4",
+      "C7.1",
+      "D5.10",
+      "D5.33",
+      "D5.4",
+      "D5.9",
+      "D7.20",
+      "D7.4",
+      "L5.4"
+     ]
+    },
+    {
+     "section": "(d) GPU clock floor",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
+       "section": "",
+       "heading": "(d) GPU clock floor",
+       "found_at_line": 114
+      }
+     ],
+     "staged_as": [
+      "TGD11",
+      "TGL2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "B18.7",
+      "D18.23",
+      "D18.46",
+      "D5.26",
+      "D5.27"
+     ]
+    },
+    {
+     "section": "9. Variant without PR #710's pick",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
+       "section": "9",
+       "heading": "",
+       "found_at_line": 267
+      }
+     ],
+     "staged_as": [
+      "TGD12"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "B18.8",
+      "D18.46",
+      "D18.47",
+      "D5.13",
+      "D5.27"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "TGD1",
+     "kind": "D",
+     "line": 23,
+     "text": "The origin of report 12's \"another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest\" is one test in upstream's game note for Ocarina (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `dm/games/0400486024DEC000/README.md`, line 354): an AYN Odin 3 on the app-loaded Qualcomm driver 891.14, a warmed Kokiri Forest view, four alternating 112-frame samples with full, lower, full and lower vegetation. They gave 30.29, 33.36, 30.30 and 33.39 fps at median GPU times of 31.23, 28.77, 31.23 and 28.76 ms, with a 960x540 scene, 1280x720 output through SGSR 1 and frame generation off. So lower vegetation saved 2.46 ms of GPU time a frame (7.9 %) and gave about 3.1 fps. The line states no GPU clock.",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/01-log-analysis.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 86
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 5",
+     "belongs_to": "link 7, also link 18; adds to D18.17, which holds this test's 30.3 fps at 31.2 ms but not its lower-vegetation half, and to D5.21: a second same-chip GPU time for a Kokiri view, and the first figure on this chip for what the vegetation setting saves",
+     "links": [
+      7,
+      18
+     ],
+     "chain_ids": [
+      "D18.17",
+      "D5.21"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD2",
+     "kind": "D",
+     "line": 24,
+     "text": "`DM_VK_GPU_FLOOR_KGSL=0` (restart, default 1) does not switch the GPU clock floor off in Banana Native v0.3.54. It drops the KGSL power constraint, and the runner falls back to its ADPF floor: the app's performance-hint session reports each frame's span and GPU time against the game's shortest period, so that the system raises the clocks (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`: `docs/env_switches.tsv`, line 559; `dm/gfx/vk_android/vka_dev.c`, lines 1388–1392). That floor has no level (`DM_VK_GPU_FLOOR` above 0 turns it on, 0 or `DM_VK_GPU_FLOOR_ADPF=0` off), and by the same source comment it did not raise the GPU clock on an Adreno 840 phone with Turnip on 5 Nov 2026 (282–646 MHz, mean 380). Untried on the owner's phone.",
+     "label": "[other]",
+     "labels": [
+      "[other]",
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 99
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
+     "belongs_to": "link 18, also link 5; adds to D5.13 and D18.24 a second kind of floor the runner has on this phone; its reports are of the kind Keep GPU clock up turns on (D18.23)",
+     "links": [
+      5,
+      18
+     ],
+     "chain_ids": [
+      "D18.23",
+      "D18.24",
+      "D5.13"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD3",
+     "kind": "D",
+     "line": 25,
+     "text": "Two v0.3.54 switches turn sleeps back into busy waits, and both protections are on by default: `DM_SPIN=0` makes the rewriter's spin gate return at once, \"so guest poll loops spin with no sleep\", and `DM_YIELD_BACKOFF=0` turns off the back-off that puts a thread to sleep after a run of yields (default `250:2000`: a sleep of at most 250 µs, starting after 2,000 µs of yields) (`docs/env_switches.tsv`, lines 424 and 813, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 99
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
+     "belongs_to": "link 18, also link 5; a setting fact beside D5.28's cool profile: neither line belongs in Extra environment; no chain line names them",
+     "links": [
+      5,
+      18
+     ],
+     "chain_ids": [
+      "D5.28"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD4",
+     "kind": "D",
+     "line": 26,
+     "text": "Two v0.3.54 switches remove a guard. `DM_VK_PREWARM_OVERLAP=1` (restart; 0 on every driver) lets every background pipeline compile (prewarm, asynchronous, optimizer) run on its own, instead of through the one gate that admits as many at once as the available memory and the memory maps' headroom allow. `DM_VK_MAPS=0` (restart; on by default) does not start the memory-maps thread: no count of the process's maps, no `memory maps:` log lines, no coarser write-protection blocks near the limit and no compaction (`docs/env_switches.tsv`, lines 687 and 610, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 99
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
+     "belongs_to": "link 18; beside TKD1 and TKD6 (staged: what the gate admits) and L7.8 (memory and the map limit end sessions); overlaps TDD3 (`DM_VK_PREWARM_OVERLAP=1` takes the background compiles out of the compile gate)",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "L7.8"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD5",
+     "kind": "D",
+     "line": 27,
+     "text": "Three v0.3.54 switches only move the replay's work between threads: `DM_VK_REPLAY_NICE=<nice>` (live, default −8, from −20 to 19) sets the priority of the replay thread, the command encoder and the completion thread; `DM_VK_WORKER=0` (restart) replays submissions and presents on the game's own thread instead of the replay worker; `DM_VK_ENC=0` (live) has the replay make its Vulkan command calls itself instead of through the encoder thread (`docs/env_switches.tsv`, lines 712, 790 and 520, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`). None removes work.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 99
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
+     "belongs_to": "link 18; beside TKD9 (staged: what the two threads waited on in the 1 Dec log's heavy windows)",
+     "links": [
+      18
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "TGD6",
+     "kind": "D",
+     "line": 28,
+     "text": "`DM_VK_EVENT_WAIT=0` (restart, on by default) makes every GPU event and sync wait pass at once, \"as before 2026-11-09\", and `DM_VK_OCCLUSION=0` makes every samples-passed report write 1, \"as before 2026-11-08\" (`docs/env_switches.tsv`, lines 527 and 645; public mirror `Kaoz625/BananaNative`, tag `v0.3.54`). Both are A/B switches that take the replay back to before a fix, and both do save GPU time: on an Adreno 840 phone (Qualcomm 842.44, a Kokiri Forest path, 12 Nov 2026) \"occlusion queries off saved 6.9 ms and event waits off 3.5 ms in diagnostic runs\" of a 42.7 ms frame (upstream's game note at the same tag, `dm/games/0400486024DEC000/README.md`, line 67). What the waits fix, by line 313 of that note: without them the pass that reads the lighting ran before the pass that makes it (\"a pale outline around Link and lighting flashes\", seen on a Mac).",
+     "label": "[other]",
+     "labels": [
+      "[other]",
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 99
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
+     "belongs_to": "link 18, also link 6; adds to D6.32, which holds the occlusion switch and its flicker, the event-wait switch and both savings (16 % and 8 % of that frame); the savings are staged from a report as TWD11",
+     "links": [
+      6,
+      18
+     ],
+     "chain_ids": [
+      "D6.32"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD7",
+     "kind": "D",
+     "line": 29,
+     "text": "Report 12's watt estimate for the Fold 7 is a fixed part of about 0.9 W (screen at moderate brightness, radios, audio, memory) plus two shares per case, GPU with memory and CPU. Menus, title and movie at 30 fps: under 0.2 W and 0.5–1.0 W. Outdoors at 30 fps (GPU near 1,050 MHz, two threads near 3 GHz): 6–8 W and 2.6–3.6 W. Outdoors at a 20 cap with the clocks free (GPU 660–734 MHz, threads near 2 GHz): 1.4–2.7 W and 1.3–2.0 W. The same with 40 % less GPU work a frame (GPU 443–525 MHz): 0.8–1.4 W and 1.3–2.0 W. The parts add up to the totals the chain holds. The worked table is in research notes that are not stored, so only the report was read.",
+     "label": "[inferred]",
+     "labels": [
+      "[inferred]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/07-power-budget.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 52
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
+     "belongs_to": "link 5, also link 7; adds to D5.10 (the totals) where each total's watts sit, so a battery reading can be set against one part: the GPU with memory is 39–48 % of the 20-cap case and 63–64 % of the 30 fps case",
+     "links": [
+      5,
+      7
+     ],
+     "chain_ids": [
+      "D5.10"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD8",
+     "kind": "D",
+     "line": 30,
+     "text": "How report 12 priced the GPU, per its evidence note W5-3: no per-step power table for the Adreno 830 is published, so the GPU watts were scaled down from one top-step figure (a Galaxy S25 Ultra's 15.9 W as a whole phone in a GPU benchmark, Notebookcheck) with the exponent of the CPU's power curve, about 2.45; the CPU watts come from one tuner's table (3.7 W at 1,996,800 kHz and 7.2 W at 2,918,400 kHz for six threads, whole device). The note's re-check reproduced the arithmetic and narrowed one case: by the one two-point curve for this GPU (a reviewer's Fold 7 at about 3.6 W and a Galaxy S25 Ultra at 7.6 W in the same 20-minute stress test) the 20-cap outdoor case sits \"nearer 3.6-4.5 W\", and that it \"does not fit folded\" is \"not established\".",
+     "label": "[inferred]",
+     "labels": [
+      "[F7]",
+      "[8E]",
+      "[report]",
+      "[inferred]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/07-power-budget.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 52
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
+     "belongs_to": "link 5; adds to D5.10 and L5.4: by the report's own re-check the low end of 3.6–5.6 W is the likelier one; the tuner's table is staged at its source as TBD17",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "D5.10",
+      "L5.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD9",
+     "kind": "D",
+     "line": 31,
+     "text": "Report 12's figure for what a GPU held at its top clock costs, \"two to four times\" the energy for the same work, has no measurement behind it. Its evidence note W5-12 takes the ratio from the CPU's power curve of the same chip (exponent about 2.4 to 2.5), because \"searches for a per-step Adreno 830 power table found none\", and the note's re-check grades both that ratio and \"costs little in menus\" as \"inferences with no measurement\".",
+     "label": "[inferred]",
+     "labels": [
+      "[inferred]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/07-power-budget.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 52
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
+     "belongs_to": "link 5, also link 11; the size of the cost behind C5.2 and O9.5 is unknown, not \"two to four times\"; the idle timer and the voltage levels of the same note are staged as UHD33 and XND1",
+     "links": [
+      5,
+      11
+     ],
+     "chain_ids": [
+      "C5.2",
+      "O9.5"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD10",
+     "kind": "D",
+     "line": 32,
+     "text": "The runner maintainers' Honor test phone (Adreno 840) reports thermal status 3 (severe) \"from the skin sensor at about 44 C\", where the phone \"is not hot to touch while the SoC has room\": a source comment in Banana Native v0.3.54 (`android/app/src/main/java/dev/nxnative/android/LayerGuard.java`, line 109; public mirror `Kaoz625/BananaNative`, tag `v0.3.54`). The owner's Fold 7 reports severe at 45.0 °C (D5.38), 1 °C higher. The comment names no GPU clock.",
+     "label": "[other]",
+     "labels": [
+      "[F7]",
+      "[other]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/07-power-budget.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 52
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
+     "belongs_to": "link 5; adds to D5.33 and D7.20: that phone's \"status 3 within 5 minutes\" in Hyrule Field was read against a severe line about as strict as this phone's",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "D5.33",
+      "D7.20"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD11",
+     "kind": "D",
+     "line": 33,
+     "text": "Part (d) of report 12's unbuilt heat governor is one line at the top of `floor_top()` in `vka_dev.c`: `if (vka_thermal_floor_off()) return 0;`. The patch is the stored `research/12-fold7-heat-fix/banana-f7/0005-…a-thermal-governor.patch`, not the F7 builds' own patch 0005, which makes the floor follow the frame. Its switch `DM_VK_THERMAL_FLOOR` (live, default 1 = light, 0 = never) names the thermal status from which the GPU clock floor is 0 \"whatever `DM_VK_GPU_FLOOR` and Keep GPU clock up say\"; the pace line then reads `GPU clock floor … 0 %`, and the ADPF reports \"go against the present period again\". The patch is written on top of upstream's pull request 710 (without it only its `vka_dev.c` hunks fail), where this phone's floor is already 0 by default, so there the part acts only when the player turned Keep GPU clock up on or typed `DM_VK_GPU_FLOOR`. The design's own risk list says it then takes away that setting's cure for a game stuck at 20 fps (1 start of 6 on an AYN Odin 3) for as long as the phone reads status 1 or more. Read in the stored patch (its header and its `vka_dev.c` and switch-table hunks) and the design's section 7.",
+     "label": "[8E]",
+     "labels": [
+      "[8E]",
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
+       "section": "",
+       "heading": "(d) GPU clock floor",
+       "found_at_line": 114
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(d) GPU clock floor\"",
+     "belongs_to": "link 18, also link 5; adds to B18.7 and D5.27 (the governor's host part, not taken) and to the steps staged as TAD23: the switch, and its clash with Keep GPU clock up (D18.23)",
+     "links": [
+      5,
+      18
+     ],
+     "chain_ids": [
+      "B18.7",
+      "D18.23",
+      "D5.27"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGD12",
+     "kind": "D",
+     "line": 34,
+     "text": "The design's variant of that part for a tree without pull request 710 is two changed lines in `vka_dev.c`: `floor_top()` gets the same first test, and `vka_gpu_floor()` takes its value from `floor_top()` instead of reading `DM_VK_GPU_FLOOR` itself. Its minus lines are v0.3.54's own (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `dm/gfx/vk_android/vka_dev.c`, lines 1387 and 1403), and of the F7 builds' 15 patches only 0005 touches these functions, as a context line that leaves `floor_top()` unchanged (`banana/patches/`; the builds' upstream picks were not re-read), so the variant most likely still fits the tree of builds 3 and 4 there. In that tree `vka_gpu_floor()` hands the value to the frame-following rule as its top (`if (mode == 1) s = floor_auto(s, f);`, line 1406 at v0.3.54), so with the variant a warm phone's floor would be 0 in play as well as in menus [inferred].",
+     "label": "[inferred]",
+     "labels": [
+      "[doc]",
+      "[inferred]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
+       "section": "9",
+       "heading": "",
+       "found_at_line": 267
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 9",
+     "belongs_to": "link 18; beside D18.47 and D5.27: the same zeroed top that kept pull request 710 out of the F7 build; adds to B18.7's reopen clause what the floor part would do on today's builds",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "B18.7",
+      "D18.47",
+      "D5.27"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "TGL1",
+     "kind": "L",
+     "line": 40,
+     "text": "The estimate's 20-cap outdoor case assumed the GPU would settle at 660–734 MHz with 20 fps reached (TGD7). Neither happened in the phone's first session with a battery reading, run E: 27 % of the 17.1 Wh battery in 34 minutes is about 8.1 W (QAD35), the floor sat at `KGSL 100 % (0)` on every line of play (QAD23), the dense view ran about 12 fps with the GPU busy 48.6 ms a frame under a 1,200 MHz cap (QAD31), and about 13 of the 34 minutes were Link's house at a 30 cap (QAD30). So the 8.1 W, 1.5 to 2.3 times the case's 3.6–5.6 W and 2.3 times the 3.5 W budget, does not test the case: the session as played sat between the 20-cap and the 30 fps cases, with the cooler carrying the difference. A like-for-like check of the GPU share needs a battery reading per scene, with the clock the GPU really ran at beside it [inferred].",
+     "from_chain": [
+      "D5.10",
+      "D5.9"
+     ],
+     "from_staged": [
+      "QAD23",
+      "QAD30",
+      "QAD31",
+      "QAD35",
+      "TGD7",
+      "TGD8"
+     ],
+     "belongs_to": "link 5 (L5.4, D5.10); link 7",
+     "links": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "TGL2",
+     "kind": "L",
+     "line": 41,
+     "text": "On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from about 38 °C skin (QAD3), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred].",
+     "from_chain": [
+      "B18.7",
+      "D18.46",
+      "D7.33",
+      "O9.5"
+     ],
+     "from_staged": [
+      "QAD3",
+      "QAD19",
+      "QAD20",
+      "QAD23",
+      "TGD11",
+      "TGD12",
+      "THD11"
+     ],
+     "belongs_to": "link 18 (B18.7); link 5 (O9.5)",
+     "links": [
+      5,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md",
+   "slice": "research-13-measurement-gaps-link11-01",
+   "prefix": "JC",
+   "title": "research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root",
+   "sections": [
+    {
+     "section": "Summary",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Summary",
+       "found_at_line": 5
+      }
+     ],
+     "staged_as": [
+      "JCD1",
+      "JCD2",
+      "JCD5",
+      "JCD11",
+      "JCD12",
+      "JCD24",
+      "TQD14",
+      "TQD28",
+      "XJD1",
+      "XJD2",
+      "XJD3",
+      "XJD4",
+      "XJD5",
+      "XJD6",
+      "XJD7",
+      "XJD8",
+      "XJD9",
+      "XJD10"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C11.5",
+      "D10.32",
+      "D10.33",
+      "D10.34",
+      "D11.12"
+     ]
+    },
+    {
+     "section": "Claims",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "staged_as": [
+      "GD8",
+      "JCD1",
+      "JCD2",
+      "JCD3",
+      "JCD5",
+      "JCD6",
+      "JCD7",
+      "JCD8",
+      "JCD9",
+      "JCD10",
+      "JCD11",
+      "JCD12",
+      "JCD13",
+      "JCD14",
+      "JCD15",
+      "JCD16",
+      "JCD17",
+      "JCD18",
+      "JCD19",
+      "JCD22",
+      "JCD23",
+      "TQD14",
+      "TQD28",
+      "XJD1",
+      "XJD2",
+      "XJD3",
+      "XJD4",
+      "XJD5",
+      "XJD6",
+      "XJD7",
+      "XJD8",
+      "XJD9",
+      "XJD10"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.31",
+      "D10.32",
+      "D10.33",
+      "D10.34",
+      "D11.10",
+      "D11.11",
+      "D11.12",
+      "D5.19"
+     ]
+    },
+    {
+     "section": "Verbatim quotes",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Verbatim quotes",
+       "found_at_line": 81
+      }
+     ],
+     "staged_as": [
+      "JCD1",
+      "JCD2",
+      "JCD9",
+      "JCD11",
+      "XJD1",
+      "XJD2",
+      "XJD3",
+      "XJD4",
+      "XJD5",
+      "XJD6"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.33"
+     ]
+    },
+    {
+     "section": "What each source can and cannot show",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "What each source can and cannot show",
+       "found_at_line": 141
+      }
+     ],
+     "staged_as": [
+      "GD8"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.32",
+      "D10.33"
+     ]
+    },
+    {
+     "section": "Contradictions with the earlier reports",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Contradictions with the earlier reports",
+       "found_at_line": 338
+      }
+     ],
+     "staged_as": [
+      "JCD5"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.33",
+      "D11.12"
+     ]
+    },
+    {
+     "section": "Dead ends",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Dead ends",
+       "found_at_line": 351
+      }
+     ],
+     "staged_as": [
+      "JCO4"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.34"
+     ]
+    },
+    {
+     "section": "Open questions",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Open questions",
+       "found_at_line": 366
+      }
+     ],
+     "staged_as": [
+      "JCD4",
+      "JCO1",
+      "JCO2",
+      "JCO3",
+      "JCO5"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "O11.12",
+      "O11.2",
+      "O11.3"
+     ]
+    },
+    {
+     "section": "1. Verdicts",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 7
+      }
+     ],
+     "staged_as": [
+      "JCD4",
+      "JCD7",
+      "JCD25",
+      "XJD1",
+      "XJD2",
+      "XJD3",
+      "XJD4",
+      "XJD5",
+      "XJD6",
+      "XJD7",
+      "XJD8",
+      "XJD9"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.12"
+     ]
+    },
+    {
+     "section": "3. New findings",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 41
+      }
+     ],
+     "staged_as": [
+      "HD50",
+      "JCD3",
+      "JCD4",
+      "JCD20",
+      "JCD21",
+      "JCD22",
+      "XJD8",
+      "XJD10"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.34"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "JCD1",
+     "kind": "D",
+     "line": 25,
+     "text": "Qualcomm's reference SELinux policy for the SM8750 (`device/qcom/sepolicy_vndr` as mirrored by LineageOS, branch `lineage-23.0-caf-sm8750`) gives KGSL's `gpuclk` its own label (`file_contexts` line 610: `…qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk u:object_r:vendor_sysfs_kgsl_gpuclk:s0`) and grants it to one app domain only, apps targeting SDK 25 or lower (`untrusted_app_25.te` line 28: `allow untrusted_app_25 vendor_sysfs_kgsl_gpuclk:file r_file_perms;`).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 11; adds to D10.30 (SELinux decides); Samsung's own policy is unread",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D10.30"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD2",
+     "kind": "D",
+     "line": 26,
+     "text": "Same reference policy, `generic/vendor/common/domain.te` lines 61–64: every domain except isolated apps may search the `vendor_sysfs_kgsl` folder and read only two files in it, `gpu_model` (`vendor_sysfs_kgsl_gpu_model`) and `gpubusy` (`vendor_sysfs_kgsl_gpubusy`); `max_gpuclk`, `thermal_pwrlevel`, `gpu_busy_percentage` and the folder's other files keep the plain `vendor_sysfs_kgsl` label, which no line there grants to apps or the shell.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 11; adds to D10.30; contradicted on the phone for the shell by staged RD4 (see JCL1)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D10.30"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD3",
+     "kind": "D",
+     "line": 27,
+     "text": "Same reference policy, `genfs_contexts`: `/class/kgsl` is labelled `vendor_sysfs_kgsl` (line 158), so `/sys/class/kgsl/kgsl-3d0` is a link with that label, and `gpubusy` gets its open label only at one fixed address, `/devices/platform/soc/3d00000\\.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpubusy` (line 167); the only KGSL node labelled for the shell is `/class/kgsl/kgsl-3d0/perfcounter` (`vendor_sysfs_kgsl_shell`, line 165). The verification adds that no rule lets the shell or apps follow a `vendor_sysfs_kgsl` link (AOSP's link rule covers only the plain `sysfs` label).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 41
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
+     "belongs_to": "link 11; for O11.2: a \"Permission denied\" through `/sys/class/kgsl/…` may be the link, not the file (JCO2)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "O11.2"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD4",
+     "kind": "D",
+     "line": 28,
+     "text": "Banana Native F7, the app whose 1 Dec log read `gpuclk` and `max_gpuclk` on the owner's phone (build `775548bf`; D11.12), declares `targetSdk 35` (its `android/app/build.gradle` line 249, quoted in evidence W12-10's source list and re-check, and the 775548bf manifest parse in the build-3 dossiers). So the read is not the reference policy's SDK-25 grant.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 41
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
+     "belongs_to": "link 11 (and 18); adds to D11.12; with JCD1 gives JCL1",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.12"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD5",
+     "kind": "D",
+     "line": 29,
+     "text": "The kit's `f7 bench` sample script reads `cat /sys/class/kgsl/kgsl-3d0/gpuclk` and `cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage` through the `/sys/class` link (`kit/f7kit/bench.py`, line 59, read 4 Dec 2026), not `gpubusy`, the one busy file Qualcomm's reference policy opens to every domain (JCD2).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Contradictions with the earlier reports",
+       "found_at_line": 338
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Contradictions with the earlier reports\"",
+     "belongs_to": "link 11; adds to D11.11 and B11.1 (which files the kit asks for)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "B11.1",
+      "D11.11"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD6",
+     "kind": "D",
+     "line": 30,
+     "text": "Galaxy S25+ kernel source (same chip; GoRhanHee/android_kernel_samsung_sm8750_pa2q, main, `kgsl_pwrctrl.c` lines 1964–1979 and 2019): KGSL registers one kernel cooling device named `kgsl`, whose `max_state` is `num_pwrlevels - 1` and whose `cur_state` is the cooling-device level `thermal_pwrlevel` (an index; 0 = no kernel cap).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 11; adds the name and range to D11.10 and GD34 (cur_state shows only the kernel part)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.10"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD7",
+     "kind": "D",
+     "line": 31,
+     "text": "Same S25+ source, `gpuclk_show` (lines 567–575): `gpuclk` prints `kgsl_pwrctrl_active_freq()`, the frequency of the level the driver is set to, so it does not drop to 0 while the GPU sleeps; the `power/gpu_frequency` trace event does (`KGSL_TRACE_GPU_FREQ(0, 0)`, lines 2501 and 2511). A trace and a `gpuclk` poll of the same run therefore differ in idle stretches.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 7
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 1",
+     "belongs_to": "link 11; refines D5.19 (what `GPU MHz` now means) beside XJD1",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D5.19"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD8",
+     "kind": "D",
+     "line": 32,
+     "text": "Same S25+ source, lines 1255–1262: KGSL's `/sys/kernel/gpu/` files have kernel modes 0444 for `gpu_busy`, `gpu_clock`, `gpu_freq_table` and `gpu_tmu`, and 0644 for `gpu_min_clock` and `gpu_max_clock`; the note found no label for `/sys/kernel/gpu` in Qualcomm's reference policy, so it would fall to the generic `sysfs` label and SELinux, not the mode, decides [inferred for the label].",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 11; adds to XJD9 and HD54 (the folder's other files and their modes)",
+     "links": [
+      11
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JCD9",
+     "kind": "D",
+     "line": 33,
+     "text": "Qualcomm's reference policy lets every domain except isolated apps read `/sys/class/thermal` and `/sys/devices/virtual/thermal` (`domain.te` line 36: `r_dir_file({domain - isolated_app_all}, sysfs_thermal);` with `genfs_contexts` lines 106–107). So `cooling_device*/type`, `cur_state` and `max_state` should be readable over adb where Samsung keeps this rule; untested on the Fold 7.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 11; for O11.2's kgsl cooling device read",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "O11.2"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD10",
+     "kind": "D",
+     "line": 34,
+     "text": "Linux 6.6 (`drivers/thermal/thermal_helpers.c` lines 162–179): the `thermal/cdev_update` trace event is sent only from `__thermal_cdev_update`, when the kernel's own thermal governor moves a cooling device; a write to `cur_state` from user space (`thermal_sysfs.c` line 634) calls `set_cur_state` directly and sends no event.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 11; with D11.10 (an S25 capped with every kgsl cooling device at 0) a trace should hold few or no kgsl `cdev_update` lines; the Fold 7 runs 6.6.57 (STATE.md)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.10"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD11",
+     "kind": "D",
+     "line": 35,
+     "text": "Perfetto (google/perfetto main, `src/traced/probes/sys_stats/sys_stats_data_source.cc` line 435) has a GPU-frequency poll, config field `gpufreq_period_ms`, that reads exactly `/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq` for Adreno GPUs.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; adds to D10.32 (a second Perfetto route to the clock)",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.32"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD12",
+     "kind": "D",
+     "line": 36,
+     "text": "Android 16's policy (LineageOS copy of `system/sepolicy`, lineage-23.0, `private/traced_probes.te` lines 95–97) lets Perfetto's `traced_probes` read only Android's own devfreq labels (`sysfs_devfreq_dir`, `sysfs_devfreq_cur`), while Qualcomm's reference policy labels `/class/devfreq` `vendor_sysfs_devfreq` (`genfs_contexts` line 77) and the kgsl folder `vendor_sysfs_kgsl`.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; with JCD11 gives JCL2",
+     "links": [
+      10
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JCD13",
+     "kind": "D",
+     "line": 37,
+     "text": "Perfetto's `thermal_period_ms` poll reads only `/sys/class/thermal/thermal_zone*/temp` and `type`; it skips every entry not starting with `thermal_zone`, so it never records cooling devices (`sys_stats_data_source.cc` lines 337–348, main).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; for B10.4's `f7 trace` config: the kgsl cooling device needs the `thermal/cdev_update` event or a sysfs read",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "B10.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD14",
+     "kind": "D",
+     "line": 38,
+     "text": "In Perfetto's predefined atrace categories (`src/traced/probes/ftrace/predefined_tracepoints.cc`, main, lines 196–208 and 380–381) the `freq` category includes `power/gpu_frequency` beside `cpu_frequency`, `clock_set_rate` and `cpu_frequency_limits`, and the `thermal` category is `thermal/thermal_temperature` and `thermal/cdev_update`.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; a category-only recorder (JCD23) gets the GPU event through `freq`, if the phone's Perfetto build has the same list",
+     "links": [
+      10
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JCD15",
+     "kind": "D",
+     "line": 39,
+     "text": "Perfetto's battery-counter source (`android.power`, `battery_poll_ms`; `docs/data-sources/battery-counters.md`, main) says \"The presence and the resolution of these counters depends on the device manufacturer\", and its power-rail counters are documented as available on \"most Google Pixel smartphones\".",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; beside D7.37 and staged HD64 (no rails expected on a Samsung phone)",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D7.37"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD16",
+     "kind": "D",
+     "line": 40,
+     "text": "Perfetto's documentation (`docs/concepts/config.md`, main, lines 578–589): Ctrl+C \"is not propagated by ADB when using `adb shell perfetto`\"; start with `PID=$(perfetto --background)` and stop with `kill $PID`.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; for B10.4: over wireless adb a background trace also survives a dropped connection [inferred]",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "B10.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD17",
+     "kind": "D",
+     "line": 41,
+     "text": "Same Perfetto page (lines 256–273): a long trace needs `write_into_file: true`, a long `duration_ms` and an in-memory buffer of 32 MB or more; `file_write_period_ms` overrides the default drain period of 5 s.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; for B10.4 beyond a 60-second window (D10.32)",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "B10.4",
+      "D10.32"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD18",
+     "kind": "D",
+     "line": 42,
+     "text": "Perfetto's CPU-frequency page (`docs/data-sources/cpu-freq.md`, main, line 75): \"The event is emitted only when the frequency changes\", possibly not for long periods; KGSL likewise sends `power/gpu_frequency` only on a level change, wake and sleep (XJD1), so a flat line in a trace is a held clock, not missing data.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; how to read a B10.4 trace",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "B10.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD19",
+     "kind": "D",
+     "line": 43,
+     "text": "The Android 16 compatibility document requires on handhelds \"[6.1/H-0-2] MUST expose a `/system/bin/perfetto` binary to the shell user\" and \"[6.1/H-0-6] The perfetto traced daemon MUST be enabled by default (system property `persist.traced.enable`)\".",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; adds to D10.32 (the tool is promised on the phone)",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.32"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD20",
+     "kind": "D",
+     "line": 44,
+     "text": "The same document's GPU-profiling block (7.1.4.6, H-1-1 to H-1-3): a handheld that declares `graphics.gpu.profiler.support` must also produce GPU counters and GPU render stages as Perfetto protobuf, not only the `power/gpu_frequency` tracepoint; the text names no debuggable-app condition.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 41
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
+     "belongs_to": "link 10; upgrades staged GD58 (a lead) and adds to HD52 and XJO1: the `getprop` also says whether a `gpu.counters` producer is promised (against D10.33's \"none found\")",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.33"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD21",
+     "kind": "D",
+     "line": 45,
+     "text": "On the perfetto-dev list (15 Feb 2022) a user of an SM8350 phone on Android 12 found \"no power/gpu_frequency event under /sys/kernel/tracing/events/, only kgsl/gpu_frequency\"; a Perfetto maintainer wrote (30 Dec 2022) that the GPU frequency event \"is not standardised across Android\" and works as intended only on Pixels.",
+     "label": "[report]",
+     "labels": [
+      "[report]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 41
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
+     "belongs_to": "link 10 (and 11); tempers XJL2: the S25+ source has the `power/` event, but older Qualcomm kernels did not, so the phone's events folder must be looked at first (JCO1)",
+     "links": [
+      10
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JCD22",
+     "kind": "D",
+     "line": 46,
+     "text": "An Intel engineer wrote on the intel-xe list (22 Aug 2025) of \"a requirement to have the trace point available at d/evens/power/gpu_frequency for Android xTS\"; no test file or vendor-rule number was found.",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 41
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
+     "belongs_to": "link 10; a hint that Google's test suites check the event; needs the test source",
+     "links": [
+      10
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JCD23",
+     "kind": "D",
+     "line": 47,
+     "text": "Android's on-device System Tracing app (Android 9 and later) records Perfetto traces with no computer, offers \"Long traces\" with a size and duration limit, and picks categories, not single events; whether One UI 8 shows it under Developer options is unread.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; a sofa route for B10.4 if JCD14's `freq` category holds on the phone (JCO5)",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "B10.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCD24",
+     "kind": "D",
+     "line": 48,
+     "text": "Android's `PowerMonitor` (API 35) can expose a \"GPU\" energy consumer, but only on phones with on-device power-rail monitors (ODPM); otherwise `getSupportedPowerMonitors` \"delivers an empty list\". It gives energy, not a clock; SM-F966U1 support is unread.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
+       "section": "",
+       "heading": "Claims",
+       "found_at_line": 22
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
+     "belongs_to": "link 10; beside staged HD64 (`dumpsys powerstats`) and JCD15",
+     "links": [
+      10
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JCD25",
+     "kind": "D",
+     "line": 49,
+     "text": "Android 16's `shell.te` (LineageOS copy, lineage-23.0, lines 7–14): the shell may list `debugfs_tracing_debug` folders on every build (`dir r_dir_perms`) but may read and write their files only inside `userdebug_or_eng`; so `ls` shows the `kgsl` trace events on a retail phone even where they cannot be switched on.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 7
+      }
+     ],
+     "source_text": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 1",
+     "belongs_to": "link 10; refines D10.33 and XJD4: an `ls` of `events/kgsl` proves nothing, its label (`ls -Z`) does (JCO3)",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.33"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JCL1",
+     "kind": "L",
+     "line": 55,
+     "text": "Qualcomm's reference policy would refuse a targetSdk-35 app both `gpuclk` and `max_gpuclk`, and the shell `thermal_pwrlevel`; on the owner's phone the app read both (D11.12) and the shell read `thermal_pwrlevel` and `max_pwrlevel` (staged RD4). So Samsung's policy is wider than the reference for apps and for the shell, and no \"expected refused\" drawn from the reference holds for this phone until it is read there [inferred].",
+     "from_chain": [
+      "D10.30",
+      "D11.12"
+     ],
+     "from_staged": [
+      "JCD1",
+      "JCD2",
+      "JCD4"
+     ],
+     "belongs_to": "link 11 (C11.5)",
+     "links": [
+      11
+     ]
+    },
+    {
+     "id": "JCL2",
+     "kind": "L",
+     "line": 56,
+     "text": "Perfetto's GPU-frequency poll (JCD11) reads a file under the kgsl and devfreq vendor labels that `traced_probes` is not granted in the reference policy, so on a retail Qualcomm phone it is expected to return nothing, and the clock comes from the `power/gpu_frequency` event, not the poll [inferred; Samsung's policy unread, and JCL1 shows it can be wider].",
+     "from_chain": [
+      "D10.32"
+     ],
+     "from_staged": [
+      "JCD11",
+      "JCD12",
+      "XJD1"
+     ],
+     "belongs_to": "link 10 (B10.4)",
+     "links": [
+      10
+     ]
+    },
+    {
+     "id": "JCL3",
+     "kind": "L",
+     "line": 57,
+     "text": "Under full GPU load KGSL holds the clock at the cap (the 1 Dec log: clock equal to cap on all 26 lines, D11.12), so the highest clock in a saturated trace stretch is the cap; in menus and capped light scenes the clock sits below the cap and a trace shows no cap at all [inferred].",
+     "from_chain": [
+      "D11.12",
+      "D11.9"
+     ],
+     "from_staged": [
+      "JCD18"
+     ],
+     "belongs_to": "link 11 (C11.5: \"a clock at its cap is a heat sign only with the runner's floor off\")",
+     "links": [
+      11
+     ]
+    },
+    {
+     "id": "JCO1",
+     "kind": "O",
+     "line": 63,
+     "text": "Whether the Fold 7's kernel has the `power/gpu_frequency` event at all, and its label. We expect it present and labelled `debugfs_tracing` (S25+ source, Android 16 policy), though an SM8350 phone on Android 12 lacked it (JCD21).",
+     "how": "`adb shell 'ls -Z /sys/kernel/tracing/events/power/ | grep gpu; cat /sys/kernel/tracing/events/power/gpu_frequency/format'`",
+     "needs": "phone, adb",
+     "decides": "Whether any Perfetto recipe can give the clock for GameNative and Dolphin (XJL2, B10.4)"
+    },
+    {
+     "id": "JCO2",
+     "kind": "O",
+     "line": 64,
+     "text": "Which KGSL files the shell can read through the real device path rather than the `/sys/class/kgsl` link. We expect `gpubusy` and `gpu_model` at least, if Samsung keeps the fixed-address label (JCD3).",
+     "how": "`adb shell 'for d in /sys/devices/platform/soc/*kgsl-3d0/kgsl/kgsl-3d0; do for f in gpubusy gpu_model gpuclk max_gpuclk thermal_pwrlevel; do echo \"== $d/$f\"; cat $d/$f 2>&1; done; done'`",
+     "needs": "phone, adb",
+     "decides": "Whether the kit's \"denied\" (D11.12, RD4) is the link or the file; which path B11.1 should read"
+    },
+    {
+     "id": "JCO3",
+     "kind": "O",
+     "line": 65,
+     "text": "The SELinux label of the `kgsl` trace group on the Fold 7. We expect `debugfs_tracing_debug` (no relabel), so `kgsl_thermal_constraint` stays closed.",
+     "how": "`adb shell ls -Z /sys/kernel/tracing/events/kgsl`",
+     "needs": "phone, adb",
+     "decides": "Whether the cap itself can be traced (XJD4)"
+    },
+    {
+     "id": "JCO4",
+     "kind": "O",
+     "line": 66,
+     "text": "Samsung's own SELinux policy for the Fold 7 or any S25-family phone: no public dump found by codename or label search.",
+     "how": "Pull the loaded policy over adb (staged HD59) and search it on the computer",
+     "needs": "phone, adb, a policy tool on the Chromebook",
+     "decides": "Every \"expected\" about adb and app access to KGSL files (JCL1)"
+    },
+    {
+     "id": "JCO5",
+     "kind": "O",
+     "line": 67,
+     "text": "Whether One UI 8 shows Developer options › System Tracing, and whether its CPU-frequency category carries `power/gpu_frequency` (JCD14, JCD23).",
+     "how": "Open Developer options on the phone; record one short trace with the frequency category and open it at ui.perfetto.dev",
+     "needs": "phone",
+     "decides": "A no-computer route for the GPU clock"
+    },
+    {
+     "id": "JCO6",
+     "kind": "O",
+     "line": 68,
+     "text": "Whether a 30-minute Perfetto trace changes the temperature slope of a session. We expect no visible change (sparse events), not measured anywhere.",
+     "how": "One A/B on a cool phone, traced against untraced, same scene and cap",
+     "needs": "phone, adb, two cool starts",
+     "decides": "Whether a traced run can count as a test run or must be its own arm"
     }
    ]
   },
@@ -126513,7 +128760,7 @@
       }
      ],
      "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-     "belongs_to": "link 18; adds to XED10 and XEL2 (staged: Banana's RAM saver file-backs texture pools)",
+     "belongs_to": "link 18; adds to XED10 and XEL2 (staged: Banana's RAM saver file-backs texture pools); staged again as KBD17 (report 07, section 3.3, which also names 12 GB phones)",
      "links": [
       18
      ],
@@ -134628,7 +136875,7 @@
       }
      ],
      "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-     "belongs_to": "link 18; splits D3.11's 9–10 GB; compare XZD27 (staged)",
+     "belongs_to": "link 18; splits D3.11's 9–10 GB; compare XZD27 (staged); staged again as TXD3 (read there in the game note itself: src)",
      "links": [
       18
      ],
@@ -135479,7 +137726,7 @@
       }
      ],
      "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.1",
-     "belongs_to": "link 6; adds to D3.8 (42.7 ms Quality, 39.0 ms Performance)",
+     "belongs_to": "link 6; adds to D3.8 (42.7 ms Quality, 39.0 ms Performance); staged again as TYD1 (read there in the game note: src)",
      "links": [
       6
      ],
@@ -135564,7 +137811,7 @@
       }
      ],
      "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 1",
-     "belongs_to": "link 18; no chain line; report 07's −2 to −6 ms is its own estimate",
+     "belongs_to": "link 18; no chain line; report 07's −2 to −6 ms is its own estimate; overlaps TWD12 (the `oot-perf` fix: about 446 to about 200 full barriers a frame, no gain claimed)",
      "links": [
       18
      ],
@@ -136016,6 +138263,657 @@
      "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
      "needs": "a desk read",
      "decides": "whether C3.5's report to Mesa is still needed"
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
+   "slice": "research-link12",
+   "prefix": "KE",
+   "title": "research, link 12: Turnip upstream and community builds, the runners' status board and report 10's driver plan",
+   "sections": [
+    {
+     "section": "2.1 Upstream Mesa (Turnip)",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.1",
+       "heading": "",
+       "found_at_line": 57
+      }
+     ],
+     "staged_as": [
+      "KED1",
+      "KED2",
+      "KED3",
+      "WTD8",
+      "WUD12",
+      "WUD22",
+      "YBD10"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D1.13",
+      "D12.26",
+      "D12.35",
+      "D12.7",
+      "D12.8"
+     ]
+    },
+    {
+     "section": "2.2 Community Turnip builds (A8xx), November 2026",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "staged_as": [
+      "KED4",
+      "KED5",
+      "XLD11"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D12.24",
+      "D12.26",
+      "D12.31",
+      "D12.52",
+      "D16.2"
+     ]
+    },
+    {
+     "section": "2.7 What you could build or contribute (drivers)",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.7",
+       "heading": "",
+       "found_at_line": 122
+      }
+     ],
+     "staged_as": [
+      "KED4",
+      "WKD3",
+      "WUD3"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "B12.5",
+      "D12.24"
+     ]
+    },
+    {
+     "section": "2. Status board",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "staged_as": [
+      "KCD12",
+      "KCD20",
+      "KCD21",
+      "KED6",
+      "KED7",
+      "KED8",
+      "KED9",
+      "KED10",
+      "KED11",
+      "KED12",
+      "KED13",
+      "YOD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D18.3",
+      "D3.14",
+      "D3.18",
+      "D3.4",
+      "D7.23",
+      "L3.15"
+     ]
+    },
+    {
+     "section": "5. Roadmap",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 460
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "B4.13",
+      "C3.5",
+      "D3.21"
+     ]
+    },
+    {
+     "section": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
+     "source": [
+      {
+       "file": "research/10-gemini-fact-check-of-research-archive.md",
+       "section": "",
+       "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
+       "found_at_line": 106
+      }
+     ],
+     "staged_as": [
+      "KED14",
+      "KED15",
+      "KED16",
+      "WID18",
+      "WOD21",
+      "WTD8"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D12.41",
+      "D12.5",
+      "D16.5",
+      "D4.39"
+     ]
+    },
+    {
+     "section": "Sequential Execution Roadmap",
+     "source": [
+      {
+       "file": "research/10-gemini-fact-check-of-research-archive.md",
+       "section": "",
+       "heading": "Sequential Execution Roadmap",
+       "found_at_line": 154
+      }
+     ],
+     "staged_as": [
+      "XZD16"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "B4.10",
+      "C4.2",
+      "D4.39",
+      "D5.53"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "KED1",
+     "kind": "D",
+     "line": 23,
+     "text": "Mesa 26.0.0 (11 Feb 2026), the first release with Turnip gen8, aimed it at the Adreno 840 and X2-85; for the Adreno 830 it carried only a drm-shim test entry (report 02)",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.1",
+       "heading": "",
+       "found_at_line": 57
+      }
+     ],
+     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.1",
+     "belongs_to": "link 12; adds to D12.7 (A830 support first released in 26.1.0)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D12.7"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED2",
+     "kind": "D",
+     "line": 24,
+     "text": "Mesa's own freedreno documentation is out of date for the A830: at the pin `d6cc2dc2e495` `docs/drivers/freedreno.rst` still says \"Turnip is a Vulkan 1.3 driver for Adreno 6xx GPUs\" (file last changed 9 Oct 2025)",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.1",
+       "heading": "",
+       "found_at_line": 57
+      }
+     ],
+     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.1",
+     "belongs_to": "link 12; read Mesa's code and release notes, not that page (with ZID1, staged: Turnip reports 1.4 from gen 7)",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "KED3",
+     "kind": "D",
+     "line": 25,
+     "text": "Qualcomm's Akhil P Oommen posted the drm/msm A8xx series (v3, November 2025) adding the A8xx GMU and the Adreno 840 / X2-85 to the upstream Linux kernel driver; it concerns Linux devices, not the Fold 7's KGSL",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.1",
+       "heading": "",
+       "found_at_line": 57
+      }
+     ],
+     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.1",
+     "belongs_to": "link 12; with WVD8 (staged: Mesa's A830 names per kernel)",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "KED4",
+     "kind": "D",
+     "line": 26,
+     "text": "whitebelyash, whose gen8 patch set (KGSL and gen8 bring-up, A830, A829, A825 and A810 enablement) underlies most community A8xx Turnips, asks that issues with his patched builds not be reported to Mesa; report 02 advises reporting to Mesa only what reproduces on an unpatched upstream-main build",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.2",
+     "belongs_to": "link 12; bears on C3.5 (report the private-memory bug to Mesa) and D12.26",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "C3.5",
+      "D12.26"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED5",
+     "kind": "D",
+     "line": 27,
+     "text": "XDA's community recommendation for the Snapdragon 8 Elite is StevenMXZ's Turnip from Winlator Ludashi (v33, \"v26.2.0 R6\"); K11MCH1, MrPurple666 and Weab-Chan builds are recommended for older chips (865/870, 8 Gen 2 and 3)",
+     "label": "[report]",
+     "labels": [
+      "[report]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+       "section": "2.2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.2",
+     "belongs_to": "link 12; v24–v26 builds are not Adreno 8xx drivers (L12.9)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "L12.9"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED6",
+     "kind": "D",
+     "line": 28,
+     "text": "Anka Native on a POCO F8 Pro (Adreno 830, Turnip; by the status board's row): its bilinear stand-in for the game's NDSR upscaling network (`DM_VK_NDSR_STANDIN`) took a frame from 127.4 to 92.9 ms of GPU time, and Ground plants at Lowest from 78.8 to 55–56 ms",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 3; behind D3.10 (59.1 ms, about 14 fps); staged again as TWD17; overlaps TXD9 (the stand-in's 127.4 to 92.9 ms, read there in Anka's note: src)",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "D3.10"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED7",
+     "kind": "D",
+     "line": 29,
+     "text": "Anka Native 0.3.0 shows shimmer and pop-in, and its SMAA blend weights are all zero (likely a translator bug)",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 3; with D3.4",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "D3.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED8",
+     "kind": "D",
+     "line": 30,
+     "text": "A translator fix branch (`oot30-xlate`) cut a GPU probe from 158 to 53 ms on Turnip (report 07, labelled measured; runner and device not named, needs the branch's notes)",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 12; with L3.15 (Turnip about 20 % behind here)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "L3.15"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED9",
+     "kind": "D",
+     "line": 31,
+     "text": "Banana Native builds 42,766 of Ocarina's 42,852 shaders",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 18; adds to D3.12 (about 42,300–42,850 shaders)",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "D3.12"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED10",
+     "kind": "D",
+     "line": 32,
+     "text": "Banana Native's release notes list \"Ocarina of Time is slow on Turnip drivers\" as a known issue (late Nov 2026)",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 18; with L3.15 and C3.5 (system driver the default)",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "C3.5",
+      "L3.15"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED11",
+     "kind": "D",
+     "line": 33,
+     "text": "Anka Native's v0.2.0 notes give about 3 hours to prepare Ocarina on a POCO F8 Pro; a later README figure of about an hour was not re-checked",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 3; differs from D3.12 and KDD14 (staged: 2–2.5 hours)",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "D3.12"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED12",
+     "kind": "D",
+     "line": 34,
+     "text": "Anka Native's README: at a low frame rate the game now runs at about 0.8–1.0 of normal speed, and Banana Native offers an Unlocked frame rate option for the same tie between game step and present interval",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 7; with L3.26 and D7.33 (Banana's frame step)",
+     "links": [
+      7
+     ],
+     "chain_ids": [
+      "D7.33",
+      "L3.26"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED13",
+     "kind": "D",
+     "line": 35,
+     "text": "Banana Native runs a clang-tidy ratchet in CI (PR #425) and unit tests named `t_android_*`",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/07-closing-open-challenges-banana-anka.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 74
+      }
+     ],
+     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
+     "belongs_to": "link 18; adds to D3.17 (trust: AI-written code, tested by hand)",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "D3.17"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KED14",
+     "kind": "D",
+     "line": 36,
+     "text": "Report 10 says Mesa's KGSL zero-timeout fix (`e984ef29`, MR 44838) took a DirectX 12 test on an Adreno 750 from 588 to 3,449 fps on Wayland. The commit itself (pinned Mesa, authored 30 Sep 2026) gives no figure: it says KGSL's `WAITTIMESTAMP_CTXTID` turned a 0 wait into a forever wait, credits The412Banner with finding that it caused GPU underutilisation, and is marked \"Assisted-by: LLM\"",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/10-gemini-fact-check-of-research-archive.md",
+       "section": "",
+       "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
+       "found_at_line": 106
+      }
+     ],
+     "source_text": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools\"",
+     "belongs_to": "link 12; the figures differ from YBD10 (staged: 378 to 1,422 fps on X11, per FPS 04); neither figure is in the commit",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "KED15",
+     "kind": "D",
+     "line": 37,
+     "text": "Report 10 credits Mesa `1da50a1b` (MR 44838) with fixing frame-1 crashes in Dolphin, Cemu and RPCS3 by converting GPU timestamps to sync files. The commit (pinned Mesa, authored 1 Oct 2026, \"tu/kgsl: Correctly merge timestamps and sync files\") says only that merging timestamps from different queues, and a timestamp with a sync file, worked incorrectly before; it names no emulator or crash",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/10-gemini-fact-check-of-research-archive.md",
+       "section": "",
+       "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
+       "found_at_line": 106
+      }
+     ],
+     "source_text": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools\"",
+     "belongs_to": "link 12; adds to WID18 and WOD21 (staged: the KGSL sync rework); staged again as KGD8",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "KED16",
+     "kind": "D",
+     "line": 38,
+     "text": "Report 10 says libadrenotools needs `useLegacyPackaging = true` in Gradle so its hook libraries are extracted to the native library folder; no source given",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/10-gemini-fact-check-of-research-archive.md",
+       "section": "",
+       "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
+       "found_at_line": 106
+      }
+     ],
+     "source_text": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools\"",
+     "belongs_to": "link 12; with D16.5 (the namespace bypass) and QQD6 (staged: Dolphin sets `jniLibs.useLegacyPackaging`)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D16.5"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "KEL1",
+     "kind": "L",
+     "line": 44,
+     "text": "A bug found on a community A8xx Turnip goes to Mesa only after it reproduces on a plain upstream-main build (a Banners-AIO is the nearest on the phone): this is the order for C3.5's private-memory report and for any LRZ or wave-size fault found in the driver A/B",
+     "from_chain": [
+      "C3.5",
+      "D12.24"
+     ],
+     "from_staged": [
+      "KED4"
+     ],
+     "belongs_to": "link 12 (C12.3)",
+     "links": [
+      12
+     ]
+    },
+    {
+     "id": "KEO1",
+     "kind": "O",
+     "line": 50,
+     "text": "Where the two Adreno 750 figures for MR 44838 come from (588 to 3,449 fps on Wayland in report 10; 378 to 1,422 on X11 in FPS 04)",
+     "how": "Read MR 44838's discussion and Banners-Turnip's notes when they can be opened",
+     "needs": "a desk read",
+     "decides": "which figure, if either, a chain line may carry"
     }
    ]
   },
@@ -136990,7 +139888,7 @@
       }
      ],
      "source_text": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"2. Rootless Synchronization and Fastpath PRoot for Linux Binaries\"",
-     "belongs_to": "link 13; adds to D13.31; confirms report 10's \"seccomp blocks futex_waitv\"",
+     "belongs_to": "link 13; adds to D13.31; confirms report 10's \"seccomp blocks futex_waitv\"; overlaps KBD22 (`futex_waitv` is not in Bionic's seccomp lists for apps)",
      "links": [
       13
      ],
@@ -138364,7 +141262,7 @@
       }
      ],
      "source_text": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)\"",
-     "belongs_to": "link 18; compare D7.33 (Banana's step holds at most 2 vsyncs at a 30 cap, never a 20 fps rung): Swap2-Native's step may differ; the rest unchecked",
+     "belongs_to": "link 18; compare D7.33 (Banana's step holds at most 2 vsyncs at a 30 cap, never a 20 fps rung): Swap2-Native's step may differ; the rest unchecked; overlaps TXD15 (report 10's Swap2-Native feature list; TXD15 found neither \"3,666\" nor \"SGSR 2\" in Swap2's Ocarina note)",
      "links": [
       18
      ],
@@ -141139,7 +144037,7 @@
       }
      ],
      "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.5",
-     "belongs_to": "link 17; adds to D1.9 (which holds the pass-4 pair only); C17.7 keeps Power Control out of every baseline, and on the phone a raised GPU floor adds heat (STATE, Keep GPU clock up)",
+     "belongs_to": "link 17; adds to D1.9 (which holds the pass-4 pair only); C17.7 keeps Power Control out of every baseline, and on the phone a raised GPU floor adds heat (STATE, Keep GPU clock up); overlaps XAD2 (the overall rate, 38.6 to 47.0 fps with the GPU at its top clock; read here in the test's own README: src)",
      "links": [
       17
      ],
@@ -144296,6 +147194,827 @@
     }
    ],
    "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md",
+   "slice": "research-upstream-dxvk-link14-07",
+   "prefix": "JG",
+   "title": "research/upstream-dxvk, link 14: what DXVK is, its architecture, removals, Direct3D 9 and the Direct3D 12 and 9 profiles",
+   "sections": [
+    {
+     "section": "1. What DXVK is, and is not",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "staged_as": [
+      "YZD5",
+      "ZAD1",
+      "ZAD4",
+      "ZFD1"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.20",
+      "D14.34"
+     ]
+    },
+    {
+     "section": "4. What was removed, and when",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 108
+      }
+     ],
+     "staged_as": [
+      "JGD1",
+      "JGD2",
+      "VMD12",
+      "YXD8",
+      "ZBD11",
+      "ZBD21",
+      "ZCD17",
+      "ZCD20",
+      "ZED14"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D14.19",
+      "D14.39"
+     ]
+    },
+    {
+     "section": "5. Where to go next",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 126
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "2. The object model",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/02-architecture-overview.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 50
+      }
+     ],
+     "staged_as": [
+      "VND11",
+      "ZAD12",
+      "ZAD19"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.16"
+     ]
+    },
+    {
+     "section": "3. One draw call, end to end",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/02-architecture-overview.md",
+       "section": "3",
+       "heading": "",
+       "found_at_line": 67
+      }
+     ],
+     "staged_as": [
+      "ZAD12",
+      "ZAD15",
+      "ZAD20",
+      "ZAD21",
+      "ZCD19"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.16"
+     ]
+    },
+    {
+     "section": "5. Configuration flow",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/02-architecture-overview.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 90
+      }
+     ],
+     "staged_as": [
+      "VED15",
+      "VND12",
+      "ZED10"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.32"
+     ]
+    },
+    {
+     "section": "6. Outside dependencies",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/02-architecture-overview.md",
+       "section": "6",
+       "heading": "",
+       "found_at_line": 96
+      }
+     ],
+     "staged_as": [
+      "ZBD24",
+      "ZED16"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "3.5 Other context duties",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
+       "section": "3.5",
+       "heading": "",
+       "found_at_line": 82
+      }
+     ],
+     "staged_as": [
+      "VGD11",
+      "ZBD4",
+      "ZBD6"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.14"
+     ]
+    },
+    {
+     "section": "1. D3D9 architecture",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/12-d3d9-and-d3d8.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "staged_as": [
+      "JGD3",
+      "JGD4",
+      "JGD5",
+      "JGD6",
+      "JGD7"
+     ],
+     "nothing_new": false,
+     "already_in_chain": []
+    },
+    {
+     "section": "D3D12 games (vkd3d-proton on DXVK's DXGI) (7)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/14a-app-profile-list.md",
+       "section": "",
+       "heading": "D3D12 games (vkd3d-proton on DXVK's DXGI) (7)",
+       "found_at_line": 6
+      }
+     ],
+     "staged_as": [
+      "JGD8"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D14.30"
+     ]
+    },
+    {
+     "section": "D3D9 games (121)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/14a-app-profile-list.md",
+       "section": "",
+       "heading": "D3D9 games (121)",
+       "found_at_line": 113
+      }
+     ],
+     "staged_as": [
+      "JGD9",
+      "ZED10",
+      "ZED13"
+     ],
+     "nothing_new": false,
+     "already_in_chain": []
+    }
+   ],
+   "lines": [
+    {
+     "id": "JGD1",
+     "kind": "D",
+     "line": 27,
+     "text": "DXVK commit 2f39ae79 (\"Change DXVK_PERF_EVENTS environment variable to DXVK_DEBUG\", 31 Aug 2022, first in tag v2.0) replaced `DXVK_PERF_EVENTS=1` with `DXVK_DEBUG=markers|validation` (markers for the game's performance events, or Vulkan validation); read in the commit in DXVK's history.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 108
+      }
+     ],
+     "source_text": "[upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), section 4",
+     "belongs_to": "link 14; adds to D14.37 and S14.6 (when `DXVK_DEBUG` began; 2.4.1-gplasync already reads it)",
+     "links": [
+      14
+     ],
+     "chain_ids": [
+      "D14.37",
+      "S14.6"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JGD2",
+     "kind": "D",
+     "line": 28,
+     "text": "DXVK's descriptor buffers are deprecated in favour of descriptor heaps but still in the code at 736e80b (`dxvk.enableDescriptorBuffer` still read); DXVK 01 dates the deprecation to 3.2, DXVK 08 to 3.0, and no commit or code comment marks it, so the version is untraced: it needs the 3.0 and 3.2 release notes.",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 108
+      }
+     ],
+     "source_text": "[upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), section 4",
+     "belongs_to": "link 14; adds to B14.9 (no lever on Adreno either way, both drivers take the legacy model, D14.7)",
+     "links": [
+      14
+     ],
+     "chain_ids": [
+      "B14.9",
+      "D14.7"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JGD3",
+     "kind": "D",
+     "line": 29,
+     "text": "DXVK's Direct3D 9 front end at 736e80b is 33,188 lines in `src/d3d9` with its shaders; `d3d9_device.cpp` alone is 9,341 lines (11,058 with its header), counted in the pinned tree.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/12-d3d9-and-d3d8.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "source_text": "[upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1",
+     "belongs_to": "link 14 (no chain line covers Direct3D 9)",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JGD4",
+     "kind": "D",
+     "line": 30,
+     "text": "DXVK 3.x's Direct3D 9 fixed-function ubershaders are still GLSL compiled at build time: `d3d9_fixed_function_vert.vert` 728 lines, `d3d9_fixed_function_frag.glsl` 626 lines plus a 111-line common file (736e80b, `src/d3d9/shaders`).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/12-d3d9-and-d3d8.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "source_text": "[upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1",
+     "belongs_to": "link 14; adds to ZBD24 (staged: what GLSL remains)",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JGD5",
+     "kind": "D",
+     "line": 31,
+     "text": "DXVK converts Direct3D 9 video and bump-map formats on the GPU with compute shaders: YUY2/UYVY, NV12, YV12, L6V5U5, X8L8V8U8, A2W10V10U10 and W11V11U10 (`src/d3d9/shaders/d3d9_convert_*.comp`, 736e80b).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/12-d3d9-and-d3d8.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "source_text": "[upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1",
+     "belongs_to": "link 14",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JGD6",
+     "kind": "D",
+     "line": 32,
+     "text": "DXVK stubs out Direct3D 9-on-12 (`d3d9_on_12.cpp`, commit e0654977 \"Stub out D3D9On12 interfaces\", 24 May 2023, first in v2.3); the report gives Train Simulator Classic as the game that needed it.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/12-d3d9-and-d3d8.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "source_text": "[upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1",
+     "belongs_to": "link 14",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JGD7",
+     "kind": "D",
+     "line": 33,
+     "text": "DXVK's `d3d9.enumerateByDisplays` defaults to true (`d3d9_options.cpp` line 66, 736e80b): Direct3D 9 lists one adapter per display, as Windows does, not one per GPU.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/12-d3d9-and-d3d8.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 13
+      }
+     ],
+     "source_text": "[upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1",
+     "belongs_to": "link 14",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JGD8",
+     "kind": "D",
+     "line": 34,
+     "text": "DXVK's seven built-in Direct3D 12 profiles (`config.cpp`, 736e80b; for games run by vkd3d-proton over DXVK's DXGI) only change what DXGI shows: `dxgi.hideNvidiaGpu=False` (Diablo IV, Ratchet & Clank: Rift Apart), `dxvk.hideIntegratedGraphics=True` (Diablo IV, World of Warcraft, Bright Memory), `dxgi.syncInterval=1` (Persona 3 Reload) and `dxgi.enableDummyCompositionSwapchain=True` (AC Shadows, Anno 117; AC Shadows uses a composition swap chain to check for HDR); none matches GTA V Enhanced.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/14a-app-profile-list.md",
+       "section": "",
+       "heading": "D3D12 games (vkd3d-proton on DXVK's DXGI) (7)",
+       "found_at_line": 6
+      }
+     ],
+     "source_text": "[upstream-dxvk/14a](../../research/upstream-dxvk/14a-app-profile-list.md), \"D3D12 games (vkd3d-proton on DXVK's DXGI) (7)\"",
+     "belongs_to": "link 15; adds to D14.30 (no profile for Enhanced) and ZDD17 (staged: DXGI hosts Direct3D 12 swap chains)",
+     "links": [
+      15
+     ],
+     "chain_ids": [
+      "D14.30"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "JGD9",
+     "kind": "D",
+     "line": 35,
+     "text": "DXVK's GTA IV profile (`\\\\(GTAIV|EFLC)\\.exe$`, `config.cpp` line 646, 736e80b) sets `d3d9.hideNvidiaGpu=True`, `dxgi.maxDeviceMemory=128`, `d3d9.supportDFFormats=False` and `d3d9.deviceLossOnFocusLoss=True`; the source comment says the game misuses VRAM if told more than 128 MB, renders mirrors better without DF formats and breaks after alt-tab.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/14a-app-profile-list.md",
+       "section": "",
+       "heading": "D3D9 games (121)",
+       "found_at_line": 113
+      }
+     ],
+     "source_text": "[upstream-dxvk/14a](../../research/upstream-dxvk/14a-app-profile-list.md), \"D3D9 games (121)\"",
+     "belongs_to": "link 14; adds to ZED13 (staged: GTA IV among the reported-memory profiles); a later GTA IV run would get it by itself, like D14.30's GTA V profile",
+     "links": [
+      14
+     ],
+     "chain_ids": [
+      "D14.30"
+     ],
+     "contradicts": []
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md",
+   "slice": "research-upstream-dxvk-link14-08",
+   "prefix": "JH",
+   "title": "research/upstream-dxvk, link 14: Direct3D 8 profiles, the source map, how the track was made and its sources",
+   "sections": [
+    {
+     "section": "D3D8 games (39)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/14a-app-profile-list.md",
+       "section": "",
+       "heading": "D3D8 games (39)",
+       "found_at_line": 239
+      }
+     ],
+     "staged_as": [
+      "JHD1",
+      "ZED7",
+      "ZED10",
+      "ZED13"
+     ],
+     "nothing_new": false,
+     "already_in_chain": []
+    },
+    {
+     "section": "1. Where to look for…",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/21-source-map.md",
+       "section": "1",
+       "heading": "",
+       "found_at_line": 5
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "2. src/dxvk: the backend (69 file stems, about 76,000 lines with HUD and shaders)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/21-source-map.md",
+       "section": "2",
+       "heading": "",
+       "found_at_line": 23
+      }
+     ],
+     "staged_as": [
+      "ZAD4",
+      "ZBD24"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "4. Support code",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/21-source-map.md",
+       "section": "4",
+       "heading": "",
+       "found_at_line": 93
+      }
+     ],
+     "staged_as": [
+      "VDD2",
+      "VED22",
+      "ZAD5"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "5. dxbc-spirv (subprojects/dxbc-spirv, about 76,000 lines with tests)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/21-source-map.md",
+       "section": "5",
+       "heading": "",
+       "found_at_line": 103
+      }
+     ],
+     "staged_as": [
+      "ZAD4",
+      "ZBD12",
+      "ZBD13"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.20"
+     ]
+    },
+    {
+     "section": "How this was done",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/README.md",
+       "section": "",
+       "heading": "How this was done",
+       "found_at_line": 64
+      }
+     ],
+     "staged_as": [
+      "ZFD17",
+      "ZFD18"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Corrections made while writing",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/claims-ledger.md",
+       "section": "",
+       "heading": "Corrections made while writing",
+       "found_at_line": 78
+      }
+     ],
+     "staged_as": [
+      "JHD2",
+      "JHD3",
+      "ZED7",
+      "ZED9",
+      "ZFD9"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D14.3"
+     ]
+    },
+    {
+     "section": "Earlier repository claims this folder changes",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/claims-ledger.md",
+       "section": "",
+       "heading": "Earlier repository claims this folder changes",
+       "found_at_line": 87
+      }
+     ],
+     "staged_as": [
+      "ZFD12",
+      "ZFD15"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D14.42",
+      "D2.33",
+      "D2.34"
+     ]
+    },
+    {
+     "section": "Primary sources read locally (cloned 2 December 2026)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/sources.md",
+       "section": "",
+       "heading": "Primary sources read locally (cloned 2 December 2026)",
+       "found_at_line": 5
+      }
+     ],
+     "staged_as": [
+      "YZD2",
+      "YZD12",
+      "ZBD11",
+      "ZFD7"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "DXVK release pages",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/sources.md",
+       "section": "",
+       "heading": "DXVK release pages",
+       "found_at_line": 15
+      }
+     ],
+     "staged_as": [
+      "ZFD15"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Forks, packagers and neighbours (project pages read on 2 December 2026)",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/sources.md",
+       "section": "",
+       "heading": "Forks, packagers and neighbours (project pages read on 2 December 2026)",
+       "found_at_line": 21
+      }
+     ],
+     "staged_as": [
+      "JHD4",
+      "PD10",
+      "ZFD12"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D15.32"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "JHD1",
+     "kind": "D",
+     "line": 27,
+     "text": "DXVK's Direct3D 8 option `d3d8.textureUAFGuard` (default false, `d3d8_options.cpp` line 63 at 736e80b; added by f1fa1a53, 18 Jun 2026, first in v3.0) guards against a texture use-after-free; two profiles set it, Age of Pirates: Caribbean Tales and Age of Pirates 2, which \"crash due to a texture UAF otherwise\" (`config.cpp`).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/14a-app-profile-list.md",
+       "section": "",
+       "heading": "D3D8 games (39)",
+       "found_at_line": 239
+      }
+     ],
+     "source_text": "[upstream-dxvk/14a](../../research/upstream-dxvk/14a-app-profile-list.md), \"D3D8 games (39)\"",
+     "belongs_to": "link 14; adds to ZED7 (staged: the other Direct3D 8 options)",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JHD2",
+     "kind": "D",
+     "line": 28,
+     "text": "DXVK's \"Don't hard-require KHR_pipeline_library\" is commit 3a57d414 on master (4 May 2026, first in v3.0); 5d62622c, the same change on the same day, is only on the `proton-11` branch (both read in DXVK's history at 736e80b).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/claims-ledger.md",
+       "section": "",
+       "heading": "Corrections made while writing",
+       "found_at_line": 78
+      }
+     ],
+     "source_text": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"Corrections made while writing\"",
+     "belongs_to": "link 14",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JHD3",
+     "kind": "D",
+     "line": 29,
+     "text": "Upstream DXVK 2.7 and 2.7.1 list `VK_KHR_pipeline_library` as required (`ENABLE_EXT(khrPipelineLibrary, true)` in `dxvk_device_info.cpp`, from commit 5a4d8921 of 2 Jun 2025), so `checkDeviceCompatibility()` refuses a GPU without it with \"Device does not support required feature 'khrPipelineLibrary'\"; in 2.4.1 and 2.6.2 the extension is Optional, and from 3.0 it is not required again (3a57d414). Read at the tags in DXVK's history.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/claims-ledger.md",
+       "section": "",
+       "heading": "Corrections made while writing",
+       "found_at_line": 78
+      }
+     ],
+     "source_text": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"Corrections made while writing\"",
+     "belongs_to": "link 14; contradicts D14.3 for 2.7.x only: D14.3's \"every required extension is listed\" was judged against today's list, and 2.7.x requires one more that Qualcomm's 512.800.72 dump lacks (UUD7, staged)",
+     "links": [
+      14
+     ],
+     "chain_ids": [
+      "D14.3"
+     ],
+     "contradicts": [
+      "D14.3"
+     ]
+    },
+    {
+     "id": "JHD4",
+     "kind": "D",
+     "line": 30,
+     "text": "DXVK-GPLALL (Digger1955) was formerly called dxvk-gplasync-lowlatency, by its README as the DXVK track read it on 2 Dec 2026.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/upstream-dxvk/sources.md",
+       "section": "",
+       "heading": "Forks, packagers and neighbours (project pages read on 2 December 2026)",
+       "found_at_line": 21
+      }
+     ],
+     "source_text": "[upstream-dxvk/sources](../../research/upstream-dxvk/sources.md), \"Forks, packagers and neighbours (project pages read on 2 December 2026)\"",
+     "belongs_to": "link 14; adds to ZFD7 and ZFD13 (staged: GPLALL among the async forks)",
+     "links": [
+      14
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "JHL1",
+     "kind": "L",
+     "line": 36,
+     "text": "On Turnip, which lists `VK_KHR_pipeline_library` (Mesa main `tu_device.cc`), the 2.7.x requirement changes nothing, so the V30 order of C14.4 stands. On Qualcomm's own driver an upstream 2.7 or 2.7.1 starts only if the driver or GameNative's wrapper supplies the extension: GameNative's public wrapper fakes it for DXVK from 2.7 (UUD9), which is why that fake exists, and 3.x would not need it. So in a Legacy System-driver fallback (C14.3), gplasync 2.7.1-1 is the one arm of C14.4's list that can fail at device creation, if it keeps upstream's requirement and the phone's wrapper does not fake it.",
+     "from_chain": [
+      "C14.3",
+      "C14.4",
+      "D14.3"
+     ],
+     "from_staged": [
+      "JHD2",
+      "JHD3"
+     ],
+     "belongs_to": "link 14 (C14.3, C14.4)",
+     "links": [
+      14
+     ]
+    },
+    {
+     "id": "JHO1",
+     "kind": "O",
+     "line": 42,
+     "text": "Whether the phone's Qualcomm driver 512.800.39, as GameNative's wrapper shows it, lists `VK_KHR_pipeline_library`, and whether dxvk-gplasync 2.7.1-1 keeps upstream 2.7.1's requirement. We expect the driver itself to lack it (the 512.800.72 dump of another 8 Elite phone does) and the wrapper to fake it, as the public wrapper does; no basis for gplasync.",
+     "how": "The Vulkan capability report of open item 1 for the driver; gplasync's `dxvk_device_info.cpp` at its v2.7.1-1 tag; or the DXVK info log of a System-driver run, looking for \"Skipping: Device does not support required feature 'khrPipelineLibrary'\"",
+     "needs": "phone (capability viewer) or reading only",
+     "decides": "whether gplasync 2.7.1-1 can be the Direct3D 11 fallback's DXVK on the System driver"
+    }
+   ]
   }
  ]
 }

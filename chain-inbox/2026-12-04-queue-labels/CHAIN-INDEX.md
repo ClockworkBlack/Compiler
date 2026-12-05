@@ -2,13 +2,19 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 67; cited by the chain: 0; not cited: 67.
+- Files: 78; cited by the chain: 0; not cited: 78.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
+- `expert-link12-01.md`: expert, link 12: the stack note's symptom map and pitfalls, and the conventions on anchors and writing
+- `expert-link13-01.md`: expert, link 13: the stack note's model, terms and gaps, and the folder's entry for a session
+- `expert-link14-01.md`: expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
+- `expert-link19.md`: expert, link 19: the expert notes' extra rule for Dolphin
+- `expert-link4.md`: expert, link 4: how the expert notes stay correct, and the four projects' licences
+- `expert-nolink.md`: expert, no link: how the expert notes are written, checked and refreshed
 - `research-12-fold7-heat-fix-link10.md`: research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
 - `research-12-fold7-heat-fix-link11.md`: research/12-fold7-heat-fix, link 11: upstream's GPU clock floor default (pull request 710)
 - `research-12-fold7-heat-fix-link17.md`: research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
@@ -19,6 +25,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-12-fold7-heat-fix-link5-03.md`: research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
 - `research-12-fold7-heat-fix-link5-04.md`: research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - `research-12-fold7-heat-fix-link5-05.md`: research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
+- `research-12-fold7-heat-fix-link7.md`: research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part
+- `research-13-measurement-gaps-link11-01.md`: research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root
 - `research-adreno-830-link10-01.md`: research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
 - `research-adreno-830-link10-02.md`: research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
 - `research-adreno-830-link11-01.md`: research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
@@ -56,6 +64,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-link1.md`: research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
 - `research-link10.md`: research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - `research-link11-01.md`: research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
+- `research-link12.md`: research, link 12: Turnip upstream and community builds, the runners' status board and report 10's driver plan
 - `research-link13-01.md`: research, link 13: reports 02, 04 and 05 on translators, caches and native builds
 - `research-link13-02.md`: research, link 13: raw report 10, report 11's fact-check and STATE.md's open items
 - `research-link16-01.md`: research, link 16: native APK forks, the tool's pipeline and report 11's risk notes
@@ -76,8 +85,52 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-turnip-adreno830-link11-01.md`: research/turnip-adreno830, link 11: the vendor side, FauxVkDB and this repository's own sources
 - `research-turnip-adreno830-link12-01.md`: research/turnip-adreno830, link 12: upstream Mesa's summary, who does the work, the test plan's set-up, the builders and the source list
 - `research-turnip-adreno830-link16.md`: research/turnip-adreno830, link 16: GameNative's sources
+- `research-upstream-dxvk-link14-07.md`: research/upstream-dxvk, link 14: what DXVK is, its architecture, removals, Direct3D 9 and the Direct3D 12 and 9 profiles
+- `research-upstream-dxvk-link14-08.md`: research/upstream-dxvk, link 14: Direct3D 8 profiles, the source map, how the track was made and its sources
 
 ## Files
+
+### expert-link12-01.md
+
+- **Title:** expert, link 12: the stack note's symptom map and pitfalls, and the conventions on anchors and writing
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 4 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+
+### expert-link13-01.md
+
+- **Title:** expert, link 13: the stack note's model, terms and gaps, and the folder's entry for a session
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+
+### expert-link14-01.md
+
+- **Title:** expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+
+### expert-link19.md
+
+- **Title:** expert, link 19: the expert notes' extra rule for Dolphin
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+
+### expert-link4.md
+
+- **Title:** expert, link 4: how the expert notes stay correct, and the four projects' licences
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+
+### expert-nolink.md
+
+- **Title:** expert, no link: how the expert notes are written, checked and refreshed
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 8 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link10.md
 
@@ -148,6 +201,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 17 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
+
+### research-12-fold7-heat-fix-link7.md
+
+- **Title:** research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 7 sections read; staged 12 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-13-measurement-gaps-link11-01.md
+
+- **Title:** research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root
+- **Labels used:** [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 9 sections read; staged 25 data, 3 logic, 6 open items (not in the chain yet)
 
 ### research-adreno-830-link10-01.md
 
@@ -408,6 +475,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 8 sections read; staged 28 data, 1 logic, 1 open items (not in the chain yet)
 
+### research-link12.md
+
+- **Title:** research, link 12: Turnip upstream and community builds, the runners' status board and report 10's driver plan
+- **Labels used:** [8E] [doc] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 7 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+
 ### research-link13-01.md
 
 - **Title:** research, link 13: reports 02, 04 and 05 on translators, caches and native builds
@@ -547,3 +621,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** none
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-upstream-dxvk-link14-07.md
+
+- **Title:** research/upstream-dxvk, link 14: what DXVK is, its architecture, removals, Direct3D 9 and the Direct3D 12 and 9 profiles
+- **Labels used:** [doc] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 9 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-upstream-dxvk-link14-08.md
+
+- **Title:** research/upstream-dxvk, link 14: Direct3D 8 profiles, the source map, how the track was made and its sources
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)

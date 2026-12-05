@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 11; cited by the chain: 0; not cited: 11.
 - Sections: 75; in the chain: 0; not cited yet: 75.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 1 ready to fold in, 54 need a label first, 11 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 1 ready to fold in, 45 need a label first, 20 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -132,10 +132,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| What each source can and cannot show | **not cited yet** |
+| Summary | **not cited yet**; staged as JCD1 |
+| Claims | **not cited yet**; staged as GD8, JCD1, JCD10, JCD11 … |
+| Verbatim quotes | **not cited yet**; staged as JCD1 |
+| What each source can and cannot show | **not cited yet**; staged as GD8 |
 | Recipes | **not cited yet** |
 | · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | **not cited yet** |
 | · B. The 20-second smoke test (no config file) | **not cited yet** |
@@ -144,9 +144,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · E. Overhead and heat of tracing | **not cited yet** |
 | The five-minute probe | **not cited yet** |
 | Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet**; staged as JCD5 |
+| Dead ends | **not cited yet**; staged as JCO4 |
+| Open questions | **not cited yet**; staged as JCD4 |
 | Sources | **not cited yet** |
 
 ### notes/verification/README.md
@@ -189,7 +189,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | **not cited yet** |
+| 1. Verdicts | **not cited yet**; staged as JCD25, JCD4, JCD7 |
 | 2. Statements as the final report should carry them | **not cited yet** |
-| 3. New findings | **not cited yet** |
+| 3. New findings | **not cited yet**; staged as HD50, JCD20, JCD21, JCD22 … |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet** |

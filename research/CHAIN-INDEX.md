@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 10; not cited: 4.
 - Sections: 245; in the chain: 93; not cited yet: 152.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 2 ready to fold in, 7 need a label first, 134 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 2 ready to fold in, 1 need a label first, 140 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -56,13 +56,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | TL;DR | D1.22 |
 | 1. Bottom line: the best current stack | **not cited yet**; staged as research-link13-01 |
 | 2. Adreno 830 driver: state of the art | (inside it) |
-| · 2.1 Upstream Mesa (Turnip) | **not cited yet** |
-| · 2.2 Community Turnip builds (A8xx), November 2026 | **not cited yet** |
+| · 2.1 Upstream Mesa (Turnip) | **not cited yet**; staged as KED1, KED2, KED3 |
+| · 2.2 Community Turnip builds (A8xx), November 2026 | **not cited yet**; staged as KED4, KED5 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
 | · 2.4 Wrappers and architectures | **not cited yet**; staged as KCD7, KCD8 |
 | · 2.5 OEM differences (Samsung) | **not cited yet**; staged as KBD6, KBD7, KBD8 |
 | · 2.6 Recommended driver order for the Fold 7 | **not cited yet**; staged as KCD9 |
-| · 2.7 What you could build or contribute (drivers) | **not cited yet** |
+| · 2.7 What you could build or contribute (drivers) | **not cited yet**; staged as KED4 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
 | · 3.2 Best-known GTA V configuration (adapt to Fold 7) | **not cited yet**; staged as XAD1, XAD2 |
@@ -234,7 +234,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as KCD13, KCD14 |
-| 2. Status board | **not cited yet** |
+| 2. Status board | **not cited yet**; staged as KCD12, KED10, KED11, KED12 … |
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2 |
 | · 3.2 Driver path | **not cited yet**; staged as KCD15, KCD16, KCD17, KCD18 … |
@@ -250,7 +250,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.3 Per-driver prewarm service | **not cited yet**; staged as research-link18 |
 | · 4.4 Mesh dispatch merge and static cache | **not cited yet**; staged as research-nolink |
 | · 4.5 CI hardening | **not cited yet** |
-| 5. Roadmap | **not cited yet** |
+| 5. Roadmap | **not cited yet**; staged as research-link12 |
 | 6. Measurement plan updates (Fold 7) | **not cited yet**; staged as research-link10 |
 | 7. Secondary reading: a game-specific Android recompile APK | **not cited yet**; staged as UZD31, UZD32 |
 | 8. Risks, hygiene and open questions | **not cited yet**; staged as KAD2 |
@@ -304,14 +304,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000) | **not cited yet**; staged as KDD22, KDD23, KDD24, KDD25 … |
 | · 2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod) | **not cited yet** |
 | · 3. Grand Theft Auto V (Legacy DX11 vs. Enhanced DX12) | **not cited yet**; staged as TUD17, UYD6, UYD7 |
-| Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | **not cited yet**; staged as TVD9, UYD1, UYD3, UYD4 … |
+| Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | **not cited yet**; staged as KED14, KED15, KED16, TVD9 … |
 | · 1. Bionic Proton 11 ARM64X and FEXCore 2611 vs. Legacy PRoot/glibc | **not cited yet**; staged as TVD9, UYD3, UYD5 |
 | · 2. Rootless Synchronization and Fastpath PRoot for Linux Binaries | **not cited yet**; staged as UYD1, UYD4 |
-| · 3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools | **not cited yet** |
+| · 3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools | **not cited yet**; staged as KED14, KED15, KED16 |
 | · 4. Zero-Copy Foldable Display Pipeline and Hinge Continuity | **not cited yet**; staged as research-nolink |
 | Day-One System for Console Static Recompilations: RecompForge-ARM64 | **not cited yet**; staged as UZD33, UZD34, UZD35 |
-| Master Build vs. Patch vs. Use Matrix and Implementation Roadmap | **not cited yet**; staged as UYD8 |
-| · Sequential Execution Roadmap | **not cited yet**; staged as UYD8 |
+| Master Build vs. Patch vs. Use Matrix and Implementation Roadmap | **not cited yet**; staged as UYD8, XZD16 |
+| · Sequential Execution Roadmap | **not cited yet**; staged as UYD8, XZD16 |
 | Works cited | **not cited yet**; staged as research-link10 |
 
 ### 11-claude-fact-check-of-gemini-f7rk-unified.md

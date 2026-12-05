@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 7; cited by the chain: 0; not cited: 7.
 - Sections: 41; in the chain: 0; not cited yet: 41.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 21 need a label first, 18 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 0 need a label first, 39 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -46,21 +46,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as QDD1 |
+| 2. Map | **not cited yet**; staged as expert-link14-01 |
 | 3. Who translates what on the Windows path | **not cited yet**; staged as QED1, QED2, QED3, QED4 … |
 | 4. How a setting reaches each layer | **not cited yet**; staged as QDD1, QDD2, QDD3, QDD4 … |
 | 5. FEX sets a Turnip option for you | **not cited yet**; staged as QED10, QED11, QED7, QED8 … |
 | 6. The GPU, as each project sees it | **not cited yet**; staged as QDD10, QDD11, QDD12, QDD13 … |
 | 7. What DXVK at the pin needs from the driver | **not cited yet**; staged as QFD10, QFD11, QFD12, QFD6 … |
 | 8. Turnip's debug flags in the container | **not cited yet**; staged as QDD15, QDD16, QDD17 |
-| 9. Which file to read for a symptom | **not cited yet** |
+| 9. Which file to read for a symptom | **not cited yet**; staged as expert-link12-01 |
 | Invariants | **not cited yet**; staged as QDD1 |
-| Pitfalls | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| Pitfalls | **not cited yet**; staged as QDD1 |
+| How to check | **not cited yet**; staged as JMD1 |
+| In flux at the pin | **not cited yet**; staged as JMD2 |
+| Terms | **not cited yet**; staged as expert-link13-01 |
+| Not covered | **not cited yet**; staged as QFD11 |
 
 ### CHANGELOG.md
 
@@ -76,14 +76,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Who reads these files | **not cited yet** |
+| 1. Who reads these files | **not cited yet**; staged as expert-nolink |
 | 2. Rules of evidence | **not cited yet**; staged as QCD1, QCD2, QCD3, QCD4 … |
-| 3. The shape of a file | **not cited yet** |
-| 4. Anchors, and the checker | **not cited yet** |
-| 5. Writing for an AI reader | **not cited yet** |
+| 3. The shape of a file | **not cited yet**; staged as QCD1 |
+| 4. Anchors, and the checker | **not cited yet**; staged as QCD5 |
+| 5. Writing for an AI reader | **not cited yet**; staged as JKD1 |
 | 6. Never in these files | **not cited yet**; staged as QCD7, QCD8 |
-| 7. Dolphin: one extra rule | **not cited yet** |
-| 8. Keeping the files current | **not cited yet** |
+| 7. Dolphin: one extra rule | **not cited yet**; staged as QMD6 |
+| 8. Keeping the files current | **not cited yet**; staged as expert-nolink |
 
 ### README.md
 
@@ -93,9 +93,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| What Claude may do in each project | **not cited yet** |
-| How it stays correct | **not cited yet** |
-| For an AI session: start here | **not cited yet** |
+| What Claude may do in each project | **not cited yet**; staged as QFD1 |
+| How it stays correct | **not cited yet**; staged as JND1 |
+| For an AI session: start here | **not cited yet**; staged as QCD5 |
 
 ### REFRESH.md
 
@@ -105,10 +105,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Steps | **not cited yet** |
-| 3. What goes stale first | **not cited yet** |
-| 4. Doing a large refresh with several agents | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as expert-nolink |
+| 2. Steps | **not cited yet**; staged as expert-nolink |
+| 3. What goes stale first | **not cited yet**; staged as WMD1 |
+| 4. Doing a large refresh with several agents | **not cited yet**; staged as expert-nolink |
 | How to check | **not cited yet** |
 | Not covered | **not cited yet** |
 
