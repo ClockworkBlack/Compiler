@@ -1018,7 +1018,8 @@ def build_parser() -> argparse.ArgumentParser:
     la.set_defaults(func=cmd_launch)
 
     def bench_opts(x):
-        x.add_argument("--minutes", type=float, default=10.0)
+        x.add_argument("--minutes", type=float, default=float(stats.FLOOR_MIN_MINUTES + 1),
+                       help="minutes to measure (default %(default)g: minute 1 is not judged, and a floor verdict needs 20 judged minutes; chain D7.14, L7.19)")
         x.add_argument("--target", type=float, help="target fps (default: the manifest's cap)")
         x.add_argument("--refresh", type=float, help="display refresh rate (default 120)")
         x.add_argument("--layer", help="SurfaceFlinger layer name, if auto-detection picks the wrong one")

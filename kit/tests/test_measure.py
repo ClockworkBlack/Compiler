@@ -212,6 +212,14 @@ class LadderTest(unittest.TestCase):
         self.assertEqual(r["changes"][0]["to"], 30)
 
 
+class BenchDefaultsTest(unittest.TestCase):
+    def test_bench_measures_long_enough_for_a_floor_verdict_by_default(self):
+        # minute 1 is not judged and a verdict needs FLOOR_MIN_MINUTES judged minutes (chain D7.14, L7.19)
+        from f7kit import cli, stats
+        args = cli.build_parser().parse_args(["bench", "--package", "app.gamenative"])
+        self.assertEqual(args.minutes, stats.FLOOR_MIN_MINUTES + 1)
+
+
 if __name__ == "__main__":
     unittest.main()
 
