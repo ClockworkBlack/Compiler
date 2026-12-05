@@ -63,7 +63,7 @@ Two cautions about this phone:
 
 The 35 °C battery mark is a test-lab habit (Chromium's performance lab starts a run only at 35 °C or less), not a Samsung or Android limit. Once the phone's rested values are known ([08-proof-plan.md](08-proof-plan.md), section 2), adjust it.
 
-With a computer the same check is `python3 kit/f7.py heat check`, and `heat wait` waits until it passes. It reads thermal status 0, headroom 0.70 or less, battery 35 °C or less, no GPU clock cap, no CPU pair below 1,996 / 1,958 MHz, not on a charger, and 8 GB of memory available. Run it before starting the game for the cleanest reading.
+With a computer the same check is `python3 kit/f7.py heat check`, and `heat wait` waits until it passes. It reads thermal status 0, headroom 0.70 or less, battery 35 °C or less, no GPU clock cap, no CPU pair below 1,996 / 1,958 MHz, not on a charger, and 8 GB of memory available. *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GD5, GL3, KD1; `chain verify` V1, V10):* it no longer passes the 1,996 / 1,958 pair: with the game closed every CPU cluster must be at 85 % of its top clock or more. Run it before starting the game for the cleanest reading.
 
 Two other gauges on the phone:
 

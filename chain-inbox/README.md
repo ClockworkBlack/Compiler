@@ -11,6 +11,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
 | [2026-12-04-grading](2026-12-04-grading/README.md) | Facts the grading of 4 December read at their sources: the hand-over APK, the licence files, Wine's rule on LLM code, what sets the village frame and the caps, the measured watts, the probe, kit bugs | Staged; fold in with the 3–4 Dec runs, as several correct how those were read |
 | [2026-12-05-exam](2026-12-05-exam/README.md) | The exam's second sitting: the graders' 124 fixes to the chain, one line from a grader's note and one found after the sitting (EL34) | Staged; each read at its source by its grader, five again by the session: read the rest again before folding them in, with the 3–4 Dec runs and the grading of 4 Dec, which several restate |
+| [2026-12-05-kit-caps](2026-12-05-kit-caps/README.md) | What the kit's start check and log reader do since the CPU pass mark went (5 Dec) | Staged; read in the code and checked by `chain verify` V10. Fold in with GD5 and GL3 |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

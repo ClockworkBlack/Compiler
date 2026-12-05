@@ -351,11 +351,12 @@ def _v8(ctx: Ctx):
 
 # ── the kit's code ───────────────────────────────────────────────────────────
 
-@check("V10", ["C5.7", "L5.9", "S18.12", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
+@check("V10", ["L5.9", "S18.12", "KD1", "KC1", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
        "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at "
-       "35 °C or less and the GPU cap at its top, 1,200 MHz on the Adreno 830; CPU caps at Samsung's ceiling for the "
-       "app, 1,996 / 1,958 MHz, are not heat, and a cap under it is",
-       "kit/f7kit/heat.py judge, run on made-up readings; heatlog's GPU_TOP_MHZ", "code")
+       "35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830, and every CPU cluster at 85 % of its top "
+       "clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec)",
+       "kit/f7kit/heat.py judge, run on made-up readings; heatlog's GPU_TOP_MHZ", "code",
+       against=("C5.7", "D5.43"))
 def _v10(ctx: Ctx):
     from . import heat
     top = heatlog.GPU_TOP_MHZ.get("Adreno (TM) 830")
@@ -366,8 +367,9 @@ def _v10(ctx: Ctx):
     cases = {"at every mark": ({}, True), "headroom 0.71": ({"headroom": 0.71}, False),
              "battery 35.1 °C": ({"battery_c": 35.1}, False), "thermal status 1": ({"thermal_status": 1}, False),
              "GPU cap 1,100": ({"gpu_cap_mhz": 1100}, False),
-             "CPU caps 1,996 / 1,958": ({"cpu_caps": cpu(1996, 1958)}, True),
-             "CPU caps 1,900 / 1,958": ({"cpu_caps": cpu(1900, 1958)}, False)}
+             "CPU caps 1,996 / 1,958": ({"cpu_caps": cpu(1996, 1958)}, False),
+             "CPU caps at 85 %": ({"cpu_caps": cpu(3003, 3803)}, True),
+             "CPU caps 3,000 / 4,473": ({"cpu_caps": cpu(3000, 4473)}, False)}
     bad = [] if top == 1200 else [f"GPU_TOP_MHZ gives {top} for the Adreno 830 (the line says 1200)"]
     for name, (change, want) in cases.items():
         got = heat.judge(dict(base, **change))["ready"]

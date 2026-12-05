@@ -1997,6 +1997,36 @@
    "notes": []
   },
   {
+   "id": "KD1",
+   "where": "chain-inbox/2026-12-05-kit-caps/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.43: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V10",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
+  },
+  {
+   "id": "KC1",
+   "where": "chain-inbox/2026-12-05-kit-caps/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "checks": [
+    {
+     "check": "V10",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -2210,7 +2240,7 @@
  "queue": {
   "research": {
    "ready": 8,
-   "needs a label": 125,
+   "needs a label": 126,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -2341,6 +2371,11 @@
   "chain-inbox/2026-12-05-exam": {
    "ready": 2,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-05-kit-caps": {
+   "ready": 1,
+   "needs a label": 1,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
@@ -2486,15 +2521,19 @@
    "status": "pass",
    "kind": "code",
    "guards": [
-    "C5.7",
     "L5.9",
     "S18.12",
+    "KD1",
+    "KC1",
     "STATE: Open items (1: headroom 0.70, battery 35 °C)"
    ],
-   "against": [],
-   "claim": "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at 35 °C or less and the GPU cap at its top, 1,200 MHz on the Adreno 830; CPU caps at Samsung's ceiling for the app, 1,996 / 1,958 MHz, are not heat, and a cap under it is",
+   "against": [
+    "C5.7",
+    "D5.43"
+   ],
+   "claim": "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830, and every CPU cluster at 85 % of its top clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec)",
    "evidence": "kit/f7kit/heat.py judge, run on made-up readings; heatlog's GPU_TOP_MHZ",
-   "detail": "7 readings judged as stated"
+   "detail": "8 readings judged as stated"
   },
   {
    "id": "V11",

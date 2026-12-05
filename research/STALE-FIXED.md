@@ -2,6 +2,15 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026: the kit's CPU pass mark
+
+The grading of 4 Dec ([03](../audit/2026-12-04-grading/03-platform-heat-measurement.md), P1 and its fix list, item 1) showed from run E that the caps follow the app's load as well as heat, so no CPU pair is a pass mark. The kit's code changed with these pages; the chain's lines wait in [chain-inbox/2026-12-05-kit-caps/](../chain-inbox/2026-12-05-kit-caps/README.md) (KD1, KC1; check V10).
+
+| File | Said | Now |
+|---|---|---|
+| `kit/f7kit/heat.py`, `kit/f7kit/heatlog.py`; `kit/README.md` (`heat log`, `heat check`) | A CPU pair at or above 1,996 / 1,958 MHz is Samsung's ceiling for the app, not heat; a lower pair is heat; caps under 85 % of the top count as cuts in a session's verdict | `heat check` excuses no pair: with the game closed every cluster at 85 % of its top clock or more. `heat log` reads heat from the thermal status and the headroom; the caps are notes, split by light and open scenes; only a log with no thermal status is judged by its caps |
+| `research/12-fold7-heat-fix/08-proof-plan.md` (rule 1, the GPU and CPU rows, the `heat log` paragraph), `02-start-cool-checklist.md` (the `heat check` paragraph), `03-runner-cool-profile.md` (the pace line's targets) | CPU pair not below 1,996 / 1,958; GPU cap 1,020 or more in play; caps below these mean heat | No pair is a pass mark (run E: 1,996–2,745 MHz and a GPU cap of 832–967 in a cool house holding 29.5 fps, every cap at its top at status 2); the caps are recorded beside the load |
+
 ## Stale statements fixed on 5 December 2026 by the exam's second sitting
 
 The graders of the second sitting ([chain/exam/](../chain/exam/README.md)) read each point at its sources and named the statements below as out of date; each was read again at its source before it was corrected. Their fixes to the chain's own lines wait in [chain-inbox/2026-12-05-exam/](../chain-inbox/2026-12-05-exam/README.md), and those to `research/STATE.md` come from the inbox's staged lines (IDs as there). The rows also cover the same claims wherever else they stood.

@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 260; pass: 260; fail: 0.
-- Lines that touch an existing chain line (compare them first): 59.
+- Staged lines: 262; pass: 262; fail: 0.
+- Lines that touch an existing chain line (compare them first): 60.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -69,6 +69,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | ED69 | `chain-inbox/2026-12-05-exam/README.md:79` | touches O9.11: compare before folding in |
 | ED71 | `chain-inbox/2026-12-05-exam/README.md:81` | touches D10.11: compare before folding in |
 | ED72 | `chain-inbox/2026-12-05-exam/README.md:82` | touches D5.13, D5.50: compare before folding in |
+| KD1 | `chain-inbox/2026-12-05-kit-caps/README.md:11` | touches D5.43: compare before folding in |
 
 ## Checks against the evidence (`chain verify`)
 
@@ -86,7 +87,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V6 | pass | D5.16, D5.3, STATE: The phone (CPU cap 1,996 / 1,958) | - | 26 lines at status 4; GPU caps [160, 222] |
 | V7 | pass | D18.44, C6.6, STATE: Ocarina (its row: the warm-up's end line) | - | prewarm: 3286 of 3476 in 4.7 s |
 | V8 | pass | D8.27, D14.15, C15.1, STATE: GTA V Enhanced (its row: 12_0, shader model 6.6), STATE: DXVK on this phone | - | as stated |
-| V10 | pass | C5.7, L5.9, S18.12, STATE: Open items (1: headroom 0.70, battery 35 °C) | - | 7 readings judged as stated |
+| V10 | pass | L5.9, S18.12, KD1, KC1, STATE: Open items (1: headroom 0.70, battery 35 °C) | C5.7, D5.43 | 8 readings judged as stated |
 | V11 | pass | C7.6, L7.11, D7.14, L7.19, STATE: Decisions (an interval over 1 s fails a floor verdict), STATE: Open items (5: `--minutes` still 10; a verdict needs 21 or more) | - | freeze in minute 2 fail, freeze in minute 1 strict, 21 minutes strict, 20 minutes void, the default void |
 | V12 | pass | GD8 | - | B's spread twice A's: 'B wins' |
 | V13 | pass | GD9 | - | cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra |
@@ -104,7 +105,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 
 Staged lines, by what the evidence says of them:
 - wrong as written (fold in the correction, not the line): RD43, RL1, RL2, RC4;
-- held: RD32, RL5, GD4, GD5, GD6, GD7, GD8, GD9, GD10, GD12, GL2, GL3, GL4, GL5, GL6, GO3;
+- held: RD32, RL5, GD4, GD5, GD6, GD7, GD8, GD9, GD10, GD12, GL2, GL3, GL4, GL5, GL6, GO3, KD1, KC1;
 - unproven while their check fails or cannot run: GD1, GD2, GL1, MD3.
 
 ## Local clock times (allowed alone; never beside a public CI time)
@@ -115,7 +116,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 8 | 125 | 21 |
+| research | 8 | 126 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -142,5 +143,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-grading | 2 | 1 | 0 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-exam | 2 | 0 | 0 |
+| chain-inbox/2026-12-05-kit-caps | 1 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1549 | 898 | 220 |
+| all | 1550 | 900 | 220 |
