@@ -10,13 +10,32 @@ Written in a hurry when the session ran out of room. Read `chain-inbox/FOLDING.m
 - Tests: recall R7 and R26, the search test (RL9 is now L5.35) and the audit-section test were updated; a new test for `_standing` was added.
 - STATE.md, STATE.open-items.md and STATE.fixes.md now cite chain IDs, with no inbox IDs left. Link 9's prediction prose is updated, the README corrections log points at chain IDs, and STALE-FIXED has eight new rows.
 
-## Not verified before the commit (do first)
-1. `for c in "index --write" prep "inbox --write" "plan --write"; do python3 kit/f7.py chain $c; done`, then `chain inbox --check`, `chain check` and `chain verify`.
-2. `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`. The count is now 362 tests (57 check the chain): update "361 tests pass (56 check the chain)" in `research/STATE.fixes.md`, which check V30 compares. Fix any failure, then commit.
+## Checked after the phase-1 commit (5 Dec, the handoff's second commit)
+- Run: regeneration (`index --write`, `prep`, `inbox --write`, `plan --write`), `chain inbox --check` (269 slice files in form), `chain check` (the chain holds) and `chain verify` (20 pass, 0 fail, 3 skipped: they need the network).
+- The whole suite: **362 tests, OK**. STATE.fixes.md now says 362 (57 check the chain), as check V30 wants.
+- The chain after phase 1: 1,736 data, 578 logic, 208 conclusion, 148 setting, 118 build, 214 open item and 168 map lines.
+- 281 staged lines sit in `chain-inbox/HELD.tsv`.
 
 ## Phase 2: decisions in `decisions/`, decided but not written
-- **Ready (dry run clean when made):** p2-12, p2-18, p2-21, p2-22, p2-23, p2-29.
-- **Needs a redo:** p2-11 held about 45 lines only because they belong to another link, which the brief forbids. Its re-decide was killed mid-run.
+- **Ready.** Each was dry-run again on the chain after phase 1, with 0 problems each. The counts: folded / already in the chain / held back / edits.
+
+  | List | Folded | Already in | Held back | Edits |
+  |---|---|---|---|---|
+  | p2-12 | 110 | 37 | 14 | 4 |
+  | p2-18 | 66 | 39 | 33 | 0 |
+  | p2-21 | 77 | 50 | 33 | 0 |
+  | p2-22 | 46 | 26 | 88 | 0 |
+  | p2-23 | 45 | 23 | 97 | 6 |
+  | p2-29 | 50 | 14 | 103 | 0 |
+
+  - p2-12's four lines that waited on FKD16, FKD18 and FKL8 are free now.
+  - Write them together only after an `integrate.py` run on all six: the twins below cross lists.
+  - A held-back line is the list's own hold, or a line resting on another list's line that is not written yet.
+- **Needs a redo: p2-11** (138 lines). The file here is its first round, unchanged by the killed redo: 31 fold, 43 held, 64 hold. Its dry run today: 30 folded, 27 already in the chain, 81 held back, 0 problems.
+  - About 45 of the holds are only "belongs to another link" (links 1, 2, 3, 4, 6, 13, 16, 18), which the brief forbids. Re-decide them into their links.
+  - KTD12 is checked and ready for link 6.
+  - KCO1 is answered at the desk: stage or fold it as a [doc] line beside KCD22.
+  - QKL1 waits on QYD23 (p2-31).
 - **Killed before finishing (no usable file, or a partial one):** p2-24 (link 14) and p2-26 (links 16–17).
 - **Never launched:** p2-01 to p2-10, p2-25, p2-27, p2-28, p2-30 and p2-31. Their staged-ID lists are in `lists/`; p2-01 holds the pool and link 0.
 - **How to write them:**
@@ -51,11 +70,11 @@ Written in a hurry when the session ran out of room. Read `chain-inbox/FOLDING.m
 
 ### Phase 1, follow-ups not yet done
 - The STATE notes in `notes/p1-*.md`, section 1, are mostly applied. Still missing:
-  - STATE.fixes.md's Kit paragraph: name the new kit facts (`heat log`'s cap causes D5.116, patch 0016 battery on the pace line D18.61, `f7 maps log`/`maps limit` D20.75, the kit's log times carry the local UTC offset D7.44, a privacy point for bundles);
+  - STATE.fixes.md's Kit paragraph: name the new kit facts (`heat log`'s cap causes D5.116, patch 0016 battery on the pace line D18.62, `f7 maps log`/`maps limit` D20.75, the kit's log times carry the local UTC offset D7.44, a privacy point for bundles);
   - the Build 5 paragraph's IDs;
   - the DXVK 2.7.x refusal on the System driver in STATE's "DXVK on this phone" (L14.25, O14.11);
   - the memory-map facts (D10.118, D18.85, D18.86);
-  - upstream facts (GameNative takes no GitHub issues D16.55, #2246 closed D16.56, master 41de9fd D16.57, Banana Native android branch D18.95, the new key may keep the package name D18.98) in STATE open items 4 and 9;
+  - upstream facts (GameNative takes no GitHub issues D16.55, #2246 closed D16.56, master 41de9fd D16.57, no Banana Native release after v0.3.54 D18.95, the new key may keep the package name D18.98) in STATE open items 4 and 9;
   - Gemini's profiling and power facts (C10.14 no `developerdriver.enable`, C20.2 the kit's power column, D20.14 the power formula).
 - The 36 lines held back in phase 1 (`write-p1.txt`, "held back") stay staged with their reasons in `chain-inbox/HELD.tsv`. RD43 was held only because "—" labels were refused then; the tool now accepts them, so re-decide it.
 - `decisions.bak-p1` (the pre-merge copy) is not kept; the merged files in `decisions/` are what was written.
@@ -77,7 +96,7 @@ Written in a hurry when the session ran out of room. Read `chain-inbox/FOLDING.m
 
 ### The session's task list as it stood
 - 1–13: done (audit, merges, fold tool).
-- 14: phase 1. Written; checks not run (see "Not verified" above).
+- 14: phase 1. Written and checked (see "Checked after the phase-1 commit").
 - 15: phase 2. Above.
 - 16: synthesis: the C lines that moved, the spine rows in `chain/README.md`, STATE and its topic pages, STALE-FIXED rows, the exam for changed disciplines (`chain/exam/`), regenerate, test, commit, push and report.
 
