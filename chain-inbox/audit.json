@@ -125812,6 +125812,183 @@
    ]
   },
   {
+   "id": "BWD1",
+   "kind": "D",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L15.13, O12.1, O12.3, S15.5: compare before folding in"
+   ],
+   "text": "Probe version 2 runs `WaveActiveSum`, `WavePrefixSum`, `WaveActiveBallot` (four words, lanes 0–127) and `WaveReadLaneAt` with the whole wave and in a branch two lanes in three take; 64 groups of 256 threads, three dispatches an arm, 49,152 thread records; arms: shader model 6.0 with no wave size (the driver's choice), `WaveSize(64)` and `WaveSize(128)` on 6.6. Every value is recomputed on the CPU; waves not packed as lanes 0..n-1 are counted apart",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[The probe's README](../../kit/wine/tools/d3d12probe/README.md), \"The wave check\"; `wavecheck.hlsl`, `f7d3d12probe.c`",
+   "belongs_to": "Link 12 (O12.1, O12.3), link 15 (S15.5, L15.13): the first test of wave results on this phone that needs no game",
+   "links": [
+    12,
+    15
+   ],
+   "touches": [
+    "L15.13",
+    "O12.1",
+    "O12.3",
+    "S15.5"
+   ],
+   "from": ""
+  },
+  {
+   "id": "BWD2",
+   "kind": "D",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D11.10, D11.49, L5.26: compare before folding in"
+   ],
+   "text": "Banana Native F7 patch 0016 (always on, logging only) ends every five-second pace line with `battery N % <status>, <plug>, current_now <raw>, <mV> mV, <°C> C`, from the launcher every 2 s while the game is on screen, overlay or not; `(N s old)` when stale",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "`banana/patches/0016-…`; [banana/README.md](../../banana/README.md), the 0016 row",
+   "belongs_to": "Links 5 and 11 (D11.10, D11.49, L5.26), 18",
+   "links": [
+    5,
+    11
+   ],
+   "touches": [
+    "D11.10",
+    "D11.49",
+    "L5.26"
+   ],
+   "from": ""
+  },
+  {
+   "id": "BWD3",
+   "kind": "D",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.37: compare before folding in"
+   ],
+   "text": "`f7 heat log` (`heatlog.cap_causes`) sorts each fall of the GPU cap between two lines with fresh battery readings: heat (headroom up 0.02 or more, or the status up), current (headroom flat or falling, current magnitude above the session's 75th percentile or the battery at 15 % or less), both, charger (status or plug changed) or unclear; it guesses `current_now`'s unit by size, 20,000 and over µA, as `thermal.power_watts()` does",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "`kit/f7kit/heatlog.py`; `kit/tests/test_battery_cap_log.py`",
+   "belongs_to": "Link 5; link 7 (D7.37: the guess is not the unit check, which day-one read 8 still makes)",
+   "links": [
+    7
+   ],
+   "touches": [
+    "D7.37"
+   ],
+   "from": ""
+  },
+  {
+   "id": "BWL1",
+   "kind": "L",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The question of 128-wide waves moves ahead of Enhanced's first start: the driver probes already planned (V30, V30 with the switch, System) now say whether wave results are right on each. A fail on V30 that is gone with the switch and on System makes S15.5 a must for Enhanced; a pass shows only that these four operations are right, not every shader a game has, so O12.3 stays",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "Link 12 (O12.3, C12.5), link 15",
+   "links": [
+    12,
+    15
+   ],
+   "touches": [
+    "C12.5",
+    "D15.16",
+    "D15.17",
+    "O12.3",
+    "S15.5"
+   ],
+   "from": "D15.16, D15.17, S15.5, BWD1"
+  },
+  {
+   "id": "BWL2",
+   "kind": "L",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The pace line's GPU cap shows every limit at once (D11.10). With the battery beside it, a cut can be read against the current as well as the heat: cuts that come with a high current and a still headroom point at the battery current limits that the S25 trees tie to the GPU's cooling device (D11.49); cuts that come with a rising headroom fit L5.26's heat-manager reading. The current rises with the clock, so only what changes across each cut is read, not a correlation over the session",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "Link 5, link 11",
+   "links": [
+    5,
+    11
+   ],
+   "touches": [
+    "D11.10",
+    "D11.49",
+    "L5.26"
+   ],
+   "from": "D11.10, D11.49, L5.26, BWD2, BWD3"
+  },
+  {
+   "id": "BWO1",
+   "kind": "O",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether wave operations are right on V30 at its own wave width, at 64 and at 128, and on System",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    15
+   ],
+   "touches": [
+    "S15.5"
+   ],
+   "from": "the phone; heat does not void it"
+  },
+  {
+   "id": "BWO2",
+   "kind": "O",
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether the GPU cap's cuts on this phone follow the heat or the battery current",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5,
+    11
+   ],
+   "touches": [
+    "D11.49",
+    "L5.26"
+   ],
+   "from": "the build from the workflow; a cool start (run A can be it: 0016 changes no rendering)"
+  },
+  {
    "id": "PD1",
    "kind": "D",
    "folder": "pool",
@@ -128002,7 +128179,7 @@
  ],
  "queue": {
   "research": {
-   "ready": 3,
+   "ready": 4,
    "needs a label": 9,
    "nothing to fold in": 9
   },
@@ -128225,6 +128402,11 @@
    "ready": 0,
    "needs a label": 0,
    "nothing to fold in": 1
+  },
+  "chain-inbox/2026-12-05-wave-and-battery-tests": {
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 3
   },
   "chain-inbox/pool": {
    "ready": 0,
@@ -128521,9 +128703,9 @@
     "STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked)"
    ],
    "against": [],
-   "claim": "Banana Native F7 build 3 carried patches 0001–0014 and build 4 added 0015, Automatic settings; build 5 withdrew 0005 (kept in banana/withdrawn/) and picks upstream PR #710",
+   "claim": "Banana Native F7 build 3 carried patches 0001–0014 and build 4 added 0015, Automatic settings; build 5 withdrew 0005 (kept in banana/withdrawn/) and picks upstream PR #710; 0016 (5 Dec) puts the battery on the pace line",
    "evidence": "banana/patches/, banana/withdrawn/ and banana/picks.tsv",
-   "detail": "14 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015); withdrawn: 0005; PR #710 in picks.tsv: yes"
+   "detail": "15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes"
   },
   {
    "id": "V30",
@@ -128535,7 +128717,7 @@
    "against": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "331 tests, 52 in test_chain, test_search and test_verify; STATE.md says 331 and 52"
+   "detail": "341 tests, 52 in test_chain, test_search and test_verify; STATE.md says 341 and 52"
   },
   {
    "id": "V40",
@@ -128574,10 +128756,10 @@
    "status": "skip",
    "kind": "ref",
    "guards": [
-    "STATE: Banana Native F7 build 4 (the hand-over ref holds build 4's tree again)"
+    "STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5)"
    ],
    "against": [],
-   "claim": "refs/builds/banana-f7 holds build 4's tree again: rebuilt on 5 Dec from session branch claude/compiler-knowledge-grading-qjx2sm (da23822, whose push touched banana/), it applies patch 0005 (the GPU clock floor that follows the frame) and 0015 (Automatic settings) and does not pick upstream PR #710's clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
+   "claim": "refs/builds/banana-f7 holds build 4's tree plus patch 0016: rebuilt at 15:46 UTC on 5 Dec from session branch ccr-026eea70-n7k5zm (fc32452, whose push touched banana/), it applies patch 0005 (the GPU clock floor that follows the frame), 0015 (Automatic settings) and 0016 (the battery on the pace line) and does not pick upstream PR #710's clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
    "evidence": "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt",
    "detail": "needs the network (--refs)"
   }

@@ -537,17 +537,19 @@ def _v21(ctx: Ctx):
 @check("V22", ["C6.1", "C6.4", "STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015)",
                "STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked)"],
        "Banana Native F7 build 3 carried patches 0001–0014 and build 4 added 0015, Automatic settings; build 5 "
-       "withdrew 0005 (kept in banana/withdrawn/) and picks upstream PR #710",
+       "withdrew 0005 (kept in banana/withdrawn/) and picks upstream PR #710; 0016 (5 Dec) puts the battery on the "
+       "pace line",
        "banana/patches/, banana/withdrawn/ and banana/picks.tsv", "files")
 def _v22(ctx: Ctx):
     folder = ctx.root / "banana/patches"
     have = _numbers(folder)
     last = sorted(folder.glob("0015-*.patch"))
+    battery = sorted(folder.glob("0016-*.patch"))
     withdrawn = _numbers(ctx.root / "banana/withdrawn")
     pr710 = re.search(r"^024b2509d82e4341df886b0f02c477ebdc5e12e2\t.*\trefs/pull/710/head\b",
                       ctx.text("banana/picks.tsv"), re.M)
-    ok = (have == [n for n in range(1, 16) if n != 5] and withdrawn == [5] and bool(last)
-          and "automatic-settings" in last[0].name and bool(pr710))
+    ok = (have == [n for n in range(1, 17) if n != 5] and withdrawn == [5] and bool(last)
+          and "automatic-settings" in last[0].name and bool(battery) and "battery" in battery[0].name and bool(pr710))
     return ok, (f"{len(have)} patches in banana/patches/ ({', '.join(f'{n:04d}' for n in have)}); withdrawn: "
                 f"{', '.join(f'{n:04d}' for n in withdrawn) or 'none'}; PR #710 in picks.tsv: {'yes' if pr710 else 'no'}")
 
@@ -598,11 +600,11 @@ def _v41(ctx: Ctx):
     return not found, "; ".join(found) or "none, on either ref"
 
 
-@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 4's tree again)"],
-       "refs/builds/banana-f7 holds build 4's tree again: rebuilt on 5 Dec from session branch "
-       "claude/compiler-knowledge-grading-qjx2sm (da23822, whose push touched banana/), it applies patch 0005 (the "
-       "GPU clock floor that follows the frame) and 0015 (Automatic settings) and does not pick upstream PR #710's "
-       "clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
+@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5)"],
+       "refs/builds/banana-f7 holds build 4's tree plus patch 0016: rebuilt at 15:46 UTC on 5 Dec from session branch "
+       "ccr-026eea70-n7k5zm (fc32452, whose push touched banana/), it applies patch 0005 (the GPU clock floor that "
+       "follows the frame), 0015 (Automatic settings) and 0016 (the battery on the pace line) and does not pick "
+       "upstream PR #710's clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
        "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt", "ref",
        network=True)
 def _v42(ctx: Ctx):
@@ -614,9 +616,11 @@ def _v42(ctx: Ctx):
     pick = "pick 024b2509" in info
     floor_patch = "GPU clock floor follows the frame" in info
     auto = "automatic settings" in info.lower()
-    return (floor_patch and auto and not pick,
+    battery = "battery on the five-second pace line" in info
+    return (floor_patch and auto and battery and not pick,
             f"{sha[:7]}, '{subject[:70]}'; PR #710's pick {'there' if pick else 'missing'}; patch 0005 "
-            f"{'applied' if floor_patch else 'not applied'}; patch 0015 {'applied' if auto else 'not applied'}")
+            f"{'applied' if floor_patch else 'not applied'}; patch 0015 {'applied' if auto else 'not applied'}; "
+            f"patch 0016 {'applied' if battery else 'not applied'}")
 
 
 # ── running them ─────────────────────────────────────────────────────────────

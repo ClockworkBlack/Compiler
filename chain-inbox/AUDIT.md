@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 5406; pass: 5406; fail: 0.
-- Lines that touch an existing chain line (compare them first): 2462.
+- Staged lines: 5413; pass: 5413; fail: 0.
+- Lines that touch an existing chain line (compare them first): 2465.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -2473,6 +2473,9 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | CPD1 | `chain-inbox/2026-12-05-kit-caps/README.md:11` | touches D5.43: compare before folding in |
 | KD6 | `chain-inbox/2026-12-05-predictive-models/data.md:16` | touches L11.3: compare before folding in |
 | TD1 | `chain-inbox/2026-12-05-probe-tiles/README.md:11` | no link named; touches C15.1, C15.5, L14.18, O12.1: compare before folding in |
+| BWD1 | `chain-inbox/2026-12-05-wave-and-battery-tests/README.md:11` | touches L15.13, O12.1, O12.3, S15.5: compare before folding in |
+| BWD2 | `chain-inbox/2026-12-05-wave-and-battery-tests/README.md:12` | no link named; touches D11.10, D11.49, L5.26: compare before folding in |
+| BWD3 | `chain-inbox/2026-12-05-wave-and-battery-tests/README.md:13` | touches D7.37: compare before folding in |
 
 ## The judge's verdicts (AI, beside the checks above)
 
@@ -2637,11 +2640,11 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V17 | pass | C6.4, L5.11, D6.23, STATE: Banana Native F7 build 4 (0.85; Automatic settings off by default) | - | as stated |
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
-| V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 14 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015); withdrawn: 0005; PR #710 in picks.tsv: yes |
-| V30 | pass | STATE: Kit (the number of tests) | - | 331 tests, 52 in test_chain, test_search and test_verify; STATE.md says 331 and 52 |
+| V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
+| V30 | pass | STATE: Kit (the number of tests) | - | 341 tests, 52 in test_chain, test_search and test_verify; STATE.md says 341 and 52 |
 | V40 | skip | GRD1, GRL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | D16.38, B16.3 | needs the network (--refs) |
 | V41 | skip | GRD2, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
-| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4's tree again) | - | needs the network (--refs) |
+| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5) | - | needs the network (--refs) |
 
 Staged lines, by what the evidence says of them:
 - wrong as written (fold in the correction, not the line): RD43, RL1, RL2, RC4;
@@ -2656,7 +2659,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 3 | 9 | 9 |
+| research | 4 | 9 | 9 |
 | kit/wine | 0 | 0 | 0 |
 | kit/gamenative | 0 | 0 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -2701,5 +2704,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-05-kit-caps | 0 | 0 | 2 |
 | chain-inbox/2026-12-05-predictive-models | 0 | 0 | 13 |
 | chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 1 |
+| chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 3 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 12 | 20 | 356 |
+| all | 13 | 20 | 359 |

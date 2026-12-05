@@ -872,7 +872,14 @@ Sources: [Horizon check], "What the Fold 7 can use" item 2; [Custom check] state
 | still "lanes 64-128" | the variable does not reach V30 through GameNative; only a build of current Mesa (Banners-Turnip, R3) gives 64 **[inferred]** |
 | the probe closes at once | check the spelling, then remove the line |
 
-Whether V30's shader compiler follows the switch too was not checked; the probe shows only what Vulkan reports.
+Whether V30's shader compiler follows the switch too was not checked; the probe shows only what Vulkan reports. *Added 5 Dec 2026:* from version 2 the probe answers that itself. Its **wave check** ([the probe's README](../../kit/wine/tools/d3d12probe/README.md), "The wave check") runs a compute shader with `WaveActiveSum`, `WavePrefixSum`, `WaveActiveBallot` and `WaveReadLaneAt`, with the whole wave and in a branch two lanes in three take, checks every thread's results on the CPU and records the wave width each one actually ran at. It does this three times: once as the driver picks the width, as for a game, then at `WaveSize(64)` and at `WaveSize(128)`. It needs no step of its own: tests 7 and 8 and the driver probes of `kit/wine/ENHANCED.md` step 2, item 5, read it from the same runs (V30, V30 with the switch, System).
+
+| Wave check, driver's choice | Means |
+|---|---|
+| "all right, 64-lane waves" on V30 with the switch | the switch reaches the compiler too, and wave operations are right at 64 lanes |
+| "all right, 128-lane waves" on V30 | Banners' failures do not show in these four operations through VKD3D-Proton on this phone; it does not clear every wave operation a game uses **[inferred]** |
+| "N of 49152 threads WRONG" on V30, and "all right" with the switch or on System | the 128-wide setting gives wrong wave results on this phone too: keep the switch for Enhanced (S15.5), and that is a first [F7] reading of what Banners measured on an AYANEO Pocket FIT Elite |
+| wrong on every driver | look at the probe first (its first wrong value is in the report), not the drivers |
 
 **Test 9. Turnip outside GameNative: the property route and the device name** (10 minutes). Use an app that loads Turnip without setting `TU_DEBUG`: Dolphin, with a Turnip from current Mesa (R3 or faux123 v1.2.10) under **GPU Driver** and a game on Vulkan, or Banana Native after run A and the flicker A/B. Force-stop the app, then:
 

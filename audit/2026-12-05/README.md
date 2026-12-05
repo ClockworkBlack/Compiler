@@ -25,7 +25,7 @@ The other branches were only read, never changed.
   - on a host-DCVS kernel it turns the GPU clock floor off by default, and Keep GPU clock up turns it back on.
 
   The Fold 7's logs show such a kernel ("host DCVS: highest clock only").
-  - **But** `refs/builds/banana-f7` still holds build 4 (`5b589ae`, with patch 0005, without #710). This merge is pushed with `[skip ci]`, so it rebuilds nothing.
+  - **But** `refs/builds/banana-f7` holds no build 5: at this merge it held build 4 (`5b589ae`, with patch 0005, without #710), and since 15:46 UTC it holds `6be19c7`, build 4 plus patch 0016, built from the ninth branch's `fc32452`. These merges are pushed with `[skip ci]`, so they rebuild nothing.
 - **Fact-check of the branches' new content:** at primary sources, by reviewers per discipline, each finding read again before any change. Results: "The fact-check" below.
 
 ## What the merge had to settle

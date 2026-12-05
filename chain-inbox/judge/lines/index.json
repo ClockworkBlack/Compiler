@@ -179,6 +179,14 @@
    }
   },
   {
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "file": "chain-inbox/judge/lines/2026-12-05-wave-and-battery-tests.json",
+   "lines": 3,
+   "status": {
+    "not graded": 3
+   }
+  },
+  {
    "folder": "pool",
    "file": "chain-inbox/judge/lines/pool.json",
    "lines": 46,

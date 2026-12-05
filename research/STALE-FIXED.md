@@ -2,6 +2,14 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line
+
+| File | Said | Now |
+|---|---|---|
+| `chain/12-turnip-and-driver-loading.md` (O12.3, "We expect") | The evidence is compute tests on an unnamed A830 [report] | On an AYANEO Pocket FIT Elite [8E], as D12.22 has said since the morning's fix |
+| `research/STATE.md` (Kit) | "331 tests pass (52 check the chain)" (merged tree; "183 … (23 …)" on the branch) | 341 pass, 10 of them new for the battery field and the cap sort of `f7 heat log` |
+| `research/STATE.md` (Banana Native F7 build 4); `kit/f7kit/verify.py` (V42); `audit/2026-12-05/README.md` | `refs/builds/banana-f7` holds build 4 (`5b589ae`, rebuilt 05:51 UTC from `da23822`) | The branch's push of `fc32452` (15:43 UTC) rebuilt it: since 15:46 UTC it holds `6be19c7`, build 4 plus patch 0016 (0005 applied, PR #710 not picked), still not build 5. V42 now also checks for 0016 |
+
 ## Stale statements fixed on 5 December 2026: the merge of the session branches
 
 Eight session branches were merged on `ccr-ecf8ad58-30ngeg` and the merged tree audited ([audit/2026-12-05](../audit/2026-12-05/README.md)). Figures were recounted from `chain-inbox/2026-12-04-fold7-runs/timeline.tsv`, which both of the branches' generators write the same.

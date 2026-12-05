@@ -89,6 +89,9 @@ OWN_SWAP_HIGH_MIB = 1024     # this much of the game's own memory in compressed 
 COMPILE_WARN_S = 30          # logged compile time from which the compiles count as heat
 PREWARM_CPU_SHARE = 20       # per cent of the app's CPU time in the compile thread from which they count as heat
 SLOW_COMPILE_LOG_LIMIT = 200  # the runner logs only the first 200 slow graphics and 200 slow compute pipelines of a run
+BATTERY_STALE_S = 10        # a battery reading older than this on a pace line is not used (patch 0016 marks it "N s old")
+HEAT_RISE = 0.02             # a headroom rise this large across a GPU cap cut counts as heat (it is printed to 0.01)
+LOW_BATTERY_PCT = 15         # at or below this level a cut may be the battery's own limit [inferred]
 RATE_MIN_S = 120             # a headroom rate is fitted only over this many seconds of windows or more
 RATE_MIN_CHANGE = 0.03       # and only when the headroom moved this far (it is printed to 0.01)
 RATE_FLAT = 0.005            # a minute: a slower change is not called warming or cooling
@@ -113,6 +116,10 @@ _HEADROOM = r"(-?\d+\.\d\d(?!\d)|-?nan|NaN)"
 _OVERLAY = re.compile(r"\[overlay\] throttle (\w+): thermal status (-?\d+), headroom " + _HEADROOM
                       + r"(?:, CPU caps \(MHz\) ([\d/ ]+))?"
                       + r"(?:; battery (?:(-?\d+) C|\?), (-?\d+) %, (charging or plugged in|on battery))?")
+# Banana Native F7 patch 0016: the pace line ends "; battery 78 % discharging, unplugged, current_now -523000, 3870 mV,
+# 31.4 C", with " (12 s old)" when the launcher's reading is stale; current_now is raw (sign and unit unverified, chain D7.37)
+_BATTERY = re.compile(r"; battery (-?\d+) % ([a-z ]+?|status -?\d+), (unplugged|AC|USB|wireless|dock|plugged -?\d+), "
+                      r"current_now (-?\d+|unknown), (-?\d+|unknown) mV, (-?\d+(?:\.\d+)?|unknown) C(?: \((\d+) s old\))?")
 _LONGFRAME = re.compile(r"\[longframe\] frame (\d+) \((\d+(?:\.\d+)?) s\) whole frame (\d+(?:\.\d+)?) ms")
 # Every slow-compile form: "took N ms (prewarm) (pipeline cache miss", "took N ms (pipeline cache miss" (made while
 # drawing), "took N ms in the background (asynchronous) ...", "compute pipeline <key> took N ms (prewarm)". The
@@ -158,6 +165,77 @@ def _cap_fps(rest: str) -> Optional[float]:
         if interval > 0:
             return round(60.0 / interval, 1)
     return None
+
+
+def _battery(rest: str) -> Optional[Dict]:
+    m = _BATTERY.search(rest)
+    if not m:
+        return None
+    num = lambda v: None if v == "unknown" else int(v)
+    return {"level": int(m.group(1)), "status": m.group(2), "plugged": m.group(3), "current_now": num(m.group(4)),
+            "voltage_mv": num(m.group(5)), "temp_c": None if m.group(6) == "unknown" else float(m.group(6)),
+            "age_s": int(m.group(7)) if m.group(7) else 0}
+
+
+def _quantile(vals: List[float], q: float) -> float:
+    """The nearest-rank quantile (q between 0 and 1) of a non-empty list."""
+    v = sorted(vals)
+    return v[min(len(v) - 1, max(0, int(-(-q * len(v) // 1)) - 1))]
+
+
+def cap_causes(pace: List[Dict]) -> Optional[Dict]:
+    """Each fall of the GPU cap between two pace lines that both carry the battery (patch 0016), sorted by what moved
+    with it. The current rises with the clock, so the two are never read as a correlation over the session; each cut
+    is judged by what changed across it:
+
+    - heat: the headroom rose by HEAT_RISE or more, or the thermal status rose;
+    - current: the headroom held or fell, with the battery current (its magnitude, so sign and unit do not matter)
+      above the session's 75th percentile, or the battery at LOW_BATTERY_PCT or less;
+    - both: heat and such a current or a low battery at once;
+    - charger: the battery's status or plug changed across the cut (charging heats the battery and can change limits);
+    - unclear: none of these.
+    """
+    rows = [r for r in pace if r["battery"] and r["battery"]["age_s"] <= BATTERY_STALE_S
+            and r["gpu_mhz"] and r["gpu_mhz"][1]]
+    if len(rows) < 2:
+        return None
+    mags = [abs(r["battery"]["current_now"]) for r in rows if r["battery"]["current_now"] is not None]
+    q75 = _quantile(mags, 0.75) if len(mags) >= 4 else None
+    drops, rises = [], 0
+    for prev, cur in zip(rows, rows[1:]):
+        if cur["gpu_mhz"][1] > prev["gpu_mhz"][1]:
+            rises += 1
+        if cur["gpu_mhz"][1] >= prev["gpu_mhz"][1]:
+            continue
+        pb, cb = prev["battery"], cur["battery"]
+        dh = (cur["headroom"] - prev["headroom"]) if cur["headroom"] is not None and prev["headroom"] is not None else None
+        status_up = prev["thermal"] >= 0 and cur["thermal"] > prev["thermal"]
+        amps = [abs(b["current_now"]) for b in (pb, cb) if b["current_now"] is not None]
+        high = q75 is not None and bool(amps) and max(amps) > q75
+        low = cb["level"] <= LOW_BATTERY_PCT
+        heat = status_up or (dh is not None and dh >= HEAT_RISE)
+        if (pb["status"], pb["plugged"]) != (cb["status"], cb["plugged"]):
+            kind = "charger"
+        elif heat and (high or low):
+            kind = "both"
+        elif heat:
+            kind = "heat"
+        elif (high or low) and (dh is None or dh < HEAT_RISE):
+            kind = "current"
+        else:
+            kind = "unclear"
+        drops.append({"line": cur["line"], "at_s": cur["at_s"], "from_mhz": prev["gpu_mhz"][1], "to_mhz": cur["gpu_mhz"][1],
+                      "kind": kind, "headroom_change": None if dh is None else round(dh, 2), "status_rose": status_up,
+                      "current_now": cb["current_now"], "level": cb["level"]})
+    med = _median([float(m) for m in mags]) if mags else None
+    neg = sum(1 for r in rows if (r["battery"]["current_now"] or 0) < 0)
+    return {"rows": len(rows), "drops": drops, "rises": rises, "current_q75": q75, "current_median_abs": med,
+            "negative_share": round(neg / len(rows), 2),
+            # a phone at play draws about 0.3 to 3 A: hundreds of thousands are microamperes, hundreds to thousands
+            # milliamperes [inferred]; the unit is not checked on the Fold 7 (chain D7.37)
+            "unit_guess": None if not med else "µA" if med >= 20000 else "mA" if med >= 20 else None,
+            "levels": [rows[0]["battery"]["level"], rows[-1]["battery"]["level"]],
+            "chargers": sorted({f"{r['battery']['status']}, {r['battery']['plugged']}" for r in rows})}
 
 
 def pass_mark(target: float) -> float:
@@ -217,6 +295,7 @@ def parse(text: str) -> Dict:
                 # runs on its own thread: encoder_core_ms, of which passes_ms went to render passes.
                 "slot_wait_ms": None, "drain_ms": None, "replay_core_ms": None, "encoder_core_ms": None,
                 "passes_ms": None, "passes": None,
+                "battery": _battery(rest),                                       # None: no battery field (before patch 0016)
             }
             out["pace"].append(row)
             continue
@@ -847,6 +926,27 @@ def analyze(parsed: Dict) -> Dict:
         add(("warn", f"{lead}: " + " and ".join(parts) + f".{grew} Compressing memory is CPU work too: restart the "
                      "phone or close other apps before a session."))
 
+    causes = cap_causes(pace)
+    if causes:
+        rep["cap_causes"] = causes
+        n = Counter(d["kind"] for d in causes["drops"])
+        unit = (f"; current_now median {causes['current_median_abs']:.0f} (magnitude), negative in "
+                f"{100 * causes['negative_share']:.0f} % of lines"
+                + (f", most likely {causes['unit_guess']} [inferred]" if causes["unit_guess"] else "")
+                if causes["current_median_abs"] is not None else "; no current_now on this phone")
+        if causes["drops"]:
+            parts = [f"{n[k]} {label}" for k, label in (("heat", "with the heat (headroom or status rose)"),
+                     ("current", "with the current (headroom flat or falling, current above the session's 75th percentile or a low battery)"),
+                     ("both", "with both"), ("charger", "at a charger change"), ("unclear", "unclear")) if n[k]]
+            add(("note", f"GPU cap against the battery (patch 0016, {_windows(causes['rows'])}): "
+                         f"{len(causes['drops'])} cut{'' if len(causes['drops']) == 1 else 's'}: " + "; ".join(parts)
+                         + f". First at line {causes['drops'][0]['line']}"
+                         + (f" ({causes['drops'][0]['at_s']:.0f} s)" if causes['drops'][0]['at_s'] is not None else "")
+                         + f"{unit}."))
+        else:
+            add(("note", f"GPU cap against the battery (patch 0016, {_windows(causes['rows'])}): the cap never fell "
+                         f"while the battery was logged{unit}."))
+
     found = [k for k, _ in rep["findings"]]
     if src is None and "fail" not in found and "warn" not in found:
         rep["verdict"] = "no-data"
@@ -903,6 +1003,9 @@ def format_report(rep: Dict, name: str = "") -> str:
         out.append(f"  Lowest CPU cluster cap: {_span(rep['cpu_cap_mhz']['min'], rep['cpu_cap_mhz']['max'])}")
     if rep.get("gpu_cap_mhz"):
         out.append(f"  GPU cap: {_span(rep['gpu_cap_mhz']['min'], rep['gpu_cap_mhz']['max'])}")
+    if rep.get("cap_causes"):
+        c = rep["cap_causes"]
+        out.append(f"  Battery: {c['levels'][0]} % to {c['levels'][1]} %; " + "; ".join(c["chargers"]))
     fps = rep.get("fps") or {}
     parts = [f"{label} {fps[key + '_median']:.1f} fps ({fps[key + '_windows']} window{'' if fps[key + '_windows'] == 1 else 's'})"
              for key, label in (("menu", "menus and movies"), ("light", "light scenes"), ("heavy", "open scenes"))
