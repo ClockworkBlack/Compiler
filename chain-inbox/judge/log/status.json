@@ -1,8 +1,8 @@
 {
  "written_by": "kit/judge/run.py",
- "at": "2026-12-05T04:13:26Z",
- "run": "47474867384",
- "result": "Every AI job of run 47474867384 stayed within its projection. A workflow step failed: the judge.",
+ "at": "2026-12-05T04:14:51Z",
+ "run": "47474962637",
+ "result": "Every AI job of run 47474962637 stayed within its projection. A workflow step failed: the judge.",
  "jobs": {
   "golden:b5": {
    "title": "the golden set under variant b5",
@@ -35,10 +35,10 @@
   "golden:b15": {
    "title": "the golden set under variant b15",
    "state": "done",
-   "run": "47474867384",
-   "mode": "measure",
-   "started": "2026-12-05T04:01:54Z",
-   "ended": "2026-12-05T04:13:18Z",
+   "run": "47474962637",
+   "mode": "golden",
+   "started": "2026-12-05T04:13:55Z",
+   "ended": "2026-12-05T04:14:46Z",
    "progress": {
     "done": 168,
     "total": 168,
@@ -46,19 +46,19 @@
    },
    "projected": {
     "calls": 27,
-    "credits": 11.1753,
-    "tokens": 320591
+    "credits": 11.3904,
+    "tokens": 320787
    },
    "used": {
     "calls": 24,
-    "credits": 9.0675,
-    "tokens": 218605,
-    "priced": 7.6412
+    "credits": 0.0,
+    "tokens": 186904,
+    "priced": 7.7883
    },
-   "errors": 0,
+   "errors": 24,
    "costly_requests": 0,
-   "note": "the gate passed",
-   "basis": "24 planned requests priced at 0.096 credits a request plus 0.0071 a thousand prompt characters (fitted on the last 300 billed requests); 3 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (384 a line), plus the same margin"
+   "note": "the gate failed",
+   "basis": "24 planned requests priced at 0.084 credits a request plus 0.0077 a thousand prompt characters (no billed requests yet with the model gpt-6-luna: fitted on the last 300 billed requests, then re-fitted from the first 5 requests of its first job); 3 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (386 a line), plus the same margin"
   }
  },
  "holds": {},
@@ -119,6 +119,20 @@
      "stopped": ""
     }
    }
+  },
+  {
+   "run": "47474962637",
+   "at": "2026-12-05T04:14:46Z",
+   "parts": {
+    "golden": {
+     "credits": 0.0,
+     "calls": 24,
+     "jobs": 1,
+     "set_aside": [],
+     "held": [],
+     "stopped": ""
+    }
+   }
   }
  ],
  "steps": {
@@ -153,11 +167,19 @@
    "judge": "failure",
    "audit": "success",
    "alerts": "success"
+  },
+  "47474962637": {
+   "tests": "success",
+   "holds": "success",
+   "stage": "skipped",
+   "judge": "failure",
+   "audit": "success",
+   "alerts": "success"
   }
  },
  "today": {
   "date": "2026-12-05",
-  "calls": 184,
+  "calls": 208,
   "credits": 40.1221
  }
 }

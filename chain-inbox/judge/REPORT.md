@@ -4,9 +4,9 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-05** (measure): the gate **failed**. Test split, agreement: label 91 %, one fact 100 %, faithful 99 %, chain 95 %. Passes that were right: label 93 % (4 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 100 % (0 wrong).
+- **Last run 2026-12-05** (golden): the gate **failed**. Test split, agreement: label 26 %, one fact 3 %, faithful 12 %, chain 12 %. Passes that were right: label - (0 wrong), one fact - (0 wrong), faithful - (0 wrong), chain - (0 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 93 calls, 21.3464 AI credits as the service reported them, about 512,994 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
+- Cost of the run: 24 calls, 0.0 AI credits as the service reported them, about 186,904 tokens (estimated from the characters; the service reports none); models used: -.
 - Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
@@ -152,13 +152,7 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-05 03:05 | b15 (batch 15) | fail | 97 % · 100 % · 98 % · 89 % | 100 % · 100 % · 100 % · 100 % | 94 % · 100 % · 99 % · 97 % | 94 % · 100 % · 93 % | 0.0505 | 23 | 7.9217 |
 | 2026-12-05 03:44 | b5 (batch 5) | fail | 91 % · 100 % · 99 % · 95 % | 93 % · 100 % · 100 % · 100 % | 91 % · 99 % · 100 % · 99 % | 84 % · 94 % · 94 % | 0.0731 | 69 | 12.2789 |
 | 2026-12-05 03:44 | b15 (batch 15) | pass | 98 % · 99 % · 100 % · 93 % | 100 % · 100 % · 100 % · 100 % | 92 % · 100 % · 99 % · 95 % | 92 % · 100 % · 88 % | 0.054 | 24 | 9.0675 |
-
-## Variants measured
-
-| Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
-|---|---|---|---|---|---|---|---|
-| b5 (batch 5) | fail | - | - | 69 | 1 | 17.55 | 12.2789 |
-| b15 (batch 15) | pass | - | - | 24 | 1 | 11.4 | 9.0675 |
+| 2026-12-05 04:13 | b15 (batch 15) | fail | 26 % · 3 % · 12 % · 12 % | - · - · - · - | 17 % · 1 % · 7 % · 8 % | 100 % · 100 % · 100 % | 0.0 | 24 | 0.0 |
 
 ## Golden items the last run missed
 
@@ -166,29 +160,46 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| B06 | test | label | fail | pass | The line restates an unchecked lead described in the named documentation. |
-| B14 | train | one fact | fail | cannot tell | split: first pass, second fail (The bare 8.0 figure lacks a unit.) |
-| B17 | train | label | pass | cannot tell | The logs are identified as from a Fold 7, but the excerpt does not say whose device they came from. |
-| B21 | train | label | pass | cannot tell | The excerpt names the chip’s submitted-data entry but does not identify the device that supplied it. |
-| B31 | test | chain | fail | cannot tell | script: the line says 'only by' and D14.15 on the same subject reads as settled |
-| U02 | test | label | cannot tell | fail | The excerpt discusses free RAM on a Fold 7 session and explicitly references 16 GB Fold 7 hardware. |
-| U04 | train | label | cannot tell | fail | The excerpt explicitly ties the measured gain to a Fold 7, so the [8E] origin is contradicted. |
-| B38 | test | label | fail | cannot tell | The excerpt attributes the tests to Banners-Turnip on an Adreno 830 but does not identify whose device ran them. |
-| B38 | test | chain | pass | cannot tell | split: first pass, second cannot tell (D12.22 gives the same result for an unnamed Adreno 830, not the owner's specific device.) |
-| B49 | test | chain | pass | cannot tell | A candidate discusses 128 lanes on Adreno 830, but not Mesa's turn-off state. |
-| B51 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt reports 14.1 W for the Galaxy S25, not the line’s 11.4 W figure.) |
-| B61 | test | chain | fail | cannot tell | split: first pass, second fail (D13.49 records later commits changing the sync state.) |
-| U17 | test | label | cannot tell | pass | The excerpt is a table in the named README document. |
-| U33 | test | faithful | cannot tell | fail | The excerpt gives API 36 from August 2026, not API 35-or-newer from February 2027. |
-| U44 | train | label | cannot tell | pass | The excerpt is a documentation table listing the One UI 9 kernel version. |
-| B65 | train | label | fail | cannot tell | split: first pass, second fail (The excerpt attributes the figure to a Samfrew report, not a document read directly.) |
-| U47 | test | label | cannot tell | pass | The excerpt presents the GPU timing in a named performance table. |
-| U48 | test | label | cannot tell | pass | The documented Fold 7 specification gives the battery capacity. |
-| B69 | train | label | fail | cannot tell | script: [F7-other] and neither the line nor its label says whose Fold 7 |
-| B69 | train | chain | cannot tell | pass | Candidate D11.40 repeats this exact Fold 7 result. |
-| B70 | train | label | fail | cannot tell | The excerpt gives the reading but does not identify whose Fold 7 it came from. |
-| B73 | test | label | fail | cannot tell | The log excerpt gives the driver version but does not identify whose Fold 7 produced it. |
-| B73 | test | chain | pass | cannot tell | The candidate agrees for the owner's Fold 7, while the line's label specifies another owner's unit. |
+| G01 | train | label | pass | cannot tell | not graded: query |
+| G01 | train | one fact | pass | cannot tell | not graded: query |
+| G01 | train | faithful | pass | cannot tell | not graded: query |
+| G01 | train | chain | pass | cannot tell | not graded: query |
+| G02 | train | label | pass | cannot tell | not graded: query |
+| G02 | train | one fact | pass | cannot tell | not graded: query |
+| G02 | train | faithful | pass | cannot tell | not graded: query |
+| G02 | train | chain | pass | cannot tell | not graded: query |
+| G03 | test | label | pass | cannot tell | not graded: query |
+| G03 | test | one fact | pass | cannot tell | not graded: query |
+| G03 | test | faithful | pass | cannot tell | not graded: query |
+| G03 | test | chain | pass | cannot tell | not graded: query |
+| G04 | train | label | pass | cannot tell | not graded: query |
+| G04 | train | one fact | pass | cannot tell | not graded: query |
+| G04 | train | faithful | pass | cannot tell | not graded: query |
+| G04 | train | chain | pass | cannot tell | not graded: query |
+| G05 | train | label | pass | cannot tell | not graded: query |
+| G05 | train | one fact | pass | cannot tell | not graded: query |
+| G05 | train | faithful | pass | cannot tell | not graded: query |
+| G05 | train | chain | pass | cannot tell | not graded: query |
+| G06 | train | label | pass | cannot tell | not graded: query |
+| G06 | train | one fact | pass | cannot tell | not graded: query |
+| G06 | train | faithful | pass | cannot tell | not graded: query |
+| G06 | train | chain | pass | cannot tell | not graded: query |
+| G07 | train | label | pass | cannot tell | not graded: query |
+| G07 | train | one fact | pass | cannot tell | not graded: query |
+| G07 | train | faithful | pass | cannot tell | not graded: query |
+| G07 | train | chain | pass | cannot tell | not graded: query |
+| G08 | train | label | pass | cannot tell | not graded: query |
+| G08 | train | one fact | pass | cannot tell | not graded: query |
+| G08 | train | faithful | pass | cannot tell | not graded: query |
+| G08 | train | chain | pass | cannot tell | not graded: query |
+| G09 | test | label | pass | cannot tell | not graded: query |
+| G09 | test | one fact | pass | cannot tell | not graded: query |
+| G09 | test | faithful | pass | cannot tell | not graded: query |
+| G09 | test | chain | pass | cannot tell | not graded: query |
+| G10 | train | label | pass | cannot tell | not graded: query |
+| G10 | train | one fact | pass | cannot tell | not graded: query |
+| G10 | train | faithful | pass | cannot tell | not graded: query |
+| G10 | train | chain | pass | cannot tell | not graded: query |
 
 ## The files
 
