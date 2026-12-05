@@ -4,6 +4,7 @@ Every log here is synthetic: the fixtures and the lines built below copy the run
 real session."""
 
 import io
+import json
 import os
 import tempfile
 import unittest
@@ -557,6 +558,18 @@ class RunnerLogTest(unittest.TestCase):
             rc, text = run("runner-cool-slow.log", extra=["--json"])
             self.assertEqual(rc, cli.EXIT_OK)
             self.assertIn('"slow"', text)
+            # FPS 07 gap 9: a bench run of the same session gives the floor half beside the heat verdict
+            bdir = os.path.join(tmp, "bench-run")
+            os.makedirs(bdir)
+            with open(os.path.join(bdir, "summary.json"), "w", encoding="utf-8") as fh:
+                json.dump({"floor": {"result": "fail", "late_line_ms": 37.5, "reasons": ["a minute had 8% late frames"],
+                                     "minutes": [{"minute": 2, "late_pct": 0.5}, {"minute": 3, "late_pct": 8.0}]},
+                           "causes": [{"cause": "heat", "why": "thermal status rose to 3"}]}, fh)
+            rc, text = run("runner-cool.log", extra=["--bench", bdir])
+            self.assertEqual(rc, cli.EXIT_OK)
+            self.assertIn("Floor, from the bench run bench-run: FAIL (late = over 37.5 ms).", text)
+            self.assertIn("m2 0.5%, m3 8%", text)
+            self.assertIn("likely cause: heat", text)
 
     def test_cli_invalid_input(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -906,3 +906,22 @@ def format_report(rep: Dict, name: str = "") -> str:
                    "Medium: research/12-fold7-heat-fix/03-runner-cool-profile.md) or add air (a fan or a clip-on cooler: "
                    "06-cooling-and-charging.md), start cool again, and compare.")
     return "\n".join(out) + "\n"
+
+
+def format_floor(summary: dict, where: str) -> str:
+    """FPS 07, section 3, gap 9: the floor half of a run beside the heat half. The runner's log cannot give late
+    frames (its pace lines count the host's hold: chain D7.34), so they come from an 'f7 bench' run of the same
+    session: its verdict and each judged minute's late share."""
+    fl = summary.get("floor") or {}
+    head = f"Floor, from the bench run {where}: {str(fl.get('result', 'void')).upper()}"
+    if fl.get("late_line_ms"):
+        head += f" (late = over {fl['late_line_ms']} ms)"
+    lines = [head + "."]
+    if fl.get("reasons"):
+        lines.append("  " + "; ".join(fl["reasons"]))
+    mins = fl.get("minutes") or []
+    if mins:
+        lines.append("  late frames per minute: " + ", ".join(f"m{m['minute']} {m['late_pct']:g}%" for m in mins))
+    for c in summary.get("causes") or []:
+        lines.append(f"  likely cause: {c['cause']} ({c['why']})")
+    return "\n".join(lines) + "\n"

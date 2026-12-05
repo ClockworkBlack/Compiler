@@ -868,6 +868,16 @@ def cmd_heat(args) -> int:
             texts.append(text)
             reports.append({"file": path, "report": rep, "pace": parsed["pace"]})
             worst = max(worst, rep["verdict"], key=("no-data", "cool", "warm", "hot").index)
+        if getattr(args, "bench", None):           # FPS 07 gap 9: the floor half of the same session
+            spath = os.path.join(args.bench, "summary.json")
+            try:
+                with open(spath, encoding="utf-8") as fh:
+                    bsum = json.load(fh)
+            except (OSError, ValueError) as e:
+                raise ManifestError(f"--bench {args.bench}: no readable summary.json ({e})")
+            texts.append(heatlog.format_floor(bsum, os.path.basename(os.path.normpath(args.bench))))
+            for r in reports:
+                r["floor"] = bsum.get("floor")
         if args.json:
             _print_json(reports)
         else:
@@ -1167,6 +1177,8 @@ def build_parser() -> argparse.ArgumentParser:
     ht.add_argument("action", choices=["log", "check", "wait"])
     ht.add_argument("paths", nargs="*", help="log: Banana Native log files (the game's Share log)")
     ht.add_argument("--table", action="store_true", help="log: also print every pace line as a Markdown table row")
+    ht.add_argument("--bench", help="log: an 'f7 bench' run folder of the same session: prints its floor verdict and "
+                                    "late frames per minute beside the heat verdict (FPS report 07, gap 9)")
     ht.add_argument("--json", action="store_true", help="print the result as JSON")
     ht.add_argument("--out", help="log: also write the report to this file")
     ht.add_argument("--max-min", type=float, default=30.0, help="wait: give up after this many minutes")
