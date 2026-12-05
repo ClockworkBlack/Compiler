@@ -169,7 +169,7 @@ class RunnerLogTest(unittest.TestCase):
                        "about 5.4 to 7.5 times a cool phone's (a straight scaling that may overstate it)",
                        "by a straight-line fit) and the phone was still at status 4 at the end: the session did not warm the "
                        "phone, and playing on did not bring it out of throttling",
-                       "[SLOW] Frame rate in open scenes (1000 draws a frame or more): median 4.0 fps over 25 windows, "
+                       "[SLOW] Frame rate in open scenes (2000 draws a frame or more): median 4.0 fps over 25 windows, "
                        "below the pass mark of 19.5 fps (target 20 fps; the cap was 30 fps). The phone was throttled",
                        "Frame rate: below its pass mark (see [SLOW]; not counted as heat)",
                        "DM_VK_GPU_FLOOR=0", "5 slow compiles logged for 35.3 s", "1674 pipelines made on all paths",
@@ -281,7 +281,7 @@ class RunnerLogTest(unittest.TestCase):
         rep, text = judge(_log("runner-cool-slow.log"))
         self.assertEqual(rep["verdict"], "cool")
         self.assertEqual(kinds(rep, "Frame rate in open scenes"), ["slow"])
-        self.assertIn("[SLOW] Frame rate in open scenes (1000 draws a frame or more): median 16.0 fps over 24 windows, "
+        self.assertIn("[SLOW] Frame rate in open scenes (2000 draws a frame or more): median 16.0 fps over 24 windows, "
                       "below the pass mark of 19.5 fps (target 20 fps; the cap was 30 fps). The phone was not throttled "
                       "in this log, so this is what the scene costs, not heat.", text)
         self.assertEqual(text.splitlines()[1], "  Frame rate: below its pass mark (see [SLOW]; not counted as heat)")
@@ -629,6 +629,13 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertIn("GPU clock cap 1200 MHz", heat.render(r, heat.judge(r)))
         r = heat.parse(phone(gpu=denied))
         self.assertIsNone(r["gpu_cap_mhz"])
+        # the GPU's thermal level (RO7): 0 passes, 2 waits
+        self.assertIsNone(heat.parse(text)["gpu_thermal_level"])
+        hot = heat.parse(text.replace("max_clock_mhz 1200\n", "max_clock_mhz 1200\nthermal_pwrlevel 2\n"))
+        self.assertEqual(hot["gpu_thermal_level"], 2)
+        self.assertIn("The GPU's thermal level is 2", heat.render(hot, heat.judge(hot)))
+        cool = heat.parse(text.replace("max_clock_mhz 1200\n", "max_clock_mhz 1200\nthermal_pwrlevel 0\n"))
+        self.assertNotIn("thermal level", heat.render(cool, heat.judge(cool)))
 
     def test_gpu_stats_and_a_runs_time_per_step(self):
         # the Fold 7's own read of 5 Dec 2026 (logs/2026-12-05-1458-kgsl-reads.txt)
@@ -961,7 +968,7 @@ class ReviewFixesTest(unittest.TestCase):
         # light scenes at 24 fps under a 30 cap, then at 20 under a 20 cap: the 30-cap half misses
         body = steady(12, fps=24.0, cap=30) + steady(12, 12, fps=20.0, cap=20)
         rep, text = judge(runner(body))
-        self.assertIn("Frame rate in light scenes (100 to 999 draws a frame) at a target of 30 fps: median 24.0 fps over "
+        self.assertIn("Frame rate in light scenes (100 to 1999 draws a frame) at a target of 30 fps: median 24.0 fps over "
                       "12 windows, below the pass mark of 29 fps (target 30 fps; the cap was 30 fps)", text)
         self.assertNotIn("at a target of 20 fps", text)
 

@@ -170,6 +170,11 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
+    power_w = thermal.power_watts(cur, volt)
+    if cur is None and bat.get("current_now_ua") is not None and bat.get("voltage_mv"):
+        # sysfs refused (the Fold 7, 4 Dec 2026, RD6): dumpsys battery's current in µA and voltage in mV
+        cur = bat["current_now_ua"]
+        power_w = round(abs(cur) / 1e6 * bat["voltage_mv"] / 1000.0, 3)
     pids = set()
     if uid is not None:
         for ln in sec.get("PS", "").splitlines()[1:]:
@@ -192,7 +197,7 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
         # any source on, even with the battery full or not charging: a cable heats the phone and spoils the watts
         "external_power": any(bat.get(f"{src}_powered") for src in ("ac", "usb", "wireless")),
-        "power_w": thermal.power_watts(cur, volt), "caps_mhz": caps or None, "siop_level": siop_level,
+        "power_w": power_w, "caps_mhz": caps or None, "siop_level": siop_level,
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": mem["SwapTotal"] - mem["SwapFree"] if "SwapTotal" in mem and "SwapFree" in mem else None,
         "_pids": sorted(pids),

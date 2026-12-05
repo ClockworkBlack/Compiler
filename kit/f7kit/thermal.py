@@ -104,6 +104,11 @@ def parse_battery(text: str) -> Dict:
         m = re.search(rf"{src} powered:\s*(true|false)", text)
         if m:
             out[f"{src.lower()}_powered"] = m.group(1) == "true"
+    # Samsung's dumpsys prints the battery current in microamps; over adb the sysfs current_now is refused on the
+    # Fold 7 (4 Dec 2026, chain-inbox/2026-12-04-fold7-runs/data.md, RD6), so bench reads this instead
+    m = re.search(r"^\s*current now:\s*(-?\d+)", text, re.M)
+    if m:
+        out["current_now_ua"] = int(m.group(1))
     out["charging"] = out.get("status") == 2
     return out
 

@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 2; not cited: 5.
+- Files: 7; cited by the chain: 3; not cited: 4.
 - Sections: 13; in the chain: 6; not cited yet: 7.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-fold7-runs`): 0 ready to fold in, 5 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -12,7 +12,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `README.md`: Fold 7 runs of 3–4 December 2026, staged for the chain
 - `charging-events.tsv`: Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
 - `logic-and-conclusions.md`: Logic, conclusions and what they change in the chain
-- `open.md`: Open items after the 4 December runs
 - `readings.tsv`: Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
 
 ## Files
@@ -40,7 +39,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
 - **Labels used:** [F7] [vendor]
-- **Cited as a whole by:** D20.14, M20.2, D22.3
+- **Cited as a whole by:** D20.14, D20.16, M20.2, D22.3
 
 | Section | Chain lines |
 |---|---|
@@ -67,7 +66,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Open items after the 4 December runs
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.16
 
 ### readings.tsv
 

@@ -45,6 +45,6 @@ walk(j, "")
   echo "global: $(adb shell settings get global settings_enable_monitor_phantom_procs)";
   echo "max_phantom_processes: $(adb shell device_config get activity_manager max_phantom_processes)"; } > "$D/$S-phantom.txt" 2>&1
 
-adb shell "for f in current_now voltage_now status; do echo \"\$f: \$(cat /sys/class/power_supply/battery/\$f 2>&1)\"; done; dumpsys battery | grep -E 'powered|status|level'" > "$D/$S-power-units.txt" 2>&1
+adb shell "for f in current_now voltage_now status; do echo \"\$f: \$(cat /sys/class/power_supply/battery/\$f 2>&1)\"; done; dumpsys battery | grep -E 'powered|status|level|current|voltage'" > "$D/$S-power-units.txt" 2>&1
 
 ls -1 "$D"/"$S"-*

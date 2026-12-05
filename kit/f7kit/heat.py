@@ -39,7 +39,7 @@ CHECK_SCRIPT = (
     "echo @@GPUSTEPS; cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies 2>&1; "
     "echo @@GPUSTATS; cat /sys/class/kgsl/kgsl-3d0/freq_table_mhz 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_clock_stats 2>&1; "
     "cat /sys/class/kgsl/kgsl-3d0/temp 2>&1; "
-    "echo @@GPUMHZ; for f in clock_mhz max_clock_mhz; do echo \"$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done; "
+    "echo @@GPUMHZ; for f in clock_mhz max_clock_mhz thermal_pwrlevel; do echo \"$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
     "echo @@END"
 )
@@ -119,7 +119,8 @@ def parse(text: str) -> Dict:
     gpu_cap = gpu_cap_hz // 1_000_000 if gpu_cap_hz else None
     # gpuclk is refused on F966U1UES5AYJ3 while clock_mhz and max_clock_mhz read (5 Dec 2026,
     # research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt): fall back to them.
-    mhz = {k: int(v) for k, v in re.findall(r"^(clock_mhz|max_clock_mhz) (\d+)\s*$", sec.get("GPUMHZ", ""), re.M)}
+    mhz = {k: int(v) for k, v in re.findall(r"^(clock_mhz|max_clock_mhz|thermal_pwrlevel) (\d+)\s*$",
+                                            sec.get("GPUMHZ", ""), re.M)}
     if gpu_cap is None and mhz.get("max_clock_mhz"):
         gpu_cap = mhz["max_clock_mhz"]
     if gpu_now is None and mhz.get("clock_mhz"):
@@ -146,6 +147,9 @@ def parse(text: str) -> Dict:
         "gpu_mhz": gpu_now // 1_000_000 if gpu_now else None, "gpu_cap_mhz": gpu_cap,
         "gpu_top_mhz": _gpu_top_mhz(sec.get("GPUSTEPS", ""), gpu_cap),
         "gpu_stats": gstats,
+        # the kernel's thermal step for the GPU: 0 is no thermal limit, N keeps it N steps below the top
+        # (readable over adb on the Fold 7, 3 Dec 2026: chain-inbox/2026-12-04-fold7-runs, RO7)
+        "gpu_thermal_level": mhz.get("thermal_pwrlevel"),
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": (mem["SwapTotal"] - mem["SwapFree"]) if "SwapTotal" in mem and "SwapFree" in mem else None,
     }
@@ -237,6 +241,10 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         ok.append("No CPU cluster is capped.")
     elif caps:
         note.append("No CPU cluster's clock cap was readable over adb, so the CPU is not judged.")
+    lvl = r.get("gpu_thermal_level")
+    if lvl:
+        clocks.append(f"The GPU's thermal level is {lvl} (the kernel keeps it {lvl} step(s) below its top clock): wait "
+                      "for 0.")
     cap, top = r.get("gpu_cap_mhz"), r.get("gpu_top_mhz")
     if cap and top:
         if cap < top:      # the start asks for the full top clock (a session's log counts a cap under 85 % as a cut)

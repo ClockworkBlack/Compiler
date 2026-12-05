@@ -256,6 +256,10 @@ class CeilingTest(unittest.TestCase):
         mem = text.replace("@@PS", "@@MEM\nMemAvailable:    8192000 kB\nSwapTotal:       8388604 kB\nSwapFree:        4194302 kB\n@@PS")
         smem = bench.parse_sample(mem, 45.0, None)
         self.assertEqual((smem["mem_available_mib"], smem["swap_used_mib"]), (8000, 4096))
+        # sysfs current refused over adb on the Fold 7 (RD6): the watts come from dumpsys battery
+        refused_pw = text.replace("@@CEIL", "@@BATTERY\n  voltage: 4000\n  current now: -1500000\n"
+                                            "@@POWER\n/sys/class/power_supply/battery/current_now: Permission denied\n@@CEIL")
+        self.assertEqual(bench.parse_sample(refused_pw, 45.0, None)["power_w"], 6.0)
         self.assertEqual(bench.parse_sample(text.replace("@@PS", "@@SIOP\n2\n@@PS"), 45.0, None)["siop_level"], 2)
         self.assertEqual([n for n, _ in bench.CLAMP_SNAPSHOTS], ["perfservice-60s", "power-60s", "performance-hint-60s"])
         refused = text.replace("gpu 1200 1200", "gpu /system/bin/sh: Permission denied")

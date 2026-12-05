@@ -48,8 +48,11 @@ CAP_HARD = 0.65              # below 65 %: heavily throttled (overlay: red)
 GPU_STEPS_MHZ = {"Adreno (TM) 830": (160, 222, 342, 389, 443, 525, 607, 660, 734, 832, 900, 967, 1050, 1100, 1200)}
 GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
 # Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
-# under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
-MENU_DRAWS, HEAVY_DRAWS = 100, 1000
+# under 2,000 a light scene (target 30 fps), 2,000 or more an open scene (target 20 fps). Corrected 5 Dec 2026
+# (chain-inbox/2026-12-04-fold7-runs/open.md, RO7): the split was 1,000, but Link's house draws about 1,025-1,055
+# a frame and the porch facing the village about 3,100-3,250; the six stored logs have almost nothing from
+# 1,500 to 2,000.
+MENU_DRAWS, HEAVY_DRAWS = 100, 2000
 # The CPU pair Samsung holds on this runner while the skin is warm, even at thermal status 0: logged at headroom
 # about 0.80 on a Galaxy S25+ (same chip) and on the Fold 7 (2 Dec). It is not a fixed ceiling: on 3 Dec the
 # Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.73 and under, and the pair also came at status 4

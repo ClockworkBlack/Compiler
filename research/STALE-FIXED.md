@@ -25,6 +25,9 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `kit/f7kit/stats.py` `compare()`; `cli.py` `ab`, `compare` | Decided on medians; the larger frame-time spread "won" | Lead with the late-frame share; lower wins for late frames and spread (FPS 07, gap 7) |
 | `kit/f7kit/doctor.py`; `research/fps/07` (gap 6) | `doctor` took none of section 4's reads 2, 4–7; game mode for GameNative only | Takes them, game modes for each back end |
 | `kit/f7kit/bench.py`; `research/fps/07` (gap 8) | `MemAvailable` at start and end only; one refresh warning; no exit record; no timestats | Per sample; every refresh change; `exit-info` at the end; timestats every 5 minutes |
+| `kit/f7kit/heatlog.py` (`HEAVY_DRAWS`) | Light scenes under 1,000 draws a frame, open from 1,000: Link's house (about 1,025–1,055) counted as open | 2,000 (chain D20.16) |
+| `kit/f7kit/bench.py` (power) | Watts only from sysfs `current_now`, refused over adb on the Fold 7 | Falls back to `dumpsys battery`'s `current now` (µA) and voltage |
+| `kit/f7kit/heat.py` (`heat check`) | The GPU's `thermal_pwrlevel` unread | Read; a level above 0 means wait |
 | `kit/f7kit/stats.py`, `cli.py` (`compare`, `repeatability`, `ab --runs`); `research/STATE.md` (Kit) | A winner from three runs per arm; the 1% low judged under a cap; "217 tests pass" | Four runs per arm; the 1% low left out under a cap; a Wilson interval and late events in the floor (chain D21.13); 221 tests |
 | `kit/f7kit/heatlog.py`, `cli.py`; `research/fps/07` (gap 9) | The floor half of a run lived only in a separate bench summary | `heat log --bench RUN` prints it beside the heat verdict |
 | `kit/f7kit/bench.py`; `research/fps/07` (gap 4) | A run that started at thermal status 2 or more still got a verdict | VOID, as STATE's decisions say |
