@@ -495,7 +495,7 @@ class PrecisionTest(Sandbox):
         self.n = 2
         second = self.run_judge(fb)
         self.assertTrue(second["gate"])
-        self.assertEqual(second["golden"]["b5"]["reused_from"], "r1")
+        self.assertEqual(second["golden"][judge.config(ROOT)["variant"]]["reused_from"], "r1")
         golden_calls = [c for c in judge.Log(self.tmp, "x", "fake").read("calls")[calls:]
                         if c["kind"].startswith("golden")]
         self.assertEqual(golden_calls, [])

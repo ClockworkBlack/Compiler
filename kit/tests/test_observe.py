@@ -328,6 +328,9 @@ class ModelPriceTest(unittest.TestCase):
         self.assertEqual(cm.exception.over, ["credits a request"])
 
 
+VARIANT = judge.config(ROOT)["variant"]     # the run mode grades the golden set under the config's variant
+
+
 class JudgeUsageTest(Sandbox):
     def setUp(self):
         super().setUp()
@@ -386,7 +389,7 @@ class JudgeUsageTest(Sandbox):
         self.judge(lambda p: 5.0 if '"id":"ZD' in p else 0.01)
         observe.record_steps(self.tmp, "r1", {"tests": "success", "judge": "success", "alerts": "failure"}, {})
         text = next((self.tmp / observe.RUNS).glob("*-runr1.md")).read_text(encoding="utf-8")
-        for words in ("held jobs", "price of a request", "**the golden set under variant b5** (golden:b5) started",
+        for words in ("held jobs", "price of a request", f"**the golden set under variant {VARIANT}** (golden:{VARIANT}) started",
                       "projected", "request 1 (golden", "**ALERT** grading the staged lines of "
                       "2026-12-04-queue-test-link7", "the next jobs go on", "The judge: summary",
                       "### The workflow's steps", "the usage alerts (GitHub issues): failure"):
@@ -397,7 +400,7 @@ class JudgeUsageTest(Sandbox):
 
     def test_a_golden_overrun_stops_staged_grading_only(self):
         rec = self.judge(lambda p: 5.0)
-        self.assertEqual(rec["set_aside"], ["golden:b5"])
+        self.assertEqual(rec["set_aside"], [f"golden:{VARIANT}"])
         self.assertFalse(rec["gate"])
         self.assertIn("went over its projection", rec["stopped"])
         self.assertEqual(rec["staged"], {})
