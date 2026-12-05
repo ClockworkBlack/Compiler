@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 3; cited by the chain: 2; not cited: 1.
 - Sections: 16; in the chain: 13; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 3 need a label first, 0 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 0 need a label first, 3 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -52,6 +52,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Issue A | **not cited yet** |
-| Issue B | **not cited yet** |
-| Related, same device (not part of either issue) | **not cited yet** |
+| Issue A | **not cited yet**; staged as NVD1, NVD2, NVD3 |
+| Issue B | **not cited yet**; staged as NUD1, NUD2, NUD3, NUD4 |
+| Related, same device (not part of either issue) | **not cited yet**; staged as kit-gamenative-link16 |

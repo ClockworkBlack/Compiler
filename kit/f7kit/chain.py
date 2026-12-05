@@ -490,7 +490,10 @@ class Chain:
                     if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == folder / "README.md":
                         continue
                     rel = path.relative_to(self.root).as_posix()
-                    self._staged += [Staged(cells.get("id", ""), rel, n, cells) for n, cells in staged_rows(path)]
+                    # prep's "defines" flag (does the row define its ID, or name one defined elsewhere) is not a cell
+                    self._staged += [Staged(cells.get("id", ""), rel, n,
+                                            {k: v for k, v in cells.items() if k != "defines"})
+                                     for n, cells in staged_rows(path)]
         return self._staged
 
     def search_staged(self, units: List[wordsearch.Unit]) -> List[Staged]:

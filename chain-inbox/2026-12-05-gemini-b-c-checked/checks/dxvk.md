@@ -1,4 +1,4 @@
-> The working record of one checker, 5 Dec 2026. The staged lines in [../README.md](../README.md) are the final form: times there are in UTC, pins read "repo at X", and later findings are added (for Banana Native, VBD10 answers the open item on `dm_thermal_now`).
+> The working record of one checker, 5 Dec 2026. The staged lines in [../README.md](../README.md) are the final form: times there are in UTC, pins read "repo at X", and later findings are added (for Banana Native, BBD10 answers the open item on `dm_thermal_now`).
 
 # DXVK claims DX1–DX13: checked at the source
 
@@ -83,7 +83,7 @@ Checked 5 Dec 2026 against a `git clone --filter=blob:none https://github.com/do
 - **Chain:**
   - **Agrees with D14.1 and D14.2:** the 53 rows and their split of 22 core, 2 Vulkan 1.1, 14 Vulkan 1.2, 8 Vulkan 1.3 and 7 extension rows were recounted and match; maintenance5 has been required since 2.7.
   - **Agrees with D14.3:** the stock driver lists the extensions.
-  - **Adds** the v2.7 and v2.7.1 KHR_pipeline_library requirement, which no chain line holds. Samsung's stock builds on FauxVkDB list no VK_KHR_pipeline_library (`research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv`, row VK_KHR_pipeline_library: "-" for both stock builds) [8E]/[F7 other owner]. So DXVK 2.7 and 2.7.1 would most likely skip the System driver (see VXL1).
+  - **Adds** the v2.7 and v2.7.1 KHR_pipeline_library requirement, which no chain line holds. Samsung's stock builds on FauxVkDB list no VK_KHR_pipeline_library (`research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv`, row VK_KHR_pipeline_library: "-" for both stock builds) [8E]/[F7 other owner]. So DXVK 2.7 and 2.7.1 would most likely skip the System driver (see BXL1).
   - **Adds** that 2.4.1 hard-requires transform feedback with geometry streams for D3D11.
   - **Contradicts** Gemini's UL11 and expert note: 3.x is not the version at risk on the System driver; 2.7.x is.
 

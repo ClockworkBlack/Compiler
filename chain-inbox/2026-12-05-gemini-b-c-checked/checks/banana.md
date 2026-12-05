@@ -1,4 +1,4 @@
-> The working record of one checker, 5 Dec 2026. The staged lines in [../README.md](../README.md) are the final form: times there are in UTC, pins read "repo at X", and later findings are added (for Banana Native, VBD10 answers the open item on `dm_thermal_now`).
+> The working record of one checker, 5 Dec 2026. The staged lines in [../README.md](../README.md) are the final form: times there are in UTC, pins read "repo at X", and later findings are added (for Banana Native, BBD10 answers the open item on `dm_thermal_now`).
 
 # Banana Native: Gemini's claims BN1–BN11 checked at their sources (5 Dec 2026)
 

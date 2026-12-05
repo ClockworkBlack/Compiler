@@ -35,8 +35,9 @@ PRIVATE = {
                             r"\b(GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s|"
                             r"\b(America|Europe|Asia|Australia|Pacific|Africa|Atlantic|Indian)/"
                             r"(?!(?:Pacific|Europe|Africa|America|Asia)\b)[A-Z][A-Za-z_]+\b"
-                            # an ISO offset after a clock time with seconds (not +00:00, UTC)
-                            r"|(?<!\d)\d\d:\d\d:\d\d(\.\d+)?[+-](?!00:00)\d\d:\d\d\b"),
+                            # an ISO offset after a clock time with seconds (not +00:00, UTC), not a range of two
+                            # such times ("02:39:28-02:43:47")
+                            r"|(?<!\d)\d\d:\d\d:\d\d(\.\d+)?[+-](?!00:00)\d\d:\d\d\b(?!:\d)"),
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
     # not a HIDL interface name such as vendor.samsung.hardware.thermal@1.0 or health@2.1-service, nor a
     # driver string such as V@0800.72: the domain ends in letters

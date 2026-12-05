@@ -69984,7 +69984,7 @@
        "file": "research/13-wine-proton/02-open-questions-answered.md",
        "section": "20",
        "heading": "",
-       "found_at_line": 332
+       "found_at_line": 334
       }
      ],
      "staged_as": [
@@ -70013,7 +70013,7 @@
        "file": "research/13-wine-proton/02-open-questions-answered.md",
        "section": "20",
        "heading": "",
-       "found_at_line": 332
+       "found_at_line": 334
       }
      ],
      "source_text": "[research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20",
@@ -70039,7 +70039,7 @@
        "file": "research/13-wine-proton/02-open-questions-answered.md",
        "section": "20",
        "heading": "",
-       "found_at_line": 332
+       "found_at_line": 334
       }
      ],
      "source_text": "[research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20",
@@ -70724,7 +70724,7 @@
        "file": "research/adreno-830/README.md",
        "section": "10.4",
        "heading": "",
-       "found_at_line": 1033
+       "found_at_line": 1035
       }
      ],
      "staged_as": [
@@ -70746,7 +70746,7 @@
        "file": "research/adreno-830/README.md",
        "section": "11",
        "heading": "",
-       "found_at_line": 1100
+       "found_at_line": 1102
       }
      ],
      "staged_as": [],
@@ -71850,7 +71850,7 @@
        "file": "research/adreno-830/notes/verification/silicon-architecture.verify.md",
        "section": "",
        "heading": "Corrected statements for the final report",
-       "found_at_line": 117
+       "found_at_line": 128
       }
      ],
      "staged_as": [
@@ -72668,7 +72668,7 @@
        "file": "research/adreno-830/notes/verification/silicon-architecture.verify.md",
        "section": "",
        "heading": "Corrected statements for the final report",
-       "found_at_line": 117
+       "found_at_line": 128
       }
      ],
      "source_text": "[adreno-830/verification/silicon-architecture.verify](../../research/adreno-830/notes/verification/silicon-architecture.verify.md), \"Corrected statements for the final report\"",
@@ -72697,7 +72697,7 @@
        "file": "research/adreno-830/notes/verification/silicon-architecture.verify.md",
        "section": "",
        "heading": "Corrected statements for the final report",
-       "found_at_line": 117
+       "found_at_line": 128
       }
      ],
      "source_text": "[adreno-830/verification/silicon-architecture.verify](../../research/adreno-830/notes/verification/silicon-architecture.verify.md), \"Corrected statements for the final report\"",
@@ -83402,7 +83402,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "staged_as": [
@@ -83468,7 +83468,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 548
+       "found_at_line": 689
       }
      ],
      "staged_as": [
@@ -83573,7 +83573,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83601,7 +83601,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83629,7 +83629,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 548
+       "found_at_line": 689
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83658,7 +83658,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83687,7 +83687,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83716,7 +83716,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83742,7 +83742,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 163
+       "found_at_line": 304
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83771,7 +83771,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 548
+       "found_at_line": 689
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83861,7 +83861,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 370
+       "found_at_line": 511
       }
      ],
      "staged_as": [],
@@ -83927,7 +83927,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 528
+       "found_at_line": 669
       }
      ],
      "staged_as": [
@@ -83957,7 +83957,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 528
+       "found_at_line": 669
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
@@ -84003,7 +84003,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 122
+       "found_at_line": 263
       }
      ],
      "staged_as": [
@@ -84079,7 +84079,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 122
+       "found_at_line": 263
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84108,7 +84108,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 122
+       "found_at_line": 263
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84136,7 +84136,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 122
+       "found_at_line": 263
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -84163,7 +84163,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 122
+       "found_at_line": 263
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84187,7 +84187,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 122
+       "found_at_line": 263
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -98170,7 +98170,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Get it",
-       "found_at_line": 15
+       "found_at_line": 16
       }
      ],
      "staged_as": [
@@ -98186,7 +98186,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "How it is built",
-       "found_at_line": 42
+       "found_at_line": 44
       }
      ],
      "staged_as": [
@@ -98215,7 +98215,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Get it",
-       "found_at_line": 15
+       "found_at_line": 16
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Get it\"",
@@ -98243,7 +98243,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "How it is built",
-       "found_at_line": 42
+       "found_at_line": 44
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"How it is built\"",
@@ -98271,7 +98271,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "How it is built",
-       "found_at_line": 42
+       "found_at_line": 44
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"How it is built\"",
@@ -98299,7 +98299,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Run it in GameNative",
-       "found_at_line": 19
+       "found_at_line": 20
       }
      ],
      "staged_as": [
@@ -98332,7 +98332,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Run it in GameNative",
-       "found_at_line": 19
+       "found_at_line": 20
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
@@ -98360,7 +98360,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Run it in GameNative",
-       "found_at_line": 19
+       "found_at_line": 20
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
@@ -98388,7 +98388,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Run it in GameNative",
-       "found_at_line": 19
+       "found_at_line": 20
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
@@ -98416,7 +98416,7 @@
        "file": "kit/wine/tools/d3d12probe/README.md",
        "section": "",
        "heading": "Run it in GameNative",
-       "found_at_line": 19
+       "found_at_line": 20
       }
      ],
      "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
@@ -101238,7 +101238,7 @@
        "file": "research/12-fold7-heat-fix/01-log-analysis.md",
        "section": "6",
        "heading": "",
-       "found_at_line": 101
+       "found_at_line": 103
       }
      ],
      "staged_as": [
@@ -101268,7 +101268,7 @@
        "file": "research/12-fold7-heat-fix/01-log-analysis.md",
        "section": "7",
        "heading": "",
-       "found_at_line": 116
+       "found_at_line": 118
       }
      ],
      "staged_as": [
@@ -101291,7 +101291,7 @@
        "file": "research/12-fold7-heat-fix/01-log-analysis.md",
        "section": "10",
        "heading": "",
-       "found_at_line": 166
+       "found_at_line": 168
       }
      ],
      "staged_as": [
@@ -101808,7 +101808,7 @@
        "file": "research/12-fold7-heat-fix/01-log-analysis.md",
        "section": "6",
        "heading": "",
-       "found_at_line": 101
+       "found_at_line": 103
       }
      ],
      "source_text": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 6",
@@ -102506,7 +102506,7 @@
        "file": "research/12-fold7-heat-fix/01-log-analysis.md",
        "section": "10",
        "heading": "",
-       "found_at_line": 166
+       "found_at_line": 168
       }
      ],
      "source_text": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 10",
@@ -106939,7 +106939,7 @@
        "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
        "section": "",
        "heading": "After",
-       "found_at_line": 43
+       "found_at_line": 45
       }
      ],
      "staged_as": [
@@ -107028,7 +107028,7 @@
        "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md",
        "section": "",
        "heading": "After",
-       "found_at_line": 47
+       "found_at_line": 49
       }
      ],
      "staged_as": [
@@ -107046,7 +107046,7 @@
        "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md",
        "section": "",
        "heading": "Also stored",
-       "found_at_line": 51
+       "found_at_line": 53
       }
      ],
      "staged_as": [
@@ -118145,7 +118145,7 @@
       }
      ],
      "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Cited Findings",
-     "belongs_to": "link 18; adds to D18.30 (line 177's \"graphics pipeline\" session) and TMD3; read in `banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162",
+     "belongs_to": "link 18; adds to D18.30 (line 177's \"graphics pipeline\" session) and TMD3; read in `banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162",
      "links": [
       18
      ],
@@ -125717,7 +125717,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 676
+       "found_at_line": 677
       }
      ],
      "staged_as": [
@@ -125735,7 +125735,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 693
+       "found_at_line": 694
       }
      ],
      "staged_as": [
@@ -126168,7 +126168,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 693
+       "found_at_line": 694
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Open questions\"",
@@ -126195,7 +126195,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 693
+       "found_at_line": 694
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Open questions\"",
@@ -127973,7 +127973,7 @@
        "file": "research/adreno-830/README.md",
        "section": "10.3",
        "heading": "",
-       "found_at_line": 1007
+       "found_at_line": 1009
       }
      ],
      "staged_as": [],
@@ -148534,7 +148534,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "Open items, in order",
-       "found_at_line": 86
+       "found_at_line": 85
       }
      ],
      "staged_as": [],
@@ -152453,7 +152453,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 109
+       "found_at_line": 250
       }
      ],
      "staged_as": [],
@@ -152472,7 +152472,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "Decisions already made (do not reopen without new evidence)",
-       "found_at_line": 63
+       "found_at_line": 62
       }
      ],
      "staged_as": [],
@@ -153366,7 +153366,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 155
+       "found_at_line": 296
       }
      ],
      "staged_as": [],
@@ -153380,7 +153380,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "Housekeeping",
-       "found_at_line": 109
+       "found_at_line": 108
       }
      ],
      "staged_as": [],
@@ -158780,7 +158780,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "staged_as": [
@@ -158888,7 +158888,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 100
+       "found_at_line": 121
       }
      ],
      "staged_as": [],
@@ -158902,7 +158902,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 599
+       "found_at_line": 740
       }
      ],
      "staged_as": [
@@ -158962,7 +158962,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -158988,7 +158988,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159016,7 +159016,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159042,7 +159042,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159068,7 +159068,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159094,7 +159094,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 21
+       "found_at_line": 42
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",

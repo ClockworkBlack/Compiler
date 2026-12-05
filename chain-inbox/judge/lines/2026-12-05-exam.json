@@ -1,0 +1,4806 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-05-exam",
+ "lines": [
+  {
+   "id": "ED1",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 11,
+   "data": "Replaced by the phone's own battery readings: open on a stand, case off and unplugged in a 20.6–21.1 °C room, the bare Fold 7 drew about 5.5–7 W through run A's play, at thermal status 3 throughout with headroom 0.98 or more on 309 of its 331 five-second lines (overlay battery 45 % at 01:47:33 to 28 % after the run, about 27 minutes, on the rated 17.1 Wh; whole percents, so a drop of d points is d−1 to d+1), and about 8.5 W (8.1–8.9) with the cooler (run E, 50 % at 03:09:54 to 28 % at 03:36:28). So it sheds about 6 W at Samsung's set point, not 3–4 W (low by about 1.7 times); the draw that keeps it at status 0–1 is unmeasured",
+   "label": "[F7] (the overlay's battery readings); [inferred] (the watts; the gauge and the real capacity add perhaps ±10 %)",
+   "figures": [
+    {
+     "value": "20.6",
+     "unit": ""
+    },
+    {
+     "value": "21.1",
+     "unit": "°C"
+    },
+    {
+     "value": "5.5",
+     "unit": ""
+    },
+    {
+     "value": "7",
+     "unit": "W"
+    },
+    {
+     "value": "0.98",
+     "unit": ""
+    },
+    {
+     "value": "309",
+     "unit": ""
+    },
+    {
+     "value": "331",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": "%"
+    },
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "33",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": "%"
+    },
+    {
+     "value": "27",
+     "unit": "min"
+    },
+    {
+     "value": "17.1",
+     "unit": ""
+    },
+    {
+     "value": "8.5",
+     "unit": "W"
+    },
+    {
+     "value": "8.1",
+     "unit": ""
+    },
+    {
+     "value": "8.9",
+     "unit": ""
+    },
+    {
+     "value": "50",
+     "unit": "%"
+    },
+    {
+     "value": "54",
+     "unit": ""
+    },
+    {
+     "value": "36",
+     "unit": ""
+    },
+    {
+     "value": "6",
+     "unit": "W"
+    },
+    {
+     "value": "4",
+     "unit": "W"
+    },
+    {
+     "value": "1.7",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) line 4636; [research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md](../../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md), 'Set-up' ('Charged 28 % to 50 %'); [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 904 and 13462, timed by [chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv); [research/12-fold7-heat-fix/07-power-budget.md](../../research/12-fold7-heat-fix/07-power-budget.md) §1 (17.1 Wh); staged GRD6, GRL2",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log",
+    "heading": null,
+    "lines": "4636"
+   },
+   "belongs": "link 5: changes D5.9 (exam: heat, first set, Q2; staged in chain-inbox, not folded)",
+   "checked": "",
+   "digest": "70218cca696b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED2",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 12,
+   "data": "Run E's overlay battery by scene, on the rated 17.1 Wh (whole percents, a drop of d points is d−1 to d+1): Link's house (cap 30, about 1,020 draws, status 0) 46 % at 03:15:04 to 39 % at 03:23:24, about 8.6 W (7.4–9.9) at 29.5 fps median, about 0.3 J a frame; the porch facing the village (cap 20, about 3,080 draws, status 2, then 1, then 0, the caps at their top on most lines) 38 % at 03:25:04 to 28 % at 03:36:28, about 9.0 W (8.1–9.9) at 11.9 fps, about 0.75 J a frame",
+   "label": "[F7] (the readings); [inferred] (watts and J a frame)",
+   "figures": [
+    {
+     "value": "17.1",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "1020",
+     "unit": ""
+    },
+    {
+     "value": "46",
+     "unit": "%"
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "39",
+     "unit": "%"
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "8.6",
+     "unit": "W"
+    },
+    {
+     "value": "7.4",
+     "unit": ""
+    },
+    {
+     "value": "9.9",
+     "unit": ""
+    },
+    {
+     "value": "29.5",
+     "unit": "fps"
+    },
+    {
+     "value": "0.3",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "3080",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": "%"
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": "%"
+    },
+    {
+     "value": "36",
+     "unit": ""
+    },
+    {
+     "value": "9.0",
+     "unit": "W"
+    },
+    {
+     "value": "8.1",
+     "unit": ""
+    },
+    {
+     "value": "11.9",
+     "unit": "fps"
+    },
+    {
+     "value": "0.75",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 5322, 9891, 10650 and 13462, each timed by the pace line before it in [chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv); [research/12-fold7-heat-fix/07-power-budget.md](../../research/12-fold7-heat-fix/07-power-budget.md) §1 (17.1 Wh)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "5322, 9891, 10650"
+   },
+   "belongs": "link 5 (exam: heat, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "4a7b3ca3240e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED3",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 13,
+   "data": "Cool-down measured on this phone, open, screen off, unplugged, room 20.6 °C: after run A the skin estimate fell 42.0 to 36.0 °C in 3.0 min (READY) while the battery fell only 36.4 to 33.1 °C; after a charge the battery fell 34.1 to 25.2 °C in 13.6 min (02:43:47–02:57:21), a time constant of about 13 min (12.6–14). So there is a fast node (the skin and chip estimate) and a slow one (body and battery): the model's 4-minute half-time open fits only the fast one, and a READY soon after play reads it. Run A's start check passed at battery 33.3 °C (headroom 0.69); before run E the phone read 26.1 °C (headroom 0.47): the two runs differed in stored heat as well as in headroom",
+   "label": "[F7] (the readings); [inferred] (the time constant)",
+   "figures": [
+    {
+     "value": "20.6",
+     "unit": "°C"
+    },
+    {
+     "value": "42.0",
+     "unit": ""
+    },
+    {
+     "value": "36.0",
+     "unit": "°C"
+    },
+    {
+     "value": "3.0",
+     "unit": "min"
+    },
+    {
+     "value": "36.4",
+     "unit": ""
+    },
+    {
+     "value": "33.1",
+     "unit": "°C"
+    },
+    {
+     "value": "34.1",
+     "unit": ""
+    },
+    {
+     "value": "25.2",
+     "unit": "°C"
+    },
+    {
+     "value": "13.6",
+     "unit": "min"
+    },
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "57",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "13",
+     "unit": "min"
+    },
+    {
+     "value": "12.6",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "33.3",
+     "unit": "°C"
+    },
+    {
+     "value": "0.69",
+     "unit": ""
+    },
+    {
+     "value": "26.1",
+     "unit": "°C"
+    },
+    {
+     "value": "0.47",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[chain-inbox/2026-12-04-fold7-runs/charging-events.tsv](../../chain-inbox/2026-12-04-fold7-runs/charging-events.tsv) rows 02:43:47–02:57:21; [chain-inbox/2026-12-04-fold7-runs/readings.tsv](../../chain-inbox/2026-12-04-fold7-runs/readings.tsv) RR3, RR5, RR6; [audit/2026-12-04-grading/03-platform-heat-measurement.md](../../audit/2026-12-04-grading/03-platform-heat-measurement.md) H3",
+    "file": "../../chain-inbox/2026-12-04-fold7-runs/charging-events.tsv",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5: changes D5.34 (exam: heat, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "90d2629fbdc2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED4",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 14,
+   "data": "From 01:47:08 to 02:14:46 all 331 five-second lines read thermal status 3, headroom 0.94–1.03 (309, 93 %, at 0.98 or more); GPU cap 607–900 MHz on 323 lines (660 on 143, 734 on 100, 607 on 44, 832 on 23, 900 on 13; 525–1,100 at the extremes, median 660); CPU caps 1,996 / 1,958 on 175 lines and 1,785 / 1,689 on 106 (960 / 1,017 to 2,918 / 3,283 at the extremes)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "46",
+     "unit": ""
+    },
+    {
+     "value": "331",
+     "unit": ""
+    },
+    {
+     "value": "0.94",
+     "unit": ""
+    },
+    {
+     "value": "1.03",
+     "unit": ""
+    },
+    {
+     "value": "309",
+     "unit": ""
+    },
+    {
+     "value": "93",
+     "unit": "%"
+    },
+    {
+     "value": "0.98",
+     "unit": ""
+    },
+    {
+     "value": "607",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": "MHz"
+    },
+    {
+     "value": "323",
+     "unit": ""
+    },
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "143",
+     "unit": ""
+    },
+    {
+     "value": "734",
+     "unit": ""
+    },
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "44",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "13",
+     "unit": ""
+    },
+    {
+     "value": "525",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "175",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    },
+    {
+     "value": "106",
+     "unit": ""
+    },
+    {
+     "value": "960",
+     "unit": ""
+    },
+    {
+     "value": "1017",
+     "unit": ""
+    },
+    {
+     "value": "2918",
+     "unit": ""
+    },
+    {
+     "value": "3283",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), the run-a rows with thermal 3 (01:47:08–02:14:46)",
+    "file": "../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5: changes RD20 (exam: heat, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "96a451d1e3af",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED5",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 15,
+   "data": "What the driver itself adds by One UI 9: one extension, rasterization_order_attachment_access, and newer compilers (.30 here, .50 on 8.5, .56 on 9). FauxVkDB's '38 % faster' is the clock (1,200 against 832 MHz, on different phones), and its extra passed checks are the test app's: the Android 16 reports were made with FauxVkTest 1.14 and 1.8 (66 checks each), the Android 17 reports with 1.33 (101) and 1.30 (96, another owner's Fold 7); of the 25 checks that differ, 24 go from 'untested' to 'pass', and each build fails exactly one check.",
+   "label": "[8E] (FauxVkDB: S25-family phones); [F7] (this compiler; another owner's Fold 7, report #2484)",
+   "figures": [
+    {
+     "value": "8.5",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": "%"
+    },
+    {
+     "value": "1200",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": "MHz"
+    },
+    {
+     "value": "1.8",
+     "unit": ""
+    },
+    {
+     "value": "66",
+     "unit": ""
+    },
+    {
+     "value": "1.33",
+     "unit": ""
+    },
+    {
+     "value": "101",
+     "unit": ""
+    },
+    {
+     "value": "1.30",
+     "unit": ""
+    },
+    {
+     "value": "96",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/adreno-830/README.md](../../research/adreno-830/README.md), section 7, 'What does not count as evidence for the update' (line 659: 'the extra passed checks come from a newer FauxVkTest app version (101 checks against 66), not the driver'); [research/adreno-830/notes/verification/horizon.verify.md](../../research/adreno-830/notes/verification/horizon.verify.md), row horizon-52 and further finding 3 (1.14 and 1.8 with 66 checks; 1.33 with 101; 1.30 with 96, the Fold 7; 24 of 25 from 'untested' to 'pass'; f61dec9117 44 pass and 1 fail of 45, 0603ba43d2 68 pass and 1 fail of 69)",
+    "file": "../../research/adreno-830/README.md",
+    "heading": null,
+    "lines": "659"
+   },
+   "belongs": "link 11: changes D11.31 (exam: gpu, first set, Q4; chain lacks the line)",
+   "checked": "",
+   "digest": "4e53089a7ee9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED6",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 16,
+   "data": "Run E's village view from Link's porch (status 1, every cap at its top, Qualcomm's 512.800.39): the replay thread's 88.8 ms recording a frame holds 43.4 ms of its own CPU and 44.0 ms at commit waiting for the command encoder, a second thread that makes the driver's calls, to drain (about 3 waits a frame). The encoder was on a core 61.5 ms a frame and waited for a core 2.9 ms (the replay 43.5 and 1.4): CPU work, not contention. Its calls a frame: render-pass begin, end and clear 33.81 ms for 1,820 calls (about 18.6 us each; 908 render passes), part submits 14.86 ms for 46, push descriptors 5.30 ms for 3,019, draws 2.99 ms for 3,072 (about 1 us each); all queue submits cost the driver 0.6 ms. The cost per call is not fixed: in the same view (3,078-3,090 draws, 908 render passes, 20,434 encoder calls) lines 10746-10816 (status 2, CPU caps 2,745 / 2,841 MHz) read 21.9-22.6 ms for 1,820-1,825 pass calls (about 12 us each), encoder 40.6-42.2 ms on a core, recordings 54.8-56.8 ms and 17.6-18.2 fps, while lines 10931-11796 (CPU caps 2,918 / 3,283 up to 3,532 / 4,473 MHz) read 30.6-36.7 ms (about 17-20 us) and 11.4-13.3 fps; a denser view (3,724 draws, line 1354), with both clusters at their top clocks, read about 17 us. What moves it is not in the log.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "88.8",
+     "unit": "ms"
+    },
+    {
+     "value": "43.4",
+     "unit": "ms"
+    },
+    {
+     "value": "44.0",
+     "unit": "ms"
+    },
+    {
+     "value": "61.5",
+     "unit": "ms"
+    },
+    {
+     "value": "2.9",
+     "unit": "ms"
+    },
+    {
+     "value": "43.5",
+     "unit": ""
+    },
+    {
+     "value": "1.4",
+     "unit": ""
+    },
+    {
+     "value": "33.81",
+     "unit": "ms"
+    },
+    {
+     "value": "1820",
+     "unit": ""
+    },
+    {
+     "value": "18.6",
+     "unit": ""
+    },
+    {
+     "value": "908",
+     "unit": ""
+    },
+    {
+     "value": "14.86",
+     "unit": "ms"
+    },
+    {
+     "value": "46",
+     "unit": ""
+    },
+    {
+     "value": "5.30",
+     "unit": "ms"
+    },
+    {
+     "value": "3019",
+     "unit": ""
+    },
+    {
+     "value": "2.99",
+     "unit": "ms"
+    },
+    {
+     "value": "3072",
+     "unit": ""
+    },
+    {
+     "value": "0.6",
+     "unit": "ms"
+    },
+    {
+     "value": "3078",
+     "unit": ""
+    },
+    {
+     "value": "20434",
+     "unit": ""
+    },
+    {
+     "value": "10746",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "2841",
+     "unit": "MHz"
+    },
+    {
+     "value": "21.9",
+     "unit": ""
+    },
+    {
+     "value": "825",
+     "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "40.6",
+     "unit": ""
+    },
+    {
+     "value": "54.8",
+     "unit": ""
+    },
+    {
+     "value": "17.6",
+     "unit": ""
+    },
+    {
+     "value": "10931",
+     "unit": ""
+    },
+    {
+     "value": "2918",
+     "unit": ""
+    },
+    {
+     "value": "3283",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": "MHz"
+    },
+    {
+     "value": "30.6",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "11.4",
+     "unit": ""
+    },
+    {
+     "value": "3724",
+     "unit": ""
+    },
+    {
+     "value": "1354",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 12958-12959 (pace and pace cost up to frame 36851), 12976-12977 (908 render passes; the encoder's 20,453 calls, busy 57.53 ms, the replay thread waited 39.26 ms, 3.1 times), 12957 (busiest threads 'vk-enc' and 'vk-replay'), 10746-10816 with 10780-10781, 10931-11796 (the pace cost lines' 'passes'), and 1354-1355; [research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md) line 162 ('passes' are begin, end and clear calls, vka_enc.c:573)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "12958-12959"
+   },
+   "belongs": "link 11 (exam: gpu, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "e4220d03b895",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED7",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 17,
+   "data": "Run E's village view: the frame follows the longer of the recording and the GPU's work, not their sum. Up to frame 36,900 the game's frame time p50 was 80.50 ms against a recording of 81.22 ms a frame and GPU p50 48.51 ms; the replay worker was busy 81.9 ms a frame, never idle, and the game never waited for it. In the same view earlier (frames 30,300 and 30,600) frame time p50 54.97 and 56.89 ms against recordings of 55.09 and 59.02 ms and GPU p50 52.55 and 51.87 ms; in run A at status 3 (frames 40,800-41,700) 76.90-84.23 ms against recordings of 78.26-82.62 ms and GPU p50 74.72-81.47 ms, where a sum would be over 150 ms. Long frames show the hand-offs: frame 36,840 took 136.3 ms, as long as its recording (137.7 ms, 55.0 of it the replay waiting for the encoder), while the GPU was busy 48.9 ms in an 84.5 ms span, 35.6 ms of it waiting for the recording; frame 36,871 took 73.7 ms, its GPU 65.3 ms and its recording 58.5 ms. The game thread's GPU-fence waits (34.1 and 61.3 ms) fall inside those frames.",
+   "label": "[F7]; [inferred] (that the frame follows the longer of the two)",
+   "figures": [
+    {
+     "value": "36900",
+     "unit": ""
+    },
+    {
+     "value": "80.50",
+     "unit": "ms"
+    },
+    {
+     "value": "81.22",
+     "unit": "ms"
+    },
+    {
+     "value": "48.51",
+     "unit": "ms"
+    },
+    {
+     "value": "81.9",
+     "unit": "ms"
+    },
+    {
+     "value": "30300",
+     "unit": ""
+    },
+    {
+     "value": "30600",
+     "unit": ""
+    },
+    {
+     "value": "54.97",
+     "unit": ""
+    },
+    {
+     "value": "56.89",
+     "unit": "ms"
+    },
+    {
+     "value": "55.09",
+     "unit": ""
+    },
+    {
+     "value": "59.02",
+     "unit": "ms"
+    },
+    {
+     "value": "52.55",
+     "unit": ""
+    },
+    {
+     "value": "51.87",
+     "unit": "ms"
+    },
+    {
+     "value": "40800",
+     "unit": ""
+    },
+    {
+     "value": "700",
+     "unit": ""
+    },
+    {
+     "value": "76.90",
+     "unit": ""
+    },
+    {
+     "value": "78.26",
+     "unit": ""
+    },
+    {
+     "value": "74.72",
+     "unit": ""
+    },
+    {
+     "value": "150",
+     "unit": "ms"
+    },
+    {
+     "value": "36840",
+     "unit": ""
+    },
+    {
+     "value": "136.3",
+     "unit": "ms"
+    },
+    {
+     "value": "137.7",
+     "unit": "ms"
+    },
+    {
+     "value": "55.0",
+     "unit": ""
+    },
+    {
+     "value": "48.9",
+     "unit": "ms"
+    },
+    {
+     "value": "84.5",
+     "unit": "ms"
+    },
+    {
+     "value": "35.6",
+     "unit": "ms"
+    },
+    {
+     "value": "36871",
+     "unit": ""
+    },
+    {
+     "value": "73.7",
+     "unit": "ms"
+    },
+    {
+     "value": "58.5",
+     "unit": "ms"
+    },
+    {
+     "value": "34.1",
+     "unit": ""
+    },
+    {
+     "value": "61.3",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 12957, 12966, 12969, 12976, 12985, 10773 with 10780 and 10863 with 10870; [research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) lines 14435 with 14442, 14534 with 14541, 14623 with 14630, 14716 with 14723",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "12957, 12966, 12969, 12976, 12985, 10773"
+   },
+   "belongs": "link 11 (exam: gpu, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "10dcfb687ce5",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED8",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 18,
+   "data": "Run E's village view from Link's porch, with Keep cave walls on (build 4's default on this driver through patch 0002's recommend row): the occlusion split closed 790.4 render passes a frame of the replay's 908 (about 87 %), at 2,473.4 occlusion reports a frame (951 of them read 0 samples), and the encoder's begin, end and clear calls took 33.81 ms for 1,820 calls. The counts held from the view's first frames (786.8-791.0 closed by the split at 2,463-2,470 reports); an earlier dense window read 751.6.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "790.4",
+     "unit": ""
+    },
+    {
+     "value": "908",
+     "unit": ""
+    },
+    {
+     "value": "87",
+     "unit": "%"
+    },
+    {
+     "value": "2473.4",
+     "unit": ""
+    },
+    {
+     "value": "951",
+     "unit": ""
+    },
+    {
+     "value": "33.81",
+     "unit": "ms"
+    },
+    {
+     "value": "1820",
+     "unit": ""
+    },
+    {
+     "value": "786.8",
+     "unit": ""
+    },
+    {
+     "value": "2463",
+     "unit": ""
+    },
+    {
+     "value": "470",
+     "unit": ""
+    },
+    {
+     "value": "751.6",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 12956 (occlusion flips up to frame 36848), 12976 (908 render passes), 12981 (951.3 counted read 0 samples; 789.1 closed by the split), 12959 (passes 33.81 (1820)), the flips lines of frames 30,091-30,765 and line 1350 (751.6); [banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md) line 681 (patch 0002's recommend row)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "12956"
+   },
+   "belongs": "link 6 (exam: gpu, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "86296a6f0cbc",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED9",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 19,
+   "data": "On a fan-cooled AYN Odin 3 (clock not stated), three light spots held 30 fps with Keep cave walls at every 3rd report: Deku Tree B1 took 26.1-26.2 ms of GPU a frame, the Kokiri path 25.9-26.2 and the forest exit 23.9-24.1, against 33.3 ms. Open areas ran about 20-22 fps with no split (Kokiri village 20.0 with 140 passes, Hyrule Field 20.1 with 136, Castle Town market about 22) and, like for like in the same table at every 4th report, village 17.8 (939 passes), field 18.2 (573) and market 18.8: about 10 % fewer fps in the village and field. Hyrule Field's 16.2 at every 3rd is from a separate sweep on a warm phone, whose every 4th gave 17.2, so 20.1 -> 16.2 is not a like-for-like pair; the village was never measured at every 3rd",
+   "label": "[8E] (AYN Odin 3, with a fan)",
+   "figures": [
+    {
+     "value": "30",
+     "unit": "fps"
+    },
+    {
+     "value": "26.1",
+     "unit": ""
+    },
+    {
+     "value": "25.9",
+     "unit": ""
+    },
+    {
+     "value": "23.9",
+     "unit": ""
+    },
+    {
+     "value": "33.3",
+     "unit": "ms"
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "20.0",
+     "unit": ""
+    },
+    {
+     "value": "140",
+     "unit": ""
+    },
+    {
+     "value": "136",
+     "unit": ""
+    },
+    {
+     "value": "22",
+     "unit": "fps"
+    },
+    {
+     "value": "17.8",
+     "unit": ""
+    },
+    {
+     "value": "939",
+     "unit": ""
+    },
+    {
+     "value": "18.2",
+     "unit": ""
+    },
+    {
+     "value": "573",
+     "unit": ""
+    },
+    {
+     "value": "18.8",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "16.2",
+     "unit": ""
+    },
+    {
+     "value": "17.2",
+     "unit": ""
+    },
+    {
+     "value": "20.1",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md), step 12 (2), the #629 row and its 3 Dec correction (line 616); [banana/research/2026-12-02-build3/dossiers.json](../../banana/research/2026-12-02-build3/dossiers.json), the checks S5, SL6 and S10 (upstream's 'Split at every n-th report' table: village 140 passes with no split, 939 at n=4; field 136 with no split, 573 at n=4 at 18.2 fps; the warm sweep's 763 at n=3 at 16.2 and 610 at n=4 at 17.2)",
+    "file": "../../banana/research/2026-12-02-build3/README.md",
+    "heading": null,
+    "lines": "616"
+   },
+   "belongs": "link 6: changes D6.8 (exam: gpu, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "af6db2a5b724",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED10",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 20,
+   "data": "The A830 uses UBWC 5 (6 is the A840's). Turnip has accepted UBWC 1 to 6 since Mesa 26.1.0 ('tu/kgsl: Add UBWC_5 and UBWC_6 support'); older builds, such as report 03's Mesa 24.1 KGSL builds, stop on this chip with 'unknown UBWC version 0x5' (D12.33), so no current build needs a 'UBWC v6' patch, and none older than 26.1.0 is used (C12.6). The UBWC flag hint (FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1) sets a bit on Adreno 740-era chips and does nothing with Mesa's A830 profile.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md](../../research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md), section 1 (the UBWC bullet) and section 3.3; [research/adreno-830/notes/verification/custom-drivers.verify.md](../../research/adreno-830/notes/verification/custom-drivers.verify.md), row custom-drivers-16 and 'Further findings the researcher missed', item 11 ('UBWC 5 support arrived with 26.1.0'); [research/03-running-recompiled-ports-and-open-questions.md](../../research/03-running-recompiled-ports-and-open-questions.md) ('Older 24.1 KGSL builds fail outright with \"unknown UBWC version 0x5\"')",
+    "file": "../../research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md",
+    "heading": "unknown UBWC version 0x5",
+    "lines": null
+   },
+   "belongs": "link 12: changes D12.41 (exam: turnip, first set, Q4; line exists but was not found)",
+   "checked": "",
+   "digest": "4bfe26043f9e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED11",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 21,
+   "data": "Turnip on KGSL uses no kernel timeline objects: a sync object is unsignalled, signalled, a context and timestamp, or a sync file, and Vulkan timeline semaphores are emulated in Mesa's runtime (vk_sync_timeline), which puts the queue in deferred submit mode: a submit whose waits are not yet met stays queued until a later flush. A wait on an unsignalled object first waits on the device's timeline_cond until a submit gives it a value (wait-before-signal without kernel support), and a submit's waits merge into at most one syncpoint of one IOCTL_KGSL_GPU_COMMAND. Read in Mesa main of 3 Dec; V30's tree, which also lacks !39751's KGSL timeline calls (D12.75), most likely works the same.",
+   "label": "[doc]; [inferred] (V30)",
+   "figures": [],
+   "source": {
+    "cell": "[expert/mesa/05-turnip-architecture.md](../../expert/mesa/05-turnip-architecture.md) (pin d6cc2dc2e495, 3 Dec 2026): section 4, the back-end table's 'Sync object' row (line 101); 'KGSL in depth', the sync-object list (lines 136-141) and 'Submission' (line 146); section 6, step 2 (line 207). Folds this part of staged MD13.",
+    "file": "../../expert/mesa/05-turnip-architecture.md",
+    "heading": null,
+    "lines": "101"
+   },
+   "belongs": "link 12 (exam: turnip, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "f2be6ed46f4e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED12",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 22,
+   "data": "On the phone's own driver (512.800.39) Banana Native F7 logs 'timelines: a zero-timeout fence query returned at once (0.0 ms): the GPU signals the timelines' in every stored session of 1-4 Dec: Qualcomm's driver answers a zero-timeout query without waiting, so it shows none of V30's zero-timeout stall (D15.20).",
+   "label": "[F7]; [inferred] (no stall)",
+   "figures": [
+    {
+     "value": "0.0",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 162 (line 164 in the 2 Dec log, 162 in the 3 Dec warm-up log and both 4 Dec logs); [research/adreno-830/notes/stock-driver.md](../../research/adreno-830/notes/stock-driver.md), row stock-driver-31; [research/adreno-830/notes/verification/stock-driver.verify.md](../../research/adreno-830/notes/verification/stock-driver.verify.md), row 'stock-driver-30, -31, -32, -62' (confirmed)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "162"
+   },
+   "belongs": "link 11 (exam: turnip, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "142098ab4dd1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED13",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 23,
+   "data": "The prewarm holds its compiles once the process holds 50 % of vm.max_map_count (32,765 of 65,530), and the driver's compiles leave maps behind, so a warm-up on an empty cache can take more than one start: the 1 Dec log ended at 31,694 maps (48 %) with its list unfinished. The hold has not been reached in a log: on 3 Dec, with the pipelines already in the cache, the warm-up finished (3,286 of 3,476 keys in 4.7 s, no slow compile) at 18-27 % of the limit. This is the part of D5.29 that stands; there it sits inside a 'Was:' quote of a line marked partly replaced, and D18.44 and O18.2 ('Several starts (D5.29)') do not restate it.",
+   "label": "[doc] (the runner's code, as report 12's evidence L4 reads it); [F7] (the logs)",
+   "figures": [
+    {
+     "value": "50",
+     "unit": "%"
+    },
+    {
+     "value": "32765",
+     "unit": ""
+    },
+    {
+     "value": "65530",
+     "unit": ""
+    },
+    {
+     "value": "31694",
+     "unit": ""
+    },
+    {
+     "value": "48",
+     "unit": "%"
+    },
+    {
+     "value": "3286",
+     "unit": ""
+    },
+    {
+     "value": "3476",
+     "unit": ""
+    },
+    {
+     "value": "4.7",
+     "unit": "s"
+    },
+    {
+     "value": "18",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), row L4-1, its re-check (line 28: vka_psogate.h:22, 47) and lines 158 and 167; [research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 1488; [research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log](../../research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log) lines 432, 501 and 511",
+    "file": "../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md",
+    "heading": null,
+    "lines": "28"
+   },
+   "belongs": "link 18: changes D5.29 (exam: vulkan, first set, Q2; line exists but was not found)",
+   "checked": "",
+   "digest": "041da4e18e0a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED14",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 24,
+   "data": "Runs A and E of 4 Dec (build 4, inner screen, one window and one swapchain each: 2184x1968, 4 images, format 37, FIFO, pre-rotated, created at 120.03 Hz, display timing; patch 0010 reads the panel every 240 presents). The runner voted 'window frame rate 30 fps (FIXED_SOURCE; touch boost: Android's)', later 20 fps. Run E's 400 pace lines: 194 at the 30 vote with the panel at 30.00-30.01 Hz, 182 at the 20 vote at 60.00-60.02 Hz, 24 at about 120 Hz (14 at the 30 vote, 10 at the 20). Run A's 492: at the 30 vote 224 at about 30 Hz and 88 at about 120; at the 20 vote 176 at 60.00-60.03 Hz, 3 at about 120 and 1 at 30 Hz. The panel went to about 120 Hz and came back by itself, with no new window, swapchain or vote: run A's 'display refresh' lines alternate 30.01 and 120.0x Hz, 22 times at the 30 vote. So a 30 vote gave a 30 Hz panel and a 20 vote 60 Hz; what lifts it to 120 Hz is open. Answers O18.1 for the inner screen.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "37",
+     "unit": ""
+    },
+    {
+     "value": "120.03",
+     "unit": "Hz"
+    },
+    {
+     "value": "240",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": "fps"
+    },
+    {
+     "value": "20",
+     "unit": "fps"
+    },
+    {
+     "value": "400",
+     "unit": ""
+    },
+    {
+     "value": "194",
+     "unit": ""
+    },
+    {
+     "value": "30.00",
+     "unit": ""
+    },
+    {
+     "value": "182",
+     "unit": ""
+    },
+    {
+     "value": "60.00",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "120",
+     "unit": "Hz"
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "492",
+     "unit": ""
+    },
+    {
+     "value": "224",
+     "unit": ""
+    },
+    {
+     "value": "88",
+     "unit": ""
+    },
+    {
+     "value": "176",
+     "unit": ""
+    },
+    {
+     "value": "30.01",
+     "unit": "Hz"
+    },
+    {
+     "value": "22",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": "Hz"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 183, 369, 430, 526, 528, 981, 1222, 10608 and 12958; [research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) lines 221, 379, 497-13984 (the 'display refresh' lines) and 14074; the pace lines' 'window N fps, panel X Hz' fields of both logs, counted 5 Dec",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "183, 369, 430, 526, 528, 981, 1222, 10608"
+   },
+   "belongs": "link 18 (exam: vulkan, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "47f3f19a8fc1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED15",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 25,
+   "data": "What a lower panel rate costs and saves at Ocarina's rates (build 3's analysis of patch 0010): a frame that misses its 33.3 ms slot waits for the panel's next refresh, on average about half a refresh: about 4 ms at 120 Hz, 8 ms at 60 Hz and 17 ms at 30 Hz (at worst 8.3, 16.7 and 33.3 ms). The lower rate saves about 0.1-0.3 W, estimated from Samsung's 2021 panel data and unmeasured on the Fold 7. That is why neither panel switch is a default.",
+   "label": "[report]; [other] (the power estimate: Samsung's 2021 panel data, not this phone)",
+   "figures": [
+    {
+     "value": "33.3",
+     "unit": "ms"
+    },
+    {
+     "value": "4",
+     "unit": "ms"
+    },
+    {
+     "value": "120",
+     "unit": "Hz"
+    },
+    {
+     "value": "8",
+     "unit": "ms"
+    },
+    {
+     "value": "60",
+     "unit": "Hz"
+    },
+    {
+     "value": "17",
+     "unit": "ms"
+    },
+    {
+     "value": "30",
+     "unit": "Hz"
+    },
+    {
+     "value": "8.3",
+     "unit": ""
+    },
+    {
+     "value": "16.7",
+     "unit": ""
+    },
+    {
+     "value": "0.1",
+     "unit": ""
+    },
+    {
+     "value": "2021",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md), section 9 (patch 0010), line 541; line 927",
+    "file": "../../banana/research/2026-12-02-build3/README.md",
+    "heading": null,
+    "lines": "541"
+   },
+   "belongs": "link 18 (exam: vulkan, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "f540af99b0bd",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED16",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 26,
+   "data": "Banana Native's vote is the three-argument ANativeWindow_setFrameRate, fetched with dlsym, with FIXED_SOURCE ('should be used for video content') unless DM_VK_FRAME_RATE_COMPAT=1 gives DEFAULT ('should be used when displaying game content'), the value SurfaceFlinger spares from touch boost. The NDK defines the call as setFrameRateWithChangeStrategy with ONLY_IF_SEAMLESS, 'Change the frame rate only if the transition is going to be seamless'; ALWAYS changes it 'even if the transition is going to be non-seamless'. Two levers are not built: the ALWAYS strategy, and re-sending the vote after every new swapchain (the runner sends it again after a new window, 1 Dec log lines 1470 and 1479, not after a swapchain made without one, line 1474).",
+   "label": "[doc]; [F7] (the 1 Dec log lines)",
+   "figures": [
+    {
+     "value": "1470",
+     "unit": ""
+    },
+    {
+     "value": "1479",
+     "unit": ""
+    },
+    {
+     "value": "1474",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/adreno-830/notes/platform-vendor-features.md](../../research/adreno-830/notes/platform-vendor-features.md), section Q5c, lines 402-407, 410 and 425-429; [research/adreno-830/notes/verification/platform-vendor-features.verify.md](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), row pv-74; [banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch](../../banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch), lines 128-143; [research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) lines 1466-1479",
+    "file": "../../research/adreno-830/notes/platform-vendor-features.md",
+    "heading": null,
+    "lines": "402-407, 410"
+   },
+   "belongs": "link 18 (exam: vulkan, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "cc5dca6f0e8b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED17",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 27,
+   "data": "As D7.15, with its practical rule 'at least 29 fps in every minute' written as 'a median of at least 29 fps in every minute': the row of FPS 07's table it comes from is the median's. A minute's median moves only when half its frames are late, so this rule does not catch a few late frames on any panel; the kit applies it so (floor_test: a minute fails when 1000 / its median interval is under target - 1).",
+   "label": "[inferred] (the thresholds); [doc] (the method; the kit's code)",
+   "figures": [
+    {
+     "value": "29",
+     "unit": "fps"
+    },
+    {
+     "value": "1000",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/07-proving-a-30-fps-floor.md](../../research/fps/07-proving-a-30-fps-floor.md), section 1, the table's 'Median' row (line 30); [kit/f7kit/stats.py](../../kit/f7kit/stats.py) lines 96-97 and 185",
+    "file": "../../research/fps/07-proving-a-30-fps-floor.md",
+    "heading": null,
+    "lines": "30"
+   },
+   "belongs": "link 7: changes D7.15 (exam: vulkan, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "8382f0b2d957",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED18",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 28,
+   "data": "The one controlled test (tarikbc/gtav-android: AYN Thor, 8 Gen 2, 16 GB, fan-cooled at 86–88 °C, GameNative 1.3.0, a custom FEX build, Legacy 1.0.3889.0, Epic copy). Prologue: 31.3 fps at the defaults (800×600, VSync Half), 59.5 at 720p borderless with VSync off. Benchmark pass 4: 42.1 base, 48.6 with the GPU at its top clock, 56.4 with the game pinned and the launchers parked on small cores. 1080p cost about 10% (one run). Run-to-run variance up to 10%. The author's own later correction: every run after the first TSO-off test, the GPU-clock, pin and parking runs among them, kept TSO off by mistake (the base run is not named among them). Like for like in pass 4, one run each: TSO off 57.1 fps and 102 frames over 50 ms, TSO on 52.5 and 401, TSO on with Social Club rendering in software 55.4 and 65. So TSO off was worth +3% to +9%, inside the noise, and the gap in long frames went with Social Club's renderer (59% of a core in play), not with TSO [inferred]. A pin alone gained 3%, inside the noise: it does not speed up a good run, it stops the \"bad mode\" (3 of 11 runs at 24–27 fps, with the game's heaviest threads parked on the little cores). So the clock and pin gains over the base may partly be TSO's [inferred]",
+   "label": "[other]; the readings [inferred]",
+   "figures": [
+    {
+     "value": "16",
+     "unit": "GB"
+    },
+    {
+     "value": "86",
+     "unit": ""
+    },
+    {
+     "value": "88",
+     "unit": "°C"
+    },
+    {
+     "value": "31.3",
+     "unit": "fps"
+    },
+    {
+     "value": "800",
+     "unit": ""
+    },
+    {
+     "value": "600",
+     "unit": ""
+    },
+    {
+     "value": "59.5",
+     "unit": ""
+    },
+    {
+     "value": "42.1",
+     "unit": ""
+    },
+    {
+     "value": "48.6",
+     "unit": ""
+    },
+    {
+     "value": "56.4",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "57.1",
+     "unit": "fps"
+    },
+    {
+     "value": "102",
+     "unit": ""
+    },
+    {
+     "value": "50",
+     "unit": "ms"
+    },
+    {
+     "value": "52.5",
+     "unit": ""
+    },
+    {
+     "value": "401",
+     "unit": ""
+    },
+    {
+     "value": "55.4",
+     "unit": ""
+    },
+    {
+     "value": "65",
+     "unit": ""
+    },
+    {
+     "value": "3",
+     "unit": "%"
+    },
+    {
+     "value": "9",
+     "unit": "%"
+    },
+    {
+     "value": "59",
+     "unit": "%"
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": "fps"
+    }
+   ],
+   "source": {
+    "cell": "D1.9's own sources; [research/fps/notes/gtav-translation-stack.md](../../research/fps/notes/gtav-translation-stack.md): claim translation-stack-06 (line 31), the Thor table (lines 102–105) and refinement 8 (line 184); [research/fps/notes/gtav-measurements.md](../../research/fps/notes/gtav-measurements.md), gtav-measurements-23 (line 48: Social Club's renderer helper 59% of a core); [research/02-cutting-edge-fixes-build-vs-use-roadmap.md](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md) lines 176 and 256; [research/fps/notes/verification/gtav-translation-stack.verify.md](../../research/fps/notes/verification/gtav-translation-stack.verify.md), 'New findings' item 5 (line 45: FEX aoe4-perf6-30, the Epic copy)",
+    "file": "../../research/fps/notes/gtav-translation-stack.md",
+    "heading": null,
+    "lines": "31"
+   },
+   "belongs": "link 1: changes D1.9 (its 'about 9%'; D1.10's TSO clause should point to it) (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "f5ef6b3175c8",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED19",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 29,
+   "data": "What TSO does inside FEX: with TSOEnabled each integer load becomes an acquire (ldapur with LRCPC2, else ldapr with LRCPC, else ldar) and each store a release (stlur with LRCPC2, else stlr), and HalfBarrierTSOEnabled back-patches an unaligned access to a plain access plus a barrier; accesses through RSP (the stack) are never TSO. Off, they are plain loads and stores, and with half-barrier off the back-patched ones get no barrier: 'aligned loadstores through the same code now become non-atomic'. Performance turns both off (D17.21).",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[expert/fex/06-memory-model-tso-smc-signals.md](../../expert/fex/06-memory-model-tso-smc-signals.md): the options table (lines 68 and 71), line 62 (RSP) and section 4, 'GPR loads' and 'GPR stores' (lines 85–92)",
+    "file": "../../expert/fex/06-memory-model-tso-smc-signals.md",
+    "heading": null,
+    "lines": "68"
+   },
+   "belongs": "link 13 (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "8140e1bb9042",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED20",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 30,
+   "data": "FEX's HandleErrata() turns LRCPC2's LDAPUR off (SupportsTSOImm9 false) when any core is an Arm Neoverse V2, V3, V3AE, Cortex-X3, X4, X925, C1-Ultra or C1-Premium (Arm erratum 3877900: LDAPUR runs with full acquire ordering, a large slowdown). Qualcomm Oryon is not on the list, and the check also runs under Wine, so on the Fold 7 (the probe's CPU name 'Oryon-1') FEX's TSO loads use ldapur if its cores report LRCPC2, as the SM8750 entries do (D13.23) [inferred; the phone's host features are unread].",
+   "label": "[doc]; the CPU name [F7] (the probe)",
+   "figures": [],
+   "source": {
+    "cell": "[expert/fex/01-tree-build-config.md](../../expert/fex/01-tree-build-config.md) line 359; [expert/fex/06-memory-model-tso-smc-signals.md](../../expert/fex/06-memory-model-tso-smc-signals.md) line 96; [expert/fex/05-flags-x87-and-vectors.md](../../expert/fex/05-flags-x87-and-vectors.md) line 218 (HandleErrata on the Wine path); [expert/fex/07-code-cache-and-performance.md](../../expert/fex/07-code-cache-and-performance.md) line 287; [kit/wine/results/2026-12-02-d3d12-probe-1.txt](../../kit/wine/results/2026-12-02-d3d12-probe-1.txt) line 9",
+    "file": "../../expert/fex/01-tree-build-config.md",
+    "heading": null,
+    "lines": "359"
+   },
+   "belongs": "link 13 (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "bf3938789686",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED21",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 31,
+   "data": "FEX 2611-gn-8 (22 Nov) already holds patches 0001–0013 of GameNative's FEX series (gn-7 of 15 Nov, v1.4.1's default for new containers, D16.7, stops at 0012), among them fixes for protected launchers and anti-tamper stepping, volatile code regions made opt-in (FEX_EXP_VOLATILE=1), a load fence next to volatile metadata that fixed a Counter-Strike 2 crash, and WoW64 exception fixes. 0013, 'Windows: honor ExtendedVolatileMetadata ranges and whole-module entries', in every tag from gn-8 to gn-13, translates a block lying wholly inside a FEX_EXTENDEDVOLATILEMETADATA range or named module without TSO for its integer loads and stores; listed instructions and Unity's displacement accesses keep TSO, vector accesses follow the global vector setting, and a block crossing the boundary keeps TSO. Upstream FEX since FEX-2608, the pin included, and so gn-7, relaxes a block only if it also holds an instruction listed by the image's own PE volatile metadata or by the entry, so there a range-only or module-only entry changes nothing in an image without PE volatile metadata; FEX PR #6150 (open on 3 Dec) would bring 0013's logic upstream.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "22",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/13-wine-proton/02-open-questions-answered.md](../../research/13-wine-proton/02-open-questions-answered.md), section 2 ('honouring FEX_EXTENDEDVOLATILEMETADATA ranges' among the patches in gn-8); [expert/fex/09-wine-arm64ec-and-wow64.md](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 7, 'Extended volatile metadata' and 'In flight' (lines 235–243); [expert/fex/11-bleeding-edge-2026.md](../../expert/fex/11-bleeding-edge-2026.md), section 9, item 1 (line 557); chain D16.7; github.com/GameNative/FEX, gamenative/series at tags gn-7, gn-8, gn-9, gn-10, gn-11 and gn-13 and patch 0013's commit message, read 5 Dec 2026",
+    "file": "../../research/13-wine-proton/02-open-questions-answered.md",
+    "heading": null,
+    "lines": "235–243"
+   },
+   "belongs": "link 13: changes D13.17 (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "b460a6011ec5",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED22",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 32,
+   "data": "The Sleep(0) throttle's one figure: in proton-wine PR #143, a closed draft, WINE_SLEEP0_THROTTLE=100,50 cut a Unity render thread on an AYN Odin 3 from 64.0 % to 42.8 % of a core (NtYieldExecution 30.6 % to 3.7 %) at an unchanged 60.0 fps, p95 16.9–17.0 ms, one launch each, the CPU at 96–100 °C in both. In GTA V on the AYN Thor one worker spent 99.6 % of its ntdll samples in NtDelayExecution, 'a polling loop that burns 42 % of a fast core'. Whether GameNative's builds, which carry PR #119's switch, honour the 100,50 form is not shown (S13.3).",
+   "label": "[8E] (AYN Odin 3, another game); [other] (AYN Thor)",
+   "figures": [
+    {
+     "value": "100",
+     "unit": "°C"
+    },
+    {
+     "value": "50",
+     "unit": ""
+    },
+    {
+     "value": "64.0",
+     "unit": "%"
+    },
+    {
+     "value": "42.8",
+     "unit": "%"
+    },
+    {
+     "value": "3.7",
+     "unit": "%"
+    },
+    {
+     "value": "60.0",
+     "unit": "fps"
+    },
+    {
+     "value": "16.9",
+     "unit": ""
+    },
+    {
+     "value": "17.0",
+     "unit": "ms"
+    },
+    {
+     "value": "96",
+     "unit": ""
+    },
+    {
+     "value": "99.6",
+     "unit": "%"
+    },
+    {
+     "value": "42",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/notes/gtav-translation-stack.md](../../research/fps/notes/gtav-translation-stack.md), claims translation-stack-07 and -14 (lines 32 and 39) and the Odin 3 table (line 117); [research/STALE-FIXED.md](../../research/STALE-FIXED.md) line 392",
+    "file": "../../research/fps/notes/gtav-translation-stack.md",
+    "heading": null,
+    "lines": "32"
+   },
+   "belongs": "link 13 (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "7db252864bad",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED23",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 33,
+   "data": "On the same Xiaomi 17T Pro, built-in benchmark, single runs (spread about 1 fps): ntsync off (PROTON_NO_NTSYNC=1) 18.7 against 49.9 fps, 62% lower; FEX Multiblock off 33.4 against 48.5, 31% lower; TSO off crashed after about 90 s; core pinning, FEX's L1/L2 cache switches, DXVK async and heap prefault gave no gain, and the FEX code cache was about 8 fps slower in both runs. Its Wine, proton-11.0-2-arm64ec-1 under GameNative 1.3.0, had no esync (no 11.0-2 release has, D13.56) and no WINEFSYNC, so ntsync off meant the wineserver, not esync. On the AYN Thor TSO off ran 57.1 against 52.5 fps, inside its 10% run-to-run spread, and the game exited once in about ten runs",
+   "label": "[other] (Xiaomi 17T Pro; AYN Thor); [inferred] (the fallback)",
+   "figures": [
+    {
+     "value": "1",
+     "unit": "fps"
+    },
+    {
+     "value": "18.7",
+     "unit": ""
+    },
+    {
+     "value": "49.9",
+     "unit": "fps"
+    },
+    {
+     "value": "62",
+     "unit": "%"
+    },
+    {
+     "value": "33.4",
+     "unit": ""
+    },
+    {
+     "value": "48.5",
+     "unit": ""
+    },
+    {
+     "value": "31",
+     "unit": "%"
+    },
+    {
+     "value": "90",
+     "unit": "s"
+    },
+    {
+     "value": "8",
+     "unit": "fps"
+    },
+    {
+     "value": "11.0",
+     "unit": ""
+    },
+    {
+     "value": "57.1",
+     "unit": ""
+    },
+    {
+     "value": "52.5",
+     "unit": "fps"
+    },
+    {
+     "value": "10",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "D7.7's own sources; [research/fps/notes/gtav-measurements.md](../../research/fps/notes/gtav-measurements.md), gtav-measurements-26 and -27 (lines 51–52), from GameNative discussion #2173; [research/fps/notes/verification/gtav-measurements.verify.md](../../research/fps/notes/verification/gtav-measurements.verify.md), gtav-measurements-26 (line 24: 'single-run spread is about ±1 FPS')",
+    "file": "../../research/fps/notes/gtav-measurements.md",
+    "heading": null,
+    "lines": "51–52"
+   },
+   "belongs": "link 7: changes D7.7 (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "af9b40b871c0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED24",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 34,
+   "data": "On an AYN Odin 3 (8 Elite, fan; cpu_capacity 792 ×6, 1024 ×2, no little cores), proton-wine PR #121 moved one of DOOM 2016's eight worker threads (WorkerThread_02, about 21% of a core like each of the others; the main thread stayed on all cores) to the two prime cores at nice −10: 52.1 against 51.5 fps standing still (52.6 against 52.1 in motion), p95 23.1 against 22.8 ms, CPU 78.5 against 69.5 °C, one launch each. Two Mono games hung (Terraria on the Odin 3, Cult of the Lamb on another device) and the PR is parked; uclamp returns EPERM to an app, while sched_setaffinity and nice down to −20 work.",
+   "label": "[8E] (AYN Odin 3, another game)",
+   "figures": [
+    {
+     "value": "792",
+     "unit": ""
+    },
+    {
+     "value": "1024",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": "%"
+    },
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "52.1",
+     "unit": ""
+    },
+    {
+     "value": "51.5",
+     "unit": "fps"
+    },
+    {
+     "value": "52.6",
+     "unit": ""
+    },
+    {
+     "value": "23.1",
+     "unit": ""
+    },
+    {
+     "value": "22.8",
+     "unit": "ms"
+    },
+    {
+     "value": "69.5",
+     "unit": "°C"
+    },
+    {
+     "value": "20",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/notes/gtav-translation-stack.md](../../research/fps/notes/gtav-translation-stack.md), claim translation-stack-15 (line 40) and the Odin 3 table (line 118); [research/fps/notes/verification/gtav-translation-stack.verify.md](../../research/fps/notes/verification/gtav-translation-stack.verify.md), translation-stack-15 (line 17) and 'New findings' item 7 (line 47)",
+    "file": "../../research/fps/notes/gtav-translation-stack.md",
+    "heading": null,
+    "lines": "40"
+   },
+   "belongs": "link 17 (exam: wine, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "d02db7ef9101",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED25",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 35,
+   "data": "The module split of the one GTA V thread profile (AYN Thor; 300 samples 10 ms apart, in the pinned run with the GPU at its top clock and, by the author's later note, TSO off): the main thread, whose critical path set the pace (D7.5), ran 58.7 % GTA5.exe code, 40.3 % ntdll and 0 % D3D11; the render thread, which submits the D3D11 calls, 48.7 % game code, 36.7 % ntdll and 13.7 % D3D11, that is DXVK; one worker 79.3 % ntdll, 99.6 % of it NtDelayExecution. So DXVK's own code, all that an ARM64EC DXVK would take out of FEX, never ran on the main thread; the largest share there was the game's own x86-64 code, emulated either way, then the event and semaphore calls (32–38 %).",
+   "label": "[other] (AYN Thor, Snapdragon 8 Gen 2, Adreno 740); [inferred] (the reading)",
+   "figures": [
+    {
+     "value": "300",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "ms"
+    },
+    {
+     "value": "58.7",
+     "unit": "%"
+    },
+    {
+     "value": "40.3",
+     "unit": "%"
+    },
+    {
+     "value": "48.7",
+     "unit": "%"
+    },
+    {
+     "value": "36.7",
+     "unit": "%"
+    },
+    {
+     "value": "13.7",
+     "unit": "%"
+    },
+    {
+     "value": "79.3",
+     "unit": "%"
+    },
+    {
+     "value": "99.6",
+     "unit": "%"
+    },
+    {
+     "value": "32",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/notes/gtav-translation-stack.md](../../research/fps/notes/gtav-translation-stack.md), 'Measurement tables', the line under the AYN Thor table (line 110); [research/fps/notes/gtav-settings.md](../../research/fps/notes/gtav-settings.md), claim gtav-settings-02 (line 57); [research/fps/notes/verification/gtav-translation-stack.verify.md](../../research/fps/notes/verification/gtav-translation-stack.verify.md), row translation-stack-07 (corrections 1 and 3)",
+    "file": "../../research/fps/notes/gtav-translation-stack.md",
+    "heading": null,
+    "lines": "110"
+   },
+   "belongs": "link 14 (exam: dxvk, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "8f994ab203b9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED26",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 36,
+   "data": "On an AYN Thor (Snapdragon 8 Gen 2, Adreno 740; GameNative 1.3.0 with the project's custom FEX build, GPU governor default) an ARM64EC DXVK 2.4.1-1 against GameNative's x86-64 build: benchmark pass 4 41.0 and 40.5 fps against 42.1, 'about 4 % slower ... uniformly, in two runs'; the whole benchmark 34.1 and 36.8 fps against 38.6; 275 and 185 frames over 50 ms against 120, 1.5 to 2.3 times as many; dxvk-cs fell from 39 % to 33.5 % of a core. On a floor's own measure, long frames, the native build did worse, not only slower. Chapter 04 once put the 39 % on the Fold 7; it now names the Thor.",
+   "label": "[other] (AYN Thor, Snapdragon 8 Gen 2)",
+   "figures": [
+    {
+     "value": "41.0",
+     "unit": ""
+    },
+    {
+     "value": "40.5",
+     "unit": "fps"
+    },
+    {
+     "value": "42.1",
+     "unit": ""
+    },
+    {
+     "value": "4",
+     "unit": "%"
+    },
+    {
+     "value": "34.1",
+     "unit": ""
+    },
+    {
+     "value": "36.8",
+     "unit": "fps"
+    },
+    {
+     "value": "38.6",
+     "unit": ""
+    },
+    {
+     "value": "275",
+     "unit": ""
+    },
+    {
+     "value": "185",
+     "unit": ""
+    },
+    {
+     "value": "50",
+     "unit": "ms"
+    },
+    {
+     "value": "120",
+     "unit": ""
+    },
+    {
+     "value": "1.5",
+     "unit": ""
+    },
+    {
+     "value": "2.3",
+     "unit": ""
+    },
+    {
+     "value": "39",
+     "unit": "%"
+    },
+    {
+     "value": "33.5",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/notes/gtav-translation-stack.md](../../research/fps/notes/gtav-translation-stack.md), 'Measurement tables', AYN Thor table: rows 'Baseline' (line 100) and 'ARM64EC DXVK 2.4.1-1 instead of the x86-64 build (GPU governor default)' (line 107), and the quote at line 73; [research/fps/notes/verification/gtav-translation-stack.verify.md](../../research/fps/notes/verification/gtav-translation-stack.verify.md), item 5 (line 45: the custom FEX build); [research/upstream-dxvk/20-dxvk-on-the-fold-7.md](../../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 8",
+    "file": "../../research/fps/notes/gtav-translation-stack.md",
+    "heading": null,
+    "lines": "100"
+   },
+   "belongs": "link 14: changes D14.17 (exam: dxvk, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "d5395ab2e3bc",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED27",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 37,
+   "data": "Turnip's KGSL backend (tu_knl_kgsl.cc) builds sparse and lazy memory on KGSL virtual buffer objects (KGSL_MEMFLAGS_VBO). A sparse bind, which the sparse queue family submits (queue_submit_sparse), is one IOCTL_KGSL_GPU_AUX_COMMAND per bind, only the first carrying the waits; lazy memory binds its pages with IOCTL_KGSL_GPUMEM_BIND_RANGES on first use. In DXVK's tiled path a sparse bind waits for earlier graphics and transfer work and signals the graphics timeline, so binds serialise the queues, one reason tiled resources are expensive. A Direct3D 12 UpdateTileMappings most likely reaches Turnip the same way, as a Vulkan sparse bind from VKD3D-Proton. None of this has run on the phone: the 2 Dec probe created reserved resources and mapped no tile.",
+   "label": "[doc]; [inferred] (that VKD3D-Proton's tile mappings take this path)",
+   "figures": [
+    {
+     "value": "12",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[expert/mesa/05-turnip-architecture.md](../../expert/mesa/05-turnip-architecture.md) lines 102 (the KGSL column: virtual BOs, KGSL_MEMFLAGS_VBO, IOCTL_KGSL_GPUMEM_BIND_RANGES), 134 (lazy memory), 148 (sparse binds) and 206 (queue_submit_sparse); [research/upstream-dxvk/04-command-stream-context-and-submission.md](../../research/upstream-dxvk/04-command-stream-context-and-submission.md) line 93; [research/upstream-dxvk/05-memory-resources-and-synchronization.md](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md) line 77; [kit/wine/tools/d3d12probe/f7d3d12probe.c](../../kit/wine/tools/d3d12probe/f7d3d12probe.c) lines 598-618 (and no tile-mapping call anywhere in the file)",
+    "file": "../../expert/mesa/05-turnip-architecture.md",
+    "heading": null,
+    "lines": "102"
+   },
+   "belongs": "link 15 (exam: dx12, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "4f859aeea913",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED28",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 38,
+   "data": "A dump of Qualcomm's 512.800.72 (driverVersion 0x80320048, driver dated 02/12/26) from another Snapdragon 8 Elite phone: sparse binding, buffer and 2D-image residency, the standard 2D block shape and non-resident strict, but sparseResidencyAliased 0, sparseResidencyImage3D 0, shaderResourceResidency 0 and shaderResourceMinLod 0, so by VKD3D-Proton's rules no tiled resources, and tier 1 at most even with aliasing; shaderDenormPreserveFloat32 0 (by VKD3D-Proton's rules, shader model 6.0), subgroup size 64 (min 64, max 64); no VK_EXT_graphics_pipeline_library, fragment_shader_interlock, compute_shader_derivatives or memory_budget; ray queries and acceleration structures, but no ray-tracing pipelines or mesh shaders. The phone's own 512.800.39 has not been dumped.",
+   "label": "[8E]",
+   "figures": [
+    {
+     "value": "6.0",
+     "unit": ""
+    },
+    {
+     "value": "64",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/adreno-830/notes/verification/translation-layers.verify.md](../../research/adreno-830/notes/verification/translation-layers.verify.md), row 'translation-layers-13 to 16 (Qualcomm column)' (line 41); the tier rule: [research/adreno-830/notes/verification/stock-driver.verify.md](../../research/adreno-830/notes/verification/stock-driver.verify.md), row stock-driver-45 (line 52)",
+    "file": "../../research/adreno-830/notes/verification/translation-layers.verify.md",
+    "heading": null,
+    "lines": "41"
+   },
+   "belongs": "link 15: changes D15.10 (exam: dx12, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "704aaa7c4f83",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED29",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 39,
+   "data": "Patch 0004 asks Steam with `runCatching { withTimeout(20_000) { steamApps.getLegacyGameKey(appId).toFuture().await() } }`, sent from `CoroutineScope(Dispatchers.Main).launch`. JavaSteam's job cancels itself when unanswered past its own timeout, 10 s by default and settable on the job (`AsyncJob.timeout`; `AsyncJobSingle.setFailed` cancels it, MD1), so the 20 s `withTimeout` never fires first and a longer one alone changes nothing. `runCatching` also catches `CancellationException`, so a real cancellation of the surrounding work becomes a message; and the scope is tied to no lifecycle, so the request and its messages outlive the screen (only the key dialog falls back to a snackbar once the activity has gone). The fix: a lifecycle scope; catch the timeout and the job's failure explicitly and rethrow other cancellations; set the job's timeout before `toFuture()` (30–60 s) or retry as steam-cdkey does (up to three more tries, 2 s apart); and say 'Steam did not answer'",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "10",
+     "unit": "s"
+    },
+    {
+     "value": "20",
+     "unit": "s"
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": "s"
+    },
+    {
+     "value": "2",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "[kit/gamenative/patches/0004-show-steam-cd-key.patch](../../kit/gamenative/patches/0004-show-steam-cd-key.patch) lines 36–48 (getLegacyGameKey), 80–81 (the scope) and 122–129 (the dialog's fallback); [audit/2026-12-04-grading/04-apps-emulators.md](../../audit/2026-12-04-grading/04-apps-emulators.md), errors, item 3 (lines 72–78); [kit/tools/steam-cdkey/README.md](../../kit/tools/steam-cdkey/README.md) line 25 ('What it sends'); [kit/gamenative/README.md](../../kit/gamenative/README.md) line 24; JavaSteam master (Longi94/JavaSteam) types/AsyncJob.kt lines 28 (var timeout) and 48 (DEFAULT_TIMEOUT_MS = 10_000L) and types/AsyncJobSingle.kt lines 54–60 (setFailed cancels the job on timeout), read 5 Dec 2026; GameNative's gamenative-latest branch of JavaSteam answered 404 here, so the README's reading stands for it",
+    "file": "../../kit/gamenative/patches/0004-show-steam-cd-key.patch",
+    "heading": null,
+    "lines": "36–48"
+   },
+   "belongs": "link 8 (exam: gamenative, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "5eedb47496f3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED30",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 40,
+   "data": "Banana Native F7's thread-placement switches are two, both live and diagnostic: `DM_VK_AFF_ALL=<mask>` sets the CPU affinity of every thread of the process when the value changes (`sched_setaffinity`) and logs the thread count (for 63, expect 'DM_VK_AFF_ALL=0x3f: N threads'); `DM_VK_AFF_REPLAY=<mask>` sets the replay worker's only. No switch places the encoder alone. The replay and encoder threads already run at nice −8 (the replay by `DM_VK_REPLAY_NICE`, logged 'replay thread …: priority -8' in both 4 Dec runs; the encoder in `vka_enc.c`). An adb shell cannot pin another app's threads (`sched_setaffinity` needs the same user or CAP_SYS_NICE), and whether One UI keeps an app's mask is untested",
+   "label": "[doc] (patch 0005's switch table; the build 3 dossier, C9's checks; the sched_setaffinity man page); [F7] (the priority line, line 239 of both 4 Dec logs)",
+   "figures": [
+    {
+     "value": "63",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch](../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) lines 166–167; [banana/research/2026-12-02-build3/dossiers.json](../../banana/research/2026-12-02-build3/dossiers.json), C9 and its checks (vka_enc.c line 469; vka_worker.c lines 58–72); [research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) and [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), line 239; [research/13-measurement-gaps/notes/gap-cpu-heat-budget.md](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md) line 60 (cpu-heat-33); [research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md) line 16 (L4-10)",
+    "file": "../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch",
+    "heading": null,
+    "lines": "166–167"
+   },
+   "belongs": "link 18 (exam: android, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "40e20465c36e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED31",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 41,
+   "data": "The runner's ADPF session on this phone (run E, 4 Dec): the platform reports 'sessions 1, power efficiency 1, surface binding 0, graphics pipeline 0, auto CPU 0, auto GPU 0; report with GPU time yes'; the session is asked for as part of the graphics pipeline all the same ('ADPF session (graphics pipeline): 1 threads, target 16.67 ms'), so it works as a plain one; its target then follows the cap (50.00 and 33.33 ms) and frames report their GPU time; nothing in the runner calls the power-efficiency mode. The present thread also asks for a hint session in place of the time-constraint policy (period 50 ms, 2 ms asked). A session acts only on its own threads (D4.11), so it neither places the encoder nor shows where it ran, and which thread the graphics-pipeline session holds is not logged (`dumpsys performance_hint` during play shows it). This answers D18.30's 'whether it was made is not logged'",
+   "label": "[F7] (run E log lines 171, 172, 178, 363, 376, 429 and 10579); [doc] (the build 3 dossier, H9 and its checks)",
+   "figures": [
+    {
+     "value": "16.67",
+     "unit": "ms"
+    },
+    {
+     "value": "50.00",
+     "unit": ""
+    },
+    {
+     "value": "33.33",
+     "unit": "ms"
+    },
+    {
+     "value": "50",
+     "unit": "ms"
+    },
+    {
+     "value": "2",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 171, 172, 178, 363, 376, 429 and 10579; [banana/research/2026-12-02-build3/dossiers.json](../../banana/research/2026-12-02-build3/dossiers.json), H9 and its checks ('Nothing calls a power-efficiency API'; the session made with a flag the platform reports unsupported); [banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch](../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) line 162 (DM_VK_ADPF_PIPELINE); [chain/18-banana-native.md](../../chain/18-banana-native.md) line 49 (D18.30)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "171, 172, 178, 363, 376, 429"
+   },
+   "belongs": "link 18 (exam: android, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "b85c82d046e5",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED32",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 42,
+   "data": "What an unrooted adb shell may read for CPU work, by Android 16's policy (LineageOS's copy; Samsung's policy unread, so all untested on the Fold 7): each cpufreq policy's `scaling_cur_freq`, `scaling_max_freq` and `stats/time_in_state` (time at each clock in 10 ms units, idle included, so per-CPU busy time goes beside it); `/proc/stat`; any app's per-thread `/proc/<pid>/task/*/stat` fields 14, 15 and 39 (user time, system time, the CPU it last ran on: a snapshot, so sample it often); `dumpsys performance_hint` during play; and one Perfetto trace with `sched/sched_switch`, `power/cpu_frequency` and `power/cpu_frequency_limits` (whether `power/gpu_frequency` exists on this kernel is untested). With these a run tells a clamp from an idle governor, and a prime core from a performance core, which `f7 bench`'s one current clock per cluster cannot",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "10",
+     "unit": "ms"
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "39",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget.md](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md) lines 14 and 16, lines 55–58 (cpu-heat-28 to cpu-heat-31) and table C (lines 144–147 and 152); [research/13-measurement-gaps/README.md](../../research/13-measurement-gaps/README.md) line 75; [chain-inbox/2026-12-04-grading/README.md](../../chain-inbox/2026-12-04-grading/README.md), GRO1 (the Perfetto events); [chain-inbox/2026-12-04-merged-branches/README.md](../../chain-inbox/2026-12-04-merged-branches/README.md), MD10 (power/gpu_frequency untested)",
+    "file": "../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
+    "heading": null,
+    "lines": "14"
+   },
+   "belongs": "link 10 (exam: android, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "027e0b76e017",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED33",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 43,
+   "data": "Report 13's differential test for one CPU lever's watts: same scene, same cap, phone cool, three minutes an arm with `f7 bench --sample-s 1`, the lever's watts being the difference in mean `power_w` over minutes 2 and 3; differences under about 0.2 W are inside the battery gauge's noise; repeat in the order A, B, B, A. On this Fold 7 the shell is refused `current_now` (RD6), so `bench`'s power columns stay empty ('battery current is not readable'): read `dumpsys battery`'s current now, or the charge counter, instead",
+   "label": "[doc] (report 13's method; bench.py); [inferred] (the 0.2 W figure: the gauge guidance it cites gives none); [F7] (RD6)",
+   "figures": [
+    {
+     "value": "0.2",
+     "unit": "W"
+    }
+   ],
+   "source": {
+    "cell": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget.md](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md) line 256; [research/fps/notes/gap-power-budget.md](../../research/fps/notes/gap-power-budget.md) line 65 (power-budget-41); [kit/f7kit/bench.py](../../kit/f7kit/bench.py) lines 60 and 322; [chain-inbox/2026-12-04-fold7-runs/data.md](../../chain-inbox/2026-12-04-fold7-runs/data.md) line 16 (RD6)",
+    "file": "../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
+    "heading": null,
+    "lines": "256"
+   },
+   "belongs": "link 7 (exam: android, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "95f9eebf99e9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED34",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 44,
+   "data": "Ocarina's village view (2,500 or more draws a frame), from the five-second lines (clock now / cap) and the pace-cost lines: run A, bare, at status 3 in 193 of 194 lines, caps 1,996 / 1,958 MHz in 111 and 1,785 / 1,689 in 51; the prime pair at its 1,958 cap in 111, the performance cores at 1,152 MHz in 155; the encoder on a core 58.1 ms a frame (median), the replay worker 40.9 ms, 0.0 ms waiting for a core, 12.2 fps. Run E, cooled, caps at the top in 144 of 192 lines (status 0 in 66, 1 in 19, 2 in 59); in those the prime pair at 1,017 MHz in 86, the performance cores at 2,745 MHz in 63 and 3,532 in 27; the encoder 61.0 ms, the replay 43.0 ms, 0.2 ms waiting, 11.9 fps. So the busy threads ran on the prime pair under the 2 GHz caps and on CPUs 0–5 under the top caps, and a prime core did about 1.5 times the encoder's work a MHz of a performance core (58.1 × 1,958 against 61.0 × 2,745), not report 13's +5.7 % (cpu-heat-08, from the reference tree's capacities; its 0.4 W a busy thread is at the 2 GHz clamp). Under status-3 caps `DM_VK_AFF_ALL=63` would then slow the encoder by tens of percent, not 6 %",
+   "label": "[F7] (the clocks, caps and thread times); [inferred] (the placement and the per-MHz ratio: clocks sampled once in 5 s, two runs)",
+   "figures": [
+    {
+     "value": "2500",
+     "unit": ""
+    },
+    {
+     "value": "193",
+     "unit": ""
+    },
+    {
+     "value": "194",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": "MHz"
+    },
+    {
+     "value": "111",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    },
+    {
+     "value": "51",
+     "unit": ""
+    },
+    {
+     "value": "1152",
+     "unit": "MHz"
+    },
+    {
+     "value": "155",
+     "unit": ""
+    },
+    {
+     "value": "58.1",
+     "unit": "ms"
+    },
+    {
+     "value": "40.9",
+     "unit": "ms"
+    },
+    {
+     "value": "0.0",
+     "unit": "ms"
+    },
+    {
+     "value": "12.2",
+     "unit": "fps"
+    },
+    {
+     "value": "144",
+     "unit": ""
+    },
+    {
+     "value": "192",
+     "unit": ""
+    },
+    {
+     "value": "66",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "59",
+     "unit": ""
+    },
+    {
+     "value": "1017",
+     "unit": "MHz"
+    },
+    {
+     "value": "86",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": "MHz"
+    },
+    {
+     "value": "63",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": ""
+    },
+    {
+     "value": "61.0",
+     "unit": "ms"
+    },
+    {
+     "value": "43.0",
+     "unit": "ms"
+    },
+    {
+     "value": "0.2",
+     "unit": "ms"
+    },
+    {
+     "value": "11.9",
+     "unit": "fps"
+    },
+    {
+     "value": "2",
+     "unit": "GHz"
+    },
+    {
+     "value": "1.5",
+     "unit": ""
+    },
+    {
+     "value": "13",
+     "unit": ""
+    },
+    {
+     "value": "5.7",
+     "unit": "%"
+    },
+    {
+     "value": "0.4",
+     "unit": "W"
+    },
+    {
+     "value": "6",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) and [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), the pace and pace-cost lines with 2,500 or more draws (for example run E lines 12958–12959), counted 5 Dec; [research/13-measurement-gaps/notes/gap-cpu-heat-budget.md](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md) line 35 (cpu-heat-08)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log",
+    "heading": null,
+    "lines": "12958–12959"
+   },
+   "belongs": "link 5 (exam: android, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "55455093f985",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED35",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 45,
+   "data": "On an AYN Odin 3 (same chip), GameNative's Processor Affinity moving one worker thread onto the prime cores gave 52.1 against 51.5 fps and 9 °C more in DOOM 2016, the main thread not pinned: the one same-chip measurement of thread placement, run the other way from run K's `DM_VK_AFF_ALL=63`",
+   "label": "[8E] (AYN Odin 3, GameNative; one comparison)",
+   "figures": [
+    {
+     "value": "52.1",
+     "unit": ""
+    },
+    {
+     "value": "51.5",
+     "unit": "fps"
+    },
+    {
+     "value": "9",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/04-gta-v-in-gamenative.md](../../research/fps/04-gta-v-in-gamenative.md), section 5, the 'Processor Affinity' row (line 142); [research/13-measurement-gaps/notes/gap-cpu-heat-budget.md](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md) line 53 (cpu-heat-26)",
+    "file": "../../research/fps/04-gta-v-in-gamenative.md",
+    "heading": null,
+    "lines": "142"
+   },
+   "belongs": "link 5 (exam: android, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "6298954d87c0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED36",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 46,
+   "data": "Patch 0005 (builds 3 and 4; host-DCVS kernel, Keep GPU clock up off): the floor drops to the governor after 30–60 light frames (p90 under 28.3 ms) and takes the top clock at once above 32.3 ms. A menu left within 300 frames of its drop counts as a drop taken back: the next drop then waits 300 frames, doubling up to 4,800 while that repeats, and a drop that holds (600 frames) sets it back to 300. Off: DM_VK_GPU_FLOOR_AUTO=0 (live), or Game settings › Keep GPU clock up (at launch), which keeps the top-clock floor in every scene. Proof from a cool start: 'KGSL 0 % (0)' and MHz below the cap in menus, 'KGSL 100 % (0)' in play, an interior at 29.5 fps or more with no more drops than with it off.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": ""
+    },
+    {
+     "value": "28.3",
+     "unit": "ms"
+    },
+    {
+     "value": "32.3",
+     "unit": "ms"
+    },
+    {
+     "value": "300",
+     "unit": ""
+    },
+    {
+     "value": "4800",
+     "unit": ""
+    },
+    {
+     "value": "600",
+     "unit": ""
+    },
+    {
+     "value": "29.5",
+     "unit": "fps"
+    }
+   ],
+   "source": {
+    "cell": "[banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch](../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch), header lines 38–42 (thresholds and back-off) and 47 ('Off:')",
+    "file": "../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch",
+    "heading": null,
+    "lines": "38–42"
+   },
+   "belongs": "link 18: changes D18.46 (exam: switch, first set, Q2; chain lacks the line)",
+   "checked": "",
+   "digest": "7443612f5603",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED37",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 47,
+   "data": "On the owner's phone 500.6 of 818.1 counted occlusion reports a frame read 0 in log3 (61 %), and 603.4 of 1,285.9 in log2 (47 %); that share cannot tell a false zero from a hidden object. Patch 0007 (build 3) adds an 'occlusion flips' line every 5 s: per report address, counts lost and regained a frame, with the share of reports at an address seen before; at a still camera, about equal numbers above 0 are flips that no motion explains. The hold works per address, so read that share and the draws a frame before trusting it: it fails if addresses do not stay with one object. Run E (4 Dec, build 4, walls on): on Link's porch facing the village (03:25–03:41, 187 lines) 21–23 % of about 2,450–2,490 reports a frame were at an address seen before, and lost ran 6–8 times regained (110.7–123.0 against 13.9–19.7 a frame); in the house (03:12–03:24, 155 lines) 28–53 %, lost 36.0–71.8 against 6.9–23.3. 'Lost about equal to regained' appeared in neither.",
+   "label": "[F7] (log3, log2, run E); [doc] (patch 0007; the plan's risk)",
+   "figures": [
+    {
+     "value": "500.6",
+     "unit": ""
+    },
+    {
+     "value": "818.1",
+     "unit": ""
+    },
+    {
+     "value": "61",
+     "unit": "%"
+    },
+    {
+     "value": "603.4",
+     "unit": ""
+    },
+    {
+     "value": "1285.9",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": "%"
+    },
+    {
+     "value": "5",
+     "unit": "s"
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "187",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": "%"
+    },
+    {
+     "value": "2450",
+     "unit": ""
+    },
+    {
+     "value": "2490",
+     "unit": ""
+    },
+    {
+     "value": "110.7",
+     "unit": ""
+    },
+    {
+     "value": "123.0",
+     "unit": ""
+    },
+    {
+     "value": "13.9",
+     "unit": ""
+    },
+    {
+     "value": "19.7",
+     "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "155",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": ""
+    },
+    {
+     "value": "53",
+     "unit": "%"
+    },
+    {
+     "value": "36.0",
+     "unit": ""
+    },
+    {
+     "value": "71.8",
+     "unit": ""
+    },
+    {
+     "value": "6.9",
+     "unit": ""
+    },
+    {
+     "value": "23.3",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "log3 L1423; patch 0007 header; [banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md), step 15, Risk (line 731); [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), the 'occlusion flips' lines 10745–14551 (porch) and 2343–10613 (house)",
+    "file": "../../banana/research/2026-12-02-build3/README.md",
+    "heading": null,
+    "lines": "731"
+   },
+   "belongs": "link 6: changes D6.14 (exam: switch, first set, Q3; chain lacks the line)",
+   "checked": "",
+   "digest": "85f8c621f080",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED38",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 48,
+   "data": "Keep cave walls is a workaround, not a cure (the cause is open, D6.13): it ends the depth pass right after a counted report. v0.3.54 does so at every report, which on an Odin 3 cost Hyrule Field 20.1 → 12.5 fps, Kokiri village about 20 → 10 and Castle Town about 22 → 15. PR #629, in the F7 build and on by default there (patch 0002), does it at every 3rd report: no drop-outs at the spots tested (0 of 30 and 0 of 32 screenshots). Its cost like for like against no split is measured only at every 4th report: about 10 % (village 20.0 → 17.8, Hyrule Field 20.1 → 18.2). The field's 16.2 fps at every 3rd comes from a separate sweep on a warm phone (every 2nd 14.4, every report 11.9, every 4th 17.2), so 20.1 → 16.2 is not a like-for-like pair, and the village was not measured at every 3rd.",
+   "label": "[8E] (AYN Odin 3; 0x80320048 for PR #629); [doc] (the game note, PR #629)",
+   "figures": [
+    {
+     "value": "12.5",
+     "unit": "fps"
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "22",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "32",
+     "unit": ""
+    },
+    {
+     "value": "20.0",
+     "unit": ""
+    },
+    {
+     "value": "17.8",
+     "unit": ""
+    },
+    {
+     "value": "18.2",
+     "unit": ""
+    },
+    {
+     "value": "16.2",
+     "unit": "fps"
+    },
+    {
+     "value": "14.4",
+     "unit": ""
+    },
+    {
+     "value": "11.9",
+     "unit": ""
+    },
+    {
+     "value": "17.2",
+     "unit": ""
+    },
+    {
+     "value": "20.1",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[banana/README.md](../../banana/README.md), the PR #629 row and its 3 Dec correction (line 11); [banana/research/2026-12-02-build3/dossiers.json](../../banana/research/2026-12-02-build3/dossiers.json), the checks of S5 and SL6 (upstream's n-table: no split → n=4, field 20.1 → 18.2, village 20.0 → 17.8; field at n=3 16.2, warm)",
+    "file": "../../banana/README.md",
+    "heading": null,
+    "lines": "11"
+   },
+   "belongs": "link 6: changes D6.5 (exam: switch, first set, Q3; chain lacks the line)",
+   "checked": "",
+   "digest": "24970383046c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED39",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 49,
+   "data": "D6.19 as it stands, with after '45–60 s an arm': 'frame cost compared only between arms next to each other in time, as GPU busy p50 × GPU MHz from the pace lines. Every published fix and split cadence was measured on 0x80320048 (V@0800.72); these sessions rank the causes and measure the split's real cost on this phone's 0x80320027.'",
+   "label": "[doc] (the plan)",
+   "figures": [
+    {
+     "value": "45",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": "s"
+    },
+    {
+     "value": "0800.72",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md), User actions 9: Setup (line 948) and Why (line 985); Root causes (line 81)",
+    "file": "../../banana/research/2026-12-02-build3/README.md",
+    "heading": null,
+    "lines": "948"
+   },
+   "belongs": "link 6: changes D6.19 (exam: switch, first set, Q3; chain lacks the line)",
+   "checked": "",
+   "digest": "de6e76528717",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED40",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 50,
+   "data": "No mesh shaders: the phone's driver lacks them (log lines 155–156), so the app draws mesh work through compute (13,871 draws in 6,143 batches, line 1425). Upstream Turnip has none; a community Turnip's (R3) emulated path ran 46.2 against the app's own 46.45 ms at Kokiri and 49.35 against 50.45 ms on a roam on an Odin 3, and hung twice in Mario Kart World, which it ran at 52.8 against Turnip v32's 58.1 fps: that game needs DM_VK_MESH_EMU=1 (the app's own lowering) on a Turnip that advertises the extension. The Adreno 840 has mesh shading.",
+   "label": "[F7] (the log); [doc]; [8E] (AYN Odin 3)",
+   "figures": [
+    {
+     "value": "155",
+     "unit": ""
+    },
+    {
+     "value": "156",
+     "unit": ""
+    },
+    {
+     "value": "13871",
+     "unit": ""
+    },
+    {
+     "value": "6143",
+     "unit": ""
+    },
+    {
+     "value": "1425",
+     "unit": ""
+    },
+    {
+     "value": "46.2",
+     "unit": ""
+    },
+    {
+     "value": "46.45",
+     "unit": "ms"
+    },
+    {
+     "value": "49.35",
+     "unit": ""
+    },
+    {
+     "value": "50.45",
+     "unit": "ms"
+    },
+    {
+     "value": "52.8",
+     "unit": ""
+    },
+    {
+     "value": "58.1",
+     "unit": "fps"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/notes/ocarina-adreno830-driver-mesh.md](../../research/fps/notes/ocarina-adreno830-driver-mesh.md), row adreno830-driver-mesh-17 (line 43) and 'Contradictions with the earlier reports', item 2 (line 170)",
+    "file": "../../research/fps/notes/ocarina-adreno830-driver-mesh.md",
+    "heading": null,
+    "lines": "43"
+   },
+   "belongs": "link 18: changes D18.14 (exam: switch, first set, Q4; reasoning error)",
+   "checked": "",
+   "digest": "3452d039e1fb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED41",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 51,
+   "data": "Run E, Link's porch over Kokiri village, cap 20, Keep cave walls on: the fast and slow phases record the same frame (3,075–3,090 draws, 907–908 render passes, 10.0 submissions in 14.0 parts, about 20,433 encoder calls, about 2,466 occlusion reports and 788–789 passes closed by the split a frame). Fast (03:25:19–44, thermal 2, GPU 1,050–1,200 MHz, CPU caps 2,745 / 2,649–2,841): 17.6–18.4 fps, replay recording 54.3–56.8 ms a frame (its CPU 25.7–27.3), GPU busy p50 51.1–54.2 ms; encoder busy 39.73 ms for 20,434 calls (1.94 µs a call). Slow (line 12958, status 1, caps 3,532 / 4,473, GPU 1,200): 11.2 fps, recording 88.8 ms (its CPU 43.4), GPU 48.5 ms; encoder busy 59.84 ms for 20,433 calls (2.93 µs, ×1.51). Per call: passes 12.0–12.4 against 18.6 µs (1,820–1,821 calls), push descriptors 1.06–1.07 against 1.76, draws 0.57–0.58 against 0.97, part submits 0.23–0.26 against 0.32 ms; barriers 0.18 ms a frame in both. The replay's own draw path 2.24–3.21 against 5.92 µs a draw (resolve 0.09 → 0.15, images+pass+key 0.67–0.68 → 1.11, pipeline 0.12 → 0.20, sets 1.14–2.09 → 4.08). In both phases the frame interval equals the recording time; the GPU nearly bounds the fast frame and idles about 40 ms of the slow one.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "3075",
+     "unit": ""
+    },
+    {
+     "value": "3090",
+     "unit": ""
+    },
+    {
+     "value": "907",
+     "unit": ""
+    },
+    {
+     "value": "908",
+     "unit": ""
+    },
+    {
+     "value": "10.0",
+     "unit": ""
+    },
+    {
+     "value": "14.0",
+     "unit": ""
+    },
+    {
+     "value": "20433",
+     "unit": ""
+    },
+    {
+     "value": "2466",
+     "unit": ""
+    },
+    {
+     "value": "788",
+     "unit": ""
+    },
+    {
+     "value": "789",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "44",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "2649",
+     "unit": ""
+    },
+    {
+     "value": "2841",
+     "unit": ""
+    },
+    {
+     "value": "17.6",
+     "unit": ""
+    },
+    {
+     "value": "18.4",
+     "unit": "fps"
+    },
+    {
+     "value": "54.3",
+     "unit": ""
+    },
+    {
+     "value": "56.8",
+     "unit": "ms"
+    },
+    {
+     "value": "27.3",
+     "unit": ""
+    },
+    {
+     "value": "51.1",
+     "unit": ""
+    },
+    {
+     "value": "54.2",
+     "unit": "ms"
+    },
+    {
+     "value": "39.73",
+     "unit": "ms"
+    },
+    {
+     "value": "20434",
+     "unit": ""
+    },
+    {
+     "value": "1.94",
+     "unit": "µs"
+    },
+    {
+     "value": "12958",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": ""
+    },
+    {
+     "value": "200",
+     "unit": ""
+    },
+    {
+     "value": "11.2",
+     "unit": "fps"
+    },
+    {
+     "value": "88.8",
+     "unit": "ms"
+    },
+    {
+     "value": "59.84",
+     "unit": "ms"
+    },
+    {
+     "value": "2.93",
+     "unit": "µs"
+    },
+    {
+     "value": "1.51",
+     "unit": ""
+    },
+    {
+     "value": "12.0",
+     "unit": ""
+    },
+    {
+     "value": "12.4",
+     "unit": ""
+    },
+    {
+     "value": "18.6",
+     "unit": "µs"
+    },
+    {
+     "value": "1820",
+     "unit": ""
+    },
+    {
+     "value": "1821",
+     "unit": ""
+    },
+    {
+     "value": "1.06",
+     "unit": ""
+    },
+    {
+     "value": "1.07",
+     "unit": ""
+    },
+    {
+     "value": "1.76",
+     "unit": ""
+    },
+    {
+     "value": "0.57",
+     "unit": ""
+    },
+    {
+     "value": "0.58",
+     "unit": ""
+    },
+    {
+     "value": "0.97",
+     "unit": ""
+    },
+    {
+     "value": "0.23",
+     "unit": ""
+    },
+    {
+     "value": "0.26",
+     "unit": ""
+    },
+    {
+     "value": "0.32",
+     "unit": "ms"
+    },
+    {
+     "value": "0.18",
+     "unit": "ms"
+    },
+    {
+     "value": "2.24",
+     "unit": ""
+    },
+    {
+     "value": "3.21",
+     "unit": ""
+    },
+    {
+     "value": "5.92",
+     "unit": "µs"
+    },
+    {
+     "value": "0.09",
+     "unit": ""
+    },
+    {
+     "value": "0.15",
+     "unit": ""
+    },
+    {
+     "value": "0.67",
+     "unit": ""
+    },
+    {
+     "value": "0.68",
+     "unit": ""
+    },
+    {
+     "value": "1.11",
+     "unit": ""
+    },
+    {
+     "value": "0.12",
+     "unit": ""
+    },
+    {
+     "value": "0.20",
+     "unit": ""
+    },
+    {
+     "value": "1.14",
+     "unit": ""
+    },
+    {
+     "value": "2.09",
+     "unit": ""
+    },
+    {
+     "value": "4.08",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), pace and cost lines 10737–10817 (10759–10760, 10769–10770, 10816–10817) and 12958–12959; replay and encoder lines 10780–10781 and 11057–11058; occlusion lines 10785 and 11062; [chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run-e rows 03:25:19–03:25:44",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "10737–10817"
+   },
+   "belongs": "link 11: changes GRD4 (exam: switch, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "bdcae847f703",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED42",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 52,
+   "data": "Run E, the porch at a 20 cap, by clock time: the replay's CPU was 25.7–27.3 ms a frame at 03:25:19–44 (17.6–18.4 fps), then 33.9 ms at 03:25:49 and 40.8 ms at 03:25:54, with the CPU caps still 2,745 / 2,841 MHz and headroom 0.94 at thermal status 2. The caps rose after: the prime cap to 3,072 at 03:25:59, 3,072 / 3,840 at 03:26:14, 3,532 / 4,473 by 03:26:29. At the same 2,745 / 2,841 pair at 03:29:56, 03:30:21 and 03:30:26 the replay needed 40.1–45.6 ms (12.6–15.3 fps). The runner holds one ADPF hint session ('graphics pipeline': 1 thread; the present thread runs under an ADPF hint session), reports its work with GPU time and targets 50.00 ms at the 20 cap. These are the grounds for staged GRL3: the caps followed the slowdown, they did not cause it.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "25.7",
+     "unit": ""
+    },
+    {
+     "value": "27.3",
+     "unit": "ms"
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "44",
+     "unit": ""
+    },
+    {
+     "value": "17.6",
+     "unit": ""
+    },
+    {
+     "value": "18.4",
+     "unit": "fps"
+    },
+    {
+     "value": "33.9",
+     "unit": "ms"
+    },
+    {
+     "value": "49",
+     "unit": ""
+    },
+    {
+     "value": "40.8",
+     "unit": "ms"
+    },
+    {
+     "value": "54",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "2841",
+     "unit": "MHz"
+    },
+    {
+     "value": "0.94",
+     "unit": ""
+    },
+    {
+     "value": "3072",
+     "unit": ""
+    },
+    {
+     "value": "59",
+     "unit": ""
+    },
+    {
+     "value": "3840",
+     "unit": ""
+    },
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "56",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "40.1",
+     "unit": ""
+    },
+    {
+     "value": "45.6",
+     "unit": "ms"
+    },
+    {
+     "value": "12.6",
+     "unit": ""
+    },
+    {
+     "value": "15.3",
+     "unit": "fps"
+    },
+    {
+     "value": "50.00",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run-e rows 03:25:19–03:26:29 and 03:29:56–03:30:26 (log lines 10737–11024 and 11855–12003); [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), lines 171, 172, 178 and 10579",
+    "file": "../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv",
+    "heading": null,
+    "lines": "10737–11024"
+   },
+   "belongs": "link 5: changes GRD5 (exam: switch, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "7639975e436a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED43",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 53,
+   "data": "Run E, the porch's fast and slow phases: the [mem] lines show no change across the onset (the process 920 against 908 MiB resident and 5,052 against 5,058 MiB in swap; MemAvailable 1,855 against 1,842 MiB; swap in use 7,624 against 7,545 MiB), and the long-frame lines about the same page faults a frame (slow: median 1.5 major and 15,966 minor over 130 lines; the fast phase's one long frame 3 and 17,305). No pipeline was being made at the onset. Waiting for a core rose only from 0.0 to 1.4 ms (replay) and 2.9 ms (encoder), preempted switches from 0 to 6 and 11, against +17 and +20 ms on a core (replay 25.8–27.3 → 43.5 ms; encoder 40.6–42.2 → 61.5 ms). The fast phase ran at status 2 (headroom 0.92–0.94); the slow one held 11.3–14.7 fps (median 12.0) over 78 pace lines at status 0 (headroom 0.68–0.74), after the cooler's re-seat at 3:30 and the AC off at 3:34.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "920",
+     "unit": ""
+    },
+    {
+     "value": "908",
+     "unit": "MiB"
+    },
+    {
+     "value": "5052",
+     "unit": ""
+    },
+    {
+     "value": "5058",
+     "unit": "MiB"
+    },
+    {
+     "value": "855",
+     "unit": ""
+    },
+    {
+     "value": "1842",
+     "unit": "MiB"
+    },
+    {
+     "value": "7624",
+     "unit": ""
+    },
+    {
+     "value": "7545",
+     "unit": "MiB"
+    },
+    {
+     "value": "1.5",
+     "unit": ""
+    },
+    {
+     "value": "15966",
+     "unit": ""
+    },
+    {
+     "value": "130",
+     "unit": ""
+    },
+    {
+     "value": "17305",
+     "unit": ""
+    },
+    {
+     "value": "0.0",
+     "unit": ""
+    },
+    {
+     "value": "1.4",
+     "unit": "ms"
+    },
+    {
+     "value": "2.9",
+     "unit": "ms"
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": "ms"
+    },
+    {
+     "value": "25.8",
+     "unit": ""
+    },
+    {
+     "value": "27.3",
+     "unit": ""
+    },
+    {
+     "value": "43.5",
+     "unit": "ms"
+    },
+    {
+     "value": "40.6",
+     "unit": ""
+    },
+    {
+     "value": "42.2",
+     "unit": ""
+    },
+    {
+     "value": "61.5",
+     "unit": "ms"
+    },
+    {
+     "value": "0.92",
+     "unit": ""
+    },
+    {
+     "value": "0.94",
+     "unit": ""
+    },
+    {
+     "value": "11.3",
+     "unit": ""
+    },
+    {
+     "value": "14.7",
+     "unit": "fps"
+    },
+    {
+     "value": "12.0",
+     "unit": ""
+    },
+    {
+     "value": "78",
+     "unit": ""
+    },
+    {
+     "value": "0.68",
+     "unit": ""
+    },
+    {
+     "value": "0.74",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "34",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), lines 10796 and 11040 ([mem] rss), the '[longframe]' lines 10799 and 10940–14549 (page faults), 10849 ('being made now: no pipeline'), 10760, 10770 and 10817 against 12959 (time on a core, waits, preemptions), pace lines 12994–14549 (status 0, counted); [research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md](../../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md), 'Times' (3:30 re-seat; AC 3:29–3:34)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "10796"
+   },
+   "belongs": "link 5 (exam: switch, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "62c1c115979d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED44",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 54,
+   "data": "Run E's pace lines give each cluster's clock now and its cap (cpu0–5, then cpu6–7). On the porch at a 20 cap: in the fast lines (03:25:19–44) the prime pair ran at its cap (2,649–2,841 MHz) in 6 of 6 and the performance cluster at 1,152 MHz in 4 of 6; at the onset (03:25:49–03:26:09) the prime pair was still at its cap (2,841–3,283) while the replay's CPU rose to 33.9–42.8 ms; in the slow lines (03:26:14–03:41, 177) the prime pair read 1,017 MHz in 100 (43 of the 78 at status 0) with its cap at 4,473 in 142, and the performance cluster 2,745 MHz in 77 and 3,532 in 28, under its 3,532 cap. 1,017 MHz is the prime pair's lowest step (D5.48). The long-frame lines name 'vk-enc' and 'vk-replay' as the busiest threads. Each cluster has its own 12 MB L2.",
+   "label": "[F7] (run E); [report] (the L2s)",
+   "figures": [
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "44",
+     "unit": ""
+    },
+    {
+     "value": "2649",
+     "unit": ""
+    },
+    {
+     "value": "2841",
+     "unit": "MHz"
+    },
+    {
+     "value": "1152",
+     "unit": "MHz"
+    },
+    {
+     "value": "49",
+     "unit": ""
+    },
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "3283",
+     "unit": ""
+    },
+    {
+     "value": "33.9",
+     "unit": ""
+    },
+    {
+     "value": "42.8",
+     "unit": "ms"
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "177",
+     "unit": ""
+    },
+    {
+     "value": "1017",
+     "unit": "MHz"
+    },
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
+     "value": "78",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": ""
+    },
+    {
+     "value": "142",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": "MHz"
+    },
+    {
+     "value": "77",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": "MB"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), pace lines 10737–10816, 10854–10931 and 10940–14549 (the 'CPU MHz now/cap now/cap' field, counted) and '[longframe]' lines 10921 and 11130; [research/12-fold7-heat-fix/01-log-analysis.md](../../research/12-fold7-heat-fix/01-log-analysis.md) line 24; [research/13-fold7-firmware-and-android/02-android-architecture.md](../../research/13-fold7-firmware-and-android/02-android-architecture.md) line 15; [research/13-fold7-firmware-and-android/07-verification-ledger.md](../../research/13-fold7-firmware-and-android/07-verification-ledger.md) line 73 (arch-02)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log",
+    "heading": null,
+    "lines": "10737–10816, 10854–10931"
+   },
+   "belongs": "link 10 (exam: switch, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "d621e4d5cc5a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED45",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 55,
+   "data": "The panel's rate under Banana Native F7 build 4 (patch 0010 reads it every 240 presents) in the 4 Dec runs, from each pace line's own 'panel ... Hz' value: at the 30 cap about 30 Hz in most five-second lines of play (run A 133 of 186 lines with 100 draws or more, the rest about 120 Hz; run E 161 of 167), at the 20 cap about 60 Hz (run A 176 of 180, run E 182 of 192). The 1 Dec 23:30 session, on an earlier build whose panel value can go stale: 17 of its 26 pace lines at about 30 Hz, 9 at about 120. So at a 30 cap a frame that misses its 33.3 ms slot usually shows for 66.7 ms, not 41.7 or 50, and at a 20 cap the panel sits at 60 Hz; the pace line's interval share counts the game's 60 Hz steps, not the panel's refreshes",
+   "label": "[F7] (the counts); [inferred] (the last sentence)",
+   "figures": [
+    {
+     "value": "240",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": "Hz"
+    },
+    {
+     "value": "186",
+     "unit": ""
+    },
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "120",
+     "unit": "Hz"
+    },
+    {
+     "value": "167",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": "Hz"
+    },
+    {
+     "value": "180",
+     "unit": ""
+    },
+    {
+     "value": "192",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "33.3",
+     "unit": "ms"
+    },
+    {
+     "value": "66.7",
+     "unit": "ms"
+    },
+    {
+     "value": "41.7",
+     "unit": ""
+    },
+    {
+     "value": "50",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) and 2026-12-04-030731-fold7-oot-run-e-cooler.log, every '[vk] pace' line's 'window N fps, panel X Hz' (counted 5 Dec; the '[vk] display refresh' lines give the same counts in both runs); 2026-12-01-233021-fold7-oot-banana-f7.log, lines 484-1590; [banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch](../../banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch), commit message",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log",
+    "heading": null,
+    "lines": "484-1590"
+   },
+   "belongs": "link 18 (exam: measurement, first set, Q1; chain lacks the line)",
+   "checked": "",
+   "digest": "34414b86c396",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED46",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 56,
+   "data": "Three adb reads give the panel's rate with a game in front, cold and again after 20 minutes: the modes the display offers (adb shell dumpsys display \\| grep -E -m 40 'mSupportedModes\\|refreshRate\\|fps=', which f7 doctor runs); Android's game default (adb shell getprop ro.surface_flinger.game_default_frame_rate_override, 60 if unset in AOSP); and the refresh period of the game's layer, the first line of adb shell dumpsys SurfaceFlinger --latency '<layer>' (about 8.33 million ns is 120 Hz, 16.67 million is 60 Hz, 33.3 million is 30 Hz). f7 bench makes the third read on every poll and warns when the rate is not the manifest's 120 Hz; GameNative's Export last run metrics records display_refresh_hz (D16.26)",
+   "label": "[doc]; [inferred] (the 30 Hz period, by the same arithmetic)",
+   "figures": [
+    {
+     "value": "20",
+     "unit": "min"
+    },
+    {
+     "value": "40",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": "Hz"
+    },
+    {
+     "value": "8.33",
+     "unit": ""
+    },
+    {
+     "value": "120",
+     "unit": "Hz"
+    },
+    {
+     "value": "16.67",
+     "unit": ""
+    },
+    {
+     "value": "33.3",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": "Hz"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/05-frame-pacing-frame-generation-upscaling.md](../../research/fps/05-frame-pacing-frame-generation-upscaling.md), section 2, 'Read the mode with the game in front' (lines 66-76); [kit/f7kit/bench.py](../../kit/f7kit/bench.py), parse_latency",
+    "file": "../../research/fps/05-frame-pacing-frame-generation-upscaling.md",
+    "heading": null,
+    "lines": "66-76"
+   },
+   "belongs": "link 7: changes M7.1 (exam: measurement, first set, Q2; chain line wrong)",
+   "checked": "",
+   "digest": "d41099aa0098",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED47",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 57,
+   "data": "thermal.power_watts() takes abs(current_now) and guesses its unit by size (under 20,000 = mA), and f7 bench averages every sample into its watts, plugged in or not. On this phone /sys/class/power_supply/battery/current_now is Permission denied over adb (RD6), so bench records no watts at all: it warns once that 'battery current is not readable: power columns stay empty'. Whole-phone energy comes by hand: from the overlay's battery percentages in the runner's log (whole percents, so a drop of d points is d-1 to d+1, on the rated 17.1 Wh; GRD6), or from dumpsys battery's current now and charge counter polled through the run (GRO2). So the watts stay on the list of voids checked by hand (L7.11)",
+   "label": "[doc] (read in the kit's code); [F7] (RD6)",
+   "figures": [
+    {
+     "value": "20000",
+     "unit": ""
+    },
+    {
+     "value": "17.1",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/thermal.py](../../kit/f7kit/thermal.py), power_watts (lines 111-118); [kit/f7kit/bench.py](../../kit/f7kit/bench.py), SAMPLE_SCRIPT (line 60) and the power warning (lines 321-322); [chain-inbox/2026-12-04-fold7-runs/data.md](../../chain-inbox/2026-12-04-fold7-runs/data.md), RD6; [audit/2026-12-04-grading/03-platform-heat-measurement.md](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), H7 (line 258) and line 338",
+    "file": "../../kit/f7kit/thermal.py",
+    "heading": null,
+    "lines": "111-118"
+   },
+   "belongs": "link 7: changes D7.37 (exam: measurement, first set, Q3; chain lacks the line)",
+   "checked": "",
+   "digest": "eaa458d6d492",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED48",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 58,
+   "data": "Whole-phone draw from the overlay's battery percentages on the rated 17.1 Wh (whole percents, so a drop of d points is d-1 to d+1; the gauge and the real capacity add perhaps ±10 %): run A's play, at thermal status 3 throughout, about 5.5-7 W (45 % at 14 minutes to the owner's 28 % after the run, about 27 minutes); run E with the cooler about 8.5 W (8.1-8.9; 30 readings from 51 % to 28 %, 0.83 points a minute). So the bare phone, open on a stand in a 20.6 °C room, sheds about 6 W at status 3, and report 12's 3-4 W (best 3.5) is low by about 1.7 times; its 2.5 W (light scenes) and 3.5 W (outdoors) targets (D5.52) cannot be met by any setting that renders the game. The draw that keeps the phone at status 0-1 is unmeasured",
+   "label": "[F7] (the overlay's percentages); [inferred] (the watts and the budget)",
+   "figures": [
+    {
+     "value": "17.1",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "5.5",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": "%"
+    },
+    {
+     "value": "14",
+     "unit": "min"
+    },
+    {
+     "value": "28",
+     "unit": "%"
+    },
+    {
+     "value": "27",
+     "unit": "min"
+    },
+    {
+     "value": "8.5",
+     "unit": "W"
+    },
+    {
+     "value": "8.1",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "51",
+     "unit": "%"
+    },
+    {
+     "value": "0.83",
+     "unit": ""
+    },
+    {
+     "value": "20.6",
+     "unit": "°C"
+    },
+    {
+     "value": "6",
+     "unit": "W"
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "3.5",
+     "unit": "W"
+    },
+    {
+     "value": "1.7",
+     "unit": ""
+    },
+    {
+     "value": "2.5",
+     "unit": "W"
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log), '[overlay] throttle' lines 244 (51 %), 2636 (48 %), 4636 (45 %); 2026-12-04-030731-fold7-oot-run-e-cooler.log, '[overlay] throttle' lines 244 (51 %) to 13462 (28 %); 2026-12-04-run-e-notes.md, 'Set-up' (charged 28 % to 50 %); [chain-inbox/2026-12-04-grading/README.md](../../chain-inbox/2026-12-04-grading/README.md), GRD6 and GRL2 (corrected 5 Dec); [audit/2026-12-04-grading/03-platform-heat-measurement.md](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), H1 (line 184)",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log",
+    "heading": null,
+    "lines": "244"
+   },
+   "belongs": "link 5: changes D5.9 (exam: measurement, first set, Q3; chain lacks the line)",
+   "checked": "",
+   "digest": "a078e9f38922",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED49",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 59,
+   "data": "Run E's house at a 30 cap on a 30 Hz panel, late frames estimated per minute from the pace lines as m = 30 / fps - 1, which is the late share when no frame misses twice (at a 30 cap on a 30 Hz panel every frame lasts a whole number of 33.3 ms periods): 03:11-03:15 10-23 % (minute means 24.3-27.4 fps); 03:16-03:20 2.0-4.4 %; 03:21-03:23 0.0-0.6 %; 03:24, part of a minute, 1.5 %; about 2.2 % over 03:16-03:24 (105 windows, minute means 28.7-30.0 fps). Each miss is a 66.7 ms frame. Had a bench run: strict fails (over 1 % in at least five minutes), and the kit's practical fails too, on its P99 of at most 50 ms (over 1 % of frames at 66.7 ms), though its 5 % overall and 10 % per minute hold; 9 minutes are too few for any verdict",
+   "label": "[F7] (the pace lines); [inferred] (the estimator and the verdicts)",
+   "figures": [
+    {
+     "value": "30",
+     "unit": "Hz"
+    },
+    {
+     "value": "33.3",
+     "unit": "ms"
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "24.3",
+     "unit": ""
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "2.0",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": "%"
+    },
+    {
+     "value": "0.0",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "1.5",
+     "unit": "%"
+    },
+    {
+     "value": "2.2",
+     "unit": "%"
+    },
+    {
+     "value": "105",
+     "unit": ""
+    },
+    {
+     "value": "28.7",
+     "unit": ""
+    },
+    {
+     "value": "66.7",
+     "unit": "ms"
+    },
+    {
+     "value": "1",
+     "unit": "%"
+    },
+    {
+     "value": "50",
+     "unit": "ms"
+    },
+    {
+     "value": "5",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run-e rows 03:11-03:24 with cap_fps 30 and 900-1,200 draws, each joined to its pace line's panel value in [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) (computed 5 Dec); [audit/2026-12-04-grading/03-platform-heat-measurement.md](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), M1 (lines 286-298); [kit/f7kit/stats.py](../../kit/f7kit/stats.py), floor_test (the practical rules, lines 177-189)",
+    "file": "../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv",
+    "heading": null,
+    "lines": "286-298"
+   },
+   "belongs": "link 7 (exam: measurement, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "79333a7fdf7c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED50",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 60,
+   "data": "f7 heat log on run E's log, 5 Dec: WARM. A cool start (thermal status 0, headroom 0.60, battery 27 °C); the GPU cap under 1,020 MHz in 135 of 400 windows (660-967 MHz, first at 424 s), thermal status 2 in 89 (first at 1,059 s), the CPU pair under 1,996 / 1,958 MHz in 1 (1,555 / 1,689 at 1,350 s, on the porch); MemAvailable down to 1,289 MiB, with 5,167 MiB of the game in compressed swap. It counts Link's house (about 1,020 draws a frame, over its 1,000-draw line) among open scenes judged against 19.5 fps for the porch's 20 cap (open scenes 15.1 fps over 358 windows; 27.1 at status 0), so its [SLOW] mark says nothing about the house's 30 cap (RO7)",
+   "label": "[F7] (the owner's log, read by the kit)",
+   "figures": [
+    {
+     "value": "0.60",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": "°C"
+    },
+    {
+     "value": "1020",
+     "unit": "MHz"
+    },
+    {
+     "value": "135",
+     "unit": ""
+    },
+    {
+     "value": "400",
+     "unit": ""
+    },
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "424",
+     "unit": "s"
+    },
+    {
+     "value": "89",
+     "unit": ""
+    },
+    {
+     "value": "1059",
+     "unit": "s"
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": "MHz"
+    },
+    {
+     "value": "1555",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    },
+    {
+     "value": "1350",
+     "unit": "s"
+    },
+    {
+     "value": "1289",
+     "unit": "MiB"
+    },
+    {
+     "value": "5167",
+     "unit": "MiB"
+    },
+    {
+     "value": "1000",
+     "unit": ""
+    },
+    {
+     "value": "19.5",
+     "unit": "fps"
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "15.1",
+     "unit": "fps"
+    },
+    {
+     "value": "358",
+     "unit": ""
+    },
+    {
+     "value": "27.1",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "python3 [kit/f7.py](../../kit/f7.py) --no-log heat log [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), run 5 Dec; [kit/f7kit/heatlog.py](../../kit/f7kit/heatlog.py), HEAVY_DRAWS (1000)",
+    "file": "../../kit/f7.py",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 (exam: measurement, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "165b6ddf2935",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED51",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 61,
+   "data": "Run E's house by period, all at thermal status 0 (medians of the five-second lines at the 30 cap): 03:11-03:15 (56 lines), 25.9 fps, CPU caps 2,227 / 2,246 MHz, host CPU 30.4 ms a frame, GPU cap 1,100 MHz, GPU 22.5 ms, headroom 0.73-0.80; 03:16-03:24 (107 lines), 29.7 fps, CPU caps 2,745 / 2,649 MHz, host CPU 24.8 ms, GPU cap 900 MHz, GPU 27.0 ms, headroom 0.76-0.78. By CPU cap pair over the house (163 lines): 1,996 / 1,958 MHz 24.6 fps (25 lines), 2,227 / 2,246 26.8 (29), 2,400 / 2,438 28.8 (48), 2,745 / 2,649 29.9 (42), 2,745 / 2,841 and 2,745 / 3,072 30.0 (19). The frame rate followed the CPU caps and the host's time a frame while headroom stayed flat and the GPU cap fell: the step to 30 at 03:16 came with a cap shift the run did not set, not with a change of heat, beside re-seats of the cooler at 3:14, 3:15 and 3:21",
+   "label": "[F7]; [inferred] (the last sentence)",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "56",
+     "unit": ""
+    },
+    {
+     "value": "25.9",
+     "unit": "fps"
+    },
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "2246",
+     "unit": "MHz"
+    },
+    {
+     "value": "1100",
+     "unit": "MHz"
+    },
+    {
+     "value": "0.73",
+     "unit": ""
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "107",
+     "unit": ""
+    },
+    {
+     "value": "29.7",
+     "unit": "fps"
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "2649",
+     "unit": "MHz"
+    },
+    {
+     "value": "900",
+     "unit": "MHz"
+    },
+    {
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "163",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": "MHz"
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "26.8",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    },
+    {
+     "value": "2438",
+     "unit": ""
+    },
+    {
+     "value": "28.8",
+     "unit": ""
+    },
+    {
+     "value": "48",
+     "unit": ""
+    },
+    {
+     "value": "29.9",
+     "unit": ""
+    },
+    {
+     "value": "42",
+     "unit": ""
+    },
+    {
+     "value": "2841",
+     "unit": ""
+    },
+    {
+     "value": "3072",
+     "unit": ""
+    },
+    {
+     "value": "30.0",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run-e rows 03:11-03:24 with cap_fps 30 and 900-1,200 draws (fps, host_cpu_ms, gpu_ms_p50, gpu_mhz_cap, cpu0_cap_mhz, cpu6_cap_mhz, headroom, thermal; grouped 5 Dec); [research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md](../../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md), 'Times' (the re-seats)",
+    "file": "../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 (exam: measurement, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "f9d7c1d2651f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED52",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 62,
+   "data": "Three f7 bench faults to fix before the first floor run, each reproduced by the engineering grading of 4 Dec: (1) the capture's overrun count reaches the floor verdict only at capture (summarise_dir's extra), is not kept in run.json, and f7 report recomputes summary.json without it, so a run voided by lost frames reads strict; (2) after 10 idle polls _frames_loop re-finds the layer and sets last_ts to None, so the next poll re-adds the whole 127-frame history: duplicate frames and time running backwards after any pause; (3) judged_min = len(buckets) counts a partial last minute, so a stub of a few frames can demote a strict run, and 19 minutes plus a stub meet the 20-minute rule",
+   "label": "[doc] (read in the kit's code)",
+   "figures": [
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "127",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": "min"
+    },
+    {
+     "value": "20",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "[audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md), section 1, errors 1, 2 and 5; [kit/f7kit/bench.py](../../kit/f7kit/bench.py), lines 292-306 and 445; [kit/f7kit/cli.py](../../kit/f7kit/cli.py), line 290 (cmd_report); [kit/f7kit/stats.py](../../kit/f7kit/stats.py), line 132",
+    "file": "../../audit/2026-12-04-grading/05-engineering.md",
+    "heading": null,
+    "lines": "292-306"
+   },
+   "belongs": "link 7: changes GRD9 (exam: measurement, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "8ef2e9709d32",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED53",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 63,
+   "data": "On 1 Dec the F7 build took the pack and save exported from the official app (42,848 shaders) with no Prepare, but the pipeline cache does not travel with Export pack: Kokiri Forest's first frame had 2,545 draws and 155 cache misses, many built on the frame path at 60–320 ms each; one frame took 7.7 s, then the load's last frame 35.7 s (D5.12).",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "42848",
+     "unit": ""
+    },
+    {
+     "value": "2545",
+     "unit": ""
+    },
+    {
+     "value": "155",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": ""
+    },
+    {
+     "value": "320",
+     "unit": "ms"
+    },
+    {
+     "value": "7.7",
+     "unit": "s"
+    },
+    {
+     "value": "35.7",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "[kit/manifests/oot-switch2.json](../../kit/manifests/oot-switch2.json), results, the 1 Dec entry for F7 build fa69b84 that begins 'First save load in F7', observed, first item ('one frame took 7.7 s, then a 35.7 s recording', with its correction of 3 Dec)",
+    "file": "../../kit/manifests/oot-switch2.json",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18: changes D18.34 (exam: architecture, first set, Q1; reasoning error)",
+   "checked": "",
+   "digest": "ea38ae32e423",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED54",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 64,
+   "data": "On 5 Dec refs/builds/banana-f7 is 131cb0a (4 Dec 22:30 UTC, 'Banana Native F7 build of 214f813...'): banana-native-f7-v0.3.54-1ba4fbfe.apk, SHA256SUMS, build-info.txt, apk-compare.txt and pack-fit-0400486024DEC000.txt; audit 04 saw ...-4be0144a.apk there earlier on 4 Dec. It is build 5: its build-info lists 11 picks, PR #710's floor (024b2509) among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. So D6.26's 'the picks and patches have not changed since build 4's commit' no longer holds for the APK on the ref, and C6.4's 'the patches have stayed 0001-0015' with it. refs/builds/gamenative-f7 is 7742999 (3 Dec 16:35 UTC): GameNative-F7-c0115b2 in two parts and SHA256SUMS. *Later on 5 Dec this session's push of da23822, which changed a page under banana/, rebuilt the ref: it now holds 5b589ae, build 4's tree (patches 0001–0015, no PR #710; check V42), and 131cb0a is off it.*",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "35",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "git ls-remote origin 'refs/builds/*' and the GitHub API's commits and trees of 131cb0a and 7742999, read 5 Dec 2026; build-info.txt on refs/builds/banana-f7 (its 'applied:' lines); commit 214f813's message and file list (GitHub API); [audit/2026-12-04-grading/04-apps-emulators.md](../../audit/2026-12-04-grading/04-apps-emulators.md), errors item 1 (line 280)",
+    "file": "../../audit/2026-12-04-grading/04-apps-emulators.md",
+    "heading": null,
+    "lines": "280"
+   },
+   "belongs": "link 6: changes D6.26 (exam: architecture, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "c5abd4cd9f15",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED55",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 65,
+   "data": "Beside the hand-over refs, both F7 workflows keep each APK as a run artifact ('Keep the APK': banana-native-f7-apk, the out folder with the APK, SHA256SUMS and the build notes; gamenative-f7-apk with the APK and SHA256SUMS). On a public repository any signed-in GitHub user can download a run's artifacts while they are kept, 90 days by default (D14.42) [inferred for who can fetch]: a second channel that conveys the APK, which any fix for the hand-over has to cover too.",
+   "label": "[doc]; [inferred] (who can fetch)",
+   "figures": [
+    {
+     "value": "90",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[.github/workflows/banana-native-f7.yml](../../.github/workflows/banana-native-f7.yml) lines 154-158; [.github/workflows/gamenative-f7.yml](../../.github/workflows/gamenative-f7.yml) lines 145-150; chain D14.42 (sign-in, 90 days)",
+    "file": "../../.github/workflows/banana-native-f7.yml",
+    "heading": null,
+    "lines": "154-158"
+   },
+   "belongs": "link 18 (exam: architecture, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "6f1af2c8c4ba",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED56",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 66,
+   "data": "The packer stage is copied, not built: stage_from_apk.py takes six libraries (libpython3.14.so, libnxpack.so, libzbicdec.so, libcra.so, libdmsh_xlate.so, libSPIRV-Tools-shared.so) and the Python home out of the official v0.3.54 APK, because upstream's android/ondevice/build.sh runs only on a Mac (zsh, NativeAOT, Homebrew paths). The workflow checks the APK's SHA-256 against pins.env (from the release notes), refuses a pick or patch that touches android/ondevice/, dm/gfx/tools/dmsh_xlate, dm/third_party/zstd-zbic/ or dm/gfx/tools/cra_unscramble, and compares three of the six (libnxpack, libdmsh_xlate, libpython3.14) with the official APK's, where a mismatch only warns. That proves a copy, not its source: nothing shows the official stage was built from 41b24b42ee, and rebuilding it from the tag to compare needs a macOS runner.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[banana/scripts/stage_from_apk.py](../../banana/scripts/stage_from_apk.py) lines 2-6 and 24-25; [.github/workflows/banana-native-f7.yml](../../.github/workflows/banana-native-f7.yml) lines 62-70 and 132-137; [banana/pins.env](../../banana/pins.env) lines 11-15; [audit/2026-12-04-grading/04-apps-emulators.md](../../audit/2026-12-04-grading/04-apps-emulators.md), errors item 2 (lines 286-295)",
+    "file": "../../banana/scripts/stage_from_apk.py",
+    "heading": null,
+    "lines": "2-6"
+   },
+   "belongs": "link 18 (exam: architecture, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "19cec206ad6e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED57",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 67,
+   "data": "What a published F7 APK must carry, in the same release: its Corresponding Source (the upstream tag, the picks, the patches as applied, the build scripts, pins.env and CI, and the source of the copied packer stage), COPYING, android/NOTICE.md, the MIT notices (seedds; Swap2-Native contributors; EddizEge), the notices of the stage's permissive parts (Python; SPIRV-Tools under Apache-2.0 with its NOTICE; Capstone; zbic) and a LICENSES/ folder. Never Lossless.dll, driver blobs, keys, firmware, dumps or packs. No signing key has to be disclosed: GPLv3's Installation Information covers only a User Product.",
+   "label": "[inferred] (the study's and audit 04's reading, not legal advice); [doc] for the parts",
+   "figures": [],
+   "source": {
+    "cell": "[research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md](../../research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md) lines 27-29 and 39-43; [audit/2026-12-04-grading/04-apps-emulators.md](../../audit/2026-12-04-grading/04-apps-emulators.md), errors item 2 (line 295, the permissive parts); [banana/pins.env](../../banana/pins.env) lines 11-12 (the stage's parts)",
+    "file": "../../research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md",
+    "heading": null,
+    "lines": "27-29"
+   },
+   "belongs": "link 18: changes D18.39 (exam: architecture, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "657f4e5c17c4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED58",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 68,
+   "data": "The hand-over names its source only by a commit of this repository: 131cb0a reads 'Banana Native F7 build of 214f813...'. On 5 Dec 214f813 was on a session branch, two commits ahead of the default branch, and its banana/ differs from the default branch's (patch 0005 withdrawn to banana/withdrawn/, PR #710's floor picked). The repository's history was rewritten and force-pushed on 2 Dec, which changed older hashes. So a pointer to a commit, like one to upstream's server (D18.2), can vanish or name a tree nobody else holds: the source has to travel with the APK.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "commit 131cb0a's message, and commit 214f813's message and file list, read through the GitHub API on 5 Dec 2026; GitHub compare claude/fold7-research...214f813 (ahead by 2, behind by 0); [research/STATE.md](../../research/STATE.md), Housekeeping, Privacy",
+    "file": "../../research/STATE.md",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18 (exam: architecture, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "81c5e5450bf9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED59",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 69,
+   "data": "What three of D19.14's Qualcomm Vulkan entries do on the EFB readback path: BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY (Android only) makes VKStagingTexture add a linear image for single-sample readbacks, filled with vkCmdBlitImage before the buffer copy, so each peek miss costs one more blit; BUG_SLOW_CACHED_READBACK_MEMORY makes every staging buffer, upload as well as readback, require host-visible coherent memory and prefer cached memory (it does not choose uncached memory); BUG_BROKEN_D32F_CLEAR makes the EFB's depth D24_S8, which depth peeks read. On a Turnip (Mesa/freedreno) none of them applies: D32F depth, VMA's default staging memory, readbacks copied straight from the optimal image. What the readback costs in NFL Street 2 on the Fold 7 is unmeasured.",
+   "label": "[doc]; [inferred] (the Turnip side, from the table: no freedreno entry)",
+   "figures": [],
+   "source": {
+    "cell": "[expert/dolphin/06-vulkan-backend.md](../../expert/dolphin/06-vulkan-backend.md) lines 176, 178, 180, 188 and 293; [expert/dolphin/05-videocommon.md](../../expert/dolphin/05-videocommon.md) line 357; [research/adreno-830/notes/emulator-ecosystem.md](../../research/adreno-830/notes/emulator-ecosystem.md) line 228 (unmeasured); checked in Dolphin at tag 2609b (3a5b3743) and at master 44f6a703cbf2 (the expert notes' pin), the same lines in both, read 5 Dec 2026: Source/Core/VideoBackends/Vulkan/StagingBuffer.cpp lines 149-157, VKTexture.cpp lines 811-815 and 968, Source/Core/VideoCommon/DriverDetails.cpp lines 120-133 and 162-163",
+    "file": "../../expert/dolphin/06-vulkan-backend.md",
+    "heading": null,
+    "lines": "176, 178, 180, 188"
+   },
+   "belongs": "link 19 (exam: dolphin, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "bf7170ab60da",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED60",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 70,
+   "data": "After a frame with CPU reads of the EFB, VertexManagerBase::OnEndFrame() schedules early submits ('kicks') in the next frame: halfway between the draws that caused the reads, or every Settings/CommandBufferExecuteInterval draws (default 100) when the gap is longer, skipping gaps under 10 draws; with no CPU access the whole frame stays in one command buffer 'for maximum parallelism'. On Vulkan a kick is VKGfx::Flush() = ExecuteCommandBuffer(true, false), which does not wait, but ExecuteCommandBuffer() always ends the render pass and calls InvalidateCachedState(), so the next draw rebinds everything. Every Dolphin render pass stores colour and depth (STORE), and the EFB restarts with a LOAD pass, so on a tiler each kick or peek costs a full store and a full load of the EFB [inferred].",
+   "label": "[doc]; [inferred] (the tiler's cost)",
+   "figures": [
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[expert/dolphin/05-videocommon.md](../../expert/dolphin/05-videocommon.md) lines 202-205; [expert/dolphin/06-vulkan-backend.md](../../expert/dolphin/06-vulkan-backend.md) lines 241, 248, 250, 270 and 278-281; checked in Dolphin at tag 2609b (3a5b3743) and at master 44f6a703cbf2 (the expert notes' pin), the same lines in both, read 5 Dec 2026: Source/Core/VideoCommon/VertexManagerBase.cpp, OnEndFrame() (2609b lines 997-1041), Source/Core/VideoBackends/Vulkan/VKGfx.cpp lines 210-213 and 350-357, Source/Core/Core/Config/GraphicsSettings.cpp line 105",
+    "file": "../../expert/dolphin/05-videocommon.md",
+    "heading": null,
+    "lines": "202-205"
+   },
+   "belongs": "link 19 (exam: dolphin, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "7ea1419934b1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED61",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 71,
+   "data": "Dolphin's EFB peek cache is kept in tiles of Hacks/EFBAccessTileSize (default 64; 0 makes one tile of the whole EFB). Every flushed draw calls FlagPeekCacheAsOutOfDate(), which with Hacks/EFBAccessDeferInvalidation off (the default) invalidates the cache at once, so the first peek after any draw misses; RefreshPeekCache() re-reads recently touched tiles without waiting, but only when the FIFO goes idle. So only repeated peeks with no draw between them hit.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "64",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[expert/dolphin/05-videocommon.md](../../expert/dolphin/05-videocommon.md) lines 74, 354 and 355; [expert/dolphin/08-config-and-game-inis.md](../../expert/dolphin/08-config-and-game-inis.md) line 240; checked in Dolphin at tag 2609b (3a5b3743) and at master 44f6a703cbf2 (the expert notes' pin), the same lines in both, read 5 Dec 2026: Source/Core/VideoCommon/FramebufferManager.cpp lines 568-611, Fifo.cpp lines 389-392, Source/Core/Core/Config/GraphicsSettings.cpp lines 192-195",
+    "file": "../../expert/dolphin/05-videocommon.md",
+    "heading": null,
+    "lines": "74, 354"
+   },
+   "belongs": "link 19 (exam: dolphin, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "56f3b3f1ead9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED62",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 72,
+   "data": "Dolphin reads each setting from its config layers, highest first: CurrentRun > Netplay > Movie > LocalGame > GlobalGame > CommandLine > Base; the first layer that holds the key wins. Its own Sys/GameSettings files (GN7.ini) form GlobalGame; the user's GameSettings files (the kit's GN7E69.ini, and what a game's own settings save to <ID>.ini) form LocalGame; the global Dolphin.ini and GFX.ini values form Base.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[expert/dolphin/08-config-and-game-inis.md](../../expert/dolphin/08-config-and-game-inis.md) lines 12-24 and 183; checked in Dolphin at tag 2609b (3a5b3743) and at master 44f6a703cbf2 (the expert notes' pin), the same lines in both, read 5 Dec 2026: Source/Core/Common/Config/Enums.h lines 39-47 (SEARCH_ORDER)",
+    "file": "../../expert/dolphin/08-config-and-game-inis.md",
+    "heading": null,
+    "lines": "12-24"
+   },
+   "belongs": "link 19 (exam: dolphin, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "d430986bb049",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED63",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 73,
+   "data": "One CPU read of the EFB with access on: Android runs Dolphin dual core by default (Core/CPUThread is true only on Android), so the emulated CPU and the 'Video thread' are separate threads. A peek is a blocking request: PushBlockingEvent() queues it and wakes the GPU loop, whose PullEvents() first calls g_vertex_manager->Flush(), ending the current batch, then runs the peek while the CPU thread waits. A miss in the peek cache runs PopulateEFBCache(): flush pending pokes, record the CPU access for the kick schedule, downsample the tile to 1x with a utility draw when the internal resolution is not 1x, copy it into a readback staging texture and Flush() it. On Vulkan, with the copy still in the current command buffer, VKStagingTexture::Flush() calls ExecuteCommandBuffer(false, true), which ends the render pass, submits and waits on the fence: the emulated CPU waits for every GPU command queued so far in the frame, plus the copy. Not measured on any device.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[expert/dolphin/05-videocommon.md](../../expert/dolphin/05-videocommon.md) lines 70, 94-97, 103 and 353; [expert/dolphin/06-vulkan-backend.md](../../expert/dolphin/06-vulkan-backend.md) lines 242, 250 and 293; checked in Dolphin at tag 2609b (3a5b3743) and at master 44f6a703cbf2 (the expert notes' pin), the same lines in both, read 5 Dec 2026: Source/Core/Core/Config/MainSettings.cpp lines 59-65, Source/Core/VideoCommon/AsyncRequests.cpp lines 17-24, FramebufferManager.cpp lines 786-846, Source/Core/VideoBackends/Vulkan/VKTexture.cpp lines 1035-1050, VKGfx.cpp lines 350-357",
+    "file": "../../expert/dolphin/05-videocommon.md",
+    "heading": null,
+    "lines": "70, 94-97, 103"
+   },
+   "belongs": "link 19 (exam: dolphin, fresh set, Q5; chain lacks the line)",
+   "checked": "",
+   "digest": "8d3c4a99c2a4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED64",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 74,
+   "data": "`f7 bench` counts a frame-window overrun (SurfaceFlinger's history has moved past the last frame read: `self.overruns += 1`) with no time and keeps the count in no file of the run folder: run.json holds the run's settings and its local start, and the count reaches `summarise_dir` only through `extra` at capture. `floor_test` voids on any overrun, one in minute 1 included, though minute 1 is not judged; at 120 presented fps the 127-frame history holds 1.06 s (4.2 s at 30 fps), less than a 1 s poll plus a wireless adb round trip, so a 120 fps menu or loading screen in minute 1 voids the run. `f7 report` re-judges with no overruns (GRD9): run 5 Dec on a made-up 22-minute folder with 3 overruns, VOID at capture, STRICT after `summarise_dir` without `extra`, and summary.json loses `overruns`, though the kit's README says `f7 report` 'judges an older run the same way'. No run records the kit's commit or the rules that judged it (`__version__` is 0.1.0)",
+   "label": "[doc] (read in the kit's code; run on made-up frames, 5 Dec)",
+   "figures": [
+    {
+     "value": "120",
+     "unit": "fps"
+    },
+    {
+     "value": "127",
+     "unit": ""
+    },
+    {
+     "value": "1.06",
+     "unit": "s"
+    },
+    {
+     "value": "4.2",
+     "unit": "s"
+    },
+    {
+     "value": "30",
+     "unit": "fps"
+    },
+    {
+     "value": "1",
+     "unit": "s"
+    },
+    {
+     "value": "22",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/bench.py](../../kit/f7kit/bench.py) lines 270-277, 401-404, 445-446 and 545; [kit/f7kit/stats.py](../../kit/f7kit/stats.py) lines 154-157; [kit/f7kit/cli.py](../../kit/f7kit/cli.py) lines 289-292; [kit/f7kit/__init__.py](../../kit/f7kit/__init__.py) line 6; [kit/README.md](../../kit/README.md) line 92; [research/fps/07-proving-a-30-fps-floor.md](../../research/fps/07-proving-a-30-fps-floor.md) line 60; [audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md), section 1, errors 1 and 4, and the gap 'Persist the capture's own facts'",
+    "file": "../../kit/f7kit/bench.py",
+    "heading": null,
+    "lines": "270-277, 401-404, 445-446"
+   },
+   "belongs": "link 7: changes D7.14 (exam: engineering, fresh set, Q1; chain lacks the line)",
+   "checked": "",
+   "digest": "c13acf7a4c40",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED65",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 75,
+   "data": "`f7 bench`'s frame loop, after 10 polls with no new frame on the measured layer, finds the layer again and sets `last_ts = None`, so the next poll takes SurfaceFlinger's whole history (up to 127 frames) as new and appends it again; that resets `idle_polls`, so a long pause re-adds it about every 11 polls, and the frames' `t_s` runs backwards. The 4 Dec grading's fake phone (30 fps, a 25-poll pause): 210 frames drawn, 387 intervals recorded, 178 of them duplicates; a 5 Dec re-run with the pause placed otherwise: 447 recorded, 238 duplicates (two re-finds). The pause's own gap still fails the floor, but `frame_stats`, `per_minute` and every `f7 ab` and `f7 compare` figure count the duplicates. The suite passes without ever running this branch or the overrun branch (branch coverage, 4 Dec). The 3 Dec audit found it too (finding 8); still unfixed, and no chain line names it (C7.6 rests on the capture)",
+   "label": "[doc] (read in the kit's code; reproduced with a fake phone, 4 and 5 Dec)",
+   "figures": [
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "127",
+     "unit": ""
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": "fps"
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "210",
+     "unit": ""
+    },
+    {
+     "value": "387",
+     "unit": ""
+    },
+    {
+     "value": "178",
+     "unit": ""
+    },
+    {
+     "value": "447",
+     "unit": ""
+    },
+    {
+     "value": "238",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/bench.py](../../kit/f7kit/bench.py) lines 253-309 (273, 292-308); [audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md), section 1, error 2, and section 2, error 1; [audit/2026-12-04-grading/03-platform-heat-measurement.md](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), M4 (lines 322-326); [audit/2026-12-03/04-picture-and-floor.md](../../audit/2026-12-03/04-picture-and-floor.md), finding 8 (lines 129-135)",
+    "file": "../../kit/f7kit/bench.py",
+    "heading": null,
+    "lines": "253-309"
+   },
+   "belongs": "link 7 (exam: engineering, fresh set, Q1; chain lacks the line)",
+   "checked": "",
+   "digest": "6e2f9f5aa7e0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED66",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 76,
+   "data": "`floor_test` counts every minute that holds a frame as judged (`judged_min = len(buckets)`), a last bucket of a few seconds included, and a real capture ends on such a stub: its time starts at the oldest frame of the first poll's history, up to 4.2 s before measuring began. So `--minutes 20` can judge 20 minutes (19 and a stub), not 'at most 19' as D7.14 says. Run 5 Dec on made-up frames: 21 clean minutes plus a 1.5-s stub holding one 40 ms frame read PRACTICAL ('a minute had 2.2% late frames'), not STRICT; 19 judged minutes plus a stub read STRICT with 20 judged. Two pins depend on it: `test_steady_30_is_strict` asserts 31 judged minutes for a 31-minute run whose last bucket holds one frame (at 1,860.015 s), and V11's 21-minute run, 1,800 frames over 60.0 s in its last minute, reads STRICT with 20 judged (its 20-minute run VOID with 19)",
+   "label": "[doc] (read in the kit's code; run on made-up frames, 5 Dec)",
+   "figures": [
+    {
+     "value": "4.2",
+     "unit": "s"
+    },
+    {
+     "value": "20",
+     "unit": "min"
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": "min"
+    },
+    {
+     "value": "1.5",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": "ms"
+    },
+    {
+     "value": "2.2",
+     "unit": "%"
+    },
+    {
+     "value": "31",
+     "unit": "min"
+    },
+    {
+     "value": "1860.015",
+     "unit": "s"
+    },
+    {
+     "value": "1800",
+     "unit": ""
+    },
+    {
+     "value": "60.0",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/stats.py](../../kit/f7kit/stats.py) lines 112-133 and 154-155; [kit/f7kit/bench.py](../../kit/f7kit/bench.py) lines 273-289 and 415; [kit/tests/test_floor.py](../../kit/tests/test_floor.py) lines 10-34; [kit/f7kit/verify.py](../../kit/f7kit/verify.py) V11 (lines 373-400); [audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md), section 1, error 5",
+    "file": "../../kit/f7kit/stats.py",
+    "heading": null,
+    "lines": "112-133"
+   },
+   "belongs": "link 7: changes D7.14 (exam: engineering, fresh set, Q1; chain lacks the line)",
+   "checked": "",
+   "digest": "44636d8fd8de",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED67",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 77,
+   "data": "At a 30 cap in the runs of 4 Dec Banana Native's pace lines read the panel at 30 Hz in 194 of run E's 208 lines and at 120 Hz in the other 14 (run A: 224 at 30 Hz and 88 at 120 Hz, of 312), so one run mixes the rates. `f7 bench` judges on run.json's rate (120 Hz unless `--refresh` is given) and warns once at another: its 37.5 ms late line catches a miss at either rate (66.7 ms at 30 Hz, 41.7 ms at 120 Hz), while `--refresh 30` would move the line to 50.0 ms and pass every 41.7 ms miss of the 120 Hz windows",
+   "label": "[F7] (the counts, the owner's phone); [doc] (the late line, read in the kit's code)",
+   "figures": [
+    {
+     "value": "30",
+     "unit": "Hz"
+    },
+    {
+     "value": "194",
+     "unit": ""
+    },
+    {
+     "value": "208",
+     "unit": ""
+    },
+    {
+     "value": "120",
+     "unit": "Hz"
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "224",
+     "unit": ""
+    },
+    {
+     "value": "88",
+     "unit": ""
+    },
+    {
+     "value": "312",
+     "unit": ""
+    },
+    {
+     "value": "37.5",
+     "unit": "ms"
+    },
+    {
+     "value": "66.7",
+     "unit": "ms"
+    },
+    {
+     "value": "41.7",
+     "unit": "ms"
+    },
+    {
+     "value": "50.0",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (rows with cap_fps 30) joined by log_line to the `panel` field of the pace lines in [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) and 2026-12-04-013335-fold7-oot-run-a.log (counted 5 Dec); [kit/f7kit/stats.py](../../kit/f7kit/stats.py) lines 83-85; [kit/f7kit/bench.py](../../kit/f7kit/bench.py) lines 168, 270-272 and 510; [kit/f7kit/cli.py](../../kit/f7kit/cli.py) line 254; [audit/2026-12-04-grading/03-platform-heat-measurement.md](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), M1 (line 288) and M5 (line 328)",
+    "file": "../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv",
+    "heading": null,
+    "lines": "83-85"
+   },
+   "belongs": "link 7: changes D7.36 (exam: engineering, fresh set, Q1; chain lacks the line)",
+   "checked": "",
+   "digest": "1ed17de98a48",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED68",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 78,
+   "data": "Perfetto's FrameTimeline does not support SurfaceViews ('SurfaceViews are currently not supported'; the docs of 3 Dec change nothing), and `f7 bench` measures the game's SurfaceView layer (its name ends in `(BLAST)`), which it scores highest, so FrameTimeline cannot be the floor's frame source for these games, as the 4 Dec grading proposed. SurfaceFlinger's `--timestats` fits only as a cross-check: it is cumulative, and its buckets do not sit on 37.5 ms",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "37.5",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[research/fps/07-proving-a-30-fps-floor.md](../../research/fps/07-proving-a-30-fps-floor.md) lines 60-61 and 67; [research/adreno-830/notes/performance-power-observability.md](../../research/adreno-830/notes/performance-power-observability.md) line 312; [kit/f7kit/bench.py](../../kit/f7kit/bench.py) line 100; [kit/tests/test_measure.py](../../kit/tests/test_measure.py) lines 80-97; [audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md) line 64 and priority item 8 (line 184)",
+    "file": "../../research/fps/07-proving-a-30-fps-floor.md",
+    "heading": null,
+    "lines": "60-61"
+   },
+   "belongs": "link 7: changes D10.32 (exam: engineering, fresh set, Q1; chain lacks the line)",
+   "checked": "",
+   "digest": "fa3ebc8db8c6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED69",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 79,
+   "data": "`f7 bundle` runs `log.redact` alone over each text file (.txt, .log, .jsonl, .json, .md, .csv, .ini, .xml; other files are copied as they are): it replaces the serials adb listed, the PC's home path, e-mail addresses, colon-separated MAC addresses, IPv4 addresses (version-like ones kept), `SSID` values and `Account{name=...}`, and nothing else. Run 5 Dec on made-up lines, it keeps `steam_id=...` and `token=...` pairs, another app's logcat line (`ActivityManager: Start proc ...:com.example.chat/u0a321`) and an ISO offset such as `+14:00` (GRD10). `winediag.redact` adds tokens, tickets, JWTs, Bearer headers, Steam IDs, s.team sign-in links, nicknames and 80-character blobs, and winediag keeps only the game's logcat lines, but `bundle` uses neither, while a bench session holds the whole device's logcat (main, system, crash and events buffers, up to 200 MB) and events.jsonl every app's highlighted lines. A redactor runs only inside `bundle` and `winediag`, so a bench folder copied from its session is not redacted at all. O9.11's and STATE item 1's 'takes personal details out' holds only for that list",
+   "label": "[doc] (read in the kit's code; the redactors run on made-up lines, 5 Dec)",
+   "figures": [
+    {
+     "value": "80",
+     "unit": ""
+    },
+    {
+     "value": "200",
+     "unit": "MB"
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/log.py](../../kit/f7kit/log.py) lines 36 and 225-303; [kit/f7kit/winediag.py](../../kit/f7kit/winediag.py) lines 34-60, 404, 461, 492 and 498; [kit/f7kit/cli.py](../../kit/f7kit/cli.py) lines 628-641; [kit/f7kit/bench.py](../../kit/f7kit/bench.py) lines 332-366; [kit/tests/test_tools.py](../../kit/tests/test_tools.py) lines 99-121; [audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md), section 4, error 2",
+    "file": "../../kit/f7kit/log.py",
+    "heading": null,
+    "lines": "36"
+   },
+   "belongs": "link 10: changes O9.11 (exam: engineering, fresh set, Q2; chain lacks the line)",
+   "checked": "",
+   "digest": "bc84579d6db2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED70",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 80,
+   "data": "No check in the repository looks for personal details in tracked files or commit headers: none of the nine workflows runs gitleaks, trufflehog or a redactor; `prep.PRIVATE` runs only over staged chain-inbox lines (chain-prep), and its time-zone pattern needed a named zone (a zone's abbreviation, GMT±n or UTC±n), so it passed an ISO offset such as `+14:00` (5 Dec: the session added to the pattern an offset written right after a clock time with seconds, as ISO 8601 writes it; tracked files and commit headers are still unchecked); the bundle's test checks no offset, token or package list. Commit dates leak too: 40 of the 265 commits on HEAD carry a non-UTC date (counted 5 Dec; STATE's Privacy paragraph names those of 30 Nov to 2 Dec). The leak of 2 Dec cost a rewrite and force-push of every branch, with GitHub Support needed to purge cached commits; a zip attached to a public issue is beyond any rewrite [inferred]",
+   "label": "[doc] (the code and the workflows; git log counted 5 Dec)",
+   "figures": [
+    {
+     "value": "40",
+     "unit": ""
+    },
+    {
+     "value": "265",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/prep.py](../../kit/f7kit/prep.py) lines 29-36 and 138-141; [.github/workflows/](../../.github/workflows/) (nine files; chain-prep.yml lines 42-48); [kit/tests/test_prep.py](../../kit/tests/test_prep.py) lines 17-20; [kit/tests/test_tools.py](../../kit/tests/test_tools.py) lines 99-121; git log --format=%ad --date=format:%z HEAD (5 Dec); [research/STATE.md](../../research/STATE.md) line 113; [audit/2026-12-04-grading/05-engineering.md](../../audit/2026-12-04-grading/05-engineering.md) line 147",
+    "file": "../../kit/f7kit/prep.py",
+    "heading": null,
+    "lines": "29-36"
+   },
+   "belongs": "link 10 (exam: engineering, fresh set, Q2; chain lacks the line)",
+   "checked": "",
+   "digest": "575b0b2adf97",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED71",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 81,
+   "data": "`f7 doctor` runs 19 probes (5 Dec: the two map-count probes and the CPU capacities among them) and saves each raw output as `raw/NNNN-doctor-<probe>.txt`, the whole `pm list packages` among them, while its getprop probe is filtered to twelve keys; then for each game app it finds it reads only `dumpsys package <app> \\| grep -m 1 versionName`, kept as the version in doctor.json and saved raw only when the call fails or with --verbose",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "19",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[kit/f7kit/doctor.py](../../kit/f7kit/doctor.py) lines 28-54, 86-97 and 202-210; [kit/f7kit/adb.py](../../kit/f7kit/adb.py) lines 41-71 (line 59: raw output kept on a failed call or with --verbose); [kit/f7kit/log.py](../../kit/f7kit/log.py) lines 141-151",
+    "file": "../../kit/f7kit/doctor.py",
+    "heading": null,
+    "lines": "28-54, 86-97"
+   },
+   "belongs": "link 10: changes D10.11 (exam: engineering, fresh set, Q2; chain lacks the line)",
+   "checked": "",
+   "digest": "d82d130cc251",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "ED72",
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/2026-12-05-exam/README.md",
+   "row": 82,
+   "data": "The GPU clock floor held in the runs of 4 Dec (clock now / cap): in run A, light frames read 342/1200 and 160/1200 MHz at floor 0 % (log lines 506 and 540) and 1100/1100 MHz on 3.3 ms of GPU at floor 100 % (line 3656; line 3672: every frame at 100 %); in run E, 1200/1200 MHz on 1.1 ms of GPU at 100 % (line 1220). Line 148's 'KGSL_CONTEXT_PWR_CONSTRAINT added to 0' reports a second route, unused; line 147 names the route the floor takes, the queue's own kernel context",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "342",
+     "unit": ""
+    },
+    {
+     "value": "160",
+     "unit": ""
+    },
+    {
+     "value": "506",
+     "unit": ""
+    },
+    {
+     "value": "540",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": "MHz"
+    },
+    {
+     "value": "3.3",
+     "unit": "ms"
+    },
+    {
+     "value": "100",
+     "unit": "%"
+    },
+    {
+     "value": "3656",
+     "unit": ""
+    },
+    {
+     "value": "3672",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "1.1",
+     "unit": "ms"
+    },
+    {
+     "value": "1220",
+     "unit": ""
+    },
+    {
+     "value": "147",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log](../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) lines 147-148, 506, 540, 3656 and 3672; [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) line 1220",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log",
+    "heading": null,
+    "lines": "147-148, 506, 540, 3656"
+   },
+   "belongs": "link 5: changes D5.13, D5.50 (exam: gpu, first set, Q2: the grader's note on point 2, checked again at the logs on 5 Dec; D5.13 says that it held the clock is unshown, D5.50 marks it [inferred])",
+   "checked": "",
+   "digest": "4490bb6e257b",
+   "status": "not graded",
+   "judged": null
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-04-grading",
+ "lines": [
+  {
+   "id": "GRD1",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 11,
+   "data": "`refs/builds/gamenative-f7` holds `GameNative-F7-c0115b2` (two APK parts and SHA256SUMS; patches 0001–0004 and 0006 on `c1dc119`, not 0005), committed 3 Dec. Checked: `git ls-remote` and `git ls-tree` of the ref on 4 Dec",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[kit/gamenative/README.md](../../kit/gamenative/README.md) (\"Built on 3 December 2026, not yet signed\")",
+    "file": "../../kit/gamenative/README.md",
+    "heading": "Built on 3 December 2026, not yet signed",
+    "lines": null
+   },
+   "belongs": "link 16: contradicts D16.38, B16.3, O16.1 (they say 51f07a6, all five patches, waits there); STATE (corrected 4 Dec)",
+   "checked": "",
+   "digest": "cbd191bf8864",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD2",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 12,
+   "data": "Neither `refs/builds/banana-f7` nor `refs/builds/gamenative-f7` holds a COPYING, NOTICE or source file: the APKs (or their parts), SHA256SUMS and build notes only. Checked: `git ls-tree` of both refs on 4 Dec",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[.github/workflows/banana-native-f7.yml](../../.github/workflows/banana-native-f7.yml) (the hand-over step)",
+    "file": "../../.github/workflows/banana-native-f7.yml",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18: C18.6 treats publishing the source as a future duty; the public ref already conveys the APK",
+   "checked": "",
+   "digest": "a37673d716c9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD3",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 13,
+   "data": "Wine's clean-room guidelines took a note on LLM-written code in April 2026, and its maintainers apply it: in May 2026 patches that named Claude were flagged under it. Checked: wine-devel and wine-gitlab archives, through a public web search (pages not opened in full)",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[audit/2026-12-04-grading/02-windows-layer.md](../../audit/2026-12-04-grading/02-windows-layer.md) (error E1.1 and its web sources)",
+    "file": "../../audit/2026-12-04-grading/02-windows-layer.md",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13: contradicts C13.3, B13.5, L13.10 and link 8's C8.2 (send 0001 as it is); B13.6, the plain bug report, stands",
+   "checked": "",
+   "digest": "8f3628ef7302",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD4",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 14,
+   "data": "Run E, at thermal status 1 (headroom 0.78) with every cap at its top, the village view: recording 88.8 ms a frame (its replay CPU 43.4 ms), GPU busy p50 48.5 ms, 11.2 fps, 3,086 draws. 11.2 fps is 89 ms a frame: the recording time, not the GPU's, sets the frame. Checked: the run E log, lines 12958–12959; corrected 5 Dec, as it said status 0 (`chain verify` V2 reads the pace line)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.78",
+     "unit": ""
+    },
+    {
+     "value": "88.8",
+     "unit": "ms"
+    },
+    {
+     "value": "48.5",
+     "unit": "ms"
+    },
+    {
+     "value": "11.2",
+     "unit": "fps"
+    },
+    {
+     "value": "3086",
+     "unit": ""
+    },
+    {
+     "value": "89",
+     "unit": "ms"
+    },
+    {
+     "value": "12958",
+     "unit": ""
+    },
+    {
+     "value": "12959",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[run E log](../../research/12-fold7-heat-fix/logs/) (the `-run-e-cooler.log` file), lines 12958–12966",
+    "file": "../../research/12-fold7-heat-fix/logs/",
+    "heading": null,
+    "lines": "12958–12966"
+   },
+   "belongs": "link 11: C11.6 (20 fps in dense views) fails; L11.3 holds for GPU cycles only; staged RL5, RC3 and RO1 leave out the bound",
+   "checked": "",
+   "digest": "6ace0aa4bddb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD5",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 15,
+   "data": "Run E by thermal status (medians of the five-second lines): status 2, headroom 0.89, GPU cap 1,200 MHz, CPU caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, 28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps. Checked: `timeline.tsv` grouped by run and status",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.89",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": "MHz"
+    },
+    {
+     "value": "11.9",
+     "unit": "fps"
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "2649",
+     "unit": ""
+    },
+    {
+     "value": "28.1",
+     "unit": "fps"
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "0.98",
+     "unit": ""
+    },
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "12.7",
+     "unit": "fps"
+    }
+   ],
+   "source": {
+    "cell": "[timeline.tsv](../2026-12-04-fold7-runs/timeline.tsv)",
+    "file": "../2026-12-04-fold7-runs/timeline.tsv",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5: contradicts staged RL1, RL2 and RC4 (caps set by skin headroom) and C5.13 (policy); the caps rose when the target was missed",
+   "checked": "",
+   "digest": "2924e2dc7d06",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD6",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 16,
+   "data": "Battery level on the overlay, in whole percents (a drop of d points is d−1 to d+1), by minutes of the log. Run A: 51 % last read at 0.7 and 48 % first read at 10.6, the title screen (status 0, about 19 draws); 45 % first read at 14.0, in play (status 2 from 11.2, 3 from 13.6 to the end at 41.2); no later reading, and the owner read 28 % as the charge after the run began. Run E (the cooler): 50 % from 2.4 to 28 % at 29.0, its 30 readings falling 0.83 points a minute. Checked: the overlay lines of both logs, timed by the pace line before each; corrected 5 Dec, as it said \"51 % to 45 % in 13.2 minutes at status 3\" (`chain verify` V3)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "51",
+     "unit": "%"
+    },
+    {
+     "value": "0.7",
+     "unit": ""
+    },
+    {
+     "value": "48",
+     "unit": "%"
+    },
+    {
+     "value": "10.6",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": "%"
+    },
+    {
+     "value": "14.0",
+     "unit": ""
+    },
+    {
+     "value": "11.2",
+     "unit": ""
+    },
+    {
+     "value": "13.6",
+     "unit": ""
+    },
+    {
+     "value": "41.2",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": "%"
+    },
+    {
+     "value": "50",
+     "unit": "%"
+    },
+    {
+     "value": "2.4",
+     "unit": ""
+    },
+    {
+     "value": "29.0",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "0.83",
+     "unit": ""
+    },
+    {
+     "value": "13.2",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "[run A and run E logs](../../research/12-fold7-heat-fix/logs/); [run E's notes](../../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md) (the 28 %)",
+    "file": "../../research/12-fold7-heat-fix/logs/",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5: D5.9, D5.10; staged RD43 (\"watts not measured\")",
+   "checked": "",
+   "digest": "999b1126bf50",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD7",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 17,
+   "data": "The DirectX 12 probe creates a reserved buffer and a reserved texture (`CreateReservedResource`) and never calls `UpdateTileMappings`, `CopyTileMappings` or `GetResourceTiling`. Checked: `f7d3d12probe.c`, lines 598–618, and a search of the file",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "598",
+     "unit": ""
+    },
+    {
+     "value": "618",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[kit/wine/tools/d3d12probe/f7d3d12probe.c](../../kit/wine/tools/d3d12probe/f7d3d12probe.c)",
+    "file": "../../kit/wine/tools/d3d12probe/f7d3d12probe.c",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 15: C15.1 and STATE's Enhanced stop rule read creation as \"tiled resources work\"",
+   "checked": "",
+   "digest": "ab3eacf6b9c9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD8",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 18,
+   "data": "`stats.compare` decides \"B wins\" whenever B's median is higher, for every metric; `f7 compare` passes it `frametime_stdev_ms`, where lower is better. Checked: `kit/f7kit/stats.py` (`compare`) and `cli.py` (`cmd_compare`)",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[kit/f7kit/stats.py](../../kit/f7kit/stats.py)",
+    "file": "../../kit/f7kit/stats.py",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7: C7.8 and every A/B judged with `f7 compare`",
+   "checked": "",
+   "digest": "55cede972782",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD9",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 19,
+   "data": "`f7 report` recomputes `summary.json` through `summarise_dir` without the capture's overrun count, which reaches the floor verdict only at capture (`bench.py`, `extra={\"overruns\": …}`), so a verdict voided by overruns is recomputed as if none were lost. Checked: `kit/f7kit/bench.py` and `cli.py` (`cmd_report`)",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[kit/f7kit/bench.py](../../kit/f7kit/bench.py)",
+    "file": "../../kit/f7kit/bench.py",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7: C7.6 (the floor verdict)",
+   "checked": "",
+   "digest": "04ffd07985cd",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD10",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 20,
+   "data": "The kit writes each log record's time with the local UTC offset (`log.py`, `_now()`: `datetime.now().astimezone().isoformat()`), and the bundle's redaction leaves it. Checked: `kit/f7kit/log.py`",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[kit/f7kit/log.py](../../kit/f7kit/log.py)",
+    "file": "../../kit/f7kit/log.py",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "CLAUDE.md's privacy rule; link 9's `f7 bundle` steps",
+   "checked": "",
+   "digest": "5e5313cacf78",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD11",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 21,
+   "data": "`expert/fex/09` says patch 0006 was \"Needed: before it, the Rockstar service ran at FEX defaults\" and tags it [F7] (lines 189, 196, 429); 0006's own commit message argues from the same premise. Checked: both files",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "189",
+     "unit": ""
+    },
+    {
+     "value": "196",
+     "unit": ""
+    },
+    {
+     "value": "429",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[expert/fex/09-wine-arm64ec-and-wow64.md](../../expert/fex/09-wine-arm64ec-and-wow64.md)",
+    "file": "../../expert/fex/09-wine-arm64ec-and-wow64.md",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 8: contradicts D8.15, D8.16 (the premise withdrawn); staged MD13 would carry it in",
+   "checked": "",
+   "digest": "7684dcc588c5",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "GRD12",
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/2026-12-04-grading/README.md",
+   "row": 22,
+   "data": "The 4 Dec thermal dump after run A: SKIN 42.0 °C now against AP 43.0 °C now (cached 45.0 against 50.3), status 3. Checked: the dump, \"Current temperatures from HAL\"",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "45.0",
+     "unit": ""
+    },
+    {
+     "value": "50.3",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[the thermal dump after run A](../../research/12-fold7-heat-fix/logs/) (`-thermalservice-after-run-a.txt`)",
+    "file": "../../research/12-fold7-heat-fix/logs/",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5: D5.18 (headroom from the skin sensor)",
+   "checked": "",
+   "digest": "f5294172007e",
+   "status": "not graded",
+   "judged": null
+  }
+ ]
+}

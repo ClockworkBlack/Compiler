@@ -43,6 +43,14 @@
    }
   },
   {
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/judge/lines/2026-12-04-grading.json",
+   "lines": 12,
+   "status": {
+    "not graded": 12
+   }
+  },
+  {
    "folder": "2026-12-04-merged-branches",
    "file": "chain-inbox/judge/lines/2026-12-04-merged-branches.json",
    "lines": 13,
@@ -96,6 +104,78 @@
     "has a fail": 48,
     "needs a person": 2,
     "passed once": 80
+   }
+  },
+  {
+   "folder": "2026-12-04-sonnet-max-research-village-encoder",
+   "file": "chain-inbox/judge/lines/2026-12-04-sonnet-max-research-village-encoder.json",
+   "lines": 10,
+   "status": {
+    "not graded": 10
+   }
+  },
+  {
+   "folder": "2026-12-04-upstream-check-and-fixes",
+   "file": "chain-inbox/judge/lines/2026-12-04-upstream-check-and-fixes.json",
+   "lines": 14,
+   "status": {
+    "not graded": 14
+   }
+  },
+  {
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/judge/lines/2026-12-05-exam.json",
+   "lines": 72,
+   "status": {
+    "not graded": 72
+   }
+  },
+  {
+   "folder": "2026-12-05-expert-measurement-gaps",
+   "file": "chain-inbox/judge/lines/2026-12-05-expert-measurement-gaps.json",
+   "lines": 31,
+   "status": {
+    "not graded": 31
+   }
+  },
+  {
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/judge/lines/2026-12-05-fold7-kernel-source.json",
+   "lines": 22,
+   "status": {
+    "not graded": 22
+   }
+  },
+  {
+   "folder": "2026-12-05-gemini-b-c-checked",
+   "file": "chain-inbox/judge/lines/2026-12-05-gemini-b-c-checked.json",
+   "lines": 58,
+   "status": {
+    "not graded": 58
+   }
+  },
+  {
+   "folder": "2026-12-05-kit-caps",
+   "file": "chain-inbox/judge/lines/2026-12-05-kit-caps.json",
+   "lines": 1,
+   "status": {
+    "not graded": 1
+   }
+  },
+  {
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/judge/lines/2026-12-05-predictive-models.json",
+   "lines": 18,
+   "status": {
+    "not graded": 18
+   }
+  },
+  {
+   "folder": "2026-12-05-probe-tiles",
+   "file": "chain-inbox/judge/lines/2026-12-05-probe-tiles.json",
+   "lines": 1,
+   "status": {
+    "not graded": 1
    }
   },
   {

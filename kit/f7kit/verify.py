@@ -6,7 +6,7 @@
 The audit of 3 Dec 2026 compared each chain line with the report or log it cites: text against text. These checks
 read the evidence itself and recompute what a line says: the phone's stored logs and thermal dumps through the kit's
 own parser, the DirectX 12 probe's result file, the kit's code (run on made-up inputs where a line says what the code
-does), the patch folders and the build refs. Each check names the lines it guards: chain IDs, staged inbox IDs (GD4,
+does), the patch folders and the build refs. Each check names the lines it guards: chain IDs, staged inbox IDs (GRD4,
 RD43) and the STATE.md paragraphs that restate them.
 
 A failure means the evidence no longer says what the guarded lines say. Either a line is stale (fix it, STATE.md and
@@ -163,7 +163,7 @@ def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
 
 # ── the phone's own logs ─────────────────────────────────────────────────────
 
-@check("V1", ["GD5", "GL3"],
+@check("V1", ["GRD5", "GRL3"],
        "Run E by thermal status (medians of the five-second lines): status 2, headroom 0.89, GPU cap 1,200 MHz, CPU "
        "caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, "
        "28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps",
@@ -181,7 +181,7 @@ def _v1(ctx: Ctx):
     return not bad, "; ".join(bad) or "medians as stated"
 
 
-@check("V2", ["GD4", "GL4", "RD32", "RL5", "grading of 4 Dec: README item 1"],
+@check("V2", ["GRD4", "GRL4", "RD32", "RL5", "grading of 4 Dec: README item 1"],
        "Run E, the village view, with every clock cap at its top (GPU 1,200, CPU 3,532 / 4,473 MHz) at thermal "
        "status 1 (headroom 0.78): replay recording 88.8 ms a frame (its CPU 43.4 ms), GPU busy p50 48.5 ms, 11.2 fps, "
        "3,086 draws; and the view held 11.9 fps at status 0, 1 and 2 alike, about 84 ms of recording against 48.6 ms "
@@ -210,7 +210,7 @@ def _v2(ctx: Ctx):
                                        f"status 0, 1 and 2, recording {rec} ms against {gpu} ms of GPU")
 
 
-@check("V3", ["GD6", "GL2", "grading of 4 Dec: README items 3 and 4; file 03, H1"],
+@check("V3", ["GRD6", "GRL2", "grading of 4 Dec: README items 3 and 4; file 03, H1"],
        "Battery on the overlay, in whole percents (a drop of d points is d-1 to d+1), on the rated 17.1 Wh, by "
        "minutes of the log. Run A: 51 % last read at 0.7 and 48 % first read at 10.6, the title screen (status 0, "
        "under 100 draws), about 2.1-4.1 W; 45 % first read at 14.0, then status 3 to the end at 41.2 (status 2 from "
@@ -262,7 +262,7 @@ def _v3(ctx: Ctx):
                                        + f"; run E {-slope:.2f} points a minute, {-slope * BATTERY_WH * 0.6:.1f} W")
 
 
-@check("V4", ["GD12", "GL6"],
+@check("V4", ["GRD12", "GRL6"],
        "The thermal dump after run A: status 3; the skin sensor reads 42.0 °C now against the chip's (AP) 43.0, "
        "cached 45.0 against 50.3: SKIN follows the chip, it is no surface sensor",
        DUMPS[1], "log")
@@ -351,7 +351,7 @@ def _v8(ctx: Ctx):
 
 # ── the kit's code ───────────────────────────────────────────────────────────
 
-@check("V10", ["L5.9", "S18.12", "KD1", "KC1", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
+@check("V10", ["L5.9", "S18.12", "CPD1", "CPC1", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
        "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at "
        "35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830, and every CPU cluster at 85 % of its top "
        "clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec)",
@@ -408,7 +408,7 @@ def _v11(ctx: Ctx):
     return not bad, "; ".join(bad) or ", ".join(f"{k} {v}" for k, v in got.items())
 
 
-@check("V12", ["GD8"],
+@check("V12", ["GRD8"],
        "stats.compare says 'B wins' whenever B's median is higher, whatever the metric: for frame-time spread, "
        "where lower is better, it names the worse arm (a bug, not yet fixed)",
        "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block)", "code")
@@ -419,7 +419,7 @@ def _v12(ctx: Ctx):
     return d.startswith("B wins"), f"B's spread twice A's: '{d}'"
 
 
-@check("V13", ["GD9"],
+@check("V13", ["GRD9"],
        "f7 report recomputes summary.json through summarise_dir without the capture's overrun count, so a verdict "
        "voided by overruns is recomputed as if none were lost (a bug, not yet fixed)",
        "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir", "code")
@@ -433,7 +433,7 @@ def _v13(ctx: Ctx):
     return ok, f"cmd_report calls summarise_dir({'; '.join(calls)}); summarise_dir reads overruns only from extra"
 
 
-@check("V14", ["GD10"],
+@check("V14", ["GRD10"],
        "The kit writes each log record's time with the local UTC offset (log.py _now)",
        "kit/f7kit/log.py _now, run in a made-up zone 14 hours ahead of UTC", "code")
 def _v14(ctx: Ctx):
@@ -453,7 +453,7 @@ def _v14(ctx: Ctx):
     return stamp.endswith("+14:00"), f"_now() wrote the offset {stamp[-6:]} in a zone 14 hours ahead"
 
 
-@check("V15", ["GD7", "GL5", "GO3", "TD1", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
+@check("V15", ["GRD7", "GRL5", "GRO3", "TD1", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
        "The DirectX 12 probe's run of 2 Dec created a reserved buffer and a reserved texture and mapped no tile: its "
        "output has no tile test, so 'tiled texture: ok' meant created. From 5 Dec the probe maps a tile of each "
        "(UpdateTileMappings), writes and reads it back, reads an unmapped tile beside it, and prints a 'Tile "
@@ -534,15 +534,22 @@ def _v21(ctx: Ctx):
     return have == list(range(1, 13)), f"{len(have)} patches, {have[0]:04d}–{have[-1]:04d}"
 
 
-@check("V22", ["C6.1", "C6.4", "STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015)"],
-       "Banana Native F7 build 3 carries patches 0001–0014 and build 4 adds 0015, Automatic settings",
-       "banana/patches/", "files")
+@check("V22", ["C6.1", "C6.4", "STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015)",
+               "STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked)"],
+       "Banana Native F7 build 3 carried patches 0001–0014 and build 4 added 0015, Automatic settings; build 5 "
+       "withdrew 0005 (kept in banana/withdrawn/) and picks upstream PR #710",
+       "banana/patches/, banana/withdrawn/ and banana/picks.tsv", "files")
 def _v22(ctx: Ctx):
     folder = ctx.root / "banana/patches"
     have = _numbers(folder)
     last = sorted(folder.glob("0015-*.patch"))
-    ok = have == list(range(1, 16)) and bool(last) and "automatic-settings" in last[0].name
-    return ok, f"{len(have)} patches, {have[0]:04d}–{have[-1]:04d}"
+    withdrawn = _numbers(ctx.root / "banana/withdrawn")
+    pr710 = re.search(r"^024b2509d82e4341df886b0f02c477ebdc5e12e2\t.*\trefs/pull/710/head\b",
+                      ctx.text("banana/picks.tsv"), re.M)
+    ok = (have == [n for n in range(1, 16) if n != 5] and withdrawn == [5] and bool(last)
+          and "automatic-settings" in last[0].name and bool(pr710))
+    return ok, (f"{len(have)} patches in banana/patches/ ({', '.join(f'{n:04d}' for n in have)}); withdrawn: "
+                f"{', '.join(f'{n:04d}' for n in withdrawn) or 'none'}; PR #710 in picks.tsv: {'yes' if pr710 else 'no'}")
 
 
 # ── counts ───────────────────────────────────────────────────────────────────
@@ -568,7 +575,7 @@ def _v30(ctx: Ctx):
 
 # ── the build refs (network) ─────────────────────────────────────────────────
 
-@check("V40", ["GD1", "GL1", "MD3", "STATE: GameNative F7 patches (the hand-over ref)"],
+@check("V40", ["GRD1", "GRL1", "MD3", "STATE: GameNative F7 patches (the hand-over ref)"],
        "refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001–0004 and 0006, not 0005), not 51f07a6",
        "git ls-remote and ls-tree of origin's refs/builds/gamenative-f7", "ref", network=True,
        against=["D16.38", "B16.3"])
@@ -579,7 +586,7 @@ def _v40(ctx: Ctx):
     return c0115 and not old, f"{len(names)} files; c0115b2 {'there' if c0115 else 'missing'}"
 
 
-@check("V41", ["GD2", "C18.6", "STATE: Licence of the Banana Native F7 builds"],
+@check("V41", ["GRD2", "C18.6", "STATE: Licence of the Banana Native F7 builds"],
        "Neither build ref holds a licence, notice or source file beside its APKs",
        "git ls-tree of origin's refs/builds/banana-f7 and refs/builds/gamenative-f7", "ref", network=True)
 def _v41(ctx: Ctx):

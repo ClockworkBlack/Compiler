@@ -4,8 +4,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 1; cited by the chain: 0; not cited: 1.
 - Sections: 22; in the chain: 0; not cited yet: 22.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-expert-measurement-gaps`): 8 ready to fold in, 10 need a label first, 4 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-expert-measurement-gaps`): 8 ready to fold in, 10 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 

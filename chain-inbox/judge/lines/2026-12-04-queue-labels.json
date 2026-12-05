@@ -17998,7 +17998,7 @@
     "heading": "Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom",
     "lines": null
    },
-   "belongs": "link 18; adds to D18.30 (line 177's \"graphics pipeline\" session) and TMD3; read in `banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162",
+   "belongs": "link 18; adds to D18.30 (line 177's \"graphics pipeline\" session) and TMD3; read in `banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162",
    "checked": "repo",
    "digest": "49f5cfc6274b",
    "status": "not graded",

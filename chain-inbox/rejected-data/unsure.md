@@ -12,7 +12,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: same file, line 32
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:12`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:14`
 - **label: cannot tell.** The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
@@ -23,7 +23,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: same file, lines 18, 27
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:13`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:15`
 - **label: cannot tell.** The excerpt gives readings but does not identify the device or how they were obtained.
 - **faithful to its source: cannot tell.** The excerpt gives both readings but does not identify either as current or cached.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -31,11 +31,11 @@ Lines on which the judge could not tell on at least one question and failed none
 
 ### RD8
 
-> CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under
+> CPU caps rise as headroom falls, all at status 0. At the title screen on 3 Dec (84 lines): 2,400 / 2,438 MHz at 0.77–0.80; 2,745 / 2,649–3,072 at 0.76–0.78; 3,072 / 3,513–3,840 at 0.74–0.76; the top clocks 3,532 / 4,473 at 0.71–0.74. Over all 500 status-0 lines of the three logs the steps overlap: the top pair on 234 lines (headroom 0.55–0.77), a lower pair on 32 lines under 0.73, and 2,227 / 2,246 (29 lines) and 1,996 / 1,958 (25 lines) only in run E's house minutes, at 0.73–0.80
 
 - Label: [F7]
-- Source: W overlay lines 244, 845; T (warmup-3dec rows)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:23`
+- Source: W overlay lines 244, 845; T (warmup-3dec rows; every status-0 row for the second sentence)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:25`
 - **faithful to its source: cannot tell.** The excerpt supports some caps, but does not show the stated 0.73-and-under condition.
 - **agrees with the chain: cannot tell.** Candidates discuss CPU caps at different headroom readings or on another date.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -47,7 +47,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: R, RR6
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:35`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:37`
 - **agrees with the chain: cannot tell.** Candidates report similar readings on other dates or under different conditions.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
@@ -58,7 +58,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:37`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:39`
 - **agrees with the chain: cannot tell.** A candidate discusses title-screen heat on a different date.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
@@ -69,7 +69,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: T; notes A
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:43`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:45`
 - **faithful to its source: cannot tell.** The excerpt does not show the claimed 01:43:23 reading.
 - **agrees with the chain: cannot tell.** A candidate gives a related start headroom reading from another date.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -81,7 +81,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: T (run-a rows 01:44:13–01:47:08)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:44`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:46`
 - **label: cannot tell.** The excerpt identifies a run log but not whose device produced it.
 - **agrees with the chain: cannot tell.** Candidates mention status readings from different dates or session conditions.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -93,7 +93,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: notes E; E overlay lines
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:63`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:65`
 - **faithful to its source: cannot tell.** The excerpt shows 19 °C in a log line but does not establish the full 18–20 °C range.
 - **agrees with the chain: cannot tell.** Candidates mention battery temperatures under different dates or conditions.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -105,7 +105,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: R, RR8
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:65`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:67`
 - **agrees with the chain: cannot tell.** Candidates touch these quantities under different dates or conditions.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
@@ -116,8 +116,48 @@ Lines on which the judge could not tell on at least one question and failed none
 
 - Label: [F7]
 - Source: E overlay lines 244 ff.; the 03:41:15 log's overlay line
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:66`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:68`
 - **faithful to its source: cannot tell.** The excerpt shows 51%, but not 24% at 03:41 or the stated interval.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+## 2026-12-04-gemini-research (1)
+
+### RD3
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:67`
+- **label: cannot tell.** The excerpt gives readings but does not identify the device or how they were obtained.
+- **faithful to its source: cannot tell.** The excerpt gives both readings but does not identify either as current or cached.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+## 2026-12-04-gemini-research-2 (2)
+
+### RD3
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research-2/logic-and-conclusions.md:51`
+- **label: cannot tell.** The excerpt gives readings but does not identify the device or how they were obtained.
+- **faithful to its source: cannot tell.** The excerpt gives both readings but does not identify either as current or cached.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### RD19
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research-2/logic-and-conclusions.md:52`
+- **label: cannot tell.** The excerpt identifies a run log but not whose device produced it.
+- **agrees with the chain: cannot tell.** Candidates mention status readings from different dates or session conditions.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
 
@@ -239,7 +279,73 @@ Lines on which the judge could not tell on at least one question and failed none
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
 
-## pool (10)
+## pool (16)
+
+### PD1
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:13`
+- **faithful to its source: cannot tell.** The excerpt confirms archived status but does not state that releases or fixes will cease.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### PD23
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:27`
+- **faithful to its source: cannot tell.** The excerpt identifies the new repository but does not establish that the old URL moved there.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### PD24
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:28`
+- **faithful to its source: cannot tell.** The excerpt identifies the new repository but does not establish that the old URL moved there.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### PD26
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:29`
+- **faithful to its source: cannot tell.** The excerpt identifies the new repository but does not establish that the old URL moved there.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### PD27
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:30`
+- **faithful to its source: cannot tell.** The excerpt identifies the new repository but does not establish that the old URL moved there.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### PD28
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:31`
+- **faithful to its source: cannot tell.** The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count.
+- Judged in run 47420291326 on 2026-12-04, model mai-code-2-flash, prompt j4
+- First listed here: 2026-12-05
 
 ### PD1
 

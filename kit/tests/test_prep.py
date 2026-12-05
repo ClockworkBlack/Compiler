@@ -20,6 +20,8 @@ class PrepTest(unittest.TestCase):
         self.assertFalse(prep.PRIVATE["time zone"].search("15 steps from 1,200 MHz"))
         self.assertTrue(prep.PRIVATE["time zone"].search("2026-12-04T03:16:00+14:00"))      # an ISO offset
         self.assertFalse(prep.PRIVATE["time zone"].search("03:16-03:24, 03:16:00+00:00"))    # a range; UTC
+        self.assertFalse(prep.PRIVATE["time zone"].search("03:16:09-03:24:39: four lines"))  # a range with seconds
+        self.assertTrue(prep.PRIVATE["time zone"].search("03:16:09-03:00 and 03:16:09+05:30."))  # offsets still caught
         self.assertTrue(prep.PRIVATE["device serial"].search("R5CX12ABCDE"))
         self.assertFalse(prep.PRIVATE["device serial"].search("runCatching, refreshRate, relaunching"))
         self.assertFalse(prep.PRIVATE["e-mail address"].search("Qualcomm's V@0800.72"))

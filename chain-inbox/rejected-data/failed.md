@@ -4,7 +4,32 @@ Written by `kit/f7kit/rejected.py` after every judge run: do not edit by hand. H
 
 Lines with at least one fail from the judge, or a problem from the inbox audit, and lines that left the inbox without a pass.
 
-## 2026-12-04-fold7-runs (28)
+## 2026-12-04-fold7-runs (30)
+
+### RD9
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/README.md:40`
+- **faithful to its source: fail.** The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range.
+- **agrees with the chain: cannot tell.** The related GPU-cap candidate is from a different run, date, and thermal condition.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### RD31
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/README.md:42`
+- **one fact: fail.** It joins multiple independent findings: status, headroom, clocks, frame rate and frame times.
+- **faithful to its source: fail.** The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval.
+- **label: cannot tell.** The excerpt shows run-log readings but does not identify the device as the owner's Fold 7.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
 
 ### RD1
 
@@ -12,7 +37,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: `logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:11`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:13`
 - **one fact: fail.** It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims.
 - **faithful to its source: fail.** The headroom values are rounded differently from the excerpt’s figures.
 - **agrees with the chain: fail.** The newer record says the light, moderate, and critical thresholds remain unread.
@@ -26,7 +51,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:14`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:16`
 - **one fact: fail.** It combines kernel, page-size, permission, game-mode, and library-presence findings.
 - **label: cannot tell.** No source excerpt identifies the device or origin of these figures.
 - **faithful to its source: cannot tell.** No source excerpt is available to verify the claims.
@@ -40,7 +65,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: `logs/2026-12-03-meminfo.txt`
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:15`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:17`
 - **one fact: fail.** It combines several memory quantities, a derived swap amount, and a permission result.
 - **label: cannot tell.** The excerpt contains memory readings but does not identify the device or how they were obtained.
 - **faithful to its source: cannot tell.** The excerpt omits the claimed `/proc/swaps` permission result.
@@ -53,7 +78,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: owner's terminal (chat, 4 Dec 02:4x); C
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:16`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:18`
 - **one fact: fail.** It combines an access error, a current reading, and several other battery measurements.
 - **label: cannot tell.** The excerpt gives battery readings but does not identify whose device they came from.
 - **faithful to its source: cannot tell.** The current reading is present, but the excerpt is silent about the permission error.
@@ -66,18 +91,18 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: R, RR3
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:17`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:19`
 - **agrees with the chain: fail.** C5.12 says a restart empties swap, contradicting the recorded 4,706 MiB.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
 
 ### RD9
 
-> GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80** (Link's house, run E, 03:15–03:24)
+> GPU cap at status 0, over the 500 status-0 lines of the three logs: 1,200 MHz on 355 (headroom 0.55–0.80; 314 of the 322 lines at 0.75 and under); 1,050–1,100 on 19 (0.71–0.78); **832–967 MHz on 126, at 0.76–0.80**, every line of run E from 03:14:34 to 03:24:59 (the house; the last line, at cap 20, is the porch's first): 900 on 93, 967 on 21, 832 on 12 (at 0.77–0.79) *(corrected 5 Dec: this said 900–967, leaving out 832; then "12 of the 147 status-0 lines", which counted a porch line)*
 
 - Label: [F7]
-- Source: T (run-e rows 03:12–03:24)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:24`
+- Source: T (every status-0 row; run-e rows 03:12–03:25)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:26`
 - **faithful to its source: fail.** The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range.
 - **agrees with the chain: cannot tell.** The related GPU-cap candidate is from a different run, date, and thermal condition.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -89,7 +114,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: W line 501; A line 460
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:31`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:33`
 - **one fact: fail.** It combines warm-up counts and times with a separate claim about missing log lines.
 - **faithful to its source: cannot tell.** The excerpts show both prewarm times but do not establish whether the specified lines are absent from either full log.
 - **agrees with the chain: cannot tell.** The conflicting unfinished-warm-up candidate refers to earlier dates, so it does not settle these runs.
@@ -102,7 +127,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: C rows 02:42–02:43
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:32`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:34`
 - **one fact: fail.** It combines current, voltage, power, temperature, and charger state.
 - **faithful to its source: fail.** The excerpt does not identify the charger as the owner's wall charger.
 - **agrees with the chain: cannot tell.** A candidate reports a battery temperature on another phone during charging.
@@ -115,7 +140,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: C
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:34`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:36`
 - **one fact: fail.** It combines cooling, room temperature, current draw, and power.
 - **agrees with the chain: cannot tell.** A candidate gives a charging temperature on another phone, not a comparable post-unplug reading.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -127,7 +152,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: R, RR2
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:36`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:38`
 - **one fact: fail.** It combines separate skin, headroom, battery, and room measurements.
 - **agrees with the chain: cannot tell.** Candidates touch headroom or battery readings under different dates or conditions.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -135,11 +160,11 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD20
 
-> From 01:47 to 02:14 thermal status 3 held, headroom 0.96–1.00; GPU cap 607–1,050 MHz (mostly 607–734), CPU caps 1,785 / 1,689 to 2,745 / 2,841 MHz
+> From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689
 
 - Label: [F7]
 - Source: T
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:45`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:47`
 - **one fact: fail.** It combines status, headroom, GPU cap, and CPU cap claims.
 - **faithful to its source: fail.** The excerpt records a 1,100 MHz GPU cap, exceeding the claimed 1,050 MHz maximum.
 - **label: cannot tell.** The excerpt identifies a run log but not whose device produced it.
@@ -149,11 +174,11 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD21
 
-> Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms
+> Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 render passes. *Corrected 4 Dec:* the 33.0 ms was called "host CPU"; it is the replay thread's CPU alone
 
 - Label: [F7]
-- Source: T (run-a rows with 1,000–1,100 draws)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:46`
+- Source: T (run-a rows with 1,000–1,100 draws; medians)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:48`
 - **one fact: fail.** FPS, GPU time, and host CPU time are separate quantities that could each stand as a line.
 - **label: cannot tell.** The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone.
 - **faithful to its source: cannot tell.** The excerpt does not identify Link's house or substantiate the stated median.
@@ -163,11 +188,11 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD22
 
-> Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms
+> Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 render passes. *Corrected 4 Dec:* the 40.8 ms was called "host CPU"
 
 - Label: [F7]
-- Source: T (rows with 3,200–3,400 draws)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:47`
+- Source: T (run-a rows with 3,200–3,400 draws; medians)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:49`
 - **one fact: fail.** FPS, draw count, GPU time, and host CPU time are separate quantities that could each stand as a line.
 - **faithful to its source: fail.** The excerpt gives 76.0 ms at 660 MHz, not 734 MHz; it also does not identify the porch setting.
 - **label: cannot tell.** The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone.
@@ -180,7 +205,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: T (floor column)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:48`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:50`
 - **one fact: fail.** The play-window state and title-screen state are two separate findings.
 - **label: cannot tell.** The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone.
 - **faithful to its source: cannot tell.** The excerpt shows 100% readings but does not identify a title-screen reading.
@@ -193,7 +218,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: A `[mem] rss` lines (`f7 heat log`)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:49`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:51`
 - **one fact: fail.** Available memory, game memory in swap, and total swap use are separate findings.
 - **label: cannot tell.** The excerpt identifies a Banana Native test log but does not say whose device produced it.
 - **faithful to its source: cannot tell.** The excerpt does not contain the stated 1,090 MiB, 5,190 MiB, or 6,878 MiB figures.
@@ -207,7 +232,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: R, RR4
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:50`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:52`
 - **one fact: fail.** Thermal status, skin temperature, AP temperature, and battery temperature are separate findings.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
@@ -218,7 +243,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: E line 244 (overlay); RD15
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:59`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:61`
 - **faithful to its source: fail.** The excerpt supports the overlay values, but not the first-line timing or roughly 20-minute post-charge rest.
 - **label: cannot tell.** The excerpt shows a runtime log reading but does not identify whose device produced it.
 - **agrees with the chain: cannot tell.** Candidates discuss headroom in other sessions or settings, so they neither confirm nor contradict this reading.
@@ -231,7 +256,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: notes E
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:60`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:62`
 - **one fact: fail.** Cooler reseating and apartment airflow are separate findings that could each stand alone.
 - **faithful to its source: fail.** The excerpt does not establish that the cooler slid before every listed reseating.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -239,11 +264,11 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD31
 
-> Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms
+> Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 render passes (medians, then the range). *Corrected 4–5 Dec:* "host CPU" was the replay thread's CPU alone; the GPU cap went down to 832
 
 - Label: [F7]
-- Source: T (run-e rows 03:12–03:24)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:61`
+- Source: T (run-e rows 03:11–03:24 at cap 30)
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:63`
 - **one fact: fail.** It joins multiple independent findings: status, headroom, clocks, frame rate and frame times.
 - **faithful to its source: fail.** The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval.
 - **label: cannot tell.** The excerpt shows run-log readings but does not identify the device as the owner's Fold 7.
@@ -252,11 +277,11 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD32
 
-> Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame**
+> Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 render passes; recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* "host CPU 42.9 ms" was the replay thread's CPU alone; status 2 held 89 lines, not 87
 
 - Label: [F7]
 - Source: T (run-e rows 03:25–03:41)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:62`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:64`
 - **one fact: fail.** It combines the status timeline with several independent performance measurements.
 - **label: cannot tell.** The excerpt shows run-log readings but does not identify the device as the owner's Fold 7.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
@@ -268,7 +293,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: R, RR7; notes E
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:64`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:66`
 - **one fact: fail.** It combines thermal status, several temperatures and the glass condition.
 - **faithful to its source: fail.** The glass being dry is recorded at 03:43, not at the 03:42 dump.
 - **agrees with the chain: cannot tell.** Candidates touch skin temperature or thermal status under different dates or conditions.
@@ -281,7 +306,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: T; E `[mem] rss` lines
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:67`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:69`
 - **one fact: fail.** It combines GPU floor, available memory, game swap, and total swap as separate findings.
 - **faithful to its source: cannot tell.** The excerpt supports the GPU floor, but does not show the memory or swap figures.
 - **agrees with the chain: cannot tell.** The candidates' memory and swap figures concern other dated sessions.
@@ -294,7 +319,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: `logs/2026-12-02-162444-…log` line 47 and its digest
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:73`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:75`
 - **one fact: fail.** It combines start conditions, a notice and launch timing, and a later background closure.
 - **label: cannot tell.** No source text identifies where these observations came from.
 - **faithful to its source: cannot tell.** No source text was available to verify the claims.
@@ -308,7 +333,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: owner's `dumpsys package` output (chat, 4 Dec)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:74`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:76`
 - **one fact: fail.** It combines install-time permission grants with the separate finding about runtime grants.
 - **label: cannot tell.** No source text identifies where the permission findings came from.
 - **faithful to its source: cannot tell.** No source text was available to verify the permissions.
@@ -321,7 +346,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [vendor]
 - Source: the printed manual (owner's photos, 4 Dec)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:75`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:77`
 - **one fact: fail.** It combines operating modes, button functions, a charger requirement, and mounting instructions.
 - **label: cannot tell.** No source text is available to establish that these are the maker's claims.
 - **faithful to its source: cannot tell.** No source text was available to verify the manual's details.
@@ -334,7 +359,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: owner's terminal (chat)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:76`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:78`
 - **one fact: fail.** It joins the debugging shutdown, duplicate listing, and kit refusal as separate findings.
 - **label: cannot tell.** No source excerpt identifies where these observations came from.
 - **faithful to its source: cannot tell.** No source text is available to verify the claims.
@@ -347,7 +372,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: [F7]
 - Source: owner's terminal (chat, 4 Dec)
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:77`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:79`
 - **one fact: fail.** It makes separate claims about Share log and reading older logs with adb.
 - **label: cannot tell.** No source excerpt identifies where these claims came from.
 - **faithful to its source: cannot tell.** No source text is available to verify the claims.
@@ -360,9 +385,62 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 - Label: —
 - Source: —
-- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:78`
+- Staged at: `chain-inbox/2026-12-04-fold7-runs/data.md:80`
 - **one fact: fail.** It lists several distinct missing measurements.
 - **faithful to its source: cannot tell.** No source text is available to verify the missing-data statement.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+## 2026-12-04-gemini-research (4)
+
+### RD1
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:66`
+- **one fact: fail.** It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims.
+- **faithful to its source: fail.** The headroom values are rounded differently from the excerpt’s figures.
+- **agrees with the chain: fail.** The newer record says the light, moderate, and critical thresholds remain unread.
+- **label: cannot tell.** The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### RD6
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:68`
+- **one fact: fail.** It combines an access error, a current reading, and several other battery measurements.
+- **label: cannot tell.** The excerpt gives battery readings but does not identify whose device they came from.
+- **faithful to its source: cannot tell.** The current reading is present, but the excerpt is silent about the permission error.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### RD14
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:70`
+- **one fact: fail.** It combines cooling, room temperature, current draw, and power.
+- **agrees with the chain: cannot tell.** A candidate gives a charging temperature on another phone, not a comparable post-unplug reading.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### RD32
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:72`
+- **one fact: fail.** It combines the status timeline with several independent performance measurements.
+- **label: cannot tell.** The excerpt shows run-log readings but does not identify the device as the owner's Fold 7.
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
 
@@ -421,7 +499,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### MD6
 
-> "About 2.6 host blocks a pipeline" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–1.19 arena blocks a pipeline. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open
+> "About 2.6 host blocks a pipeline" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–0.68 arena blocks a live pipeline while prewarm made pipelines and 1.13–1.19 after an area load. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open
 
 - Label: [8E] (Odin 3); [F7]
 - Source: [memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), [04](../../research/memory-maps/04-what-to-watch-and-measure.md)
@@ -1060,7 +1138,79 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 - Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
 - First listed here: 2026-12-05
 
-## pool (11)
+## pool (17)
+
+### PD17
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:22`
+- **one fact: fail.** It combines the repository’s 404 status with a separate citation count.
+- **faithful to its source: fail.** The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line.
+- Judged in run 47420291326 on 2026-12-04, model gpt-6-luna, prompt j4
+- First listed here: 2026-12-05
+
+### PD18
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:23`
+- **one fact: fail.** It combines repository disappearance, HTTP status, and research citation count.
+- **faithful to its source: cannot tell.** The 404 matches, but the citation count and date are absent.
+- Judged in run 47420291326 on 2026-12-04, model mai-code-2-flash, prompt j4
+- First listed here: 2026-12-05
+
+### PD21
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:25`
+- **one fact: fail.** It combines repository disappearance, HTTP status, and research citation count.
+- **faithful to its source: cannot tell.** The 404 matches, but the citation count and date are absent.
+- Judged in run 47420291326 on 2026-12-04, model mai-code-2-flash, prompt j4
+- First listed here: 2026-12-05
+
+### PD22
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:26`
+- **one fact: fail.** It combines repository disappearance, HTTP status, and research citation count.
+- **faithful to its source: cannot tell.** The 404 matches, but the citation count and date are absent.
+- Judged in run 47420291326 on 2026-12-04, model mai-code-2-flash, prompt j4
+- First listed here: 2026-12-05
+
+### PD29
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:32`
+- **agrees with the chain: fail.** Candidate D16.2 gives 2 December, while the line and source give 3 December.
+- **faithful to its source: cannot tell.** The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count.
+- Judged in run 47420291326 on 2026-12-04, model mai-code-2-flash, prompt j4
+- First listed here: 2026-12-05
+
+### PD30
+
+> 
+
+- Label: -
+- Source: (none)
+- Staged at: `chain-inbox/pool/DATES.md:33`
+- **one fact: fail.** It reports a count and five separate release tags and dates.
+- **faithful to its source: cannot tell.** The excerpt confirms only the 3 December release, not the other four releases.
+- Judged in run 47420291326 on 2026-12-04, model mai-code-2-flash, prompt j4
+- First listed here: 2026-12-05
 
 ### PD7
 

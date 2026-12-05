@@ -209,7 +209,7 @@ What sets the level:
 
 - **The Wine LLM-code rule (E1.1):**
   - Audit 05 item 3 (audit/2026-12-03/05-gta-v-and-wine.md:361) asked for the check but called it offline-uncheckable, and the chain still says "as it is" in five places.
-  - The exam's Wine grading (chain/exam/grading/wine.md) did not mark the upstream route as a problem. *(5 Dec: no must-have point in wine.md names the route; the chain's lines that do wait in the inbox as GD3.)*
+  - The exam's Wine grading (chain/exam/grading/wine.md) did not mark the upstream route as a problem. *(5 Dec: no must-have point in wine.md names the route; the chain's lines that do wait in the inbox as GRD3.)*
   - This is the single most consequential miss in my area. It affects C8.2, C13.3, L13.10, B13.5 and STATE open item 4.
 - **Tiled resources (E4.1):**
   - Audit 08 (:136) found a pass-1/pass-2 mix-up in the probe summary but accepted that tiled resources "work".

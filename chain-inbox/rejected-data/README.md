@@ -4,7 +4,7 @@ Every staged line in `chain-inbox/` that did not pass is collected here for a se
 lost to a wrong verdict and a wrong verdict shows us what to fix. Written by `kit/f7kit/rejected.py` after every
 judge run (and by `python3 kit/judge/run.py lines`); do not edit the pages by hand.
 
-**Now:** 100 lines failed, 30 need a person, 0 left the inbox without a pass.
+**Now:** 112 lines failed, 39 need a person, 0 left the inbox without a pass.
 
 - [failed.md](failed.md): at least one of the judge's four questions failed, or the inbox audit found a problem.
 - [unsure.md](unsure.md): the judge could not tell on at least one question and failed none.

@@ -636,7 +636,7 @@ Assumptions:
 
 ### Takeaway
 - **Textures:** BCn, ETC2 and ASTC (LDR and HDR) are hardware formats. Turnip exposes all three, including BCn for DirectX games.
-- **Sparse resources** work through KGSL "virtual" buffers; the Fold 7 probe passed tiled resources tier 2 (*corrected 5 Dec 2026, chain-inbox GD7, GL5:* tier 2 is reported and a reserved buffer and texture are created, but the probe maps no tile (it never calls `UpdateTileMappings`), so binding them is untested).
+- **Sparse resources** work through KGSL "virtual" buffers; the Fold 7 probe passed tiled resources tier 2 (*corrected 5 Dec 2026, chain-inbox GRD7, GRL5:* tier 2 is reported and a reserved buffer and texture are created, but the probe maps no tile (it never calls `UpdateTileMappings`), so binding them is untested).
 - **Ray tracing** is a hardware `ray_intersection` instruction (since the 750) behind a software fuse.
 - **Variable rate shading:** per draw, per primitive and from an attachment.
 - **Mesh shading:** no shipping driver has it natively on the 830.
@@ -679,7 +679,7 @@ Assumptions:
 - **PC games under Wine:** with Turnip, BCn textures can be sampled directly. That avoids decoding at upload time and the memory growth it causes.
   - By the formats' definitions (not sourced here), a BC1 block of 4×4 texels takes 8 B and a BC7 block 16 B, against 64 B decoded to RGBA8. So decoding grows texture memory 8× for BC1 and 4× for BC7.
   - Whether GameNative's wrapper actually emulates BCn when the Turnip it wraps reports native BC is unknown. The meaning of `WRAPPER_EMULATE_BCN=3` was not read.
-- **GTA V Enhanced (DirectX 12):** tiled resources are created on Turnip, and binding them is untested, as the probe maps no tile (*corrected 5 Dec 2026, chain-inbox GD7, GL5: it said they work*). On Qualcomm's own driver, sparse images lose UBWC; Turnip is unchecked.
+- **GTA V Enhanced (DirectX 12):** tiled resources are created on Turnip, and binding them is untested, as the probe maps no tile (*corrected 5 Dec 2026, chain-inbox GRD7, GRL5: it said they work*). On Qualcomm's own driver, sparse images lose UBWC; Turnip is unchecked.
   - With ray tracing tier 0.0 on the tested driver, no DirectX ray tracing is available. Ray-traced options must stay off.
 - **Ocarina (Banana Native):** ASTC LDR and HDR are native, so ASTC textures need no transcoding on the 830.
   - No driver gives the 830 a hardware mesh path, so on this phone there is nothing to switch to.
@@ -848,7 +848,7 @@ The first four items are settings to try; the rest are measurements and rules.
    - A vkpeak or clpeak run settles FP32 and FP16 (open items).
    - Both need a small native program or a Turnip debug build; no root needed (inferred: Turnip reads KGSL properties from an app's own process).
 10. **Do not turn on native mesh shading on the 830.** A Turnip build with airidosas252's patches 0009 and 0014 would enable it by default under KGSL. It was never tested on an 830, and the patch's own reasoning says a missing path hangs the GPU.
-11. **GTA V Enhanced (DirectX 12):** tiled resources are created on Turnip; binding them is untested, as the probe maps no tile (*corrected 5 Dec 2026, chain-inbox GD7, GL5: it said they work*). Expect no DirectX ray tracing and no mesh shaders with the tested driver; keep ray-traced options off.
+11. **GTA V Enhanced (DirectX 12):** tiled resources are created on Turnip; binding them is untested, as the probe maps no tile (*corrected 5 Dec 2026, chain-inbox GRD7, GRL5: it said they work*). Expect no DirectX ray tracing and no mesh shaders with the tested driver; keep ray-traced options off.
 
 ## Contradictions with the repository
 

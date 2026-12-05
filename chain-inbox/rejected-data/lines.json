@@ -4,10 +4,81 @@
  "schema": "kit/judge/schemas/rejected.schema.json",
  "lines": [
   {
+   "id": "RD9",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:40",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "The related GPU-cap candidate is from a different run, date, and thermal condition."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD31",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:42",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It joins multiple independent findings: status, headroom, clocks, frame rate and frame times."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
    "id": "RD1",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:11",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:13",
    "data": "Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30",
    "label": "[F7]",
    "source": "`logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps",
@@ -50,7 +121,7 @@
    "id": "RD2",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:12",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:14",
    "data": "Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps",
    "label": "[F7]",
    "source": "same file, line 32",
@@ -78,7 +149,7 @@
    "id": "RD3",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:13",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:15",
    "data": "The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)",
    "label": "[F7]",
    "source": "same file, lines 18, 27",
@@ -111,7 +182,7 @@
    "id": "RD4",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:14",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:16",
    "data": "`f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present",
    "label": "[F7]",
    "source": "owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)",
@@ -154,7 +225,7 @@
    "id": "RD5",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:15",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:17",
    "data": "`/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied",
    "label": "[F7]",
    "source": "`logs/2026-12-03-meminfo.txt`",
@@ -192,7 +263,7 @@
    "id": "RD6",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:16",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:18",
    "data": "Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature",
    "label": "[F7]",
    "source": "owner's terminal (chat, 4 Dec 02:4x); C",
@@ -230,7 +301,7 @@
    "id": "RD7",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:17",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:19",
    "data": "A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)",
    "label": "[F7]",
    "source": "R, RR3",
@@ -258,11 +329,11 @@
    "id": "RD8",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:23",
-   "data": "CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:25",
+   "data": "CPU caps rise as headroom falls, all at status 0. At the title screen on 3 Dec (84 lines): 2,400 / 2,438 MHz at 0.77–0.80; 2,745 / 2,649–3,072 at 0.76–0.78; 3,072 / 3,513–3,840 at 0.74–0.76; the top clocks 3,532 / 4,473 at 0.71–0.74. Over all 500 status-0 lines of the three logs the steps overlap: the top pair on 234 lines (headroom 0.55–0.77), a lower pair on 32 lines under 0.73, and 2,227 / 2,246 (29 lines) and 1,996 / 1,958 (25 lines) only in run E's house minutes, at 0.73–0.80",
    "label": "[F7]",
-   "source": "W overlay lines 244, 845; T (warmup-3dec rows)",
-   "digest": "de193b861848",
+   "source": "W overlay lines 244, 845; T (warmup-3dec rows; every status-0 row for the second sentence)",
+   "digest": "f57d50ae79ab",
    "status": "needs a person",
    "audit": [],
    "answers": [
@@ -291,11 +362,11 @@
    "id": "RD9",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:24",
-   "data": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80** (Link's house, run E, 03:15–03:24)",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:26",
+   "data": "GPU cap at status 0, over the 500 status-0 lines of the three logs: 1,200 MHz on 355 (headroom 0.55–0.80; 314 of the 322 lines at 0.75 and under); 1,050–1,100 on 19 (0.71–0.78); **832–967 MHz on 126, at 0.76–0.80**, every line of run E from 03:14:34 to 03:24:59 (the house; the last line, at cap 20, is the porch's first): 900 on 93, 967 on 21, 832 on 12 (at 0.77–0.79) *(corrected 5 Dec: this said 900–967, leaving out 832; then \"12 of the 147 status-0 lines\", which counted a porch line)*",
    "label": "[F7]",
-   "source": "T (run-e rows 03:12–03:24)",
-   "digest": "fd31dbb3b9b1",
+   "source": "T (every status-0 row; run-e rows 03:12–03:25)",
+   "digest": "798c3800411d",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -324,7 +395,7 @@
    "id": "RD11",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:31",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:33",
    "data": "The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either",
    "label": "[F7]",
    "source": "W line 501; A line 460",
@@ -362,7 +433,7 @@
    "id": "RD12",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:32",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:34",
    "data": "Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true`",
    "label": "[F7]",
    "source": "C rows 02:42–02:43",
@@ -400,7 +471,7 @@
    "id": "RD14",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:34",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:36",
    "data": "Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W",
    "label": "[F7]",
    "source": "C",
@@ -433,7 +504,7 @@
    "id": "RD15",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:35",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:37",
    "data": "03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C",
    "label": "[F7]",
    "source": "R, RR6",
@@ -461,7 +532,7 @@
    "id": "RD16",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:36",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:38",
    "data": "21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C",
    "label": "[F7]",
    "source": "R, RR2",
@@ -494,7 +565,7 @@
    "id": "RD17",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:37",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:39",
    "data": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70",
    "label": "[F7]",
    "source": "R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43)",
@@ -522,7 +593,7 @@
    "id": "RD18",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:43",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:45",
    "data": "Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged",
    "label": "[F7]",
    "source": "T; notes A",
@@ -555,7 +626,7 @@
    "id": "RD19",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:44",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:46",
    "data": "The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00)",
    "label": "[F7]",
    "source": "T (run-a rows 01:44:13–01:47:08)",
@@ -588,11 +659,11 @@
    "id": "RD20",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:45",
-   "data": "From 01:47 to 02:14 thermal status 3 held, headroom 0.96–1.00; GPU cap 607–1,050 MHz (mostly 607–734), CPU caps 1,785 / 1,689 to 2,745 / 2,841 MHz",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:47",
+   "data": "From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689",
    "label": "[F7]",
    "source": "T",
-   "digest": "93142c764779",
+   "digest": "0486e02c2998",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -631,11 +702,11 @@
    "id": "RD21",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:46",
-   "data": "Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:48",
+   "data": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 render passes. *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
    "label": "[F7]",
-   "source": "T (run-a rows with 1,000–1,100 draws)",
-   "digest": "a3098bb9b372",
+   "source": "T (run-a rows with 1,000–1,100 draws; medians)",
+   "digest": "1e20c8560621",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -674,11 +745,11 @@
    "id": "RD22",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:47",
-   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:49",
+   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 render passes. *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
    "label": "[F7]",
-   "source": "T (rows with 3,200–3,400 draws)",
-   "digest": "47e622fa2840",
+   "source": "T (run-a rows with 3,200–3,400 draws; medians)",
+   "digest": "cf0c4f8f6486",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -712,7 +783,7 @@
    "id": "RD23",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:48",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:50",
    "data": "The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen",
    "label": "[F7]",
    "source": "T (floor column)",
@@ -750,7 +821,7 @@
    "id": "RD24",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:49",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:51",
    "data": "MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB",
    "label": "[F7]",
    "source": "A `[mem] rss` lines (`f7 heat log`)",
@@ -793,7 +864,7 @@
    "id": "RD25",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:50",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:52",
    "data": "End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4",
    "label": "[F7]",
    "source": "R, RR4",
@@ -821,7 +892,7 @@
    "id": "RD29",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:59",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:61",
    "data": "Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge",
    "label": "[F7]",
    "source": "E line 244 (overlay); RD15",
@@ -859,7 +930,7 @@
    "id": "RD30",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:60",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:62",
    "data": "Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone",
    "label": "[F7]",
    "source": "notes E",
@@ -892,11 +963,11 @@
    "id": "RD31",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:61",
-   "data": "Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:63",
+   "data": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 render passes (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
    "label": "[F7]",
-   "source": "T (run-e rows 03:12–03:24)",
-   "digest": "6f584217b36c",
+   "source": "T (run-e rows 03:11–03:24 at cap 30)",
+   "digest": "96535d5d2764",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -930,11 +1001,11 @@
    "id": "RD32",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:62",
-   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame**",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:64",
+   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 render passes; recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87",
    "label": "[F7]",
    "source": "T (run-e rows 03:25–03:41)",
-   "digest": "69c1fbb24d5f",
+   "digest": "00f0f148c5a4",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -963,7 +1034,7 @@
    "id": "RD33",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:63",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:65",
    "data": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C",
    "label": "[F7]",
    "source": "notes E; E overlay lines",
@@ -996,7 +1067,7 @@
    "id": "RD34",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:64",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:66",
    "data": "End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry",
    "label": "[F7]",
    "source": "R, RR7; notes E",
@@ -1034,7 +1105,7 @@
    "id": "RD35",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:65",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:67",
    "data": "Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C",
    "label": "[F7]",
    "source": "R, RR8",
@@ -1062,7 +1133,7 @@
    "id": "RD36",
    "kind": "unsure",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:66",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:68",
    "data": "Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min",
    "label": "[F7]",
    "source": "E overlay lines 244 ff.; the 03:41:15 log's overlay line",
@@ -1090,7 +1161,7 @@
    "id": "RD37",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:67",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:69",
    "data": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
    "label": "[F7]",
    "source": "T; E `[mem] rss` lines",
@@ -1128,7 +1199,7 @@
    "id": "RD38",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:73",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:75",
    "data": "2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s",
    "label": "[F7]",
    "source": "`logs/2026-12-02-162444-…log` line 47 and its digest",
@@ -1171,7 +1242,7 @@
    "id": "RD39",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:74",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:76",
    "data": "Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read",
    "label": "[F7]",
    "source": "owner's `dumpsys package` output (chat, 4 Dec)",
@@ -1209,7 +1280,7 @@
    "id": "RD40",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:75",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:77",
    "data": "The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area",
    "label": "[vendor]",
    "source": "the printed manual (owner's photos, 4 Dec)",
@@ -1247,7 +1318,7 @@
    "id": "RD41",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:76",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:78",
    "data": "Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick",
    "label": "[F7]",
    "source": "owner's terminal (chat)",
@@ -1285,7 +1356,7 @@
    "id": "RD42",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:77",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:79",
    "data": "The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/`",
    "label": "[F7]",
    "source": "owner's terminal (chat, 4 Dec)",
@@ -1323,7 +1394,7 @@
    "id": "RD43",
    "kind": "failed",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:78",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:80",
    "data": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours",
    "label": "—",
    "source": "—",
@@ -1345,6 +1416,252 @@
    "judged": {
     "run": "47420291326",
     "at": "2026-12-04T20:49:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD1",
+   "kind": "failed",
+   "folder": "2026-12-04-gemini-research",
+   "where": "chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:66",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The headroom values are rounded differently from the excerpt’s figures."
+    },
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "The newer record says the light, moderate, and critical thresholds remain unread."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD3",
+   "kind": "unsure",
+   "folder": "2026-12-04-gemini-research",
+   "where": "chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:67",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives readings but does not identify the device or how they were obtained."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives both readings but does not identify either as current or cached."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD6",
+   "kind": "failed",
+   "folder": "2026-12-04-gemini-research",
+   "where": "chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:68",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines an access error, a current reading, and several other battery measurements."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives battery readings but does not identify whose device they came from."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The current reading is present, but the excerpt is silent about the permission error."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD14",
+   "kind": "failed",
+   "folder": "2026-12-04-gemini-research",
+   "where": "chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:70",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines cooling, room temperature, current draw, and power."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate gives a charging temperature on another phone, not a comparable post-unplug reading."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD32",
+   "kind": "failed",
+   "folder": "2026-12-04-gemini-research",
+   "where": "chain-inbox/2026-12-04-gemini-research/logic-and-conclusions.md:72",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the status timeline with several independent performance measurements."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD3",
+   "kind": "unsure",
+   "folder": "2026-12-04-gemini-research-2",
+   "where": "chain-inbox/2026-12-04-gemini-research-2/logic-and-conclusions.md:51",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives readings but does not identify the device or how they were obtained."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives both readings but does not identify either as current or cached."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD19",
+   "kind": "unsure",
+   "folder": "2026-12-04-gemini-research-2",
+   "where": "chain-inbox/2026-12-04-gemini-research-2/logic-and-conclusions.md:52",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies a run log but not whose device produced it."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates mention status readings from different dates or session conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
     "model": "gpt-6-luna",
     "prompt_version": "j4",
     "procedure": "p1"
@@ -1504,10 +1821,10 @@
    "kind": "failed",
    "folder": "2026-12-04-merged-branches",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:16",
-   "data": "\"About 2.6 host blocks a pipeline\" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–1.19 arena blocks a pipeline. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open",
+   "data": "\"About 2.6 host blocks a pipeline\" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–0.68 arena blocks a live pipeline while prewarm made pipelines and 1.13–1.19 after an area load. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open",
    "label": "[8E] (Odin 3); [F7]",
    "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), [04](../../research/memory-maps/04-what-to-watch-and-measure.md)",
-   "digest": "31607449714c",
+   "digest": "c310fa4000e9",
    "status": "has a fail",
    "audit": [],
    "answers": [
@@ -3409,6 +3726,372 @@
     "run": "47420291326",
     "at": "2026-12-04T20:54:11Z",
     "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD1",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:13",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD17",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:22",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the repository’s 404 status with a separate citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD18",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:23",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD21",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:25",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD22",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:26",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD23",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:27",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD24",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:28",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD26",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:29",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD27",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:30",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD28",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:31",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD29",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:32",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "Candidate D16.2 gives 2 December, while the line and source give 3 December."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD30",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/DATES.md:33",
+   "data": "",
+   "label": "-",
+   "source": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It reports a count and five separate release tags and dates."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms only the 3 December release, not the other four releases."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "model": "mai-code-2-flash",
     "prompt_version": "j4",
     "procedure": "p1"
    },

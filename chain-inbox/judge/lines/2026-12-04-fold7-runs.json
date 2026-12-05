@@ -741,12 +741,36 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 26,
-   "data": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of the 147 status-0 lines at that headroom in run E (Link's house, 03:12–03:24; 900 on 93, 967 on 21, the rest 1,050–1,200)",
+   "data": "GPU cap at status 0, over the 500 status-0 lines of the three logs: 1,200 MHz on 355 (headroom 0.55–0.80; 314 of the 322 lines at 0.75 and under); 1,050–1,100 on 19 (0.71–0.78); **832–967 MHz on 126, at 0.76–0.80**, every line of run E from 03:14:34 to 03:24:59 (the house; the last line, at cap 20, is the porch's first): 900 on 93, 967 on 21, 832 on 12 (at 0.77–0.79) *(corrected 5 Dec: this said 900–967, leaving out 832; then \"12 of the 147 status-0 lines\", which counted a porch line)*",
    "label": "[F7]",
    "figures": [
     {
+     "value": "500",
+     "unit": ""
+    },
+    {
      "value": "1200",
      "unit": "MHz"
+    },
+    {
+     "value": "355",
+     "unit": ""
+    },
+    {
+     "value": "0.55",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "314",
+     "unit": ""
+    },
+    {
+     "value": "322",
+     "unit": ""
     },
     {
      "value": "0.75",
@@ -757,11 +781,23 @@
      "unit": ""
     },
     {
+     "value": "1100",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
      "value": "0.78",
      "unit": ""
     },
     {
-     "value": "900",
+     "value": "832",
      "unit": ""
     },
     {
@@ -769,27 +805,35 @@
      "unit": "MHz"
     },
     {
+     "value": "126",
+     "unit": ""
+    },
+    {
      "value": "0.76",
      "unit": ""
     },
     {
-     "value": "0.80",
+     "value": "14",
      "unit": ""
     },
     {
-     "value": "832",
-     "unit": "MHz"
-    },
-    {
-     "value": "12",
-     "unit": ""
-    },
-    {
-     "value": "147",
+     "value": "34",
      "unit": ""
     },
     {
      "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "59",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "900",
      "unit": ""
     },
     {
@@ -799,17 +843,33 @@
     {
      "value": "21",
      "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "0.79",
+     "unit": ""
+    },
+    {
+     "value": "147",
+     "unit": ""
     }
    ],
    "source": {
-    "cell": "T (run-e rows 03:12–03:24)",
+    "cell": "T (every status-0 row; run-e rows 03:12–03:25)",
     "file": null,
     "heading": null,
     "lines": null
    },
-   "belongs": "link 5 and link 11; adds to D5.40 and D11.5 (the GPU cap falls to 900–967 MHz inside status 0, from headroom 0.76); bears on D6.23, which counts a GPU cap under 85 % as a warm phone; staged again as QAD9",
+   "belongs": "link 5 and link 11; adds to D5.40 and D11.5 (the GPU cap falls to 832–967 MHz inside status 0, from headroom 0.76); bears on D6.23, which counts a GPU cap under 85 % as a warm phone; staged again as QAD9",
    "checked": "",
-   "digest": "e9220140395a",
+   "digest": "798c3800411d",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -1636,7 +1696,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 48,
-   "data": "Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms",
+   "data": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 render passes. *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
    "label": "[F7]",
    "figures": [
     {
@@ -1648,23 +1708,63 @@
      "unit": ""
     },
     {
+     "value": "126",
+     "unit": ""
+    },
+    {
      "value": "21.9",
      "unit": "fps"
     },
     {
+     "value": "607",
+     "unit": ""
+    },
+    {
      "value": "660",
      "unit": "MHz"
+    },
+    {
+     "value": "107",
+     "unit": ""
+    },
+    {
+     "value": "65",
+     "unit": ""
+    },
+    {
+     "value": "45.5",
+     "unit": "ms"
+    },
+    {
+     "value": "11.3",
+     "unit": ""
+    },
+    {
+     "value": "22.1",
+     "unit": "ms"
+    },
+    {
+     "value": "13.9",
+     "unit": ""
+    },
+    {
+     "value": "576",
+     "unit": ""
+    },
+    {
+     "value": "33.0",
+     "unit": "ms"
     }
    ],
    "source": {
-    "cell": "T (run-a rows with 1,000–1,100 draws)",
+    "cell": "T (run-a rows with 1,000–1,100 draws; medians)",
     "file": null,
     "heading": null,
     "lines": null
    },
    "belongs": "link 5 and link 7; contradicts C5.4's \"30 in light scenes (likely, unproven)\" and C7.1's 30 in light scenes, on the bare phone (the chain lines are older); staged again as QAD21",
    "checked": "",
-   "digest": "a3098bb9b372",
+   "digest": "1e20c8560621",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -1699,7 +1799,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 49,
-   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms",
+   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 render passes. *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
    "label": "[F7]",
    "figures": [
     {
@@ -1711,23 +1811,63 @@
      "unit": ""
     },
     {
+     "value": "191",
+     "unit": ""
+    },
+    {
      "value": "12.2",
      "unit": "fps"
     },
     {
+     "value": "660",
+     "unit": ""
+    },
+    {
      "value": "734",
      "unit": "MHz"
+    },
+    {
+     "value": "172",
+     "unit": ""
+    },
+    {
+     "value": "95",
+     "unit": ""
+    },
+    {
+     "value": "82.1",
+     "unit": "ms"
+    },
+    {
+     "value": "39.2",
+     "unit": ""
+    },
+    {
+     "value": "58.1",
+     "unit": "ms"
+    },
+    {
+     "value": "31.8",
+     "unit": ""
+    },
+    {
+     "value": "1869",
+     "unit": ""
+    },
+    {
+     "value": "40.8",
+     "unit": "ms"
     }
    ],
    "source": {
-    "cell": "T (rows with 3,200–3,400 draws)",
+    "cell": "T (run-a rows with 3,200–3,400 draws; medians)",
     "file": null,
     "heading": null,
     "lines": null
    },
    "belongs": "link 7 and link 5; contradicts C7.1's \"20 before open areas\" and C5.4's 20 outdoors, at Draw distance Auto (the chain lines are older); staged again as QAD22",
    "checked": "",
-   "digest": "47e622fa2840",
+   "digest": "cf0c4f8f6486",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -2261,7 +2401,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 63,
-   "data": "Link's house, cap 30, about 1,025 draws, 03:11–03:24 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 (900 on 92 lines), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms and host CPU 26.1 ms median a frame (GPU 21–29, host CPU 23–37)",
+   "data": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 render passes (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
    "label": "[F7]",
    "figures": [
     {
@@ -2277,7 +2417,15 @@
      "unit": ""
     },
     {
+     "value": "29",
+     "unit": ""
+    },
+    {
      "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "54",
      "unit": ""
     },
     {
@@ -2293,7 +2441,15 @@
      "unit": ""
     },
     {
+     "value": "1050",
+     "unit": ""
+    },
+    {
      "value": "1200",
+     "unit": ""
+    },
+    {
+     "value": "14",
      "unit": ""
     },
     {
@@ -2310,6 +2466,10 @@
     },
     {
      "value": "92",
+     "unit": ""
+    },
+    {
+     "value": "12",
      "unit": ""
     },
     {
@@ -2333,23 +2493,59 @@
      "unit": ""
     },
     {
-     "value": "29",
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "34.6",
+     "unit": "ms"
+    },
+    {
+     "value": "31",
+     "unit": ""
+    },
+    {
+     "value": "46",
+     "unit": ""
+    },
+    {
+     "value": "23",
      "unit": ""
     },
     {
      "value": "37",
      "unit": ""
+    },
+    {
+     "value": "8.0",
+     "unit": ""
+    },
+    {
+     "value": "17.8",
+     "unit": "ms"
+    },
+    {
+     "value": "22",
+     "unit": ""
+    },
+    {
+     "value": "10.8",
+     "unit": ""
+    },
+    {
+     "value": "565",
+     "unit": ""
     }
    ],
    "source": {
-    "cell": "T (run-e rows 03:12–03:24)",
+    "cell": "T (run-e rows 03:11–03:24 at cap 30)",
     "file": null,
     "heading": null,
     "lines": null
    },
    "belongs": "link 5 and link 7; answers O9.8 in part (the cooler); first support for the 30 in light scenes of C7.1 and C5.4, with a cooler, in one confounded run; staged again as QAD30",
    "checked": "",
-   "digest": "98e69368d2fb",
+   "digest": "96535d5d2764",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -2384,12 +2580,12 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 64,
-   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (87 lines in two stretches, headroom 0.83–0.94); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top), 11.95 fps median; GPU 48.6 ms, host CPU 42.9 ms median a frame**",
+   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 render passes; recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87",
    "label": "[F7]",
    "figures": [
     {
      "value": "20",
-     "unit": ""
+     "unit": "s"
     },
     {
      "value": "3090",
@@ -2404,7 +2600,7 @@
      "unit": ""
     },
     {
-     "value": "87",
+     "value": "89",
      "unit": ""
     },
     {
@@ -2416,11 +2612,19 @@
      "unit": ""
     },
     {
-     "value": "34",
+     "value": "29",
      "unit": ""
     },
     {
      "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "56",
+     "unit": ""
+    },
+    {
+     "value": "34",
      "unit": ""
     },
     {
@@ -2456,8 +2660,68 @@
      "unit": ""
     },
     {
+     "value": "36",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": ""
+    },
+    {
+     "value": "1050",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": "MHz"
+    },
+    {
+     "value": "2918",
+     "unit": ""
+    },
+    {
+     "value": "3283",
+     "unit": ""
+    },
+    {
      "value": "11.95",
      "unit": "fps"
+    },
+    {
+     "value": "11.3",
+     "unit": ""
+    },
+    {
+     "value": "14.7",
+     "unit": ""
+    },
+    {
+     "value": "83.7",
+     "unit": "ms"
+    },
+    {
+     "value": "41.3",
+     "unit": ""
+    },
+    {
+     "value": "61.1",
+     "unit": "ms"
+    },
+    {
+     "value": "33.2",
+     "unit": ""
+    },
+    {
+     "value": "1820",
+     "unit": ""
+    },
+    {
+     "value": "94.0",
+     "unit": "ms"
+    },
+    {
+     "value": "87",
+     "unit": ""
     }
    ],
    "source": {
@@ -2466,9 +2730,9 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "link 7 and link 11; confirms L11.3 (48.5 ms of GPU at 1,200 MHz in a dense view); contradicts C7.1's \"20 before open areas\" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31",
+   "belongs": "link 7 and link 11; bears on L11.3: 48.6 ms of GPU at 1,200 MHz in a dense view, close to its 38–45 ms, not confirmed (the L11.3 row of logic-and-conclusions.md); contradicts C7.1's \"20 before open areas\" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31",
    "checked": "",
-   "digest": "6780926c54fa",
+   "digest": "00f0f148c5a4",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
