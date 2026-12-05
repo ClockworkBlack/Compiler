@@ -884,11 +884,19 @@ def cmd_heat(args) -> int:
     else:
         reading = heat.read(adb)
         verdict = heat.judge(reading, args.headroom, args.battery_c)
+    sdir = getattr(s, "dir", None)
+    prev = heat.previous_gpu_stats(os.path.dirname(sdir) if sdir else log.default_root(), sdir)
+    shares = heat.step_shares(prev["gpu_stats"], reading.get("gpu_stats") or {}) if prev else None
     s.record("heat.check", reading=reading, ready=verdict["ready"])
+    if shares:
+        extra["step_shares"] = {"since": prev["t"], "per_cent": shares}
+        s.record("heat.step_shares", since=prev["t"], per_cent=shares)
     if args.json:
         _print_json(dict({"reading": reading, "verdict": verdict}, **extra))
     else:
         print(heat.render(reading, verdict), end="")
+        if shares:
+            print(heat.render_shares(shares, prev["t"]), end="")
     if verdict.get("empty"):                   # nothing came back: the connection, as heat wait reports it
         return EXIT_DEVICE
     return EXIT_OK if verdict["ready"] else EXIT_FAIL

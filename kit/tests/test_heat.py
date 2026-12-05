@@ -623,6 +623,28 @@ class PhoneCheckTest(unittest.TestCase):
         refused = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpu_clock_stats: Permission denied"
         self.assertEqual(heat.gpu_stats(refused), {})
 
+    def test_the_previous_check_in_the_session_logs_gives_a_runs_time_per_step(self):
+        import json, os, tempfile
+        root = tempfile.mkdtemp()
+        steps = [1200, 1100, 160]
+        def session(name, recs):
+            os.makedirs(os.path.join(root, name))
+            with open(os.path.join(root, name, "actions.jsonl"), "w") as fh:
+                for r in recs:
+                    fh.write(json.dumps(r) + "\n")
+        session("20261205-140000-heat-a", [{"t": "14:00", "type": "heat.check",
+                "reading": {"gpu_stats": {"steps_mhz": steps, "time_per_step": [10, 10, 10]}}}])
+        session("20261205-143000-bench-b", [{"t": "14:30", "type": "bench.progress"}])
+        session("20261205-150000-heat-c", [{"t": "15:00", "type": "heat.check", "reading": {"gpu_stats": {}}}])
+        prev = heat.previous_gpu_stats(root, os.path.join(root, "20261205-150000-heat-c"))
+        self.assertEqual(prev["t"], "14:00")       # the newest earlier check with counters, the running one skipped
+        shares = heat.step_shares(prev["gpu_stats"], {"steps_mhz": steps, "time_per_step": [40, 10, 70]})
+        self.assertEqual(shares, {1200: 33.3, 1100: 0.0, 160: 66.7})
+        line = heat.render_shares(shares, prev["t"])
+        self.assertIn("1200 MHz 33.3 %, 160 MHz 66.7 %", line)
+        self.assertNotIn("1100", line)
+        self.assertIsNone(heat.previous_gpu_stats(os.path.join(root, "missing")))
+
     def test_gpu_cap_below_the_top_waits_at_the_start(self):
         # the start asks for the full top clock, as 02-start-cool-checklist.md says (a session's log counts only a
         # cap under 85 % as a cut)
@@ -1042,6 +1064,22 @@ class PhoneReviewFixesTest(unittest.TestCase):
             self.assertEqual(rc, cli.EXIT_DEVICE)
             self.assertIn("No reading came back from the phone", buf.getvalue())
             self.assertNotIn("firmware", buf.getvalue())
+
+    def test_a_second_heat_check_prints_the_runs_time_per_step(self):
+        from unittest import mock
+        def with_stats(counts):
+            return phone().replace("@@MEM\n", "@@GPUSTATS\n1200 734 160\n" + " ".join(map(str, counts)) + "\n33600\n@@MEM\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            logs = os.path.join(tmp, "logs")
+            outs = []
+            for counts in ([100, 100, 100], [100, 700, 400]):
+                with mock.patch.object(cli, "_adb", lambda args, c=counts: Polls([with_stats(c)])):
+                    buf, err = io.StringIO(), io.StringIO()
+                    with redirect_stdout(buf), redirect_stderr(err):
+                        cli.main(["--log-dir", logs, "heat", "check"])
+                    outs.append(buf.getvalue())
+            self.assertNotIn("GPU time per step", outs[0])          # no earlier check to compare with
+            self.assertIn("734 MHz 66.7 %, 160 MHz 33.3 %", outs[1])
 
     def test_headroom_is_judged_as_printed(self):
         # 34.1 C against a SEVERE threshold of 43 C: 0.703, printed and judged as 0.70

@@ -338,6 +338,47 @@ def step_shares(before: Dict, after: Dict) -> Optional[Dict[int, float]]:
     return {mhz: round(100.0 * x / sum(d), 1) for mhz, x in zip(after["steps_mhz"], d)}
 
 
+def previous_gpu_stats(root: str, exclude_dir: Optional[str] = None) -> Optional[Dict]:
+    """The newest earlier `heat check` (or `heat wait`) in the session logs under root that recorded the GPU's
+    time per step: {"t": when, "gpu_stats": {...}}, or None. exclude_dir is the running session's own folder."""
+    import json as _json
+    import os as _os
+    if not root or not _os.path.isdir(root):
+        return None
+    for name in sorted(_os.listdir(root), reverse=True):
+        d = _os.path.join(root, name)
+        if exclude_dir and _os.path.abspath(d) == _os.path.abspath(exclude_dir):
+            continue
+        path = _os.path.join(d, "actions.jsonl")
+        if not _os.path.isfile(path):
+            continue
+        found = None
+        try:
+            with open(path, encoding="utf-8") as fh:
+                for ln in fh:
+                    if '"heat.check"' not in ln:
+                        continue
+                    try:
+                        rec = _json.loads(ln)
+                    except ValueError:
+                        continue
+                    g = ((rec.get("reading") or {}).get("gpu_stats")) or {}
+                    if rec.get("type") == "heat.check" and g.get("time_per_step"):
+                        found = {"t": rec.get("t"), "gpu_stats": g}
+        except OSError:
+            continue
+        if found:
+            return found
+    return None
+
+
+def render_shares(shares: Dict[int, float], since: Optional[str] = None) -> str:
+    """One line of a run's GPU time per step, the steps that held 0.5 % or more, top clock first."""
+    parts = [f"{mhz} MHz {pct:g} %" for mhz, pct in sorted(shares.items(), reverse=True) if pct >= 0.5]
+    head = f"GPU time per step since the check at {since}" if since else "GPU time per step since the last check"
+    return f"  {head}: " + (", ".join(parts) or "none") + "\n"
+
+
 def read(adb) -> Dict:
     return parse(adb.shell(CHECK_SCRIPT, timeout=40, label="heat.check"))
 
