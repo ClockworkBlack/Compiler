@@ -28,7 +28,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 01-tree-build-config.md
 
 - **Title:** FEX: the source tree, the build and the configuration system
-- **Labels used:** none
+- **Labels used:** [F7]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

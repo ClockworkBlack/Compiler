@@ -2,6 +2,12 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026: the phone's adb reads
+
+| File | Said | Now |
+|---|---|---|
+| `expert/fex/01-tree-build-config.md` (section 6; "Not covered") | The Fold 7's CPU part 0x001 is inferred from the probe's "Oryon-1" | Read: `/proc/cpuinfo` gives implementer 0x51, part 0x001 (`research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt`) [F7]; the `midr_el1` register itself is still unread |
+
 ## Stale statements fixed on 4 December 2026: corrections found by the queue's staging
 
 Staging the 1,542 queued sections ([chain-inbox/2026-12-04-queue](../chain-inbox/2026-12-04-queue/README.md)) read each one at its source and recorded where a report or note disagreed with it. Each item was read again at its source (the pinned upstream trees of [expert/pins.json](../expert/pins.json), the phone's logs, the chain) before the file was changed. Most were Mesa commits dated by when they were written; where a build's base is compared, the date a commit landed on main counts. Expert corrections are also in [expert/CHANGELOG.md](../expert/CHANGELOG.md).

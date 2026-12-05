@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 44; cited by the chain: 14; not cited: 30.
+- Files: 60; cited by the chain: 14; not cited: 46.
 - Sections: 175; in the chain: 29; not cited yet: 146.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 128 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -38,6 +38,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
+- `logs/2026-12-05-1447-cpu.txt`: Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
+- `logs/2026-12-05-1447-device-states.txt`: Text, 8 lines; first: Supported states: [
+- `logs/2026-12-05-1447-driver-files.txt`: Text, 61 lines; first: /vendor/lib64/egl:
+- `logs/2026-12-05-1447-driver-packages.txt`: Text, 2 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
+- `logs/2026-12-05-1447-getprop.txt`: Text, 24 lines; first: ro.build.display.id=BP2A.250605.031.A3.F966U1UES5AYJ3
+- `logs/2026-12-05-1447-gunyah.txt`: Text, 1 lines; first: crw-rw-rw- 1 root root 10, 122 1970-01-08 06:43 /dev/gunyah
+- `logs/2026-12-05-1447-heat-check.txt`: Text, 8 lines; first: Logs: ~/.f7kit/logs/20261205-144730-heat-d63a54
+- `logs/2026-12-05-1447-heat-wait.txt`: Text, 9 lines; first: Logs: ~/.f7kit/logs/20261205-144748-heat-00a484
+- `logs/2026-12-05-1447-kernel.txt`: Text, 3 lines; first: 6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
+- `logs/2026-12-05-1447-kgsl.txt`: Text, 65 lines; first: acd
+- `logs/2026-12-05-1447-mainline.txt`: Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
+- `logs/2026-12-05-1447-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
+- `logs/2026-12-05-1447-perfetto.txt`: Text, 2 lines; first: 5      1870     1072            /system/bin/gpuservice                     Perfetto v49.0 
+- `logs/2026-12-05-1447-swap.txt`: Text, 2 lines; first: cat: /proc/swaps: Permission denied
+- `logs/2026-12-05-1447-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
+- `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
 - `sources.md`: Sources
 
 ## Files
@@ -550,6 +566,102 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Read from the log | **not cited yet** |
 | After | **not cited yet** |
 | Also stored | **not cited yet** |
+
+### logs/2026-12-05-1447-cpu.txt
+
+- **Title:** Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-device-states.txt
+
+- **Title:** Text, 8 lines; first: Supported states: [
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-driver-files.txt
+
+- **Title:** Text, 61 lines; first: /vendor/lib64/egl:
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-driver-packages.txt
+
+- **Title:** Text, 2 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-getprop.txt
+
+- **Title:** Text, 24 lines; first: ro.build.display.id=BP2A.250605.031.A3.F966U1UES5AYJ3
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-gunyah.txt
+
+- **Title:** Text, 1 lines; first: crw-rw-rw- 1 root root 10, 122 1970-01-08 06:43 /dev/gunyah
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-heat-check.txt
+
+- **Title:** Text, 8 lines; first: Logs: ~/.f7kit/logs/20261205-144730-heat-d63a54
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-heat-wait.txt
+
+- **Title:** Text, 9 lines; first: Logs: ~/.f7kit/logs/20261205-144748-heat-00a484
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-kernel.txt
+
+- **Title:** Text, 3 lines; first: 6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-kgsl.txt
+
+- **Title:** Text, 65 lines; first: acd
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-mainline.txt
+
+- **Title:** Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-meminfo.txt
+
+- **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-perfetto.txt
+
+- **Title:** Text, 2 lines; first: 5      1870     1072            /system/bin/gpuservice                     Perfetto v49.0 
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-swap.txt
+
+- **Title:** Text, 2 lines; first: cat: /proc/swaps: Permission denied
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-thermalservice.txt
+
+- **Title:** Text, 35 lines; first: IsStatusOverride: false
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1447-vulkan.txt
+
+- **Title:** Text, 0 lines; first: 
+- **Labels used:** none
+- **Cited as a whole by:** no line
 
 ### sources.md
 
