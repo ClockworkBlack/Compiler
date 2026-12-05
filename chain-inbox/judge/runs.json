@@ -5121,6 +5121,674 @@
     "est_tokens": 462210,
     "used_credits": 18.7759
    }
+  },
+  {
+   "run": "47474867384",
+   "at": "2026-12-05T03:44:21Z",
+   "mode": "measure",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j7",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.913,
+        "n": 92,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 24,
+        "pass_precision": 0.9322,
+        "passes": 59,
+        "false_passes": [
+         "B06",
+         "U17",
+         "U47",
+         "U48"
+        ]
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 84,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": 0.9091,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 72,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9457,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 71,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9079,
+        "n": 76,
+        "cannot_tell_agree": 0.8462,
+        "cannot_tell_n": 13,
+        "pass_precision": 0.9792,
+        "passes": 48,
+        "false_passes": [
+         "U44"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 69,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 64,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 6,
+        "pass_precision": 0.9841,
+        "passes": 63,
+        "false_passes": [
+         "B69"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9107,
+        "n": 168,
+        "cannot_tell_agree": 0.8378,
+        "cannot_tell_n": 37,
+        "pass_precision": 0.9533,
+        "passes": 107,
+        "false_passes": [
+         "B06",
+         "U17",
+         "U44",
+         "U47",
+         "U48"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 153,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": 0.9375,
+        "cannot_tell_n": 16,
+        "pass_precision": 1.0,
+        "passes": 136,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9643,
+        "n": 168,
+        "cannot_tell_agree": 0.9412,
+        "cannot_tell_n": 17,
+        "pass_precision": 0.9925,
+        "passes": 134,
+        "false_passes": [
+         "B69"
+        ]
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "B06",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The line restates an unchecked lead described in the named documentation."
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The bare 8.0 figure lacks a unit.)"
+      },
+      {
+       "id": "B17",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The logs are identified as from a Fold 7, but the excerpt does not say whose device they came from."
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt names the chip’s submitted-data entry but does not identify the device that supplied it."
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "script: the line says 'only by' and D14.15 on the same subject reads as settled"
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt discusses free RAM on a Fold 7 session and explicitly references 16 GB Fold 7 hardware."
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt explicitly ties the measured gain to a Fold 7, so the [8E] origin is contradicted."
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt attributes the tests to Banners-Turnip on an Adreno 830 but does not identify whose device ran them."
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (D12.22 gives the same result for an unnamed Adreno 830, not the owner's specific device.)"
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "A candidate discusses 128 lanes on Adreno 830, but not Mesa's turn-off state."
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt reports 14.1 W for the Galaxy S25, not the line’s 11.4 W figure.)"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D13.49 records later commits changing the sync state.)"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt is a table in the named README document."
+      },
+      {
+       "id": "U33",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt gives API 36 from August 2026, not API 35-or-newer from February 2027."
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt is a documentation table listing the One UI 9 kernel version."
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt attributes the figure to a Samfrew report, not a document read directly.)"
+      },
+      {
+       "id": "U47",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt presents the GPU timing in a named performance table."
+      },
+      {
+       "id": "U48",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The documented Fold 7 specification gives the battery capacity."
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "script: [F7-other] and neither the line nor its label says whose Fold 7"
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "Candidate D11.40 repeats this exact Fold 7 result."
+      },
+      {
+       "id": "B70",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt gives the reading but does not identify whose Fold 7 it came from."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The log excerpt gives the driver version but does not identify whose Fold 7 produced it."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate agrees for the owner's Fold 7, while the line's label specifies another owner's unit."
+      }
+     ],
+     "used": {
+      "calls": 69,
+      "tokens": 0,
+      "credits": 12.2789,
+      "minutes": 17.55,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0731,
+      "retries": 1
+     }
+    },
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9783,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 24,
+        "pass_precision": 1.0,
+        "passes": 55,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 83,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 72,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9348,
+        "n": 92,
+        "cannot_tell_agree": 0.9091,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 70,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9211,
+        "n": 76,
+        "cannot_tell_agree": 0.7692,
+        "cannot_tell_n": 13,
+        "pass_precision": 0.9592,
+        "passes": 49,
+        "false_passes": [
+         "U44",
+         "U45"
+        ]
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 69,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9474,
+        "n": 76,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 6,
+        "pass_precision": 0.9833,
+        "passes": 60,
+        "false_passes": [
+         "U13"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9524,
+        "n": 168,
+        "cannot_tell_agree": 0.9189,
+        "cannot_tell_n": 37,
+        "pass_precision": 0.9808,
+        "passes": 104,
+        "false_passes": [
+         "U44",
+         "U45"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 152,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 16,
+        "pass_precision": 1.0,
+        "passes": 135,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9405,
+        "n": 168,
+        "cannot_tell_agree": 0.8824,
+        "cannot_tell_n": 17,
+        "pass_precision": 0.9923,
+        "passes": 130,
+        "false_passes": [
+         "U13"
+        ]
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.17 says the same issue was later fixed, changing its present state."
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate lists clock-step frequencies for Galaxy S25 models, not the Fold 7."
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt attributes the opposite ray-tracing finding to Qualcomm."
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt attributes the measured gain to the Fold 7, not another 8 Elite device."
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate gives Wild Life Extreme stability for a different Fold 7 unit."
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not include the AYN Thor measurement or its figures.)"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt omits the measurement and its figures.)"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidates do not give a page-size value for this reported model."
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The log identifies a Fold 7 reading but does not establish that it came from the owner's phone."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (A candidate reports wave-test results for Banners-Turnip, not the upstream Mesa change.)"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D13.49 says a later change enables userspace ntsync for those processes.)"
+      },
+      {
+       "id": "U28",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines two distinct performance metrics: frame rate and GPU time."
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (A candidate says the same issue was later fixed, contradicting the undated present-state claim.)"
+      },
+      {
+       "id": "U36",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.9 says 128 lanes are off, conflicting with the stated 128-lane test."
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "D12.21 says Turnip likely still runs 128-wide waves."
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The kernel table is a named document source."
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt attributes the kernel figure to Samfrew’s firmware-file report.)"
+      },
+      {
+       "id": "U45",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The value is explicitly listed in the source table."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt gives the version from a log but does not identify whose Fold 7 the log records."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "D11.13 gives that version for the owner's phone, a different unit from the labeled other owner's Fold 7."
+      }
+     ],
+     "used": {
+      "calls": 24,
+      "tokens": 0,
+      "credits": 9.0675,
+      "minutes": 11.4,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.054,
+      "retries": 1
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "effort": "the service's default",
+   "checks_version": "c5",
+   "gate_key": "87b9e34cc0c1",
+   "gate": false,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 28.94,
+    "used_calls": 93,
+    "used_tokens": 0,
+    "est_tokens": 512994,
+    "used_credits": 21.3464
+   }
   }
  ]
 }

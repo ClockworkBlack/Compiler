@@ -6,3 +6,4 @@
 {"run": "47471217136", "at": "2026-12-05T03:11:47Z", "kind": "schema", "call": 26, "items": [], "message": "B24: no one_fact", "done": "after one retry: 'cannot tell', graded again next run"}
 {"run": "47471217136", "at": "2026-12-05T03:22:04Z", "kind": "schema", "call": 64, "items": ["U48", "U47", "B64", "G44", "G41"], "message": "U48: no label", "done": "retried once"}
 {"run": "47471217136", "at": "2026-12-05T03:29:48Z", "kind": "schema", "call": 81, "items": ["U16"], "message": "U16: label is '[8E]'", "done": "retried once"}
+{"run": "47474867384", "at": "2026-12-05T03:47:48Z", "kind": "schema", "call": 15, "items": ["B06", "B05", "B04", "B03", "B02"], "message": "B06: one_fact is 'The line makes one conditional claim about trying the package without root.'", "done": "retried once"}
