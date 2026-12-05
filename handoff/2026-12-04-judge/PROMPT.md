@@ -6,6 +6,8 @@ This page is the operating plan for everything that waits outside the chain and 
 
 ## Part 0: where things stand (4 December 2026)
 
+**Since then (5 December 2026, before any fold-in).** The table below is the state of 4 December; four of its rows have moved. **Staged, waiting:** 4,964 lines, 0 failing the audit (4,693 once second stagings and rejected claims are left out). Every section the queue listed is staged: the 870 that needed a label and 43 later ones are in [`chain-inbox/2026-12-04-queue-labels/`](../../chain-inbox/2026-12-04-queue-labels/README.md), staged by hand, so the stager must not stage them again; `f7 chain queue` lists no section as ready or as needing a label. **The judge's gate passed** on 4 December (test split of 83 lines: label 99 %, one fact 98 %, faithful 100 %, chain 94 %). **The stager** has nothing left in the queue on a branch that holds both batches; its backlog of 2,387 sections was counted without them. **Pages:** page 2 is open and empty for sixteen links (`f7 chain page`). What the hand-over's checks found, and what is still open: [../2026-12-04-chain-expansion/RESULTS.md](../2026-12-04-chain-expansion/RESULTS.md).
+
 | Piece | State | Where |
 |---|---|---|
 | The chain | 19 links, 1,915 lines, every page checked at its sources on 3 Dec; **14 of its 19 link pages are full (under 5 % of their 56 KB budget free, 13 of them within 100 bytes)**, so new lines need continuation pages (built, below) | `chain/`, `f7 chain check`, `f7 chain plan` |

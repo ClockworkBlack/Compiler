@@ -2,13 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 123; cited by the chain: 0; not cited: 123.
+- Files: 124; cited by the chain: 0; not cited: 124.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
+- `README.md`: The sections that needed a label, staged for the chain
 - `expert-link12-01.md`: expert, link 12: the stack note's symptom map and pitfalls, and the conventions on anchors and writing
 - `expert-link13-01.md`: expert, link 13: the stack note's model, terms and gaps, and the folder's entry for a session
 - `expert-link14-01.md`: expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
@@ -134,6 +135,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-vulkan-link14-01.md`: research/vulkan, link 14: the primary sources read locally
 
 ## Files
+
+### README.md
+
+- **Title:** The sections that needed a label, staged for the chain
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** the summary of this folder's slice files (not in the chain yet)
 
 ### expert-link12-01.md
 
