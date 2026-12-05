@@ -232,6 +232,84 @@ class MeterTest(unittest.TestCase):
         self.assertEqual(m.holds, {})
 
 
+class ModelPriceTest(unittest.TestCase):
+    """A trial on a pinned model (or a second reading on another) is priced by its own model, never by the service's
+    own choice, and a model with no billed history is re-fitted from its first requests, so its price alone raises
+    no alert."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="observe-test-"))
+        self.usage = observe.usage_config(None)
+        hist = [dict(calls_rec(i, c, 0.1 + 1e-5 * c), requested_model="auto")
+                for i, c in enumerate([5000, 10000, 15000, 20000, 30000, 40000, 12000, 8000, 25000], 1)]
+        (self.tmp / observe.CALLS).parent.mkdir(parents=True, exist_ok=True)
+        (self.tmp / observe.CALLS).write_text("".join(json.dumps(c) + "\n" for c in hist), encoding="utf-8")
+        self.hist = hist
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_a_new_model_starts_at_the_services_price_and_is_marked_for_a_refit(self):
+        auto = observe.fit_price(self.hist, self.usage)
+        new = observe.fit_price(self.hist, self.usage, "m-x")
+        self.assertTrue(new.calibrate)
+        self.assertFalse(auto.calibrate)
+        self.assertAlmostEqual(new.of(10000), auto.of(10000))
+        self.assertIn("no billed requests yet with the model m-x", new.basis)
+        # eight billed requests of its own: fitted on them alone
+        own = [dict(calls_rec(20 + i, c, 3 * (0.1 + 1e-5 * c)), requested_model="m-x")
+               for i, c in enumerate([5000, 10000, 15000, 20000, 30000, 40000, 12000, 8000])]
+        fitted = observe.fit_price(self.hist + own, self.usage, "m-x")
+        self.assertFalse(fitted.calibrate)
+        self.assertAlmostEqual(fitted.of(10000), 3 * auto.of(10000), places=6)
+        # older records name no model: they are the service's choice
+        self.assertTrue(observe.same_model({}, "auto"))
+        self.assertFalse(observe.same_model({}, "m-x"))
+
+    def test_a_pinned_model_three_times_dearer_is_refitted_not_stopped(self):
+        m = observe.Meter(self.tmp, "r1", "golden", self.usage, {}, "m-x")
+        base = m.price.of(10000)
+        planned = round(20 * base * 1.3, 4)
+        m.start("golden:b15", "golden b15", observe.Projection(calls=40, credits=planned, tokens=10 ** 9), 20, "items")
+        for n in range(1, 21):
+            m.charge(dict(calls_rec(n, 10000, 3 * base), requested_model="m-x"))
+            m.check()                                   # no Overrun: neither the rate nor the credits
+        self.assertFalse(m.price.calibrate)
+        self.assertAlmostEqual(m.price.of(10000), 3 * base, places=6)
+        self.assertAlmostEqual(m.job.projection.credits, 3 * planned, places=4)
+        self.assertEqual(m.job.over(), [])
+        log = m.log.path.read_text(encoding="utf-8")
+        self.assertIn("price of the model m-x set from its first 5 requests: 3.00 times", log)
+        m.finish("ok")
+
+    def test_a_second_reading_on_another_model_is_priced_by_that_model(self):
+        m = observe.Meter(self.tmp, "r1", "golden", self.usage, {}, "auto")
+        base = m.price.of(10000)
+        proj = observe.Projection(calls=40, credits=round(20 * 2 * base * 1.3, 4), tokens=10 ** 9)
+        m.start("golden:b15", "golden b15", proj, 20, "items")
+        for n in range(1, 11):                          # the first readings, on the run's model
+            m.charge(dict(calls_rec(n, 10000, base), requested_model="auto"))
+            m.check()
+        for n in range(11, 21):                         # the second readings, on a model four times dearer
+            m.charge(dict(calls_rec(n, 10000, 4 * base), requested_model="m-y"))
+            m.check()
+        self.assertAlmostEqual(m.price_for("m-y").of(10000), 4 * base, places=6)
+        self.assertAlmostEqual(m.price.of(10000), base, places=6)        # the run's own model keeps its price
+        self.assertAlmostEqual(m.job.priced, m.job.credits, places=6)
+        self.assertEqual(m.job.over(), [])
+        m.finish("ok")
+        # the same second model costing four times its re-fitted price is a price jump: stopped
+        m.start("golden:b5", "golden b5", observe.Projection(calls=40, credits=1000 * base, tokens=10 ** 9), 20,
+                "items")
+        for n in range(21, 25):
+            m.charge(dict(calls_rec(n, 10000, 16 * base), requested_model="m-y"))
+            m.check()
+        m.charge(dict(calls_rec(25, 10000, 16 * base), requested_model="m-y"))
+        with self.assertRaises(observe.Overrun) as cm:
+            m.check()
+        self.assertEqual(cm.exception.over, ["credits a request"])
+
+
 class JudgeUsageTest(Sandbox):
     def setUp(self):
         super().setUp()
@@ -279,6 +357,12 @@ class JudgeUsageTest(Sandbox):
         # released by hand: graded
         rec = self.judge(lambda p: 0.01, run="r3", env={"JUDGE_RELEASE": "staged:2026-12-04-queue-test-link7"})
         self.assertEqual(rec["staged"]["graded"], 3)
+
+    def test_the_second_model_comes_from_the_run_settings(self):
+        rec = self.judge(lambda p: 0.01, env={"JUDGE_SECOND_MODEL": "m-y"}, mode="golden")
+        self.assertEqual((rec["second_model"], rec["effort"]), ("m-y", "the service's default"))
+        rec = self.judge(lambda p: 0.01, run="r2", mode="golden")
+        self.assertEqual(rec["second_model"], judge.config(self.tmp).get("second_model") or "the same as the first")
 
     def test_every_event_is_in_the_runs_file(self):
         self.judge(lambda p: 5.0 if '"id":"ZD' in p else 0.01)

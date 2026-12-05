@@ -13,7 +13,10 @@
     python3 kit/judge/run.py alert    # a GitHub issue for every job set aside over its projection (the workflow)
     python3 kit/judge/run.py status --steps tests=success,judge=failure   # the workflow's steps, into the log
 
-The model: --model, else the repository variable JUDGE_MODEL (the workflow passes it), else "auto".
+The model: --model, else the repository variable JUDGE_MODEL (the workflow passes it), else "auto". The second
+reading: JUDGE_SECOND_MODEL, else second_model in kit/judge/config.json, else the first model. Reasoning effort:
+--effort, else JUDGE_EFFORT, else the service's default. Variant: --variant, else JUDGE_VARIANT, else the config's.
+The workflow's dispatch inputs (model, second_model, effort, variant) set these for one run.
 --fake answers every item with its expected verdicts (golden) or "cannot tell": a dry run with no service.
 Every AI job has a usage projection (kit/f7kit/observe.py); the status page is chain-inbox/judge/log/STATUS.md.
 Exit code: 0 done (or stopped cleanly on its budget, or skipped as held), 1 the gate failed, 2 a usage error,
@@ -68,7 +71,10 @@ def main(argv=None) -> int:
                                      "validate", "holds", "alert", "status"))
     ap.add_argument("words", nargs="*", help="find: the words a staged line must hold")
     ap.add_argument("--model", default=os.environ.get("JUDGE_MODEL") or judge.DEFAULT_MODEL)
-    ap.add_argument("--variant", default=None)
+    ap.add_argument("--variant", default=os.environ.get("JUDGE_VARIANT") or None)
+    ap.add_argument("--effort", default=os.environ.get("JUDGE_EFFORT", ""),
+                    choices=("", "none", "minimal", "low", "medium", "high", "xhigh", "max"),
+                    help="the model's reasoning effort (Copilot CLI --reasoning-effort); empty: the service's default")
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID") or time.strftime("local-%Y%m%dT%H%M%SZ",
                                                                                          time.gmtime()))
     ap.add_argument("--budget-minutes", type=float, default=25.0)
@@ -161,7 +167,11 @@ def main(argv=None) -> int:
     if args.mode == "report":
         judge.write_report(ROOT, judge.Log(ROOT, args.run_id, args.model))
         return 0
-    backend = fake_backend(ROOT) if args.fake else judge.CopilotCLI(model=args.model)
+    variants = judge.config(ROOT)["variants"]
+    if args.variant and args.variant not in variants:
+        print(f"no variant {args.variant!r}: the config has {', '.join(variants)}", file=sys.stderr)
+        return 2
+    backend = fake_backend(ROOT) if args.fake else judge.CopilotCLI(model=args.model, effort=args.effort)
     budget = judge.Budget(minutes=args.budget_minutes, calls=args.budget_calls, tokens=args.budget_tokens,
                           credits=args.budget_credits)
     if args.mode == "stage":

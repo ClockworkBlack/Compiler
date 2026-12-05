@@ -321,16 +321,26 @@ class CopilotCLI:
         ("bare", ["-s"]),
     )
 
-    def __init__(self, model: str = DEFAULT_MODEL, exe: str = "copilot"):
+    def __init__(self, model: str = DEFAULT_MODEL, exe: str = "copilot", effort: str = ""):
         self.model, self.exe = model, exe
+        self.effort = effort              # --reasoning-effort (none to max); empty: the service's default
+        self.effort_dropped = ""          # why the CLI's own refusal took it off, if it did
         self.profile_index = 0
         self.workdir = tempfile.mkdtemp(prefix="judge-")
+
+    @property
+    def requested_model(self) -> str:
+        """The model this backend asks for (a second reading's can differ from the run's): its calls are priced
+        by it."""
+        return self.model or "auto"
 
     def _args(self, prompt: str) -> List[str]:
         name, extra = self.PROFILES[self.profile_index]
         args = [self.exe, "-p", prompt, *extra]
         if self.model and self.model != "auto":
             args += ["--model", self.model]
+        if self.effort:
+            args += ["--reasoning-effort", self.effort]
         return args
 
     def call(self, prompt: str, timeout: float) -> Reply:
@@ -347,6 +357,10 @@ class CopilotCLI:
                 return Reply(ok=False, error="cli", message="the copilot command is not installed")
             took = int((time.monotonic() - start) * 1000)
             err = proc.stderr or ""
+            if proc.returncode != 0 and self.effort and re.search(r"reasoning.effort", err, re.I):
+                self.effort_dropped = scrub(err.strip().splitlines()[-1])[:200] if err.strip() else "refused"
+                self.effort = ""                # this CLI or model does not take it: run on the service's default
+                continue
             if proc.returncode != 0 and re.search(r"unknown (option|argument)|unrecognized|invalid option", err, re.I) \
                     and self.profile_index + 1 < len(self.PROFILES):
                 self.profile_index += 1                 # this CLI does not take a flag: try the next profile
@@ -681,7 +695,8 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
         rec = {"run": log.run_id, "call": log.n_calls, "at": now(), "kind": kind, "job": budget.job(),
                "prompt_version": log.prompt_version, "variant": s.variant, "prompt_sha1": sha,
                "prompt_chars": len(prompt), "reply_chars": len(reply.text or ""), "items": ids, "status": status,
-               "retry": retries, "model": reply.model or "", "requested_model": log.model,
+               "retry": retries, "model": reply.model or "",
+               "requested_model": getattr(backend, "requested_model", "") or log.model,
                "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens, "est_tokens": est,
                "cache_read_tokens": reply.cache_read_tokens, "credits": round(reply.credits, 5),
                "latency_ms": reply.latency_ms, "profile": reply.profile,
@@ -1157,11 +1172,13 @@ def done_lines(log: Log) -> Dict[str, Dict]:
     return last
 
 
-def gate_key(root: Path, cfg: Dict, variant: str, model: str) -> str:
-    """What a gate result depends on: the prompt, the checks, the golden set, the variant and the models."""
+def gate_key(root: Path, cfg: Dict, variant: str, model: str, second: Optional[str] = None, effort: str = "") -> str:
+    """What a gate result depends on: the prompt, the checks, the golden set, the variant, the models and the
+    reasoning effort."""
     golden = (root / GOLDEN).read_bytes() if (root / GOLDEN).is_file() else b""
-    blob = json.dumps([PROMPT_VERSION, linechecks.CHECKS_VERSION, hashlib.sha1(golden).hexdigest(), variant,
-                       cfg["variants"].get(variant), model, cfg.get("second_model", "")])
+    parts = [PROMPT_VERSION, linechecks.CHECKS_VERSION, hashlib.sha1(golden).hexdigest(), variant,
+             cfg["variants"].get(variant), model, cfg.get("second_model", "") if second is None else second]
+    blob = json.dumps(parts + [effort] if effort else parts)
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
 
 
@@ -1185,23 +1202,28 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
     chain = chain or Chain()
     cfg = config(root)
     log = Log(root, run_id, model)
-    meter = observe.Meter(root, run_id, mode, observe.usage_config(cfg), env)
+    meter = observe.Meter(root, run_id, mode, observe.usage_config(cfg), env, model)
     budget.meter = meter
+    environ = os.environ if env is None else env
+    # per run (the workflow's inputs, else repository variables), else kit/judge/config.json
+    second_model = environ.get("JUDGE_SECOND_MODEL") or cfg.get("second_model", "")
+    effort = getattr(backend, "effort", "") or ""
     record: Dict = {"run": run_id, "at": now(), "mode": mode, "requested_model": model, "models": [],
                     "prompt_version": PROMPT_VERSION, "golden": {}, "staged": {}, "stopped": "",
                     "held": [], "set_aside": []}
     variants = list(cfg["variants"]) if mode == "measure" else [variant or cfg["variant"]]
     golden = load_golden(root)
     second = backend
-    if cfg.get("second_model") and isinstance(backend, CopilotCLI):
-        second = CopilotCLI(model=cfg["second_model"])          # the second opinion on a pinned model
-    record["second_model"] = cfg.get("second_model") or "the same as the first"
+    if second_model and isinstance(backend, CopilotCLI):
+        second = CopilotCLI(model=second_model, effort=effort)  # the second opinion on a pinned model
+    record["second_model"] = second_model or "the same as the first"
+    record["effort"] = effort or "the service's default"
     record["checks_version"] = linechecks.CHECKS_VERSION
     gate_ok = False
     try:
         for name in variants:
             s = Settings(batch=int(cfg["variants"][name]["batch"]), variant=name, sleep=sleep)
-            key = gate_key(root, cfg, name, model)
+            key = gate_key(root, cfg, name, model, second_model, effort)
             reuse = same_day_gate(log, key) if mode == "run" else None
             if reuse:
                 record["golden"][name] = dict(reuse["golden"][name], reused_from=reuse["run"])
@@ -1256,6 +1278,9 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
         record["stopped"] = str(e)
         record.setdefault("gate", gate_ok)
     record["budget"] = budget.as_dict()
+    dropped = [b.effort_dropped for b in (backend, second) if getattr(b, "effort_dropped", "")]
+    if dropped:          # the CLI or a model refused the effort: this run ran on the service's default
+        record["effort"] = f"{effort}, dropped: {dropped[0]}"
     record["models"] = sorted({c.get("model") for c in log.read("calls") if c.get("run") == run_id
                                and c.get("model")})
     log.save_run(record)

@@ -132,15 +132,32 @@ class Price:
     per_char: float
     basis: str
     reply: Dict[str, float] = field(default_factory=dict)
+    calibrate: bool = False       # a pinned model with no billed history: re-fit from the first job's requests
+    model: str = ""
 
     def of(self, chars: float) -> float:
         return self.per_call + self.per_char * chars
 
 
-def fit_price(calls: List[Dict], usage: Dict) -> Price:
-    """credits = a + b x prompt characters, fitted by least squares on the last history_calls billed requests;
-    the mean price a character when a fit makes no sense; the default price while fewer than 8 are logged."""
-    recent = calls[-int(usage["history_calls"]):]
+def same_model(c: Dict, model: str) -> bool:
+    """Was this logged request made with the model a run asks for? Older records name none: the service's choice."""
+    asked = c.get("requested_model") or "auto"
+    return asked == (model or "auto")
+
+
+def fit_price(calls: List[Dict], usage: Dict, model: str = "") -> Price:
+    """credits = a + b x prompt characters, fitted by least squares on the last history_calls billed requests made
+    with the run's model; the mean price a character when a fit makes no sense; while fewer than 8 are logged, the
+    price of the service's own choice (or the default), re-fitted from the first job's first requests (calibrate)."""
+    model = model or "auto"
+    mine = [c for c in calls if same_model(c, model)]
+    billed = [c for c in mine if c.get("prompt_chars") and (c.get("credits") or 0) > 0]
+    if model != "auto" and len(billed) < 8:
+        base = fit_price(calls, usage, "auto")
+        return Price(base.per_call, base.per_char,
+                     f"no billed requests yet with the model {model}: {base.basis}, then re-fitted from the first "
+                     f"{int(usage['rate_after'])} requests of its first job", base.reply, calibrate=True, model=model)
+    recent = mine[-int(usage["history_calls"]):]
     reply = {k: float(v) for k, v in usage["reply_chars_per_item"].items()}
     for fam in reply:
         per = [c["reply_chars"] / max(1, len(c.get("items") or [])) for c in recent
@@ -249,6 +266,7 @@ class Job:
     started: str = ""
     ended: str = ""
     requests: List[Dict] = field(default_factory=list)
+    priced_by: Dict[str, float] = field(default_factory=dict)    # priced, a model at a time (re-fits rescale it)
 
     def over(self) -> List[str]:
         p, out = self.projection, []
@@ -377,13 +395,16 @@ class Meter:
     after every request, overruns, and the log folder."""
 
     def __init__(self, root: Path, run_id: str, mode: str, usage: Optional[Dict] = None,
-                 env: Optional[Dict[str, str]] = None):
+                 env: Optional[Dict[str, str]] = None, model: str = ""):
         self.root = Path(root)
         self.run_id, self.mode = run_id, mode
         self.usage = usage or usage_config(None)
         self.env = os.environ if env is None else env
         self.status = read_status(self.root)
-        self.price = fit_price(read_jsonl(self.root / CALLS), self.usage)
+        self.model = model or "auto"
+        self.history = read_jsonl(self.root / CALLS)
+        self.prices: Dict[str, Price] = {self.model: fit_price(self.history, self.usage, self.model)}
+        self.seen: Dict[str, List[float]] = {}        # a model's requests in this run: [count, credits, priced]
         self.log = RunLog(self.root, run_id, self.env)
         self.jobs: List[Job] = []
         self.job: Optional[Job] = None
@@ -399,6 +420,21 @@ class Meter:
         self.log.event(f"price of a request: {self.price.per_call:.3f} credits plus {1000 * self.price.per_char:.4f} "
                        f"a thousand prompt characters ({self.price.basis})")
         self.save()
+
+    @property
+    def price(self) -> Price:
+        """The price of the run's own model (the first reading's)."""
+        return self.prices[self.model]
+
+    def price_for(self, model: Optional[str]) -> Price:
+        """The price of a request made with this model (a second reading can use another)."""
+        model = model or self.model
+        if model not in self.prices:
+            self.prices[model] = fit_price(self.history, self.usage, model)
+            self.log.event(f"price of a request with the model {model}: {self.prices[model].per_call:.3f} credits "
+                           f"plus {1000 * self.prices[model].per_char:.4f} a thousand prompt characters "
+                           f"({self.prices[model].basis})")
+        return self.prices[model]
 
     # holds ---------------------------------------------------------------------------------------------------
     def _load_holds(self) -> None:
@@ -484,8 +520,15 @@ class Meter:
         j.credits += credits
         j.tokens += tokens
         j.errors += rec.get("status") != "ok"
-        priced = self.price.of(rec.get("prompt_chars") or 0)
+        model = rec.get("requested_model") or self.model
+        price = self.price_for(model)
+        priced = price.of(rec.get("prompt_chars") or 0)
         j.priced += priced
+        j.priced_by[model] = j.priced_by.get(model, 0.0) + priced
+        seen = self.seen.setdefault(model, [0, 0.0, 0.0])
+        seen[0] += 1
+        seen[1] += credits
+        seen[2] += priced
         j.requests.append({"call": rec.get("call"), "at": rec.get("at", "")[11:19], "kind": rec.get("kind", ""),
                            "items": len(rec.get("items") or []), "status": rec.get("status", ""),
                            "retry": rec.get("retry", 0), "prompt_chars": rec.get("prompt_chars", 0),
@@ -496,10 +539,34 @@ class Meter:
                        f"(priced {priced:.3f}), {rec.get('prompt_chars', 0):,} characters sent, "
                        f"{rec.get('reply_chars', 0):,} back, about {tokens:,} tokens; {j.key}: "
                        f"{usage_line(j.used(), j.projection.as_dict())}")
+        if price.calibrate and seen[0] == j.rate_after and seen[2] > 0 and seen[1] > 0:
+            self._calibrate(j, model)
         if priced and credits > float(self.usage["costly_call"]) * priced:
             j.costly += 1
             self.log.event(f"warning: request {rec.get('call')} cost {credits / priced:.1f} times its price "
                            f"({credits:.3f} against {priced:.3f} credits)")
+
+    def _calibrate(self, j: Job, model: str) -> None:
+        """A model with no billed history: its first requests in the run set its price. The job's projection was
+        priced at the old prices: it follows by the change in the price of the requests the job has made so far."""
+        n, credits, priced = self.seen[model]
+        r = credits / priced
+        p = self.prices[model]
+        self.prices[model] = Price(p.per_call * r, p.per_char * r,
+                                   f"re-fitted from its first {int(n)} requests: {r:.2f} times the service's own "
+                                   f"choice", p.reply, calibrate=False, model=model)
+        self.seen[model] = [n, credits, priced * r]
+        before = j.priced
+        mine = j.priced_by.get(model, 0.0)
+        j.priced_by[model] = mine * r
+        j.priced = before + mine * (r - 1)
+        old = j.projection.credits
+        if before > 0:
+            j.projection.credits = old * j.priced / before
+        j.projection.basis = f"{j.projection.basis}; the model {model} {self.prices[model].basis}"
+        self.log.event(f"price of the model {model} set from its first {int(n)} requests: {r:.2f} times the price "
+                       f"it was projected at; {j.key}'s projection is now {num(j.projection.credits)} credits "
+                       f"(was {num(old)})")
 
     def check(self) -> None:
         """After every logged request: raise Overrun when the running job is over its projection."""

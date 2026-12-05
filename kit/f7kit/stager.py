@@ -606,7 +606,7 @@ def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slic
     chain = chain or Chain()
     root = root.resolve()
     log = judge.Log(root, run_id, model, PROMPT_VERSION)
-    meter = observe.Meter(root, run_id, "stage", observe.usage_config(judge.config(root)), env)
+    meter = observe.Meter(root, run_id, "stage", observe.usage_config(judge.config(root)), env, model)
     budget.meter = meter
     today = time.strftime("%Y-%m-%d", time.gmtime())
     state = load_state(root)

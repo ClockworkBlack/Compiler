@@ -121,6 +121,45 @@ class ReplyTest(unittest.TestCase):
         self.assertEqual(judge.parse_events("plain words").text, "plain words")
 
 
+class TrialSettingsTest(unittest.TestCase):
+    """The settings a trial can change without code: the model, the second reading's model, the reasoning effort."""
+
+    def fake_cli(self, takes_effort: bool) -> str:
+        d = Path(tempfile.mkdtemp(prefix="judge-cli-"))
+        self.addCleanup(shutil.rmtree, d, True)
+        exe = d / "copilot"
+        exe.write_text("#!/usr/bin/env python3\nimport json, sys\n"
+                       f"if '--reasoning-effort' in sys.argv and not {takes_effort}:\n"
+                       "    sys.stderr.write(\"error: unknown option '--reasoning-effort'\\n\"); sys.exit(1)\n"
+                       "print(json.dumps({'type': 'assistant.message', 'data': {'content': json.dumps(sys.argv[3:])}}))\n",
+                       encoding="utf-8")
+        exe.chmod(0o755)
+        return str(exe)
+
+    def test_the_effort_is_passed_and_dropped_when_refused(self):
+        cli = judge.CopilotCLI(model="m-x", exe=self.fake_cli(True), effort="high")
+        args = json.loads(cli.call("p", 30).text)
+        self.assertEqual(args[args.index("--model") + 1], "m-x")
+        self.assertEqual(args[args.index("--reasoning-effort") + 1], "high")
+        self.assertEqual(cli.requested_model, "m-x")
+        cli = judge.CopilotCLI(model="auto", exe=self.fake_cli(False), effort="high")
+        reply = cli.call("p", 30)
+        self.assertTrue(reply.ok)
+        args = json.loads(reply.text)
+        self.assertNotIn("--reasoning-effort", args)
+        self.assertNotIn("--model", args)                # auto: the service picks
+        self.assertEqual((cli.effort, cli.profile_index), ("", 0))  # the effort went, not the JSON profile
+        self.assertIn("reasoning-effort", cli.effort_dropped)
+
+    def test_the_gate_key_follows_the_second_model_and_the_effort(self):
+        cfg = judge.config(ROOT)
+        base = judge.gate_key(ROOT, cfg, "b15", "auto")
+        self.assertEqual(base, judge.gate_key(ROOT, cfg, "b15", "auto", cfg.get("second_model", ""), ""))
+        self.assertNotEqual(base, judge.gate_key(ROOT, cfg, "b15", "auto", "m-y"))
+        self.assertNotEqual(base, judge.gate_key(ROOT, cfg, "b15", "auto", None, "high"))
+        self.assertNotEqual(base, judge.gate_key(ROOT, cfg, "b15", "m-x"))
+
+
 class GoldenTest(unittest.TestCase):
     def test_the_golden_set_has_its_shape(self):
         golden = judge.load_golden(ROOT)
