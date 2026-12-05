@@ -975,19 +975,10 @@ def section_lines(path: Path, number: str = "", heading: str = "") -> List[str]:
     return []
 
 
-def render_read(chain: Chain, i: str, limit: int = 80) -> str:
-    """A line, then only the sections its Source or Read cell cites: the evidence without opening whole reports."""
-    r = chain.get(i)
-    out = [one_line(r, 0)]
-    cites = chain.citations(r)
-    if not cites:
-        out.append("")
-        out.append("Its Source names no file that opens from here: "
-                   + (r.cells.get("source") or r.cells.get("read") or "(it has no Source cell)"))
-        return "\n".join(out)
-    for path, number, heading in cites:
-        target = chain.folder / path
-        shown = chain.shown_path(path)
+def _render_cited(out: List[str], cites: List[Tuple[Path, str, str, str]], limit: int) -> None:
+    """Each cited file's section (or, for a file that is not Markdown, its text), as (file, shown path, section
+    number, heading), after a rule naming it."""
+    for target, shown, number, heading in cites:
         where = f", section {number}" if number else (f', "{heading}"' if heading else "")
         out.append("")
         if not target.is_file():
@@ -1007,6 +998,54 @@ def render_read(chain: Chain, i: str, limit: int = 80) -> str:
         out += body[:limit] if limit > 0 else body
         if 0 < limit < len(body):
             out.append(f"… {len(body) - limit} more lines (--lines {len(body)} shows them)")
+
+
+def render_read(chain: Chain, i: str, limit: int = 80) -> str:
+    """A line, then only the sections its Source or Read cell cites: the evidence without opening whole reports."""
+    r = chain.get(i)
+    out = [one_line(r, 0)]
+    cites = chain.citations(r)
+    if not cites:
+        out.append("")
+        out.append("Its Source names no file that opens from here: "
+                   + (r.cells.get("source") or r.cells.get("read") or "(it has no Source cell)"))
+        return "\n".join(out)
+    _render_cited(out, [(chain.folder / path, chain.shown_path(path), number, heading)
+                        for path, number, heading in cites], limit)
+    return "\n".join(out)
+
+
+def render_read_staged(chain: Chain, ids: List[str], limit: int = 80) -> str:
+    """A staged line, then the sections its cells link to (links are read from its own file in chain-inbox/)."""
+    out: List[str] = []
+    for i in ids:
+        for s in [s for s in chain.staged() if s.id == i]:
+            if out:
+                out.append("")
+            out.append(f"{s.id}  staged  {s.file}:{s.line}  (not in the chain yet): {s.text}")
+            base = (chain.root / s.file).parent if chain.root else chain.folder
+            cites: List[Tuple[str, str, str]] = []
+            for col, cell in s.cells.items():
+                if col == "id":
+                    continue
+                cited = CITATION.findall(cell)
+                cites += [c for c in cited if c not in cites]
+                cites += [(t, "", "") for t in FILE_LINK.findall(cell)
+                          if "://" not in t and t not in {c[0] for c in cites}]
+            if not cites:
+                out.append("")
+                out.append("Its cells link to no file that opens from here: "
+                           + (s.cells.get("source") or s.cells.get("from") or "(it has no Source cell)"))
+                try:        # a folder that names its sources by letter says what each letter is near its top
+                    legend = [l for l in (base / Path(s.file).name).read_text(encoding="utf-8").splitlines()
+                              if l.startswith("Short source names")]
+                except OSError:
+                    legend = []
+                out += legend[:1]
+                continue
+            root = chain.root or chain.folder.parent
+            _render_cited(out, [(base / path, os.path.relpath(os.path.normpath(str(base / path)), str(root))
+                                 .replace(os.sep, "/"), number, heading) for path, number, heading in cites], limit)
     return "\n".join(out)
 
 

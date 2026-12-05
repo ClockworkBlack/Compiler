@@ -38,7 +38,9 @@ STAGED = """# Staged
 | ID | Data | Label | Source | Belongs to |
 |---|---|---|---|---|
 | XD1 | A humid room moves the cooler toward the dew point | [F7] | r | link 1 |
+| XD2 | The cooler's ring plate sits on the bare back | [F7] | [notes](../../notes.md), section 2 | link 1 |
 """
+NOTES = "# Notes\n\nOpening.\n\n## 1. First\n\nOne.\n\n## 2. Plate\n\nThe ring plate goes on the bare back.\n\n## 3. Third\n\nThree.\n"
 
 
 def fixture():
@@ -47,6 +49,7 @@ def fixture():
     (base / "chain" / "01-one.md").write_text(LINK, encoding="utf-8")
     (base / "chain-inbox" / "runs").mkdir(parents=True)
     (base / "chain-inbox" / "runs" / "README.md").write_text(STAGED, encoding="utf-8")
+    (base / "notes.md").write_text(NOTES, encoding="utf-8")
     return chain.Chain(base / "chain", root=base)
 
 
@@ -160,6 +163,14 @@ class ChainSearchTest(unittest.TestCase):
         self.assertIn("not in the chain yet", text)
         self.assertIn("dew point", text.lower())
         self.assertEqual(chain.render_show_staged(self.c, ["XD9"]), "")
+
+    def test_read_prints_the_section_a_staged_line_cites(self):
+        text = chain.render_read_staged(self.c, ["XD2"])
+        self.assertTrue(text.startswith("XD2  staged  chain-inbox/runs/README.md:"))
+        self.assertIn("── notes.md, section 2:", text)
+        self.assertIn("ring plate goes on the bare back", text)
+        self.assertNotIn("Three.", text)
+        self.assertIn("link to no file", chain.render_read_staged(self.c, ["XD1"]))
 
 
 class RealChainTest(unittest.TestCase):

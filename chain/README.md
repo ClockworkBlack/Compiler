@@ -13,7 +13,7 @@ The project's reasoning, step by step. The reports under `research/` are the lon
 
 ## Asking it
 
-`python3 kit/f7.py chain` reads the chain as a graph: `find WORDS` (any form: stems, US or UK spelling, parts, synonyms; best first, standing lines first, then staged ones), `link N`, `show ID` (staged ones too), `read ID` (only the cited report section), `trace ID` (a line and everything it rests on, down to the data; `--assumed`), `uses ID` (what rests on a line, and the pages that restate it: what to redo when it changes), `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`. `index`: each research folder's `CHAIN-INDEX.md`. `verify`: lines checked against the evidence itself (logs, probe, kit code, patches; `--refs`: build refs). `recall`: how often `find` reaches the lines the exam needed.
+`python3 kit/f7.py chain` reads the chain as a graph: `find WORDS` (any form: stems, US or UK spelling, parts, synonyms; best first, standing lines first, then staged ones), `link N`, `show ID` and `read ID` (just the cited report section; staged IDs too), `trace ID` (a line and everything it rests on, down to the data; `--assumed`), `uses ID` (what rests on a line, and the pages that restate it: what to redo when it changes), `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`. `index`: each research folder's `CHAIN-INDEX.md`. `verify`: lines checked against the evidence itself (logs, probe, kit code, patches; `--refs`: build refs). `recall`: how often `find` reaches the lines the exam needed.
 
 ## The spine
 

@@ -718,7 +718,14 @@ def cmd_chain(args) -> int:
                 ([chain.render_show_staged(c, staged)] if staged else [])
         print("\n\n".join(parts))
     elif args.action == "read":
-        print("\n\n".join(chain.render_read(c, i, limit=args.lines) for i in ids()))
+        staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
+        if unknown:
+            raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
+        terms = [t for t in terms if not prep.STAGED_ID.match(t.upper())]
+        parts = ([chain.render_read(c, i, limit=args.lines) for i in ids()] if terms or not staged else []) + \
+                ([chain.render_read_staged(c, staged, limit=args.lines)] if staged else [])
+        print("\n\n".join(parts))
     elif args.action == "trace":
         print("\n\n".join(chain.render_trace(c, i, depth=args.depth, width=width, assumed=args.assumed)
                           for i in ids()))

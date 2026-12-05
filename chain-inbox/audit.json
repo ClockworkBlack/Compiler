@@ -1666,7 +1666,7 @@
    "against": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "229 tests, 48 in test_chain, test_search and test_verify; STATE.md says 229 and 48"
+   "detail": "230 tests, 49 in test_chain, test_search and test_verify; STATE.md says 230 and 49"
   },
   {
    "id": "V40",
