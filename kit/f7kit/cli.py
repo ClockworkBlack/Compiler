@@ -709,7 +709,14 @@ def cmd_chain(args) -> int:
             raise ManifestError("chain link needs a link number, e.g. chain link 5")
         print("\n\n".join(chain.render_link(c, n, width) for n in numbers))
     elif args.action == "show":
-        print(chain.render_show(c, ids()))
+        staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
+        if unknown:
+            raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
+        terms = [t for t in terms if not prep.STAGED_ID.match(t.upper())]
+        parts = ([chain.render_show(c, ids())] if terms or not staged else []) + \
+                ([chain.render_show_staged(c, staged)] if staged else [])
+        print("\n\n".join(parts))
     elif args.action == "read":
         print("\n\n".join(chain.render_read(c, i, limit=args.lines) for i in ids()))
     elif args.action == "trace":

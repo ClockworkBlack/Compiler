@@ -758,6 +758,17 @@ def one_line(r: Row, width: int = 170) -> str:
     return " ".join(bits) + " " + shorten(r.text, width)
 
 
+def render_show_staged(chain: Chain, ids: List[str]) -> str:
+    """Staged lines in full: every cell, where each is staged, and what folding it in would touch."""
+    out = []
+    for i in ids:
+        for s in [s for s in chain.staged() if s.id == i]:
+            out.append(f"{s.id}  staged  {s.file}:{s.line}  (in chain-inbox/, not in the chain yet: read "
+                       f"chain-inbox/README.md, and the line's source, before relying on it)")
+            out += [f"  {col.capitalize()}: {cell}" for col, cell in s.cells.items() if col != "id"]
+    return "\n".join(out)
+
+
 def render_show(chain: Chain, ids: List[str]) -> str:
     out = []
     for i in ids:
@@ -907,8 +918,8 @@ def render_found(found: Found, width: int = 170, limit: int = 25, staged_limit: 
     if found.staged:
         shown = found.staged if staged_limit <= 0 else found.staged[:staged_limit]
         out.append("")
-        out.append(f"Staged in chain-inbox/, not in the chain yet ({len(found.staged)}; read one at its source, and "
-                   f"chain-inbox/README.md, before relying on it):")
+        out.append(f"Staged in chain-inbox/, not in the chain yet ({len(found.staged)}; read one in full with "
+                   f"chain show <ID>, and chain-inbox/README.md, before relying on it):")
         out += [f"{s.id} {s.file}:{s.line}  {shorten(s.text, width)}" for s in shown]
     return "\n".join(out)
 

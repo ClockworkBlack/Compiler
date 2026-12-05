@@ -54,7 +54,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
 | V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015) | - | 15 patches, 0001–0015 |
-| V30 | pass | STATE: Kit (the number of tests) | - | 228 tests, 47 in test_chain, test_search and test_verify; STATE.md says 228 and 47 |
+| V30 | pass | STATE: Kit (the number of tests) | - | 229 tests, 48 in test_chain, test_search and test_verify; STATE.md says 229 and 48 |
 | V40 | skip | GD1, GL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | D16.38, B16.3 | needs the network (--refs) |
 | V41 | skip | GD2, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
 

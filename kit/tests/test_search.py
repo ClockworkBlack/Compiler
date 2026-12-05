@@ -154,6 +154,13 @@ class ChainSearchTest(unittest.TestCase):
         self.assertIn("Staged in chain-inbox/", chain.render_found(found))
         self.assertEqual(self.c.search(["dew", "point"], inbox=False).staged, [])
 
+    def test_show_prints_a_staged_line_in_full(self):
+        text = chain.render_show_staged(self.c, ["XD1"])
+        self.assertTrue(text.startswith("XD1  staged  chain-inbox/runs/README.md:"))
+        self.assertIn("not in the chain yet", text)
+        self.assertIn("dew point", text.lower())
+        self.assertEqual(chain.render_show_staged(self.c, ["XD9"]), "")
+
 
 class RealChainTest(unittest.TestCase):
     @classmethod
