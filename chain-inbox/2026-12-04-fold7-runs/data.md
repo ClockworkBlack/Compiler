@@ -21,7 +21,7 @@ Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-f
 | ID | Data | Label | Source |
 |---|---|---|---|
 | RD8 | CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under | [F7] | W overlay lines 244, 845; T (warmup-3dec rows) |
-| RD9 | GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80** (Link's house, run E, 03:15–03:24) | [F7] | T (run-e rows 03:12–03:24) |
+| RD9 | GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **832–967 MHz at 0.76–0.80** (Link's house, run E, 03:14–03:24; 900 on most lines, 832 on 12 of them at 0.77–0.79) *(corrected 5 Dec: this said 900–967 from 03:15, leaving out 832)* | [F7] | T (run-e rows 03:12–03:24) |
 | RD10 | At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`) | [F7] | T (all three runs' title rows); owner's screen, 01:42 |
 
 ## Warm-up, charging and rest
@@ -58,7 +58,7 @@ Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-f
 | RD28 | Cooler BR62 on its magnetic sheet over the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the title-screen check; phone unplugged, open, on a stand | [F7] | notes E; the cooler's manual |
 | RD29 | Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge | [F7] | E line 244 (overlay); RD15 |
 | RD30 | Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone | [F7] | notes E |
-| RD31 | Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms | [F7] | T (run-e rows 03:12–03:24) |
+| RD31 | Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 832–967 (900 on most lines; corrected 5 Dec from 900–967), CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms | [F7] | T (run-e rows 03:12–03:24) |
 | RD32 | Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame** | [F7] | T (run-e rows 03:25–03:41) |
 | RD33 | Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C | [F7] | notes E; E overlay lines |
 | RD34 | End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry | [F7] | R, RR7; notes E |
