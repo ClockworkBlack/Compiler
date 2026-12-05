@@ -16,6 +16,9 @@ The owner's rule (5 Dec): data from another person's Fold 7 may be used when the
 | `kit/f7kit/stager.py` (prompt s2), `chain/exam/exam-workflow.js` | The same one-label rule for every Fold 7 | Prompt s3 and the exam's rules name the three labels |
 | `kit/judge/golden/` | 143 lines; three items labelled [F7] on another person's Fold 7 | 168 lines (test split 92): those three now [F7-other]; new items for each way the three labels can be confused, and two more bare-table items like U17 in training |
 | `kit/judge/golden/` (B62, B64, B69, the chain question) | Each repeats a chain line about another person's Fold 7, so the chain question passes | Cannot tell: the line's words name no unit, so its label names it (a bare [F7] is the owner's phone), and the chain's line is another unit of the same model, as the chain rule already said. The j6 run of 5 Dec answered it so on both readings. Prompt j7, before its first run, states the rule, and the judge also takes a bare hardware table as cannot tell, never fail, even as [doc] |
+| `kit/judge/golden/` (U26, U27, the label question) | The DirectX 12 probe's figures under [F7] are "cannot tell": the output names no phone | Good lines G46 and G47: their source cell is the owner's stored probe result (`kit/wine/results/`, the phone's 15,102 MB), which prompt j8 counts as the owner's phone; U26 and U27 are retired, and U52 and U53 joined training to keep three in ten "cannot tell" |
+| `kit/judge/config.json` (variant) | b5, chosen on 4 Dec with prompt j4 | b15: with prompt j7 it passed the gate with no false passes for 9.07 credits, while b5 failed it on label pass precision for 12.28 (5 Dec); prompt j8 passed on b15 too, for 8.47 |
+| `research/STATE.md` (Kit) | 183 tests pass | 271 |
 
 ## Stale statements fixed on 4 December 2026: the judge's golden set
 

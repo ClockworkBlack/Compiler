@@ -611,10 +611,12 @@ class GoldenFloorTest(unittest.TestCase):
             (tmp / "kit/judge/golden").mkdir(parents=True)
             g = json.loads((ROOT / judge.GOLDEN).read_text(encoding="utf-8"))
             self.assertEqual(schemas.golden_rules(ROOT), [])
-            n = 0
-            for it in g["items"]:
-                if it["kind"] == "cannot_tell" and it["split"] == "train" and n < 3:
-                    it["kind"], n = "bad", n + 1
+            train = [it for it in g["items"] if it["split"] == "train"]
+            ct = [it for it in train if it["kind"] == "cannot_tell"]
+            for it in ct:                                    # just under the floor, however large the split
+                if len([x for x in train if x["kind"] == "cannot_tell"]) / len(train) < judge.CANNOT_TELL_FLOOR:
+                    break
+                it["kind"] = "bad"
             (tmp / judge.GOLDEN).write_text(json.dumps(g), encoding="utf-8")
             problems = schemas.golden_rules(tmp)
             self.assertTrue(any("train set's items teach 'cannot tell', under the floor of 20 %" in p

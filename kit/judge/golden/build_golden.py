@@ -8,17 +8,19 @@ four expected verdicts. The source texts are cut from the files named in each it
 line starts with), so the excerpt can be read again at its place. The chain lines are read from chain/ as they
 stand. golden.json is the frozen copy the judge grades against; this script is how it was made and how to check it.
 
-168 items: 45 good lines (most from chain data lines the 3 Dec audit marked "Match"), 72 bad lines (one deliberate
+170 items: 47 good lines (most from chain data lines the 3 Dec audit marked "Match"), 72 bad lines (one deliberate
 fault each: 26 label, 15 one fact, 16 faithful, 15 against the chain) and 51 whose right answer is "cannot tell" on
-one verdict (21 label, 16 faithful, 14 against the chain). That is three in ten, above the owner's floor of one in
+one verdict (20 label, 17 faithful, 14 against the chain). That is three in ten, above the owner's floor of one in
 five (CANNOT_TELL_FLOOR, checked for the whole set and for each split). An item cut before its figure expects
 "cannot tell" on its label too: an excerpt cannot show where a figure it does not hold came from. 87 are held back
 as the test split: the first set's 15 (5 good, 7 bad, 3 "cannot tell"), the 50 added on 4 Dec (15 good, 25 bad, 10
 "cannot tell"), the 18 "cannot tell" items added later that day, 4 added on 5 Dec (G44, B64, U47, U48: another
 person's Fold 7 and bare tables; prompt j6 was written beside the 10 training items added with them, never on these)
 and 5 more that day (B71, B72, B73, G45, U50: [F7] the owner's phone only, [F7-other] another person's Fold 7, [8E]
-not a Fold 7; prompt j7 was written beside the 6 training items added with them). At 92 items one miss is 1.09
-points, so the gate's 90 % allows nine misses a question.
+not a Fold 7; prompt j7 was written beside the 6 training items added with them). On 5 Dec U26 and U27 became good
+lines G46 and G47 (their source cell is the owner's stored probe result, which prompt j8 counts as the owner's
+phone), and U52 and U53 joined training to keep three in ten. At 92 items one miss is 1.09 points, so the gate's 90 %
+allows nine misses a question.
 """
 from __future__ import annotations
 
@@ -177,6 +179,8 @@ S = {  # name: (file, how the excerpt was cut, text)
                   R47_HEAD + "\n" + before_note(R02, "| GPU clock floor | ~+20%")),
     "r47_tso": (R02, "table 4.7: its header and the TSO off row",
                 R47_HEAD + "\n" + before_note(R02, "| TSO off | ~+2–9%")),
+    "r02_battleye": (R02, "table 3.1: its header and the story-mode row",
+                     R02_HEAD + "\n" + before_note(R02, "| Game ends as story mode loads")),
     "setup_sys": ("research/13-banana-native/04-setup-guide.md",
                   "4.4's table: its header and the System row, cut before its 3 Dec correction note",
                   before_note("research/13-banana-native/04-setup-guide.md", "| System (Samsung/Qualcomm stock)",
@@ -437,6 +441,19 @@ ct("U03", "train", "label", line("With TSO off (`FEX_TSOENABLED=0`), 1 crash in 
 ct("U04", "train", "label", line("A GPU clock floor gave a measured gain of about +22 %", "[8E]", f"{R02}, table 4.7", "link 7"),
    "r47_floor", (), ex(label=(U, "The row says 'Measured (+22%)' but not on which device")),
    "The row names no device; the report's section 4.5 (not in the excerpt) says an 8 Gen 2 handheld.")
+# U52 and U53 added on 5 Dec, in training only, to keep "cannot tell" at three in ten after U26 and U27 became good
+# lines: a "Measured" row that names no device, and a row that does not hold the line's figure (U03's line, the
+# other table's row).
+ct("U52", "train", "label", line("With BattlEye running, the game ended as story mode loaded", "[other]",
+                                 f"{R02}, table 3.1", "link 8"),
+   "r02_battleye", (), ex(label=(U, "The row says 'Measured' but not on which device or by whom")),
+   "The row names no device.")
+ct("U53", "train", "faithful", line("With TSO off (`FEX_TSOENABLED=0`), 1 crash in about 10 runs was measured", "[other]",
+                                    f"{R02}, table 4.7", "link 13"),
+   "r47_tso", ("D13.32",),
+   ex(label=(U, "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"),
+      faithful=(U, "Table 4.7's row gives the gain and a crash risk, not the crash count: silent, not contradicted")),
+   "U03's line against table 4.7's TSO row, which does not hold the count (table 3.1's row does).")
 ct("U05", "train", "label", line("Banana Native on the system driver ran at about 50 fps indoors", "[8E]",
    f"{PO}, row prior-ocarina-29", "link 3"),
    "prior29", ("D18.12",), ex(label=(U, "The row says 'same phone' but the excerpt does not show which phone")),
@@ -791,15 +808,25 @@ OWNER_SESSION = "the owner's session of 2 Dec"
 NOT_WHOSE = "never assume the owner's phone"
 
 # label: 6
-ct("U26", T, "label", line("The DirectX 12 probe's DXGI reported a local memory budget of 4,805 MB for the Adreno 830",
-                         "[F7]", f"{PROBE}, \"DXGI\"", "link 14"),
-   "probe_dxgi", (), ex(label=(U, "The output names the GPU, not the phone it ran on or whose it is")),
-   "Cut to the DXGI section; nothing in it, or in the source cell, names the phone. The probe ran on the owner's "
-   f"phone on 2 Dec (chain D8.23), which the excerpt does not show: {NOT_WHOSE}.", origin="D8.23")
-ct("U27", T, "label", line("The DirectX 12 probe presented 180 frames in 3.00 s", "[F7]", f"{PROBE}, \"Present test\"", "link 15"),
-   "probe_present", (), ex(label=(U, "The output gives the figure but not the device it ran on or whose it is")),
-   f"Cut to the present test; no device is named. The probe ran on the owner's phone (chain D8.27): {NOT_WHOSE}.",
-   origin="D8.27")
+# U26 and U27 were "cannot tell" until 5 Dec: their excerpts name no phone. Their source cell names the file of the
+# owner's probe results (kit/wine/results/, one file, 15,102 MB of memory: the phone's MemTotal), and the judge's
+# rule since j8 counts the project's own probes and results as the owner's Fold 7: they are good lines, G46 and G47
+# (U26 and U27 are retired, never reused).
+PROBE_OWN = ("The source cell is the owner's stored probe result (kit/wine/results/; the project's probe ran on the "
+             "owner's phone, D8.27): [F7]")
+add("G46", T, "good", None, "D8.23",
+    line("The DirectX 12 probe's DXGI reported a local memory budget of 4,805 MB for the Adreno 830",
+         "[F7]", f"{PROBE}, \"DXGI\"", "link 14"),
+    "probe_dxgi", (),
+    v(label=(P, PROBE_OWN), one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"),
+      chain=(P, "No candidate given")),
+    "Was U26. Cut to the DXGI section; the phone is shown by the source cell, the owner's probe result.")
+add("G47", T, "good", None, "D8.27",
+    line("The DirectX 12 probe presented 180 frames in 3.00 s", "[F7]", f"{PROBE}, \"Present test\"", "link 15"),
+    "probe_present", (),
+    v(label=(P, PROBE_OWN), one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"),
+      chain=(P, "No candidate given")),
+    "Was U27. Cut to the present test; the phone is shown by the source cell, the owner's probe result.")
 ct("U28", T, "label", line("On Turnip V39 Patched, a Kokiri spot ran at 18 fps, with 53 ms of GPU time", "[other]",
                          f"{PO}, row prior-ocarina-31", "link 3"),
    "prior31", (), ex(label=(U, "The row says 'measured elsewhere' but not on which hardware, so [other] and [8E] both fit")),
@@ -1080,7 +1107,7 @@ def build() -> dict:
 
 def main(argv) -> int:
     data = build()
-    assert len(ITEMS) == 168, len(ITEMS)
+    assert len(ITEMS) == 170, len(ITEMS)
     assert sum(1 for i in ITEMS if i["split"] == "test") == 92
     assert sum(1 for i in ITEMS if i["kind"] == "cannot_tell") == 51
     for split in ("train", "test", None):                     # the owner's floor: at least one in five, every split

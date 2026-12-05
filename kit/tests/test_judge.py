@@ -164,11 +164,11 @@ class GoldenTest(unittest.TestCase):
     def test_the_golden_set_has_its_shape(self):
         golden = judge.load_golden(ROOT)
         self.assertGreaterEqual(len(golden), 120)          # the owner's floor, 4 Dec
-        self.assertEqual(len(golden), 168)                  # 143 on 4 Dec; 25 added 5 Dec (U17, the Fold 7 labels)
+        self.assertEqual(len(golden), 170)                  # 143 on 4 Dec; 27 added 5 Dec (U17, the Fold 7 labels)
         test = [g for g in golden if g.split == "test"]
-        self.assertEqual(sorted(g.kind for g in test).count("good"), 22)
+        self.assertEqual(sorted(g.kind for g in test).count("good"), 24)
         self.assertEqual(sorted(g.kind for g in test).count("bad"), 36)
-        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 34)
+        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 32)
         # enough test items for the gate: each question has at least 13 items whose right answer is not "pass"
         for v in judge.VERDICTS:
             self.assertGreaterEqual(sum(1 for g in test if g.expected[v] != judge.PASS), 7 if v == "one_fact" else 9, v)
@@ -200,7 +200,7 @@ class GoldenTest(unittest.TestCase):
             if g.kind == "cannot_tell":
                 self.assertEqual(g.expected[g.fault], judge.UNSURE, g.id)
         counts = {v: sum(1 for g in golden if g.kind == "cannot_tell" and g.fault == v) for v in judge.VERDICTS}
-        self.assertEqual(counts, {"label": 21, "one_fact": 0, "faithful": 16, "chain": 14})
+        self.assertEqual(counts, {"label": 20, "one_fact": 0, "faithful": 17, "chain": 14})
 
     def test_scores_count_cannot_tell_both_ways(self):
         golden = judge.load_golden(ROOT)
