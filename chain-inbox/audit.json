@@ -1372,7 +1372,7 @@
  ],
  "queue": {
   "research": {
-   "ready": 7,
+   "ready": 8,
    "needs a label": 123,
    "nothing to fold in": 21
   },
@@ -1432,8 +1432,8 @@
    "nothing to fold in": 4
   },
   "research/adreno-830": {
-   "ready": 39,
-   "needs a label": 179,
+   "ready": 40,
+   "needs a label": 180,
    "nothing to fold in": 54
   },
   "research/fps": {

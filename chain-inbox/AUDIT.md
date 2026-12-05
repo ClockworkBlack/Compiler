@@ -33,7 +33,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
+| research | 8 | 123 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -45,7 +45,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/13-measurement-gaps | 9 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
 | research/14-expert-measurement-gaps | 8 | 10 | 4 |
-| research/adreno-830 | 39 | 179 | 54 |
+| research/adreno-830 | 40 | 180 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
 | research/memory-maps | 25 | 9 | 3 |
@@ -61,4 +61,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1554 | 910 | 226 |

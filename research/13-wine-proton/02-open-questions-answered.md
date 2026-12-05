@@ -28,7 +28,7 @@
 | 14 | What is the state of Wine's own Android driver? | Active again in 2026. The Android front-ends do not use it |
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
 | 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC. *Corrected 3 Dec 2026 (question 16 below; chain D15.43):* Wine's own DLLs, DXVK and vkd3d-proton are ARM64X; dxvk-nvapi is ARM64EC |
-| 17 | Is FEX-2612 out? | **No.** 349 commits are waiting on FEX main |
+| 17 | Is FEX-2612 out? | **No.** 349 commits are waiting on FEX main. *Corrected 5 Dec 2026 (chain D13.18):* true of 2 Dec only; FEX-2612 was tagged on 4 Dec |
 | 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found. *Corrected 3 Dec 2026:* the APK was published on 3 Dec (13:29 UTC), built from `f674209`, five commits after the tag's first target (chain O16.2). *Corrected again 3 Dec 2026 (chain D16.46, D16.49):* five commits after `645da3f`, where the tag pointed on 2 Dec; its first target was `0c0650e`, one commit before that. The release has two APKs, the standard one and a Quest build (question 18) |
 | 19 | Kernel version and page size? | A European Fold 7 on One UI 8.5 reports kernel 6.6.98 and 4 KB pages. The owner's phone has not been read |
 | 20 | Samsung DeX with Wine apps? | Works with GameNative on a Galaxy S25 Ultra. One UI 8.0's DeX loses controller sticks when the phone's screen turns off (fixed in 8.5) |
@@ -306,6 +306,8 @@ A pure ARM64 Windows program cannot load ARM64EC graphics DLLs (report 05). *Cor
 - K1r0h's SHUFPS lowering.
 
 GameNative's gn series has to be rebased before the app can offer it [inferred].
+
+*Corrected 5 Dec 2026 (chain D13.18; `git ls-remote` and the tag object of github.com/FEX-Emu/FEX, read 5 Dec 2026):* true of 2 Dec only. **FEX-2612 was tagged on 4 Dec 2026 at 22:23 UTC**: an annotated tag, "FEX Release FEX-2612", on commit `76adaa0f69` ("Docs: Update for release FEX-2612"), 154 commits after FEX-2611. FEX-2611.1 (11 Nov) is a point release on its own branch, not an ancestor of FEX-2612. The tag holds "WOW64: Enable AVX support" (`5009290f7`), "Bump disk cache version" (`a5de9ccab`), K1r0h's SHUFPS lowering (#6169), AVX-IFMA and AVX-VNNI-INT8/16, and the WOW64 `int 0x81` and synchronous-signal changes [doc]. GitHub's release page could not be opened here. The rebase above still stands: no GameNative FEX build was checked for FEX-2612 [inferred].
 
 ## 18. GameNative 1.4.2
 

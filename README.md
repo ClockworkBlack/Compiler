@@ -367,6 +367,7 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | The 1 December log's two GPU clock steps give the same full-clock frame time (about 40 ms, about 20 fps), "which is the log's own check" | 12 | 13 | No such check: windows marked 160 MHz read 210–305 ms and those marked 222 MHz read 209–346 ms, and the clock is one reading at the end of each window. Outer bound 28–64 ms at full clock (16–36 fps); 38–47 ms if the label lags one window. A lead; report 12's text is not yet edited |
 | Perfetto is not usable for these games | FPS 07 | 13 | Only its frame-timing source is not. Android 16 opens the `power/gpu_frequency` event to adb on retail builds and Qualcomm's driver for this chip sends it (Galaxy S25+ kernel source), so the GPU clock is very probably readable for any app. Untested on the Fold 7 |
 | This firmware does not let adb read the GPU clock | kit | 13 | Never tested on the phone; the line came from a test fixture. Banana Native, an ordinary app, reads the clock and its cap there |
+| DXVK's Direct3D 11 staging throttle stalls the game past four times 48 MiB in flight, from 2.5 on | upstream-dxvk (04, 05) | chain D14.41 (DXVK's tags read 5 Dec 2026) | Three times (144 MiB) in 2.5 to 3.1.1, four times (192 MiB) from 3.2, so upstream 2.7.1 and 3.1.1, the bases of the next two A/B arms, use three |
 
 ## Ground rules
 
