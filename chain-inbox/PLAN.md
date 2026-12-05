@@ -8,7 +8,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
-| `README.md` | 13,119 | 14,336 | 1,217 |  |
+| `README.md` | 13,306 | 14,336 | 1,030 |  |
 | `01-routes.md` | 54,207 | 57,344 | 3,137 |  |
 | `01-routes.2.md` | 571 | 57,344 | 56,773 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |

@@ -12,7 +12,7 @@ Drafted on 3 December 2026 from the DXVK track (DXVK master 736e80b; checked onl
 
 | Page | Holds |
 |---|---|
-| [2](14-dxvk.2.md) | no lines yet |
+| [2](14-dxvk.2.md) | D14.45 |
 
 ## How it works
 

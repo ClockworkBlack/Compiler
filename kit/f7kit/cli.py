@@ -800,9 +800,13 @@ def cmd_chain(args) -> int:
         print("\nEvery CHAIN-INDEX.md is current.")
     elif args.action == "page":
         numbers = link_numbers()
+        if args.write and not numbers:
+            changed = c.sync_pages()
+            print("\n".join(f"rewrote the Pages table of chain/{n}" for n in changed) or "Every Pages table is current.")
+            return 0
         if args.write:
             if len(numbers) != 1:
-                raise ManifestError("chain page --write opens one link's next page: name the link (chain page 5 --write)")
+                raise ManifestError("chain page --write opens one link's next page: name one link (chain page 5 --write)")
             try:
                 name = c.write_page(numbers[0])
             except ValueError as e:

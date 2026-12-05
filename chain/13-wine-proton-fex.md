@@ -12,7 +12,7 @@ Drafted on 3 Dec 2026 from readers' extracts and checked line by line at the sou
 
 | Page | Holds |
 |---|---|
-| [2](13-wine-proton-fex.2.md) | no lines yet |
+| [2](13-wine-proton-fex.2.md) | D13.58 |
 
 ## How it works
 

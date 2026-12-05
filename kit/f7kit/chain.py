@@ -78,9 +78,19 @@ BUDGETS = {"README.md": 14 * 1024}
 LINK_BUDGET = 56 * 1024
 # A link's first page opens its other pages in a '## Pages' table. That table is not counted against the page's
 # budget: a page is full when its lines fill it, and a full page must still be able to open its second page
-# (on 4 Dec 2026 thirteen first pages had under 100 bytes left). The table has a small budget of its own.
+# (on 4 Dec 2026 thirteen first pages had under 100 bytes left). The table has a small budget of its own, which
+# grows with the link: a heading, then one row a page (its link and its Holds cell), so a link may take any number of
+# pages. Each row's Holds cell is written by the kit (Chain.holds), never by hand: `chain page --write` rewrites them.
 PAGES_HEADING = "## Pages"
-PAGES_BUDGET = 2 * 1024
+PAGES_BASE = 256
+PAGES_ROW = 224
+PAGE_ROW = re.compile(r"^\| \[(\d+)\]\(([^)]+)\) \| (.*) \|$")
+NO_LINES = "no lines yet"
+
+
+def pages_budget(pages: int) -> int:
+    """Bytes a first page's Pages table may take when its link has this many pages (the first page included)."""
+    return PAGES_BASE + PAGES_ROW * max(0, pages - 1)
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
 # How much a word counts in each cell when `find` ranks lines: a line's own text most, the cells that say where it
@@ -688,6 +698,40 @@ class Chain:
                 spans.append(ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}")
         return " · ".join(spans) or "no lines"
 
+    def holds_cell(self, name: str) -> str:
+        """The Holds cell of a page's row in its link's Pages table."""
+        return self.holds(name) if self.page_rows(name) else NO_LINES
+
+    def stale_holds(self, link: int) -> List[Tuple[str, str, str]]:
+        """Rows of a link's Pages table whose Holds cell is not what the page holds: (page, cell, what it holds)."""
+        out = []
+        for line in pages_section(self.texts.get(self.links[link].file, "")).splitlines():
+            m = PAGE_ROW.match(line)
+            if m and m.group(2) in self.texts and m.group(3) != self.holds_cell(m.group(2)):
+                out.append((m.group(2), m.group(3), self.holds_cell(m.group(2))))
+        return out
+
+    def synced_head(self, link: int, head: Optional[str] = None) -> str:
+        """A link's first page with every Holds cell of its Pages table rewritten from its pages."""
+        head = self.texts[self.links[link].file] if head is None else head
+        old = pages_section(head)
+        if not old:
+            return head
+        rows = [(lambda m: f"| [{m.group(1)}]({m.group(2)}) | {self.holds_cell(m.group(2))} |"
+                 if m and m.group(2) in self.texts else line)(PAGE_ROW.match(line)) for line in old.split("\n")]
+        return head.replace(old, "\n".join(rows), 1)
+
+    def sync_pages(self) -> List[str]:
+        """Rewrite every Pages table's Holds cells on disk; the first pages it changed."""
+        changed = []
+        for n, l in sorted(self.links.items()):
+            text = self.synced_head(n)
+            if text != self.texts[l.file]:
+                (self.folder / l.file).write_text(text, encoding="utf-8", newline="\n")
+                self.texts[l.file] = text
+                changed.append(l.file)
+        return changed
+
     def new_page(self, link: int) -> Dict[str, str]:
         """The next page of a link, not written: its file name and text, and the first page's text with the new
         page in its Pages table. The new page carries the first page's ID tables with no lines in them, so a
@@ -699,7 +743,7 @@ class Chain:
             raise ValueError(f"link {link}'s last page ({last}) has no line yet: use it before opening another")
         name = next_page_name(last)
         number = page_of(name)[1]
-        head = self.texts[l.file]
+        head = self.synced_head(link)
         title = l.title.split(":", 1)[1].strip() if ":" in l.title else l.title
         out = [f"# Link {link}, page {number}: {title}, continued", "",
                f"Page {number} of [link {link}]({l.file}), whose first page holds the question, what the link "
@@ -713,7 +757,7 @@ class Chain:
             elif HEADER.match(line) and section and i + 1 < len(lines) and lines[i + 1].startswith("|---"):
                 out += [section, "", line, lines[i + 1], ""]
                 section = ""
-        row = f"| [{number}]({name}) | no lines yet |"
+        row = f"| [{number}]({name}) | {NO_LINES} |"
         if pages_section(head):
             old = pages_section(head)
             kept = old.rstrip("\n").split("\n")
@@ -764,9 +808,12 @@ class Chain:
             table = pages_section(head)
             if len(link.pages) > 1 and not table:
                 p.append(f"{link.file}: has {len(link.pages)} pages and no '## Pages' table")
-            if len(table.encode("utf-8")) > PAGES_BUDGET:
+            if len(table.encode("utf-8")) > pages_budget(len(link.pages)):
                 p.append(f"{link.file}: its Pages table is {len(table.encode('utf-8')):,} bytes; it only opens the "
-                         f"other pages and may take {PAGES_BUDGET:,}")
+                         f"other pages and may take {pages_budget(len(link.pages)):,}")
+            for page, cell, real in self.stale_holds(n):
+                p.append(f"{link.file}: its Pages table says {page} holds '{cell}', and it holds '{real}' "
+                         f"(run: chain page --write)")
             if any(ROW.match(x) for x in table.splitlines()):
                 p.append(f"{link.file}: its Pages table holds a chain line; lines go in the link's own tables")
         for r in self.rows.values():

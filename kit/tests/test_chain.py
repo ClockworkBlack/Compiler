@@ -288,7 +288,7 @@ class ChainReaderTest(unittest.TestCase):
         budget, and the spine still opens only the head page."""
         page2 = ("# Link 2, page 2: two, continued\n\n## Open items\n\n| ID | The missing data | How to get it | "
                  "It decides |\n|---|---|---|---|\n| O2.2 | A second reading | read it again | C1.1 |\n")
-        pages = "\n## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | more open items |\n"
+        pages = "\n## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | O2.2 |\n"
         c = fixture({"02-two.md": ("## Settings", pages + "\n## Settings")}, outside={"02-two.2.md": ""})
         (c.folder / "02-two.2.md").write_text(page2, encoding="utf-8")
         c = chain.Chain(c.folder)
@@ -303,7 +303,7 @@ class ChainReaderTest(unittest.TestCase):
         self.assertEqual(chain.page_of("05-heat.md"), (5, 1))
         self.assertEqual(chain.page_of("README.md"), (None, 1))
         # faults: a page the head does not open, a wrong heading, an ID of another link on the page
-        (c.folder / "02-two.md").write_text(c.texts["02-two.md"].replace("| [2](02-two.2.md) | more open items |\n", ""),
+        (c.folder / "02-two.md").write_text(c.texts["02-two.md"].replace("| [2](02-two.2.md) | O2.2 |\n", ""),
                                             encoding="utf-8")
         faults = "\n".join(chain.Chain(c.folder).check())
         self.assertIn("02-two.md: does not open its page 2 (02-two.2.md)", faults)
@@ -355,12 +355,14 @@ class ChainReaderTest(unittest.TestCase):
                 "| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n"
                 "| O2.2 | A second reading | read it again | C1.1 |\n"), encoding="utf-8")
             c = chain.Chain(c.folder)
+            self.assertIn("02-two.md: its Pages table says 02-two.2.md holds 'no lines yet'", "\n".join(c.check()))
+            self.assertEqual(c.sync_pages(), ["02-two.md"])
             self.assertEqual(c.check(), [])
             self.assertEqual(c.rows["O2.2"].cells["it decides"], "C1.1")
             self.assertEqual(c.write_page(2), "02-two.3.md")
             c = chain.Chain(c.folder)
             self.assertEqual(c.check(), [])
-            self.assertIn("| [2](02-two.2.md) | no lines yet |\n| [3](02-two.3.md) | no lines yet |\n\n## Settings",
+            self.assertIn("| [2](02-two.2.md) | O2.2 |\n| [3](02-two.3.md) | no lines yet |\n\n## Settings",
                           c.texts["02-two.md"])
             self.assertEqual(c.links[2].pages, ["02-two.md", "02-two.2.md", "02-two.3.md"])
             # a line too many on the full first page is still caught, and the message names the page to use
@@ -369,9 +371,44 @@ class ChainReaderTest(unittest.TestCase):
         finally:
             chain.LINK_BUDGET = old
 
+    def test_a_link_grows_to_any_number_of_pages(self):
+        """A link is never full: page after page opens, each with its own budget; the Pages table's budget grows a
+        row a page, and its Holds cells are the kit's, so one left stale is caught and `chain page --write` (the
+        sync) rewrites it."""
+        old = chain.LINK_BUDGET
+        try:
+            chain.LINK_BUDGET = 3 * 1024
+            c = fixture()
+            n = 2
+            for page in range(2, 13):
+                name = c.write_page(2)
+                self.assertEqual(name, f"02-two.{page}.md")
+                c = chain.Chain(c.folder)
+                text = c.texts[name]
+                rows = "".join(f"| O2.{n + k} | Reading {n + k} | read it | C1.1 |\n" for k in range(3))
+                text = text.replace("| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n",
+                                    "| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n" + rows)
+                (c.folder / name).write_text(text, encoding="utf-8")
+                n += 3
+                c = chain.Chain(c.folder)
+            self.assertEqual(len(c.links[2].pages), 12)
+            self.assertIn("02-two.md: its Pages table says 02-two.12.md holds 'no lines yet', and it holds "
+                          "'O2.32–O2.34'", "\n".join(c.check()))
+            self.assertEqual(c.sync_pages(), ["02-two.md"])
+            c = chain.Chain(c.folder)
+            self.assertEqual(c.check(), [])
+            self.assertEqual(c.sync_pages(), [], "a second sync changes nothing")
+            self.assertIn("| [2](02-two.2.md) | O2.2–O2.4 |\n", c.texts["02-two.md"])
+            self.assertEqual(c.next_free(2)["O"], "O2.35")
+            self.assertEqual(c.rows["O2.20"].file, "02-two.8.md")
+            self.assertLessEqual(len(chain.pages_section(c.texts["02-two.md"]).encode("utf-8")), chain.pages_budget(12))
+            self.assertEqual(c.write_page(2), "02-two.13.md", "page 12 is used, so page 13 opens")
+        finally:
+            chain.LINK_BUDGET = old
+
     def test_the_pages_table_holds_only_pages(self):
         """What is not counted must not hold lines or long text: the table has a small budget of its own."""
-        pages = "\n## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | more |\n"
+        pages = "\n## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | no lines yet |\n"
         page2 = "# Link 2, page 2: two, continued\n"
 
         def faults(extra):
