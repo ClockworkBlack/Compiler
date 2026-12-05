@@ -378,7 +378,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The phone (from its own logs) | D1.1, D1.13, D5.38, D5.39, D5.42, D7.26, D10.1, D10.14, D10.18, D11.12, D16.1, D17.31, D18.5, D19.1 |
-| The GPU and its drivers (report research/adreno-830/, 3 Dec; nothing new measured on the phone) | **not cited yet**; staged as WZD1, WZD2, WZD3, WZD4 |
+| The GPU and its drivers | **not cited yet**; staged as WZD1, WZD2, WZD3, WZD4 |
 | Each game | D6.25 |
 | Fixes, and whether they work | D13.44, D16.2, D16.35, D17.36 |
 | Decisions already made (do not reopen without new evidence) | **not cited yet** |
