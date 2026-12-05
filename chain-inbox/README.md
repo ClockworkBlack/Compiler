@@ -6,8 +6,8 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 
 | Folder | Holds | State |
 |---|---|---|
-| [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
-| [2026-12-05-fold7-reads](2026-12-05-fold7-reads/README.md) | The adb session of 5 December (platform, CPU, GPU files, drivers, zram, heat table) and the first cool-down times | Staged; the phone's own reads |
+| [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Folded into chain link 20 (5 Dec); kept as its detail |
+| [2026-12-05-fold7-reads](2026-12-05-fold7-reads/README.md) | The adb session of 5 December (platform, CPU, GPU files, drivers, zram, heat table) and the first cool-down times | Folded into chain link 20 (5 Dec); kept as its detail |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
 | [2026-12-04-queue](2026-12-04-queue/README.md) | Every section the queue listed as ready on 4 December (1,542, 1,075 of them from `expert/`), read and staged in 146 slice files | Staged; each data line says whether it was checked at its source |
 | [STAGED.json](STAGED.json) | Every line of every slice file as data: its text, label, whether checked, its source resolved to a file and section, the links and chain lines it belongs to or contradicts | Written by `python3 kit/f7.py chain inbox --write`; do not edit |

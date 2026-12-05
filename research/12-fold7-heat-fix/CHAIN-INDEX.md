@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 14; not cited: 52.
-- Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 128 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- Files: 66; cited by the chain: 37; not cited: 29.
+- Sections: 175; in the chain: 39; not cited yet: 136.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 118 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -29,37 +29,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log`: Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-03-204735-fold7-oot-title-warmup.log`: Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-03-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
-- `logs/2026-12-03-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-013335-fold7-oot-run-a.log`: Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-04-0214-thermalservice-after-run-a.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`: Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
-- `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
-- `logs/2026-12-05-140215-fold7-oot-run-a2.log`: Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-05-1447-cpu.txt`: Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
-- `logs/2026-12-05-1447-device-states.txt`: Text, 8 lines; first: Supported states: [
-- `logs/2026-12-05-1447-driver-files.txt`: Text, 61 lines; first: /vendor/lib64/egl:
-- `logs/2026-12-05-1447-driver-packages.txt`: Text, 2 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
-- `logs/2026-12-05-1447-getprop.txt`: Text, 24 lines; first: ro.build.display.id=BP2A.250605.031.A3.F966U1UES5AYJ3
-- `logs/2026-12-05-1447-gunyah.txt`: Text, 1 lines; first: crw-rw-rw- 1 root root 10, 122 1970-01-08 06:43 /dev/gunyah
-- `logs/2026-12-05-1447-heat-check.txt`: Text, 8 lines; first: Logs: ~/.f7kit/logs/20261205-144730-heat-d63a54
-- `logs/2026-12-05-1447-heat-wait.txt`: Text, 9 lines; first: Logs: ~/.f7kit/logs/20261205-144748-heat-00a484
-- `logs/2026-12-05-1447-kernel.txt`: Text, 3 lines; first: 6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
-- `logs/2026-12-05-1447-kgsl.txt`: Text, 65 lines; first: acd
 - `logs/2026-12-05-1447-mainline.txt`: Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
 - `logs/2026-12-05-1447-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
-- `logs/2026-12-05-1447-perfetto.txt`: Text, 2 lines; first: 5      1870     1072            /system/bin/gpuservice                     Perfetto v49.0 
-- `logs/2026-12-05-1447-swap.txt`: Text, 2 lines; first: cat: /proc/swaps: Permission denied
-- `logs/2026-12-05-1447-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
-- `logs/2026-12-05-1458-kgsl-reads.txt`: Text, 13 lines; first: clock_mhz: 222
-- `logs/2026-12-05-1458-qualcomm-driver-package.txt`: Text, 7 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
-- `logs/2026-12-05-1458-samsung-driver-package.txt`: Text, 7 lines; first: package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk
-- `logs/2026-12-05-1458-vkjson-head.txt`: Text, 24 lines; first: {
-- `logs/2026-12-05-1458-zram.txt`: Text, 5 lines; first: bd_stat:        0    17728  2207232  2307328    43266    15556   124736   121402        0 
 - `sources.md`: Sources
 
 ## Files
@@ -190,7 +167,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Rules for every run | **not cited yet** |
 | 2. Readings to take once | **not cited yet** |
 | 3. The pass test | **not cited yet** |
-| 4. The runs, in order | **not cited yet** |
+| 4. The runs, in order | M20.3 |
 | 5. With a PC | D5.44 |
 | 6. Without a PC | **not cited yet** |
 | 7. Results go here | **not cited yet** |
@@ -508,7 +485,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.3
 
 ### logs/2026-12-03-meminfo.txt
 
@@ -520,7 +497,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.1, D20.2
 
 ### logs/2026-12-04-013335-fold7-oot-run-a.log
 
@@ -550,94 +527,94 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.4
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet** |
-| Times (local) | **not cited yet** |
-| Read from the log | **not cited yet** |
-| After | **not cited yet** |
+| Set-up | (the file as a whole) |
+| Times (local) | (the file as a whole) |
+| Read from the log | D20.1 |
+| After | (the file as a whole) |
 
 ### logs/2026-12-04-run-e-notes.md
 
 - **Title:** Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.5
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet** |
-| Times (local) | **not cited yet** |
-| Read from the log | **not cited yet** |
-| After | **not cited yet** |
-| Also stored | **not cited yet** |
+| Set-up | (the file as a whole) |
+| Times (local) | (the file as a whole) |
+| Read from the log | (the file as a whole) |
+| After | (the file as a whole) |
+| Also stored | (the file as a whole) |
 
 ### logs/2026-12-05-140215-fold7-oot-run-a2.log
 
 - **Title:** Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.3, D20.6
 
 ### logs/2026-12-05-1447-cpu.txt
 
 - **Title:** Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.9
 
 ### logs/2026-12-05-1447-device-states.txt
 
 - **Title:** Text, 8 lines; first: Supported states: [
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.8
 
 ### logs/2026-12-05-1447-driver-files.txt
 
 - **Title:** Text, 61 lines; first: /vendor/lib64/egl:
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.12
 
 ### logs/2026-12-05-1447-driver-packages.txt
 
 - **Title:** Text, 2 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.10
 
 ### logs/2026-12-05-1447-getprop.txt
 
 - **Title:** Text, 24 lines; first: ro.build.display.id=BP2A.250605.031.A3.F966U1UES5AYJ3
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.8, D20.9
 
 ### logs/2026-12-05-1447-gunyah.txt
 
 - **Title:** Text, 1 lines; first: crw-rw-rw- 1 root root 10, 122 1970-01-08 06:43 /dev/gunyah
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.8
 
 ### logs/2026-12-05-1447-heat-check.txt
 
 - **Title:** Text, 8 lines; first: Logs: ~/.f7kit/logs/20261205-144730-heat-d63a54
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.14
 
 ### logs/2026-12-05-1447-heat-wait.txt
 
 - **Title:** Text, 9 lines; first: Logs: ~/.f7kit/logs/20261205-144748-heat-00a484
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.7
 
 ### logs/2026-12-05-1447-kernel.txt
 
 - **Title:** Text, 3 lines; first: 6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.8
 
 ### logs/2026-12-05-1447-kgsl.txt
 
 - **Title:** Text, 65 lines; first: acd
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.11
 
 ### logs/2026-12-05-1447-mainline.txt
 
@@ -655,19 +632,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 2 lines; first: 5      1870     1072            /system/bin/gpuservice                     Perfetto v49.0 
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.12
 
 ### logs/2026-12-05-1447-swap.txt
 
 - **Title:** Text, 2 lines; first: cat: /proc/swaps: Permission denied
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.13
 
 ### logs/2026-12-05-1447-thermalservice.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.1, D20.2
 
 ### logs/2026-12-05-1447-vulkan.txt
 
@@ -679,31 +656,31 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 13 lines; first: clock_mhz: 222
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.11
 
 ### logs/2026-12-05-1458-qualcomm-driver-package.txt
 
 - **Title:** Text, 7 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.10
 
 ### logs/2026-12-05-1458-samsung-driver-package.txt
 
 - **Title:** Text, 7 lines; first: package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.10
 
 ### logs/2026-12-05-1458-vkjson-head.txt
 
 - **Title:** Text, 24 lines; first: {
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.15
 
 ### logs/2026-12-05-1458-zram.txt
 
 - **Title:** Text, 5 lines; first: bd_stat:        0    17728  2207232  2307328    43266    15556   124736   121402        0 
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.13
 
 ### sources.md
 
