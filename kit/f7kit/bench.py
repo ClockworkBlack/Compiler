@@ -52,6 +52,8 @@ _LOGCAT_PID = re.compile(r"^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+(\d+)\s+([
 # (a GameNative HUD, Samsung services, this kit), and a read while the GPU sleeps zeroes it for all of them.
 # At the default 5-s sample it shows one second in five: fine for a trend, not for short spikes
 # (research/adreno-830, sections 6 and 10.4).
+CAP_FREE = 0.85   # a cap under 85 % of its top clock is a ceiling drop (as heatlog.CAP_FREE)
+
 SAMPLE_SCRIPT = (
     "echo @@THERMAL; dumpsys thermalservice 2>&1; "
     "echo @@BATTERY; dumpsys battery 2>&1; "
@@ -59,6 +61,10 @@ SAMPLE_SCRIPT = (
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage 2>&1; "
     "echo @@GPUMHZ; cat /sys/class/kgsl/kgsl-3d0/clock_mhz 2>&1; "
     "echo @@POWER; cat /sys/class/power_supply/battery/current_now 2>&1; cat /sys/class/power_supply/battery/voltage_now 2>&1; "
+    # the ceilings (FPS 07, section 3, gaps 3 and 6): each cluster's cap and top clock, the GPU's cap and step table
+    "echo @@CEIL; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p $(cat $p/scaling_max_freq 2>&1) "
+    "$(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
+    "echo \"gpu $(cat /sys/class/kgsl/kgsl-3d0/max_clock_mhz 2>&1) $(cat /sys/class/kgsl/kgsl-3d0/freq_table_mhz 2>&1)\"; "
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
 
@@ -142,6 +148,15 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         mhz = [ln.strip() for ln in sec.get("GPUMHZ", "").splitlines() if ln.strip()]
         if mhz and mhz[0].isdigit():
             gpu_hz = int(mhz[0]) * 1_000_000
+    caps: Dict[str, List[int]] = {}       # name -> [cap MHz, top MHz]
+    for ln in sec.get("CEIL", "").splitlines():
+        parts = ln.split()
+        if len(parts) >= 3 and all(x.isdigit() for x in parts[1:]):
+            name = os.path.basename(parts[0])
+            if name == "gpu":
+                caps["gpu"] = [int(parts[1]), max(int(x) for x in parts[2:])]
+            elif len(parts) == 3:
+                caps[name] = [int(parts[1]) // 1000, int(parts[2]) // 1000]
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
@@ -167,7 +182,7 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
         # any source on, even with the battery full or not charging: a cable heats the phone and spoils the watts
         "external_power": any(bat.get(f"{src}_powered") for src in ("ac", "usb", "wireless")),
-        "power_w": thermal.power_watts(cur, volt), "_pids": sorted(pids),
+        "power_w": thermal.power_watts(cur, volt), "caps_mhz": caps or None, "_pids": sorted(pids),
         "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
     }
 
@@ -507,6 +522,22 @@ def write_samples_csv(samples: List[Dict], path: str) -> None:
                        + [cpu.get(p, "") for p in policies])
 
 
+def ceilings(samples: List[Dict]) -> Dict:
+    """FPS 07, section 3, gap 3: the time to the first ceiling drop (a cap under CAP_FREE of its top clock) and
+    each ceiling at minutes 2, 10, 20 and 30 as a per cent of its top clock, from the samples' caps_mhz."""
+    with_caps = [s for s in samples if s.get("caps_mhz")]
+    if not with_caps:
+        return {}
+    first = next((s for s in with_caps if any(c < CAP_FREE * t for c, t in s["caps_mhz"].values() if t)), None)
+    at = {}
+    for m in (2, 10, 20, 30):
+        near = [s for s in with_caps if abs(s["t"] - m * 60) <= 30]
+        if near:
+            s = min(near, key=lambda x: abs(x["t"] - m * 60))
+            at[str(m)] = {k: round(100.0 * c / t) for k, (c, t) in sorted(s["caps_mhz"].items()) if t}
+    return {"first_ceiling_drop_s": round(first["t"]) if first else None, "ceiling_pct_at_min": at}
+
+
 def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     """(Re)computes summary.json and summary.md from a run folder's files."""
     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
@@ -550,6 +581,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         "power_w_avg": stats._r(sum(on_battery) / len(on_battery), 2) if on_battery else None,
         "power_samples_skipped": len(series("power_w")) - len(on_battery),
     }
+    th.update(ceilings(samples))
     if th["power_w_avg"] and frames.get("avg_fps"):
         th["fps_per_watt"] = stats._r(frames["avg_fps"] / th["power_w_avg"], 2)
     summary = {"run": meta, "frames": frames, "per_minute": minutes, "sustained_ratio": stats.sustained_ratio(minutes),

@@ -228,6 +228,27 @@ class LadderTest(unittest.TestCase):
         self.assertEqual(r["changes"][0]["to"], 30)
 
 
+class CeilingTest(unittest.TestCase):
+    def test_caps_are_read_and_the_first_drop_is_timed(self):
+        # FPS 07, section 3, gaps 3 and 6: each cluster's and the GPU's cap against its top clock
+        text = ("@@CEIL\n/sys/devices/system/cpu/cpufreq/policy0 1996800 3532800\n"
+                "/sys/devices/system/cpu/cpufreq/policy6 4473600 4473600\n"
+                "gpu 1200 1200 1100 1050 967 900 832 734 660 607 525 443 389 342 222 160 \n@@PS\n")
+        smp = bench.parse_sample(text, 45.0, None)
+        self.assertEqual(smp["caps_mhz"], {"policy0": [1996, 3532], "policy6": [4473, 4473], "gpu": [1200, 1200]})
+        refused = text.replace("gpu 1200 1200", "gpu /system/bin/sh: Permission denied")
+        self.assertNotIn("gpu", bench.parse_sample(refused, 45.0, None)["caps_mhz"])
+        top = {"policy0": [3532, 3532], "gpu": [1200, 1200]}
+        cut = {"policy0": [3532, 3532], "gpu": [734, 1200]}
+        samples = [{"t": t, "caps_mhz": top if t < 300 else cut} for t in range(0, 1300, 5)]
+        c = bench.ceilings(samples)
+        self.assertEqual(c["first_ceiling_drop_s"], 300)
+        self.assertEqual(c["ceiling_pct_at_min"]["2"], {"gpu": 100, "policy0": 100})
+        self.assertEqual(c["ceiling_pct_at_min"]["20"]["gpu"], 61)
+        self.assertNotIn("30", c["ceiling_pct_at_min"])
+        self.assertEqual(bench.ceilings([{"t": 5}]), {})
+
+
 class BenchDefaultsTest(unittest.TestCase):
     def test_the_floor_comes_from_the_manifest_or_floor(self):
         from f7kit import cli
