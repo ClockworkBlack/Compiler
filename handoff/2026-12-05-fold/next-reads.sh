@@ -1,5 +1,6 @@
 #!/bin/bash
-# Read-only adb reads for EO6, EO8, O20.4 and O22.4 (chain links 20 and 22).
+# Read-only adb reads for EO6, EO8, O20.4 and O22.4 (chain links 20 and 22), and the battery current's unit and
+# sign (FPS 07, gap 5).
 # Run from the Compiler folder on the Chromebook, with wireless debugging connected and Ocarina running.
 # Each read goes to research/12-fold7-heat-fix/logs/<date-time>-<name>.txt as the command wrote it.
 set -u
@@ -43,5 +44,7 @@ walk(j, "")
 { echo "persist: $(adb shell getprop persist.sys.fflag.override.settings_enable_monitor_phantom_procs)";
   echo "global: $(adb shell settings get global settings_enable_monitor_phantom_procs)";
   echo "max_phantom_processes: $(adb shell device_config get activity_manager max_phantom_processes)"; } > "$D/$S-phantom.txt" 2>&1
+
+adb shell "for f in current_now voltage_now status; do echo \"\$f: \$(cat /sys/class/power_supply/battery/\$f 2>&1)\"; done; dumpsys battery | grep -E 'powered|status|level'" > "$D/$S-power-units.txt" 2>&1
 
 ls -1 "$D"/"$S"-*
