@@ -144,15 +144,21 @@ def _git(root: Path, *args: str, timeout: int = 60) -> str:
     return out.stdout
 
 
-def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
-    """The file names on a build ref of origin: ls-remote, fetch that commit (no ref is written), ls-tree."""
+def _ref_commit(ctx: Ctx, ref: str) -> str:
+    """The commit a build ref of origin points at, fetched if it is not here (no ref is written); "" if none."""
     sha = _git(ctx.root, "ls-remote", "origin", ref).split()
     if not sha:
-        return []
+        return ""
     if subprocess.run(["git", "cat-file", "-e", sha[0]], cwd=ctx.root, capture_output=True).returncode != 0:
         _git(ctx.root, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--depth=1", "origin", sha[0],
              timeout=300)
-    return _git(ctx.root, "ls-tree", "-r", "--name-only", sha[0]).split("\n")
+    return sha[0]
+
+
+def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
+    """The file names on a build ref of origin: ls-remote, fetch that commit (no ref is written), ls-tree."""
+    sha = _ref_commit(ctx, ref)
+    return _git(ctx.root, "ls-tree", "-r", "--name-only", sha).split("\n") if sha else []
 
 
 # ── the phone's own logs ─────────────────────────────────────────────────────
@@ -268,13 +274,13 @@ def _v4(ctx: Ctx):
     return not bad, "; ".join(bad) or "as stated"
 
 
-@check("V5", ["L5.6", "L5.9", "C5.3", "D5.18", "STATE: The phone (SEVERE 45.0 °C)"],
+@check("V5", ["L5.6", "L5.9", "C5.3", "D5.18", "STATE: The phone (SEVERE 45.0 °C; read on 3 Dec: the heat table)"],
        "This phone's skin sensor thresholds: light 40.0, moderate 42.0, severe 45.0, critical 47.0 °C; as headroom, "
        "light 0.83, moderate 0.90, severe 1.0. So SEVERE is 45.0 °C as the doctor read, the light and moderate "
        "lines sit where L5.6 placed them from the Galaxy S25 Ultra's table, and the table is read: D5.38's 'still "
        "unread' and O9.1's thresholds are answered (its rested values are not)",
        ", ".join(DUMPS), "log",
-       against=["D5.38", "O9.1", "STATE: The phone (Not read yet: the full heat table)"])
+       against=["D5.38", "O9.1"])
 def _v5(ctx: Ctx):
     bad = []
     for rel in DUMPS:
@@ -445,11 +451,11 @@ def _v14(ctx: Ctx):
     return stamp.endswith("+14:00"), f"_now() wrote the offset {stamp[-6:]} in a zone 14 hours ahead"
 
 
-@check("V15", ["GD7", "GL5", "GO3"],
+@check("V15", ["GD7", "GL5", "GO3", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
        "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no "
        "UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
        "kit/wine/tools/d3d12probe/f7d3d12probe.c", "code",
-       against=["C15.1", "L14.18", "STATE: GTA V Enhanced (its row: 'tiled resources')"])
+       against=["C15.1", "L14.18"])
 def _v15(ctx: Ctx):
     src = ctx.text("kit/wine/tools/d3d12probe/f7d3d12probe.c")
     creates = len(re.findall(r"DEV_CreateReservedResource\(\s*device", src))
@@ -565,6 +571,26 @@ def _v41(ctx: Ctx):
             if re.search(r"(?i)(copying|licen[cs]e|notice|source|\.tar|\.tgz|\.zip$)", n):
                 found.append(f"{ref}: {n}")
     return not found, "; ".join(found) or "none, on either ref"
+
+
+@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 5)"],
+       "refs/builds/banana-f7 holds build 5, the build of 214f813 on session branch ccr-980c8133-wi03e4: it picks "
+       "upstream PR #710's clock floor (024b2509) and does not apply patch 0005 (the GPU clock floor that follows "
+       "the frame), so it is not build 4",
+       "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt", "ref",
+       network=True, against=["C6.4"])
+def _v42(ctx: Ctx):
+    sha = _ref_commit(ctx, "refs/builds/banana-f7")
+    if not sha:
+        return False, "refs/builds/banana-f7 is not on origin"
+    subject = _git(ctx.root, "log", "-1", "--format=%s", sha).strip()
+    info = _git(ctx.root, "show", f"{sha}:build-info.txt")
+    built_from = "214f813" in subject
+    pick = "pick 024b2509" in info
+    floor_patch = "GPU clock floor follows the frame" in info
+    return (built_from and pick and not floor_patch,
+            f"{sha[:7]}, '{subject[:70]}'; PR #710's pick {'there' if pick else 'missing'}; patch 0005 "
+            f"{'applied' if floor_patch else 'not applied'}")
 
 
 # ── running them ─────────────────────────────────────────────────────────────

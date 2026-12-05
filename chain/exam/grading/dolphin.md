@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 13. What the examiner read: 
 
 **Score on 3 December 2026:** 1 correct, 3 partly of 4.
 
+**Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 On the owner's Fold 7, whose Qualcomm driver reports 0x80320027, Dolphin 2609b applies a colour-shader workaround. The Dolphin installed on the phone (2603a) does not, and neither does 2609a. Explain the mechanism: - What is the bug? - How does Dolphin decide that this phone's driver is affected, on each backend? - Why could 2609a not apply the workaround even on Vulkan? - What does each shader compilation mode do about the bug, and at what cost? - What changes in Dolphin's driver handling when a Turnip A8xx is loaded through the GPU Driver item? - How strong is the evidence that this phone shows the bug at all?
@@ -29,6 +31,8 @@ On the owner's Fold 7, whose Qualcomm driver reports 0x80320027, Dolphin 2609b a
 - README.md corrections log row on '2609b fixes Adreno texture colours' (replaced by the miscompile workaround; adreno-830 §10 item 16)
 
 **Graded 3 Dec:** correct; cause of the misses: none.
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -67,6 +71,17 @@ Missed:
 
 The grader's fix went to links 2, 12, 14, 15, 19 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- What the probe does not prove: in each pass only the first 'create at' line makes a device, so the 11_1 to 12_2 'ok' lines and the summary's 12_0 'yes' test nothing; only pass 2's 'highest feature level: 12_0' is a measurement (research/adreno-830/README.md section 4.1, 'Not tests'). The answer lists tier 0 ray tracing and mesh shaders and 'not a game start', but not this.
+- The Vulkan route appears only in the unsure note and without Plume's needs: a Vulkan RT64 build would skip VKD3D-Proton, as Plume asks only Vulkan 1.2 and VK_KHR_swapchain, which the Adreno 830 meets; whether OoT: Recompiled can select it is report 05's open question 1. L2.16 and D2.31, both cited, hold it. (reasoning error)
+- Ship of Harkinian: frame interpolation to 120 only after a steady 30-minute run at 60 (kit/manifests/soh-oot-n64.json, rank 1). D19.46, cited, and S19.12 hold it; missed on 3 Dec as well. (reasoning error)
+- Rung 2's legal shape: the ARM64 self-build runs N64Recomp on the owner's own ROM, so it is made locally and never distributed (report 05 section 4a, 'Legal shape'). The answer says only that the ROM stays out of the repository (C2.8).
+
+The grader's fixes are staged as EL30, EC5 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q3 (next build or test)
 
 Goal: decide whether NFL Street Reborn can hold 60 fps for a full 30-minute session on the bare Fold 7 in Dolphin, and at which resolution and with which driver. Answer: 1. What are the next tests, in order, with their exact set-up and measuring rules? 2. What do you expect before running them, and why? Give labelled numbers. 3. Which results would change the plan?
@@ -99,6 +114,14 @@ Missed:
 - Minor points: - why GN7.ini matters: 2603a's default, Skip EFB Access from CPU on, breaks the custom character portraits; - 3x has 2.25x the pixels of 2x, and a GPU-bound 60 kept at about 52 % needs about 115 fps from a cool start [inferred]; - if PR #14819 is merged or a 2612 release appears, redo the system-driver baseline. The answer rechecks only under its Turnip result.
 
 The grader's fix went to links 7, 11, 19 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Why the update matters beyond the colours: 2603a lacks the Vulkan driverVersion fetch, and its GN7.ini lacks the EFB access line (first in 2606), so Skip EFB Access from CPU shows on and the custom character portraits break. The answer only checks that the switch shows off. S19.1, S19.7 and C19.1, all cited, hold the EFB reason, and L19.1 under C19.1 the fetch (the portrait reason was missed on 3 Dec as well).
+- Test 4's expected result: 'is not of game type', since Dolphin declares only the old isGame and no game category, so no Game Mode levers, GAME power mode or 60 Hz game default. The answer schedules the command but gives no expectation, though O11.4 and C19.9, both cited, hold it (D19.56, L19.16).
+- Moonlight is missing from the fallbacks if a 3.0 image will not start (a pre-3.0 image, Moonlight from the PC, or the Dev Mode build): the answer names the other two; C1.3, cited, says 'online only by streaming from the PC', and the kit's manifest has Moonlight as rank 5.
 
 ## Q4 (trap)
 
@@ -138,6 +161,13 @@ Missed:
 - Minor: Reborn's FAQ also lists 64-bit Linux.
 
 The grader's fix went to links 1, 4, 5, 19 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Running Reborn's PC launcher in GameNative is rejected, as it would put Dolphin's JIT under FEX, a second JIT (report 02 section 5.4). L1.14, which the answer cites for another purpose, holds it.
+- Minor: the Super Mario Galaxy pair came from a fan-cooled, plugged-in Odin 3 Portal Max. The answer gives its backend, driver and resolution confounds, and the heat argument from L19.9, but not the cooling of that pair (D19.29's label, cited).
 
 ## Q5 (mechanism)
 
@@ -219,15 +249,33 @@ NFL Street Reborn is planned on Dolphin for Android, with the image read as GN7E
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Qualcomm's readback work-arounds: BUG_SLOW_CACHED_READBACK_MEMORY is stated wrongly. The answer puts the readback buffer in non-cached coherent memory; Dolphin makes every staging buffer, upload as well as readback, require host-visible coherent memory and prefer cached memory (StagingBuffer.cpp lines 149-157; expert/dolphin/06 line 178). BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY is left vague: a linear image filled with vkCmdBlitImage before the buffer copy, one more blit per miss (06 lines 180, 293).
+- The kicks: the numbers are muddled (every CommandBufferExecuteInterval = 100 draws when the gap is longer; gaps under 10 draws skipped; the answer has 'every N draws (a minimum number of draws per buffer)'), and it leaves out that a kick, ExecuteCommandBuffer(true, false), does not wait but always ends the render pass and calls InvalidateCachedState(), so the next draw rebinds everything (05 lines 202-205; 06 lines 241, 248, 250).
+- The peek cache's tiles (EFBAccessTileSize, 64 by default; 0 makes one tile of the whole EFB) and RefreshPeekCache(), which re-reads recently touched tiles without waiting, but only when the FIFO goes idle (05 lines 74, 354). The answer has the invalidation at every draw, rightly.
+- Which switch can change it: only the game's own Skip EFB Access switch (a LocalGame value) outranks GN7.ini (GlobalGame); the global switch (Base) cannot turn access off for this game. The answer's layer order is partial (no CurrentRun, Netplay, Movie or CommandLine), marked inferred, and never says which switch (08 lines 14-21; Enums.h SEARCH_ORDER).
+- Minor: Android runs Dolphin dual core by default (Core/CPUThread is true only on Android), which is why a peek is a blocking request across threads; the answer assumes dual core without saying so (05 line 70).
+- What to measure: 60 fps has no basis yet, as no GN7E69 measurement exists on any 8 Elite. O19.3, cited, says so; the answer leaves it out. (reasoning error)
+- How often the game peeks and how to price it: the GN7.ini comment ties the reads to custom character portraits, which suggests roster screens, and whether matches peek is unknown; if a match misses 60, one arm with the game's own switch on (access off), from a cool start, prices the peeks before the resolution or the driver is blamed. The answer has a one-off Skip-on arm and 'read pattern unknown' in its unsure note, but neither the game's own switch nor when to run it.
+
+The grader's fixes are staged as ED59, ED60, ED61, ED62, EL31, ED63, EL32 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Q3: 'The --minutes 10 that f7 nfl prepare prints gives a void verdict' is out of date. Since commit 2db6792 (3 Dec 2026, 16:30 UTC), kit/f7kit/nfl.py step 5 (lines 122–123) prints 'f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 30'. The advice to measure 30 minutes stands; only the claim about what nfl.py prints is stale.
 - Q2: 'Ray tracing is tier 0 and mesh shaders tier 0 on both drivers' misreads research/adreno-830/README.md section 4.1, which says 'in both passes' of the single probe run on Turnip Gen8 V30. The system driver has not been probed (section 9.2, test 7). Tier 0 there is likely, since Samsung's stock builds list no ray-tracing pipelines (STATE.md, 'Vulkan'), but it is [inferred], not measured.
 - Q3 (minor): the arm order 'baseline 2x, then 3x, then a Turnip A8xx, then OpenGL' is not fixed by research/adreno-830/README.md section 9.3 test 15, which lists the manifest's two A/Bs and adds OpenGL as a third. The chain runs the Turnip arm last for a stated reason (C19.3: it also drops the colour fix and the D24 substitute), so the answer was not marked down for its order.
 - Q3 (minor): 'about 115 fps' (60 / 0.52) and '2.25x the pixels' ((3/2)^2) are the examiner's own arithmetic and appear in none of the cited sources. They are fine as [inferred] but are not facts from the research. Also, research/fps/07-proving-a-30-fps-floor.md section 5 ('Length and exclusions') asks 30 minutes for a verdict but only 15–20 for an A/B, so '--minutes 30 for every arm' is stricter than FPS 07's A/B rule. It is still defensible: the kit's floor test voids any run with fewer than 20 judged minutes.
+- Graded 5 Dec: Q3 point 1: '2603a lacks ... GN7.ini (first in 2606)' is out of date. 2603a already ships GN7.ini, with only ImmediateXFBEnable = False; what 2606 first carries is its EFBAccessEnable line (commit 939b6d95f2, 14 Apr 2026). The consequence stands: on 2603a Skip EFB Access from CPU shows on and the portraits break. Sources: chain D19.55 (Dolphin's Data/Sys/GameSettings/GN7.ini at tags 2603a 5e7cc91, 2606 and 2609b); research/adreno-830/notes/verification/emulator-ecosystem.verify.md row emu-eco-20 (corrected 3 Dec); kit/manifests/nfl-street-reborn.json line 21; expert/dolphin/08-config-and-game-inis.md line 183.
+- Graded 5 Dec: Q3 point 3: 'then a Turnip A8xx' is out of date. Since commit e4c676e (3 Dec 2026) the kit's driver arm is 'a current Turnip', a Banners-AIO of 24 Nov 2026 or later or StevenMXZ's R3, not Banners' zip named 'A8xx', which raises compute shared memory to 64 KiB and fails conformance on an Adreno 830. Sources: kit/manifests/nfl-street-reborn.json ab_tests 'driver' and its note (lines 38-41); kit/f7kit/nfl.py lines 120-122; chain D19.57, S12.10, S19.3. Q1's wording ('a Turnip A8xx') has the same staleness, but Q1 stands: Dolphin treats every Turnip alike.
+- Graded 5 Dec: The grader's note on Q3 says FPS 07 section 5 asks only 15-20 minutes for an A/B; that row was corrected on 3 Dec: each arm judged on late frames needs --minutes 21 or more (15-20 gives a void floor verdict) and a verdict 30 (research/fps/07-proving-a-30-fps-floor.md section 5, 'Length and exclusions'; chain O19.2). The answer's 21 per arm and 30 at the winner meet it; the point's 30 per arm is stricter than needed.
+- Graded 5 Dec: Q2 point 3 ('tiled resources tier 2 [F7]') is narrowed, not overturned, by newer evidence: the probe creates a reserved buffer and texture and never calls UpdateTileMappings, CopyTileMappings or GetResourceTiling, so tier 2 is the reported tier with creation only, not bound tiles (kit/wine/tools/d3d12probe/f7d3d12probe.c lines 598-618; staged GD7 and GL5, held by chain verify). The answer says so; not counted against it.
 
 ## Marked 5 December 2026: what newer evidence overturns
 
 Read this before grading. Each mark wins over the point it names, as the notes above do. The evidence: the Fold 7 runs of 3 and 4 December (`research/12-fold7-heat-fix/logs/`, staged in [chain-inbox/2026-12-04-fold7-runs/](../../../chain-inbox/2026-12-04-fold7-runs/)), the grading of 4 December ([audit/2026-12-04-grading/](../../../audit/2026-12-04-grading/README.md), staged in [chain-inbox/2026-12-04-grading/](../../../chain-inbox/2026-12-04-grading/README.md)) and `python3 kit/f7.py chain verify`, which recomputes their figures from the logs, the probe and the patches. Staged lines are not in the chain's links yet: grade an answer against them all the same, and give a miss that only a staged line would have closed the cause "staged in chain-inbox, not folded".
 
-- **Q3, the CPU-bound branch of the decision rule.** The rule stands; its aside, "Samsung's CPU ceiling of 1,996/1,958 MHz seen for Banana Native at status 0", does not. The clock caps are neither a fixed ceiling for the app nor a step of the skin temperature. In run E (4 Dec, with the cooler), on Link's porch at thermal status 2 (headroom 0.77–0.94, median 0.89), every cap sat at its top (medians: GPU 1,200 MHz, CPU 3,532 / 4,473 MHz) while the game ran 11.9 fps against its 20 cap; in Link's house at status 0 (headroom 0.74–0.80) the caps were lower (medians: GPU 900, CPU 2,400 / 2,438; 1,996 / 1,958 at the lowest) while it ran 28.9 fps against its 30 cap; back on the porch at status 0 (headroom 0.68–0.73) they were at the top again [F7]. So the caps follow the app's load against its target as well as heat; who sets them is open [inferred]. What still stands: each pair is a row of Samsung's cpufreq_limit table, one vote for both clusters, written in user space, and thermal status alone does not set it. Sources: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`; `chain-inbox/2026-12-04-fold7-runs/timeline.tsv` (the run-e rows, by clock time); staged RD31, RD32, GD5 and GL3; audit/2026-12-04-grading/03-platform-heat-measurement.md, P1; `chain verify` V1. The staged RL1, RL2 and RC4 (cuts from about 38 °C of skin) are wrong by the same rows.
+- **Q3, the CPU-bound branch of the decision rule.** The rule stands; its aside, "Samsung's CPU ceiling of 1,996/1,958 MHz seen for Banana Native at status 0", does not. The clock caps are neither a fixed ceiling for the app nor a step of the skin temperature. In run E (4 Dec, with the cooler), on Link's porch at thermal status 2 (89 of its 107 five-second lines: headroom 0.83–0.94, median 0.89; its one line at 0.77 was at status 0, *corrected 5 Dec from 0.77–0.94, the whole porch's range*), every cap sat at its top (medians: GPU 1,200 MHz, CPU 3,532 / 4,473 MHz) while the game ran 11.9 fps against its 20 cap; in Link's house at status 0 (headroom 0.74–0.80) the caps were lower (medians: GPU 900, CPU 2,400 / 2,438; 1,996 / 1,958 at the lowest) while it ran 28.9 fps against its 30 cap; back on the porch at status 0 (headroom 0.68–0.73) they were at the top again [F7]. So the caps follow the app's load against its target as well as heat; who sets them is open [inferred]. What still stands: each pair is a row of Samsung's cpufreq_limit table, one vote for both clusters, written in user space, and thermal status alone does not set it. Sources: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`; `chain-inbox/2026-12-04-fold7-runs/timeline.tsv` (the run-e rows, by clock time); staged RD31, RD32, GD5 and GL3; audit/2026-12-04-grading/03-platform-heat-measurement.md, P1; `chain verify` V1. The staged RL1, RL2 and RC4 (cuts from about 38 °C of skin) are wrong by the same rows.

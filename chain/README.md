@@ -74,4 +74,4 @@ The project's reasoning, step by step. The reports under `research/` are the lon
 - **Never renumber or reuse an ID.** If a line is overturned, keep it and mark it "replaced by" the new one; a standing line that rests on it then names the new one, or writes the old one as "ID (replaced)".
 - **A new topic** gets a new link file and a row in the spine.
 - `f7 chain check` (and `kit/tests/test_chain.py`) checks that every ID named here and in `STATE.md` is defined once and stands, every data line has a label, every file link opens and no page outgrows its budget.
-- **The exam** ([exam/](exam/README.md)) tests the chain: 52 questions in 13 disciplines, answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, none wrong). Its fixes went into the links; sit it again after a large change.
+- **The exam** ([exam/](exam/README.md)) tests the chain: 52 questions in 13 disciplines, answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly; 5 Dec: 23, 29; 15 fresh: 0, 15; fixes staged). Sit it again after a large change.

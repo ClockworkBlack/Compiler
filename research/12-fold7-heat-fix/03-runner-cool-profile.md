@@ -43,7 +43,7 @@ Set these in the in-game panel (the phone's Back, or a swipe in from the right e
 
 | Setting | 1 December | Use | Why |
 |---|---|---|---|
-| Frame rate cap | 30 | 30 in houses, dungeons and menus; **20 before open areas** (field, forest, town) | The game holds whole 60 Hz ticks: 60, 30 or 20 fps (a cap of 45 or 40 runs as 30). 20 is the lowest cap this game offers. Open areas reach about 20 fps on this chip even with a fan (AYN Odin 3: Hyrule Field 20.1, Kokiri village 20.0, market 22). A 20 cap makes that steady and lets the GPU clock fall |
+| Frame rate cap | 30 | 30 in houses, dungeons and menus; **20 before open areas** (field, forest, town) | The game holds whole 60 Hz ticks: 60, 30 or 20 fps (a cap of 45 or 40 runs as 30). 20 is the lowest cap this game offers. Open areas reach about 20 fps on this chip even with a fan (AYN Odin 3: Hyrule Field 20.1, Kokiri village 20.0, market 22). A 20 cap makes that steady and lets the GPU clock fall. *Corrected 5 Dec 2026 ([chain link 7](../../chain/07-thirty-fps-floor.md), D7.33; staged RD32 and GD4):* frames do not last whole 60 Hz ticks: at a 30 cap a late frame shows at the panel's next refresh, so a scene that misses 30 runs an uneven 20–29 fps on a 60 or 120 Hz panel, not an even 20, which is why the 20 cap comes before open areas. And on this phone the village view did not reach 20: with the cooler and every clock at its top (4 Dec, Keep cave walls on, Draw distance Auto) it ran 11–12 fps, held back by the driver's CPU-side recording, not by the GPU or heat |
 | Draw distance | Auto | **Medium (150)** outdoors; Short (80) if the phone still warms | The largest per-frame lever measured: Hyrule Field 2,345 draws and 27.5 ms of GPU time on Auto, 1,110 draws and 16.3 ms at distance 100 (Adreno 840 phone). A walk test ran 21.6 fps on Auto and 26.5 at 150 |
 | Fog at the cut | off | Light, together with a Draw distance | Hides the cut-off |
 | Shadow range | Auto | Medium (200) | 10 to 20 % fewer draws at 100 or 50 in the walk test; 200 is not yet phone-checked |
@@ -124,7 +124,7 @@ After a GPU driver change or a new install of the app, the cache starts again an
 In the next log:
 
 1. The `[adv]` lines list every switch you set.
-2. The first `[overlay] throttle` line reads thermal status 0 and headroom 0.70 or less. Its colour may still be red on this phone, from Samsung's CPU ceiling alone (1996 of 3532 MHz).
+2. The first `[overlay] throttle` line reads thermal status 0 and headroom 0.70 or less. Its colour may still be red on this phone, from Samsung's CPU ceiling alone (1996 of 3532 MHz). *Corrected 5 Dec 2026 (staged GD5, GL3):* the pair is no fixed ceiling, so the colour also follows the app's load.
 3. Every 5 s the pace line gives fps, GPU busy, draws, the floor, thermal status, headroom, CPU clock now / cap and GPU clock now / cap. Targets: `interval 2 100 %; 30.0 fps` in light scenes, `interval 3 100 %; 20.0 fps` outdoors, thermal 0 or 1, CPU caps at 1996 / 1958 or higher (Samsung's ceiling for the app; lower means heat) and the GPU cap at its top value, 1200.
 4. For the CPU each thread uses: open the in-game menu and tap **Pause the game** for two seconds every five minutes. Each pause prints the CPU-seconds used since the last one and the six busiest threads.
 

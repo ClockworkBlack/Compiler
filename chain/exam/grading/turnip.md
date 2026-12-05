@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 3. What the examiner read: r
 
 **Score on 3 December 2026:** 1 correct, 3 partly of 4.
 
+**Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 On 2 December the DirectX 12 probe ran in GTA V Enhanced's GameNative container on the default driver set-up. It reported 'wave ops yes (lanes 64-128)'. Upstream Mesa gives the Adreno 830 64-lane waves only, and Samsung's own Qualcomm driver on this phone reports 64 only. (a) Where does the 128 come from, down to the code path and the hardware feature it stands in for? (b) Why is it a correctness risk and not a speed gain? Give the numbers. (c) The probe file names no driver. How do we know these readings came from Turnip, and not from a silent fallback to the system driver? (d) How can the owner get 64-only waves without building a driver? What should the probe then read, and why is switching to Turnip Gen8 V38 not the cure?
@@ -32,6 +34,8 @@ On 2 December the DirectX 12 probe ran in GTA V Enhanced's GameNative container 
 - research/STALE-FIXED.md, row on research/adreno-830/README.md section 9 test 13 (V38's Patchs2 recipe)
 
 **Graded 3 Dec:** correct; cause of the misses: none.
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -69,6 +73,14 @@ Missed:
 - The size of the cache at stake: 3,469 pipeline keys plus 128 long compiles, one cold compile 6,395 ms [F7]. The answer gives only the 29 % CPU share.
 
 The grader's fix went to links 5, 6, 7, 10, 12, 16, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 5, the cost of the emptied cache: after a new driver build every listed pipeline compiles again from cold, and that cost is measured. On 1 Dec, at thermal status 4 and with part of the list cached, the 199 logged cache misses took 120,752 ms (one of them 6,395 ms) and the session made 1,930 of 3,469 listed pipelines without finishing; the list now holds 3,476 keys plus 195 long compiles. The answer gives the key count but times only the warm-cache warm-up (4.7 s, then 3.5 s, staged RD11), which a new driver would not keep. Held by D5.11, D6.10 and D18.9; L10.4, which the answer cites, names none of them (only D5.12, the 22:23 session Android closed).
+
+The grader's fixes are staged as EL6 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
 ## Q3 (next build or test)
 
@@ -110,6 +122,16 @@ Missed:
 
 The grader's fix went to links 7, 12, 15 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 3 in part, V38's change list: against V30, GameNative's plain V38 changes at least five things (the KGSL poll, forced nocb, 64 KiB compute shared memory, per-sample interpolation off, a base six months newer; 128-wide waves kept). This answer names only the 64 KiB, 128-wide and KGSL-wait parts, so its V38 game A/B reads like a test of the KGSL fix. L15.14, which it cites, lists all five, and its own answer to Q1 gives them. (reasoning error)
+- Point 5, tests 12 and 13: V30 with nocb added, run beside V38's A/B, tells binning from the KGSL wait (test 12 now needs an untested route, as GameNative's TU_DEBUG list lacks nocb: D17.44). The answer plans V38's game A/B (O17.6) but no V30-with-nocb arm. No chain line ties the two; O17.7 holds nocb on V30 only as a switch of its own.
+- Point 6 in part, the size and source of the expected gain: the KGSL fix took a small DirectX 12 demo through VKD3D-Proton from 378 to 1,422 fps on an AYANEO Pocket FIT (Adreno 750) [other], with nothing measured on an Adreno 830 or in a game. The answer gives only 'Legacy unchanged, Enhanced perhaps a gain [other]'. Held by D12.23 and D15.21 (L12.20 names D12.23); O12.2's expectation, which the answer used, names no line. (line exists but was not found)
+
+The grader's fixes are staged as EL7, EO2 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q4 (trap)
 
 Report 10, a raw Gemini report, recommends a custom 'Fold7-Turnip' for the Adreno 830. Its recipe is: - Banners' A8xx driver; - the 'One UI' UBWC hint FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1 ('UBWC v6', against 'severe screen flickering and UI corruption'); - 64 KiB compute shared memory; - placed memory maps; - the KGSL wait fixes; - 128-wide waves off ('0/660 → 660/660'). Suppose GTA V in GameNative, or a Dolphin game on Turnip, shows torn, blocky or wrongly coloured frames on the Fold 7. - What is the likely cause? - What should be tried, and in what order? - What in the recipe is wrong or unnecessary?
@@ -148,6 +170,14 @@ Missed:
 
 The grader's fix went to links 11, 12 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 2 in part: Turnip has accepted UBWC 1 to 6 since Mesa 26.1, and only older builds (such as report 03's 24.1 KGSL builds) stop on this chip with 'unknown UBWC version 0x5'; so the recipe's 'UBWC v6' needs no patch, and pre-26.1 builds belong on the never list. The answer says only that the A830 is UBWC 5 (6 is the A840's), and its never list leaves them out, as on 3 Dec. Held by D12.33 and by C12.6's never list ('a Turnip older than Mesa 26.1.0'); L12.14, which the answer cites, names D12.33 only in its From and as 'current Mesa accepts UBWC 5', and D12.41, which it cites for UBWC 5, does not point to it.
+
+The grader's fixes are staged as ED10 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q5 (cross-discipline)
 
 GameNative's default driver on the Fold 7, Turnip Gen8 V30 (a Mesa build of 1 May 2026), lacks Mesa's 8 October 2026 KGSL change for zero-timeout waits (in Mesa 26.3.0); Turnip Gen8 V38 has that change but not its 21 November repair (staged for Mesa 26.3.2); and Mesa's KGSL timeline-queue rework (!39751) is still a draft. The plan is GTA V Legacy on DXVK 2.4.1-gplasync, then one DXVK step per cool session (2.7.1-1, 3.1.1, 3.2), and GTA V Enhanced on VKD3D-Proton 3.1, all on Turnip. Explain how Turnip implements Vulkan fences and timeline semaphores on Samsung's KGSL kernel driver, what the zero-timeout bug does and to which kind of check, and why it should hurt VKD3D-Proton, and possibly DXVK 2.5 and later, more than DXVK 2.4.1. What does the phone's own Qualcomm driver do instead? Then say how the DXVK ladder must be run and read so that a driver fault is not blamed on DXVK, and what this means for the driver Enhanced starts on. Give the measured sizes and the devices they come from.
@@ -172,11 +202,27 @@ GameNative's default driver on the Fold 7, Turnip Gen8 V30 (a Mesa build of 1 Ma
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 1 in part, how the emulation works: Vulkan timeline semaphores are emulated in Mesa's runtime (vk_sync_timeline), which puts the queue in deferred submit mode (a submit whose waits are not met stays queued until a later flush); wait-before-signal waits on the device's timeline_cond until a submit gives the object a value; a submit's waits merge into at most one syncpoint of one IOCTL_KGSL_GPU_COMMAND. The answer has the timestamp and sync-file payloads and gives the emulation only as an inference. No chain line cites expert/mesa/05-turnip-architecture.md; staged MD13 only points at expert/.
+- Point 5, the phone's own driver measured: Banana Native F7's log on 512.800.39 reads 'timelines: a zero-timeout fence query returned at once (0.0 ms): the GPU signals the timelines' [F7], in every stored session of 1-4 Dec. The answer infers that the driver does not stall and says, rightly, that the chain holds no reading; only the logs and stock-driver.md row stock-driver-31 do.
+- Point 6(a) in part, reading the ladder on the AIO: the answer says a smaller 2.7.1-1 loss there means 'it was V30's KGSL wait', but the AIO is a package (it also forces nocb, emulates mesh shaders in compute, halves the smallest subgroup and turns per-sample interpolation off, on a newer base), so the difference belongs to the build, most likely its KGSL wait. L14.21, which the answer cites, says a V38 or Banners-AIO arm 'tests that fix', though V38 lacks the 21 Nov repair (D12.69) and both change more than the fix (L12.4, L12.7). (chain line wrong)
+- Point 6(b) in part, the driver A/B: nolrz the same on both arms, and an AIO win belongs to the build, not to the KGSL fix alone; the answer states neither. L12.7 holds 'its arm tests a package, as V38's does'; C12.3, which the answer cites, holds 'nolrz the same on both' and names L12.7 only in its From. (line exists but was not found)
+
+The grader's fixes are staged as ED11, ED12, EL8, EC1 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Q2 (minor; the grade stands). The reference says 'Its driver is 512.800.64 with shader compiler .56 [8E]'. One UI 9's driver (0603ba43d2, E031.47.18.56) was read from other owners' Fold 7s (an SM-F966U in FauxVkDB report #2484 on Android 17; an SM-F966U1 in gen1recomp #3165) as well as from other 8 Elite phones. Under the project's rules the label is [F7] (other units) plus [8E]. Sources: research/adreno-830/notes/stock-driver.md, firmware table, 'One UI 9, Android 17' row ('measured-fold7, other units'); research/adreno-830/notes/verification/stock-driver.verify.md, stock-driver-11. The Adreno 830 report's section 7 carries the same [8E].
 - Q3 (minor; the grade stands). The reference says to expect the adapter 'Turnip Adreno (TM) 830' from any Banners-AIO 'dated 24 Nov or later'. Only builds of Mesa main from 30 Nov on carry that prefix (!46694, 'Device names always start with Turnip'), so an AIO zip of 24-29 Nov would load without it. Sources: research/turnip-adreno830/01-upstream-mesa.md, section 1; research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 7. The test plan (06, section 1) has the same gap. The chain's O12.1 and the answer state it correctly.
 - Question 3, found after grading (the fold-in of link 15, 3 Dec 2026): the must-line rule (must-have list and sources) overstates the test plan. research/turnip-adreno830/06-test-plan.md, section 1, has two "must" lines: the highest feature level must stay 12_0, and tiled buffer and texture must stay ok. The present test's "About 60 per second" is what to look for, not a must; and since GameNative's FPS limiter is on at 60 by default (chain D7.32), 60 a second shows the limiter, not the panel. An answer that gives the present rate as an expectation is right on this point.
+- Graded 5 Dec: Q3 point 4, and Q1 point 4's 'only a current-Mesa build (Banners-AIO, R3) gives 64': the AIO's expected lanes '64-64' are out of date. On gen 8 the Banners-AIO keeps Mesa's 64-wide waves but adds WinNative 0002's half-wave subgroups (a smallest subgroup of 32), and R3 (tag v40) does the same, so both most likely read lanes 32-64 [inferred]; the 64-wide waves stand. Sources: research/turnip-adreno830/06-test-plan.md, section 1, the wave-ops row (corrected 3 Dec, chain D12.74); research/adreno-830/notes/verification/custom-drivers.verify.md, 'Added 3 Dec 2026', item 16; chain D12.74 and O12.1. The answers' 32-64 is right; graded against it.
+- Graded 5 Dec: Q2 point 5: '3,469 keys plus 128 long compiles' are the 1 Dec log's counts (lines 363-364). The 3 and 4 Dec logs read 3,476 pipeline keys plus 195 long compiles, from a pipeline cache of 132,097,662 bytes listing 3,760-3,776 shaders: research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log lines 356-359; research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log lines 357-360. The cold compile of 6,395 ms (1 Dec log, line 654; 199 cache misses, 120,752 ms in all, recounted) stands. Graded against the newer counts.
+- Graded 5 Dec: Q3 point 5 (stands, qualified): test 12, V30 with nocb, cannot be set through GameNative's TU_DEBUG pick-list, which lacks nocb; it needs an untested route (in +, type the Value before the Name; or Export config, edit, Import config): research/adreno-830/README.md, section 9.3, test 12 (corrected 3 Dec); chain D17.44, O17.7.
+- Graded 5 Dec: Q5 point 2 (minor; the point stands): the zero-timeout poll is commit e984ef29, 'tu/kgsl: Prevent indefinite wait times for 0 timeout waits', one of MR 44838's series of 8 Oct; the 21 Nov repair baa85bd repairs a sibling, 9dea49d, 'Correctly interpret poll result in wait_any'. So 'the fix's own repair' is the series' repair, not the zero-timeout poll's: research/fps/notes/verification/gtav-translation-stack.verify.md, row translation-stack-28; research/13-wine-proton/02-open-questions-answered.md, line 210; research/adreno-830/notes/verification/custom-drivers.verify.md, 'Added 3 Dec 2026', items 7 and 10; expert/mesa/05-turnip-architecture.md, P2 and P4. The answer makes the same slip, calling 9dea49d1 the zero-timeout change; not graded.
+- Graded 5 Dec: Q5 point 1 (wording; the point stands): 'KGSL gives Turnip no kernel timeline objects' should say that Turnip uses none: Mesa's draft !39751, 'tu/kgsl: use timeline-based queue and sync primitives', adds kgsl_timeline_create_ioctl (research/adreno-830/notes/verification/custom-drivers.verify.md, 'Added 3 Dec 2026', item 18), so KGSL most likely offers timeline objects that today's Turnip leaves unused [inferred from the patch's function names].
 
 ## Marked 5 December 2026: what newer evidence overturns
 

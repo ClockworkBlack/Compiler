@@ -32,7 +32,7 @@ If `research/STATE.md` conflicts on merge, keep the other side and re-apply the 
 
 ## 3. Not applied: edits to the older reports
 
-This study did not edit reports 12, FPS 02 or FPS 07, or the kit. Each edit below is small and comes from a fact-checked claim. When one is made, add a row to the "Stale statements fixed" table in `research/STATE.md`.
+This study did not edit reports 12, FPS 02 or FPS 07, or the kit. Each edit below is small and comes from a fact-checked claim. When one is made, add a row to the "Stale statements fixed" table in `research/STATE.md`. *5 Dec 2026:* items 1 and 12 are made, with rows in [research/STALE-FIXED.md](../STALE-FIXED.md), which now holds that table; the rest wait.
 
 | # | File and place | Says now | Change to | From |
 |---|---|---|---|---|

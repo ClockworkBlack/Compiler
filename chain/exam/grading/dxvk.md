@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 6. What the examiner read: r
 
 **Score on 3 December 2026:** 3 correct, 1 partly of 4.
 
+**Score on 5 December 2026:** first set 4 correct of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 The DirectX 12 probe of 2 December ran in GameNative on the Wrapper with Turnip Gen8 V30 and loaded a native dxgi.dll. It printed video memory 11,327 MB, shared 11,327 MB and a local memory budget of 4,805 MB, with the system at 15,102 MB total and 5,334 MB free. Explain each figure down to the code that produced it. What do the figures prove about which Vulkan driver actually ran? What would a game see on the phone's own Qualcomm driver? And what does DXVK do, and not do, with these numbers during a GTA V session?
@@ -35,6 +37,8 @@ The DirectX 12 probe of 2 December ran in GameNative on the Wrapper with Turnip 
 
 The grader's fix went to links 14, 17 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
 ## Q2 (cross-discipline)
 
 GameNative's default for GTA V Legacy on this phone is DXVK 2.4.1-gplasync on Turnip Gen8 V30 through the Wrapper, with TU_DEBUG=noconform,nolrz. How much of DXVK's 'tiler path', and of the Adreno 830's 12 MiB tile memory (GMEM), actually works for GTA V on that set-up, and why? Use the answer to predict the planned tests: concurrent binning off on V30, LRZ on (with T30 or Rutabaga), and V38 against V30. What would a DXVK version change add on the tiler side?
@@ -63,6 +67,8 @@ GameNative's default for GTA V Legacy on this phone is DXVK 2.4.1-gplasync on Tu
 **Graded 3 Dec:** correct; cause of the misses: none.
 
 The grader's fix went to links 11, 14, 15, 17, 19 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q3 (next build or test)
 
@@ -98,6 +104,12 @@ Missed:
 
 The grader's fix went to links 14, 15 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- (minor; the grade stands) Must-have 5, one trigger: a 'Skipping:' line (DXVK 2.7 and later refusing the adapter at its gate) means fixing the set-up before a rung is judged. The answer treats only a driver fallback that way, though it notes itself that 'Skipping:' exists from 2.7. D14.1, L14.1, O14.1 and D14.32 hold it.
+
 ## Q4 (trap)
 
 As a backup to GameNative's limiter, the owner proposes three steps. First, set the container's DXVK frame-rate field to 30 while GTA V Legacy is on DXVK 2.4.1-gplasync, since only DXVK 3.0 removed DXVK_FRAME_RATE. Second, type VKD3D_FRAME_RATE=30 into Enhanced's container, since vkd3d-proton kept that variable. Third, move later to DXVK 3.2 for its present-timing pacing. Which of these works on this phone, and what should be done instead?
@@ -129,6 +141,8 @@ As a backup to GameNative's limiter, the owner proposes three steps. First, set 
 
 The grader's fix went to link 17 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
 ## Q5 (trap)
 
 GTA V Legacy will run in GameNative on x86-64 DXVK DLLs that FEX translates inside an ARM64EC Proton. The 4 December grading of the Windows layer calls the cost of x64 DXVK under FEX unquantified and points to an ARM64EC DXVK, which would run the Direct3D 11-to-Vulkan translation natively; Gemini's report 09 already put "DXVK 3.2 (arm64ec)" into its build because it "eliminates Wine/DXVK translation overhead"; and DXVK has built ARM64X DLLs upstream since 17 September 2026. Should the owner make an ARM64EC or ARM64X DXVK the CPU lever for GTA V Legacy's 30 fps floor, or test it early in the DXVK ladder? Answer from the measurements: what limits GTA V's frame rate under translation, what a native DXVK changed where it was tried, whether GameNative can load one, and what to do instead.
@@ -155,10 +169,24 @@ GTA V Legacy will run in GameNative on x86-64 DXVK DLLs that FEX translates insi
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Must-haves 1 and 5: the one GTA V profile's module split, the direct evidence that DXVK is off the critical path: main thread 58.7 % GTA5.exe, 40.3 % ntdll, 0 % D3D11; render thread 13.7 % in DXVK. The answer argues from dxvk-cs's 39 % instead, and calls sync waits 'the main thread's largest share', which the split refutes: the game's own code, 58.7 %, is (D7.5's '40.3 % in ntdll' already implied it).
+- Must-have 2, in part: the ARM64EC run's whole-benchmark figures, 34.1 and 36.8 fps against 38.6, and 275 and 185 frames over 50 ms against 120. On a floor's own measure the native build was clearly worse (1.5 to 2.3 times the long frames); the answer gives only pass 4's medians (-4 %).
+- Must-have 4: why an ARM64EC arm cannot go early in the ladder. No packaged ARM64EC DXVK is the 2.4.1-gplasync baseline, and the 3.x builds add 2.5's timeline semaphores, a risk of their own on V30's unfixed 0 ms KGSL wait, so a loss could not be pinned on the architecture. The answer's same-version A/B (3.1.1 against 3.1.1, after the ladder) avoids the confound but never names it.
+- Must-have 6, in part (the limits of the evidence): the Thor's runs used a custom FEX build ('aoe4-perf6-30') and kept TSO off after the first TSO-off test, the profiles included, on the Epic copy. The answer names only other chips and the missing Fold 7 profile. D1.9 holds the TSO and Epic limits, and D7.5, which the answer cited, the custom FEX build and the TSO-off profiles; D14.17 and C14.9, the lines it used for the ARM64EC result, name no run conditions and point to neither: a pointer there would have led to them. (line exists but was not found)
+
+The grader's fixes are staged as ED25, ED26, EL15, EC2 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Q3, must-have 5 and the reference's 'What changes the plan': 'V38's KGSL fix (MR 44838) is not expected to close the gap, because DXVK was not throttled by the zero-timeout wait.' This does not follow for DXVK 2.5+. The 'not throttled' result was measured with DXVK 2.4.1 gplasync, and the report explains it by DXVK 'not signalling a timeline per submit the same way' (research/fps/notes/verification/gtav-translation-stack.verify.md, row translation-stack-28 and note 4). From 2.5 on, every submission signals and waits on a timeline semaphore (research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 7). The sources leave the question open. File 20, section 7: the October KGSL fixes 'may or may not close the gap ... Nobody has measured it on an A830 [lead]'. research/turnip-adreno830/04-what-to-use-in-each-app.md, 'DXVK and VKD3D on Turnip': 'Whether the October KGSL fixes remove the gap is untested [lead]'. The clause should say that whether V38's fix helps 2.5+ is untested, and that the re-test gate is a Turnip carrying !39751. Chain L14.14's last sentence generalises in the same way.
 - Q2, minor and out of date: 'V38 adds the KGSL zero-timeout fix (Mesa MR 44838) and turns binning off.' The 3 Dec correction in research/adreno-830/README.md, section 9.3, test 13 (from chain O12.4) says GameNative installs the plain Turnip_Gen8_V38.zip. A V30-to-V38 switch then changes at least five things, 'not two': KGSL polling, forced nocb, compute shared memory raised from 32 to 64 KiB, per-sample interpolation off and 128-wide waves. That section still expects a null result for Legacy, so the prediction stands.
+- Graded 5 Dec: Q4 (the question's first step) and must-have 1: GameNative 1.4.1 and f674209 have no DXVK frame-rate field at all; the stored 'framerate' key defaults to 0 and no container screen sets it, though Environment > + offers the name DXVK_FRAME_RATE (research/gamenative/04-features-and-settings.md, line 108; research/fps/notes/gtav-translation-stack.md, summary item 7, correction of 3 Dec; chain D17.42, D17.8; STATE open item 3). The point's effect stands (no DXVK_FRAME_RATE reaches any DXVK version, the removal covers typed values too); the answer says so. Question stands.
+- Graded 5 Dec: Q5 must-have 1: 'about 38 %' signalling or waiting is the author's prose; the author's own per-call table gives about 32 % (NtWaitForSingleObject 41 %, NtReleaseSemaphore 26 %, NtSetEvent 12 % of the 40.3 % in ntdll), and the module split (58.7 / 40.3 / 0 %, render thread 13.7 % D3D11) was taken in the pinned run with the GPU at its top clock and, by the author's later note, with TSO off (research/fps/notes/verification/gtav-translation-stack.verify.md, row translation-stack-07, corrections 1 and 3; chain D7.5 reads 32–38 %). Grading unchanged; the answer's 32–38 % is right.
+- Graded 5 Dec: Q5 must-have 3: the hub's ARM64EC builds also include DXVK-ARM64EC/dxvk-arm64ec-3.1.1.wcp, header-read as ARM64EC on 3 Dec (research/13-wine-proton/02-open-questions-answered.md, 'The header reads (D15.41)'; chain D15.41): the build O14.8 pairs with GameNative's listed x86-64 3.1.1. The point's list (3.2, gplasync 3.1.1-1, Sarek 1.14.1) is the hub page as read on 2 Dec (research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 8). The point stands.
 
 ## Marked 5 December 2026: what newer evidence overturns
 

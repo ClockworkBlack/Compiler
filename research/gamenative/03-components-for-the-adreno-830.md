@@ -100,7 +100,7 @@ The repository's decision for GTA V stands: leave TSO and Multiblock on ([STATE.
 
 | In the list | Note |
 |---|---|
-| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources working **[F7]**. *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* VKD3D 3.1 is the set-up as recorded; the probe's file does not record the VKD3D version |
+| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources created **[F7]**; it maps no tile, so binding is untested (*corrected 5 Dec 2026, chain-inbox GD7, GL5: it said tiled resources working*). *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* VKD3D 3.1 is the set-up as recorded; the probe's file does not record the VKD3D version |
 | 3.0.1-0, 3.0.1-4559a01d (nightly), 3.0b, 2.13, 2.12, 2.6 | Older |
 | 2.14.1 | The default; bundled, not in the download list |
 

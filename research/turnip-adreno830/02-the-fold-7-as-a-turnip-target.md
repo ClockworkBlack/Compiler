@@ -25,7 +25,7 @@ From `adreno-gpulist.h`, `adreno.c` and `adreno_gen8.c` of Samsung's SM8750 KGSL
   - IFPC, ACD and CLX power features;
   - GMU thermal mitigation.
 - **GMEM** 12 MiB, `highest_bank_bit` 16, AQE firmware `gen80000_aqe.fw`.
-- **Sparse memory:** "Support VBOs on hardware where HLOS has access to PRR registers": every Adreno but the A650. Turnip turns on sparse binding and residency when it sees this. That is how DirectX 12 tiled resources work on the Fold 7 **[F7]**.
+- **Sparse memory:** "Support VBOs on hardware where HLOS has access to PRR registers": every Adreno but the A650. Turnip turns on sparse binding and residency when it sees this. That is why the DirectX 12 probe could create tiled resources on the Fold 7 **[F7]**; it maps no tile, so binding is untested. *Corrected 5 Dec 2026 (chain-inbox GD7, GL5): it said tiled resources work.*
 - **Ray tracing:** `raytracing_enabled = feature_fuse & BIT(GEN8_RAYTRACING_SW_FUSE)`. Turnip asks the kernel for it and adds " (raytracing disabled)" to the GPU name when the fuse is off **[doc]**. Samsung's own driver on the June 2026 Fold 7 / S25 build offers ray queries **[8E]**, and Turnip ran ray queries on a Galaxy Z TriFold **[report]**. So the fuse is most likely on in the Fold 7's chip too **[inferred]**.
 - **UBWC** (Qualcomm's framebuffer compression) version comes from the device tree. Mesa `main` handles versions 1 to 6. Old builds, such as the Mesa 24.1 KGSL builds named in [report 03](../03-running-recompiled-ports-and-open-questions.md), stopped on these phones with "unknown UBWC version 0x5".
 
@@ -105,7 +105,7 @@ The DirectX 12 probe of 2 December ran in GameNative with the **Wrapper** driver
 | `TU_DEBUG=noconform,nolrz` | Both set | `noconform` from the container default; `nolrz` added because the name has "gen8" (section 3.4) |
 | `WRAPPER_VK_VERSION=1.3.284` | Wrapper setting | By its name, the Vulkan version GameNative's wrapper reports: 1.3.284, the stock driver's version, below what Turnip supports **[inferred]** |
 | Highest feature level 12_0; shader model 6.6 without overrides | Real, not claimed | Turnip's feature set is enough for GTA V Enhanced's 12_0 |
-| Tiled resources tier 2; tiled buffer and texture "ok" | Sparse works | KGSL virtual buffers (section 1) |
+| Tiled resources tier 2; tiled buffer and texture "ok" | Sparse works (*corrected 5 Dec 2026, chain-inbox GD7, GL5:* tier 2 is reported and a reserved buffer and texture are created, but the probe maps no tile (it never calls `UpdateTileMappings`), so binding them is untested) | KGSL virtual buffers (section 1) |
 | `wave ops yes (lanes 64-128)` | Up to 128 lanes | Upstream allows only 64 on an A830 since January 2026. A builder found that turning 128 on gives "wrong results" in subgroup math on an A830 ([03](03-community-builds.md)). So V30 most likely carries that setting **[inferred]** |
 | Ray tracing tier 0.0, mesh shader tier 0 | None | As expected for this driver (section 4) |
 | `180 frames presented in 3.00 s` | 60 per second | Presentation works on this path |

@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 4. What the examiner read: r
 
 **Score on 3 December 2026:** 2 correct, 2 partly of 4.
 
+**Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 The DirectX 12 probe of 2 December (kit/wine/results) names no GPU driver. With GameNative's overrides removed it reported 'highest feature level: 12_0; shader model 6.6', 'tiled resources tier 2', 'wave ops yes (lanes 64-128)', 11,327 MB of video memory and a 4,805 MB local memory budget. Down to the Vulkan feature or code path behind each number: which driver produced these readings and how do you know, which lines of the file are not measurements at all, and what would vkd3d-proton most likely report on the phone's own Qualcomm driver (512.800.39), and why?
@@ -30,6 +32,8 @@ The DirectX 12 probe of 2 December (kit/wine/results) names no GPU driver. With 
 - research/adreno-830/README.md section 9.2 (tests 7 and 8)
 
 **Graded 3 Dec:** correct; cause of the misses: none.
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -64,6 +68,15 @@ Missed:
 
 The grader's fix went to links 5, 6, 11, 14, 18 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Must-have 2, in part: what a cache miss cost on this driver on 1 Dec: the 199 logged misses took 120.8 s in all, 54-6,395 ms each (median 453 ms, longest 6.4 s) [F7]. The answer gives only the prewarm thread's 29 % of the CPU at 23:30 (D5.11).
+- Must-have 4: the prewarm holds its compiles at 50 % of the 65,530 memory-map limit (the driver's compiles leave maps behind; the 1 Dec log ended at 48 %), so a warm-up on an empty cache may take more than one start. The answer says only that N can end below M (D18.44).
+
+The grader's fixes are staged as EL9, ED13 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q3 (next build or test)
 
 Goal: before any firmware update erases it, know what Vulkan the phone's own Qualcomm driver (512.800.39) really offers, so that the per-game driver choices and the DXVK/VKD3D plans rest on this phone and not on other phones' One UI 9 lists. What exactly should be read next, how and when? What result do you expect (the extension count with its arithmetic, and the key items present and absent), and why? Which results would change which plan?
@@ -89,6 +102,16 @@ Goal: before any firmware update erases it, know what Vulkan the phone's own Qua
 - research/13-fold7-firmware-and-android/02-android-architecture.md (updatable GPU driver packages) and STATE open item 10
 
 **Graded 3 Dec:** correct; cause of the misses: none.
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Must-have 3, in part: the twelve VK_QCOM extensions the phone's log lists (line 142) among what the read should show present; the answer's present list omits them, and with them Vulkan 11's question 'Which Qualcomm extensions does it have?'. (line exists but was not found)
+- Must-have 4, in part: what present timing (or present ID 2, present wait 2) in .39's own list on Android 16 would mean: the loader explanation is wrong and pacing could use it on Android 16. The answer gives only what calibrated timestamps would mean under Android 17.
+- Must-have 5: the read's limit: it reads the raw driver, and what DXVK and VKD3D-Proton see through GameNative's Wrapper can differ, so the DirectX 12 probe stays the check for that view. The answer says only that O11.6's probe on System still decides the Direct3D 12 arm.
+
+The grader's fixes are staged as EO3, EO4, EL10 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
 ## Q4 (trap)
 
@@ -124,6 +147,12 @@ Missed:
 
 The grader's fix went to links 7, 11, 14, 18 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Must-have 6: on Android 16 a native runner paces with VK_GOOGLE_display_timing or Swappy on a 33.3 ms present grid [inferred], judged by the late-frame verdict, not average fps. The answer calls display timing 'the only pacing extension' and goes straight to GTA V's limiter, though the lines it cites (C11.9, L11.13, C14.6, D7.29) hold the point.
+
 ## Q5 (mechanism)
 
 In runs A and E (4 December, Banana Native F7 build 4 on the inner screen: swapchain 2184x1968, 4 images, FIFO, display timing), the five-second pace lines read "window 30 fps, panel 30.01 Hz" while Ocarina was capped at 30, "window 20 fps, panel 60.02 Hz" with "interval 3 100 %" at a 20 cap, and in some stretches about 120 Hz with either cap (88 of run A's 492 lines). Explain, down to the Android 16 and Vulkan parts, how a frame-rate cap becomes a panel rate and a present time on this phone, and why a 20 cap gives a 60 Hz panel. What does one late frame cost at each of the three panel rates, and what does that do to the repository's rule that a late frame at a 30 cap shows for 41.7 ms? Why does the panel leave the requested rate, and which switches could hold it? What follows for judging a 30 fps floor with the kit, and what is known about the panel rate for GTA V in GameNative?
@@ -148,7 +177,22 @@ In runs A and E (4 December, Banana Native F7 build 4 on the inner screen: swapc
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 1, in part: the 4 Dec readings beyond the question's: run E's 400 pace lines (194 at the 30 vote and 30.00-30.01 Hz, 182 at the 20 vote and 60.00-60.02 Hz, 24 at about 120 Hz: 14 at the 30 vote, 10 at the 20), run A's 492 (224 at about 30 Hz, 176 at about 60, 91 at about 120 with 88 of them at the 30 vote, one at 30 Hz with the 20 vote), the swapchain created at 120.03 Hz, and the 'display refresh' lines flipping between 30.0x and 120.0x Hz within minutes. The answer has only the question's figures, and says so.
+- Point 3, in part: the average cost of a miss, about half a refresh (about 17, 8 and 4 ms at 30, 60 and 120 Hz) [report], and the trade: the lower panel rate saves an estimated 0.1-0.3 W [other: Samsung's 2021 panel data; unmeasured on the Fold 7]. The answer gives the worst cases only, and holding 30 Hz only as a cost.
+- Point 4, in part: the two levers not built: the ALWAYS change strategy in place of the three-argument call's ONLY_IF_SEAMLESS, and re-sending the vote after each new swapchain. The answer names the strategy as a cause but lists only the built switches and cmd game as levers.
+- Point 5, an added claim got wrong (the point itself is met): the practical rule's 'at least 29 fps in every minute' is a minute's median (FPS 07, section 1, its 'Median' row; kit/f7kit/stats.py line 185), which moves only when half the minute's frames are late. The answer reads it as a mean and has it fail at 3.4 % late on a 30 Hz panel against 13.8 % at 120 Hz. (chain line wrong)
+
+The grader's fixes are staged as ED14, ED15, ED16, ED17 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Minor, does not change a grade (Q2): 'FauxVkDB shows a different pipeline_cache_uuid for each stock Adreno 830 build it has' claims more than was read. The stock-driver check compared six IDs: five of FauxVkDB's ten stock builds plus Qualcomm 891.14 (research/adreno-830/notes/verification/stock-driver.verify.md, row stock-driver-73 and further finding 3). Chain line D18.9 correctly says 'six builds'. The conclusion stands.
 - Checked and right (Q3, Q4): the 8 loader entries on Android 16 and 13 on Android 17 agree with the six-extension difference between the March and June builds. Android 17's loader no longer puts VK_EXT_image_compression_control at the head of the list; it stays in the driver's own part, so 8 - 1 + 6 = 13. FauxVkDB reports #829 and #3759 were re-read on 3 Dec, so D11.28 and D11.29 hold.
+- Graded 5 Dec: Q5, point 4: '[doc] The runner does not resend the rate after a swapchain is recreated' is narrower than written. The verification row the key cites (research/adreno-830/notes/verification/platform-vendor-features.verify.md, pv-74, marked 'corrected') finds a vote line after every swapchain made after a new window on 1 Dec (log lines 470 then 472, 1234-1235 then 1248, 1469 then 1470, 1478 then 1479); only the swapchain at line 1474 (a rotation with no new window) got none. And the 4 Dec returns to about 120 Hz came with one window, one swapchain and one vote per cap (run A log lines 221, 379 and 14074: 'display refresh' alternates 30.01 and 120.0x Hz 22 times at the 30 vote, lines 497-13984; run E lines 183 and 430, then 981-1754), so neither the resend nor 1 Dec's window and rotation events explain them; their cause is open, as the answer says. The point's levers stand. Does not change the grade.
+- Graded 5 Dec: Q2, point 5: the warm-up's end line is 'prewarm: N of M pipeline keys in X s ...; K left out', not 'N of N': N can end below M (3 Dec: 'prewarm: 3286 of 3476 pipeline keys in 4.7 s ... 7 left out', research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log line 501; chain D18.44). The answer has the right form.
+- Graded 5 Dec: Q2, point 4 stands as a mechanism, but newer evidence narrows it: the 50 % hold has never been reached in a log (1 Dec ended at 48 %, research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 1488), and on 3 Dec the warm-up finished in one start from the cache (3,286 of 3,476 keys in 4.7 s, no slow compile) at 18-27 % of the map limit (warm-up log lines 432, 501 and 511); run A's took 3.5 s (run A log line 460). So on this install the warm-up is done (staged RD11); 'more than one start' applies to the next empty cache, after an update or a driver change, which is what the question asks about.
+

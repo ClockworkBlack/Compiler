@@ -28,11 +28,15 @@ LINK_NAMED = re.compile(r"\blink (\d{1,2})\b")
 MD_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 # Personal details the repository must never hold (CLAUDE.md): a check, not proof they are absent.
 PRIVATE = {
-    "time zone": re.compile(r"\b(EST|EDT|CST|CDT|MST|MDT|PST|PDT|GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s"),
+    # a named zone, a signed GMT or UTC hour, or an ISO offset after a clock time with seconds (not +00:00, UTC)
+    "time zone": re.compile(r"\b(EST|EDT|CST|CDT|MST|MDT|PST|PDT|GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s"
+                            r"|(?<!\d)\d\d:\d\d:\d\d(\.\d+)?[+-](?!00:00)\d\d:\d\d\b"),
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
-    "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
+    # a domain ending in letters, so a driver string such as V@0800.72 is not one
+    "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z][\w.]*"),
     "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/|/storage/emulated/\d/(?!Download/F7))"),
-    "device serial": re.compile(r"\b(R[A-Z0-9]{10}|serialno[=:]\s*\w+)\b", re.I),
+    # a Samsung serial is upper case (R5CX...), so code words such as runCatching or refreshRate are not one
+    "device serial": re.compile(r"\b(R[0-9A-Z]{10}|(?i:serialno)[=:]\s*\w+)\b"),
 }
 
 

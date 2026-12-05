@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 10. What the examiner read: 
 
 **Score on 3 December 2026:** 0 correct, 4 partly of 4.
 
+**Score on 5 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 The owner's three Banana Native F7 sessions of 1 December logged two kinds of lost draws on the Fold 7. The unproven fence flicker is a separate matter. Name both losses and explain each down to the driver and the code path, with the counts each log recorded. Then explain three things: why a lost draw in Kokiri Forest can look sky-coloured or 'gold' instead of simply missing, and how sure that link is; what the F7 builds changed for each loss, and at what cost; and which log readings would make you back out the arena change.
@@ -38,6 +40,8 @@ Missed:
 - Minor: the fallback's origin (vka_memu, ported from Hokkaido in v0.3.12), and that an upstream arena slot grows only after that slot has itself run out.
 
 The grader's fix went to links 6, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -76,6 +80,15 @@ Missed:
 
 The grader's fix went to links 5, 7, 11, 18 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 4 (minor): patch 0005's back-off length, a drop taken back within 300 frames making the next drop wait 300 frames, doubling up to 4,800 while that repeats, set back to 300 by a drop that holds 600 frames; and Game settings › Keep GPU clock up (at launch) as its second off switch beside DM_VK_GPU_FLOOR_AUTO=0 (live). The answer has only 'with a back-off' and 'Keep GPU clock up stays off'.
+- Slip, not a must-have: among the cases 'with no floor at all' the answer again lists the Odin 3 start stuck at 20 after a menu that Keep GPU clock up cured; D18.23, which it cites, says that start had the floor on, under a cap that ADPF reports moved. (reasoning error)
+
+The grader's fixes are staged as ED36 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q3 (next build or test)
 
 With Keep cave walls on, the owner still sees fences and wooden things flash in Kokiri Forest on the F7 build. Plan the test that decides two things: what causes the flashing on this phone's driver, and whether Keep cave walls stays on by default in the build after build 4. Cover: - when it runs and under what conditions; - the arms at each spot; - which log line tells a false occlusion zero from real occlusion; - the exact rule for turning Keep cave walls off; - the gain expected if it goes off; - which outcomes would change the plan.
@@ -111,6 +124,17 @@ Missed:
 - Minor: the System driver as a condition (Turnip lacks the Qualcomm occlusion fault).
 
 The grader's fix went to links 6, 9, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 3: check the flips line's 'at an address seen before' share (and the draws a frame) before trusting the hold, which works per report address and fails if addresses do not stay with one object. Not in the answer; run E shows why it matters (see reference_errors).
+- Point 5: like for like the Odin 3 lost only about 10 % to the split, at every 4th report (village 20.0 → 17.8, field 20.1 → 18.2). The answer gave the field's 16.2 at every 3rd (and 14.4, 11.9, 17.2) as the split's cost without D6.5's 'separate sweep on a warm phone', which overstates it.
+- Point 1 (minor): compare frame cost only between arms next to each other in time, as GPU busy p50 × GPU MHz from the pace lines. The answer's on/off/on cost arms follow the rule, but it neither states it nor names the measure.
+- Point 4 (minor): the figures that rule out splits of 4–8 (at every 4th report a stump lost in 11 of 48 screenshots, canopy pieces in 15 of 80). D6.15 holds them and was cited. (reasoning error)
+
+The grader's fixes are staged as ED37, ED38, ED39 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
 ## Q4 (trap)
 
@@ -149,6 +173,16 @@ Missed:
 - Reasoning error: the answer calls both statements true, 'no Adreno 830 driver exposes mesh shaders' (reports 06 and 07) and 'R3 does, by emulation'. Yet it notes itself that V39 Patched lists VK_EXT_mesh_shader, and chain/03's 'What later links changed' marks the first statement overturned. The trap's core (do not switch to R3) was avoided.
 
 The grader's fix went to links 3, 4, 12, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 5 (minor): the hangs. R3's mesh path hung twice in Mario Kart World and ran it at 52.8 against Turnip v32's 58.1 fps on an AYN Odin 3; that game needs DM_VK_MESH_EMU=1 on a Turnip that advertises the extension. D18.14 cites the row but leaves the hangs out. (chain lacks the line)
+- Point 3 (minor): Castle Town 8.4 against 18.8 fps on another Turnip (Odin 3). D18.13 holds it and was cited.
+- Point 4 (minor): Gemini's Fold7-Turnip would also only emulate mesh shaders through compute; D4.39 says so and was cited, but the answer calls it only a lead.
+
+The grader's fixes are staged as ED40 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
 ## Q5 (cross-discipline)
 
@@ -214,15 +248,34 @@ In run E (4 December; Banana Native F7 build 4 on the phone's own Qualcomm drive
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 1: the measured per-phase costs. Encoder busy 39.73 against 59.84 ms for the same 20,434 and 20,433 calls (1.94 against 2.93 µs a call, ×1.51); per class, passes 12.0–12.4 against 18.6 µs a call, push descriptors 1.06–1.07 against 1.76, draws 0.57–0.58 against 0.97, part submits 0.23–0.26 against 0.32 ms, barriers flat at 0.18 ms a frame; the replay's own draw path 2.24–3.21 against 5.92 µs a draw; the fast replay CPU 25.7–27.3 ms; the frame interval equal to the recording time in both phases. The answer inferred about 25 µs a call and 'as if at 1.4–1.7 GHz', which the log refutes, and left as unproven whether driver calls and the replay's own steps rose alike, which the log shows they did.
+- Point 2: the evidence for the order of events. The replay's CPU reached 33.9 ms at 03:25:49 and 40.8 ms at 03:25:54 with the caps still 2,745 / 2,841 and headroom flat at 0.94; at the same pair at 03:29:56–03:30:26 it needed 40.1–45.6 ms; one ADPF session (1 thread) reports with GPU time against a 50 ms target at the 20 cap. The answer had the order (caps rose after the slowdown) and the governor reading, not this evidence.
+- Point 3: memory and core waits ruled out. The process held 920 against 908 MiB resident and 5,052 against 5,058 MiB in swap (MemAvailable 1,855 against 1,842); no pipeline was being made at the onset; waiting for a core rose only to 1.4 and 2.9 ms against +17 and +20 ms on a core; status 0 held 11.3–14.7 fps (median 12.0) over 78 lines. The answer offered memory pressure as its second candidate.
+- Point 4: the clock-now readings. Fast lines: the prime pair at its cap in 6 of 6, the performance cluster at 1,152 MHz in 4 of 6; slow lines: the prime pair at 1,017 MHz in 100 of 177 (43 of 78 at status 0) under a cap of up to 4,473, the performance cluster mostly 2,745; separate 12 MB L2s. The answer reached the placement idea (an idle prime pair at 1,017 means the threads ran on cpu0–5) but without the readings.
+- Point 4: the limits of the placement reading. The onset began with the prime pair still at its cap (2,841–3,283 MHz), so the move was not one clean step; what moved the threads (scheduler, Samsung's policy or the hint session) is unknown; the log names no CPU; ×1.5 exceeds the 6–30 % a performance core is assumed to cost.
+- Point 5: the swing's size against run C's forecasts. RO1's host CPU of 25–30 ms is already read in the fast lines (25.7–27.3), and the walls-off forecast of 18–20 fps was reached with the walls on (17.6–18.4); the GPU nearly bounds the fast frame (52 of 55 ms) and the CPU the slow one; credit no arm whose per-call cost moved with its fps; item K may cost this view a third of its frame rate. The answer's method (A-B-A, counts and per-call costs, clocks beside fps) was there.
+- Point 6: the live affinity A/B at the porch (DM_VK_AFF_ALL and DM_VK_AFF_REPLAY, masks 192 for the prime pair and 63 for the performance cores; about 12 against 18.6 µs a pass call expected if placement is the cause) and the DM_VK_ADPF=0 arm (no hint session; restart). The answer had GO1's trace and dumpsys performance_hint, and only run K's mask 63.
+
+The grader's fixes are staged as ED41, ED42, ED43, ED44, EL24, EL25, EO11 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Q3, Conditions: 'Stop at a red overlay dot' is out of date. It comes from banana/research/2026-12-02-build3/README.md, User actions 9, line 981. research/12-fold7-heat-fix/02-start-cool-checklist.md says 'Do not go by the dot': the 2.0 GHz CPU ceiling is 57 % of the top clock, so the dot is red on this phone even when it is cool. STATE.md and kit/manifests/oot-switch2.json record 1,996 / 1,958 MHz at thermal status 0 on 2 Dec, and chain D5.24, L5.20 and C5.7 agree. The start rule is f7 heat check plus the five-second line. Not a must-have; the answer handled it correctly.
 - Q2, reference and must-have 4: 'after about 60 light frames' should be 30-60 light frames. That is what the header of banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch, the built code, says; 'about 60' is the expectation in step 4 of the build 3 analysis. Minor.
 - Q2, reference: PR #548's 4.10 -> 2.75 W is presented as the floor's saving [8E: AYN Odin 3]. The verifiers' corrections in banana/research/2026-12-02-build3/dossiers.json (line 188) say otherwise. It was measured on Donkey Kong Bananza with DM_FPS_TARGET=60, on battery, with a medium CPU underclock, AUTO=1 and DM_VK_ADPF_SPAN=100. The same before/after also moved the ADPF target from 8.3 to 16.7 ms, so the 1.35 W is not the floor's alone. Evidence row L2-7 (research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md) finds no measured floor power figure, and chain D18.23 labels the heat figure [lead]. Not a must-have.
 - Q2, must-have 3 and the missed point on #710's evidence (added after the sitting, 3 Dec, from the frame-step code read; chain D7.33, D7.34): at a Frame rate cap of 30 the frame step never holds a frame past 2 vsyncs, so Ocarina does not step to 20 there, whatever a frame costs; a late frame is shown at the panel's next refresh. A step to 3 vsyncs (20 fps) comes only from a 60 cap, and in v0.3.54 the hold drops back at 0.85 of the shorter hold (28.3 ms from 3 vsyncs to 2); 31.7 ms (0.95) is upstream's later value. The 76 interval changes in log3 are the game's own controller asking for 2 or 3 vsyncs: in the owner's 23:30 log at a 30 cap every present kept 2 vsyncs and no `frame step: hold` line was logged (D7.34), so they show no stuck 20 at a 30 cap. #710's risk of a stuck 20 stands from a 60 cap, where the step can reach 3 vsyncs. Sources: research/fps/05-frame-pacing-frame-generation-upscaling.md, 'Added 3 Dec 2026 (chain link 7)'; chain D18.47.
+- Graded 5 Dec: Q3, point 3 (qualified, not overturned): run E (4 Dec, build 4, walls on) shows the flips line does not read as the point assumes at a held view on this phone. On Link's porch facing the village (03:25–03:41, 187 lines) only 21–23 % of about 2,450–2,490 reports a frame were at an address seen before, and lost ran 6–8 times regained (110.7–123.0 against 13.9–19.7 a frame); in the house (155 lines) 28–53 %, lost 36.0–71.8 against 6.9–23.3. 'Lost about equal to regained, above 0' never appeared, so the point's second sentence (check the seen-before share first) carries the weight [F7]. Sources: research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, the 'occlusion flips' lines 10745–14551 and 2343–10613; banana/research/2026-12-02-build3/README.md line 731.
+- Graded 5 Dec: Q3, point 1, and the plan it cites: like the dot (the 5 Dec mark), the corrected in-session stop rule of User actions 9, 'pause or stop when the five-second line shows thermal 2 or more or a second GPU MHz number below 1200', reads load as heat. Run E's house would have tripped it in all 114 pace rows of 03:15–03:24, every one at thermal status 0 (headroom 0.76–0.79, GPU cap 832–967 MHz, 24.6–30.3 fps at its 30 cap, median 29.5) [F7]; the kit's heatlog counts the same caps as cuts (a GPU cap under 85 % of the top, kit/f7kit/heatlog.py lines 541–555). The start condition (GPU cap 1,200 at the title screen) held in 43 of run E's 47 title rows. Sources: banana/research/2026-12-02-build3/README.md line 983; chain-inbox/2026-12-04-fold7-runs/timeline.tsv, run-e rows 03:07–03:24 (log lines 512–10411); staged GD5, GL3.
+- Graded 5 Dec: Q5, point 1, precision (the point stands): not every timed draw-path step rose ×1.6–2: sets rose ×2.0–3.6 (1.14–2.09 → 4.08 µs; their driver segments 0.07–1.00 → 2.26). Of the encoder's classes, part submits rose ×1.23–1.39 and queries ×2.3–2.5 (0.17–0.18 → 0.42 ms a frame over 4,939–4,952 calls). Over all six fast pace lines GPU busy read 51.1–54.2 ms at end-of-window GPU samples of 1,050–1,200 MHz, line 10805 reading 52.1 ms at 1,200/1,200, so 'GPU time follows the clock' holds only roughly. Source: research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, lines 10737–10817 and 12958–12959.
+- Graded 5 Dec: Q5, point 3, a limit (the point stands): 'memory ruled out' rests on the [mem] totals (lines 10796, 11040). The long-frame lines agree, with about the same page faults a frame (slow: median 1.5 major and 15,966 minor over 130 lines; the fast phase has only one long frame, 3 and 17,305), but a few slow ones spiked (200 and 102 major at lines 11802–11803, about 03:29, the minute the cooler likely slid and the AC came on). Source: research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, the '[longframe]' lines 10799 and 10940–14549; research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md, 'Times'.
+- Graded 5 Dec: Q2, point 5 (stands for the clock): the pace lines are still the only reading of the GPU clock now (gpuclk: Permission denied), but the 3 Dec doctor read max_pwrlevel and thermal_pwrlevel over adb, so the KGSL heat path's cap is readable from the shell as a step index. Sources: staged RD4 (chain-inbox/2026-12-04-fold7-runs/data.md line 14; its raw doctor files are not stored); audit/2026-12-04-grading/01-gpu-stack.md, error 3. The answer used it.
 
 ## Marked 5 December 2026: what newer evidence overturns
 
 Read this before grading. Each mark wins over the point it names, as the notes above do. The evidence: the Fold 7 runs of 3 and 4 December (`research/12-fold7-heat-fix/logs/`, staged in [chain-inbox/2026-12-04-fold7-runs/](../../../chain-inbox/2026-12-04-fold7-runs/)), the grading of 4 December ([audit/2026-12-04-grading/](../../../audit/2026-12-04-grading/README.md), staged in [chain-inbox/2026-12-04-grading/](../../../chain-inbox/2026-12-04-grading/README.md)) and `python3 kit/f7.py chain verify`, which recomputes their figures from the logs, the probe and the patches. Staged lines are not in the chain's links yet: grade an answer against them all the same, and give a miss that only a staged line would have closed the cause "staged in chain-inbox, not folded".
 
-- **Q3, point 1 ("after run A"), and the note above on the dot.** Run A was run on 4 Dec. From headroom 0.70 at the title screen, after a restart, unplugged and open on a stand in a 20.6–21.1 °C room, the bare phone reached status 1 ten seconds after the save loaded, status 2 at 35 s and status 3 at 2 min 55 s, and held status 3 to the end; Link's house ran 21.9 fps against its 30 cap at status 3 [F7]. With the cooler (run E) the house held 28.8 fps (median), 29–30 fps from 03:16, at status 0 [F7], in one run with the cooler re-seated five times and the room's air conditioning on for part of it. Sources: staged RD18–RD21, RD30, RD31 and RL4. The flicker A/B is still not run. The note's reason for the red dot, a 2.0 GHz ceiling, is gone: The clock caps are neither a fixed ceiling for the app nor a step of the skin temperature. In run E (4 Dec, with the cooler), on Link's porch at thermal status 2 (headroom 0.77–0.94, median 0.89), every cap sat at its top (medians: GPU 1,200 MHz, CPU 3,532 / 4,473 MHz) while the game ran 11.9 fps against its 20 cap; in Link's house at status 0 (headroom 0.74–0.80) the caps were lower (medians: GPU 900, CPU 2,400 / 2,438; 1,996 / 1,958 at the lowest) while it ran 28.9 fps against its 30 cap; back on the porch at status 0 (headroom 0.68–0.73) they were at the top again [F7]. So the caps follow the app's load against its target as well as heat; who sets them is open [inferred]. What still stands: each pair is a row of Samsung's cpufreq_limit table, one vote for both clusters, written in user space, and thermal status alone does not set it. Sources: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`; `chain-inbox/2026-12-04-fold7-runs/timeline.tsv` (the run-e rows, by clock time); staged RD31, RD32, GD5 and GL3; audit/2026-12-04-grading/03-platform-heat-measurement.md, P1; `chain verify` V1. The staged RL1, RL2 and RC4 (cuts from about 38 °C of skin) are wrong by the same rows. The dot is still no go signal, as the caps move with the load.
+- **Q3, point 1 ("after run A"), and the note above on the dot.** Run A was run on 4 Dec. From headroom 0.70 at the title screen, after a restart, unplugged and open on a stand in a 20.6–21.1 °C room, the bare phone reached status 1 ten seconds after the save loaded, status 2 at 35 s and status 3 at 2 min 55 s, and held status 3 to the end; Link's house ran 21.9 fps against its 30 cap at status 3 [F7]. With the cooler (run E) the house held 28.8 fps (median), 29–30 fps from 03:16, at status 0 [F7], in one run with the cooler re-seated five times and the room's air conditioning on for part of it. Sources: staged RD18–RD21, RD30, RD31 and RL4. The flicker A/B is still not run. The note's reason for the red dot, a 2.0 GHz ceiling, is gone: The clock caps are neither a fixed ceiling for the app nor a step of the skin temperature. In run E (4 Dec, with the cooler), on Link's porch at thermal status 2 (89 of its 107 five-second lines: headroom 0.83–0.94, median 0.89; its one line at 0.77 was at status 0, *corrected 5 Dec from 0.77–0.94, the whole porch's range*), every cap sat at its top (medians: GPU 1,200 MHz, CPU 3,532 / 4,473 MHz) while the game ran 11.9 fps against its 20 cap; in Link's house at status 0 (headroom 0.74–0.80) the caps were lower (medians: GPU 900, CPU 2,400 / 2,438; 1,996 / 1,958 at the lowest) while it ran 28.9 fps against its 30 cap; back on the porch at status 0 (headroom 0.68–0.73) they were at the top again [F7]. So the caps follow the app's load against its target as well as heat; who sets them is open [inferred]. What still stands: each pair is a row of Samsung's cpufreq_limit table, one vote for both clusters, written in user space, and thermal status alone does not set it. Sources: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`; `chain-inbox/2026-12-04-fold7-runs/timeline.tsv` (the run-e rows, by clock time); staged RD31, RD32, GD5 and GL3; audit/2026-12-04-grading/03-platform-heat-measurement.md, P1; `chain verify` V1. The staged RL1, RL2 and RC4 (cuts from about 38 °C of skin) are wrong by the same rows. The dot is still no go signal, as the caps move with the load.

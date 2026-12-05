@@ -70,7 +70,7 @@ Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-f
 
 | ID | Data | Label | Source |
 |---|---|---|---|
-| RD38 | 2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s | [F7] | `logs/2026-12-02-162444-…log` line 47 and its digest |
+| RD38 | 2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background after about 85 s, most likely for memory (the log stops after its background line, with no exit line) | [F7]; [inferred] (the cause; corrected 5 Dec) | `logs/2026-12-02-162444-…log` line 47 and its digest |
 | RD39 | Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read | [F7] | owner's `dumpsys package` output (chat, 4 Dec) |
 | RD40 | The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area | [vendor] | the printed manual (owner's photos, 4 Dec) |
 | RD41 | Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick | [F7] | owner's terminal (chat) |

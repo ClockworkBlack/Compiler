@@ -655,6 +655,7 @@ None of these was tested on .39. Whether .39 has them is unknown.
    - **So:** VKD3D-Proton 3.1 would give it no tiled resources and only 11_1 by itself (claims 45–46).
    - **The probe's own numbers agree** (claim 76): its "lanes 64-128" and its unforced tier 2 do not fit the phone's own driver (subgroups "64 (64-64)", "aliased 0").
    - **Suggested wording:** "On Turnip Gen8 V30 (GameNative's Wrapper), tiled resources work and 12_0 is real; the phone's own Qualcomm driver lacks sparse aliasing, so with it VKD3D-Proton stops at 11_1." `ENHANCED.md` line 54's "Tiled resources work on this driver" is right, but only with "this driver" read as Turnip.
+   - *Corrected 5 Dec 2026 (chain-inbox GD7, GL5):* the probe creates a reserved buffer and texture and maps no tile, so for "tiled resources work" here read "tiled resources are created; binding them is untested".
 
 2. **`research/01-windows-pc-games-on-galaxy-z-fold-7.md` line 330.**
    - **It says:** "If you get black screens or corruption, switch to the system (Qualcomm) driver."

@@ -18,6 +18,11 @@ class PrepTest(unittest.TestCase):
         self.assertTrue(prep.PRIVATE["time zone"].search("at 09:00 EST"))
         self.assertTrue(prep.PRIVATE["e-mail address"].search("someone@example.com"))
         self.assertFalse(prep.PRIVATE["time zone"].search("15 steps from 1,200 MHz"))
+        self.assertTrue(prep.PRIVATE["time zone"].search("2026-12-04T03:16:00+14:00"))      # an ISO offset
+        self.assertFalse(prep.PRIVATE["time zone"].search("03:16-03:24, 03:16:00+00:00"))    # a range; UTC
+        self.assertTrue(prep.PRIVATE["device serial"].search("R5CX12ABCDE"))
+        self.assertFalse(prep.PRIVATE["device serial"].search("runCatching, refreshRate, relaunching"))
+        self.assertFalse(prep.PRIVATE["e-mail address"].search("Qualcomm's V@0800.72"))
         self.assertTrue(prep.STAGED_ID.match("PD12") and not prep.STAGED_ID.match("D5.3"))
 
 

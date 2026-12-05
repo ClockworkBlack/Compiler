@@ -1024,6 +1024,979 @@
    "notes": []
   },
   {
+   "id": "ED1",
+   "where": "chain-inbox/2026-12-05-exam/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED2",
+   "where": "chain-inbox/2026-12-05-exam/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED3",
+   "where": "chain-inbox/2026-12-05-exam/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.34: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED4",
+   "where": "chain-inbox/2026-12-05-exam/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED5",
+   "where": "chain-inbox/2026-12-05-exam/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.31: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED6",
+   "where": "chain-inbox/2026-12-05-exam/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED7",
+   "where": "chain-inbox/2026-12-05-exam/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED8",
+   "where": "chain-inbox/2026-12-05-exam/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED9",
+   "where": "chain-inbox/2026-12-05-exam/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D6.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED10",
+   "where": "chain-inbox/2026-12-05-exam/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C12.6, D12.33, D12.41: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED11",
+   "where": "chain-inbox/2026-12-05-exam/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.75: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED12",
+   "where": "chain-inbox/2026-12-05-exam/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.20: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED13",
+   "where": "chain-inbox/2026-12-05-exam/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.44, D5.29, O18.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED14",
+   "where": "chain-inbox/2026-12-05-exam/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O18.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED15",
+   "where": "chain-inbox/2026-12-05-exam/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED16",
+   "where": "chain-inbox/2026-12-05-exam/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED17",
+   "where": "chain-inbox/2026-12-05-exam/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.15: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED18",
+   "where": "chain-inbox/2026-12-05-exam/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D1.10, D1.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED19",
+   "where": "chain-inbox/2026-12-05-exam/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED20",
+   "where": "chain-inbox/2026-12-05-exam/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED21",
+   "where": "chain-inbox/2026-12-05-exam/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.17, D16.7: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED22",
+   "where": "chain-inbox/2026-12-05-exam/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S13.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED23",
+   "where": "chain-inbox/2026-12-05-exam/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.56, D7.7: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED24",
+   "where": "chain-inbox/2026-12-05-exam/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED25",
+   "where": "chain-inbox/2026-12-05-exam/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.5: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED26",
+   "where": "chain-inbox/2026-12-05-exam/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.17: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED27",
+   "where": "chain-inbox/2026-12-05-exam/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED28",
+   "where": "chain-inbox/2026-12-05-exam/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED29",
+   "where": "chain-inbox/2026-12-05-exam/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED30",
+   "where": "chain-inbox/2026-12-05-exam/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED31",
+   "where": "chain-inbox/2026-12-05-exam/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.30, D4.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED32",
+   "where": "chain-inbox/2026-12-05-exam/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED33",
+   "where": "chain-inbox/2026-12-05-exam/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED34",
+   "where": "chain-inbox/2026-12-05-exam/README.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED35",
+   "where": "chain-inbox/2026-12-05-exam/README.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED36",
+   "where": "chain-inbox/2026-12-05-exam/README.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.46: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED37",
+   "where": "chain-inbox/2026-12-05-exam/README.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D6.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED38",
+   "where": "chain-inbox/2026-12-05-exam/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D6.13, D6.5: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED39",
+   "where": "chain-inbox/2026-12-05-exam/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D6.19: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED40",
+   "where": "chain-inbox/2026-12-05-exam/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED41",
+   "where": "chain-inbox/2026-12-05-exam/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED42",
+   "where": "chain-inbox/2026-12-05-exam/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED43",
+   "where": "chain-inbox/2026-12-05-exam/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED44",
+   "where": "chain-inbox/2026-12-05-exam/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.48: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED45",
+   "where": "chain-inbox/2026-12-05-exam/README.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
+   "id": "ED46",
+   "where": "chain-inbox/2026-12-05-exam/README.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.26, M7.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED47",
+   "where": "chain-inbox/2026-12-05-exam/README.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.37, L7.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED48",
+   "where": "chain-inbox/2026-12-05-exam/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.52, D5.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED49",
+   "where": "chain-inbox/2026-12-05-exam/README.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED50",
+   "where": "chain-inbox/2026-12-05-exam/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED51",
+   "where": "chain-inbox/2026-12-05-exam/README.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED52",
+   "where": "chain-inbox/2026-12-05-exam/README.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED53",
+   "where": "chain-inbox/2026-12-05-exam/README.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.34, D5.12: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED54",
+   "where": "chain-inbox/2026-12-05-exam/README.md:64",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time",
+    "touches C6.4, D6.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED55",
+   "where": "chain-inbox/2026-12-05-exam/README.md:65",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.42: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED56",
+   "where": "chain-inbox/2026-12-05-exam/README.md:66",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED57",
+   "where": "chain-inbox/2026-12-05-exam/README.md:67",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.39: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED58",
+   "where": "chain-inbox/2026-12-05-exam/README.md:68",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED59",
+   "where": "chain-inbox/2026-12-05-exam/README.md:69",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D19.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED60",
+   "where": "chain-inbox/2026-12-05-exam/README.md:70",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED61",
+   "where": "chain-inbox/2026-12-05-exam/README.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED62",
+   "where": "chain-inbox/2026-12-05-exam/README.md:72",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED63",
+   "where": "chain-inbox/2026-12-05-exam/README.md:73",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED64",
+   "where": "chain-inbox/2026-12-05-exam/README.md:74",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED65",
+   "where": "chain-inbox/2026-12-05-exam/README.md:75",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C7.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED66",
+   "where": "chain-inbox/2026-12-05-exam/README.md:76",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED67",
+   "where": "chain-inbox/2026-12-05-exam/README.md:77",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.36: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED68",
+   "where": "chain-inbox/2026-12-05-exam/README.md:78",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.32: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED69",
+   "where": "chain-inbox/2026-12-05-exam/README.md:79",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O9.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED70",
+   "where": "chain-inbox/2026-12-05-exam/README.md:80",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ED71",
+   "where": "chain-inbox/2026-12-05-exam/README.md:81",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "ED72",
+   "where": "chain-inbox/2026-12-05-exam/README.md:82",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.13, D5.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "EL1",
+   "where": "chain-inbox/2026-12-05-exam/README.md:88",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL2",
+   "where": "chain-inbox/2026-12-05-exam/README.md:89",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO1",
+   "where": "chain-inbox/2026-12-05-exam/README.md:90",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL3",
+   "where": "chain-inbox/2026-12-05-exam/README.md:91",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL4",
+   "where": "chain-inbox/2026-12-05-exam/README.md:92",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL5",
+   "where": "chain-inbox/2026-12-05-exam/README.md:93",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL6",
+   "where": "chain-inbox/2026-12-05-exam/README.md:94",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL7",
+   "where": "chain-inbox/2026-12-05-exam/README.md:95",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO2",
+   "where": "chain-inbox/2026-12-05-exam/README.md:96",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL8",
+   "where": "chain-inbox/2026-12-05-exam/README.md:97",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EC1",
+   "where": "chain-inbox/2026-12-05-exam/README.md:98",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL9",
+   "where": "chain-inbox/2026-12-05-exam/README.md:99",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO3",
+   "where": "chain-inbox/2026-12-05-exam/README.md:100",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO4",
+   "where": "chain-inbox/2026-12-05-exam/README.md:101",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL10",
+   "where": "chain-inbox/2026-12-05-exam/README.md:102",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO5",
+   "where": "chain-inbox/2026-12-05-exam/README.md:103",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL11",
+   "where": "chain-inbox/2026-12-05-exam/README.md:104",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL12",
+   "where": "chain-inbox/2026-12-05-exam/README.md:105",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL13",
+   "where": "chain-inbox/2026-12-05-exam/README.md:106",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL14",
+   "where": "chain-inbox/2026-12-05-exam/README.md:107",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL15",
+   "where": "chain-inbox/2026-12-05-exam/README.md:108",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EC2",
+   "where": "chain-inbox/2026-12-05-exam/README.md:109",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ES1",
+   "where": "chain-inbox/2026-12-05-exam/README.md:110",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL16",
+   "where": "chain-inbox/2026-12-05-exam/README.md:111",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL17",
+   "where": "chain-inbox/2026-12-05-exam/README.md:112",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL18",
+   "where": "chain-inbox/2026-12-05-exam/README.md:113",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL19",
+   "where": "chain-inbox/2026-12-05-exam/README.md:114",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO6",
+   "where": "chain-inbox/2026-12-05-exam/README.md:115",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO7",
+   "where": "chain-inbox/2026-12-05-exam/README.md:116",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO8",
+   "where": "chain-inbox/2026-12-05-exam/README.md:117",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO9",
+   "where": "chain-inbox/2026-12-05-exam/README.md:118",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL20",
+   "where": "chain-inbox/2026-12-05-exam/README.md:119",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL21",
+   "where": "chain-inbox/2026-12-05-exam/README.md:120",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL22",
+   "where": "chain-inbox/2026-12-05-exam/README.md:121",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO10",
+   "where": "chain-inbox/2026-12-05-exam/README.md:122",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL23",
+   "where": "chain-inbox/2026-12-05-exam/README.md:123",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL24",
+   "where": "chain-inbox/2026-12-05-exam/README.md:124",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL25",
+   "where": "chain-inbox/2026-12-05-exam/README.md:125",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EO11",
+   "where": "chain-inbox/2026-12-05-exam/README.md:126",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL26",
+   "where": "chain-inbox/2026-12-05-exam/README.md:127",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL27",
+   "where": "chain-inbox/2026-12-05-exam/README.md:128",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL28",
+   "where": "chain-inbox/2026-12-05-exam/README.md:129",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EC3",
+   "where": "chain-inbox/2026-12-05-exam/README.md:130",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL29",
+   "where": "chain-inbox/2026-12-05-exam/README.md:131",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EC4",
+   "where": "chain-inbox/2026-12-05-exam/README.md:132",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EB1",
+   "where": "chain-inbox/2026-12-05-exam/README.md:133",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL30",
+   "where": "chain-inbox/2026-12-05-exam/README.md:134",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EC5",
+   "where": "chain-inbox/2026-12-05-exam/README.md:135",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL31",
+   "where": "chain-inbox/2026-12-05-exam/README.md:136",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL32",
+   "where": "chain-inbox/2026-12-05-exam/README.md:137",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL33",
+   "where": "chain-inbox/2026-12-05-exam/README.md:138",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EB2",
+   "where": "chain-inbox/2026-12-05-exam/README.md:139",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
+   "id": "EB3",
+   "where": "chain-inbox/2026-12-05-exam/README.md:140",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "EL34",
+   "where": "chain-inbox/2026-12-05-exam/README.md:141",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1236,7 +2209,7 @@
  ],
  "queue": {
   "research": {
-   "ready": 7,
+   "ready": 8,
    "needs a label": 125,
    "nothing to fold in": 21
   },
@@ -1266,8 +2239,8 @@
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
-   "ready": 2,
-   "needs a label": 128,
+   "ready": 4,
+   "needs a label": 126,
    "nothing to fold in": 16
   },
   "research/13-banana-native": {
@@ -1365,6 +2338,11 @@
    "needs a label": 1,
    "nothing to fold in": 0
   },
+  "chain-inbox/2026-12-05-exam": {
+   "ready": 2,
+   "needs a label": 0,
+   "nothing to fold in": 0
+  },
   "chain-inbox/pool": {
    "ready": 0,
    "needs a label": 0,
@@ -1449,12 +2427,11 @@
     "L5.9",
     "C5.3",
     "D5.18",
-    "STATE: The phone (SEVERE 45.0 °C)"
+    "STATE: The phone (SEVERE 45.0 °C; read on 3 Dec: the heat table)"
    ],
    "against": [
     "D5.38",
-    "O9.1",
-    "STATE: The phone (Not read yet: the full heat table)"
+    "O9.1"
    ],
    "claim": "This phone's skin sensor thresholds: light 40.0, moderate 42.0, severe 45.0, critical 47.0 °C; as headroom, light 0.83, moderate 0.90, severe 1.0. So SEVERE is 45.0 °C as the doctor read, the light and moderate lines sit where L5.6 placed them from the Galaxy S25 Ultra's table, and the table is read: D5.38's 'still unread' and O9.1's thresholds are answered (its rested values are not)",
    "evidence": "research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt, research/12-fold7-heat-fix/logs/2026-12-04-0214-thermalservice-after-run-a.txt, research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt",
@@ -1579,12 +2556,12 @@
    "guards": [
     "GD7",
     "GL5",
-    "GO3"
+    "GO3",
+    "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"
    ],
    "against": [
     "C15.1",
-    "L14.18",
-    "STATE: GTA V Enhanced (its row: 'tiled resources')"
+    "L14.18"
    ],
    "claim": "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
    "evidence": "kit/wine/tools/d3d12probe/f7d3d12probe.c",
@@ -1700,6 +2677,20 @@
    "against": [],
    "claim": "Neither build ref holds a licence, notice or source file beside its APKs",
    "evidence": "git ls-tree of origin's refs/builds/banana-f7 and refs/builds/gamenative-f7",
+   "detail": "needs the network (--refs)"
+  },
+  {
+   "id": "V42",
+   "status": "skip",
+   "kind": "ref",
+   "guards": [
+    "STATE: Banana Native F7 build 4 (the hand-over ref holds build 5)"
+   ],
+   "against": [
+    "C6.4"
+   ],
+   "claim": "refs/builds/banana-f7 holds build 5, the build of 214f813 on session branch ccr-980c8133-wi03e4: it picks upstream PR #710's clock floor (024b2509) and does not apply patch 0005 (the GPU clock floor that follows the frame), so it is not build 4",
+   "evidence": "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt",
    "detail": "needs the network (--refs)"
   }
  ]

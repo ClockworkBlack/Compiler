@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 5. What the examiner read: r
 
 **Score on 3 December 2026:** 1 correct, 3 partly of 4.
 
+**Score on 5 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 On the Fold 7, Rockstar's own launcher running under GameNative's ARM64EC Proton kept stopping at 'Connecting to Rockstar Games Services'. Its log said the service handshake timed out about half a second after connecting, and the service logged 'Last error: 433' and 'Unhandled message' for every message. Explain the failure down to its cause. What was the 433, and why did fixing it not help? What actually stopped the handshake, and why does that happen on an ARM phone and not on a PC? Why did giving every process exact memory ordering not work either? Which F7 Wine patches does the evidence show to be needed? Give the runs and figures that show each step.
@@ -41,6 +43,12 @@ Missed:
 - Minor: its guessed race ('the service saw messages it could not parse') is labelled [inferred], so it is not counted. It still does not fit 7006, where the service accepted and processed the launcher's first three messages (48, 48 and 156 bytes) and wrote no reply; only the 28-byte message about 10 s later was the 'Unhandled message'.
 
 The grader's fix went to links 8, 13 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor: it infers that after the container reset with the Denuvo preset 'every program ran without x86 ordering'. For the service that contradicts its own later, correct point: GameNative's per-program FEX file most likely gave RockstarService.exe Stability's TSO all along (D8.16, L8.9).
 
 ## Q2 (cross-discipline)
 
@@ -81,6 +89,12 @@ Missed:
 
 The grader's fix went to links 2, 8, 9, 13, 15 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor: why V38 is probed at all: it carries Mesa's 8 Oct KGSL zero-timeout fix, which V30 lacks and which matters for DirectX 12. L15.14, which the answer cites only for V38's five changes, says so, as does C15.9.
+
 ## Q3 (next build or test)
 
 Goal: a lean F7 Wine for playing GTA V that keeps Rockstar's launcher working, drops the diagnostic patches and gets back GameNative's semaphore-recycling patch (#142). What exactly should be run and built next, and in what order? What result do you expect at each step, and why? How would you check that the build really contains what it should, and how would you measure whether #142 helps? What result would change the plan?
@@ -119,6 +133,16 @@ Missed:
 - If Enhanced turns out to need #2548, that is a separate Proton 11.0-3 test build (B13.8 says so; the answer named only the case where 11.0-3 becomes the default).
 
 The grader's fix went to links 9, 13 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- What changes the plan if the launcher's window closes on 7014 without the override: keep the container-wide WINEDLLOVERRIDES for launcher-only runs, never for play, or try a DllOverrides key for Launcher.exe under Wine's AppDefaults (0010's row says such a key still wins; GameNative already sets one for SocialClubHelper.exe). The answer says only that the override returns and the game loses DXVK and VKD3D-Proton. S17.18 ('the override must go before Legacy is played') and D8.4 and B8.3 (the AppDefaults entry) hold it; O9.10's branch, which the answer followed, says only 'put the override back'.
+- Enhanced's first start stays on 7014 even after a lean build, because its diagnosis needs the diagnostic patches' logs (0011's dll.load events and DXVK and vkd3d-proton warnings, 0012's message boxes). C15.7 (Enhanced's first start on Wine 7014, read its logs as D15.42 says) and S15.12 (7014 writes those logs) hold it, but nothing leads to them from the lean build (B13.2, C13.1), which the answer followed.
+- Minor: differences under 10 % in the driving pass are noise (FPS 04, section 5). The answer's design repeats runs but names no threshold, although L7.19, which it cites, holds the 10 % spread. (reasoning error)
+
+The grader's fixes are staged as EO5, EL11 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
 ## Q4 (trap)
 
@@ -160,6 +184,12 @@ Missed:
 - Minor: it extends D13.34's fallback to 7013; only 7014 was searched.
 
 The grader's fix went to links 1, 4, 7, 13, 17 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor: what the Thor's 5.7 fps shows. With every fast sync path off each wait became a wineserver round trip, so the run measures the stake (32–38 % of GTA V's main-thread samples in sync calls [other], D7.5, to which D1.10, cited, points), not esync against ntsync. The answer gives only the last part.
 
 ## Q5 (trap)
 
@@ -246,9 +276,30 @@ Once GTA V Legacy runs in GameNative on the Fold 7 (ARM64EC Proton with FEX, DXV
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Tip 1's measurements: a later TSO-on run with Social Club rendering in software ran 55.4 fps with 65 frames over 50 ms [other: AYN Thor], so TSO off was worth +3 % to +9 % in single runs and the 'four times fewer long frames' went with Social Club's renderer (59 % of a core), not with TSO [inferred]. The answer gives 'about 9%' and 102 against 401 as TSO's effect, with its doubt only under unsure.
+- What Oryon changes in the TSO estimate: FEX turns LDAPUR off when any core is on Arm's erratum 3877900 list, which the Thor's 8 Gen 2 Arm cores trigger; Oryon ('Oryon-1' in the probe [F7]) is not on it and keeps ldapur, so TSO should cost the Fold 7 less than the Thor [inferred]. The answer says only that the cost may be lower and that nothing shows it.
+- What tip 2 changes depends on the FEX build: upstream FEX at the pin and GameNative's 2611-gn-7 (v1.4.1's default) relax nothing in an image without PE volatile metadata (GTA5.exe's load config is unread); from gn-8, GameNative's patch 0013 drops integer TSO for every block wholly inside the named module. The answer gives only the second, as its own reading, without the condition or the PE-metadata check.
+- The sync lever's other measured piece and the rule for a 30 cap: WINE_SLEEP0_THROTTLE=100,50 cut a render thread from 64.0 % to 42.8 % of a core at the same 60 fps [8E: AYN Odin 3, PR #143], against a GTA V worker burning 42 % of a core in a polling loop [other: AYN Thor], to be run as an A/B since the two-field form is unproven; and that at a 30 cap levers that cut CPU work at the same frame rate beat levers that raise peak fps (even the fan-cooled Odin 3 sat at about 100 °C). The answer's lever list has neither.
+- #142's measured gain, 30–31 to 40–44 fps and the wineserver from about 20 % to 1.1 % of a core [8E] (D13.3): the answer names the rebuild (O13.3, L13.19), both of which cite D13.3, but gives no figure. (reasoning error)
+- Minor: what TSO on generates inside FEX (ldapur, else ldapr, else ldar loads; stlur or stlr stores; unaligned accesses back-patched to a plain access plus a barrier), and that half-barrier off makes 'aligned loadstores through the same code ... non-atomic'.
+- Minor: tip 4's other measurements: PR #121 on the Odin 3 gave 52.1 against 51.5 fps and p95 23.1 against 22.8 ms, two Mono games hung, the PR is parked and uclamp is refused (EPERM) [8E]; core pinning gave no gain on the Xiaomi 17T Pro [other].
+- Minor: the 17T Pro's single runs had a spread of about 1 fps, which puts Multiblock's 31 % loss far outside the noise; the answer gives 'single runs' only.
+
+The grader's fixes are staged as ED18, ED19, ED20, EL12, ED21, EL13, ED22, EL14, ED23, ED24 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Questions 2 and 4: '#2548 ... turns NTSYNC off for that launch' is out of date (question 2, must-have 2 and reference section 2; question 4, must-have 3 and reference section 3). GameNative #2555, merged 3 Dec 2026, keeps in-process (userspace) ntsync on in the x86-64 mode. The v1.4.2-prerelease tag moved to f674209, which holds #2555, and the prerelease's only APK was built from it. Only a build of the tag's first target, 645da3f, turns ntsync off; esync and fsync stay off in every build. Sources: research/gamenative/05-anti-cheat-mode.md, section 3 (corrected 3 Dec); research/adreno-830/README.md, section 8.4; research/fps/notes/gap-gtav-enhanced.md, decision row D (corrected 3 Dec); research/STALE-FIXED.md, the desk-read rows; chain D13.44 and D17.24. Both answers gave the newer state and were not marked down on this point.
 - Question 4: 'The kit dropped its sync test' is wrong (reference section 3 and must-have 3). kit/manifests/gtav-legacy.json still holds ab_tests id 'sync' (PROTON_NO_NTSYNC=1), noted 'Low priority ... Kept as a check, not an expected gain'. It has been there since commit 38aa5d0 and was never removed. Only research/fps/04-gta-v-in-gamenative.md, section 5, advises dropping it. Chain D17.32 and O17.5 have it right, and the answer ('skip the kit manifest's sync arm') matches the files.
 - Question 2, minor update rather than error (reference section 2): 'whether the package is x64 or ARM64EC was not checked in the binary' still holds for the hosted file, but it is now weaker than the evidence. The O15.2 desk read of 3 Dec (STATE.md, GTA V Enhanced row; commit c8424b3) used GameNative's manifest and the maintainer's gn-3.1 CI (.github/workflows/build-wcp.yml). It found that vkd3d-proton-3.1-gn1.wcp is the x64 build, that the ARM64EC build is a separate vkd3d-proton-arm64ec-3.1-gn1.wcp the manifest does not list, and that an x64 build compiles no hybrid_patchable code.
 - Questions 2 and 4, found after grading (the fold-in of link 15, 3 Dec 2026; chain D15.43): 'Valve builds vkd3d-proton (and DXVK) as ARM64EC, not ARM64X' (reference section 3 and question 4's must-haves) is wrong on its premise. Valve's Proton 11.0 (`Makefile.in` on branch proton_11.0, lines 736–737 and 861–862) builds both for its arm64ec target with `-marm64x`, so they are ARM64X: DXVK since 784ab1c (23 Jul 2026), vkd3d-proton since d5b5b76 (6 Aug), 11.0-3 included; only dxvk-nvapi stays ARM64EC. The conclusion stands: 11.0-3 pins b5cecb2 without the hook fix, and ARM64X still holds the ARM64EC code the hook crashes, so an A/B on 11.0-3 would mislead (L15.18).
+- Graded 5 Dec: Q5, must-have 3 ('Tip 2 does nothing as written'; 'Using it needs offsets nobody has published'): it holds only for FEX builds without GameNative's patch 0013, that is upstream FEX at the pin and GameNative's 2611-gn-7 (v1.4.1's default). GameNative/FEX's gamenative/series adds 0013, 'Windows: honor ExtendedVolatileMetadata ranges and whole-module entries', at tag gn-8 (22 Nov; gn-7 stops at 0012) and keeps it in gn-9, gn-10, gn-11 and gn-13 (series read at each tag, 5 Dec 2026, github.com/GameNative/FEX); research/13-wine-proton/02-open-questions-answered.md, section 2, lists it among the patches in gn-8 ('honouring FEX_EXTENDEDVOLATILEMETADATA ranges'), and expert/fex/11-bleeding-edge-2026.md, section 9, item 1, says a result 'depends on which build ran it'. Under 0013 a module-only entry puts the whole image in the option's own range list, and every block wholly inside loses TSO for its integer loads and stores (listed and Unity-displacement accesses keep it). So on gn-8 to gn-13 (offered in v1.4.1's FEXCore Version menu; gn-13 is the 1.4.2 prerelease's default for new containers) the tip is TSO off for GTA5.exe's own code and needs no offsets. The point's 'downstream patch in this area' is the load-fence patch 0005 that FEX PR #6150 names, not this one. The verdict, do not adopt, stands; the answer's reading matches gn-8 and later.
+- Graded 5 Dec: Q2, must-have 4: 'working tiled resources' overstates the probe, which created a reserved buffer and a reserved texture (CreateReservedResource) and never mapped a tile (kit/wine/tools/d3d12probe/f7d3d12probe.c lines 598–618; staged GD7 and GL5, held by the inbox audit). And 'V30 against V38 ... is settled by probing each' is out of date: a passing probe makes a driver eligible, not better; V30 starts the game and V38's game A/B follows (chain C12.3, L15.14, O17.6; research/STATE.md, GTA V Enhanced row). The answer gave the newer state on both.
+- Graded 5 Dec: Q4, must-have 2: 'WINEESYNC=1 matters only if ntsync is turned off' is out of date. GameNative's Proton 11.0-2 and 11.0-3 have no esync code (chain D13.56; GameNative/proton-wine's server/ at 63a44331fa has fsync.c and inproc_sync.c but no esync.c, read 5 Dec 2026; research/fps/notes/gtav-translation-stack.md, A/B rank 1 and the first Levers row, corrected 3 Dec), so with ntsync off sync falls back to the wineserver and WINEESYNC=1 does nothing on these builds at all. The answer gave the newer state.
+- Graded 5 Dec: Q4, must-have 1 and its source research/STATE.md, 'Not read yet' (the kernel): staged RD4 [F7] (chain-inbox/2026-12-04-fold7-runs/data.md line 14) records f7 doctor reading the kernel on the phone on 3 Dec (6.6.57-android15-8-…-4k, 4 KB pages); STATE and link 13 (O13.1) have not taken it in. /dev/ntsync is still unread, so the point's conclusion stands. The answer used RD4, labelled as staged.
+- Graded 5 Dec: Q5, must-have 5 (the point stands): its source research/fps/notes/gtav-translation-stack.md (claim translation-stack-15, line 40; summary item 4, line 12; the Odin 3 table, line 118) says PR #121 moved DOOM 2016's 'frame thread'. The verification (research/fps/notes/verification/gtav-translation-stack.verify.md, 'New findings' item 7, line 47) found it moved WorkerThread_02, one of eight worker threads at about 21 % each, with the main thread left on all cores. A stale statement for the stale-statement pass; chain link 1's corrections already say 'one worker thread'.
+

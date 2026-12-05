@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 2 ready to fold in, 128 need a label first, 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 4 ready to fold in, 126 need a label first, 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -64,7 +64,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 02-start-cool-checklist.md
 
 - **Title:** Start cool: the checklist
-- **Labels used:** none
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

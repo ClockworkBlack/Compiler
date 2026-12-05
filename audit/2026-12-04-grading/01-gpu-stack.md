@@ -69,7 +69,7 @@ I re-read the cost lines of run E (cool start, cooler on), not just the summary 
 
 **Reading** [inferred from those lines; mechanism expertise, medium]:
 
-1. **Frame time is roughly GPU time plus about 32 ms of encoder time that does not overlap it.** The guest waits on GPU fences each frame, so CPU recording and GPU execution are largely serialised (80.5 ≈ 48.5 + 32).
+1. **Frame time is roughly GPU time plus about 32 ms of encoder time that does not overlap it.** The guest waits on GPU fences each frame, so CPU recording and GPU execution are largely serialised (80.5 ≈ 48.5 + 32). *Corrected 5 Dec 2026 (the exam's GPU grader; the run E log, lines 12969, 12976 and 12985, and run A's, lines 14435–14723):* they overlap, and the frame follows the longer of the two, here the recording: up to frame 36,900 the frame took 80.50 ms (median) against 81.22 ms of recording and 48.51 ms of GPU, and where the recording ran 55–59 ms the frame took 55–57 ms, not the 100 ms or more a sum would give; 80.5 ≈ 48.5 + 32 is a coincidence.
    - So "scale the GPU time to 1,200 MHz and read the fps" (L11.3, C11.6) cannot predict fps here. Even a GPU at infinite speed would leave about 32 ms plus the recording.
    - The inbox's RL5 and RC3 get the conclusion right ("limited by work, not heat"), but for the wrong single reason (GPU plus host CPU, both "about 43–48 ms") and without the serialisation.
 2. **The dominant CPU cost is render-pass begin and end calls inside Qualcomm's driver.** That is 33.8 ms of 61.5 ms of encoder time.

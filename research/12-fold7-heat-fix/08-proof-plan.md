@@ -29,7 +29,7 @@ A run that starts at thermal status 2 or worse is not a measurement. Throw it aw
 | Firmware | Settings › About phone › Software information: One UI version, build number | The log says Android 16; the build decides which Samsung controls exist |
 | What One UI thinks the app is | `adb shell cmd game list-modes dev.nxnative.android.f7`, and whether the app appears in Gaming Hub | Decides which Samsung settings apply ([05-samsung-settings.md](05-samsung-settings.md)) |
 | Top GPU clock | The second `GPU MHz` number on a five-second line at thermal status 0 | The morning log of 1 December read 1,200 MHz; confirm it |
-| The app's CPU ceiling | The `CPU MHz` pair on a five-second line at thermal status 0 | A Galaxy S25+ read 1996 / 1958 at thermal status 0. If the Fold 7 does too, that pair is the pass mark, not the top clocks. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* the Fold 7 did, in build 4's session of 2 Dec (headroom 0.82, a warm start), with brief 2,227 / 2,246; confirm it from a cool start |
+| The app's CPU ceiling | The `CPU MHz` pair on a five-second line at thermal status 0 | A Galaxy S25+ read 1996 / 1958 at thermal status 0. If the Fold 7 does too, that pair is the pass mark, not the top clocks. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* the Fold 7 did, in build 4's session of 2 Dec (headroom 0.82, a warm start), with brief 2,227 / 2,246; confirm it from a cool start. *Corrected 5 Dec 2026 (run E of 4 Dec; staged GD5, GL3):* no pass mark: the pair is no fixed ceiling, as it rose to 3,532 / 4,473 at status 0–2 while the game missed its target. The grading of 4 Dec asks to drop it from this test, `heat.py` and `heatlog.py` ([fix list](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), item 1; not done yet) |
 
 ## 3. The pass test
 
@@ -37,7 +37,7 @@ Each target is "for 30 minutes", so the full test is two sessions with the cool 
 
 | Reading in the log | Pass |
 |---|---|
-| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) |
+| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) (*corrected 5 Dec 2026*, staged GL3: the caps follow the app's load as well as heat, so the colour does too) |
 | `thermal` on the five-second lines | 0 or 1 on every line |
 | `headroom` | levels off below about 0.90. That is where status 2 begins on the Galaxy S25 Ultra's table; replace it with this phone's own moderate threshold once `dumpsys thermalservice` gives it |
 | `GPU MHz` second number (the thermal cap). *Corrected 3 Dec 2026 (chain D5.19; [01](01-log-analysis.md), section 2):* the stricter of the thermal and PM QoS caps; a user cap shows only in the first number | 1200 at the start; during play it stays at 1020 or more (85 % of 1200, the heat tool's rule) |

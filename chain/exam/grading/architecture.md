@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 12. What the examiner read: 
 
 **Score on 3 December 2026:** 0 correct, 4 partly of 4.
 
+**Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 Banana Native F7 is a second app installed beside the official one. Why could it run Ocarina from the official app's exported pack with no new Prepare, yet its first save load on 1 December froze for tens of seconds and was closed by Android? And why did build 4 reach thermal status 2 on 2 December while still at the title screen? Trace both to how the app and its data are split, with the numbers, and say what rule follows for testing and for updates.
@@ -39,6 +41,15 @@ Missed:
 - The 1 Dec prewarm share (29 % of the app's CPU time by the first pause) is not given beside 2 Dec's 45 %.
 
 The grader's fix went to links 5, 6, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 5: the fixes that have to sit inside the engine, since one app cannot reach another's cache, with their numbers: upstream's bounded waits (a draw waits at most 200 ms, a frame's waits share 100 ms), patch 0003 (2,048 MB of MemAvailable kept back before a second compile; every prewarm thread but the first waits under 4,096 MB) and PR #697 (graphics pipelines before compute ones; on an Odin 3 [8E] the worst frame 11.2 to 4.6 s and frame-path pipelines 157 to 59). The answer cites D6.22, which holds all of it, but says only that 'later builds with the waits and #697 cut such skips' and leaves 0003 out.
+- Point 3, a detail: the first save load had a 7.7 s frame before the 35.7 s one. (chain lacks the line)
+
+The grader's fixes are staged as ED53 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
 ## Q2 (cross-discipline)
 
@@ -78,6 +89,16 @@ Missed:
 
 The grader's fix went to links 4, 11, 17, 18 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 1, the process model: Wine and FEX run as GameNative's child processes and the Switch 2 runner has its own ':game' process, so an ADPF session made in an app's main process cannot hold the game's threads and no launcher-wide governor (report 08's) can exist. The answer cites D4.11, which says so, for the thread rule only.
+- Point 4: build 4's 2 Dec start (status 0, headroom 0.72, on a USB cable, 8,036 MiB in swap) passed Banana Native F7's 0014 notice silently, failed the kit's start check and reached status 2 at 122 s: the phone's own evidence that the engines' marks and the kit's gate disagree, and why one set of marks should come from the shell. (line exists but was not found)
+- Point 6, two dead ends: onTrimMemory (since Android 14 nothing reaches a game in front; C4.2, B4.12 and STATE's do-not-build list) and the Samsung Performance SDK's limits as D17.45 gives them (Samsung held a request for at most 1 s on a Galaxy Z Fold 8 Ultra [other]; GameNative asks with timeout 0). The answer cites D17.45 for 'no gain' only.
+
+The grader's fixes are staged as EC4 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q3 (next build or test)
 
 Route B for GTA V Legacy needs the project's GameNative F7 APK, the one with all five patches, including 0005's Steam manifest for the redistributables. What has to happen, and in what order, before Legacy is downloaded again inside that app? What do you expect at each gate and at the end, and why? What result would change the plan?
@@ -115,6 +136,13 @@ Missed:
 
 The grader's fix went to links 1, 8, 16 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 3: the F7 APK is GameNative's modern (Play) flavour, target SDK 36 and ARM64 only, while the owner plays on the legacy target-28 APK, so W^X, the Play build's feature cuts and patch 0002 are live in it; that is why its results do not transfer one-to-one. The answer cites L16.10, which says this, only for 'nothing it shows carries over' (D16.8 has the flavours).
+- Point 2, the reason the owner's key goes on before the first install: a later key change would force an uninstall, which deletes the F7 app's 125 GB download (D16.40 with D8.37 and D16.9; the answer cites the first two).
+
 ## Q4 (trap)
 
 Is Banana Native MIT code with one bundled GPL-3.0-or-later Ryujinx shader translator? Say what the answer means for the project's own Banana Native build, for what must be published with each of its APKs, and for the thin shell's licence.
@@ -150,6 +178,8 @@ Missed:
 - The build ref's review export is not enough: it holds selected paths, and generated tables over 2 MB are deleted. The answer calls it the source CI already hands over and does not say it falls short of Corresponding Source.
 
 The grader's fix went to links 4, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q5 (trap)
 
@@ -272,15 +302,32 @@ A session preparing the next Banana Native F7 build writes in its notes: "Nothin
 
 The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 1, what is public now and by which channels: on 5 Dec refs/builds/banana-f7 is 131cb0a (4 Dec 22:30 UTC) with banana-native-f7-v0.3.54-1ba4fbfe.apk, after ...-4be0144a seen on 4 Dec, so more than the six APKs of 2-3 Dec the answer counts from D6.26; refs/builds/gamenative-f7 is 7742999 (c0115b2 in two parts); and both workflows also keep each APK as a run artifact, a second channel the fix has to cover.
+- Points 3 and 4, the packer stage: the workflow copies six libraries (libpython3.14.so, libnxpack.so, libzbicdec.so, libcra.so, libdmsh_xlate.so, libSPIRV-Tools-shared.so) and the Python home out of the official APK because upstream's build.sh runs only on a Mac, so the rebuild-and-compare needs a macOS runner; what the workflow checks today (the APK's SHA-256, a refusal of changes to the stage's four source paths, three of the six libraries compared) proves a copy, not its source.
+- Point 3, the notices: COPYING, the MIT holders (seedds; Swap2-Native contributors; EddizEge) and the permissive stage parts (Python; SPIRV-Tools under Apache-2.0 with its NOTICE; Capstone; zbic).
+- Point 5, why a commit pointer fails: the hand-over names its source only as 'Banana Native F7 build of 214f813...', a commit that on 5 Dec sat on a session branch two commits ahead of the default branch (its banana/ withdraws patch 0005), in a repository whose history was rewritten on 2 Dec.
+- Point 6, the cheap fix first, in both workflows: COPYING and a SOURCE.md in each hand-over commit (the upstream commit, picks.tsv, the patches and the workflow at this repository's commit, and where the stage came from), or the hand-over and its artifacts moved off the public repository; then open item 11. The answer goes straight to B18.1's archive and leaves the artifacts out.
+- Two details its cited lines held: c0115b2's source is c1dc119 with 0001-0004 and 0006 as applied (GD1), not 'patches 0001-0006'; and no signing key needs to be disclosed, as the Installation Information clause covers only a User Product (D18.39). (reasoning error)
+
+The grader's fixes are staged as ED54, ED55, ED56, ED57, ED58, EB1 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Question 2: the reference says the F7 builds and Dolphin 'have not been read' for the game category. Dolphin's manifest was read in source on 3 Dec: android:isGame="true" and no appCategory, so cmd game most likely refuses it unless Samsung's fallback list or the installer gives it the category (research/adreno-830/README.md, section 5.2, 'Only for apps with the game category'; research/adreno-830/notes/platform-vendor-features.md, pv-46 and 'Dolphin is probably refused'). What is still unread, for every app, is the phone's own answer (test 4, cmd game list-modes). Banana Native F7's category rests only on the repository's parse of its APK (pv-49, not confirmed). The rest of question 2's reference, and the references of questions 1, 3 and 4, check out at their sources.
+- Graded 5 Dec: Q1 point 6: 'warm up at the title until prewarm: N of N' is out of date. The end line reads 'prewarm: N of M pipeline keys in X s ...; K left out', and N can stay below M: the warm-up of 3 Dec ended '3286 of 3476 pipeline keys in 4.7 s'. Sources: kit/manifests/oot-switch2.json, results, the 2 Dec entry's decision (corrected 3 Dec); research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log line 501; chain D18.44; chain verify V7.
+- Graded 5 Dec: Q1 point 3: 'Android closed the app for memory' states as fact what is [inferred]: the log stops with no crash or GPU-hang line and no exit reason was read. Sources: banana/README.md, the bounded-waits row (corrected 3 Dec: 'that memory was the cause is [inferred]'); chain D5.12. The answer's hedge is right; the manifest's 1 Dec entry still says 'closed by Android for memory' without the label.
+- Graded 5 Dec: Q5 point 3 (and Q4 point 3): 'patches 0001-0015' no longer fits the APK now on refs/builds/banana-f7. That APK (131cb0a, ...-1ba4fbfe.apk, built from 214f813) is build 5: build-info.txt lists 11 picks, PR #710's floor 024b2509 among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. Its Corresponding Source is the picks and patches as at 214f813, a tree on a session branch two commits ahead of the default branch, which sharpens point 5. STATE ('Banana Native F7 build 4 ... Its APK is on refs/builds/banana-f7'), chain D6.26 and C6.4 are stale for the same reason. Sources: build-info.txt on the ref and commit 214f813's message, read through the GitHub API on 5 Dec 2026; GitHub compare claude/fold7-research...214f813 (ahead by 2).
+- Graded 5 Dec: Q5 point 4: the workflow's comparison of three stage libraries only warns on a mismatch ('::warning::... differs from the official APK'); it does not stop the build. Source: .github/workflows/banana-native-f7.yml line 136. The point stands: it proves a copy at most.
 
 ## Marked 5 December 2026: what newer evidence overturns
 
 Read this before grading. Each mark wins over the point it names, as the notes above do. The evidence: the Fold 7 runs of 3 and 4 December (`research/12-fold7-heat-fix/logs/`, staged in [chain-inbox/2026-12-04-fold7-runs/](../../../chain-inbox/2026-12-04-fold7-runs/)), the grading of 4 December ([audit/2026-12-04-grading/](../../../audit/2026-12-04-grading/README.md), staged in [chain-inbox/2026-12-04-grading/](../../../chain-inbox/2026-12-04-grading/README.md)) and `python3 kit/f7.py chain verify`, which recomputes their figures from the logs, the probe and the patches. Staged lines are not in the chain's links yet: grade an answer against them all the same, and give a miss that only a staged line would have closed the cause "staged in chain-inbox, not folded".
 
 - **Q2, point 3 (the thresholds).** The Fold 7's own thresholds are read (the dump of 3 Dec): skin 40.0 °C light, 42.0 moderate, 45.0 severe, 47.0 critical (38.0 in the slot below light), headroom marks 0.8333, 0.90, 1.00 and 1.0667, so headroom is (skin − 15) / 30 [F7]. They match the S25 Ultra's light and moderate lines. GameNative F7's 0.80 (39 °C) sits below light, Banana Native F7's 0.85 (40.5 °C) between light and moderate. A point that says only the severe line is read is out of date. Sources: `research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt`; staged RD1; `chain verify` V5.
-- **Q2, point 6 ("Samsung's CPU ceiling for the app").** The clock caps are neither a fixed ceiling for the app nor a step of the skin temperature. In run E (4 Dec, with the cooler), on Link's porch at thermal status 2 (headroom 0.77–0.94, median 0.89), every cap sat at its top (medians: GPU 1,200 MHz, CPU 3,532 / 4,473 MHz) while the game ran 11.9 fps against its 20 cap; in Link's house at status 0 (headroom 0.74–0.80) the caps were lower (medians: GPU 900, CPU 2,400 / 2,438; 1,996 / 1,958 at the lowest) while it ran 28.9 fps against its 30 cap; back on the porch at status 0 (headroom 0.68–0.73) they were at the top again [F7]. So the caps follow the app's load against its target as well as heat; who sets them is open [inferred]. What still stands: each pair is a row of Samsung's cpufreq_limit table, one vote for both clusters, written in user space, and thermal status alone does not set it. Sources: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`; `chain-inbox/2026-12-04-fold7-runs/timeline.tsv` (the run-e rows, by clock time); staged RD31, RD32, GD5 and GL3; audit/2026-12-04-grading/03-platform-heat-measurement.md, P1; `chain verify` V1. The staged RL1, RL2 and RC4 (cuts from about 38 °C of skin) are wrong by the same rows.
+- **Q2, point 6 ("Samsung's CPU ceiling for the app").** The clock caps are neither a fixed ceiling for the app nor a step of the skin temperature. In run E (4 Dec, with the cooler), on Link's porch at thermal status 2 (89 of its 107 five-second lines: headroom 0.83–0.94, median 0.89; its one line at 0.77 was at status 0, *corrected 5 Dec from 0.77–0.94, the whole porch's range*), every cap sat at its top (medians: GPU 1,200 MHz, CPU 3,532 / 4,473 MHz) while the game ran 11.9 fps against its 20 cap; in Link's house at status 0 (headroom 0.74–0.80) the caps were lower (medians: GPU 900, CPU 2,400 / 2,438; 1,996 / 1,958 at the lowest) while it ran 28.9 fps against its 30 cap; back on the porch at status 0 (headroom 0.68–0.73) they were at the top again [F7]. So the caps follow the app's load against its target as well as heat; who sets them is open [inferred]. What still stands: each pair is a row of Samsung's cpufreq_limit table, one vote for both clusters, written in user space, and thermal status alone does not set it. Sources: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`; `chain-inbox/2026-12-04-fold7-runs/timeline.tsv` (the run-e rows, by clock time); staged RD31, RD32, GD5 and GL3; audit/2026-12-04-grading/03-platform-heat-measurement.md, P1; `chain verify` V1. The staged RL1, RL2 and RC4 (cuts from about 38 °C of skin) are wrong by the same rows.
 - **Q3, point 2 (which APK).** The APK on the hand-over ref `refs/builds/gamenative-f7` is now `GameNative-F7-c0115b2`: patches 0001–0004 and 0006 on `c1dc119`, without 0005, the patch route B needs [doc]. Signing it for route B would install an app without the redistributables manifest: rebuild with all six patches before signing. Sources: staged GD1 and GL1; research/STATE.md, 'GameNative F7 patches'; `chain verify --refs` V40.
 - **Q4, points 3 and 4.** Points 3 and 4 are a present duty, not only a future one. The public refs `refs/builds/banana-f7` and `refs/builds/gamenative-f7` already carry F7 APKs (or their parts) and SHA256SUMS, with no COPYING, NOTICE or source [doc] (staged GD2, read with git ls-tree on 4 Dec; `chain verify --refs` V41; audit/2026-12-04-grading/04-apps-emulators.md). An answer that treats the Corresponding Source as owed only for later releases misses this.

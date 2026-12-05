@@ -295,6 +295,7 @@ Markers:
   - 03:21–03:24: 0.1–1.8 %;
   - before 03:16: 10–24 %.
   - Over 03:16–03:24 that is a practical-style pass over 9 minutes (under 5 % overall, no minute over 10 %) and a strict fail (most minutes over 1 %). It covers 9 minutes, not the 20 required.
+    - *Corrected 5 Dec 2026 (the exam's second sitting, measurement key; `kit/f7kit/stats.py`, `floor_test`, lines 181–182; staged ED49):* not a practical pass either. Practical also needs a P99 of at most 50 ms, and on a 30 Hz panel each late frame lasts 66.7 ms, so with over 1 % of frames late P99 is about 66.7 ms and the kit returns FAIL. Practical is within reach only on a 60 or 120 Hz panel, where a miss lasts 50 or 41.7 ms.
 - **Run A's house and walk out:** 9–51 % a minute, a clear fail.
 - **What to do:** this estimator should go into `heatlog.py` now, for any window whose panel reads 30.0 Hz. It turns every past log into floor data.
 - [verified at source; computed from both run logs]
