@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
 - Staged lines: 5413; pass: 5413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 2465.
+- Lines that touch an existing chain line (compare them first): 2464.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -884,7 +884,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XSD1 | `chain-inbox/2026-12-04-queue/research-adreno-830-link18.md:17` | touches D12.52, L12.6, S12.6: compare before folding in |
 | XTD1 | `chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:18` | touches D16.20, D19.10, D19.11: compare before folding in |
 | XTD2 | `chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:19` | touches D19.11: compare before folding in |
-| XTD3 | `chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:20` | touches D12.34, L12.9: compare before folding in |
 | XTD4 | `chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:21` | touches D11.45, L3.15: compare before folding in |
 | XTD5 | `chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:22` | touches D11.43: compare before folding in |
 | XTD7 | `chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:24` | touches C14.4, C15.2: compare before folding in |

@@ -722,7 +722,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-fold7-firmware-and-android-link10.md
 
 - **Title:** research/13-fold7-firmware-and-android, link 10: firmware files, support dates, One UI's layers and Samsung's SDK
-- **Labels used:** [F7-other] [doc] [report] [inferred]
+- **Labels used:** [F7-other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 10 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
 
@@ -757,7 +757,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-wine-proton-link10.md
 
 - **Title:** research/13-wine-proton, link 10: Samsung DeX with GameNative
-- **Labels used:** [8E] [inferred]
+- **Labels used:** [8E] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 

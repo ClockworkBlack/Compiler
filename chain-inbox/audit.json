@@ -33272,7 +33272,7 @@
    "notes": [
     "touches C14.4, D14.16, O14.4: compare before folding in"
    ],
-   "text": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 nothing bounded how far the game thread ran ahead of `dxvk-cs`.",
+   "text": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 only Present's frame-latency wait (`SyncFrameLatency`) and staging-memory throttling bounded how far the game thread ran ahead of `dxvk-cs` within a frame.",
    "labels": [
     "[doc]"
    ],
@@ -41601,7 +41601,7 @@
    "notes": [
     "touches C13.9: compare before folding in"
    ],
-   "text": "FEX `15f30601b` (11 Nov 2026, main only) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
+   "text": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
    "labels": [
     "[lead]"
    ],
@@ -55285,9 +55285,11 @@
    ],
    "text": "One UI 9 for the Fold 7: the beta opened on 1 Sep 2026 in India, Korea, the UK and the US (Samsung Mobile Press); Korea's first stable build F966NKSUCCZIH (5 Sep patch) is dated 28 Sep 2026 on Samsung's Korean update page; US carrier models followed from 2 Oct, India and Europe on 5–6 Oct.",
    "labels": [
-    "[doc]"
+    "[doc]",
+    "[vendor]",
+    "[report]"
    ],
-   "label": "[doc]",
+   "label": "[report]",
    "source": "[research/13-fold7-firmware-and-android/01](../../research/13-fold7-firmware-and-android/01-firmware.md), section 1.9",
    "belongs_to": "link 10; adds the rollout to D10.4 (the SM-F966U1 on 6 Oct)",
    "links": [
@@ -56453,9 +56455,10 @@
    ],
    "text": "One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report, Galaxy S25-series).",
    "labels": [
-    "[8E]"
+    "[8E]",
+    "[report]"
    ],
-   "label": "[8E]",
+   "label": "[report]",
    "source": "[research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20",
    "belongs_to": "link 10; the owner's One UI 8.0 (D10.4) predates the fix",
    "links": [
@@ -58216,7 +58219,7 @@
    ],
    "label": "[doc]",
    "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Legacy (DirectX 11)\"",
-   "belongs_to": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on any DXVK 3.x (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
+   "belongs_to": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on DXVK 3.1 and later (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
    "links": [
     14
    ],
@@ -58514,23 +58517,18 @@
    "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:20",
    "ok": true,
    "problems": [],
-   "notes": [
-    "touches D12.34, L12.9: compare before folding in"
-   ],
+   "notes": [],
    "text": "On an AYN Odin 3 Portal (fan-cooled, Adreno 830), generic Turnip v26.0.0 R8 \"couldn't start Vulkan\"; the tester's notes date Gen8 Turnip support from V26 in March 2026, \"experimental until mid-July\" (ATN, 30 Nov 2026).",
    "labels": [
     "[8E]"
    ],
    "label": "[8E]",
    "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-   "belongs_to": "link 12: dates the Gen8 builds behind D12.34 and L12.9",
+   "belongs_to": "link 12: the tester's dating; StevenMXZ's Gen8 tags are named from 10 Jan 2026 (`Turnip-Gen8-20260110-…`), and its `v26` is a commit of 5 Feb",
    "links": [
     12
    ],
-   "touches": [
-    "D12.34",
-    "L12.9"
-   ],
+   "touches": [],
    "from": ""
   },
   {
@@ -64034,14 +64032,14 @@
    "notes": [
     "touches D12.19, D12.20: compare before folding in"
    ],
-   "text": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; `v886.6` and `v891.17` (24 Nov), \"restore Gen8 profiles and disable A8xx concurrent binning\"; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
+   "text": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; Qualcomm driver packages `v886.6` (A7xx) and `v891.17` (A8xx) (24 Nov), tagged at the repository's commit \"restore Gen8 profiles and disable A8xx concurrent binning\", which no Turnip release carries yet; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
    "labels": [
     "[doc]",
     "[report]"
    ],
    "label": "[report]",
    "source": "[gamenative/07](../../research/gamenative/07-bleeding-edge-and-upstream.md), section 4; [FPS note](../../research/fps/notes/ocarina-adreno830-driver-mesh.md), claim 13 (v40 of 23 Nov, one driver for a6xx, a7xx and a8xx)",
-   "belongs_to": "link 12; with D12.20 (upstream keeps concurrent binning off) and D12.19 (V30 bins concurrently by default): newer community packages also turn it off",
+   "belongs_to": "link 12; with D12.20 (upstream keeps concurrent binning off) and D12.19 (V30 bins concurrently by default): the repository's build scripts now turn it off, in no Turnip release yet",
    "links": [
     12
    ],
@@ -64609,7 +64607,7 @@
    "notes": [
     "touches C5.1, D13.43, D13.49, D17.24: compare before folding in"
    ],
-   "text": "GameNative's suggested trial of its anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
+   "text": "The report's suggested trial of GameNative's anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
    "labels": [
     "[doc]",
     "[inferred]"
@@ -67104,13 +67102,13 @@
    "notes": [
     "touches D12.68, D13.50: compare before folding in"
    ],
-   "text": "The track's README says GameNative PR #2520 is in \"v1.4.2-prerelease, tagged 2 Dec 2026 at 645da3f\" (containing merge 7a79381), still in no stable release.",
+   "text": "The track's README says GameNative PR #2520 is in v1.4.2-prerelease, built 3 Dec 2026 from f674209 (which contains merge 7a79381; the 2 Dec run on 645da3f was cancelled), still in no stable release. Corrected 5 Dec: it quoted the README before its 4 Dec rewrite (tagged 2 Dec at 645da3f)",
    "labels": [
     "[doc]"
    ],
    "label": "[doc]",
    "source": "[turnip-adreno830/README](../../research/turnip-adreno830/README.md), \"What this changes in earlier reports\"",
-   "belongs_to": "link 12; contradicts D12.68 and D13.50 (the chain lines are newer): the published v1.4.2-prerelease is `f674209`, uploaded 3 Dec; the run on `645da3f` was cancelled. #2520 stays in no stable release",
+   "belongs_to": "link 12; agrees with D12.68 and D13.50. #2520 stays in no stable release",
    "links": [
     12,
     13
@@ -73307,11 +73305,11 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Scaling from 160 MHz gave about 40 ms per frame, or about 20 fps.",
+   "text": "Scaled to 1,200 MHz, the log's 11 heavy windows give 28–64 ms a frame (16–36 fps), 38–47 ms if the clock reading lags one window: about 20 fps is a lead, not a result. Corrected 5 Dec: it said scaling from 160 MHz gave about 40 ms, about 20 fps, which the report withdrew",
    "labels": [
-    "[F7]"
+    "[inferred]"
    ],
-   "label": "[F7]",
+   "label": "[inferred]",
    "source": "[README.md](../../research/12-fold7-heat-fix/README.md), \"2. What happened on 1 December\"",
    "belongs_to": "link 5",
    "links": [

@@ -64,9 +64,45 @@
    "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
    "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md",
    "row": 10,
-   "data": "Scaling from 160 MHz gave about 40 ms per frame, or about 20 fps.",
-   "label": "[F7]",
+   "data": "Scaled to 1,200 MHz, the log's 11 heavy windows give 28–64 ms a frame (16–36 fps), 38–47 ms if the clock reading lags one window: about 20 fps is a lead, not a result. Corrected 5 Dec: it said scaling from 160 MHz gave about 40 ms, about 20 fps, which the report withdrew",
+   "label": "[inferred] (from the 1 Dec log's pace lines)",
    "figures": [
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": ""
+    },
+    {
+     "value": "64",
+     "unit": "ms"
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "36",
+     "unit": "fps"
+    },
+    {
+     "value": "38",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": "ms"
+    },
+    {
+     "value": "20",
+     "unit": "fps"
+    },
     {
      "value": "160",
      "unit": "MHz"
@@ -74,10 +110,6 @@
     {
      "value": "40",
      "unit": "ms"
-    },
-    {
-     "value": "20",
-     "unit": "fps"
     }
    ],
    "source": {
@@ -88,7 +120,7 @@
    },
    "belongs": "link 5",
    "checked": "read in the report only",
-   "digest": "c4691e4ea9f2",
+   "digest": "ad7fcab09d2b",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",

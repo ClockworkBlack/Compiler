@@ -6,6 +6,7 @@ Page 2 of [link 14](14-dxvk.md), whose first page holds the question, what the l
 
 | ID | Fact | Label | Source |
 |---|---|---|---|
+| D14.45 | DXVK `6554d58d` (3 Dec 2026, on master, in no release on 5 Dec: v3.2 is of 26 Nov), "Do not link preraster-only pipelines on Turnip" (body: "Seems to crash inside the driver"): on Turnip a pipeline with rasterizer discard (vertex stages only) is no longer linked from its libraries; `createInstance` then builds the optimised pipeline in full at its first use, as without pipeline libraries (D14.11). Other drivers still link it. DXVKs before it, GameNative's 2.4.1-gplasync and 3.1.1 among them, most likely link such pipelines on Turnip too. | [doc]; [inferred] (the older versions) | doitsujin/dxvk at `6554d58d`: `src/dxvk/dxvk_graphics.cpp` lines 1406–1419 (the change) and 1222–1236 (`createInstance`); `git tag --contains` (none); read 5 Dec 2026 |
 
 ## Logic
 

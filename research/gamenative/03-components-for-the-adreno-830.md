@@ -40,7 +40,7 @@ The Fold 7 runs Qualcomm's driver **512.800.39** (`0x80320027`) **[F7]** ([STATE
 |---|---|---|
 | StevenMXZ Adreno-Tools-Drivers `v40` | commit of 23 Nov 2026 | "One AdrenoTools package for A6xx, A7xx and A8xx", built from Mesa main with the A8xx patch set (including mesh shaders emulated with compute shaders) |
 | StevenMXZ `v39` (Turnip Gen8 V39) | 30 Sep 2026. *Corrected 3 Dec 2026 (chain D12.28; [report 13, Wine and Proton, 02](../13-wine-proton/02-open-questions-answered.md), section 10):* 7 Nov 2026 (base `2648b205`), with a "Patched" variant that has mesh shaders | A guide updated 23 Nov 2026 recommends it for the 8 Elite (AYN Odin 3) **[report]** |
-| StevenMXZ `v886.6`, `v891.17` | 24 Nov 2026 | "restore Gen8 profiles and disable A8xx concurrent binning" |
+| StevenMXZ `v886.6`, `v891.17` | 24 Nov 2026 | Qualcomm driver packages for A7xx and A8xx, not Turnips; their tags sit on the repository's commit "restore Gen8 profiles and disable A8xx concurrent binning", which no Turnip release carries yet (corrected 5 Dec 2026) |
 | Banners-Turnip `v27.0.0-20261202` | 2 Dec 2026 | Automated builds from Mesa main, several a day. Its June–September releases carried an A8xx file, and their notes say to add `TU_DEBUG=sysmem` if an A830 looks glitchy **[report]**; the newest release was not opened |
 | Qualcomm 800.72 | — | Listed in another app's (WinNative's) release notes **[report]**; not in GameNative |
 

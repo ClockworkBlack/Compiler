@@ -15,7 +15,7 @@ DeX is not in the chain as a way to play: on a Galaxy S25 Ultra in DeX, GameNati
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | XKD1 | On a Galaxy S25 Ultra (same chip) in Samsung DeX, GameNative with Turnip ran older and lighter PC games well (Android Authority, 14 Aug 2026). | [8E] | report | [research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20 | link 10; DeX is a usable desktop for GameNative on this chip, not a performance gain |
-| XKD2 | One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report, Galaxy S25-series). | [8E] | report | [research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20 | link 10; the owner's One UI 8.0 (D10.4) predates the fix |
+| XKD2 | One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report, Galaxy S25-series). | [8E] [report] | report | [research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20 | link 10; the owner's One UI 8.0 (D10.4) predates the fix |
 
 ## Logic
 

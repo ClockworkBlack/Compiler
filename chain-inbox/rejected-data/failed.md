@@ -596,9 +596,9 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### SAD2
 
-> Scaling from 160 MHz gave about 40 ms per frame, or about 20 fps.
+> Scaled to 1,200 MHz, the log's 11 heavy windows give 28–64 ms a frame (16–36 fps), 38–47 ms if the clock reading lags one window: about 20 fps is a lead, not a result. Corrected 5 Dec: it said scaling from 160 MHz gave about 40 ms, about 20 fps, which the report withdrew
 
-- Label: [F7]
+- Label: [inferred] (from the 1 Dec log's pace lines)
 - Source: [README.md](../../research/12-fold7-heat-fix/README.md), "2. What happened on 1 December"
 - Staged at: `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:10`
 - **label: fail.** The full-clock figures are scaled estimates, so they are inferred rather than measured.

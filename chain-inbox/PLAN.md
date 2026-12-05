@@ -33,7 +33,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `13-wine-proton-fex.md` | 57,339 | 57,344 | 5 | **full** |
 | `13-wine-proton-fex.2.md` | 1,012 | 57,344 | 56,332 |  |
 | `14-dxvk.md` | 57,336 | 57,344 | 8 | **full** |
-| `14-dxvk.2.md` | 1,005 | 57,344 | 56,339 |  |
+| `14-dxvk.2.md` | 1,776 | 57,344 | 55,568 |  |
 | `15-vkd3d-proton.md` | 57,334 | 57,344 | 10 | **full** |
 | `15-vkd3d-proton.2.md` | 1,993 | 57,344 | 55,351 |  |
 | `16-gamenative-app.md` | 57,227 | 57,344 | 117 | **full** |
@@ -64,7 +64,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 11 | 479 | 361 · 79 · 37 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,360 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
 | 12 | 871 | 745 · 90 · 35 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
 | 13 | 567 | 471 · 69 · 27 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-gemini-b-c-checked (12) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
-| 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 56,347 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
+| 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 55,576 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 145 | 100 · 38 · 6 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30), 2026-12-05-exam (12) | 55,361 B | 1 | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
 | 16 | 105 | 85 · 18 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-05-exam (7) | 55,505 B | - | D16.1, D16.2, D16.3, D16.4, D16.5, D16.7, D16.8, D16.9 … |
 | 17 | 172 | 136 · 30 · 4 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40), 2026-12-05-exam (8) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
@@ -75,7 +75,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-97 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+95 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
@@ -141,13 +141,11 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | D12.22 | live | BTD5 | Banners-Turnip, on an AYANEO Pocket FIT Elite: with 128-wide waves all 660 subgroup tests failed (picked as failing), with 64 lanes 629 passed, on Qualcomm's dr |
 | D12.55 | live | WUD10 | Turnip has had present timing since Mesa 26.1, but Android documents it only from Android 17, and present wait needs Mesa's own window system, so not in adrenot |
 | D12.66 | live | BTD7 | Mesa 26.3.2 was still untagged at 18:04 UTC on 3 Dec, D12.13's calendar unchanged; of the Oct–Nov A8xx and KGSL fixes its staging branch holds only the 21 Nov w |
-| D12.68 | live | YVD16 | GameNative's master and v1.4.2-prerelease (both f674209; no stable 1.4.2 yet) give an Adreno 83x Turnip Gen8 V30, its default since 4 Jun 2026 and in all seven  |
 | L12.4 | live | WVL1 | V30 differs from current Mesa in three ways, none of them flushall: 128-wide waves, concurrent binning (even under nolrz, but with DXVK's and VKD3D-Proton's sys |
 | L12.10 | live | XPD18 | GameNative adds nolrz only to driver names with 'gen8', so AIO and R3 run with LRZ on: a fair A/B sets nolrz by hand on that arm, and only such a driver can tes |
 | C12.2 | live | YWD1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
 | D13.18 | live | BFD7, VUD16, WDD21, WED2 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | D13.23 | live | WBD23 | The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, atomics, lrcpc, ilrcpc (LRCPC2), usca |
-| D13.50 | live | YVD16 | No 1.4.2 prerelease was published on 2 Dec: the release workflow's run on `645da3f` was cancelled before its release job. The release's two APKs, `gamenative-v1 |
 | L13.10 | live | GRD3 | Patch 0001 can go to WineHQ as it is, a merge request with its test; as nobody upstream knows of the bug (L13.7), sending it is the likeliest way it gets fixed  |
 | L13.17 | live | VVD12, VVL1, VXD15, VXL1 | Android kernels do not fill `TPIDRRO_EL0` [inferred], so on this phone RDTSCP and RDPID keep FEX's slow path. |
 | C13.3 | live | GRD3 | Patch 0001 is the only fix for error 433 found: WineHQ, all 773 open merge requests, wine-staging and Valve's branches have none, and !11829 alone would not fix |

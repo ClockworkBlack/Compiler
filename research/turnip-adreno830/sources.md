@@ -29,7 +29,7 @@ Phoronix, "Adreno Gen 8 Vulkan Graphics Merged For Mesa 26.0 To Support The Snap
 
 ## GameNative (github.com/utkarshdalal/GameNative)
 
-- Source at `645da3f` (tag `v1.4.2-prerelease`, 2 Dec 2026):
+- Source at `645da3f` (the tag `v1.4.2-prerelease` on 2 Dec 2026; the tag moved to `f674209` on 3 Dec, which contains it):
   - `app/src/main/java/app/gamenative/utils/ContainerUtils.kt` (default driver per GPU);
   - `app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt` (`TU_DEBUG` handling);
   - `app/src/main/java/com/winlator/container/Container.java` (default variables);

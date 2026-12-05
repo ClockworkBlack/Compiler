@@ -20342,7 +20342,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-13.md",
    "row": 32,
-   "data": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 nothing bounded how far the game thread ran ahead of `dxvk-cs`.",
+   "data": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 only Present's frame-latency wait (`SyncFrameLatency`) and staging-memory throttling bounded how far the game thread ran ahead of `dxvk-cs` within a frame.",
    "label": "[doc]",
    "figures": [
     {
@@ -20366,7 +20366,7 @@
    },
    "belongs": "link 14; refines D14.16: the 3.1.1 → 3.2 step of C14.4 also changes CS back-pressure, relevant if GTA V is CPU-bound (O14.4)",
    "checked": "src",
-   "digest": "6c4844d5bb49",
+   "digest": "01af0113d452",
    "status": "not graded",
    "judged": null
   },
@@ -27933,7 +27933,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md",
    "row": 50,
-   "data": "FEX `15f30601b` (11 Nov 2026, main only) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
+   "data": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
    "label": "[lead]",
    "figures": [
     {
@@ -27953,7 +27953,7 @@
    },
    "belongs": "link 13; a risk for any FEX-2612 in GameNative's Proton 11.0-2 containers (C13.9)",
    "checked": "src",
-   "digest": "3eaa07425cfd",
+   "digest": "fc42085843ed",
    "status": "not graded",
    "judged": null
   },
@@ -40257,7 +40257,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-13-fold7-firmware-and-android-link10.md",
    "row": 29,
    "data": "One UI 9 for the Fold 7: the beta opened on 1 Sep 2026 in India, Korea, the UK and the US (Samsung Mobile Press); Korea's first stable build F966NKSUCCZIH (5 Sep patch) is dated 28 Sep 2026 on Samsung's Korean update page; US carrier models followed from 2 Oct, India and Europe on 5–6 Oct.",
-   "label": "[doc]",
+   "label": "[vendor] (the beta); [doc] (28 Sep); [report] (the rollout)",
    "figures": [
     {
      "value": "28",
@@ -40272,7 +40272,7 @@
    },
    "belongs": "link 10; adds the rollout to D10.4 (the SM-F966U1 on 6 Oct)",
    "checked": "report",
-   "digest": "c4f648e09e56",
+   "digest": "dd99f2e2948e",
    "status": "not graded",
    "judged": null
   },
@@ -41693,7 +41693,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link10.md",
    "row": 18,
    "data": "One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report, Galaxy S25-series).",
-   "label": "[8E]",
+   "label": "[8E] [report]",
    "figures": [],
    "source": {
     "cell": "[research/13-wine-proton/02](../../research/13-wine-proton/02-open-questions-answered.md), section 20",
@@ -41703,7 +41703,7 @@
    },
    "belongs": "link 10; the owner's One UI 8.0 (D10.4) predates the fix",
    "checked": "report",
-   "digest": "988922e3291f",
+   "digest": "81aa64d82f74",
    "status": "not graded",
    "judged": null
   },
@@ -43623,7 +43623,7 @@
     "heading": "GTA V Legacy (DirectX 11)",
     "lines": null
    },
-   "belongs": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on any DXVK 3.x (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
+   "belongs": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on DXVK 3.1 and later (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
    "checked": "src",
    "digest": "b46445be986e",
    "status": "not graded",
@@ -43870,7 +43870,7 @@
     "heading": "Summary",
     "lines": null
    },
-   "belongs": "link 12: dates the Gen8 builds behind D12.34 and L12.9",
+   "belongs": "link 12: the tester's dating; StevenMXZ's Gen8 tags are named from 10 Jan 2026 (`Turnip-Gen8-20260110-…`), and its `v26` is a commit of 5 Feb",
    "checked": "report",
    "digest": "00a236f3c305",
    "status": "not graded",
@@ -50432,7 +50432,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/research-gamenative-link11.md",
    "row": 19,
-   "data": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; `v886.6` and `v891.17` (24 Nov), \"restore Gen8 profiles and disable A8xx concurrent binning\"; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
+   "data": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; Qualcomm driver packages `v886.6` (A7xx) and `v891.17` (A8xx) (24 Nov), tagged at the repository's commit \"restore Gen8 profiles and disable A8xx concurrent binning\", which no Turnip release carries yet; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
    "label": "[doc]; [report] (WinNative)",
    "figures": [
     {
@@ -50450,9 +50450,9 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "link 12; with D12.20 (upstream keeps concurrent binning off) and D12.19 (V30 bins concurrently by default): newer community packages also turn it off",
+   "belongs": "link 12; with D12.20 (upstream keeps concurrent binning off) and D12.19 (V30 bins concurrently by default): the repository's build scripts now turn it off, in no Turnip release yet",
    "checked": "repo",
-   "digest": "256469179eff",
+   "digest": "59924cdf4fee",
    "status": "not graded",
    "judged": null
   },
@@ -50941,7 +50941,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/research-gamenative-link5.md",
    "row": 17,
-   "data": "GameNative's suggested trial of its anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
+   "data": "The report's suggested trial of GameNative's anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
    "label": "[inferred] (the account risk, the CPU limit); [doc] (the menu paths)",
    "figures": [],
    "source": {
@@ -50952,7 +50952,7 @@
    },
    "belongs": "link 16 (anti-cheat mode, D13.43, D13.49); link 5 for the cool start (C5.1); not a GTA V route (Legacy keeps it off, D17.24)",
    "checked": "report",
-   "digest": "787c13984987",
+   "digest": "5018b77cc780",
    "status": "not graded",
    "judged": null
   },
@@ -53902,7 +53902,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md",
    "row": 43,
-   "data": "The track's README says GameNative PR #2520 is in \"v1.4.2-prerelease, tagged 2 Dec 2026 at 645da3f\" (containing merge 7a79381), still in no stable release.",
+   "data": "The track's README says GameNative PR #2520 is in v1.4.2-prerelease, built 3 Dec 2026 from f674209 (which contains merge 7a79381; the 2 Dec run on 645da3f was cancelled), still in no stable release. Corrected 5 Dec: it quoted the README before its 4 Dec rewrite (tagged 2 Dec at 645da3f)",
    "label": "[doc]",
    "figures": [],
    "source": {
@@ -53911,9 +53911,9 @@
     "heading": "What this changes in earlier reports",
     "lines": null
    },
-   "belongs": "link 12; contradicts D12.68 and D13.50 (the chain lines are newer): the published v1.4.2-prerelease is `f674209`, uploaded 3 Dec; the run on `645da3f` was cancelled. #2520 stays in no stable release",
+   "belongs": "link 12; agrees with D12.68 and D13.50. #2520 stays in no stable release",
    "checked": "report",
-   "digest": "c44a4368d671",
+   "digest": "d09ce2f58758",
    "status": "not graded",
    "judged": null
   },

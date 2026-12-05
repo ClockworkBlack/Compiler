@@ -9,7 +9,7 @@
   "open": 229,
   "checked_src": 1687,
   "checked_repo": 463,
-  "contradictions": 40
+  "contradictions": 39
  },
  "slices": [
   {
@@ -33869,7 +33869,7 @@
      "id": "VQD2",
      "kind": "D",
      "line": 32,
-     "text": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 nothing bounded how far the game thread ran ahead of `dxvk-cs`.",
+     "text": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 only Present's frame-latency wait (`SyncFrameLatency`) and staging-memory throttling bounded how far the game thread ran ahead of `dxvk-cs` within a frame.",
      "label": "[doc]",
      "labels": [
       "[doc]"
@@ -46959,7 +46959,7 @@
      "id": "WED16",
      "kind": "D",
      "line": 50,
-     "text": "FEX `15f30601b` (11 Nov 2026, main only) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
+     "text": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
      "label": "[lead]",
      "labels": [
       "[lead]"
@@ -68513,9 +68513,11 @@
      "kind": "D",
      "line": 29,
      "text": "One UI 9 for the Fold 7: the beta opened on 1 Sep 2026 in India, Korea, the UK and the US (Samsung Mobile Press); Korea's first stable build F966NKSUCCZIH (5 Sep patch) is dated 28 Sep 2026 on Samsung's Korean update page; US carrier models followed from 2 Oct, India and Europe on 5–6 Oct.",
-     "label": "[doc]",
+     "label": "[report]",
      "labels": [
-      "[doc]"
+      "[doc]",
+      "[vendor]",
+      "[report]"
      ],
      "checked": "report",
      "source": [
@@ -70029,9 +70031,10 @@
      "kind": "D",
      "line": 18,
      "text": "One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report, Galaxy S25-series).",
-     "label": "[8E]",
+     "label": "[report]",
      "labels": [
-      "[8E]"
+      "[8E]",
+      "[report]"
      ],
      "checked": "report",
      "source": [
@@ -72861,7 +72864,7 @@
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Legacy (DirectX 11)\"",
-     "belongs_to": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on any DXVK 3.x (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
+     "belongs_to": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on DXVK 3.1 and later (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
      "links": [
       14
      ],
@@ -73387,14 +73390,11 @@
       }
      ],
      "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-     "belongs_to": "link 12: dates the Gen8 builds behind D12.34 and L12.9",
+     "belongs_to": "link 12: the tester's dating; StevenMXZ's Gen8 tags are named from 10 Jan 2026 (`Turnip-Gen8-20260110-…`), and its `v26` is a commit of 5 Feb",
      "links": [
       12
      ],
-     "chain_ids": [
-      "D12.34",
-      "L12.9"
-     ],
+     "chain_ids": [],
      "contradicts": []
     },
     {
@@ -81832,7 +81832,7 @@
      "id": "YJD2",
      "kind": "D",
      "line": 19,
-     "text": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; `v886.6` and `v891.17` (24 Nov), \"restore Gen8 profiles and disable A8xx concurrent binning\"; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
+     "text": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; Qualcomm driver packages `v886.6` (A7xx) and `v891.17` (A8xx) (24 Nov), tagged at the repository's commit \"restore Gen8 profiles and disable A8xx concurrent binning\", which no Turnip release carries yet; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
      "label": "[report]",
      "labels": [
       "[doc]",
@@ -81853,7 +81853,7 @@
       }
      ],
      "source_text": "[gamenative/07](../../research/gamenative/07-bleeding-edge-and-upstream.md), section 4; [FPS note](../../research/fps/notes/ocarina-adreno830-driver-mesh.md), claim 13 (v40 of 23 Nov, one driver for a6xx, a7xx and a8xx)",
-     "belongs_to": "link 12; with D12.20 (upstream keeps concurrent binning off) and D12.19 (V30 bins concurrently by default): newer community packages also turn it off",
+     "belongs_to": "link 12; with D12.20 (upstream keeps concurrent binning off) and D12.19 (V30 bins concurrently by default): the repository's build scripts now turn it off, in no Turnip release yet",
      "links": [
       12
      ],
@@ -82966,7 +82966,7 @@
      "id": "YGD1",
      "kind": "D",
      "line": 17,
-     "text": "GameNative's suggested trial of its anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
+     "text": "The report's suggested trial of GameNative's anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
      "label": "[inferred]",
      "labels": [
       "[doc]",
@@ -83402,7 +83402,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "staged_as": [
@@ -83468,7 +83468,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 756
+       "found_at_line": 765
       }
      ],
      "staged_as": [
@@ -83573,7 +83573,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83601,7 +83601,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83629,7 +83629,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 756
+       "found_at_line": 765
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83658,7 +83658,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83687,7 +83687,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83716,7 +83716,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83742,7 +83742,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 371
+       "found_at_line": 380
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83771,7 +83771,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 756
+       "found_at_line": 765
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83861,7 +83861,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 578
+       "found_at_line": 587
       }
      ],
      "staged_as": [],
@@ -83927,7 +83927,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 736
+       "found_at_line": 745
       }
      ],
      "staged_as": [
@@ -83957,7 +83957,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 736
+       "found_at_line": 745
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
@@ -84003,7 +84003,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 330
+       "found_at_line": 339
       }
      ],
      "staged_as": [
@@ -84079,7 +84079,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 330
+       "found_at_line": 339
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84108,7 +84108,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 330
+       "found_at_line": 339
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84136,7 +84136,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 330
+       "found_at_line": 339
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -84163,7 +84163,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 330
+       "found_at_line": 339
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84187,7 +84187,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 330
+       "found_at_line": 339
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -86899,7 +86899,7 @@
      "id": "YVD16",
      "kind": "D",
      "line": 43,
-     "text": "The track's README says GameNative PR #2520 is in \"v1.4.2-prerelease, tagged 2 Dec 2026 at 645da3f\" (containing merge 7a79381), still in no stable release.",
+     "text": "The track's README says GameNative PR #2520 is in v1.4.2-prerelease, built 3 Dec 2026 from f674209 (which contains merge 7a79381; the 2 Dec run on 645da3f was cancelled), still in no stable release. Corrected 5 Dec: it quoted the README before its 4 Dec rewrite (tagged 2 Dec at 645da3f)",
      "label": "[doc]",
      "labels": [
       "[doc]"
@@ -86914,7 +86914,7 @@
       }
      ],
      "source_text": "[turnip-adreno830/README](../../research/turnip-adreno830/README.md), \"What this changes in earlier reports\"",
-     "belongs_to": "link 12; contradicts D12.68 and D13.50 (the chain lines are newer): the published v1.4.2-prerelease is `f674209`, uploaded 3 Dec; the run on `645da3f` was cancelled. #2520 stays in no stable release",
+     "belongs_to": "link 12; agrees with D12.68 and D13.50. #2520 stays in no stable release",
      "links": [
       12
      ],
@@ -86922,10 +86922,7 @@
       "D12.68",
       "D13.50"
      ],
-     "contradicts": [
-      "D12.68",
-      "D13.50"
-     ]
+     "contradicts": []
     },
     {
      "id": "YVL1",
@@ -152453,7 +152450,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 317
+       "found_at_line": 326
       }
      ],
      "staged_as": [],
@@ -153366,7 +153363,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 363
+       "found_at_line": 372
       }
      ],
      "staged_as": [],
@@ -158780,7 +158777,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "staged_as": [
@@ -158888,7 +158885,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 188
+       "found_at_line": 197
       }
      ],
      "staged_as": [],
@@ -158902,7 +158899,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 807
+       "found_at_line": 816
       }
      ],
      "staged_as": [
@@ -158962,7 +158959,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -158988,7 +158985,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159016,7 +159013,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159042,7 +159039,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159068,7 +159065,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159094,7 +159091,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 109
+       "found_at_line": 118
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
