@@ -290,8 +290,9 @@ class Index:
                f"- The same list for a program, {where}: "
                f"{count[READY]} ready to fold in, {count[NEEDS_LABEL]} need a label first, "
                f"{count[NOTHING]} hold nothing to fold in.",
-               "- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other "
-               "hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]."]
+               "- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] "
+               "another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or "
+               "documentation, [vendor], [report], [inferred], [lead]."]
         if not deep:
             out.append("- This index covers the files directly in this folder; each subfolder has its own.")
         if uncited:
