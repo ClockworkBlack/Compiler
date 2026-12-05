@@ -108,6 +108,11 @@ class BenchParseTest(unittest.TestCase):
         self.assertEqual((smp["gpu_mhz"], smp["gpu_busy_pct"]), (900, 45))
         self.assertEqual(smp["_pids"], [4242, 5000])
         self.assertAlmostEqual(smp["power_w"], 7.38, places=2)
+        # 5 Dec 2026 on F966U1UES5AYJ3: gpuclk refused, clock_mhz read
+        smp = bench.parse_sample(text.replace("@@GPU\n900000000\n45 %\n",
+                                              "@@GPU\n/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: "
+                                              "Permission denied\n45 %\n@@GPUMHZ\n222\n"), 43.0, 10321)
+        self.assertEqual((smp["gpu_mhz"], smp["gpu_busy_pct"]), (222, 45))
         self.assertEqual(smp["battery_c"], 36.0)
         # skin 39.6 C against its own SEVERE threshold of 43 C: (39.6 - 13) / 30
         self.assertAlmostEqual(smp["headroom_approx"], 0.887, places=3)

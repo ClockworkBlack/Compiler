@@ -57,6 +57,7 @@ SAMPLE_SCRIPT = (
     "echo @@BATTERY; dumpsys battery 2>&1; "
     "echo @@CPU; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p $(cat $p/scaling_cur_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage 2>&1; "
+    "echo @@GPUMHZ; cat /sys/class/kgsl/kgsl-3d0/clock_mhz 2>&1; "
     "echo @@POWER; cat /sys/class/power_supply/battery/current_now 2>&1; cat /sys/class/power_supply/battery/voltage_now 2>&1; "
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
@@ -135,6 +136,12 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
     gpu_lines = [ln for ln in sec.get("GPU", "").splitlines() if ln.strip()]
     gpu_hz = _int(gpu_lines[0]) if gpu_lines else None
     gpu_busy = _int(gpu_lines[1].replace("%", "")) if len(gpu_lines) > 1 else None
+    # gpuclk is refused on F966U1UES5AYJ3 while clock_mhz reads (5 Dec 2026,
+    # research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt): fall back to it, in MHz.
+    if gpu_hz is None:
+        mhz = [ln.strip() for ln in sec.get("GPUMHZ", "").splitlines() if ln.strip()]
+        if mhz and mhz[0].isdigit():
+            gpu_hz = int(mhz[0]) * 1_000_000
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
