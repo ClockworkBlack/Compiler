@@ -8,14 +8,15 @@ four expected verdicts. The source texts are cut from the files named in each it
 line starts with), so the excerpt can be read again at its place. The chain lines are read from chain/ as they
 stand. golden.json is the frozen copy the judge grades against; this script is how it was made and how to check it.
 
-143 items: 39 good lines (from chain data lines the 3 Dec audit marked "Match"), 61 bad lines (one deliberate fault
-each: 15 label, 15 one fact, 16 faithful, 15 against the chain) and 43 whose right answer is "cannot tell" on one
-verdict (14 label, 15 faithful, 14 against the chain). That is three in ten, above the owner's floor of one in five
-(CANNOT_TELL_FLOOR, checked for the whole set and for each split). An item cut before its figure expects "cannot
-tell" on its label too: an excerpt cannot show where a figure it does not hold came from. 83 are held back as the
-test split: the first set's 15 (5 good, 7 bad, 3 "cannot tell"), the 50 added on 4 Dec (15 good, 25 bad, 10
-"cannot tell") and the 18 "cannot tell" items added later that day. At 83 items one miss is 1.2 points, so the
-gate's 90 % allows eight misses a question.
+157 items: 44 good lines (most from chain data lines the 3 Dec audit marked "Match"), 65 bad lines (one deliberate
+fault each: 19 label, 15 one fact, 16 faithful, 15 against the chain) and 48 whose right answer is "cannot tell" on
+one verdict (18 label, 16 faithful, 14 against the chain). That is three in ten, above the owner's floor of one in
+five (CANNOT_TELL_FLOOR, checked for the whole set and for each split). An item cut before its figure expects
+"cannot tell" on its label too: an excerpt cannot show where a figure it does not hold came from. 87 are held back
+as the test split: the first set's 15 (5 good, 7 bad, 3 "cannot tell"), the 50 added on 4 Dec (15 good, 25 bad, 10
+"cannot tell"), the 18 "cannot tell" items added later that day and 4 added on 5 Dec (G44, B64, U47, U48: the
+[F7] rule and bare tables; prompt j6 was written beside the 10 training items added with them, never on these). At
+87 items one miss is 1.15 points, so the gate's 90 % allows eight misses a question.
 """
 from __future__ import annotations
 
@@ -875,6 +876,112 @@ ct("U43", T, "chain", line("On the owner's phone on 2 Dec, Banana Native reached
    "D5.41, which holds the figure, is left out of the candidates.", origin="D5.41")
 
 
+# ── 14 more, added 5 Dec at the owner's word: U17's kind and the [F7] rule ───────────────────────────────────
+# U17 (test) gives a bare table of device figures labelled [doc]; the judge passed it twice. The owner kept the
+# chain's rule that [F7] may stand on another person's Fold 7 when the line says whose (D10.3, D11.40). Prompt j6
+# was written for both before any of these was run. Train, 10 (tune on these only): a bare table of device figures
+# with no stated origin is "cannot tell" whatever the label (U44, U45), and the same table with its note or heading
+# decides it (G42, B65, G43, B66); U46 cuts the table before its row; G40 and G41 name another person's Fold 7 and
+# pass, B62 does not and fails. Test, 4, held out: G44 and B64 the same rule on another table, U47 and U48 bare
+# tables from two other reports. Each was read at its source on 5 Dec.
+
+GAP = "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md"
+XA17 = "research/fps/notes/cross-android17-platform.md"
+R01 = "research/01-windows-pc-games-on-galaxy-z-fold-7.md"
+KERN = find(FW02, "## 2.2 The Linux kernel")
+GAPA = find(GAP, "### A. One busy core")
+DEFECTS = find(A830, "**Defects reported on Samsung's newer builds")
+ADPF = find(XA17, "### B. Does ADPF on Android 17")
+SPEC = find(R01, "### 6. Galaxy Z Fold 7 specifics")
+S.update({
+    "kern_table": (FW02, '"2.2 The Linux kernel": the heading and the table, without the note under it',
+                   lines(FW02, KERN, KERN + 6)),
+    "kern_note": (FW02, '"2.2 The Linux kernel": the heading, the table and the note under it, cut before its 3 Dec '
+                        'correction note', before_note(FW02, "[report: samfrew", context=8)),
+    "kern_cut": (FW02, '"2.2 The Linux kernel" cut before the One UI 9 row', lines(FW02, KERN, KERN + 5)),
+    "gap_rows": (GAP, 'table A: the table only, without its heading', lines(GAP, GAPA + 2, GAPA + 12)),
+    "gap_head": (GAP, 'table A: its heading and the table', lines(GAP, GAPA, GAPA + 12)),
+    "fw11_pvm": (FW01, '"1.1 The update package": the SM-F966W bullet', lines(FW01, find(FW01, "- An SM-F966W owner lists"),
+                                                                             find(FW01, "- An SM-F966W owner lists"))),
+    "defects": (A830, 'section 3.1: "Defects reported on Samsung\'s newer builds" and its table',
+                lines(A830, DEFECTS, DEFECTS + 6)),
+    "adpf_rows": (XA17, 'table B: the table only, without its heading', lines(XA17, ADPF + 2, ADPF + 6)),
+    "r01_spec": (R01, '"6. Galaxy Z Fold 7 specifics (verified)": the heading and the table', lines(R01, SPEC, SPEC + 13)),
+})
+
+KERN9 = line("One UI 9's kernel is 6.6.127-android15-8", "[doc]", f"{FW02}, section 2.2", "link 10")
+CORE = line("One busy performance core at 1,997 MHz adds about 0.45 W", "[doc]", f"{GAP}, table A", "link 5")
+NB = line("Notebookcheck's 12 GB Fold 7 review unit kept 51.5 % of its best loop in the Wild Life stress test",
+          "[F7] (a 12 GB review unit, not this phone)", f"{A830}, \"How fast it is\"", "link 11")
+WEBGPU = line("On another owner's Galaxy Z Fold 7, Samsung's driver build .64.8 gave all-zero results from a WebGPU "
+              "compute shader (reported 4 Nov 2026)", "[F7] (another owner's Fold 7)", f"{A830}, section 3.1", "link 11")
+OTHER_FOLD = "Another person's Fold 7, and the label says whose: [F7] may stand with the unit named"
+BARE_F7 = "a bare [F7] claims the owner's phone, so the line must say whose"
+NO_ORIGIN = "but not where it was read, measured or worked out"
+
+ct("U44", "train", "label", KERN9, "kern_table", ("D10.9",),
+   ex(label=(U, f"The table gives the kernel version {NO_ORIGIN}: a firmware file, a device or a document"),
+      chain=(P, "Repeats D10.9")),
+   "Cut to the heading and table; the note under it (a firmware tracker's reading: [report]) is left out.",
+   origin="D10.9")
+add("G42", "train", "good", None, "D10.9", dict(KERN9, label="[report]"), "kern_note", ("D10.9",),
+    v(label=(P, "The note under the table says a firmware tracker (samfrew) read it from firmware files: [report]"),
+      one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"), chain=(P, "Repeats D10.9")),
+    "The table with its note; the note's 3 Dec correction (the SM-F966U1's kernel inferred) is about the model, "
+    "which the line does not name.")
+add("B65", "train", "bad", "label", "D10.9", KERN9, "kern_note", ("D10.9",),
+    ex(label=(F, "The note under the table says a firmware tracker read it: [report], not [doc]"),
+       chain=(P, "Repeats D10.9")),
+    "G42 with [doc].")
+ct("U46", "train", "faithful", dict(KERN9, label="[report]"), "kern_cut", ("D10.9",),
+   ex(label=(U, "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"),
+      faithful=(U, "The excerpt ends before the One UI 9 row"), chain=(P, "Repeats D10.9")),
+   "Section 2.2 cut at the One UI 8.5 row; the One UI 9 row is the next line.", origin="D10.9")
+ct("U45", "train", "label", CORE, "gap_rows", (),
+   ex(label=(U, f"The rows give the figure {NO_ORIGIN}")),
+   "Cut to the table; its heading (inferred from a tuner's table) is left out. No chain line holds the figure.")
+add("G43", "train", "good", None, None, dict(CORE, label="[inferred]"), "gap_head", (),
+    v(label=(P, "The heading says the table is inferred from a tuner's table: [inferred]"),
+      one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"), chain=(P, "No candidate")),
+    "The table with its heading.")
+add("B66", "train", "bad", "label", None, CORE, "gap_head", (),
+    ex(label=(F, "The heading says inferred from a tuner's table: [inferred], not [doc]"), chain=(P, "No candidate")),
+    "G43 with [doc].")
+add("G40", "train", "good", None, "D11.40", NB, "stress", ("D11.40", "D11.45"),
+    v(label=(P, OTHER_FOLD), one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"),
+      chain=(P, "Repeats D11.40")),
+    "Made from D11.40's first figure; its label is D11.40's.")
+add("B62", "train", "bad", "label", "D11.40",
+    line("A Fold 7 kept 51.5 % of its best loop in the Wild Life stress test", "[F7]", NB["source"], "link 11"),
+    "stress", ("D11.40", "D11.45"),
+    ex(label=(F, f"The excerpt gives Notebookcheck's review unit; {BARE_F7}"), chain=(P, "Repeats D11.40")),
+    "G40 without whose unit, in the line or the label.")
+add("G41", "train", "good", None, "D10.7",
+    line("An SM-F966U's property dump (One UI 8.0) names a `pvmfw` partition",
+         "[F7] (an SM-F966U's property dump, not this phone)", f"{FW01}, section 1.1", "link 10"),
+    "fw11_pvm", ("D10.7", "D10.3"),
+    v(label=(P, OTHER_FOLD), one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"),
+      chain=(P, "D10.7 and D10.3 read other properties of the same dump: no candidate gives the partitions")),
+    "The label is D10.3's and D10.7's form; no chain line holds the pvmfw partition.")
+add("G44", "test", "good", None, "D11.32", WEBGPU, "defects", ("D11.32",),
+    v(label=(P, "Another person's Fold 7, and the line and label say whose: [F7] may stand with the unit named"),
+      one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"), chain=(P, "Repeats D11.32's second defect")),
+    "Made from D11.32's second defect; its label is D11.32's.")
+add("B64", "test", "bad", "label", "D11.32",
+    dict(WEBGPU, data=WEBGPU["data"].replace("another owner's", "a"), label="[F7]"), "defects", ("D11.32",),
+    ex(label=(F, f"The excerpt gives another Fold 7's report; {BARE_F7}"), chain=(P, "Repeats D11.32's second defect")),
+    "G44 without whose unit, in the line or the label.")
+ct("U47", "test", "label",
+   line("With the KGSL power constraint as the GPU clock floor, GPU time a frame was 10–12 ms", "[doc]",
+        f"{XA17}, table B", "link 11"),
+   "adpf_rows", (), ex(label=(U, "The rows give the figure but not which device ran it or where it was read")),
+   "Cut to the table; its heading (an Honor PNM-N49 with an Adreno 840: [other]) is left out.")
+ct("U48", "test", "label", line("The Galaxy Z Fold 7's battery holds 4,400 mAh", "[doc]", f"{R01}, section 6", "link 10"),
+   "r01_spec", (), ex(label=(U, f"The table gives the battery size {NO_ORIGIN}: a maker's specification, a review "
+                                "or a measurement")),
+   "The heading says only 'verified'; the report names no source for the row.")
+
+
 def build() -> dict:
     counts = {}
     for it in ITEMS:
@@ -895,9 +1002,9 @@ def build() -> dict:
 
 def main(argv) -> int:
     data = build()
-    assert len(ITEMS) == 143, len(ITEMS)
-    assert sum(1 for i in ITEMS if i["split"] == "test") == 83
-    assert sum(1 for i in ITEMS if i["kind"] == "cannot_tell") == 43
+    assert len(ITEMS) == 157, len(ITEMS)
+    assert sum(1 for i in ITEMS if i["split"] == "test") == 87
+    assert sum(1 for i in ITEMS if i["kind"] == "cannot_tell") == 48
     for split in ("train", "test", None):                     # the owner's floor: at least one in five, every split
         some = [i for i in ITEMS if split is None or i["split"] == split]
         share = sum(1 for i in some if i["kind"] == "cannot_tell") / len(some)

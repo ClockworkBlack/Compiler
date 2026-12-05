@@ -43,9 +43,11 @@ from .observe import Held, Overrun, Stop  # noqa: F401  (Stop is judge.Stop to t
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j5"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
+PROMPT_VERSION = "j6"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
                                # j4: the source cell given; j5: named devices count with their chip, an excerpt without
-                               # the figure cannot show its origin, and the chain question first asks "the same thing?"
+                               # the figure cannot show its origin, and the chain question first asks "the same thing?";
+                               # j6 (5 Dec): [F7] fits another person's Fold 7 when the line says whose (the chain's rule,
+                               # kept by the owner), and a bare table of device figures is not [doc] (golden U17)
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
@@ -73,16 +75,24 @@ For every item give four verdicts, each "pass", "fail" or "cannot tell", with on
 Each item gives the line, its label, "source" (where the line says it came from: the file and section it was \
 read from) and "source_excerpt" (the text read there).
 
-label - does the line's label fit where its figure came from? [F7] measured on the owner's Galaxy Z Fold 7 (its \
-own logs or readings); [8E] another device with the Fold 7's chip, the Snapdragon 8 Elite (Adreno 830 GPU), such as \
-a Galaxy S25, an AYN Odin 3 or a POCO F7 Ultra; [other] different hardware, the newer 8 Elite Gen 5 (Adreno 840) \
-included; [doc] source code or documentation; [vendor] a maker's claim; [report] someone else's report or test; \
-[inferred] worked out, not measured; [lead] an unchecked lead; "-" a line that records missing data. A named \
-device counts with its known chip. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is \
-[F7]; so is a figure read from a log file or record the source names as the owner's Fold 7's. pass: the excerpt \
-ties the figure to the label's origin. fail: the excerpt ties the figure to another origin (for example [F7] on \
-another device's figure). cannot tell: the excerpt gives the figure but not what decides the label (whose device, \
-or whether it was read, measured or worked out); never assume the owner's phone for such a figure. Also cannot \
+label - does the line's label fit where its figure came from? [F7] measured on a Galaxy Z Fold 7: the owner's \
+phone (its own logs or readings), or another person's Fold 7 when the line or its label says whose (a reviewer's \
+unit, another owner's, a named model such as an SM-F966U) or names the record (a property dump, a database entry, a \
+benchmark listing); a bare [F7] claims the owner's phone. [8E] another device with the Fold 7's chip, the \
+Snapdragon 8 Elite (Adreno 830 GPU), such as a Galaxy S25, an AYN Odin 3 or a POCO F7 Ultra; [8E] also fits another \
+person's Fold 7. [other] different hardware, the newer 8 Elite Gen 5 (Adreno 840) included; [doc] source code or \
+documentation; [vendor] a maker's claim; [report] someone else's report or test; [inferred] worked out, not \
+measured; [lead] an unchecked lead; "-" a line that records missing data. A named device counts with its known \
+chip. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is [F7]; so is a figure read from \
+a log file or record the source names as the owner's Fold 7's. pass: the excerpt ties the figure to the label's \
+origin. fail: the excerpt ties the figure to another origin (for example [F7] on another device's figure, or a bare \
+[F7] on a figure the excerpt gives as another person's Fold 7's). cannot tell: the excerpt gives the figure but not \
+what decides the label (whose device, or whether it was read, measured or worked out); never assume the owner's \
+phone for such a figure. A table, list or figure in a report says nothing by itself about where it came from: for a \
+figure about hardware or a device (a clock, bandwidth, power, temperature, frame rate, timing, capacity, a version a \
+device runs) the excerpt must name the device it ran on or the source it was read in, or show the working; when it \
+names none of these, cannot tell, whatever the label. Only a claim about what code or a document itself says or does \
+(a project's code, commits, settings, release notes, calendar, licence) can be [doc] from its subject. Also cannot \
 tell when the excerpt does not hold the line's figure or finding at all, even if the line names a device or source.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \

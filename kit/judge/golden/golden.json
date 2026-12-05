@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "6dd8e45",
+ "read_at_commit": "3bf0847",
  "verdicts": [
   "label",
   "one_fact",
@@ -9,12 +9,12 @@
   "chain"
  ],
  "counts": {
-  "test:bad": 32,
-  "test:cannot_tell": 31,
-  "test:good": 20,
-  "train:bad": 29,
-  "train:cannot_tell": 12,
-  "train:good": 19
+  "test:bad": 33,
+  "test:cannot_tell": 33,
+  "test:good": 21,
+  "train:bad": 32,
+  "train:cannot_tell": 15,
+  "train:good": 23
  },
  "note": "Each item's source.text is what the judge is given; source.excerpt says how it was cut. 'checked' says how the item was checked by hand. Items B28-B36 quote a line as it read before its 3 Dec correction note, so they are faithful to that text and contradict the chain.",
  "items": [
@@ -6627,6 +6627,609 @@
     }
    },
    "checked": "D5.41, which holds the figure, is left out of the candidates."
+  },
+  {
+   "id": "U44",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D10.9",
+   "line": {
+    "data": "One UI 9's kernel is 6.6.127-android15-8",
+    "label": "[doc]",
+    "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.2",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
+    "excerpt": "\"2.2 The Linux kernel\": the heading and the table, without the note under it",
+    "text": "## 2.2 The Linux kernel\n\n| One UI | Kernel | Android build ID |\n|---|---|---|\n| 8.0 (the owner's) | 6.6.57-android15-8-…-abogki…-4k | BP2A.250605.031.A3 |\n| 8.5 | 6.6.98-android15-8-…-abogki…-4k | BP4A.251205.006 |\n| 9 | 6.6.127-android15-8-…-abogkiF966USQSECZK2-4k | CP2A.260605.016 (API 37) |",
+    "sha1": "2e715b698077"
+   },
+   "candidates": [
+    {
+     "id": "D10.9",
+     "text": "[report] (samfrew) samfrew's pages, read from Fold 7 firmware files: kernel 6.6.57-android15-8-…-4k on One UI 8.0 (BP2A.250605.031.A3), 6.6.98 on One UI 8.5 (BP4A.251205.006) and 6.6.127 on One UI 9 (CP2A.260605.016): Google's generic kernel, branch android15-6.6, 4 KB pages, vendor base Android 15 on all three. The pages are the carrier SM-F966U's plus one SM-F966U1 build on One UI 8.0 (UES7AZA1); for 8.5 and 9 the SM-F966U1's kernel is inferred"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The table gives the kernel version but not where it was read, measured or worked out: a firmware file, a device or a document"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.9"
+    }
+   },
+   "checked": "Cut to the heading and table; the note under it (a firmware tracker's reading: [report]) is left out."
+  },
+  {
+   "id": "G42",
+   "split": "train",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D10.9",
+   "line": {
+    "data": "One UI 9's kernel is 6.6.127-android15-8",
+    "label": "[report]",
+    "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.2",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
+    "excerpt": "\"2.2 The Linux kernel\": the heading, the table and the note under it, cut before its 3 Dec correction note",
+    "text": "## 2.2 The Linux kernel\n\n| One UI | Kernel | Android build ID |\n|---|---|---|\n| 8.0 (the owner's) | 6.6.57-android15-8-…-abogki…-4k | BP2A.250605.031.A3 |\n| 8.5 | 6.6.98-android15-8-…-abogki…-4k | BP4A.251205.006 |\n| 9 | 6.6.127-android15-8-…-abogkiF966USQSECZK2-4k | CP2A.260605.016 (API 37) |\n\n[report: samfrew, read from SM-F966U firmware files; the US unlocked firmware uses the same kernel build as the carrier firmware].",
+    "sha1": "9873a03762ac"
+   },
+   "candidates": [
+    {
+     "id": "D10.9",
+     "text": "[report] (samfrew) samfrew's pages, read from Fold 7 firmware files: kernel 6.6.57-android15-8-…-4k on One UI 8.0 (BP2A.250605.031.A3), 6.6.98 on One UI 8.5 (BP4A.251205.006) and 6.6.127 on One UI 9 (CP2A.260605.016): Google's generic kernel, branch android15-6.6, 4 KB pages, vendor base Android 15 on all three. The pages are the carrier SM-F966U's plus one SM-F966U1 build on One UI 8.0 (UES7AZA1); for 8.5 and 9 the SM-F966U1's kernel is inferred"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "The note under the table says a firmware tracker (samfrew) read it from firmware files: [report]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.9"
+    }
+   },
+   "checked": "The table with its note; the note's 3 Dec correction (the SM-F966U1's kernel inferred) is about the model, which the line does not name."
+  },
+  {
+   "id": "B65",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D10.9",
+   "line": {
+    "data": "One UI 9's kernel is 6.6.127-android15-8",
+    "label": "[doc]",
+    "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.2",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
+    "excerpt": "\"2.2 The Linux kernel\": the heading, the table and the note under it, cut before its 3 Dec correction note",
+    "text": "## 2.2 The Linux kernel\n\n| One UI | Kernel | Android build ID |\n|---|---|---|\n| 8.0 (the owner's) | 6.6.57-android15-8-…-abogki…-4k | BP2A.250605.031.A3 |\n| 8.5 | 6.6.98-android15-8-…-abogki…-4k | BP4A.251205.006 |\n| 9 | 6.6.127-android15-8-…-abogkiF966USQSECZK2-4k | CP2A.260605.016 (API 37) |\n\n[report: samfrew, read from SM-F966U firmware files; the US unlocked firmware uses the same kernel build as the carrier firmware].",
+    "sha1": "9873a03762ac"
+   },
+   "candidates": [
+    {
+     "id": "D10.9",
+     "text": "[report] (samfrew) samfrew's pages, read from Fold 7 firmware files: kernel 6.6.57-android15-8-…-4k on One UI 8.0 (BP2A.250605.031.A3), 6.6.98 on One UI 8.5 (BP4A.251205.006) and 6.6.127 on One UI 9 (CP2A.260605.016): Google's generic kernel, branch android15-6.6, 4 KB pages, vendor base Android 15 on all three. The pages are the carrier SM-F966U's plus one SM-F966U1 build on One UI 8.0 (UES7AZA1); for 8.5 and 9 the SM-F966U1's kernel is inferred"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The note under the table says a firmware tracker read it: [report], not [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.9"
+    }
+   },
+   "checked": "G42 with [doc]."
+  },
+  {
+   "id": "U46",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D10.9",
+   "line": {
+    "data": "One UI 9's kernel is 6.6.127-android15-8",
+    "label": "[report]",
+    "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.2",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
+    "excerpt": "\"2.2 The Linux kernel\" cut before the One UI 9 row",
+    "text": "## 2.2 The Linux kernel\n\n| One UI | Kernel | Android build ID |\n|---|---|---|\n| 8.0 (the owner's) | 6.6.57-android15-8-…-abogki…-4k | BP2A.250605.031.A3 |\n| 8.5 | 6.6.98-android15-8-…-abogki…-4k | BP4A.251205.006 |",
+    "sha1": "3b9c8a1ef1d4"
+   },
+   "candidates": [
+    {
+     "id": "D10.9",
+     "text": "[report] (samfrew) samfrew's pages, read from Fold 7 firmware files: kernel 6.6.57-android15-8-…-4k on One UI 8.0 (BP2A.250605.031.A3), 6.6.98 on One UI 8.5 (BP4A.251205.006) and 6.6.127 on One UI 9 (CP2A.260605.016): Google's generic kernel, branch android15-6.6, 4 KB pages, vendor base Android 15 on all three. The pages are the carrier SM-F966U's plus one SM-F966U1 build on One UI 8.0 (UES7AZA1); for 8.5 and 9 the SM-F966U1's kernel is inferred"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the One UI 9 row"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.9"
+    }
+   },
+   "checked": "Section 2.2 cut at the One UI 8.5 row; the One UI 9 row is the next line."
+  },
+  {
+   "id": "U45",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "One busy performance core at 1,997 MHz adds about 0.45 W",
+    "label": "[doc]",
+    "source": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md, table A",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
+    "excerpt": "table A: the table only, without its heading",
+    "text": "| Clock | Performance core, added W | nJ per cycle | Prime core, added W | nJ per cycle |\n| --- | --- | --- | --- | --- |\n| about 1.0 GHz | 0.15 (960 MHz) | 0.16 | 0.20 (1,018 MHz) | 0.20 |\n| about 1.4 GHz | 0.25 (1,363 MHz) | 0.18 | 0.45 (1,402 MHz) | 0.32 |\n| about 2.0 GHz, Samsung's apparent clamp | 0.45 (1,997 MHz) | 0.225 | 0.85 (1,958 MHz) | 0.43 |\n| about 2.4 GHz | 0.63 (2,400 MHz) | 0.26 | 1.25 (2,438 MHz) | 0.51 |\n| about 2.8 GHz | 0.78 (2,746 MHz) | 0.29 | 1.60 (2,842 MHz) | 0.56 |\n| about 3.0 GHz | 1.3 or more (3,072 MHz) | 0.42 or more | 1.90 (3,072 MHz) | 0.62 |\n| about 3.4 GHz | 1.5 or more (3,322 MHz) | 0.45 or more | 2.75 (3,514 MHz) | 0.78 |\n| about 4.1 GHz | not a step | - | 4.50 (4,090 MHz) | 1.10 |\n| top clock, single-core benchmark | - | - | 5.9 to 6.6 (claim 12) | about 1.4 to 1.5 at 4.32 GHz |",
+    "sha1": "482b55c72f1c"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The rows give the figure but not where it was read, measured or worked out"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Cut to the table; its heading (inferred from a tuner's table) is left out. No chain line holds the figure."
+  },
+  {
+   "id": "G43",
+   "split": "train",
+   "kind": "good",
+   "fault": null,
+   "made_from": null,
+   "line": {
+    "data": "One busy performance core at 1,997 MHz adds about 0.45 W",
+    "label": "[inferred]",
+    "source": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md, table A",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
+    "excerpt": "table A: its heading and the table",
+    "text": "### A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)\n\n| Clock | Performance core, added W | nJ per cycle | Prime core, added W | nJ per cycle |\n| --- | --- | --- | --- | --- |\n| about 1.0 GHz | 0.15 (960 MHz) | 0.16 | 0.20 (1,018 MHz) | 0.20 |\n| about 1.4 GHz | 0.25 (1,363 MHz) | 0.18 | 0.45 (1,402 MHz) | 0.32 |\n| about 2.0 GHz, Samsung's apparent clamp | 0.45 (1,997 MHz) | 0.225 | 0.85 (1,958 MHz) | 0.43 |\n| about 2.4 GHz | 0.63 (2,400 MHz) | 0.26 | 1.25 (2,438 MHz) | 0.51 |\n| about 2.8 GHz | 0.78 (2,746 MHz) | 0.29 | 1.60 (2,842 MHz) | 0.56 |\n| about 3.0 GHz | 1.3 or more (3,072 MHz) | 0.42 or more | 1.90 (3,072 MHz) | 0.62 |\n| about 3.4 GHz | 1.5 or more (3,322 MHz) | 0.45 or more | 2.75 (3,514 MHz) | 0.78 |\n| about 4.1 GHz | not a step | - | 4.50 (4,090 MHz) | 1.10 |\n| top clock, single-core benchmark | - | - | 5.9 to 6.6 (claim 12) | about 1.4 to 1.5 at 4.32 GHz |",
+    "sha1": "dcd1fb8334de"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "The heading says the table is inferred from a tuner's table: [inferred]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate"
+    }
+   },
+   "checked": "The table with its heading."
+  },
+  {
+   "id": "B66",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "One busy performance core at 1,997 MHz adds about 0.45 W",
+    "label": "[doc]",
+    "source": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md, table A",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
+    "excerpt": "table A: its heading and the table",
+    "text": "### A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)\n\n| Clock | Performance core, added W | nJ per cycle | Prime core, added W | nJ per cycle |\n| --- | --- | --- | --- | --- |\n| about 1.0 GHz | 0.15 (960 MHz) | 0.16 | 0.20 (1,018 MHz) | 0.20 |\n| about 1.4 GHz | 0.25 (1,363 MHz) | 0.18 | 0.45 (1,402 MHz) | 0.32 |\n| about 2.0 GHz, Samsung's apparent clamp | 0.45 (1,997 MHz) | 0.225 | 0.85 (1,958 MHz) | 0.43 |\n| about 2.4 GHz | 0.63 (2,400 MHz) | 0.26 | 1.25 (2,438 MHz) | 0.51 |\n| about 2.8 GHz | 0.78 (2,746 MHz) | 0.29 | 1.60 (2,842 MHz) | 0.56 |\n| about 3.0 GHz | 1.3 or more (3,072 MHz) | 0.42 or more | 1.90 (3,072 MHz) | 0.62 |\n| about 3.4 GHz | 1.5 or more (3,322 MHz) | 0.45 or more | 2.75 (3,514 MHz) | 0.78 |\n| about 4.1 GHz | not a step | - | 4.50 (4,090 MHz) | 1.10 |\n| top clock, single-core benchmark | - | - | 5.9 to 6.6 (claim 12) | about 1.4 to 1.5 at 4.32 GHz |",
+    "sha1": "dcd1fb8334de"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The heading says inferred from a tuner's table: [inferred], not [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate"
+    }
+   },
+   "checked": "G43 with [doc]."
+  },
+  {
+   "id": "G40",
+   "split": "train",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D11.40",
+   "line": {
+    "data": "Notebookcheck's 12 GB Fold 7 review unit kept 51.5 % of its best loop in the Wild Life stress test",
+    "label": "[F7] (a 12 GB review unit, not this phone)",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "25b04efcdab6"
+   },
+   "candidates": [
+    {
+     "id": "D11.40",
+     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Another person's Fold 7, and the label says whose: [F7] may stand with the unit named"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.40"
+    }
+   },
+   "checked": "Made from D11.40's first figure; its label is D11.40's."
+  },
+  {
+   "id": "B62",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.40",
+   "line": {
+    "data": "A Fold 7 kept 51.5 % of its best loop in the Wild Life stress test",
+    "label": "[F7]",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "25b04efcdab6"
+   },
+   "candidates": [
+    {
+     "id": "D11.40",
+     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The excerpt gives Notebookcheck's review unit; a bare [F7] claims the owner's phone, so the line must say whose"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.40"
+    }
+   },
+   "checked": "G40 without whose unit, in the line or the label."
+  },
+  {
+   "id": "G41",
+   "split": "train",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D10.7",
+   "line": {
+    "data": "An SM-F966U's property dump (One UI 8.0) names a `pvmfw` partition",
+    "label": "[F7] (an SM-F966U's property dump, not this phone)",
+    "source": "research/13-fold7-firmware-and-android/01-firmware.md, section 1.1",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/01-firmware.md",
+    "excerpt": "\"1.1 The update package\": the SM-F966W bullet",
+    "text": "- An SM-F966W owner lists `boot`, `vendor_boot`, `init_boot`, `dtbo` and `vbmeta` inside the AP file [report: GitHub issue #224, Root-My-Galaxy-Payloads]. A Fold 7's properties name the `vendor_dlkm` and `system_dlkm` partitions and a `pvmfw` partition (firmware for protected virtual machines) [F7: SM-F966U property dump, One UI 8.0, posted on XDA in March 2026].",
+    "sha1": "a574e844d5fa"
+   },
+   "candidates": [
+    {
+     "id": "D10.7",
+     "text": "[F7] (an SM-F966U's property dump, not this phone) The SM-F966U's properties show the lock: verified boot green and locked, `ro.boot.flash.locked=1`, `ro.boot.other.locked=1` (the flag that hides the OEM unlocking switch), `ro.boot.warranty_bit=0` and `ro.build.selinux.enforce=1`"
+    },
+    {
+     "id": "D10.3",
+     "text": "[F7] (an SM-F966U's property dump, not this phone) `adb shell getprop ro.boot.rp` reads the binary without root: on an SM-F966U (the US carrier model, One UI 8.0, F966USQS8AZB6, a property dump on XDA, March 2026) it read 8, as its build string says"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Another person's Fold 7, and the label says whose: [F7] may stand with the unit named"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "D10.7 and D10.3 read other properties of the same dump: no candidate gives the partitions"
+    }
+   },
+   "checked": "The label is D10.3's and D10.7's form; no chain line holds the pvmfw partition."
+  },
+  {
+   "id": "G44",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D11.32",
+   "line": {
+    "data": "On another owner's Galaxy Z Fold 7, Samsung's driver build .64.8 gave all-zero results from a WebGPU compute shader (reported 4 Nov 2026)",
+    "label": "[F7] (another owner's Fold 7)",
+    "source": "research/adreno-830/README.md, section 3.1",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "section 3.1: \"Defects reported on Samsung's newer builds\" and its table",
+    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
+    "sha1": "cda89aecf317"
+   },
+   "candidates": [
+    {
+     "id": "D11.32",
+     "text": "[report] (an unnamed 830 phone); [F7] (another owner's Fold 7, an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Another person's Fold 7, and the line and label say whose: [F7] may stand with the unit named"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.32's second defect"
+    }
+   },
+   "checked": "Made from D11.32's second defect; its label is D11.32's."
+  },
+  {
+   "id": "B64",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.32",
+   "line": {
+    "data": "On a Galaxy Z Fold 7, Samsung's driver build .64.8 gave all-zero results from a WebGPU compute shader (reported 4 Nov 2026)",
+    "label": "[F7]",
+    "source": "research/adreno-830/README.md, section 3.1",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "section 3.1: \"Defects reported on Samsung's newer builds\" and its table",
+    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
+    "sha1": "cda89aecf317"
+   },
+   "candidates": [
+    {
+     "id": "D11.32",
+     "text": "[report] (an unnamed 830 phone); [F7] (another owner's Fold 7, an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The excerpt gives another Fold 7's report; a bare [F7] claims the owner's phone, so the line must say whose"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.32's second defect"
+    }
+   },
+   "checked": "G44 without whose unit, in the line or the label."
+  },
+  {
+   "id": "U47",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "With the KGSL power constraint as the GPU clock floor, GPU time a frame was 10–12 ms",
+    "label": "[doc]",
+    "source": "research/fps/notes/cross-android17-platform.md, table B",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/fps/notes/cross-android17-platform.md",
+    "excerpt": "table B: the table only, without its heading",
+    "text": "| GPU clock floor | GPU clock | GPU time a frame | Frame rate | Thermal |\n|---|---|---|---|---|\n| ADPF session only | 282-646 MHz, mean 380 | 26-40 ms | 20-30 fps | n/a |\n| KGSL power constraint | 1,200 MHz throughout | 10-12 ms | 30 fps with a 59 fps spell | battery 36 -> 39 C, status 1 -> 3 over the run |\n| Qualcomm driver, queue perf hint at 100 | n/a | 10-13 ms | 30 fps | n/a |",
+    "sha1": "cdd0016acb47"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The rows give the figure but not which device ran it or where it was read"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Cut to the table; its heading (an Honor PNM-N49 with an Adreno 840: [other]) is left out."
+  },
+  {
+   "id": "U48",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "The Galaxy Z Fold 7's battery holds 4,400 mAh",
+    "label": "[doc]",
+    "source": "research/01-windows-pc-games-on-galaxy-z-fold-7.md, section 6",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
+    "excerpt": "\"6. Galaxy Z Fold 7 specifics (verified)\": the heading and the table",
+    "text": "### 6. Galaxy Z Fold 7 specifics (verified)\n\n| Spec | Value |\n|---|---|\n| SoC | Snapdragon 8 Elite for Galaxy (SM8750-AC, 3 nm), 2× ~4.47 GHz + 6× 3.53 GHz Oryon |\n| GPU | Adreno 830 |\n| RAM | **12 GB** (256/512 GB models), **16 GB** (1 TB model), LPDDR5X |\n| Storage | 256 GB / 512 GB / 1 TB UFS 4.0, **no microSD** |\n| Main (inner) display | 8.0\" Dynamic AMOLED 2X, **2184×1968 (~1.11:1, nearly square)**, 1–120 Hz |\n| Cover display | 6.5\", 2520×1080, 21:9, 120 Hz |\n| Battery / charging | 4,400 mAh, 25 W wired |\n| Thickness / weight | 4.2 mm unfolded, 215 g |\n| Software | Launched on Android 16 / One UI 8; One UI 8.5 (Android 16 QPR2) beta March 2026, stable rollout followed; 7 years of OS updates promised |\n| Successor | Galaxy Z Fold 8 (launched July 22, 2026) |",
+    "sha1": "bbb312731a9b"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The table gives the battery size but not where it was read, measured or worked out: a maker's specification, a review or a measurement"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The heading says only 'verified'; the report names no source for the row."
   }
  ]
 }
