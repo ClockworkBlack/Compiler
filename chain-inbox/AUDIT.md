@@ -35,7 +35,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 
 | Check | Result | Guards | Contradicts | What it found |
 |---|---|---|---|---|
-| V1 | pass | GD5, GL3 | C5.13, RL1, RL2, RC4 | medians as stated |
+| V1 | pass | GD5, GL3 | C5.13, L7.22, RL1, RL2, RC4 | medians as stated |
 | V2 | pass | GD4, GL4, RD32, RL5, grading of 4 Dec: README item 1 | C11.6, L11.3 | as stated: line 12958 at status 1; 188 dense lines, 11.9 fps at status 0, 1 and 2, recording 83.85 ms against 48.6 ms of GPU |
 | V3 | pass | GD6, GL2, grading of 4 Dec: README items 3 and 4; file 03, H1 | D5.9, RD43 | A title 2.1-4.1 W; A play 6.0-6.8 W; E 8.1-8.9 W; run E 0.83 points a minute, 8.5 W |
 | V4 | pass | GD12, GL6 | - | as stated |
@@ -48,7 +48,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V12 | pass | GD8 | - | B's spread twice A's: 'B wins' |
 | V13 | pass | GD9 | - | cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra |
 | V14 | pass | GD10 | - | _now() wrote the offset +14:00 in a zone 14 hours ahead |
-| V15 | pass | GD7, GL5, GO3 | C15.1, STATE: GTA V Enhanced (its row: 'tiled resources') | 2 reserved resources created; tile calls: none |
+| V15 | pass | GD7, GL5, GO3 | C15.1, L14.18, STATE: GTA V Enhanced (its row: 'tiled resources') | 2 reserved resources created; tile calls: none |
 | V16 | pass | C5.3, D16.32, STATE: GameNative F7 patches (0001's heat step at 0.80, 13 Kotlin tests) | - | THERMAL_STEP_HEADROOM 0.80; 13 tests |
 | V17 | pass | C6.4, L5.11, D6.23, STATE: Banana Native F7 build 4 (0.85; Automatic settings off by default) | - | as stated |
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |

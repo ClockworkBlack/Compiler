@@ -162,7 +162,7 @@ def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
        "caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, "
        "28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps",
        f"{RUN_E}, {RUN_A}: every pace line, through f7kit.heatlog", "log",
-       against=["C5.13", "RL1", "RL2", "RC4"])
+       against=["C5.13", "L7.22", "RL1", "RL2", "RC4"])
 def _v1(ctx: Ctx):
     e, a = ctx.log(RUN_E)["pace"], ctx.log(RUN_A)["pace"]
     bad = _compare(_by_status(e, 2), {"headroom": 0.89, "gpu_cap": 1200, "cpu0_cap": 3532, "cpu6_cap": 4473,
@@ -449,7 +449,7 @@ def _v14(ctx: Ctx):
        "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no "
        "UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
        "kit/wine/tools/d3d12probe/f7d3d12probe.c", "code",
-       against=["C15.1", "STATE: GTA V Enhanced (its row: 'tiled resources')"])
+       against=["C15.1", "L14.18", "STATE: GTA V Enhanced (its row: 'tiled resources')"])
 def _v15(ctx: Ctx):
     src = ctx.text("kit/wine/tools/d3d12probe/f7d3d12probe.c")
     creates = len(re.findall(r"DEV_CreateReservedResource\(\s*device", src))

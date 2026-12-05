@@ -1382,6 +1382,7 @@
    ],
    "against": [
     "C5.13",
+    "L7.22",
     "RL1",
     "RL2",
     "RC4"
@@ -1582,6 +1583,7 @@
    ],
    "against": [
     "C15.1",
+    "L14.18",
     "STATE: GTA V Enhanced (its row: 'tiled resources')"
    ],
    "claim": "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
