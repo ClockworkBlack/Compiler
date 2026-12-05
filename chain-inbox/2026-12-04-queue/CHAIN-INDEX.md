@@ -197,9 +197,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link12.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 12): how Dolphin tells Qualcomm's driver from Turnip on the Fold 7
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link16.md
 
@@ -332,7 +332,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 12: what DXVK expects of Turnip: memory, Direct3D 9 paths, required extensions and the watch list
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 12 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link13.md
 
@@ -561,9 +561,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-link12.md
 
 - **Title:** expert, link 12: how settings reach each layer, how each project names the Adreno 830, and Turnip's flags in the container
-- **Labels used:** [F7] [doc] [inferred] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 17 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link13.md
 
@@ -605,28 +605,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12: Mesa's CI terms, and how a Turnip change gets into Mesa
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 26 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 19 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-03.md
 
 - **Title:** expert/mesa, link 12: NIR, the shader IR Turnip compiles through, and what a release Turnip leaves out
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 17 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 12 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-04.md
 
 - **Title:** expert/mesa, link 12: Mesa's common Vulkan runtime under Turnip: dispatch, state, submission on KGSL, caches and WSI
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 19 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 11 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-05.md
 
 - **Title:** expert/mesa, link 12: Turnip's architecture on KGSL: device set-up, submission, drirc, TU_DEBUG, tracing and command streams
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 24 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-06.md
 

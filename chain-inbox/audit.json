@@ -13850,161 +13850,10 @@
    "from": "phone"
   },
   {
-   "id": "QLD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13: compare before folding in"
-   ],
-   "text": "Dolphin's `VulkanContext::InitDriverDetails()` first checks `DriverIsMesa(driverID)` (RADV, Intel's Mesa driver, llvmpipe, Turnip, V3DV, PanVK, Venus, Dozen, NVK, Imagination's Mesa driver, Honeykrisp): those are `VENDOR_MESA`, and `VK_DRIVER_ID_MESA_TURNIP` is `DRIVER_FREEDRENO`. Otherwise it goes by vendor ID or name: 0x5143 or \"Adreno\" is `VENDOR_QUALCOMM`, `DRIVER_QUALCOMM` (\"Currently only the Qualcomm binary driver exists for Adreno.\")",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.4",
-   "belongs_to": "link 19: held in outcome as D19.13",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QLD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C12.2, D19.54: compare before folding in"
-   ],
-   "text": "Dolphin reads `driverID` only when the device reports Vulkan 1.2 or later (the `PhysicalDeviceInfo` constructor chains `VkPhysicalDeviceVulkan12Properties` only then; \"driver_id may be 0 on vulkan < 1.2\"); a Turnip reporting 1.1 would have `driverID` 0, fall through to vendor 0x5143 and be classed as Qualcomm's driver",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.4 (the consequence is the note's [inferred])",
-   "belongs_to": "link 19, link 12: every Turnip in C12.2 reports 1.4 (D19.54: Banners-AIO Vulkan 1.4.368), so this does not bite unless a build caps its version",
-   "links": [
-    12,
-    19
-   ],
-   "touches": [
-    "C12.2",
-    "D19.54"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QLD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.2, D19.3: compare before folding in"
-   ],
-   "text": "Dolphin's `driverVersion` has been copied from the device only since `003c61b7` (authored 16 Aug 2026), merged with `4ba37f1d` in `eb236466` (4 Oct 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.4",
-   "belongs_to": "link 19: held as D19.2, D19.3",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.2",
-    "D19.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QLD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.14, D19.4: compare before folding in"
-   ],
-   "text": "On the Fold 7's system driver (512.800.39, `0x80320027`, above `0x802bc000`) all seven Vulkan rows that can match apply: D24_S8 depth, no reversed depth range, coherent staging memory, no primitive restart, the extra readback blit, the TEV colour work-around, one precompile thread",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 4.3",
-   "belongs_to": "link 19: restates D19.4 and D19.14",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.14",
-    "D19.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QLD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13, L19.4: compare before folding in"
-   ],
-   "text": "On Turnip Dolphin applies only the Android precompile row: the EFB depth buffer is D32F, reversed depth range and primitive restart are used, staging memory follows VMA's defaults, readbacks copy straight from the optimal image, and the TEV generator change is off; there is no `DRIVER_FREEDRENO` row in `DriverDetails.cpp`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 4.3",
-   "belongs_to": "link 19: refines D19.13 with what each missing row changes; L19.4",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.13",
-    "L19.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QLD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `EmulationActivity` declares no `android:configChanges` in `Source/Android/app/src/main/AndroidManifest.xml` (the settings activity declares `orientation\\|screenSize`), so folding or unfolding the Fold 7 recreates the game screen while emulation keeps running; it declares `android:preferMinimalPostProcessing=\"true\"`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/README](../../expert/dolphin/README.md), \"By symptom on the phone\"",
-   "belongs_to": "link 19: a black screen or restart after a fold is expected behaviour to test (QKO1 of `expert-dolphin-link11`)",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QLD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:25",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14020,46 +13869,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "QLL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "NFL Street's driver A/B in Dolphin (S19.3) changes six Dolphin code paths at once besides the driver: depth format, depth range, primitive restart, staging memory, readback copies and the colour work-around. A picture difference between the arms is not evidence about either driver until those are ruled out",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19: C19.3",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.3",
-    "L19.4",
-    "S19.3"
-   ],
-   "from": "QLD4, QLD5, L19.4"
-  },
-  {
-   "id": "QLO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link12.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which Vulkan version each Turnip the owner might load reports to Dolphin",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone"
   },
   {
    "id": "QMD1",
@@ -24602,84 +24411,10 @@
    "from": "the phone, GameNative, a Direct3D 11 program (B14.6)"
   },
   {
-   "id": "VCD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's Turnip (pin `d6cc2dc2`) does not implement `VK_EXT_memory_priority`: no file under `src/freedreno/vulkan/` names `memory_priority`; so DXVK's memory priorities, and its fix of the 0.0 priority for host-visible VRAM (`29dd21b3`, first in 3.2), never reach the phone on Turnip.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"Pitfalls\"",
-   "belongs_to": "link 12, link 14; new",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VCD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.14: compare before folding in"
-   ],
-   "text": "On a unified-memory device DXVK sets `enforceBudget` false for every heap (`dxvk_memory.cpp`), so `dxvk.maxMemoryBudget` only changes when empty chunks are freed and when defragmentation starts; it does not stop allocations.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"Pitfalls\"",
-   "belongs_to": "link 12, link 14; refines D14.14 ('a debug cap')",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VCD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.32: compare before folding in"
-   ],
-   "text": "When DXVK runs out of samplers it logs 'Failed to allocate sampler, using default one.' at error level and draws with the default sampler (`dxvk_sampler.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"Pitfalls\"",
-   "belongs_to": "link 12, link 14; adds to D14.32: a log line that explains wrong texture filtering",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "VCD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:26",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24701,7 +24436,7 @@
    "id": "VCD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:27",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24723,7 +24458,7 @@
    "id": "VCD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:28",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24742,84 +24477,10 @@
    "from": ""
   },
   {
-   "id": "VCD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.29: compare before folding in"
-   ],
-   "text": "DXVK's ARM64 path by release: ARM64EC builds since v2.3.1 (`0776d764`, 20 Mar 2024), `hybrid_patchable` on ARM64EC since 3.1 (`8c4fd272`) with the swap-chain dispatcher added in 3.2 (`c6f453f7`), and the ARM64X cross file and CI build in 3.2 (`7dd5edc1`, `0f5c295c`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 9",
-   "belongs_to": "link 12, link 14; agrees with D14.29",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VCD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since DXVK 3.0 (`ec9111c0`, 'Potential tiler optimization … Needs maintenance10 to not regress performance') image copies inside a render pass may be drawn with input attachments, but only when the device has `dynamicRenderingLocalRead` and `maintenance10` (`dxvk_context.cpp`); Turnip at the Mesa pin has no `maintenance10` (no match under `src/freedreno/vulkan/`), so on Turnip DXVK keeps the ordinary copy.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 9",
-   "belongs_to": "link 12, link 14; new: one tiler optimisation of DXVK 3.x that the phone does not get until Turnip adds `maintenance10`",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VCD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.13: compare before folding in"
-   ],
-   "text": "DXVK `02e2028c` (21 Oct 2026, first in 3.2) makes DXGI report the video-memory budget also for the non-local segment on unified-memory devices, because Unreal Engine treats a missing non-local heap as a very old Intel GPU and switches effects off; before it (2.4.1, 3.1.1) the non-local figure counts only heaps that are not device-local, which a phone has none of, so it reads 0 [inferred].",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 9",
-   "belongs_to": "link 12, link 14; adds to D14.13: an Unreal Engine game may look worse on DXVK before 3.2 [inferred]",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "VCD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:32",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24842,32 +24503,10 @@
    "from": ""
   },
   {
-   "id": "VCD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK has required `maintenance5` since 2.7 (`5fa2adc9`) and `maintenance6` since 3.0 (`9ca8f647`); 2.4.1 only enables `maintenance5` when present. Mesa's Android-strict build lists both as allowed only when `ANDROID_API_LEVEL >= 35` (`vk_extensions.py`), so a Turnip built strict for API level 34 or lower hides them.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/README](../../expert/dxvk/README.md), \"By symptom on the phone\"",
-   "belongs_to": "link 12, link 14; new: a Turnip build for GameNative must be built for API level 35 or later, or without strict mode, to start DXVK 2.7 or later",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VCD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:34",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24888,113 +24527,6 @@
     "D14.22"
    ],
    "from": ""
-  },
-  {
-   "id": "VCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In the version ladder of C14.4, the step from 2.4.1-gplasync to 2.7.1-1 is also the first to need `maintenance5`, and 3.x the first to need `maintenance6`; a 'Device does not support required feature' at that step points at the Turnip build, not the DXVK version.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12, link 14; adds to C14.4 and L14.15",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "C14.4",
-    "L14.15"
-   ],
-   "from": "VCD11, C14.4, VBD2"
-  },
-  {
-   "id": "VCL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Memory on the phone stays the low-memory killer's matter: Turnip has no memory priority and DXVK enforces no budget on unified memory, so neither DXVK setting nor priority holds GTA V's memory down.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12, link 14; supports C14.7",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "C14.7",
-    "L14.10"
-   ],
-   "from": "VCD1, VCD2, L14.10"
-  },
-  {
-   "id": "VCL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Of DXVK 3.x's tiler work, the input-attachment copy waits on Turnip's `maintenance10`, so 3.x on today's Turnip is 2.6's tiler path plus the timeline semaphores of 2.5 that L14.21 already weighs; judge 3.x against 2.4.1-gplasync by measurement, from a cool start.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12, link 14; adds to L14.21",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "L14.21",
-    "L14.4"
-   ],
-   "from": "VCD8, L14.21, L14.4"
-  },
-  {
-   "id": "VCO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the phone's Turnip (V30 through GameNative's wrapper) reports `vertexPipelineStoresAndAtomics`, `maintenance5`, `maintenance6` and `maintenance10`",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.1"
-   ],
-   "from": "the phone, GameNative"
-  },
-  {
-   "id": "VCO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether a single Vulkan feature can be hidden from a Turnip build for testing, and with which variable",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "the Mesa tree; GameNative's wrapper source"
   },
   {
    "id": "VDD1",
@@ -37579,523 +37111,6 @@
    "from": "QCD1, QCD3, QCD5"
   },
   {
-   "id": "QDD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.16: compare before folding in"
-   ],
-   "text": "FEX (pin `efe2bb7c6373`) reads its settings once per process, in `ProcessInit()`: `FEX::Config::LoadConfig(AppConfigName, _environ, …)` with `AppConfigName` the executable's base name (`Source/Windows/ARM64EC/Module.cpp`; the WOW64 module does the same in `Source/Windows/WOW64/Module.cpp`). A variable set after a process starts, or absent from its environment at start, does not reach FEX in that process",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 13: the code behind D8.16 and F7 Wine patch 0006; every FEX variable must be in GameNative's container environment before the program starts",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX's environment form of an option is `FEX_` plus the option's enum name in upper case: `Source/Common/Config.cpp` builds it with `GetVar(EnvMap, \"FEX_\" #enum)` for every option in `ConfigValues.inl`, so `TSOEnabled` is read as `FEX_TSOENABLED`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4 (and section 3)",
-   "belongs_to": "link 13: the names GameNative's presets and F7 Wine pass on",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QDD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.32: compare before folding in"
-   ],
-   "text": "DXVK (pin `736e80bedeb4`) builds its user configuration in `Config::getUserConfig()` (`src/util/config/config.cpp`): the file named by `DXVK_CONFIG_FILE`, else `dxvk.conf` in the working directory, logged as \"Found config file:\"; then `DXVK_CONFIG`, split on `;`, logged as \"Found config env:\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 14: adds to D14.32; GameNative's `DXVK_CONFIG` lands after any `dxvk.conf` in the game's folder",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.30: compare before folding in"
-   ],
-   "text": "DXVK merges its built-in per-executable profile under the user's configuration: `DxvkInstance` calls `Config::getUserConfig()`, then `merge(Config::getAppConfig(env::getExePath()))`, and `Config::merge()` only inserts keys not already set; `logOptions()` prints \"Effective configuration:\" (`src/dxvk/dxvk_instance.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 14: the code behind D14.30's \"a user's dxvk.conf or DXVK_CONFIG always beats a built-in profile\"",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.30"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.42: compare before folding in"
-   ],
-   "text": "Turnip reads `TU_DEBUG` once, in `tu_env_init_once()` (`src/freedreno/vulkan/tu_util.cc`, through `os_get_option(\"TU_DEBUG\")`), and `TU_DEBUG_FILE` names a file it watches for run-time flags",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 12: adds the code to D12.42",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.42"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Mesa drirc option set in the environment beats every drirc file: the parser in `src/util/xmlconfig.c` takes `os_get_option(name)` and, when a file sets the same option, prints \"ATTENTION: option value of option %s ignored.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 12: a Turnip drirc option such as FEX's `tu_override_uncached_as_cache_coherent` can be set from GameNative's Environment field",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QDD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.42: compare before folding in"
-   ],
-   "text": "On Android, Mesa reads a system property only when the variable is unset (`os_get_option_internal()` falls back to `os_get_android_option()`, `src/util/os_misc.c`). The key is the option name lower-cased with `_` turned to `.`, prefixed `mesa.` unless it starts with `MESA_`, then tried as `debug.<key>` and `vendor.<key>`; the bare form only in a build with `ANDROID_API_LEVEL` below 33 (the level Mesa was built for, not the phone's). So `TU_DEBUG` is read from `debug.mesa.tu.debug`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 12: refines D12.42; GameNative always sets `TU_DEBUG`, so the property never applies there",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.42"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O12.6: compare before folding in"
-   ],
-   "text": "Mesa builds that property key in buffers of `PROP_NAME_MAX` bytes (`key` and `full_key` in `os_get_android_option()`), so a long option name is cut short; whether `adb shell setprop debug.mesa.…` works without root on the Fold 7 is untested",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
-   "belongs_to": "link 12: O12.6's open half; `debug.mesa.tu.override.uncached.as.cache.coherent` would exceed Android's usual 32-byte limit [inferred]",
-   "links": [
-    12
-   ],
-   "touches": [
-    "O12.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35, D11.52: compare before folding in"
-   ],
-   "text": "Mesa at the pin (`d6cc2dc2e495`) describes the Adreno 830 as `GPUId(chip_id=0x44050001, name=\"Adreno (TM) 830\")` marked `# KGSL`, family `CHIP.A8XX`, properties `a7xx_base`, `a7xx_gen3`, `a8xx_base`, `a8xx_gen1`, `a8xx_vpc_cache_lg`, `gmem_size` 12 MiB, `num_ccu` 6, `num_slices` 3, `tile_align_w` 96, `tile_align_h` 32, `num_vsc_pipes` 32 (`src/freedreno/common/freedreno_devices.py`); the Adreno 831 (`0x44050100`) shares the entry",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6",
-   "belongs_to": "link 11: adds the tile alignment and slice count to D11.35 and D11.52",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35",
-    "D11.52"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.3, D17.10: compare before folding in"
-   ],
-   "text": "Turnip reports Vulkan 1.4 (`TU_API_VERSION`, `VK_MAKE_VERSION(1, 4, VK_HEADER_VERSION)`) on chips of generation 7 and later, and vendor ID 0x5143 unless drirc's `force_vk_vendor` is set (`src/freedreno/vulkan/tu_device.cc`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6",
-   "belongs_to": "link 12: the probe's 1.3.284 (D14.3, D17.10) is GameNative's Wrapper, not Turnip",
-   "links": [
-    12,
-    14,
-    17
-   ],
-   "touches": [
-    "D14.3",
-    "D17.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.47, D14.15: compare before folding in"
-   ],
-   "text": "DXGI on the Fold 7 (DirectX 12 probe, 2 Dec, Turnip Gen8 V30 through GameNative's Wrapper) named \"Adreno (TM) 830\", vendor 0x5143, device 0x0001, 11,327 MB of video memory",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6; `kit/wine/results/2026-12-02-d3d12-probe-1.txt`",
-   "belongs_to": "link 11: held as D11.47 and D14.15; listed for completeness, nothing new",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D11.47",
-    "D14.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.5: compare before folding in"
-   ],
-   "text": "DXVK sets tiler mode by driver ID in `DxvkDevice` (`src/dxvk/dxvk_device.cpp`): Turnip, Qualcomm's driver, HoneyKrisp, MoltenVK, PanVK, Arm's, V3DV, Broadcom's, both Imagination drivers and KosmicKrisp; `applyTristate()` then applies `dxvk.tilerMode` (default `Auto`, `src/dxvk/dxvk_options.cpp`); tiler mode sets `hints.preferRenderPassOps` and `hints.preferCachedMemory`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6",
-   "belongs_to": "link 14: held as D14.5; adds the full driver list (Honeykrisp, PanVK, V3DV, KosmicKrisp)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13, D19.14, D19.18: compare before folding in"
-   ],
-   "text": "Dolphin (pin `44f6a703cbf2`) maps Turnip (`VK_DRIVER_ID_MESA_TURNIP`) to `VENDOR_MESA` and `DRIVER_FREEDRENO`, and Qualcomm's driver to `VENDOR_QUALCOMM` and `DRIVER_QUALCOMM` (`Source/Core/VideoBackends/Vulkan/VulkanContext.cpp`, `DriverIsMesa()`). Its Vulkan rows for `DRIVER_QUALCOMM` in `Source/Core/VideoCommon/DriverDetails.cpp` are `BUG_BROKEN_D32F_CLEAR`, `BUG_BROKEN_REVERSED_DEPTH_RANGE`, `BUG_SLOW_CACHED_READBACK_MEMORY`, `BUG_PRIMITIVE_RESTART` (all OSes), and on Android `BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY` and `BUG_BROKEN_TEV_COLOR_ZERO` from `0x802bc000`. `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` applies to every Android driver, Turnip included",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6",
-   "belongs_to": "link 19: held as D19.13, D19.14; adds that the Android precompile row also hits Turnip (D19.18)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.13",
-    "D19.14",
-    "D19.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.10: compare before folding in"
-   ],
-   "text": "Dolphin on Android arm64 loads a custom driver only when GFX `DriverLibName` is set and `SupportsCustomDriver()` holds (`android_get_device_api_level() >= 28`), through `adrenotools_open_libvulkan()` with `ADRENOTOOLS_DRIVER_FILE_REDIRECT` and `ADRENOTOOLS_DRIVER_CUSTOM`; on failure it logs \"Loading driver {} failed.\" and falls back, logging \"Loading system driver\" (`Source/Core/VideoBackends/Vulkan/VulkanLoader.cpp`, category `HOST_GPU`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6",
-   "belongs_to": "link 19: refines D19.10; a failed Turnip load in Dolphin runs silently on Qualcomm's driver unless the log is read",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.60, L12.14: compare before folding in"
-   ],
-   "text": "Turnip's `noconform` flag was removed by Mesa commit `82b868960e` (\"tu: Enable VK_KHR_multiview and Vulkan 1.3 on all a6xx devices\"), authored 10 Apr 2026 but committed 23 Sep 2026: it is not in the 26.2 branch point and is in 26.3's. `parse_debug_string()` (`src/util/u_debug.c`) skips an unknown name without a warning",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 8 (gives only the 10 Apr date)",
-   "belongs_to": "link 12: confirms L12.14's \"Mesa 26.3 removed it\"; V30 (Mesa main of 25 Apr, D12.60) still parses `noconform`",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.60",
-    "L12.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S12.9: compare before folding in"
-   ],
-   "text": "`nolrz` is in Turnip's `tu_debug_options` at the pin and in `tu_runtime_debug_flags` with `sysmem`, `gmem`, `nobin`, `forcebin`, `nolrzfc`, `flushall` and others, so it can be changed while a game runs through `TU_DEBUG_FILE` (`src/freedreno/vulkan/tu_util.cc`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 8",
-   "belongs_to": "link 12: S12.9; an LRZ A/B within one session is possible only without `nolrz` in `TU_DEBUG` (QDD17)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "S12.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L12.10: compare before folding in"
-   ],
-   "text": "A run-time flag that is also in `TU_DEBUG` cannot be changed through `TU_DEBUG_FILE`: Turnip warns \"TU_DEBUG_FILE is set (%s), but TU_DEBUG is also set. Any runtime options (…) set in TU_DEBUG cannot be changed at runtime.\" (`tu_env_init_once()`, `tu_util.cc`); `TU_DEBUG=startup` logs the parsed flags",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 8",
-   "belongs_to": "link 12: GameNative forces `nolrz` into `TU_DEBUG` on gen8 names (L12.10), so V30 cannot toggle LRZ at run time",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QDL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On GameNative, the only way to change a Turnip option is its container Environment field: Turnip takes `TU_DEBUG` from the variable (which GameNative always sets), drirc options from variables over files, and the Android property only when the variable is unset",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: S12.9 and S18.2's property route applies to Banana Native and Dolphin, not GameNative",
-   "links": [
-    12,
-    18
-   ],
-   "touches": [
-    "D12.42",
-    "S12.9",
-    "S18.2"
-   ],
-   "from": "QDD5, QDD6, QDD7, D12.42"
-  },
-  {
-   "id": "QDL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A live LRZ A/B on V30 in GameNative is impossible: GameNative puts `nolrz` in `TU_DEBUG` for gen8 names, and a flag in `TU_DEBUG` is frozen for `TU_DEBUG_FILE`; each arm needs its own session",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: O12.2's LRZ arm stays one change per cool session",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.10",
-    "O12.2"
-   ],
-   "from": "QDD16, QDD17, L12.10"
-  },
-  {
-   "id": "QDL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin on Turnip loses all six Qualcomm work-arounds but keeps the Android single-thread precompile row, so a Dolphin A/B between the two drivers changes Dolphin's own code paths as well as the driver",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19: L19.4, C19.3",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.3",
-    "D19.18",
-    "L19.4"
-   ],
-   "from": "QDD13, D19.18"
-  },
-  {
-   "id": "QDO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link12.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `adb shell setprop debug.mesa.tu.debug …` is allowed without root on the Fold 7 and reaches a Turnip loaded in Banana Native or Dolphin",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "S18.2"
-   ],
-   "from": "phone, adb"
-  },
-  {
    "id": "QED1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -40536,36 +39551,10 @@
    "from": ""
   },
   {
-   "id": "WLD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.43, D12.52: compare before folding in"
-   ],
-   "text": "At Mesa's pin `d6cc2dc2e495` (3 Dec 2026), `src/freedreno/ci/` has dEQP configurations and expectation files for the Adreno 200, 306, 420, 530, 618, 660, 702 and 750 (and an a6xx set), and none for any Adreno 8xx; `src/freedreno/ci/gitlab-ci.yml` names no A8xx device.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/01](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
-   "belongs_to": "link 12: upstream CI never runs the Fold 7's GPU; adds to D12.43 (no A8xx conformance submission) and D12.52",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.43",
-    "D12.52"
-   ],
-   "from": ""
-  },
-  {
    "id": "WLD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40591,7 +39580,7 @@
    "id": "WLD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40609,31 +39598,10 @@
    "from": ""
   },
   {
-   "id": "WLD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's `AGENTS.md` at the pin: an AI must not create merge requests or post comments on Mesa's GitLab; commits it wrote carry exactly `Generated-by: LLM`, commits it helped with `Assisted-by: LLM`; no model name since `cd876c445d8` (\"docs: prohibit advertising the model\", merged 22 Oct 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 1",
-   "belongs_to": "link 12: any Turnip patch a session prepares is handed to the owner, who files it",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WLD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40654,7 +39622,7 @@
    "id": "WLD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40675,7 +39643,7 @@
    "id": "WLD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40696,7 +39664,7 @@
    "id": "WLD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40722,7 +39690,7 @@
    "id": "WLD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40743,7 +39711,7 @@
    "id": "WLD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40764,7 +39732,7 @@
    "id": "WLD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40790,7 +39758,7 @@
    "id": "WLD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40811,7 +39779,7 @@
    "id": "WLD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40829,36 +39797,10 @@
    "from": ""
   },
   {
-   "id": "WLD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.67, L12.3: compare before folding in"
-   ],
-   "text": "Mesa's stable picker (`bin/pick/core.py`) nominates a commit from `Fixes: <6–40 hex>` (`IS_FIX`, case-insensitive), `Backport-to: YY.N` or `Backport-to: *` (`IS_BACKPORT`), or the deprecated `Cc: mesa-stable` (`IS_CC`), which `docs/submittingpatches.rst` stopped documenting with `b04ce90cac2` (merged 27 Nov 2026) and the picker still reads. `Fixes: #N` for an issue nominates nothing: issues take `Closes: <URL>`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 5.3",
-   "belongs_to": "link 12: refines L12.3 and D12.67: only a commit with one of these trailers can reach a 26.3.x release",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.67",
-    "L12.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "WLD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40879,7 +39821,7 @@
    "id": "WLD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40904,7 +39846,7 @@
    "id": "WLD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40925,7 +39867,7 @@
    "id": "WLD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40947,62 +39889,10 @@
    "from": ""
   },
   {
-   "id": "WLD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.20, D12.60, L12.4: compare before folding in"
-   ],
-   "text": "Mesa made Turnip's concurrent binning opt-in with `5529f15f31b` (authored 6 May, merged 14 May 2026; \"tu: Disable concurrent binning by default due to perf regressions\"), citing fewer vertex-fetch resources in the binning pipe and a cost that cannot be predicted statically.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 7",
-   "belongs_to": "link 12: dates D12.20; V30's base (Mesa of 25 Apr 2026, D12.60) predates it, which fits L12.4's concurrent binning in V30",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.20",
-    "D12.60",
-    "L12.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WLD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.61: compare before folding in"
-   ],
-   "text": "Turnip's per-game workarounds are drirc options, default off, enabled by application or engine name in `src/freedreno/vulkan/00-turnip-defaults.conf` (new options are generated by `tu_drirc_gen.py`). At the pin the file holds 15 application entries (Red Dead Redemption 2, Metal Gear Solid 4, Uncharted 4, Half-Life: Alyx and others) and none for GTA V; the DXVK and vkd3d engine entries apply to every D3D game.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 7",
-   "belongs_to": "link 12: GTA V gets no game-specific Turnip setting; adds to D12.61 (the engine entry's prefer_sysmem)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.61"
-   ],
-   "from": ""
-  },
-  {
    "id": "WLD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41020,31 +39910,10 @@
    "from": ""
   },
   {
-   "id": "WLD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's MR template pre-fills the first commit's message, and `docs/submittingpatches.rst` says '\"AI\" shouldn't be used to generate code comments, commit messages, and Gitlab comments': the submitted text must be the human's.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 9",
-   "belongs_to": "link 12: a session's draft is a draft for the owner",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WLD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41065,7 +39934,7 @@
    "id": "WLD25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41083,83 +39952,10 @@
    "from": ""
   },
   {
-   "id": "WLD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C3.5, D12.52: compare before folding in"
-   ],
-   "text": "A Mesa bug report goes to gitlab.freedesktop.org `mesa/mesa` work items, after trying a newer Mesa (ideally main); the template asks for `inxi -GSC -xx`, which a phone cannot run, so give the device, GPU, Android version, the Turnip build's Mesa version and commit, and the kernel driver (KGSL), plus DXVK or Wine versions, logs attached.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 11",
-   "belongs_to": "link 12: the facts C3.5's proposed report must carry; the KGSL version is unread (D12.52)",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.5",
-    "D12.52"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WLL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's CI never runs an A8xx, so a Turnip fault seen only on the Fold 7 reaches Mesa only through a report or MR that carries the phone's own run: the owner files it, with a test named, the Turnip build's Mesa commit and the KGSL version; a session can only draft it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: what filing C3.5's report or an O12.9 finding would take",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.5",
-    "D12.52",
-    "O12.9"
-   ],
-   "from": "WLD2, WLD5, WLD23, WLD25, WLD26, C3.5, D12.52"
-  },
-  {
-   "id": "WLL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An A830 fix in Mesa main reaches a 26.3.x release only if its commit carries `Fixes:` with a hash or `Backport-to:`; a fix without one waits for Mesa 27.0, which is why L12.3's private-memory and draw-split fixes wait.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: refines L12.3's mechanism",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.67",
-    "L12.3"
-   ],
-   "from": "WLD15, D12.67, L12.3"
-  },
-  {
    "id": "WLL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41176,53 +39972,6 @@
     "D12.61"
    ],
    "from": "WLD21, WLD19, D12.61"
-  },
-  {
-   "id": "WLL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:69",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Upstream turned concurrent binning off for performance on 14 May 2026 (merged), after V30's base of 25 Apr: V30 bins concurrently because it predates that commit, not because the A830 needs it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: refines L12.4 (why V30 differs)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.20",
-    "D12.60",
-    "L12.4"
-   ],
-   "from": "WLD20, D12.60, D12.20, L12.4"
-  },
-  {
-   "id": "WLO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:75",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The phone's KGSL version and a fault reproduced on a current Turnip (Mesa main or a Banners-AIO of 24 Nov or later), which a Mesa report needs.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.5",
-    "O12.6",
-    "O12.9"
-   ],
-   "from": "phone, adb, owner"
   },
   {
    "id": "WMD1",
@@ -41271,35 +40020,10 @@
    "from": ""
   },
   {
-   "id": "WMD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.24: compare before folding in"
-   ],
-   "text": "A Mesa build with `NDEBUG` (a release build) compiles out NIR validation, the `NIR_DEBUG` switches and `NIR_SKIP` (`#ifndef NDEBUG` blocks in `src/compiler/nir/nir.h` and `nir.c`). A Turnip zip for a phone is most likely a release build [inferred], so it validates no NIR and ignores `NIR_DEBUG`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 1",
-   "belongs_to": "link 12: a shader miscompile on a community Turnip (D12.24's CI-only builds) needs a debug build of the same commit to diagnose",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.24"
-   ],
-   "from": ""
-  },
-  {
    "id": "WMD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41324,7 +40048,7 @@
    "id": "WMD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41345,7 +40069,7 @@
    "id": "WMD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41372,7 +40096,7 @@
    "id": "WMD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41393,7 +40117,7 @@
    "id": "WMD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41414,7 +40138,7 @@
    "id": "WMD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41435,7 +40159,7 @@
    "id": "WMD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41454,31 +40178,10 @@
    "from": ""
   },
   {
-   "id": "WMD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "ir3's NIR options at Mesa's pin (`ir3_compiler.c`): `max_unroll_iterations = 32`, every 64-bit integer and double op lowered (`lower_int64_options` and `lower_doubles_options` all bits), `max_samples = 4`, `lower_fquantize2f16` on gen 8 and later, 16-bit ALU on gen 5 and later unless `IR3_SHADER_DEBUG=nofp16`, divergence option `nir_divergence_uniform_load_tears`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 8",
-   "belongs_to": "link 12: the A830 has no native 64-bit float or integer ops under Turnip",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WMD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41503,7 +40206,7 @@
    "id": "WMD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41521,53 +40224,10 @@
    "from": ""
   },
   {
-   "id": "WMD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At the end of `tu_spirv_to_nir()` Turnip lowers to software floating point every shader whose float controls preserve fp32 denormals (`tu_nir_lower_softfloat32()`) and every shader that uses 64-bit floats (`tu_nir_lower_softfloat64()`). Turnip advertises `shaderDenormPreserveFloat32` only when drirc `enable_softfloat32` is set (\"vkd3d-proton cannot emulate it itself\", `tu_device.cc`), which `00-turnip-defaults.conf` sets for engine `vkd3d` (`b92f7c17da`, merged 14 Nov 2025).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 11",
-   "belongs_to": "link 12 and link 15: a VKD3D-Proton shader that asks for fp32 denormals runs in software floating point on Turnip; adds to D15 lines on Enhanced's shaders",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WMD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`nir_serialize()` writes no format version; stale shader blobs are kept out by Turnip's cache UUID (`tu_device_get_cache_uuid()`, `tu_device.cc`), a BLAKE3 hash of the driver's build id, the low 32 bits of the chip id (fuse bits dropped), `uche_trap_base` and Turnip's `compiler_options`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 12",
-   "belongs_to": "link 12: every Turnip swap in GameNative starts with an empty driver pipeline cache, so the first session after a swap compiles shaders afresh [inferred]",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WMD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41585,36 +40245,10 @@
    "from": ""
   },
   {
-   "id": "WMD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.44: compare before folding in"
-   ],
-   "text": "`TU_DEBUG=nir` (`TU_DEBUG_NIR`, `src/freedreno/vulkan/tu_util.cc`; used in `tu_spirv_to_nir()`) prints Turnip's NIR straight out of SPIR-V and is not compiled out of release builds, unlike `NIR_DEBUG`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), \"How to check\"",
-   "belongs_to": "link 12: the one shader dump a release Turnip in GameNative can give; GameNative's TU_DEBUG line (D17.44)",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "D17.44"
-   ],
-   "from": ""
-  },
-  {
    "id": "WML1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41633,68 +40267,6 @@
     "L12.6"
    ],
    "from": "WMD4, WMD5, WMD6, D12.63, D12.64, D12.15"
-  },
-  {
-   "id": "WML2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On Turnip, GTA V Enhanced's VKD3D-Proton shaders get software fp32 where they ask for preserved denormals, and any shader with doubles gets soft fp64, both far slower than native ALU; the Qualcomm driver has no such path in this note. Whether Enhanced hits it is unmeasured, and it would show as a compile or GPU-time cost on Turnip only.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 15: a Turnip-specific cost to look for when Enhanced first runs (O12.2)",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [
-    "C15.2",
-    "D15.8",
-    "O12.2"
-   ],
-   "from": "WMD14, WMD11, D15.8, C15.2"
-  },
-  {
-   "id": "WML3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A miscompile on a phone Turnip cannot be traced with NIR's checks or `NIR_SKIP`, which release builds lack; on the phone only `TU_DEBUG=nir` and ir3's own dumps remain, and a real diagnosis needs a debug build of the same Mesa commit.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: bounds what a GameNative run can report",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.24"
-   ],
-   "from": "WMD3, WMD8, WMD17, D12.24"
-  },
-  {
-   "id": "WMO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether VKD3D-Proton 3.1 sets fp32 denormal preservation (SPIR-V `DenormPreserve` 32) in GTA V Enhanced's shaders on Turnip, which would make Turnip run them in software floating point.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "upstream source; game running"
   },
   {
    "id": "WND1",
@@ -41831,79 +40403,10 @@
    "from": ""
   },
   {
-   "id": "WND7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L14.14: compare before folding in"
-   ],
-   "text": "On KGSL, Turnip registers `vk_kgsl_sync_type` and a timeline built on it with `vk_sync_timeline_get_type()` (`tu_knl_kgsl.cc`), so `get_timeline_mode()` (`vk_device.c`) returns `VK_DEVICE_TIMELINE_MODE_EMULATED` and the device submits in `VK_QUEUE_SUBMIT_MODE_DEFERRED`: timeline semaphores are emulated in user space from binary syncs.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 7",
-   "belongs_to": "link 12 and link 14: refines L14.14's \"timeline semaphores on KGSL's sync path\": every Turnip on the Fold 7 emulates them",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "L14.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WND8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In deferred mode a submit whose timeline wait has no signal yet stays queued, and its `driver_submit` later runs, with the queue lock held, inside another thread's `vkQueueSubmit2`, host `vkSignalSemaphore` or signal (`vk_device_flush()`, `vk_queue.c`); so on KGSL a hang can be a missing host signal rather than a GPU fault.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 7",
-   "belongs_to": "link 12: a GTA V hang on Turnip with DXVK 2.5+ or VKD3D-Proton may sit in sync, not in the GPU",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WND9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`MESA_VK_ENABLE_SUBMIT_THREAD` is read only in the assisted-timeline case (`vk_device.c`), and Turnip never calls `vk_device_enable_threaded_submit()`: on KGSL the switch has no effect. `MESA_VK_ABORT_ON_DEVICE_LOSS` aborts at the first device loss (`vk_device.c`, `vk_queue.c`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 7",
-   "belongs_to": "link 12 and link 17: a GameNative Environment line with `MESA_VK_ENABLE_SUBMIT_THREAD` does nothing on the phone",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WND10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41921,59 +40424,10 @@
    "from": ""
   },
   {
-   "id": "WND11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`VK_ENABLE_PIPELINE_CACHE=false` (read in `vk_pipeline_cache_create()`, `src/vulkan/runtime/vk_pipeline_cache.c`) clears no cache: it drops the in-memory object set of every `vk_pipeline_cache`, Turnip's own included, and with it disk-cache lookups and application blobs, so every pipeline compiles again, while new objects are still written to the disk cache.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 8",
-   "belongs_to": "link 12 and link 17: not a cache reset for GameNative; it adds compile stutter",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WND12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C3.7, D3.21: compare before folding in"
-   ],
-   "text": "A pipeline-cache blob from an application is loaded only if its header's vendor id, device id and `pipelineCacheUUID` match the device (`vk_pipeline_cache_load()`, `vk_pipeline_cache.c`); Turnip's UUID hashes its build id (WMD15).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 8",
-   "belongs_to": "link 12: refines D3.21 and C3.7 for Turnip: a cache saved under one Turnip build is ignored by another",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.7",
-    "D3.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "WND13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41994,7 +40448,7 @@
    "id": "WND14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42012,62 +40466,10 @@
    "from": ""
   },
   {
-   "id": "WND15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L14.12: compare before folding in"
-   ],
-   "text": "Turnip exposes `VK_KHR_swapchain` only when built with a window-system platform (`TU_USE_WSI_PLATFORM`, `get_device_extensions()` in `tu_device.cc`); `MESA_VK_WSI_PRESENT_MODE` (`fifo`, `relaxed`, `mailbox`, `immediate`) is read by Mesa's own WSI in `wsi_device_init()` (`src/vulkan/wsi/wsi_common.c`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 12",
-   "belongs_to": "link 12 and link 14: the variable acts only where Mesa's WSI presents; adds to L14.12",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "L14.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WND16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.27: compare before folding in"
-   ],
-   "text": "The drirc option `vk_xwayland_wait_ready`, which the phone's DirectX 12 probe printed as `vk_xwayland_wait_ready=false`, occurs nowhere in Mesa main at the pin: something other than this Mesa reads it (a fork, the wrapper or the launcher).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 12",
-   "belongs_to": "link 12: the probe's environment (D8.27) holds a setting upstream Turnip ignores",
-   "links": [
-    8,
-    12
-   ],
-   "touches": [
-    "D8.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "WND17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42092,7 +40494,7 @@
    "id": "WND18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42114,177 +40516,10 @@
    "from": ""
   },
   {
-   "id": "WND19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.54: compare before folding in"
-   ],
-   "text": "In late Nov 2026 the runtime gained `vk_memory_budget` helpers (`515a6b045b3`, merged 25 Nov) and descriptor-heap lowering was being renamed and fixed; Turnip does not use the heap code at the pin.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), \"In flux at the pin\"",
-   "belongs_to": "link 12: adds to D12.54 (no Turnip descriptor heaps)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.54"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WNL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Every Turnip on the Fold 7 emulates timeline semaphores in user space and submits in deferred mode, so DXVK 2.5 and later and VKD3D-Proton, which signal timelines per submit, run on that emulation; together with V30's zero-timeout KGSL wait (D15.20), the sync path is where a Turnip-only stall or hang in GTA V is most likely, and no submit-thread switch changes it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 and link 14: refines L14.14's caution about DXVK 2.5+ on KGSL",
-   "links": [
-    12,
-    14,
-    15
-   ],
-   "touches": [
-    "D14.21",
-    "D15.20",
-    "L14.14"
-   ],
-   "from": "WND7, WND8, WND9, L14.14, D15.20, D14.21"
-  },
-  {
-   "id": "WNL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A driver swap in GameNative costs a full shader recompile: Turnip's cache UUID changes with each build, so its pipeline caches from the old build are not loaded; and `VK_ENABLE_PIPELINE_CACHE=false` is never a reset. The first session after any driver change is a warm-up, as Banana Native's is (D3.21).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: applies C3.7's rule (one cache per driver, the first session a warm-up) to GameNative's driver A/B (O12.2)",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.7",
-    "D3.21",
-    "O12.2"
-   ],
-   "from": "WND11, WND12, WMD15, D3.21"
-  },
-  {
-   "id": "WNO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which component reads `vk_xwayland_wait_ready` in GameNative's stack, and what it does at `false`.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": "upstream source"
-  },
-  {
-   "id": "WOD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip tries KGSL before DRM: `tu_enumerate_devices()` (`src/freedreno/vulkan/tu_knl.cc`) opens `/dev/kgsl-3d0` and falls through to the DRM back ends (\"msm\", \"virtio_gpu\") only on ENOENT. On Android's KGSL there is no DRM node and no VM_BIND, and sync objects and timelines are emulated in user space.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 1",
-   "belongs_to": "link 12: every Turnip on the Fold 7 runs the KGSL back end",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WOD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.46, L11.26: compare before folding in"
-   ],
-   "text": "Mesa main's device table (`src/freedreno/common/freedreno_devices.py`) lists the Adreno 830 as `0x44050001` (\"# KGSL\") and as `0xffff44050000` and `0xffff44050001`, whose `0xffff` fuse field is a wildcard (`dev_id_compare()`, `freedreno_dev_info.c`), so both chip revisions 0x44050000 and 0x44050001 get the same `CHIP.A8XX` entry: 12 MiB GMEM, 6 CCUs, 3 slices, tile alignment 96 × 32, 32 KiB compute shared memory.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 1",
-   "belongs_to": "link 12 and link 11: for Turnip, L11.26's revision question changes nothing; adds to D11.46",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.46",
-    "L11.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.9, L12.4: compare before folding in"
-   ],
-   "text": "In Mesa main `a8xx_base` sets `supports_double_threadsize = False`, a texel-buffer limit of 2^29 − 1 elements and a storage-buffer limit of 2^31 − 1 bytes (`freedreno_devices.py`), so upstream Turnip offers the A830 subgroups of 64 only, and the drirc texel-buffer and SSBO emulation change nothing there [inferred from the limits].",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 3",
-   "belongs_to": "link 12: confirms D12.9 at the pin; V30's 128-wide waves come from its fork (L12.4)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.9",
-    "L12.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "WOD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42303,62 +40538,10 @@
    "from": ""
   },
   {
-   "id": "WOD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.7, L12.10: compare before folding in"
-   ],
-   "text": "Turnip reserves one hardware descriptor set for dynamic offsets unless drirc `tu_dont_reserve_descriptor_set` is on (`tu_device.cc`); the GPU has 5 sets on A6xx and 8 from A7xx (`max_sets` in `freedreno_devices.py`), and `00-turnip-defaults.conf` turns the reservation off for engine `vkd3d`. `use_lrz` is `!TU_DEBUG_START(NOLRZ)`: `nolrz` at start disables LRZ for the whole device.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 3",
-   "belongs_to": "link 12: GameNative's forced nolrz (D17.7, L12.10) switches LRZ off for the device, not per pass",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "D17.7",
-    "L12.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S12.8: compare before folding in"
-   ],
-   "text": "Turnip reports a GPU hang at the next fence, semaphore or queue-idle wait, not at the submit (`vk_device_check_status()`); on KGSL the log lines are \"GPU faulted or hung\" (`kgsl_device_check_status()`, per queue from `KGSL_PROP_GPU_RESET_STAT`), \"submit failed\" and \"KGSL timestamp wait failed\". An innocent reset caused by another context does not lose the device.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 6",
-   "belongs_to": "link 12: strings to search a GameNative log for after a Turnip DEVICE_LOST (S12.8)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "S12.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "WOD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42379,7 +40562,7 @@
    "id": "WOD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42397,202 +40580,10 @@
    "from": ""
   },
   {
-   "id": "WOD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's drirc options are declared in `tu_drirc_gen.py` and validated against `00-turnip-defaults.conf` at build time; matching uses POSIX extended regular expressions on `pEngineName` and `pApplicationName` (`src/util/xmlconfig.c`). `TU_DEBUG=startup` logs every non-default option (`logNonDefaultOptions`, `tu_init_dri_options()`). The conf and the generator are 2026 changes (generator merged May–June 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 8",
-   "belongs_to": "link 12: how to see which drirc options a Turnip build applied to GTA V",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WOD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.61: compare before folding in"
-   ],
-   "text": "Any drirc option can be set from an environment variable of the same name: `xmlconfig.c` reads `os_get_option(name)` when it builds the option cache, and a conf value for an option set in the environment is ignored (\"option value of option %s ignored\").",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 8",
-   "belongs_to": "link 12 and link 17: a GameNative Environment line such as `tu_autotune_algorithm=prefer_gmem` overrides the DXVK and vkd3d `prefer_sysmem` entry (D12.61)",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "D12.61"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`00-turnip-defaults.conf` at the pin, by engine: DXVK up to 2.3.0 gets out-of-bounds indirect UBO loads; \"DXVK\\|vkd3d\" gets fast border colours for undefined formats, round-to-nearest-even texture coordinates, alpha-to-coverage emulation and `tu_autotune_algorithm` `prefer_sysmem`; \"vkd3d\" adds `tu_enable_softfloat32` and `tu_dont_reserve_descriptor_set`, and SSBO emulation for VKD3D's Unreal Engine 5 application-version range.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 8",
-   "belongs_to": "link 12, links 14 and 15: what Turnip changes for GTA V under DXVK 2.4.1 (above 2.3.0, so no OOB UBO option) and under VKD3D-Proton",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WOD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.21: compare before folding in"
-   ],
-   "text": "drirc `tu_restrict_subgroup_size_64` (\"work around games assuming desktop GPU 32/64 sizes\", `tu_drirc_gen.py`) turns `expose_double_threadsize` off; it was added for No Man's Sky by `4c03db9ec8` (merged 27 May 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 8",
-   "belongs_to": "link 12: a 64-lane lever for builds on Mesa main after 27 May 2026 that turn 128-wide waves on (V38, D12.21), settable as an environment variable (WOD10); V30's base of 25 Apr lacks it",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.56: compare before folding in"
-   ],
-   "text": "Turnip's default heap is `os_gpu_heap_size_calculate()` (`src/util/os_misc.h`) with `heap_memory_percent` 0 (the heuristic): 25 % of RAM up to 1 GiB, 50 % up to 4 GiB, else 75 %, rounded down to a MiB and capped by the VA size; the budget reports at most 90 % of available system memory (`tu_get_budget_memory()`). `heap_memory_percent` is a fraction 0.0–1.0, despite its name.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 8",
-   "belongs_to": "link 12: explains D12.56's 11,327 MB exactly (WOL1)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.56"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "drirc `tu_override_uncached_as_cache_coherent` serves uncached host allocations from cached-coherent memory, \"only useful under x86 emulation where memory accesses tend to be atomic\" (`tu_drirc_gen.py`); added by `103887766c` (merged 8 May 2026), default off, set by no conf entry.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 8",
-   "belongs_to": "link 12 and link 13: a lead for GTA V under FEX on a Turnip based after 8 May 2026; V30's base lacks it",
-   "links": [
-    12,
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WOD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.42, S12.9: compare before folding in"
-   ],
-   "text": "On Android, Mesa's `os_get_option()` falls back from the environment to system properties: the name gets a `mesa.` prefix (unless it starts with `MESA_`), is lower-cased with `_` turned to `.`, and is tried as `debug.<key>`, then `vendor.<key>`, then unprefixed only in builds for API level below 33 (`os_get_android_option()`, `src/util/os_misc.c`). So `TU_DEBUG` reads `debug.mesa.tu.debug`, and a drirc name such as `tu_autotune_algorithm` reads `debug.mesa.tu.autotune.algorithm`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 9",
-   "belongs_to": "link 12: refines D12.42 and S12.9: the property route covers drirc options too, for apps without an Environment field (Banana Native, Dolphin)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.42",
-    "S12.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O12.5: compare before folding in"
-   ],
-   "text": "`TU_DEBUG_FILE` can change only 19 flags while running (`tu_runtime_debug_flags`, `tu_util.cc`: nir, nobin, sysmem, gmem, forcebin, layout, nolrz, nolrzfc, perf, flushall, syncdraw, rast_order, unaligned_store, log_skip_gmem_ops, 3d_load, fdm, noconcurrentresolves, noconcurrentunresolves, nobinmerging); a runtime flag also set in `TU_DEBUG` is pinned. `TU_AUTOTUNE_ALGO` is read separately (`tu_autotune.cc`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 9",
-   "belongs_to": "link 12: bounds O12.5: `nocb`, `noubwc` and `hiprio` cannot be toggled mid-run, and `nolrz` set at start stays (WOD5)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "O12.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "WOD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42613,7 +40604,7 @@
    "id": "WOD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42631,86 +40622,10 @@
    "from": ""
   },
   {
-   "id": "WOD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O12.6: compare before folding in"
-   ],
-   "text": "`TU_DEBUG=startup` logs the chosen back end (\"Found compatible device\"), probe failures and the non-default drirc values; a suspected missing barrier is tested with `TU_DEBUG=flushall`, then `syncdraw`; a GMEM or binning bug with `sysmem` against `gmem`, `nobin` and `nolrz`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"How to check\"",
-   "belongs_to": "link 12: the first switch for O12.6's KGSL and UBWC read-out",
-   "links": [
-    12
-   ],
-   "touches": [
-    "O12.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L12.6: compare before folding in"
-   ],
-   "text": "Every known Adreno firmware can, after preemption, resume an IB that straddles a 4 GiB boundary from the wrong address (`118ec7f45b1`, merged 25 Aug 2026; `tu_bo_ib1_flags()` keeps a \"TODO don't do this workaround when newer FW comes out\"). On KGSL the workaround never applied until `df911094d36` passed `KGSL_MEMFLAGS_FORCE_32BIT` to the kernel, and `cc656a6ce1e` limited it to IB1s because low-4-GiB placement of shader-read data broke A8xx rendering; both merged 12 Nov 2026.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"In flux at the pin\"",
-   "belongs_to": "link 12: V30, V38 (base 19 Oct), V39 (7 Nov) and faux123 lack the KGSL workaround; R3 and a Banners-AIO of 24 Nov or later have it [inferred, by base date]; adds to L12.6",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WOD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.10, D12.69: compare before folding in"
-   ],
-   "text": "KGSL synchronisation in Turnip was reworked from late Sep to mid-Nov 2026 (`9dea49d1334`, `1da50a1b940` and `e984ef294ea` all merged 8 Oct, `baa85bd0782` merged 21 Nov); several of these KGSL fixes carry `Assisted-by: LLM`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"In flux at the pin\"",
-   "belongs_to": "link 12: dates agree with D12.10 and D12.69",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.10",
-    "D12.69"
-   ],
-   "from": ""
-  },
-  {
    "id": "WOD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42731,7 +40646,7 @@
    "id": "WOD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42752,7 +40667,7 @@
    "id": "WOD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42768,144 +40683,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "WOL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:64",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The probe's 11,327 MB heap is Turnip's heuristic, 0.75 × 15,103 MiB = 11,327.25, rounded down to 11,327 MiB: it confirms D12.56's reading that the probe ran on Turnip, and shows the figure is MiB, a policy value, not a measured limit. `heap_memory_percent` set in GameNative's Environment would move it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 and link 15: settles one of D12.56's four probe numbers by arithmetic",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [
-    "D12.56"
-   ],
-   "from": "WOD13, WOD10, D12.56"
-  },
-  {
-   "id": "WOL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's Environment field reaches every Turnip drirc option by name, so C12.5's 64-lane test has a second form on V38 and later (`tu_restrict_subgroup_size_64=true`), and the DXVK and vkd3d `prefer_sysmem` default can be overridden per container; on V30 (base 25 Apr 2026) the subgroup option does not exist and `FD_DEV_FEATURES` stays the only route.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 and link 17: adds an arm to O12.1 and O12.3",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "C12.5",
-    "D12.60",
-    "L12.5",
-    "O12.1",
-    "O12.3"
-   ],
-   "from": "WOD10, WOD12, WOD11, C12.5, L12.5, D12.60"
-  },
-  {
-   "id": "WOL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Builds based before 12 Nov 2026 run on KGSL without the IB rollover workaround, a rare fault after preemption that no CI or conformance test targets; one more reason, beside the private-memory and wait fixes, for L12.6's choice of a Banners-AIO of 24 Nov or later as the test arm.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: strengthens L12.6 and C12.6",
-   "links": [
-    12
-   ],
-   "touches": [
-    "C12.6",
-    "D12.60",
-    "D12.69",
-    "L12.6"
-   ],
-   "from": "WOD20, L12.6, D12.60, D12.69"
-  },
-  {
-   "id": "WOL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native and Dolphin have no Environment field, but Mesa reads `debug.mesa.*` properties for every option, so a Turnip in those apps could take TU_DEBUG and drirc options through `adb shell setprop`, if SELinux lets the app read debug properties, which is O12.6's open question.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: widens S12.9's property route to drirc options",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.42",
-    "O12.6",
-    "S12.9"
-   ],
-   "from": "WOD15, D12.42, O12.6"
-  },
-  {
-   "id": "WOO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:73",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What the Fold 7's KGSL reports to Turnip: UBWC mode, `KGSL_PROP_GPU_VA64_SIZE`, the ray-tracing fuse, cached-coherent support, whether the dma-buf heap opens.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.73"
-   ],
-   "from": "phone, adb, owner"
-  },
-  {
-   "id": "WOO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:74",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `tu_restrict_subgroup_size_64=true` in GameNative's Environment gives V38 64-lane subgroups.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    12
-   ],
-   "touches": [
-    "O12.1",
-    "O12.3"
-   ],
-   "from": "phone, owner"
   },
   {
    "id": "WPD1",
@@ -118315,7 +116092,7 @@
   "expert": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 39,
+   "staged": 36,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
@@ -118411,13 +116188,13 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 266,
+   "staged": 261,
    "nothing to fold in": 1
   },
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 280,
+   "staged": 277,
    "nothing to fold in": 0
   },
   "expert/fex": {
@@ -118429,7 +116206,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 254,
+   "staged": 240,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {
