@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**3,034 staged lines** wait, 0 of them failing the audit; 129 name no link. Not counted here: 37 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**3,154 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 37 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -79,14 +79,14 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 8 | 59 | 44 · 13 · 2 | 2026-12-04-queue-labels (32), 2026-12-04-queue (26), pool (1) | 42,781 B | - | D8.1, D8.2, D8.5, D8.9, D8.10, D8.14, D8.15, D8.16 … |
 | 9 | 51 | 31 · 19 · 1 | 2026-12-04-queue-labels (32), 2026-12-04-queue (17), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | 1 | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8, O9.11 |
 | 10 | 258 | 215 · 25 · 18 | 2026-12-04-queue-labels (226), 2026-12-04-queue (20), 2026-12-04-gemini-research (5) | 23,778 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
-| 11 | 310 | 245 · 46 · 19 | 2026-12-04-queue-labels (230), 2026-12-04-queue (72), 2026-12-05-fold7-reads (5) | 51,413 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
-| 12 | 373 | 340 · 26 · 7 | 2026-12-04-queue (186), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (83) | 50,506 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
-| 13 | 247 | 211 · 28 · 8 | 2026-12-04-queue (191), 2026-12-04-queue-labels (50), pool (6) | 30,432 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
-| 14 | 479 | 401 · 56 · 22 | 2026-12-04-queue (454), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (1) | 36,560 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
-| 15 | 57 | 44 · 10 · 3 | 2026-12-04-queue (29), 2026-12-04-queue-labels (28) | 39,718 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
-| 16 | 51 | 45 · 6 · 0 | 2026-12-04-queue-labels (35), 2026-12-04-queue (13), pool (3) | 39,238 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
+| 11 | 311 | 246 · 46 · 19 | 2026-12-04-queue-labels (230), 2026-12-04-queue (72), 2026-12-05-fold7-reads (5) | 51,413 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
+| 12 | 375 | 342 · 26 · 7 | 2026-12-04-queue (186), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (83) | 50,506 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
+| 13 | 253 | 217 · 28 · 8 | 2026-12-04-queue (191), 2026-12-04-queue-labels (50), pool (12) | 30,432 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
+| 14 | 487 | 409 · 56 · 22 | 2026-12-04-queue (454), 2026-12-04-queue-labels (24), pool (8) | 36,560 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
+| 15 | 58 | 45 · 10 · 3 | 2026-12-04-queue (29), 2026-12-04-queue-labels (28), pool (1) | 39,718 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
+| 16 | 52 | 46 · 6 · 0 | 2026-12-04-queue-labels (35), 2026-12-04-queue (13), pool (4) | 39,238 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
 | 17 | 75 | 65 · 10 · 0 | 2026-12-04-queue-labels (40), 2026-12-04-queue (34), pool (1) | 42,989 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.10, D17.15 … |
-| 18 | 333 | 276 · 42 · 15 | 2026-12-04-queue-labels (283), 2026-12-04-queue (45), pool (5) | 47,236 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
+| 18 | 338 | 281 · 42 · 15 | 2026-12-04-queue-labels (283), 2026-12-04-queue (45), pool (10) | 47,236 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 323 | 283 · 29 · 11 | 2026-12-04-queue (286), 2026-12-04-queue-labels (36), pool (1) | 11,994 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 9,205 B | - | - |
 
