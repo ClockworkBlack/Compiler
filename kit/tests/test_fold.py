@@ -73,6 +73,9 @@ class FoldTest(unittest.TestCase):
         self.assertTrue(c.rows["D1.1"].cells["fact"].endswith("Refined by D1.6."), "the marked line takes the short mark")
         self.assertTrue(c.rows["D1.6"].cells["fact"].endswith("Refines D1.1: a second day, 1 °C higher."),
                         "the note goes on the new line, whose page has room")
+        self.assertEqual(c.rows["D1.6"].cells["fact"],
+                         "The phone read 46.0 °C on a second day. Refines D1.1: a second day, 1 °C higher.",
+                         "a fact that ends without a full stop gets one before the note")
         self.assertTrue(c.rows["D1.1"].stands)
         folded = fold.folded_map(root)
         self.assertEqual(folded, {"TTD1": "D1.6", "TTL1": "L1.4", "TTD2": "D1.1"})

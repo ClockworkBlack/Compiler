@@ -65,7 +65,7 @@ Page 2 of [link 11](11-gpu-and-qualcomm-driver.md), whose first page holds the q
 | ID | From | Conclusion | Status |
 |---|---|---|---|
 | C11.13 | L11.29, L11.31 | For the village view the first lever is fewer render passes: an A/B of `DM_VK_OQ_SPLIT_PASS=0` (Keep cave walls off), or `DM_VK_OQ_SPLIT_EVERY=4`, against 1, reading the pace-cost line (encoder on a core, "passes", "encoder drain"), before any outside profiler | Open: a proposal, unrun (O11.18) |
-| C11.14 | L11.33, L20.15 | GPU time on this phone's Adreno 830 follows the GPU clock with an exponent of about 0.83–0.86, not exactly 1/f (Ocarina's porch and house, 525–1,200 MHz) Refines L11.3: checked on 4 Dec: the dense view took 48.6 ms at 1,200 MHz, 8 % over 38–45; GPU time follows the clock as about its 0.83 power. | Holds for runs A and E; O11.22 separates the core clock from the memory vote |
+| C11.14 | L11.33, L20.15 | GPU time on this phone's Adreno 830 follows the GPU clock with an exponent of about 0.83–0.86, not exactly 1/f (Ocarina's porch and house, 525–1,200 MHz). Refines L11.3: checked on 4 Dec: the dense view took 48.6 ms at 1,200 MHz, 8 % over 38–45; GPU time follows the clock as about its 0.83 power. | Holds for runs A and E; O11.22 separates the core clock from the memory vote |
 
 ## Settings: what can be changed without building anything
 

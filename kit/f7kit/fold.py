@@ -308,7 +308,10 @@ class Folder:
                 for c in cols[1:]:
                     value = str(part["cells"][c])
                     if n == 0 and c == text_col and notes:
-                        value = value.rstrip() + " " + notes
+                        value = value.rstrip()
+                        if not re.search(r"[.!?][\"')\]`*]*$", value):
+                            value += "."          # the note starts a sentence of its own
+                        value += " " + notes
                     text, bad = self.rebase(resolve(value), base)
                     problems += bad
                     cells.append(cell_text(text))
