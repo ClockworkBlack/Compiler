@@ -36,4 +36,18 @@ A second session wrote B3 at the same time as the session that committed it (`0f
 | JRD3 | fold [report] | hold (scope) | Peanuts Native's 87 Switch 1 profiles concern no game of the project's |
 | UGD4 | fold, label [8E] (Galaxy S25 Ultra); [F7-other] (the reviewer's Fold 7) | fold [inferred] | the row's 86.6 % and 1.33 are arithmetic on the reviewers' figures; the figures themselves carry the committed labels |
 
+## Batch B8: a second, independent reading
+
+A second session wrote B8 from the same sources before seeing the committed gold (`9107887`). The two agree on the action of 31 of 33 lines (VKL3 and XXL5 differ; three held lines name a different same_as). The second reading withdraws one of its own: XXL5, which it would have folded, is held, as the committed gold says (L7.36 already draws its conclusion). The others where they differ:
+
+| Line | Committed gold | Second reading | Why |
+|---|---|---|---|
+| VKL3 | fold, f8637768's part only, corrected | hold | the row's claim is that versions before 3.2 lack a cap; 2.4.1 already waits at 32 queued submissions (`dxvk_queue.cpp` line 33) and VKD3 is a raise, so the line's logic fails, and a corrected f8637768 line would be a new line rather than this one; both readings agree on the facts at the source |
+| KCD7 | fold [doc] | fold [report] | report 02 states it and GameNative's release notes were not read by either session, so the claim is the report's |
+| QBL2 | held, same_as D8.51 | held, same_as C8.6 | both hold it; D8.51 holds route C's result, C8.6 the route |
+| WED21 | held, no same_as | held, same_as D13.60 | D13.60 holds the versions; with D13.62 for the hash |
+| TRO1 | held, no same_as | held, same_as O20.1 | O20.1 holds the one part left open (`get -f current_now`) |
+
+Labels: the second reading wrote the device or source in brackets after the label where the row's own label did (TJD4, TJD12, UHD10, TWD13, TND16: for example `[8E] (Galaxy S25)` for the committed `[8E]`). The labels agree; only the detail differs, so a score on exact label strings should compare the bracketed label alone.
+
 Each disputed line's score is reported both ways; neither reading is preferred here.
