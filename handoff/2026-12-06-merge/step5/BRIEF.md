@@ -26,8 +26,8 @@ A TSV with these columns: staged ID, kind, slice file, line, and the link the li
    - the line's row in `chain-inbox/HELD.tsv`, if it has one. That row records an earlier session's reason to keep the line staged (most say "out of scope: ..."). Read the reason again against the source and the chain. Where it still holds, decide **hold** with the same reason and add "(confirmed 6 Dec)". Where it no longer holds, decide afresh and say why in `checked`.
 2. **Read the cited source** at its file and section. Links resolve from the slice file's folder. Check every number, unit, date, version, commit hash, name and menu path.
    - For a `src` line, check it at its origin too, in the upstream clones. These are read-only: use `git log`, `git show`, `git tag --contains` and `grep`; never fetch, check out or edit.
-     - Mesa, DXVK, FEX and Dolphin at the pins in `expert/pins.json`: `/tmp/claude-0/s/333219825567/scratchpad/expert-src/{mesa,dxvk,fex,dolphin}`.
-     - GameNative master as of 6 Dec: `/tmp/claude-0/s/333219825567/scratchpad/gn`.
+     - Mesa, DXVK, FEX and Dolphin at the pins in `expert/pins.json`: `~/.cache/expert-src/{mesa,dxvk,fex,dolphin}`. The lead runs `expert/tools/fetch_sources.sh ~/.cache/expert-src` (pinned, the default) before any agent starts; if a tree is missing there, say so in `checked` and check the line in its report ("report only").
+     - GameNative master as of 6 Dec: a clone the lead names in your task, if any; otherwise "report only".
    - For a `repo` line, check it in the repository file: a log, a manifest, the kit's code or a patch.
    - For a line you can read only in its report, say "report only" in `checked`.
 3. **Read the judge's verdict.** Find the line's entry in `chain-inbox/judge/lines/<its folder>.json`, then look for it in `chain-inbox/rejected-data/lines.json`. If the judge failed the line or could not tell, `checked` says why it folds anyway; otherwise the line holds. Most lines are "not graded".

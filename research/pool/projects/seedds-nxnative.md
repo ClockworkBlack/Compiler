@@ -4,6 +4,29 @@
 
 [doc] GitHub · https://github.com/seedds/nxnative · checked monthly · followed because the research cites it 10 times
 
+## Releases
+
+- [**gui-v1.0.202612061804**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061804) “nxnative macOS GUI 1.0.202612061804” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit da369ef. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061804 (build 202612061804) · File: …
+- [**gui-v1.0.202612061745**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061745) “nxnative macOS GUI 1.0.202612061745” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit 4a1d375. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061745 (build 202612061745) · File: …
+- [**gui-v1.0.202612061740**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061740) “nxnative macOS GUI 1.0.202612061740” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit 4f360a5. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061740 (build 202612061740) · File: …
+- [**gui-v1.0.202612061733**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061733) “nxnative macOS GUI 1.0.202612061733” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit aeabaa7. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061733 (build 202612061733) · File: …
+- [**gui-v1.0.202612061727**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061727) “nxnative macOS GUI 1.0.202612061727” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit b4e0033. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061727 (build 202612061727) · File: …
+- [**gui-v1.0.202612061706**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061706) “nxnative macOS GUI 1.0.202612061706” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit ca2bfd1. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061706 (build 202612061706) · File: …
+- [**gui-v1.0.202612061556**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061556) “nxnative macOS GUI 1.0.202612061556” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit 272ebd9. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061556 (build 202612061556) · File: …
+- [**gui-v1.0.202612061543**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061543) “nxnative macOS GUI 1.0.202612061543” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit c90e648. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061543 (build 202612061543) · File: …
+- [**gui-v1.0.202612061527**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061527) “nxnative macOS GUI 1.0.202612061527” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit d15dcbf. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061527 (build 202612061527) · File: …
+- [**gui-v1.0.202612061504**](https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061504) “nxnative macOS GUI 1.0.202612061504” · 6 Dec 2026 · 1 file
+  - Automated macOS GUI release for commit e1296b0. Note: This GUI is provided as a bare-minimum alternative to the CLI (scripts/build\_ipa\_from\_nsp.py). For fuller launchers and libraries, see the community front ends in the README. · Version: 1.0.202612061504 (build 202612061504) · File: …
+
 ## Pull requests and issues the research follows
 
 - [#1566](https://github.com/seedds/nxnative/issues/1566) issue: **closed** 17 Nov 2026 · “Ocarina of Time (M5 Mac): blue holes in Kokiri Forest terrain, and full-screen horizontal stripes since 0c7e88b9” · cited in research/objects/sources.md
@@ -15,7 +38,7 @@
 
 The latest commit that touched each file on its branch.
 
-- [`README.md` on main](https://github.com/seedds/nxnative/blob/main/README.md): 3 Dec 2026 “packing/shaders: read Red Dead Redemption Switch 2 shaders” · quoted in research/13-banana-native/design-patterns-and-engines/sources.md
-- [`dm/games/0400486024DEC000/README.md` on main](https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md): 4 Dec 2026 “host/input: read Valve's Steam Controller (2015) on the Mac (PR #3386)” · quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md
-- [`docs/reference/nvn-objects.md` on main](https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md): 4 Dec 2026 “game: port Borderlands 3 1.0.3” · quoted in research/objects/sources.md
-- [`docs/reference/rendering.md` on main](https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md): 4 Dec 2026 “gfx/gl: answer blend, depth and stencil state queries (#3688)” · quoted in research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md
+- [`README.md` on main](https://github.com/seedds/nxnative/blob/main/README.md): 6 Dec 2026 “game/shaders: port Tears of the Kingdom Switch 2 Edition 1.4.3 and read bare roulibr networks” · quoted in research/13-banana-native/design-patterns-and-engines/sources.md
+- [`dm/games/0400486024DEC000/README.md` on main](https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md): 6 Dec 2026 “games/ocarina: keep Vert+ per view with LRU and shade menus to edges (PR #3769)” · quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md
+- [`docs/reference/nvn-objects.md` on main](https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md): 6 Dec 2026 “nvn/shaders: fix bindless family flicker and optimize tessellation, sparse storage, and mid-pass …” · quoted in research/objects/sources.md
+- [`docs/reference/rendering.md` on main](https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md): 6 Dec 2026 “game: port Assassin's Creed The Ezio Collection 1.3” · quoted in research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md

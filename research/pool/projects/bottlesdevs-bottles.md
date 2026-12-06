@@ -6,6 +6,14 @@
 
 ## Releases
 
+- [**67.11**](https://github.com/bottlesdevs/Bottles/releases/tag/67.11) · 6 Dec 2026
+  - Choose Arabic as the language for programs in a bottle. · Hide gaming settings in Application bottles and choose which bottles show them. · Save and launch multiple programs in one UMU prefix from the interface or CLI. · Show why NTsync falls back to Fsync and how to enable the kernel module on …
+- [**67.10**](https://github.com/bottlesdevs/Bottles/releases/tag/67.10) · 5 Dec 2026
+  - Updated the bundled dependency catalog so Bottles can offer to uninstall .NET Framework 4.8.1 from an existing bottle. Get Bottles
+- [**67.9**](https://github.com/bottlesdevs/Bottles/releases/tag/67.9) · 5 Dec 2026
+  - Fixed starting games in UMU with the Proton-GE extension installed from Flathub. · Includes the runner switch, .NET Framework 4.8.1 removal and sandbox runner selection fixes in 67.8. Full Changelog: https://github.com/bottlesdevs/Bottles/compare/67.8...67.9 Get Bottles
+- [**67.8**](https://github.com/bottlesdevs/Bottles/releases/tag/67.8) · 5 Dec 2026
+  - Fixed the runner switch getting stuck when Steam Runtime is unavailable. · Restored the .NET Framework 4.8.1 remove action for existing bottles once Bottles refreshes the dependency catalog. · Bottles opens the Proton settings when a game uses a dedicated Flatpak sandbox with no installed Proton …
 - [**67.7**](https://github.com/bottlesdevs/Bottles/releases/tag/67.7) · 17 Nov 2026
   - What's Changed · Fixed reading the Windows version when Wine writes diagnostics or uses stderr, including the error that stopped dependency installers. · Fixed first-run setup when Bottles is opened with an executable or a file URL. · Fixed repeated font refreshes after wineboot updates the fonts …
 - [**67.6**](https://github.com/bottlesdevs/Bottles/releases/tag/67.6) · 4 Nov 2026
@@ -18,14 +26,6 @@
   - What's Changed · fix: resolve Flatpak path regressions by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4782 · feat: add arm64 Cpak build by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4783 · fix: prepare Flatpak for Wine 26.08 by @mirkobrombin in …
 - [**67.2**](https://github.com/bottlesdevs/Bottles/releases/tag/67.2) · 3 Sep 2026
   - What's Changed · fix\[closes #4773\]: link Proton fonts into the prefix by @mirkobrombin in https://github.com/bottlesdevs/Bottles/commit/3f01c8c7385c5feb70a283b7058625f8bcba5449 · fix\[closes #4775\]: stop exposing the host root to UMU sandboxes by @mirkobrombin in …
-- [**67.1**](https://github.com/bottlesdevs/Bottles/releases/tag/67.1) · 1 Sep 2026
-  - What's Changed · fix\[closes #4759\]: repair UMU runtime and Cpak navigation by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4766 Full Changelog: https://github.com/bottlesdevs/Bottles/compare/67.0...67.1 Get Bottles
-- [**67.0**](https://github.com/bottlesdevs/Bottles/releases/tag/67.0) · 31 Aug 2026
-  - What's Changed · fix\[closes #4755\]: avoid restarting unchanged sync by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4761 · feat: improve library actions and ordering by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4762 · feat: enable adaptive launch for ProtoSoda by …
-- [**66.11**](https://github.com/bottlesdevs/Bottles/releases/tag/66.11) · 31 Aug 2026
-  - What's Changed · fix: pin cpak image only on main by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4754 · fix: resolve Flatpak regressions by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4760 Full Changelog: https://github.com/bottlesdevs/Bottles/compare/66.10...66.11 …
-- [**66.10**](https://github.com/bottlesdevs/Bottles/releases/tag/66.10) · 29 Aug 2026
-  - What's Changed · chore: adopt manifest v3 by @mirkobrombin in https://github.com/bottlesdevs/Bottles/commit/ddc520387667257fb2db55db34bd7f03fa5faa23 · fix: bundle UMU in the cpak image by @mirkobrombin in https://github.com/bottlesdevs/Bottles/commit/a0e987de32a83532695c7087807c80b135f47b43 · …
 
 ## Pull requests and issues the research follows
 

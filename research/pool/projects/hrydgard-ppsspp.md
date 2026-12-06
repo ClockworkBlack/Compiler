@@ -37,5 +37,5 @@
 
 The latest commit that touched each file on its branch.
 
-- [`Common/GPU/Vulkan/VulkanContext.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp): 7 Nov 2026 “iOS/tvOS: Remove Vulkan (MoltenVK), Metal only” · quoted in research/adreno-830/notes/emulator-ecosystem.md
-- [`Common/GPU/Vulkan/thin3d_vulkan.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp): 24 Nov 2026 “Vulkan: Emulate EQUAL depth tests in the shader on PowerVR GE8320” · quoted in research/adreno-830/notes/emulator-ecosystem.md
+- [`Common/GPU/Vulkan/VulkanContext.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp): 4 Dec 2026 “Vulkan: Set the Adreno stencil discard workaround on the 7xx and 8xx” · quoted in research/adreno-830/notes/emulator-ecosystem.md
+- [`Common/GPU/Vulkan/thin3d_vulkan.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp): 5 Dec 2026 “Vulkan: Turn off per-sample shading with MSAA on Adreno 7xx, 8xx and X” · quoted in research/adreno-830/notes/emulator-ecosystem.md

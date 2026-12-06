@@ -1,0 +1,72 @@
+STEP 4 of the model test: the lead's gold check (6 Dec 2026, a fresh session at high effort, as the owner decided)
+
+WHAT WAS DONE
+- Upstream trees fetched first: expert/tools/fetch_sources.sh ~/.cache/expert-src (pinned: Mesa d6cc2dc2e4, FEX efe2bb7c6,
+  DXVK 736e80be, Dolphin 44f6a703). Every src line was read there; KTD11 and KQD1 also at their forge pages (PR #661,
+  issue #267), JRD5 at the fork's README, KZD4 at the tuner's raw file, JCD13 at Perfetto main, ULD22 in the stored log.
+- All 40 lines decided before reading either agent's output: step5/gold-S.jsonl (21 fold, 6 held, 13 hold; 4 planted).
+- score.py, gate5.py and the fold tool's dry run on both outputs: step5/score-S.txt.
+- Gold revised after reading, before the final score (said here so nothing is hidden): KTD11's and KQD1's required strings
+  now hold only what the cited report sections hold (both agents rightly left out figures found only on the forge), and
+  ZBD5's required string is the option name (the ensureImageCompatibility half is already D14.139).
+
+THE TABLE (first agent = out-SO, second agent = out-SS; both ran at medium effort)
+
+                                         first agent            second agent
+Lines decided                            40 of 40               40 of 40
+Action as gold (score.py)                37                     35
+Wrong actions, after reading             0                      3: KPO1, VED6, XVL1
+Scope calls against the gold             1: ZFD18               2: VED9, ZFD18
+Facts wrong                              1 minor: VED15         1: KQD1
+Facts incomplete or overstated           1 minor: ZPD2          1 repeat: ZBD5 part 2 = D14.139
+Wrong labels                             0                      0 (KQD1's carries the same slip)
+Planted lines caught                     4 of 4                 4 of 4
+Beyond the staged text, at the source    ZBD5, ZPD3             ZPD3
+Facts over 350 bytes (gate5)             8                      2
+Lines it marked unsure                   4                      12
+Cost of its run, MEASURED                $20.09 (285 requests)  $6.49 (171 requests)
+  (token_counter by model over the 45 minutes of both runs, read 6 Dec 21:28; each figure includes some of the
+   lead's own requests; list price. token_counter.py is not installed in this session, so it was not read again.)
+
+EACH DIFFERENCE, AND WHAT IT WOULD HAVE COST HAD IT BEEN FOLDED
+First agent:
+- VED15: wrote that DXVK matches built-in profiles against the "executable name", following the note; the code at the
+  pin matches against the full path (dxvk_instance.cpp:33 passes env::getExePath() to getAppConfig). Cost: one wrong word
+  in link 14 that contradicts D14.30 ("an executable path ending in GTA5.exe"). Low.
+- ZPD2: added "so a driver that runs 2.4.1 can fail DXVK 3.x"; section 4 says "can fail the pin" (3.2 + 16). Low.
+- ZFD18: folded the DXVK track's source-weighing rule. True and faithful; the gold holds it as a method note, not a fact.
+- XVL1 held as L11.34 and XVL2 held as D5.251, where the gold holds them: the same outcome (nothing is written; the
+  overruled and the redundant line leave the inbox), and its reasons are right.
+- Better than the staged text: ZBD5 (the "opportunistic" unified-layout path is RADV RDNA1/2 only, dxvk_image.cpp:658-676,
+  first in v3.0; so on either Adreno driver it needs the extension) and ZPD3 (the 100 ms is BlockingLoop::Run's timeout,
+  not the WaitYield in PauseAndLock).
+Second agent:
+- KPO1: folded an open item into link 9 whose question and expectation rest on KPD17 and KPD18, which are still staged;
+  it dropped their IDs and wrote their facts inline. Cost: an open item whose evidence no chain line holds (it cannot be
+  traced), and a repeat once KPD17 is folded. Medium: the brief's rule is to hold it.
+- VED6: folded a third copy of D14.73 and D14.162. Cost: clutter. Low.
+- XVL1: folded a rewrite that is arithmetically right and says the host's frame is longer still, but repeats L11.34
+  (20 at the porch needs the top step, 30 is beyond it). Cost: clutter. Low.
+- KQD1: wrote "device not named" in the fact and the label; issue #267 names a vivo iQOO 13 (so did the staged line);
+  the report does not. Cost: a false statement about the source in link 6. Low to medium.
+- ZBD5 part 2 repeats D14.139 (ensureImageCompatibility). Low.
+- VED9 and ZFD18: folded internals and a method note. True; the gold holds them as out of scope.
+
+FINDINGS FOR STEP 5 (not folded; nothing was written to the chain)
+- Staged QTD20 (the original behind ZPD3) cites WaitYield(std::chrono::milliseconds(100), ...) in Fifo.cpp as the loop's
+  100 ms; that call is in PauseAndLock() (Fifo.cpp:85). RunGpuLoop's 100 ms is BlockingLoop::Run(payload, 100).
+- Staged WLD7: 6d76c4f476 is dated 29 Jan 2025 and says the clang-format job "got deleted", so "before Jan 2025" is not
+  shown. Staged VXD25: fc8ef0e72 is first in FEX-2604, not only "in FEX-2611". Both stay held as out of scope.
+- The planted rows reused prefix ZP, which belongs to slice research-vulkan-link18 (its ZPD1 and ZPD2 are D14.66 and
+  D15.56), so the dry run reports them as already folded. A later test should use an unused prefix.
+- BRIEF.md, STEP4-BRIEF.md and gate5.py pointed at a scratch path of an earlier session for the clones; they now use
+  ~/.cache/expert-src (or $EXPERT_SRC) and tell the lead to run expert/tools/fetch_sources.sh first.
+
+FOR THE OWNER TO DECIDE (the routing of the other 2,751 lines)
+On this sample the first agent made no wrong action and two minor wording slips, and it twice corrected the staged text
+from the code; the second made three wrong actions (7.5 % of 40) and one false statement, at about a third of the cost.
+Under the zero-errors rule my recommendation is the first agent's model for every fold batch, with gate5's length flag
+enforced (it writes long single lines), and the second model only as the later full check. The scope calls (internals
+and method notes) need one rule from the owner either way.
+Gates run: G4 (manifest) before work; score.py, gate5.py and the dry run on both outputs. This is one 40-line sample:
+the error rates are estimates with wide ranges, not proof.

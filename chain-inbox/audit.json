@@ -75847,6 +75847,2333 @@
    "from": ""
   },
   {
+   "id": "PD111",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:117",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "chaotic-cx/mesa-mirror `docs/relnotes/new_features.txt` (main) changed: “asahi: support cl\\_ext\\_buffer\\_device\\_address” (6 Dec 2026) . Quoted in research/adreno-830/notes/custom-drivers.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/relnotes/new_features.txt (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/relnotes/new_features.txt",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD112",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:118",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "hrydgard/ppsspp `Common/GPU/Vulkan/VulkanContext.cpp` (master) changed: “Vulkan: Set the Adreno stencil discard workaround on the 7xx and 8xx” (4 Dec 2026) . Quoted in research/adreno-830/notes/emulator-ecosystem.md. https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD113",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:119",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "hrydgard/ppsspp `Common/GPU/Vulkan/thin3d_vulkan.cpp` (master) changed: “Vulkan: Turn off per-sample shading with MSAA on Adreno 7xx, 8xx and X” (5 Dec 2026) . Quoted in research/adreno-830/notes/emulator-ecosystem.md. https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD114",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:120",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative `README.md` (main) changed: “game/shaders: port Tears of the Kingdom Switch 2 Edition 1.4.3 and read bare roulibr networks” (6 Dec 2026) . Quoted in research/13-banana-native/design-patterns-and-engines/sources.md. https://github.com/seedds/nxnative/blob/main/README.md (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/blob/main/README.md",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD115",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:121",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative `dm/games/0400486024DEC000/README.md` (main) changed: “games/ocarina: keep Vert+ per view with LRU and shade menus to edges (PR #3769)” (6 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD116",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:122",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative `docs/reference/nvn-objects.md` (main) changed: “nvn/shaders: fix bindless family flicker and optimize tessellation, sparse storage, and mid-pass …” (6 Dec 2026) . Quoted in research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD117",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:123",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative `docs/reference/rendering.md` (main) changed: “game: port Assassin's Creed The Ezio Collection 1.3” (6 Dec 2026) . Quoted in research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD118",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:124",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies `PROGRESS_LOG.md` (main) changed: “PROGRESS\\_LOG: VKD3D-Proton 3.2 stable published” (4 Dec 2026) . Quoted in research/09-gemini-fact-check-of-report-08.md. https://github.com/The412Banner/Nightlies/blob/main/PROGRESS_LOG.md (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/blob/main/PROGRESS_LOG.md",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD119",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:125",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #159 “Mario Kart World graphics not render properly” (closed, 6 Dec 2026)  · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/159 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/159",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD120",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:126",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #282 “Ocarina of Time: in-game sound has a feedback-like distortion (Odin 3, both drivers, since the music came back in …” (closed, 6 Dec 2026)  · matches adreno-830, qualcomm-driver, \"Adreno 830\", \"8 Elite\", \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/282 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/282",
+   "belongs_to": "link 11",
+   "links": [
+    11
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD121",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:127",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #292 “\\[Android\\]\\[Adreno 750\\]\\[Turnip\\] Low FPS and graphical texture issues in The Legend of Zelda: Ocarina of Time” (open, 6 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/292 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/292",
+   "belongs_to": "link 18",
+   "links": [
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD122",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:128",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #571 “Fire Emblem: Fortune's Weave: Frame generation under the game's UI layer, and a scene cut guard” (open, 6 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/571 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/571",
+   "belongs_to": "link 18",
+   "links": [
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD123",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:129",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #635 “MKW crash GPU stop” (open, 6 Dec 2026)  · matches adreno-830, \"8 Elite\", \"Samsung\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/635 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/635",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD124",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:130",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #849 “Donkey Kong Bananza white screen” (open, 6 Dec 2026)  · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/849 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/849",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD125",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:131",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #850 “Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip” (open, 6 Dec 2026)  · matches \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/850 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/850",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD126",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:132",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #851 “Skip a pipeline cache save whose blob is the file already written, and save after prewarm” (open, 6 Dec 2026)  · matches \"pipeline cache\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/851 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/851",
+   "belongs_to": "link 18",
+   "links": [
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD127",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:133",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #855 “vk/mem,pso: Android 15 mincore fileback scan and TLS pipeline cache” (open, 6 Dec 2026)  · matches \"pipeline cache\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/855 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/855",
+   "belongs_to": "link 18",
+   "links": [
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD128",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:134",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #857 “android/vk: SM8750 2+6 cluster affinity and Release ThinLTO” (open, 6 Dec 2026)  · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/857 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/857",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD129",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:135",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native #858 “vk/pass: subresource barrier checks, natural chunking, LRZ folding” (open, 6 Dec 2026)  · matches adreno-830, \"Adreno 830\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/858 (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/858",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD130",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:136",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #570 “Game profiles: fg\\_\\* rows for frame generation, and the engine choice” (2 Dec 2026)  · matches \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/570 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/570",
+   "belongs_to": "link 18",
+   "links": [
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD131",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:137",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #651 “DRAGON BALL FighterZ (0100A250097F0000): playable on Android, at any picture shape” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/651 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/651",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD132",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:138",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #671 “Fire Emblem Fortune's Weave: 21:9 and wider, World Map roads at every shape (builds on #587)” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/671 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/671",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD133",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:139",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #787 “Bundle Duskbloods local online settings and regulation data on Android” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/787 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/787",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD134",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:140",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #788 “Port the Metroid Prime 4 profile to Android” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/788 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/788",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD135",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:141",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #789 “Add qualified games to the Android experimental roster” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/789 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/789",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD136",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:142",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #796 “Fix Mario Kart 8 Deluxe flicker and missing Arceus characters on Android” (2 Dec 2026)  · matches \"flicker\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/796 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/796",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD137",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:143",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #797 “Fix NVN command-memory exhaustion in Pokémon Legends: Arceus” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/797 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/797",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD138",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:144",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #798 “Clean up partial RomFS files when packing fails” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/798 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/798",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD139",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:145",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #799 “Keep the game frame fence on generated Vulkan presents” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/799 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/799",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD140",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:146",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #800 “Follow display rotation for phone motion while playing” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/800 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/800",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD141",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:147",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native merged #801 “Preserve the NVN window origin through Android presentation” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/801 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/801",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD142",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:148",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2574 “EA: old-format titles install and launch” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2574 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2574",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD143",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:149",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2575 “Optimize: say what each plan includes, how long to play, and where to report a game with no fix” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2575 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2575",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD144",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:150",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2576 “Bumped version for 1.4.2 release” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2576 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2576",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD145",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:151",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2577 “Privacy policy: GameNative accounts, membership and Optimize data” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2577 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2577",
+   "belongs_to": "link 16",
+   "links": [
+    16
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD146",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:152",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2578 “Fix four main-thread stalls reported as ANRs” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2578 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2578",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD147",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:153",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2579 “Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2579 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2579",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD148",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:154",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2580 “Pre-install: install XNA 3.x and older from the game's own redistributable” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2580 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2580",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD149",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:155",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GameNative merged #2581 “Library: keep the top bar clear of side navigation buttons” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2581 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/pull/2581",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD150",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:156",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Phoronix: “D7VK 2.5 Adds Glide Compatibility Mode To Fake A \"3dfx Voodoo 4 4500\" For Old Games” (6 Dec 2026)  · translation https://www.phoronix.com/news/D7VK-2.5-Released (2026-12-06)",
+   "labels": [
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "https://www.phoronix.com/news/D7VK-2.5-Released",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD151",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:157",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Will GameNative run on the Samsung Galaxy Z Fold7? 1,254 games tested changed (51 lines added, 51 removed)  https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/ (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD152",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:158",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices changed (25 lines added, 25 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/ (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD153",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:159",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative changed (4 lines added, 4 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/ (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD154",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:160",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Grand Theft Auto V Enhanced changed (the earlier text was not kept, so no line comparison)  https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced (2026-12-06)",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD155",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:161",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "athei/mach9 released v0.6.0 (5 Dec 2026)  https://github.com/athei/mach9/releases/tag/v0.6.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/athei/mach9/releases/tag/v0.6.0",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD156",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:162",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "bottlesdevs/Bottles released 67.10 (5 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.10 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/bottlesdevs/Bottles/releases/tag/67.10",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD157",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:163",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "bottlesdevs/Bottles released 67.11 (6 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.11 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/bottlesdevs/Bottles/releases/tag/67.11",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD158",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:164",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "bottlesdevs/Bottles released 67.8 (5 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.8 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/bottlesdevs/Bottles/releases/tag/67.8",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD159",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:165",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "bottlesdevs/Bottles released 67.9 (5 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.9 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/bottlesdevs/Bottles/releases/tag/67.9",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD160",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:166",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "bryanthaboi/gen1recomp released v0.4.9 “0.4.9” (4 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.9 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.9",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD161",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:167",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Dreamucxe/GameCore released v5.17.0 “GameCore 5.17.0 — scheduled backups and a stats tile” (5 Dec 2026)  https://github.com/Dreamucxe/GameCore/releases/tag/v5.17.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/Dreamucxe/GameCore/releases/tag/v5.17.0",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD162",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:168",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Droid-Deck/DroidDeck-Proton released DroidDeck-Proton-11-14.3 (pre-release) “DroidDeck-Proton 11-14.3” (5 Dec 2026)  https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.3 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.3",
+   "belongs_to": "link 13",
+   "links": [
+    13
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD163",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:169",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Droid-Deck/DroidDeck-Proton released DroidDeck-Proton-11-14.4 “DroidDeck-Proton 11-14.4” (5 Dec 2026)  https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.4 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.4",
+   "belongs_to": "link 13",
+   "links": [
+    13
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD164",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:170",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "edde746/plezy released 3.0.0-beta.5 (pre-release) “Plezy 3.0.0 beta 5” (5 Dec 2026)  https://github.com/edde746/plezy/releases/tag/3.0.0-beta.5 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/edde746/plezy/releases/tag/3.0.0-beta.5",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD165",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:171",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "frankea/Whisky released app-v3.10.5 “Whisky 3.10.5” (5 Dec 2026)  https://github.com/frankea/Whisky/releases/tag/app-v3.10.5 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/frankea/Whisky/releases/tag/app-v3.10.5",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD166",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:172",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "frankea/Whisky released v4.8.11 “Wine Libraries v4.8.11 (GPTK, Wine 11.19)” (5 Dec 2026)  https://github.com/frankea/Whisky/releases/tag/v4.8.11 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/frankea/Whisky/releases/tag/v4.8.11",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD167",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:173",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13017 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13017 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13017",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD168",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:174",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13018 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13018 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13018",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD169",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:175",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13019 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13019 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13019",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD170",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:176",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13023 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13023 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13023",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD171",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:177",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13024 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13024 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD172",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:178",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13026 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13026 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13026",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD173",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:179",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13028 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13028 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13028",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD174",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:180",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13029 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13029 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13029",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD175",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:181",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13030 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13030 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13030",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD176",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:182",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ggml-org/llama.cpp released b13032 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13032 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13032",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD177",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:183",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "google-ai-edge/LiteRT released litert-quantizer-v0.12.0 “LiteRT Quantizer 0.12.0” (4 Dec 2026)  https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD178",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:184",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "jhaizhou-ops/S2Arm released v0.7.0 (5 Dec 2026)  https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.0",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD179",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:185",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "jhaizhou-ops/S2Arm released v0.7.1 (5 Dec 2026)  https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.1 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.1",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD180",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:186",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "jhaizhou-ops/S2Arm released v0.7.2 (6 Dec 2026)  https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.2 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.2",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD181",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:187",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "lfdevs/mesa-for-android-container released mesa-27.0.0-devel-20261129-r1 “27.0.0-devel-20261129-r1” (5 Dec 2026)  https://github.com/lfdevs/mesa-for-android-container/releases/tag/mesa-27.0.0-devel-20261129-r1 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/lfdevs/mesa-for-android-container/releases/tag/mesa-27.0.0-devel-20261129-r1",
+   "belongs_to": "link 12",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD182",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:188",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "lfdevs/mesa-for-android-container released panvk-27.0.0-devel-20261025-r1 (pre-release) (5 Dec 2026)  https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD183",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:189",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "lfdevs/mesa-for-android-container released turnip-27.0.0-devel-20261129-r1 (5 Dec 2026)  https://github.com/lfdevs/mesa-for-android-container/releases/tag/turnip-27.0.0-devel-20261129-r1 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/lfdevs/mesa-for-android-container/releases/tag/turnip-27.0.0-devel-20261129-r1",
+   "belongs_to": "link 12",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD184",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:190",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "MagicBeanDev/Longshot released nightly-1179-bb5a5682 (pre-release) “Longshot nightly-1179-bb5a5682” (5 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1179-bb5a5682 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1179-bb5a5682",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD185",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:191",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "MagicBeanDev/Longshot released nightly-1217-74cb12ba (pre-release) “Longshot nightly-1217-74cb12ba” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1217-74cb12ba (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1217-74cb12ba",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD186",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:192",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "MagicBeanDev/Longshot released nightly-1219-4891753a (pre-release) “Longshot nightly-1219-4891753a” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1219-4891753a (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1219-4891753a",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD187",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:193",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "MagicBeanDev/Longshot released nightly-1226-6c06d981 (pre-release) “Longshot nightly-1226-6c06d981” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1226-6c06d981 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1226-6c06d981",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD188",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:194",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "MagicBeanDev/Longshot released nightly-1227-568c1307 (pre-release) “Longshot nightly-1227-568c1307” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1227-568c1307 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1227-568c1307",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD189",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:195",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "MagicBeanDev/Longshot released v4.0.0 “Longshot v4.0.0” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/v4.0.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/v4.0.0",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD190",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:196",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "metalsharp/MetalSharp-Wine released v12.0 “MetalSharp Wine 12.0” (4 Dec 2026)  https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v12.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v12.0",
+   "belongs_to": "link 13",
+   "links": [
+    13
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD191",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:197",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "metalsharp/MetalSharp-Wine released v13.0 “MetalSharp Wine 13.0” (6 Dec 2026)  https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v13.0 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v13.0",
+   "belongs_to": "link 13",
+   "links": [
+    13
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD192",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:198",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PetarKirov/sparkles released nightly-20261205-125805f26 (pre-release) “Nightly 2026-12-05 (125805f26)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-125805f26 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-125805f26",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD193",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:199",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PetarKirov/sparkles released nightly-20261205-130921e58 (pre-release) “Nightly 2026-12-05 (130921e58)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-130921e58 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-130921e58",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD194",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:200",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PetarKirov/sparkles released nightly-20261205-6960fb251 (pre-release) “Nightly 2026-12-05 (6960fb251)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-6960fb251 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-6960fb251",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD195",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:201",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PetarKirov/sparkles released nightly-20261205-cda383d05 (pre-release) “Nightly 2026-12-05 (cda383d05)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-cda383d05 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-cda383d05",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD196",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:202",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PetarKirov/sparkles released nightly-20261206-1d714dec2 (pre-release) “Nightly 2026-12-06 (1d714dec2)” (6 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-1d714dec2 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-1d714dec2",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD197",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:203",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PetarKirov/sparkles released nightly-20261206-5827819f7 (pre-release) “Nightly 2026-12-06 (5827819f7)” (6 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-5827819f7 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-5827819f7",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD198",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:204",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "phforner0/Xendroid-Plus released XenDroid-v202-55120644 “Xendroid+ 0.5.0” (6 Dec 2026)  https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v202-55120644 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v202-55120644",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD199",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:205",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "PickleHik3/tlstore released 2026.12.06 “tlstore 2026.12.06” (6 Dec 2026)  https://github.com/PickleHik3/tlstore/releases/tag/2026.12.06 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/PickleHik3/tlstore/releases/tag/2026.12.06",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD200",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:206",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061504 “nxnative macOS GUI 1.0.202612061504” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061504 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061504",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD201",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:207",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061527 “nxnative macOS GUI 1.0.202612061527” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061527 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061527",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD202",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:208",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061543 “nxnative macOS GUI 1.0.202612061543” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061543 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061543",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD203",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:209",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061556 “nxnative macOS GUI 1.0.202612061556” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061556 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061556",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD204",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:210",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061706 “nxnative macOS GUI 1.0.202612061706” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061706 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061706",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD205",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:211",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061727 “nxnative macOS GUI 1.0.202612061727” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061727 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061727",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD206",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:212",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061733 “nxnative macOS GUI 1.0.202612061733” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061733 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061733",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD207",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:213",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061740 “nxnative macOS GUI 1.0.202612061740” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061740 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061740",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD208",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:214",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061745 “nxnative macOS GUI 1.0.202612061745” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061745 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061745",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD209",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:215",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "seedds/nxnative released gui-v1.0.202612061804 “nxnative macOS GUI 1.0.202612061804” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061804 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061804",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD210",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:216",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "simdjson/simdjson released v5.4.1 “Version 5.4.1” (5 Dec 2026)  https://github.com/simdjson/simdjson/releases/tag/v5.4.1 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/simdjson/simdjson/releases/tag/v5.4.1",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD211",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:217",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "stenzek/duckstation released v0.1-12870 (26 Nov 2026)  https://github.com/stenzek/duckstation/releases/tag/v0.1-12870 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/stenzek/duckstation/releases/tag/v0.1-12870",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD212",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:218",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "termux/termux-packages released bootstrap-2026.12.06-r1+apt.android-7 “Bootstrap archives for Termux application (apt.android-7)” (6 Dec 2026)  https://github.com/termux/termux-packages/releases/tag/bootstrap-2026.12.06-r1%2Bapt.android-7 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/termux/termux-packages/releases/tag/bootstrap-2026.12.06-r1%2Bapt.android-7",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD213",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:219",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released FEXCore-2612 “FEXCore 2612 (Stable)” (5 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/FEXCore-2612 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/FEXCore-2612",
+   "belongs_to": "link 13",
+   "links": [
+    13
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD214",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:220",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released nightly-20261205-173232 “Emulation Nightly Build - 2026-12-05 17:32:32 UTC” (5 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-173232 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-173232",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD215",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:221",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released nightly-20261205-214540 “Emulation Nightly Build - 2026-12-05 21:45:40 UTC” (5 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-214540 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-214540",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD216",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:222",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released nightly-20261206-025924 “Emulation Nightly Build - 2026-12-06 02:59:24 UTC” (6 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-025924 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-025924",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD217",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:223",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released nightly-20261206-111853 “Emulation Nightly Build - 2026-12-06 11:18:53 UTC” (6 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-111853 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-111853",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD218",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:224",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released nightly-20261206-173110 “Emulation Nightly Build - 2026-12-06 17:31:10 UTC” (6 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-173110 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-173110",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD219",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:225",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The412Banner/Nightlies released vkd3d-proton-3.2 “VKD3D-Proton 3.2 Stable — all flavors” (4 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/vkd3d-proton-3.2 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/The412Banner/Nightlies/releases/tag/vkd3d-proton-3.2",
+   "belongs_to": "link 13, link 15",
+   "links": [
+    13,
+    15
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD220",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:226",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "WinterSnowfall/d7vk released v2.5 “Version 2.5” (5 Dec 2026)  https://github.com/WinterSnowfall/d7vk/releases/tag/v2.5 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/WinterSnowfall/d7vk/releases/tag/v2.5",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD221",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:227",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GrapheneOS/platform_build_release tagged 2026120400 (no date)  https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120400 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120400",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD222",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:228",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "GrapheneOS/platform_frameworks_native tagged 2026120400 (no date)  https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026120400 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026120400",
+   "belongs_to": "-",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD223",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:229",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487389-20261204-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487389-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487389-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD224",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:230",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487450-20261204-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487450-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487450-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD225",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:231",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487531-20261204-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487531-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487531-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD226",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:232",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487819-20261205-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487819-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487819-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD227",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:233",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487944-20261205-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487944-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487944-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD228",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:234",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-488128-20261206-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488128-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488128-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD229",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:235",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-488150-20261206-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488150-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488150-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "PD230",
+   "kind": "D",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:236",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-488228-20261206-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488228-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488228-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74",
+   "belongs_to": "link 14",
+   "links": [
+    14
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
    "id": "RD28, RD29, RD30, RD31, RD32, RD33, RD34, RD35",
    "kind": "ref",
    "folder": "2026-12-04-fold7-runs",

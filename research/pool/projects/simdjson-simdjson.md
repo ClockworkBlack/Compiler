@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v5.4.1**](https://github.com/simdjson/simdjson/releases/tag/v5.4.1) “Version 5.4.1” · 5 Dec 2026 · 3 files
+  - What's Changed · README: update the minify, UTF-8 and NDJSON speeds \[skip ci\] by @lemire in https://github.com/simdjson/simdjson/pull/3169 · Resume comma\_delimited batch at a dropped string after commas only by @lemire in https://github.com/simdjson/simdjson/pull/3170 Full Changelog: …
 - [**v5.4.0**](https://github.com/simdjson/simdjson/releases/tag/v5.4.0) “Version 5.4.0” · 3 Dec 2026 · 3 files
   - What's Changed · perf: avoid redundant tail pointer reloads in stage 1 indexing on MSVC (#831) by @lemire in https://github.com/simdjson/simdjson/pull/3136 · dom: allow converting simdjson\_result lvalue to element (#1341) by @lemire in https://github.com/simdjson/simdjson/pull/3139 · from: parse …
 - [**v5.3.0**](https://github.com/simdjson/simdjson/releases/tag/v5.3.0) “Version 5.3.0” · 22 Nov 2026 · 3 files
@@ -24,8 +26,6 @@
   - What's Changed · stop On-Demand document\_stream source() at the end of an unclosed last document by @jmestwa-coder in https://github.com/simdjson/simdjson/pull/2936 · ondemand: split the JSONPath once in for\_each\_at\_path\_with\_wildcard by @lemire in https://github.com/simdjson/simdjson/pull/2937 · …
 - [**v5.0.5**](https://github.com/simdjson/simdjson/releases/tag/v5.0.5) “Version 5.0.5” · 14 Oct 2026 · 3 files
   - What's Changed · Add SimdJson.Net to the bindings and ports list by @zcsizmadia in https://github.com/simdjson/simdjson/pull/2926 · escape keys when building pointer steps in parse\_wildcard\_json\_path by @jmestwa-coder in https://github.com/simdjson/simdjson/pull/2927 · Route fast\_float's raw …
-- [**v5.0.4**](https://github.com/simdjson/simdjson/releases/tag/v5.0.4) “Version 5.0.4” · 12 Oct 2026 · 3 files
-  - What's Changed · Preserve null values in fractured JSON table formatting by @aikhanjum in https://github.com/simdjson/simdjson/pull/2915 · Mark key\_selector describe() helpers inline (fix multiple-definition link error) by @lemire in https://github.com/simdjson/simdjson/pull/2918 · key\_selector: …
 
 ## Pull requests and issues the research follows
 

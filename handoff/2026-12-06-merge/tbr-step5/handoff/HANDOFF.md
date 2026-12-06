@@ -1,4 +1,4 @@
-# HANDOFF Fold the remaining staged lines into the chain (merge step 5), model test 2026-12-06T21:30Z | ROOT /home/user/Compiler/handoff/2026-12-06-merge/tbr-step5
+# HANDOFF Fold the remaining staged lines into the chain (merge step 5), model test 2026-12-06T21:55Z | ROOT /home/user/Compiler/handoff/2026-12-06-merge/tbr-step5
 
 ## Original request
 handoff/context/request.md (verbatim); the whole merge's request and the owner's decisions are in handoff/2026-12-06-merge/context/ in the repository.
@@ -12,16 +12,16 @@ handoff/context/decisions.md. In short: interactive mode, not kept as the defaul
 - Step 2: the Opus agent's 40 decisions, step5/out-SO/. Its report: 22 fold (the 4 planted among them), 8 held, 10 hold; dry run 0 problems except the 4 planted rows, which `chain fold` does not know; gate5.py: 12 flags, 8 of them fact length over 350 bytes, 4 the planted rows.
 - Step 3: the Sonnet agent's 40 decisions, step5/out-SS/. Its report: 26 fold, 5 held, 9 hold; gate5.py: 6 flags (2 lengths, 4 planted rows). Both agents say they restored all four planted lines (#264 not #624; DXVK 2.4.1 not 2.5.1; 100 ms not 100 s; label [doc] not [F7]); not yet scored against the gold.
 Their lines differ: 22 against 26 folds, 10 against 9 holds; the lead's check says which is right.
+- Step 4: the gold check (a fresh session at high effort, upstream trees fetched to ~/.cache/expert-src first). Gold: step5/gold-S.jsonl (21 fold, 6 held, 13 hold); scores and gates: step5/score-S.txt; the table and every difference: handoff/checks/step-4.txt. First agent: 37 of 40 as gold, 0 wrong actions after reading, 2 minor wording slips. Second agent: 35 of 40, 3 wrong actions (KPO1, VED6, XVL1), 1 false fact (KQD1). Both caught 4 of 4 planted lines.
 
 ## In progress
-Nothing half-finished: both agents are done and everything is committed and pushed.
+Nothing half-finished: step 4 is done, committed and pushed to the session branch claude/opus-session-setup-uyszu5 (the brief names ccr-5756739d-dxf694; pushing there waits for the owner's word).
 
 ## Remaining steps
-- Step 4 (C, opus/high, about 18M tokens high, about $7, in a fresh session): the lead's gold check. Follow handoff/2026-12-06-merge/step5/STEP4-BRIEF.md exactly. Done when gold-S.jsonl, the score output and checks/step-4.txt exist and the owner has the table.
-- Step 5 (C, opus/chosen effort per the owner's decision after step 4; about 76 agents of about 36 lines, about $890 expected and $1,180 high at list price): fold the other 2,751 lines.
+- Step 5 (C; the model per the owner's routing decision on step 4's table; about 76 agents of about 36 lines, about $890 expected and $1,180 high at list price): fold the other 2,751 lines. Before it: run expert/tools/fetch_sources.sh ~/.cache/expert-src, fix staged QTD20's citation, and give any planted rows an unused prefix (ZP is taken).
 
 ## Next action
-Start a fresh Claude Code session on branch ccr-5756739d-dxf694, switch it to Opus at high effort (`/model opus`, then `/effort high`: the owner's decision of 6 Dec), and say: "Use the token-budget-runner skill. Resume the task in /home/user/Compiler/handoff/2026-12-06-merge/tbr-step5: run python3 /root/.claude/skills/token-budget-runner/scripts/tbr.py status and continue from what it prints. Then do step 4 as handoff/2026-12-06-merge/step5/STEP4-BRIEF.md says."
+The owner reads handoff/checks/step-4.txt and decides the routing for step 5 (and one rule on internals and method notes). Nothing runs until then.
 
 ## Open questions
 - The routing for the 2,751 lines (the owner decides after the score).

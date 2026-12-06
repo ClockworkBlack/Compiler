@@ -1,5 +1,14 @@
 {
  "links": {
+  "http://www.allaboutcookies.org": {
+   "since": "2026-12-06",
+   "status": "robots"
+  },
+  "http://www.apache.org/licenses/LICENSE-2.0": {
+   "http": 200,
+   "since": "2026-12-06",
+   "status": "ok"
+  },
   "https://9to5google.com/2020/12/11/samsung-gamedriver-app-launches-to-boost-gaming-performance-on-select-galaxy-devices/": {
    "http": 200,
    "since": "2026-12-04",

@@ -6,3 +6,6 @@ handoff/context/request.md
 /home/user/Compiler/handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl
 /home/user/Compiler/handoff/2026-12-06-merge/step5/out-SS/notes.tsv
 /home/user/Compiler/handoff/2026-12-06-merge/step5/sample-key.json
+/home/user/Compiler/handoff/2026-12-06-merge/step5/gold-S.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step5/score-S.txt
+handoff/checks/step-4.txt

@@ -44,6 +44,7 @@
 - [#122](https://github.com/GameNative/proton-wine/pull/122) pull request: **merged** 9 Nov 2026 · “Native ARM64 WoW Forever and Battle.net GPU drawing on Android” · cited in research/05-day-one-system-for-new-recompilations.md
 - [#142](https://github.com/GameNative/proton-wine/pull/142) pull request: **merged** 20 Nov 2026 · “ntdll: recycle private unnamed semaphores without a server round trip” · cited in research/fps/04-gta-v-in-gamenative.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-translation-stack.verify.md
 - [#143](https://github.com/GameNative/proton-wine/pull/143) pull request: **closed** 20 Nov 2026 · “ntdll: Throttle short per-frame Sleep(0) / SwitchToThread spins” · cited in research/fps/04-gta-v-in-gamenative.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-translation-stack.verify.md
+- [#160](https://github.com/GameNative/proton-wine/pull/160) pull request: **open** 5 Dec 2026 · “ntdll: Ignore attempts to set reserved CPSR bits.” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 
 ## Merged in the last 30 days
 
@@ -63,7 +64,6 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#160](https://github.com/GameNative/proton-wine/pull/160) “ntdll: Ignore attempts to set reserved CPSR bits.” · open 5 Dec 2026 · matches adreno-830, "FEX", "SSBS"
 - [#159](https://github.com/GameNative/proton-wine/pull/159) “ci: Proton packages are version 2” · closed 3 Dec 2026 · matches windows-arm, "arm64ec"
 - [#154](https://github.com/GameNative/proton-wine/pull/154) “mfreadwrite: use system-memory video samples for Mokoko X” · open 29 Nov 2026 · matches "arm64ec"
 - [#150](https://github.com/GameNative/proton-wine/pull/150) “winegstreamer: use copied H.264 output for ReBlade Demo” · open 26 Nov 2026 · matches windows-arm, "arm64ec"

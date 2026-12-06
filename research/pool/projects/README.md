@@ -6,9 +6,9 @@ One page per project: its releases, the pull requests and issues the research ci
 
 ## Checked daily
 
-- [Banana Native](banana-native.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNative · newest v0.3.54 (28 Nov 2026) · 72 followed (26 open)
-- [GameNative](gamenative.md) · github.com/utkarshdalal/GameNative · newest v1.4.2-prerelease (3 Dec 2026) · 69 followed (3 open)
-- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261203 (3 Dec 2026) · 6 followed (1 open)
+- [Banana Native](banana-native.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNative · newest v0.3.54 (28 Nov 2026) · 87 followed (29 open)
+- [GameNative](gamenative.md) · github.com/utkarshdalal/GameNative · newest v1.4.2-prerelease (3 Dec 2026) · 72 followed (3 open)
+- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261203 (3 Dec 2026) · 7 followed (2 open)
 
 ## Checked weekly
 
@@ -58,7 +58,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [android/ndk](android-ndk.md) · github.com/android/ndk · newest r31-beta1 (1 Dec 2026)
 - [ant0-blase/GekkoAOT](ant0-blase-gekkoaot.md) · github.com/ant0-blase/GekkoAOT · newest v0.0.9 (5 Nov 2026)
 - [aosp-mirror/platform_build](aosp-mirror-platform_build.md) · github.com/aosp-mirror/platform_build · newest frc\_350822020 (no date) · archived
-- [aosp-mirror/platform_frameworks_base](aosp-mirror-platform_frameworks_base.md) · github.com/aosp-mirror/platform_frameworks_base · newest frc\_350822020 (no date)
+- [aosp-mirror/platform_frameworks_base](aosp-mirror-platform_frameworks_base.md) · github.com/aosp-mirror/platform_frameworks_base · newest frc\_350822020 (no date) · archived
 - [aosp-mirror/platform_packages_apps_Settings](aosp-mirror-platform_packages_apps_settings.md) · github.com/aosp-mirror/platform_packages_apps_Settings · newest frc\_350822020 (no date) · archived
 - [aosp-mirror/platform_system_core](aosp-mirror-platform_system_core.md) · github.com/aosp-mirror/platform_system_core · newest frc\_350822020 (no date) · archived
 - [arcanite24/pinyon-shift](arcanite24-pinyon-shift.md) · github.com/arcanite24/pinyon-shift · newest v0.9.5 (20 Nov 2026) · 1 followed (1 open)
@@ -66,15 +66,15 @@ One page per project: its releases, the pull requests and issues the research ci
 - [arm/accuracy-super-resolution-generic-library](arm-accuracy-super-resolution-generic-library.md) · github.com/arm/accuracy-super-resolution-generic-library · newest 25.03 (23 Jun 2025)
 - [ArtixForLiving/FrameGuard](artixforliving-frameguard.md) · github.com/ArtixForLiving/FrameGuard · newest v1.0.8 (26 Nov 2026)
 - [AsadSi/ocarina-of-time-recomp](asadsi-ocarina-of-time-recomp.md) · github.com/AsadSi/ocarina-of-time-recomp
-- [athei/mach9](athei-mach9.md) · github.com/athei/mach9 · newest v0.5.0 (4 Dec 2026) · 1 followed (1 open)
+- [athei/mach9](athei-mach9.md) · github.com/athei/mach9 · newest v0.6.0 (5 Dec 2026) · 1 followed (1 open)
 - [azahar-emu/azahar](azahar-emu-azahar.md) · github.com/azahar-emu/azahar · newest 2127.1 (29 Nov 2026) · 1 followed (0 open)
 - [Azkali/phosh-termux-gpu](azkali-phosh-termux-gpu.md) · github.com/Azkali/phosh-termux-gpu
 - [baldurk/renderdoc](baldurk-renderdoc.md) · github.com/baldurk/renderdoc · newest v1.47 (31 Oct 2026)
 - [beginor/nx-native](beginor-nx-native.md) · github.com/beginor/nx-native
 - [bevyengine/bevy](bevyengine-bevy.md) · github.com/bevyengine/bevy · newest v0.20.1 (28 Oct 2026) · 1 followed (1 open)
-- [bottlesdevs/Bottles](bottlesdevs-bottles.md) · github.com/bottlesdevs/Bottles · newest 67.7 (17 Nov 2026) · 1 followed (0 open)
+- [bottlesdevs/Bottles](bottlesdevs-bottles.md) · github.com/bottlesdevs/Bottles · newest 67.11 (6 Dec 2026) · 1 followed (0 open)
 - [brunodev85/winlator](brunodev85-winlator.md) · github.com/brunodev85/winlator · newest v11.2.0 (19 Aug 2026)
-- [bryanthaboi/gen1recomp](bryanthaboi-gen1recomp.md) · github.com/bryanthaboi/gen1recomp · newest v0.4.8 (17 Nov 2026) · 2 followed (0 open)
+- [bryanthaboi/gen1recomp](bryanthaboi-gen1recomp.md) · github.com/bryanthaboi/gen1recomp · newest v0.4.9 (4 Dec 2026) · 2 followed (0 open)
 - [BuSung-dev/Root-My-Galaxy](busung-dev-root-my-galaxy.md) · github.com/BuSung-dev/Root-My-Galaxy · newest v0.2.65 (24 Aug 2026) · 1 followed (1 open)
 - [bylaws/libadrenotools](bylaws-libadrenotools.md) · github.com/bylaws/libadrenotools · newest v1.0 (13 Jul 2022) · 2 followed (2 open)
 - [bylaws/liblinkernsbypass](bylaws-liblinkernsbypass.md) · github.com/bylaws/liblinkernsbypass · 2 followed (2 open)
@@ -96,14 +96,14 @@ One page per project: its releases, the pull requests and issues the research ci
 - [DoctorMcKay/node-steam-user](doctormckay-node-steam-user.md) · github.com/DoctorMcKay/node-steam-user · newest v5.2.3 (25 May 2025)
 - [doitsujin/dxbc-spirv](doitsujin-dxbc-spirv.md) · github.com/doitsujin/dxbc-spirv
 - [dreamboyn81/BananaNative](dreamboyn81-banananative.md) · git.eden-emu.dev/dreamboyn81/BananaNative · newest v0.2.7 (9 Nov 2026)
-- [Dreamucxe/GameCore](dreamucxe-gamecore.md) · github.com/Dreamucxe/GameCore · newest v5.16.0 (4 Dec 2026)
+- [Dreamucxe/GameCore](dreamucxe-gamecore.md) · github.com/Dreamucxe/GameCore · newest v5.17.0 (5 Dec 2026)
 - [Droid-Deck/DroidDeck](droid-deck-droiddeck.md) · github.com/Droid-Deck/DroidDeck · newest 0.7.11 (25 Nov 2026) · 11 followed (9 open)
-- [Droid-Deck/DroidDeck-Proton](droid-deck-droiddeck-proton.md) · github.com/Droid-Deck/DroidDeck-Proton · newest DroidDeck-Bionic-14.1-r104 (3 Dec 2026)
+- [Droid-Deck/DroidDeck-Proton](droid-deck-droiddeck-proton.md) · github.com/Droid-Deck/DroidDeck-Proton · newest DroidDeck-Proton-11-14.4 (5 Dec 2026)
 - [dubrowgn/wattz](dubrowgn-wattz.md) · github.com/dubrowgn/wattz · newest v1.20 (6 Aug 2025) · 1 followed (0 open)
 - [ducvd89/bloodframe](ducvd89-bloodframe.md) · github.com/ducvd89/bloodframe
-- [edde746/plezy](edde746-plezy.md) · github.com/edde746/plezy · newest 3.0.0-beta.4 (2 Dec 2026) · 1 followed (0 open)
+- [edde746/plezy](edde746-plezy.md) · github.com/edde746/plezy · newest 3.0.0-beta.5 (5 Dec 2026) · 1 followed (0 open)
 - [EddizEge/Anka](eddizege-anka.md) · github.com/EddizEge/Anka · newest anka-v1.1.2 (11 Nov 2026)
-- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 2 followed (2 open)
+- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 4 followed (4 open)
 - [eden-emulator/GameHub-8Elite-Drivers](eden-emulator-gamehub-8elite-drivers.md) · github.com/eden-emulator/GameHub-8Elite-Drivers · newest 842.8 (27 Oct 2025)
 - [eden-emulator/Issue-Reports](eden-emulator-issue-reports.md) · github.com/eden-emulator/Issue-Reports · 2 followed (2 open)
 - [eden-emulator/mirror](eden-emulator-mirror.md) · github.com/eden-emulator/mirror · newest test-tag2 (no date)
@@ -112,22 +112,22 @@ One page per project: its releases, the pull requests and issues the research ci
 - [flightlessmango/MangoHud](flightlessmango-mangohud.md) · github.com/flightlessmango/MangoHud · newest v0.8.5-rc1 (25 Nov 2026) · 1 followed (0 open)
 - [fortifying/nfsmw-recompiled-mobile](fortifying-nfsmw-recompiled-mobile.md) · github.com/fortifying/nfsmw-recompiled-mobile
 - [FrankBarretta/LSFG-Android](frankbarretta-lsfg-android.md) · github.com/FrankBarretta/LSFG-Android · newest 0.1.2 (8 May 2026)
-- [frankea/Whisky](frankea-whisky.md) · github.com/frankea/Whisky · newest v4.8.11-beta.1 (30 Nov 2026) · 1 followed (1 open)
+- [frankea/Whisky](frankea-whisky.md) · github.com/frankea/Whisky · newest app-v3.10.5 (5 Dec 2026) · 1 followed (1 open)
 - [FrenklinFish/BananaNative](frenklinfish-banananative.md) · github.com/FrenklinFish/BananaNative · newest v8 (12 Nov 2026)
 - [gamehublite/gamehub-oss](gamehublite-gamehub-oss.md) · github.com/gamehublite/gamehub-oss · newest Gamehub-Lite-Release-v4 (31 Oct 2025) · 1 followed (0 open) · **moved** · archived
 - [GameNative/FEX](gamenative-fex.md) · github.com/GameNative/FEX · newest gn-13 (2 Dec 2026)
 - [GameNative/gamescope](gamenative-gamescope.md) · github.com/GameNative/gamescope · 1 followed (0 open)
 - [GameNative/lsfg-vk-android](gamenative-lsfg-vk-android.md) · github.com/GameNative/lsfg-vk-android · newest v1.0.6-android (16 Nov 2026)
 - [GameNative/mesa](gamenative-mesa.md) · github.com/GameNative/mesa
-- [ggml-org/llama.cpp](ggml-org-llama.cpp.md) · github.com/ggml-org/llama.cpp · newest b12986 (4 Dec 2026) · 2 followed (0 open)
+- [ggml-org/llama.cpp](ggml-org-llama.cpp.md) · github.com/ggml-org/llama.cpp · newest b13032 (6 Dec 2026) · 2 followed (0 open)
 - [ggml-org/whisper.cpp](ggml-org-whisper.cpp.md) · github.com/ggml-org/whisper.cpp · newest v1.9.6 (23 Nov 2026) · 1 followed (1 open)
-- [google-ai-edge/LiteRT](google-ai-edge-litert.md) · github.com/google-ai-edge/LiteRT · newest v2.4.1 (28 Nov 2026) · 1 followed (0 open)
+- [google-ai-edge/LiteRT](google-ai-edge-litert.md) · github.com/google-ai-edge/LiteRT · newest litert-quantizer-v0.12.0 (4 Dec 2026) · 1 followed (0 open)
 - [google/agi](google-agi.md) · github.com/google/agi · newest v3.3.3 (20 Jan 2025) · 1 followed (0 open)
 - [google/perfetto](google-perfetto.md) · github.com/google/perfetto · newest v59.1 (27 Oct 2026)
 - [GoRhanHee/android_kernel_samsung_sm8750_pa2q](gorhanhee-android_kernel_samsung_sm8750_pa2q.md) · github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q · newest toolchain (19 Sep 2026)
 - [GPUOpen-Drivers/AMDVLK](gpuopen-drivers-amdvlk.md) · github.com/GPUOpen-Drivers/AMDVLK · newest v-2025.Q2.1 (30 Apr 2025)
-- [GrapheneOS/platform_build_release](grapheneos-platform_build_release.md) · github.com/GrapheneOS/platform_build_release · newest 2026113000 (no date)
-- [GrapheneOS/platform_frameworks_native](grapheneos-platform_frameworks_native.md) · github.com/GrapheneOS/platform_frameworks_native · newest 2026113000 (no date)
+- [GrapheneOS/platform_build_release](grapheneos-platform_build_release.md) · github.com/GrapheneOS/platform_build_release · newest 2026120400 (no date)
+- [GrapheneOS/platform_frameworks_native](grapheneos-platform_frameworks_native.md) · github.com/GrapheneOS/platform_frameworks_native · newest 2026120400 (no date)
 - [hedge-dev/HedgeModManager](hedge-dev-hedgemodmanager.md) · github.com/hedge-dev/HedgeModManager · newest 8.0.0-beta7 (27 Jun 2026) · 1 followed (1 open)
 - [hedge-dev/XenonRecomp](hedge-dev-xenonrecomp.md) · github.com/hedge-dev/XenonRecomp
 - [helloklf/scheduler](helloklf-scheduler.md) · github.com/helloklf/scheduler
@@ -138,7 +138,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [iannitram/GameNative](iannitram-gamenative.md) · github.com/iannitram/GameNative · newest wine-9.21 (no date) · 1 followed (0 open)
 - [igawa6/peanuts-native](igawa6-peanuts-native.md) · github.com/igawa6/peanuts-native · newest v0.1.11-1 (3 Dec 2026)
 - [igorcv88/DFReroot-S25U](igorcv88-dfreroot-s25u.md) · github.com/igorcv88/DFReroot-S25U · newest v2.0.45-dzif (13 Nov 2026) · 1 followed (0 open)
-- [jhaizhou-ops/S2Arm](jhaizhou-ops-s2arm.md) · github.com/jhaizhou-ops/S2Arm · newest v0.6.13 (1 Dec 2026)
+- [jhaizhou-ops/S2Arm](jhaizhou-ops-s2arm.md) · github.com/jhaizhou-ops/S2Arm · newest v0.7.2 (6 Dec 2026)
 - [JostinVaron/substrateos-s25](jostinvaron-substrateos-s25.md) · github.com/JostinVaron/substrateos-s25 · 1 followed (0 open)
 - [JuanFunkin/ShipwrightAndroid](juanfunkin-shipwrightandroid.md) · github.com/JuanFunkin/ShipwrightAndroid
 - [JuliusPinsker/GameNative](juliuspinsker-gamenative.md) · github.com/JuliusPinsker/GameNative · newest gta5-mali-g1-v1 (17 Oct 2026)
@@ -153,7 +153,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [Kite7928/nxnativecc](kite7928-nxnativecc.md) · github.com/Kite7928/nxnativecc
 - [leggettc18/oot-recomp](leggettc18-oot-recomp.md) · github.com/leggettc18/oot-recomp
 - [Leodas-code/GTAV-Config](leodas-code-gtav-config.md) · github.com/Leodas-code/GTAV-Config · newest v1.0 (1 Feb 2025)
-- [lfdevs/mesa-for-android-container](lfdevs-mesa-for-android-container.md) · github.com/lfdevs/mesa-for-android-container · newest mesa-27.0.0-devel-20261129 (30 Nov 2026) · 1 followed (0 open)
+- [lfdevs/mesa-for-android-container](lfdevs-mesa-for-android-container.md) · github.com/lfdevs/mesa-for-android-container · newest panvk-27.0.0-devel-20261025-r1 (5 Dec 2026) · 1 followed (0 open)
 - [lfdevs/termux-packages](lfdevs-termux-packages.md) · github.com/lfdevs/termux-packages · newest freedreno-27.0.0-devel-20261129 (30 Nov 2026) · 1 followed (0 open)
 - [LineageOS/android_art](lineageos-android_art.md) · github.com/LineageOS/android_art · newest cm-11.0-XNPH44S-bacon-5fa8c79c0b (no date)
 - [LineageOS/android_build_release](lineageos-android_build_release.md) · github.com/LineageOS/android_build_release
@@ -174,13 +174,13 @@ One page per project: its releases, the pull requests and issues the research ci
 - [loopnull3/Hokkaido](loopnull3-hokkaido.md) · github.com/loopnull3/Hokkaido
 - [loopnull3/loopnull2](loopnull3-loopnull2.md) · github.com/loopnull3/loopnull2
 - [lz4/lz4](lz4-lz4.md) · github.com/lz4/lz4 · newest v1.11.1 (10 Nov 2026)
-- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1158-9af476a5 (5 Dec 2026) · 3 followed (2 open)
+- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1227-568c1307 (6 Dec 2026) · 5 followed (2 open)
 - [mahmutaunal/Adaptive-Hz](mahmutaunal-adaptive-hz.md) · github.com/mahmutaunal/Adaptive-Hz · newest 2.4.0 (14 Sep 2026)
 - [mamcjr/Swap2-Turnip](mamcjr-swap2-turnip.md) · github.com/mamcjr/Swap2-Turnip · newest v0.1.1 (28 Nov 2026)
 - [ManIsCat2/sm64coopdx](maniscat2-sm64coopdx.md) · github.com/ManIsCat2/sm64coopdx · newest Av1.5.1 (1 Jun 2026)
 - [MastaG/linux-cachyos-bc250](mastag-linux-cachyos-bc250.md) · github.com/MastaG/linux-cachyos-bc250 · newest rocm-pytorch (14 Nov 2026)
 - [maxjivi05/PS3Native](maxjivi05-ps3native.md) · github.com/maxjivi05/PS3Native · newest v0.4.0 (6 Sep 2026)
-- [metalsharp/MetalSharp-Wine](metalsharp-metalsharp-wine.md) · github.com/metalsharp/MetalSharp-Wine · newest v11.12 (1 Dec 2026) · 1 followed (0 open)
+- [metalsharp/MetalSharp-Wine](metalsharp-metalsharp-wine.md) · github.com/metalsharp/MetalSharp-Wine · newest v13.0 (6 Dec 2026) · 1 followed (0 open)
 - [MethanePowered/MethaneKit](methanepowered-methanekit.md) · github.com/MethanePowered/MethaneKit · newest v0.8.2 (27 Aug 2026) · 1 followed (0 open)
 - [microsoft/DirectX-Headers](microsoft-directx-headers.md) · github.com/microsoft/DirectX-Headers · newest v1.621.0 (2 Dec 2026)
 - [MicrosoftDocs/sdk-api](microsoftdocs-sdk-api.md) · github.com/MicrosoftDocs/sdk-api
@@ -192,7 +192,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [MrPurple666/purple-turnip](mrpurple666-purple-turnip.md) · github.com/MrPurple666/purple-turnip · newest vturnip\_mrpurple\_T30-toasted.adpkg (17 Aug 2026)
 - [MythosOfs/Orchid](mythosofs-orchid.md) · github.com/MythosOfs/Orchid · newest v0.13.0 (29 Nov 2026)
 - [n64hub/oot-recompiled-web](n64hub-oot-recompiled-web.md) · github.com/n64hub/oot-recompiled-web
-- [niceandeevee/GameNative](niceandeevee-gamenative.md) · github.com/niceandeevee/GameNative · newest modern-release (4 Dec 2026) · 2 followed (0 open)
+- [niceandeevee/GameNative](niceandeevee-gamenative.md) · github.com/niceandeevee/GameNative · newest modern-release (6 Dec 2026) · 2 followed (0 open)
 - [NotRexed/Hookshot](notrexed-hookshot.md) · github.com/NotRexed/Hookshot · **gone**
 - [NovaOOT/OOT-PC](novaoot-oot-pc.md) · github.com/NovaOOT/OOT-PC · newest v0.11.3 (20 Nov 2026)
 - [official-stockfish/Stockfish](official-stockfish-stockfish.md) · github.com/official-stockfish/Stockfish · newest stockfish-dev-20261130-96b1f64e (30 Nov 2026) · 1 followed (0 open)
@@ -203,11 +203,11 @@ One page per project: its releases, the pull requests and issues the research ci
 - [PancakeTAS/lsfg-vk](pancaketas-lsfg-vk.md) · github.com/PancakeTAS/lsfg-vk · newest v2.0.0-dev (27 Aug 2026)
 - [pareshvpk/BhashaBridgeV4-ARM-AI-Optimization](pareshvpk-bhashabridgev4-arm-ai-optimization.md) · github.com/pareshvpk/BhashaBridgeV4-ARM-AI-Optimization · newest V4.0 (14 Aug 2026)
 - [Pepelespooder/proton-arm64-nightlies](pepelespooder-proton-arm64-nightlies.md) · github.com/Pepelespooder/proton-arm64-nightlies · newest bleeding-edge-20260414-5edc831-run408 (15 Apr 2026)
-- [PetarKirov/sparkles](petarkirov-sparkles.md) · github.com/PetarKirov/sparkles · newest nightly-20261201-d83a3ed2c (1 Dec 2026)
+- [PetarKirov/sparkles](petarkirov-sparkles.md) · github.com/PetarKirov/sparkles · newest nightly-20261206-5827819f7 (6 Dec 2026)
 - [PeterKnecht93/SamsungSIOPCrypt](peterknecht93-samsungsiopcrypt.md) · github.com/PeterKnecht93/SamsungSIOPCrypt
 - [Ph42oN/dxvk-gplasync](ph42on-dxvk-gplasync.md) · gitlab.com/Ph42oN/dxvk-gplasync · not read yet
-- [phforner0/Xendroid-Plus](phforner0-xendroid-plus.md) · github.com/phforner0/Xendroid-Plus · newest XenDroid-v185-c21c84bb (30 Nov 2026) · 1 followed (0 open)
-- [PickleHik3/tlstore](picklehik3-tlstore.md) · github.com/PickleHik3/tlstore · newest 2026.12.04 (4 Dec 2026) · 1 followed (0 open)
+- [phforner0/Xendroid-Plus](phforner0-xendroid-plus.md) · github.com/phforner0/Xendroid-Plus · newest XenDroid-v202-55120644 (6 Dec 2026) · 1 followed (0 open)
+- [PickleHik3/tlstore](picklehik3-tlstore.md) · github.com/PickleHik3/tlstore · newest 2026.12.06 (6 Dec 2026) · 1 followed (0 open)
 - [Piperella/Piperella-Turnip](piperella-piperella-turnip.md) · github.com/Piperella/Piperella-Turnip
 - [Pipetto-crypto/mesa](pipetto-crypto-mesa.md) · github.com/Pipetto-crypto/mesa · newest v0.0.2 (16 Oct 2026)
 - [pixl27/ProjectReLink](pixl27-projectrelink.md) · github.com/pixl27/ProjectReLink · newest v0.7.9.4 (23 Nov 2026)
@@ -228,14 +228,14 @@ One page per project: its releases, the pull requests and issues the research ci
 - [sabamdarif/termux-desktop](sabamdarif-termux-desktop.md) · github.com/sabamdarif/termux-desktop · newest mesa-freedreno-27.0.0-devel-20261025 (1 Nov 2026) · 1 followed (0 open)
 - [sargunv/orbis](sargunv-orbis.md) · github.com/sargunv/orbis · 1 followed (0 open)
 - [sebsth/FEX](sebsth-fex.md) · github.com/sebsth/FEX · newest FEX-2611-pidfd-73cf0bc32 (28 Nov 2026)
-- [seedds/nxnative](seedds-nxnative.md) · github.com/seedds/nxnative · 4 followed (0 open)
+- [seedds/nxnative](seedds-nxnative.md) · github.com/seedds/nxnative · newest gui-v1.0.202612061804 (6 Dec 2026) · 4 followed (0 open)
 - [shader-slang/slang](shader-slang-slang.md) · github.com/shader-slang/slang · newest v2026.23.1 (3 Dec 2026) · 1 followed (0 open)
 - [shamonj03/BananaNative](shamonj03-banananative.md) · github.com/shamonj03/BananaNative · **gone**
 - [ShineeX1/A8xx-Mesa-Turnip](shineex1-a8xx-mesa-turnip.md) · github.com/ShineeX1/A8xx-Mesa-Turnip · newest v26.3.0-20261005-a830-tuned-test (5 Oct 2026)
 - [shirai91/nx2android](shirai91-nx2android.md) · github.com/shirai91/nx2android · newest v0.4.0 (18 Nov 2026)
 - [ShizCalev/quiver-launcher](shizcalev-quiver-launcher.md) · github.com/ShizCalev/quiver-launcher · newest v3.5.0-rc.1 (no date)
 - [Sikarugir-App/Sikarugir](sikarugir-app-sikarugir.md) · github.com/Sikarugir-App/Sikarugir · 1 followed (0 open)
-- [simdjson/simdjson](simdjson-simdjson.md) · github.com/simdjson/simdjson · newest v5.4.0 (3 Dec 2026) · 1 followed (1 open)
+- [simdjson/simdjson](simdjson-simdjson.md) · github.com/simdjson/simdjson · newest v5.4.1 (5 Dec 2026) · 1 followed (1 open)
 - [slickdaddyy/gamehub-oss](slickdaddyy-gamehub-oss.md) · github.com/slickdaddyy/gamehub-oss · newest Gamehub-Lite-Release-v4 (31 Oct 2025) · 1 followed (0 open) · archived
 - [slopization/wine](slopization-wine.md) · github.com/slopization/wine · newest proton-11.0-39-arm64ec (23 Oct 2026)
 - [SnapdragonGameStudios/adreno-neural-fusion](snapdragongamestudios-adreno-neural-fusion.md) · github.com/SnapdragonGameStudios/adreno-neural-fusion
@@ -247,15 +247,15 @@ One page per project: its releases, the pull requests and issues the research ci
 - [sp00nznet/ww](sp00nznet-ww.md) · github.com/sp00nznet/ww
 - [spacefarergames/RedTunic](spacefarergames-redtunic.md) · github.com/spacefarergames/RedTunic · newest v5.1.3 (30 Nov 2026)
 - [Sporif/dxvk-async](sporif-dxvk-async.md) · github.com/Sporif/dxvk-async · newest 2.0 (11 Nov 2022) · archived
-- [stenzek/duckstation](stenzek-duckstation.md) · github.com/stenzek/duckstation · newest preview (4 Dec 2026)
+- [stenzek/duckstation](stenzek-duckstation.md) · github.com/stenzek/duckstation · newest preview (6 Dec 2026)
 - [StevenMXZ/Winlator-Ludashi](stevenmxz-winlator-ludashi.md) · github.com/StevenMXZ/Winlator-Ludashi · newest v5-0-h (14 Nov 2026) · 2 followed (1 open)
 - [tangerineturtle1/NX2navi](tangerineturtle1-nx2navi.md) · github.com/tangerineturtle1/NX2navi · newest v0.12.0 (15 Nov 2026)
 - [TapiocaFox/Daijishou](tapiocafox-daijishou.md) · github.com/TapiocaFox/Daijishou · newest v1.5.0 (15 Jan 2026)
 - [tarikbc/gtav-android](tarikbc-gtav-android.md) · github.com/tarikbc/gtav-android · newest v0.2.1 (11 Oct 2026)
-- [termux/termux-packages](termux-termux-packages.md) · github.com/termux/termux-packages · newest bootstrap-2026.11.29-r1+apt.android-7 (29 Nov 2026) · 1 followed (0 open)
+- [termux/termux-packages](termux-termux-packages.md) · github.com/termux/termux-packages · newest bootstrap-2026.12.06-r1+apt.android-7 (6 Dec 2026) · 1 followed (0 open)
 - [The-Gekko/gekko-adb](the-gekko-gekko-adb.md) · github.com/The-Gekko/gekko-adb
 - [The412Banner/Bannerlator](the412banner-bannerlator.md) · github.com/The412Banner/Bannerlator · newest 3.3.1 (1 Dec 2026)
-- [The412Banner/Nightlies](the412banner-nightlies.md) · github.com/The412Banner/Nightlies · newest nightly-latest (4 Dec 2026)
+- [The412Banner/Nightlies](the412banner-nightlies.md) · github.com/The412Banner/Nightlies · newest nightly-20261206-173110 (6 Dec 2026)
 - [The412Banner/proton-wine](the412banner-proton-wine.md) · github.com/The412Banner/proton-wine · newest build-bionic-layers-20261203-ogxbox (3 Dec 2026)
 - [thebcd69/bcd-games](thebcd69-bcd-games.md) · github.com/thebcd69/bcd-games · newest v0.1.1000 (4 Dec 2026)
 - [torvalds/linux](torvalds-linux.md) · github.com/torvalds/linux · newest v7.4-rc5 (no date)
@@ -266,7 +266,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [ValveSoftware/Proton](valvesoftware-proton.md) · github.com/ValveSoftware/Proton · newest proton-11.0-3 (24 Nov 2026) · 4 followed (2 open)
 - [ValveSoftware/wine](valvesoftware-wine.md) · github.com/ValveSoftware/wine · newest proton-wine-hotfix-31032023 (no date)
 - [Vauzi-17/proton-wine](vauzi-17-proton-wine.md) · github.com/Vauzi-17/proton-wine · newest proton-11.0-2-ge-ntsync-m3-20261010-3 (10 Oct 2026)
-- [Vita3K/Vita3K](vita3k-vita3k.md) · github.com/Vita3K/Vita3K · newest continuous (4 Dec 2026)
+- [Vita3K/Vita3K](vita3k-vita3k.md) · github.com/Vita3K/Vita3K · newest continuous (6 Dec 2026)
 - [Waterdish/Shipwright-Android](waterdish-shipwright-android.md) · github.com/Waterdish/Shipwright-Android · newest v9.0.2P2 (11 Jul 2025)
 - [wcandillon/react-native-skia](wcandillon-react-native-skia.md) · github.com/wcandillon/react-native-skia · newest v3.14.0 (3 Dec 2026) · 1 followed (0 open)
 - [Weab-chan/freedreno_turnip-CI](weab-chan-freedreno_turnip-ci.md) · github.com/Weab-chan/freedreno_turnip-CI · newest 25.3.0-devel\_bbdd688 (11 Oct 2025)
@@ -280,13 +280,13 @@ One page per project: its releases, the pull requests and issues the research ci
 - [WinNative-Emu/Components](winnative-emu-components.md) · github.com/WinNative-Emu/Components · newest Weekly-2026-11-20 (20 Nov 2026) · archived
 - [WinNative-Emu/Drivers](winnative-emu-drivers.md) · github.com/WinNative-Emu/Drivers · newest v1.19 (30 Sep 2026) · archived
 - [WinNative-Emu/WinNative](winnative-emu-winnative.md) · github.com/WinNative-Emu/WinNative · newest v0.8.0-beta (12 Oct 2026) · archived
-- [WinterSnowfall/d7vk](wintersnowfall-d7vk.md) · github.com/WinterSnowfall/d7vk · newest v2.4 (28 Oct 2026)
+- [WinterSnowfall/d7vk](wintersnowfall-d7vk.md) · github.com/WinterSnowfall/d7vk · newest v2.5 (5 Dec 2026)
 - [wraphs/BananaNative](wraphs-banananative.md) · git.eden-emu.dev/wraphs/BananaNative · newest v0.2.4 (8 Nov 2026)
 - [XDanfr/RaymanOriginsRecomp](xdanfr-raymanoriginsrecomp.md) · github.com/XDanfr/RaymanOriginsRecomp · newest v0.4.0 (no date)
 - [xlulx/DroidDeck-Proton](xlulx-droiddeck-proton.md) · github.com/xlulx/DroidDeck-Proton · **gone**
 - [YoshiRodriguez/Longshot](yoshirodriguez-longshot.md) · github.com/YoshiRodriguez/Longshot
 - [YurNayt/YurNLator](yurnayt-yurnlator.md) · github.com/YurNayt/YurNLator · newest v1.2.1 (4 Dec 2026) · 1 followed (0 open)
-- [ZeldaWWHDRecomp/ZeldaWWHDRecomp](zeldawwhdrecomp-zeldawwhdrecomp.md) · github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp · newest devel-build (4 Dec 2026)
+- [ZeldaWWHDRecomp/ZeldaWWHDRecomp](zeldawwhdrecomp-zeldawwhdrecomp.md) · github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp · newest devel-build (6 Dec 2026)
 - [zFitness/gow3_android](zfitness-gow3_android.md) · github.com/zFitness/gow3_android · newest v2.7.0-nixport-v1 (1 Nov 2026)
 - [zFitness/nixport](zfitness-nixport.md) · github.com/zFitness/nixport · newest v1.2.304-alpha (4 Nov 2026)
 - [zFitness/nx2androidX](zfitness-nx2androidx.md) · github.com/zFitness/nx2androidX · newest v0.4.1-alpha07 (4 Dec 2026) · **moved**

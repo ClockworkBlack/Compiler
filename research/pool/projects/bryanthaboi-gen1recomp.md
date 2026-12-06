@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v0.4.9**](https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.9) “0.4.9” · 4 Dec 2026 · 14 files
+  - security.ubuntu.com now 403s the openssl pool listing the love-ps4 runtime scrapes for libssl1.1, which failed the PS4 release job. The release job now downloads a pinned libssl1.1 .deb by name, checks its sha256 and hands it to make-pkg-plus.sh through PS4\_PKGTOOL\_OPENSSL\_LIB. Issues closed · …
 - [**v0.4.8**](https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.8) “0.4.8” · 17 Nov 2026 · 14 files
   - Added recomp launcher support and some other junk type stuff Issues closed · #887 MacOS Closing game just keeps reopening · #960 Missing sounds for logging off & walking into NPCs · #1151 \[Gold\] Following up of #1127 · #1153 Battle hooks can't gate whether an action happens at all · #1154 Red rom …
 - [**v0.4.7**](https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.7) “0.4.7” · 15 Nov 2026 · 14 files
@@ -24,8 +26,6 @@
   - squashed some shiz tyvm iykyk Issues closed · #3099 Patch notes aren't working on switch · #3112 cartridge failing checksum prevening save exports??? · #3113 Keep Update button Visible without scroll · #3116 bunch of emerald bugs, missing text and battle freeze · #3117 Poke flute gen 3 not working …
 - [**v0.4.0**](https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.0) “0.4.0” · 2 Nov 2026 · 14 files
   - bugs and some switch stuff Issues closed · #3083 Whitescreen on Trendy Phrase/Gabbys Interview screen · #3088 Scrolling issues on iOS · #3089 Missing phone jingle · #3090 Gen2 Bug-Catching Contest ignores the encounters registry · #3091 Gold: script.command's ctx.mapId is never the map label · …
-- [**v0.3.99**](https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.3.99) “0.3.99” · 31 Oct 2026 · 14 files
-  - JdsjziziakakLLl Contributors · @bryanthaboi
 
 ## Pull requests and issues the research follows
 

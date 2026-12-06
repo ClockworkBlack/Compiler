@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**2026.12.06**](https://github.com/PickleHik3/tlstore/releases/tag/2026.12.06) “tlstore 2026.12.06” · 6 Dec 2026 · 7 files
+  - tlstore 0.29, catalog serial 2026120601, signed. Phones take tlstore, tlstore.minisig, catalog.tsv, catalog.tsv.minisig and tlstore-ui- from here (releases/latest/download/), verified against trusted.pub. The launcher pins the same files from dist/ at this tag: tag 2026.12.06 …
 - [**2026.12.04**](https://github.com/PickleHik3/tlstore/releases/tag/2026.12.04) “tlstore 2026.12.04” · 4 Dec 2026 · 7 files
   - tlstore 0.28, catalog serial 2026120401, signed. Phones take tlstore, tlstore.minisig, catalog.tsv, catalog.tsv.minisig and tlstore-ui- from here (releases/latest/download/), verified against trusted.pub. The launcher pins the same files from dist/ at this tag: tag 2026.12.04 …
 - [**bins-2026.12.04**](https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.04) “Binaries bins-2026.12.04” · 4 Dec 2026 · pre-release · 3 files
@@ -24,8 +26,6 @@
   - Binaries for the tlstore catalog, built by .github/workflows/build.yml from recipes/cross at 842a3d4a3e9f087560b7e473f28850ec348e7301 (tools: terminal-browser). Not a store release — tlstore installs these by the digest its signed catalog pins; the signed script, catalog and store UI are on the …
 - [**bins-2026.12.01**](https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.01) “Binaries bins-2026.12.01” · 1 Dec 2026 · pre-release · 3 files
   - Binaries for the tlstore catalog, built by .github/workflows/build.yml from recipes/cross at f5aaaea99c8f73714fd9133f3e3019dab681f5c4 (tools: terminal-browser). Not a store release — tlstore installs these by the digest its signed catalog pins; the signed script, catalog and store UI are on the …
-- [**2026.11.30**](https://github.com/PickleHik3/tlstore/releases/tag/2026.11.30) “tlstore 2026.11.30” · 30 Nov 2026 · 7 files
-  - tlstore 0.28, catalog serial 2026113001, signed. Phones take tlstore, tlstore.minisig, catalog.tsv, catalog.tsv.minisig and tlstore-ui- from here (releases/latest/download/), verified against trusted.pub. The launcher pins the same files from dist/ at this tag: tag 2026.11.30 …
 
 ## Pull requests and issues the research follows
 

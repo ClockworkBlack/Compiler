@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**3.0.0-beta.5**](https://github.com/edde746/plezy/releases/tag/3.0.0-beta.5) “Plezy 3.0.0 beta 5” · 5 Dec 2026 · pre-release · 24 files
+  - Public beta of Plezy 3.0: Plezy rebuilt as a native app on every platform. Read before installing: on Android, Mac and Windows this beta installs over Plezy 2.x and upgrades its data, one way. To go back, uninstall the beta, reinstall 2.x and sign in again. Over beta 3: the first launch upgrades …
 - [**3.0.0-beta.4**](https://github.com/edde746/plezy/releases/tag/3.0.0-beta.4) “Plezy 3.0.0 beta 4” · 2 Dec 2026 · pre-release · 24 files
   - Public beta of Plezy 3.0: Plezy rebuilt as a native app on every platform. Read before installing: on Android, Mac and Windows this beta installs over Plezy 2.x and upgrades its data, one way. To go back, uninstall the beta, reinstall 2.x and sign in again. Over beta 3: the first launch upgrades …
 - [**3.0.0-beta.3**](https://github.com/edde746/plezy/releases/tag/3.0.0-beta.3) “Plezy 3.0.0 beta 3” · 30 Nov 2026 · pre-release · 24 files
@@ -24,8 +26,6 @@
   - New features · Downloads group movies and shows by collection: a Collections grouping in the Movies and TV Shows tabs opens an offline collection screen · Retry failed downloads in bulk from the Downloads app bar, or with Retry all on a show, season or album · File Info opens from the player …
 - [**2.22.0**](https://github.com/edde746/plezy/releases/tag/2.22.0) · 29 Sep 2026 · 19 files
   - New features · Search finds actors and directors on Plex, Jellyfin and Emby · Apple TV hands playback to external players such as Infuse · Audio Channels setting replaces Downmix to Stereo: Original, Up to 5.1 or Stereo · Desktop can refuse HEVC and AV1 so the server transcodes them (Settings \> …
-- [**2.21.0**](https://github.com/edde746/plezy/releases/tag/2.21.0) · 22 Sep 2026 · 19 files
-  - New features · Library filters take multiple values, exclusions and ranges · Downloads tabs can group, sort and filter · Tag suggestions in the tag editor · Quick Tag in the item context menu · Shuffle Starts at Beginning setting · A volume pill shows every volume change in the player · Cmd+R or …
 
 ## Pull requests and issues the research follows
 
