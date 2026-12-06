@@ -66,8 +66,8 @@ for cid in order:
     o = cls[cid]
     if cid.startswith('_'):
         continue
-    if o['class'] in ('twin', 'map'):
-        continue
+    if o['class'] == 'map' or (o['class'] == 'twin' and cid not in lead):
+        continue                            # a twin the lead decided on (its pairing was wrong) is moved like a row
     rv = lead.get(cid) or reviews.get(cid)
     if rv is None:
         pending.append(cid); continue
@@ -78,7 +78,7 @@ for cid in order:
     if rv['verdict'] != 'same' and kind not in TOPIC_KINDS.get(link, set()):
         problems.append(f"{cid}: link {link} has no {kind} table"); continue
     v = rv['verdict']
-    og = origin[cid]['origin']
+    og = origin.get(cid, {}).get('origin')
     r0 = reviews.get(cid, rv)                 # the review's own verdict goes in the record; the lead's note follows
     why = (f"moved from {cid} (link {cid[1:].split('.')[0]}) in the merge of 6 Dec 2026 (step 3); compared with links "
            f"1-20 by review batch {batch.get(cid, 'lead')}: {r0['verdict']}" + (f" {r0['other']}" if r0.get('other') else ""))
@@ -147,6 +147,21 @@ for cid in order:
                           "checked": f"merged into {cid} by this branch's fold; every figure and name of the staged line "
                                      f"is in the row (6 Dec 2026, step 3)"})
 decisions += [dict(x) for x in lead.get('_extra', [])]
+# the twins' additions (twinfinal.py): new lines staged under MT, edits on the standing lines
+mt_rows = []
+if (S / 'twin-new.json').exists():
+    for t in json.load(open(S / 'twin-new.json', encoding='utf-8')):
+        kind, link = t['kind'], int(t['link'])
+        if kind not in TOPIC_KINDS.get(link, set()):
+            problems.append(f"{t['staged']}: link {link} has no {kind} table"); continue
+        cl = {c: relink(str(v), MW_DIR) for c, v in t['cells'].items()}
+        mt_rows.append({"staged": t['staged'], "row": t['ours'], "theirs": t['theirs'], "kind": kind, "link": link, "cells": cl})
+        decisions.append({"staged": t['staged'], "action": "fold", "link": link, "kind": kind, "cells": dict(cl),
+                          "checked": f"repo: what the twin {t['ours']} (link {t['ours'][1:].split('.')[0]}) adds to "
+                                     f"{t['theirs']}, checked at the source in step 3 of the merge of 6 Dec 2026: {t['why']}"})
+if (S / 'twin-edits.jsonl').exists():
+    edits += [json.loads(l) for l in open(S / 'twin-edits.jsonl', encoding='utf-8') if l.strip()]
+json.dump(mt_rows, open(S / 'mt-rows.json', 'w'), indent=1, ensure_ascii=False)
 json.dump(mw_rows, open(S / 'mw-rows.json', 'w'), indent=1, ensure_ascii=False)
 json.dump(plan, open(S / 'renumber-plan.json', 'w'), indent=1, ensure_ascii=False)
 order_k = {"D": 0, "L": 1, "C": 2, "S": 3, "B": 4, "O": 5}
@@ -156,7 +171,7 @@ rest = [d for d in decisions if d['action'] != 'fold']
 with open(S / 'step3-decisions.jsonl', 'w', encoding='utf-8') as w:
     for d in folds + rest + edits:
         w.write(json.dumps(d, ensure_ascii=False) + "\n")
-print("folds", len(folds), "helds", len(rest), "edits", len(edits), "| MW rows", len(mw_rows), dict(mw_n), "| pending", len(pending),
+print("folds", len(folds), "helds", len(rest), "edits", len(edits), "| MW rows", len(mw_rows), dict(mw_n), "| MT rows", len(mt_rows), "| pending", len(pending),
       "| problems", len(problems))
 for p in problems:
     print("  ", p)

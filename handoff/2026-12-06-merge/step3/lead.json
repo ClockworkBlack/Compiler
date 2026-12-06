@@ -704,5 +704,17 @@
    "same_as": "D10.58",
    "checked": "answered: the Fold 7's kernel uses 4 KB pages (D10.58, read on 3 and 5 Dec), which is what the item asked (6 Dec 2026, step 3)"
   }
- ]
+ ],
+ "D45.16": {
+  "verdict": "new",
+  "link": 5,
+  "fix": [
+   [
+    "fact",
+    "`heat check` reads `thermal_pwrlevel` (RO7)",
+    "`heat check` reads `thermal_pwrlevel` (D11.89)"
+   ]
+  ],
+  "lead_note": "the twin review (batch T2) found it paired with O9.19 in error: O9.19 is the open item it answers. It moves whole, as D5.194 and D5.196 cite it for the 2,000 split and D7.45, D20.66, D20.69, L20.40 and O20.21 for the power read; its (RO7) after the thermal_pwrlevel read is written as D11.89, as RO7 was folded into O9.19 without that part (FOLDED.tsv)"
+ }
 }

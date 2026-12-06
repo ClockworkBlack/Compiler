@@ -1,0 +1,15 @@
+{
+ "D30.6>D12.244:why": "its 'only main of 17 Nov or later' is not established at the source, as the fix may be picked into 26.3.x",
+ "D30.8>D12.246:why": "it is not at the source",
+ "D30.9>D12.247:why": "it is not true at the source",
+ "D30.19>D12.253:why": "it is not at the source",
+ "D30.22>D12.256:why": "it is not true as written: no switch changes the count, but one turns prefetch off",
+ "D30.32>D12.264:why": "it is stale: the report was corrected",
+ "D30.33>D12.265:why": "its note on the report's date is stale; the 24 Nov cut-off is L12.55",
+ "D30.35>D12.267:why": "it is not at the source",
+ "O30.6>O14.1:why": "its Direct3D 9 part, held as out of scope, as no game of this project runs on Direct3D 9 (HELD.tsv, VCD6)",
+ "D34.47>D13.252:why": "FEX's Linux-mode address-space split, held as out of scope (HELD.tsv, VZD21, VZD22); the memory growth with GTA V's thread count follows from D13.252 and D13.140",
+ "D34.52>D13.111:why": "that GTA V's 32-bit helpers use libwow64fex.dll, which the source does not establish (an ARM64EC container may load wowbox64.dll for 32-bit code)",
+ "D34.59>D13.122:why": "that prog.exe:tso leaves vector and memcpy TSO off whatever their variables say, which is not true at the patch: with TSOEnabled set, the container's own VectorTSO and MemcpySetTSO take effect",
+ "D34.86>D13.154:why": "the pointer to commit 2d4f40bf7 as the pattern for a new unix-library call, which the fold left out on purpose as for FEX developers (FOLDED.tsv, WCD47); its AppConfig recipe is D13.125 and GameNative issue A's ask is B8.3"
+}
