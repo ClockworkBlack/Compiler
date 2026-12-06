@@ -105,6 +105,18 @@
    "title": "VKD3D-Proton version 3.2 out now, should enable more new games to \"just work\"",
    "url": "https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/"
   },
+  "phoronix|https://www.phoronix.com/news/D7VK-2.5-Released": {
+   "date": "2026-12-06",
+   "feed": "phoronix",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "Phoronix",
+   "title": "D7VK 2.5 Adds Glide Compatibility Mode To Fake A \"3dfx Voodoo 4 4500\" For Old Games",
+   "url": "https://www.phoronix.com/news/D7VK-2.5-Released"
+  },
   "phoronix|https://www.phoronix.com/news/VKD3D-Proton-3.2": {
    "date": "2026-12-04",
    "feed": "phoronix",

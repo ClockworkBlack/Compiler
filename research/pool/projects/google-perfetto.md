@@ -31,6 +31,7 @@
 
 The latest commit that touched each file on its branch.
 
+- [`CHANGELOG` on main](https://github.com/google/perfetto/blob/main/CHANGELOG): 5 Dec 2026 “tp: add native offset and tid fields to VulkanMemoryEvent (#9042)” · quoted in chain-inbox/2026-12-05-expert-measurement-gaps/data.md, research/14-expert-measurement-gaps/README.md
 - [`docs/concepts/config.md` on main](https://github.com/google/perfetto/blob/main/docs/concepts/config.md): 16 Nov 2026 “docs: document persist\_trace\_across\_reboots on Android (#8551)” · quoted in research/13-measurement-gaps/notes/gap-gpu-clock-readers.md
 - [`docs/data-sources/battery-counters.md` on main](https://github.com/google/perfetto/blob/main/docs/data-sources/battery-counters.md): 23 Feb 2024 “docs.perfetto.dev: fix android codesearch links” · quoted in research/13-measurement-gaps/notes/gap-gpu-clock-readers.md
 - [`docs/data-sources/cpu-freq.md` on main](https://github.com/google/perfetto/blob/main/docs/data-sources/cpu-freq.md): 14 Sep 2026 “docs: fix docs that no longer match the code (#7447)” · quoted in research/13-measurement-gaps/notes/gap-gpu-clock-readers.md

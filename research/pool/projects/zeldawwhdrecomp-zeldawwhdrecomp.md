@@ -6,8 +6,8 @@
 
 ## Releases
 
-- [**devel-build**](https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/devel-build) “Development build (devel @ 42a8c33, 2026-12-04)” · 4 Dec 2026 · pre-release · 10 files
-  - Development build of devel @ 42a8c33: not a release. It has the changes below that are not released yet, and has had less testing than a release. Use it to try a fix, and include the commit (42a8c33) when you report a problem. The latest release is on the Releases page. The Wind Waker HD, native PC …
+- [**devel-build**](https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/devel-build) “Development build (devel @ 680cb97, 2026-12-06)” · 6 Dec 2026 · pre-release · 10 files
+  - Development build of devel @ 680cb97: not a release. It has the changes below that are not released yet, and has had less testing than a release. Use it to try a fix, and include the commit (680cb97) when you report a problem. The latest release is on the Releases page. The Wind Waker HD, native PC …
 - [**v0.5.3**](https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/v0.5.3) · 27 Nov 2026 · 11 files
   - The Wind Waker HD, native PC port, v0.5.3 This release contains no game files, no game code and no keys. You need your own disc dump (.wux/.wud with its disc key, plus the Wii U common key from your console), a Cemu .wua archive (no keys needed), or an already extracted game folder. The installer …
 - [**v0.5.2**](https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/v0.5.2) · 26 Nov 2026 · 11 files

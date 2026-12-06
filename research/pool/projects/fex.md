@@ -58,7 +58,6 @@
 - [#6139](https://github.com/FEX-Emu/FEX/pull/6139) “wow64/arm64ec: Stop tracking reserve only allocations” · 17 Nov 2026 · matches "arm64ec"
 - [#6125](https://github.com/FEX-Emu/FEX/pull/6125) “FEXMingwTests: Adds a synchronous fault test” · 11 Nov 2026 · matches windows-arm, "arm64ec"
 - [#6123](https://github.com/FEX-Emu/FEX/pull/6123) “ARM64EC: Remove no longer needed CONTEXT\_ARM64\_FEX\_YMMSTATE flag” · 11 Nov 2026 · matches windows-arm, "arm64ec", "AVX"
-- [#6105](https://github.com/FEX-Emu/FEX/pull/6105) “DiskCache: Moves SVE/AVX from HostFeatureHash to ProcessHash” · 5 Nov 2026 · matches "arm64ec", "AVX"
 
 ## Issues and pull requests that match our questions
 

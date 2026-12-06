@@ -6,6 +6,10 @@
 
 ## Releases
 
+- [**app-v3.10.5**](https://github.com/frankea/Whisky/releases/tag/app-v3.10.5) “Whisky 3.10.5” · 5 Dec 2026 · 1 file
+  - Whisky 3.10.5 stops Wine programs that outlive their bottle's server, downloads the engine more reliably, and lets you pick any locale. It pairs with engine 4.8.11, which Whisky offers at launch. Added · Help \> Report a Problem... (Shift-Command-R) opens a GitHub bug report already filled in with …
+- [**v4.8.11**](https://github.com/frankea/Whisky/releases/tag/v4.8.11) “Wine Libraries v4.8.11 (GPTK, Wine 11.19)” · 5 Dec 2026 · 1 file
+  - The default Whisky engine, promoted from v4.8.11-beta.1. It's the same tarball, byte for byte; nothing was rebuilt. Whisky 3.10.0 and later offer it as an update over 4.8.7 at their next engine check. Earlier Whisky versions stay on the stock 3.1.1 engine. What changed since 4.8.7 · Wine programs …
 - [**v4.8.11-beta.1**](https://github.com/frankea/Whisky/releases/tag/v4.8.11-beta.1) “Wine Libraries v4.8.11-beta.1 (GPTK, Wine 11.19)” · 30 Nov 2026 · pre-release · 1 file
   - Beta engine. Not installed automatically. Whisky's stable engine stays 4.8.7 until a beta is promoted. This supersedes 4.8.10-beta.1: it has everything in that beta plus one fix. What changed since 4.8.10-beta.1 · Unity game videos are no longer black (#308). Unity's video player asks Media …
 - [**v4.8.10-beta.1**](https://github.com/frankea/Whisky/releases/tag/v4.8.10-beta.1) “Wine Libraries v4.8.10-beta.1 (GPTK, Wine 11.19)” · 30 Nov 2026 · pre-release · 1 file
@@ -22,11 +26,7 @@
   - Beta engine. Not installed automatically. Whisky offers 4.8.6 (the same engine as 4.8.3) until this is promoted. It brings back the two fixes from 4.8.5, rebuilt the way 4.8.3 was built. Why there's a 4.8.7 4.8.5 was built at -O2 instead of the -O3 that 4.8.3 used, so every DLL in it differed from …
 - [**v4.8.6**](https://github.com/frankea/Whisky/releases/tag/v4.8.6) “Wine Libraries v4.8.6 (GPTK, Wine 11.19)” · 26 Nov 2026 · 1 file
   - This is 4.8.3 again. It rolls back 4.8.5, which broke some games and launchers that work on 4.8.3: black screens or launchers stuck on their logo (#420, #422, #423). Every file is byte for byte the same as v4.8.3 except WhiskyWineVersion.plist, which says 4.8.6. Whisky only offers an engine with a …
-- [**v4.8.5**](https://github.com/frankea/Whisky/releases/tag/v4.8.5) “Wine Libraries v4.8.5 (GPTK, Wine 11.19)” · 25 Nov 2026 · 1 file
-  - The default Whisky engine, promoted from v4.8.5-beta.1. It's the same tarball, byte for byte; nothing was rebuilt. Whisky 3.10.0 and later offer it as an update over 4.8.3 at their next engine check. Earlier Whisky versions stay on the stock 3.1.1 engine. What changed since 4.8.3 · Steam stops …
-- [**app-v3.10.3**](https://github.com/frankea/Whisky/releases/tag/app-v3.10.3) “Whisky 3.10.3” · 25 Nov 2026 · 1 file
-  - Whisky 3.10.3 stops opening the app from closing games that are already running, helps D3DMetal games such as Red Dead Redemption 2 start, and completes the Simplified Chinese translation. Fixed · Opening Whisky no longer stops games and programs that are already running in its bottles, such as …
 
 ## Pull requests and issues the research follows
 
-- [#408](https://github.com/frankea/Whisky/issues/408) issue: **open** 3 Dec 2026 · “\[Game Compat\] GTA V Enhanced story mode runs on D3DMetal 2.1 with three shim DLLs: causes and fixes for ERR\_GFX\_D3D\_NOD3D12, the …” · cited in research/13-wine-proton/01-deep-research-report.md
+- [#408](https://github.com/frankea/Whisky/issues/408) issue: **open** 5 Dec 2026 · “\[Game Compat\] GTA V Enhanced story mode runs on D3DMetal 2.1 with three shim DLLs: causes and fixes for ERR\_GFX\_D3D\_NOD3D12, the …” · cited in research/13-wine-proton/01-deep-research-report.md

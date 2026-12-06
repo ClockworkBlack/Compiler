@@ -110,12 +110,20 @@
 - [#2558](https://github.com/utkarshdalal/GameNative/pull/2558) pull request: **merged** 3 Dec 2026 · “Hybrid: the experimental x86-64 mode always uses userspace ntsync” · cited in research/gamenative/sources.md
 - [#2560](https://github.com/utkarshdalal/GameNative/pull/2560) pull request: **merged** 3 Dec 2026 · “Code maps: one more record kind for Mono and .NET games” · cited in research/gamenative/sources.md
 - [#2561](https://github.com/utkarshdalal/GameNative/pull/2561) pull request: **merged** 3 Dec 2026 · “Capitalize Anti-Cheat as a feature name” · cited in research/gamenative/sources.md
+- [#2567](https://github.com/utkarshdalal/GameNative/pull/2567) pull request: **merged** 5 Dec 2026 · “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on …” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2569](https://github.com/utkarshdalal/GameNative/pull/2569) pull request: **merged** 5 Dec 2026 · “Membership: keep the paid sign-in code when the plans dialog closes” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2570](https://github.com/utkarshdalal/GameNative/pull/2570) pull request: **merged** 5 Dec 2026 · “Quick menu suspends the game again under headless Steam” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 
 ## Merged in the last 30 days
 
-- [#2570](https://github.com/utkarshdalal/GameNative/pull/2570) “Quick menu suspends the game again under headless Steam” · 5 Dec 2026
-- [#2569](https://github.com/utkarshdalal/GameNative/pull/2569) “Membership: keep the paid sign-in code when the plans dialog closes” · 5 Dec 2026
-- [#2567](https://github.com/utkarshdalal/GameNative/pull/2567) “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on …” · 5 Dec 2026
+- [#2581](https://github.com/utkarshdalal/GameNative/pull/2581) “Library: keep the top bar clear of side navigation buttons” · 6 Dec 2026
+- [#2580](https://github.com/utkarshdalal/GameNative/pull/2580) “Pre-install: install XNA 3.x and older from the game's own redistributable” · 6 Dec 2026
+- [#2579](https://github.com/utkarshdalal/GameNative/pull/2579) “Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly” · 6 Dec 2026
+- [#2578](https://github.com/utkarshdalal/GameNative/pull/2578) “Fix four main-thread stalls reported as ANRs” · 6 Dec 2026
+- [#2577](https://github.com/utkarshdalal/GameNative/pull/2577) “Privacy policy: GameNative accounts, membership and Optimize data” · 6 Dec 2026
+- [#2576](https://github.com/utkarshdalal/GameNative/pull/2576) “Bumped version for 1.4.2 release” · 6 Dec 2026
+- [#2575](https://github.com/utkarshdalal/GameNative/pull/2575) “Optimize: say what each plan includes, how long to play, and where to report a game with no fix” · 6 Dec 2026
+- [#2574](https://github.com/utkarshdalal/GameNative/pull/2574) “EA: old-format titles install and launch” · 6 Dec 2026
 - [#2564](https://github.com/utkarshdalal/GameNative/pull/2564) “Ubisoft sign-in: a failed helper download can be retried” · 4 Dec 2026
 - [#2563](https://github.com/utkarshdalal/GameNative/pull/2563) “Headless Steam: friends see the player as online and in the game” · 4 Dec 2026
 - [#2562](https://github.com/utkarshdalal/GameNative/pull/2562) “Wrapper driver: custom drivers load again on Samsung and Xiaomi” · 4 Dec 2026 · matches "Samsung"
@@ -138,11 +146,6 @@
 - [#2517](https://github.com/utkarshdalal/GameNative/pull/2517) “FEX code maps: indirect branch records and the session's FEX options” · 26 Nov 2026
 - [#2516](https://github.com/utkarshdalal/GameNative/pull/2516) “Store download and launch fixes from device runs (Epic, GOG, Ubisoft)” · 26 Nov 2026
 - [#2514](https://github.com/utkarshdalal/GameNative/pull/2514) “HTML5: RPG Maker MZ music starts right away on slow audio decoders” · 26 Nov 2026
-- [#2512](https://github.com/utkarshdalal/GameNative/pull/2512) “HTML5: Electron apps whose main serves the page over https” · 26 Nov 2026
-- [#2510](https://github.com/utkarshdalal/GameNative/pull/2510) “Optimize: Potato is done when Performance is done” · 26 Nov 2026 · matches "FPS limiter"
-- [#2507](https://github.com/utkarshdalal/GameNative/pull/2507) “Point README download links at v1.4.1” · 25 Nov 2026
-- [#2505](https://github.com/utkarshdalal/GameNative/pull/2505) “Bump version to 1.4.1” · 25 Nov 2026
-- [#2504](https://github.com/utkarshdalal/GameNative/pull/2504) “Optimize: a session too short to judge gives no verdict” · 25 Nov 2026
 
 ## Issues and pull requests that match our questions
 
@@ -168,7 +171,7 @@ Reports, not facts: what users or developers say, unchecked.
 - [#2364](https://github.com/utkarshdalal/GameNative/pull/2364) “Allow Export Files to browse hidden game folders” · open 7 Nov 2026 · matches "Rockstar", "GTA"
 - [#2362](https://github.com/utkarshdalal/GameNative/pull/2362) “Stage native preload libraries for child processes” · open 7 Nov 2026 · matches "Gamescope"
 
-## Commits that match our words (30 commits in the window)
+## Commits that match our words (38 commits in the window)
 
 - [27468b677a2f](https://github.com/utkarshdalal/GameNative/commit/27468b677a2f4806f83d4d666005a27a4dd00781) “Wrapper driver: custom drivers load again on Samsung and Xiaomi (#2562)” · 4 Dec 2026 · matches "Samsung"
 - [5ffc0f4b33b9](https://github.com/utkarshdalal/GameNative/commit/5ffc0f4b33b9b5f1b3a754d6cdfddf2ae434a8e8) “Hybrid: the experimental x86-64 mode always uses userspace ntsync (#2558)” · 3 Dec 2026 · matches "ntsync"

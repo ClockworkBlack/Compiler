@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v0.6.0**](https://github.com/athei/mach9/releases/tag/v0.6.0) · 5 Dec 2026 · 10 files
+  - Mach9 0.6.0 Mach9 0.6.0 needs macOS 27. On macOS 26, Mach9 0.4.0 stays the newest version. If you have Mach9 0.1.0, download Mach9.dmg and replace Mach9 in Applications with it: 0.1.0 cannot update itself. On macOS 26, download Mach9 0.4.0 instead. Games and programs · The Typing of the Dead: …
 - [**v0.5.0**](https://github.com/athei/mach9/releases/tag/v0.5.0) · 4 Dec 2026 · 10 files
   - Mach9 0.5.0 Mach9 0.5.0 needs macOS 27. On macOS 26, Mach9 0.4.0 stays the newest version. If you have Mach9 0.1.0, download Mach9.dmg and replace Mach9 in Applications with it: 0.1.0 cannot update itself. On macOS 26, download Mach9 0.4.0 instead. Games and programs · Battlefield: Bad Company 2 …
 - [**v0.4.0**](https://github.com/athei/mach9/releases/tag/v0.4.0) · 17 Nov 2026 · 8 files
@@ -21,4 +23,4 @@
 
 ## Pull requests and issues the research follows
 
-- [#260](https://github.com/athei/mach9/issues/260) issue: **open** 4 Dec 2026 · “vkd3d-proton: d3d12.dll loads d3d12core.dll only on the first device, so GTA V Enhanced reports no DirectX 12” · cited in research/13-wine-proton/01-deep-research-report.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-measurements.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md
+- [#260](https://github.com/athei/mach9/issues/260) issue: **open** 5 Dec 2026 · “GTA V Enhanced reports no DirectX 12 adapter at start (ERR\_GFX\_D3D\_NOD3D12)” · cited in research/13-wine-proton/01-deep-research-report.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-measurements.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md

@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/aosp-mirror/platform_frameworks_base · checked monthly · followed because the research cites it 29 times
 
+**Archived:** read-only; nothing new will come from it.
+
 ## Tags (newest first)
 
 - [frc\_350822020](https://github.com/aosp-mirror/platform_frameworks_base/releases/tag/frc_350822020)
@@ -40,3 +42,4 @@ The latest commit that touched each file on its branch.
 - [`services/core/java/com/android/server/power/PowerManagerShellCommand.java` on android16-release](https://github.com/aosp-mirror/platform_frameworks_base/blob/android16-release/services/core/java/com/android/server/power/PowerManagerShellCommand.java): 19 Oct 2024 “PowerManagerShellCommand: Avoid hardcoded package” · quoted in research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, research/12-fold7-heat-fix/sources.md
 - [`services/core/java/com/android/server/power/ThermalManagerService.java` on android16-release](https://github.com/aosp-mirror/platform_frameworks_base/blob/android16-release/services/core/java/com/android/server/power/ThermalManagerService.java): 18 Mar 2025 “Fix temperature handler to always run regardless of sample from throttling callback” · quoted in research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, research/12-fold7-heat-fix/sources.md, research/13-measurement-gaps/notes/gap-cpu-heat-budget.md
 - [`services/core/java/com/android/server/power/ThermalManagerService.java` on main](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/services/core/java/com/android/server/power/ThermalManagerService.java): 1 Nov 2024 “Add SDK support for thermal headroom callback API” · quoted in research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md, research/12-fold7-heat-fix/sources.md
+- [`services/core/java/com/android/server/power/ThermalManagerService.java` on master](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/services/core/java/com/android/server/power/ThermalManagerService.java): 1 Nov 2024 “Add SDK support for thermal headroom callback API” · quoted in research/12-fold7-heat-fix/evidence/L1-the-session-log-of-1-december-2026.md, research/12-fold7-heat-fix/sources.md

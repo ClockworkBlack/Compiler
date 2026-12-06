@@ -6,9 +6,11 @@
 
 ## Releases
 
-- [**preview**](https://github.com/stenzek/duckstation/releases/tag/preview) “Preview Release” · 4 Dec 2026 · pre-release · 14 files
-  - Commits · Model ICache tag/code word isolation per hardware tests (Stenzek) · Invalidate on failed load (Stenzek) · 5f2fcf3: GPU/TextureCache: Load texture replacements asynchronously (Stenzek)
-- [**latest**](https://github.com/stenzek/duckstation/releases/tag/latest) “Stable Release” · 26 Nov 2026 · 14 files
+- [**preview**](https://github.com/stenzek/duckstation/releases/tag/preview) “Preview Release” · 6 Dec 2026 · pre-release · 14 files
+  - Commits · Don't try to translate Android English plurals (Stenzek)
+- [**latest**](https://github.com/stenzek/duckstation/releases/tag/latest) “Stable Release” · 6 Dec 2026 · 14 files
+  - Commits · ace7c7c10 GameDB: PGXP-CPU for Dare Devil Derby 3D · 030a61799 CI: Use Preview Release/Stable Release for release titles · b63169fa4 Update duckstation-qt\_ru.ts (#3834) · f733c78fd MemoryScanner: Correct some identifier names · 63a0fdbe5 GDBServer: Use descriptive function names · …
+- [**v0.1-12870**](https://github.com/stenzek/duckstation/releases/tag/v0.1-12870) · 26 Nov 2026 · 10 files
   - Commits · 35a791fe8 dep/rcheevos: Bump to a1ba160 · 4077754a6 FullscreenUI: Chain pending transition callbacks instead of running inline · fb6d3627e GameDB: Force recompiler ICache for Tomba!/Tombi!/Ore! Tomba · 0d7d4b7d9 Scripts: Add TIM texture replacement name generator · ea48b1cff …
 - [**v0.1-12777**](https://github.com/stenzek/duckstation/releases/tag/v0.1-12777) · 19 Nov 2026 · 10 files
   - Commits · da82096f2 GPU: Decode GP1 command bits 29-31, only GP1(10h) ignores bits 30-31 · a83110b6e Host: Move core thread handle to host · 4b07e3e01 CDROM: Clear active status bits before Stop acknowledge · 237f98f0d CDROM: Queue GetID response immediately · fe8075f69 CDROM: Any command replaces …
@@ -24,5 +26,3 @@
   - Commits · 6336c532a Cheats: Fix importing semi-broken files · c475fd699 Qt: Fix some machine translation errors · e8473a1e0 Qt: Fix incorrect highlight in memory viewer · 5e1aee1e2 Qt: Add missing icons to cheat import popup · 856905864 FullscreenUI: Add on-screen keyboard · ec212bfd1 FullscreenUI: …
 - [**v0.1-11752**](https://github.com/stenzek/duckstation/releases/tag/v0.1-11752) · 12 Aug 2026 · 10 files
   - Commits · 381ac7d1e MediaCapture: Fix incorrect samples on buffer wrap-around · b3d594a9a MediaCapture: Remove Flush() method · 4f72f4034 MediaCapture: Fix possible corruption in audio-only capture · 049437e42 MediaCapture: Resample audio when encoder doesn't support 44.1KHz · 8b9aaf787 …
-- [**v0.1-11609**](https://github.com/stenzek/duckstation/releases/tag/v0.1-11609) · 25 Jul 2026 · 10 files
-  - Commits · 9c79341cf CueParser: Handle rarely-used commands · b89e1bfeb CDImage: Support reading non-mode2/raw sectors · 94f11f9ba CDImage: Rewrite memory image (preloading) · 2880f88d8 MMPX Enhanced/Advanced clamp-to-transparent out-of-bounds mapping (#3774) · 31ab18b25 SPU: Wraparound is unlikely …

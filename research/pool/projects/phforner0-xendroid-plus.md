@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**XenDroid-v202-55120644**](https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v202-55120644) “Xendroid+ 0.5.0” · 6 Dec 2026 · 1 file
+  - ZeroFG 1.2: up to four times the game's frame rate on screen (30 → 60, 90 or 120). Xendroid+ 0.5.0 delivers PPSSPP-style visual Save States that work across app restarts, ZeroFG 1.2.2 Multi-Frame Generation (x2/x3/x4) on the unified RZ+ engine, handheld controller vibration fallback for Player 1, …
 - [**XenDroid-v185-c21c84bb**](https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v185-c21c84bb) “Xendroid+ 0.5.0-preview.185” · 30 Nov 2026 · pre-release · 1 file
   - ZeroFG 1.2: up to four times the game's frame rate on screen (30 → 60, 90 or 120). · ZeroFG is now On / Off with a multiplier: x2, x3 or x4, capped by what the display refresh can show. · One engine, RZ+, cheaper than both 1.1 modes and ahead of them. · New frame rate limits: 15, 20 and 40 FPS. …
 - [**XenDroid-v183-37d0c53f**](https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v183-37d0c53f) “Xendroid+ 0.4.0” · 28 Nov 2026 · 1 file
@@ -24,8 +26,6 @@
   - Halo: Reach runs much faster and shows the characters' faces again: from 17 to its limit of 30 fps in the first mission on a POCO F7 (Adreno 825). · Its particles need far less work from the GPU. Only this game gets these speed changes for now. · The first launch after updating compiles the game's …
 - [**XenDroid-v152-09edabe9**](https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v152-09edabe9) “Xendroid+ 0.3.0-preview.152” · 9 Nov 2026 · pre-release · 1 file
   - Adds ZeroFG frame generation: the screen shows twice the game's frame rate (30 → 60, 60 → 120). · ZeroFG frame generation with two modes, Zero (best picture) and ReallyZero (lowest cost), off by default. · Switch it from Settings or from the in-game Frame generation menu while you play. · Tip: set …
-- [**XenDroid-v149-bbad8747**](https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v149-bbad8747) “Xendroid+ 0.3.0-preview.149” · 8 Nov 2026 · pre-release · 1 file
-  - Link de apoio (Buy Me a Coffee) no README e no site (#111) · Add System Link (LAN) play (#115) Full Changelog: https://github.com/phforner0/Xendroid-Plus/compare/XenDroid-v146-d6dfac08...XenDroid-v149-bbad8747 📜 Every change since build 146 · 2 pull requests, 4 commits · #111 Link de apoio (Buy Me …
 
 ## Pull requests and issues the research follows
 

@@ -39,7 +39,7 @@
 - [#2471](https://github.com/Droid-Deck/DroidDeck/issues/2471) issue: **open** 2 Dec 2026 · “GTA V Legacy: Rockstar Launcher sign-in (SocialClubHelper CEF) gets the session killed by lmkd on 12 GB AYN Thor” · cited in research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md
 - [#2689](https://github.com/Droid-Deck/DroidDeck/issues/2689) issue: **open** 3 Dec 2026 · “\[Bug\] Instant SIGILL crash in libdroiddeckwayland.so on Android 17 DP11 (Pixel 10 Pro XL)” · cited in research/adreno-830/notes/horizon.md
 - [#2768](https://github.com/Droid-Deck/DroidDeck/issues/2768) issue: **open** 2 Dec 2026 · “\[Bug\] Baldur's Gate 3: Vulkan DEVICE\_LOST on Adreno 830 — flushall/syncdraw prevent crashes but reduce FPS” · cited in research/adreno-830/notes/emulator-ecosystem.md, research/adreno-830/notes/verification/emulator-ecosystem.verify.md
-- [#3328](https://github.com/Droid-Deck/DroidDeck/pull/3328) pull request: **open** 29 Nov 2026 · “fix(adrenotools): resolve linker internals on first use so Android 17 Pixels can start a session” · cited in research/adreno-830/notes/horizon.md
+- [#3328](https://github.com/Droid-Deck/DroidDeck/pull/3328) pull request: **open** 6 Dec 2026 · “fix(adrenotools): resolve linker internals on first use so Android 17 Pixels can start a session” · cited in research/adreno-830/notes/horizon.md
 
 ## Code the research quotes
 

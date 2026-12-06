@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**litert-quantizer-v0.12.0**](https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0) “LiteRT Quantizer 0.12.0” · 4 Dec 2026
+  - LiteRT Quantizer Release Notes: Version 0.12.0 · Old Revision: v0.10.0 of ai-edge-quantizer (Commit 7e6af26) · New Revision: v0.12.0 of litert-quantizer (Commit affc364 on release/2.4.0) · Repository: google-ai-edge/LiteRT, folder litert\_quantizer/ AI Edge Quantizer is now LiteRT Quantizer · New …
 - [**v2.4.1**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1) · 28 Nov 2026 · 6 files
   - LiteRT Release Notes: Version 2.4.1 LiteRT Runtime Bug Fixes · Fixed NaN output corruption in ML Drift's odml.fused\_sdpa\_cache\_update by zeroing out the past-attention term when the KV cache is empty on the first prefill chunk · Prevented Adreno 8xx OpenCL GPU watchdog timeouts on compute-heavy …
 - [**v2.4.0**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.0) · 23 Nov 2026 · 6 files
@@ -24,8 +26,6 @@
   - Release 2.1.4 Major Features and Improvements · Improved c/cc API surfaces to avoid using deprecated methods · Improved CMake build system’s build stability · Introduced Environment to Python Compiled Model API to allow passing options
 - [**v2.1.3**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.1.3) · 17 Mar 2026 · 1 file
   - Release 2.1.3 Major Features and Improvements · Updated CMake build rules to support both CompiledModel and Interpreter APIs. cmake\_example/CMakeLists.txt shows how you can use both libraries. · Expanded MediaTek NPU support to all applicable Android versions (only Android 15 previously) by …
-- [**v2.1.2**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.1.2) · 28 Jan 2026
-  - Release 2.1.2 Major Features and Improvements · Added Desktop GPU support in the ai-edge-litert Python package for Linux (through WebGPU) and Mac (through Metal). · Released Windows ai-edge-litert Python package that supports CPU inference (WebGPU on Windows in Python is coming soon)
 
 ## Pull requests and issues the research follows
 
