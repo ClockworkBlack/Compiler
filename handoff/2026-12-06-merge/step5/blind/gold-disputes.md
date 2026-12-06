@@ -50,4 +50,17 @@ A second session wrote B8 from the same sources before seeing the committed gold
 
 Labels: the second reading wrote the device or source in brackets after the label where the row's own label did (TJD4, TJD12, UHD10, TWD13, TND16: for example `[8E] (Galaxy S25)` for the committed `[8E]`). The labels agree; only the detail differs, so a score on exact label strings should compare the bracketed label alone.
 
+## Batch B7: a second, independent reading
+
+A second session wrote B7 at the same time as the session that committed it (`2c4a6f2`), from the same sources, before seeing its gold. Leaving aside label detail in brackets (TBD3, UKD11, UKD4, TMD4, KRD3: the same labels, the committed gold adds the device), the two agree on 27 of 33 lines. The 6 others:
+
+| Line | Committed gold | Second reading | Why |
+|---|---|---|---|
+| UHD1 | fold [doc] | held, same_as D18.75 | D18.75 already quotes both strategies word for word (ONLY_IF_SEAMLESS 'only if the transition is going to be seamless', ALWAYS 'even if ... non-seamless') and names ALWAYS as a lever not built; only the API levels are missing |
+| VMD18 | fold [doc] | held, same_as D14.62 | D14.62 holds the change (from 2.5, FIFO plus a half-refresh limit, not each frame twice) and L7.21 is marked with it; the committed note says so too. Both readings mark the row's '2.5.1' as contradicted |
+| QZD1 | fold [doc] | held, same_as D19.155 | D19.155 holds the commit, its date and its first release; the method (tag --contains, merge-base) is the chain's practice already (D12.103) |
+| WID26 | held, same_as D12.278 | fold [doc] | D12.278 lists the A830's quirks at the pin but not when the section landed (23 Sep 2026) or what an older Mesa base calls them; both readings mark the row's dates as contradicted |
+| JAO3 | hold (rests on staged JAL6, JAD23; no expectation cell) | fold | the question is the source's own (gap-error-bars.md, open question 4) and in no chain open item; the committed reason is a fair one too |
+| XGO1 | held, same_as C5.14 | held, no same_as | answered by several lines together (D5.199, D5.223, C5.14, D7.67) |
+
 Each disputed line's score is reported both ways; neither reading is preferred here.
