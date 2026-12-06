@@ -12,7 +12,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 
 | Page | Holds |
 |---|---|
-| [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.89 · L11.27–L11.37 · C11.13–C11.14 · B11.7 · O11.14–O11.23 |
+| [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.89 · L11.27–L11.37 · C11.13–C11.14 · B11.7 · O11.14–O11.24 |
 
 ## How it works
 

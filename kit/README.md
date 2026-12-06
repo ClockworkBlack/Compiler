@@ -41,7 +41,7 @@ python3 kit/f7.py plan --path Port-Windows.zip --project zelda64recomp --device 
 ```sh
 python3 kit/f7.py bench --package app.gamenative --minutes 21 --target 30
 python3 kit/f7.py repeat --manifest gtav-legacy --runs 2 --minutes 21
-python3 kit/f7.py ab gtav-legacy cap --runs 3 --minutes 21
+python3 kit/f7.py ab gtav-legacy cap --minutes 21
 ```
 
    *Corrected 3 Dec 2026 (`f7kit/stats.py`, `FLOOR_MIN_MINUTES` = 20 at line 80, and `floor_test`; the `sync` test's note in [gtav-legacy.json](manifests/gtav-legacy.json); chain D7.14, L7.19, L7.5):* these examples ran 10 minutes and the `sync` test. The floor verdict drops minute 1 and needs 20 judged minutes, so a 10-minute run is always VOID: run 21 minutes or more (since 5 Dec the default of `--minutes`). The `sync` arm is skipped (ntsync stays on, and no A/B runs are spent on it), so the A/B example is now `cap`.

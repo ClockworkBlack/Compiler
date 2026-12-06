@@ -1,8 +1,8 @@
 # The kit's lines, read again against the merged kit (6 December 2026)
 
-> **Slice:** the chain lines that describe the `f7` kit and the DirectX 12 probe, against the kit after the merge of 6 Dec 2026 · **Prefix:** MK · **Sections:** 14 · **Prepared:** 6 Dec 2026, by the lead from five checkers' row-by-row reads (421 rows) · **Checked at the source:** 0 of 0 data lines (as staged: 18 of 18)
+> **Slice:** the chain lines that describe the `f7` kit and the DirectX 12 probe, against the kit after the merge of 6 Dec 2026 · **Prefix:** MK · **Sections:** 20 · **Prepared:** 6 Dec 2026, by the lead from five checkers' row-by-row reads (421 rows) · **Checked at the source:** 0 of 0 data lines (as staged: 18 of 18 lines on the first fold, 12 of 12 on the second)
 
-Each line below states what the merged kit's code does where a chain line describes a kit that no longer exists: a default, what a command reads, prints, judges or voids, a test count, a pointer. Each was read at HEAD by a checker and again by the lead before it was staged. Each says which chain lines it replaces in whole or in part; the fold writes the marks. Pointers that only moved are edits, not lines: [the decision file](../../handoff/2026-12-06-merge/kit-lines-decisions.jsonl) holds them with the fold's decisions.
+Each line below states what the merged kit's code does where a chain line describes a kit that no longer exists: a default, what a command reads, prints, judges or voids, a test count, a pointer. Each was read at HEAD by a checker and again by the lead before it was staged. Each says which chain lines it replaces in whole or in part; the fold writes the marks. Pointers that only moved are edits, not lines: the decision files hold them with the fold's decisions ([the first part](../../handoff/2026-12-06-merge/kit-lines-decisions.jsonl), [the second](../../handoff/2026-12-06-merge/kit-lines-decisions-2.jsonl)).
 
 ## Sections read
 
@@ -22,6 +22,12 @@ Each line below states what the merged kit's code does where a chain line descri
 | the probe and its README | `kit/wine/tools/d3d12probe/` | MKS1 | D15.50, D15.51 |
 | section 3, the gap table | `research/fps/07-proving-a-30-fps-floor.md` | MKD4 | none |
 | finding 2 | `research/13-measurement-gaps/README.md` | MKD1 | D21.10 |
+| `bench_opts`, `_cool_down`, `cmd_ab`, `cmd_repeat` | `kit/f7kit/cli.py` | MKD9, MKL7, MKO2 | D7.50, D7.51 |
+| `_HOLD`, `_cap_fps`, `analyze`; run E's log read with it | `kit/f7kit/heatlog.py` | MKD10, MKD11, MKL6 | D5.193 |
+| `BACKEND_KEYWORDS`, the package scan | `kit/f7kit/doctor.py` | MKO3 | D10.131 |
+| `judge`'s GPU lines, `--json` | `kit/f7kit/heat.py` | MKO5 | D11.89 |
+| `@@CEIL`, `ceilings`, the power read | `kit/f7kit/bench.py` | MKO4, MKO6 | D24.43, D45.16 |
+| `test_compare_rule`; `test_bench_run.py` | `kit/tests/` | MKB3 | none |
 
 ## Data
 

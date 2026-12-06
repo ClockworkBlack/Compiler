@@ -504,7 +504,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D6.35, D6.37, D7.47, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D20.45, D20.52, D20.53, D20.56, D20.73, D24.17, D24.21, D24.23
+- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D6.35, D6.37, D7.47, D7.53, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D20.45, D20.52, D20.53, D20.56, D20.73, D24.17, D24.21, D24.23
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
