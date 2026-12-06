@@ -13,7 +13,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 | Page | Holds |
 |---|---|
 | [2](10-phone-platform.2.md) | D10.57–D10.130 · L10.24–L10.36 · C10.12–C10.15 · B10.11 · O10.11–O10.16 |
-| [3](10-phone-platform.3.md) | O10.17–O10.20 |
+| [3](10-phone-platform.3.md) | D10.131–D10.132 · L10.37 · O10.17–O10.20 |
 
 ## How it works
 
@@ -38,7 +38,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 | D10.8 | The same SM-F966U on One UI 8.0 has a vendor side built from Android 15 (AP3A.240905.015.A2) with vendor API level 202404, Android 15's (`ro.vendor.api_level`, `ro.board.api_level`); the first draft's '35' was wrong | [F7-other] (an SM-F966U's property dump) | [firmware 01](../research/13-fold7-firmware-and-android/01-firmware.md), section 1.2 |
 | D10.9 | samfrew's pages, read from Fold 7 firmware files: kernel 6.6.57-android15-8-…-4k on One UI 8.0 (BP2A.250605.031.A3), 6.6.98 on One UI 8.5 (BP4A.251205.006) and 6.6.127 on One UI 9 (CP2A.260605.016): Google's generic kernel, branch android15-6.6, 4 KB pages, vendor base Android 15 on all three. The pages are the carrier SM-F966U's plus one SM-F966U1 build on One UI 8.0 (UES7AZA1); for 8.5 and 9 the SM-F966U1's kernel is inferred | [report] (samfrew) | [firmware 02](../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.2 |
 | D10.10 | A European Fold 7 (SM-F966B, One UI 8.5) reports kernel 6.6.98-android15-8-…-4k with 4 KB pages (a GitHub issue, 19 Jul 2026) | [F7-other] (an SM-F966B) | [Wine and Proton 02](../research/13-wine-proton/02-open-questions-answered.md), section 3 |
-| D10.11 | **Partly replaced by D10.117.** Was: "`f7 doctor` runs 18 plain `adb shell` reads, none needing root: twelve properties, `uname -r`, `getconf PAGE_SIZE`, memory, GLES, the CPU policies, display modes, thermalservice, battery, phantom processes, Samsung's Performance SDK, three KGSL files, the app list, storage, Game Mode and performance_hint; then `dumpsys package` per game app found. It saves each raw output as `raw/NNNN-doctor-<probe>.txt` in the session folder" | [doc] | [doctor.py](../kit/f7kit/doctor.py); [log.py](../kit/f7kit/log.py) |
+| D10.11 | **Partly replaced by D10.117, D10.131.** Was: "`f7 doctor` runs 18 plain `adb shell` reads, none needing root: twelve properties, `uname -r`, `getconf PAGE_SIZE`, memory, GLES, the CPU policies, display modes, thermalservice, battery, phantom processes, Samsung's Performance SDK, three KGSL files, the app list, storage, Game Mode and performance_hint; then `dumpsys package` per game app found. It saves each raw output as `raw/NNNN-doctor-<probe>.txt` in the session folder" | [doc] | [doctor.py](../kit/f7kit/doctor.py); [log.py](../kit/f7kit/log.py) |
 | D10.12 | What the doctor prints: the page size but not the kernel string (kept in doctor.json); for heat, the status and each skin sensor's reading with its SEVERE threshold only; the rates above 1 Hz in the first 40 matching display lines; 'GPU clock readable' only if a KGSL line is a bare number and gpuclk's line is not a denial. The serial is cut to two characters | [doc] | [doctor.py](../kit/f7kit/doctor.py) |
 | D10.13 | Without adb, Settings › About phone › Software information shows the One UI and Android versions, the Kernel version, the Build number and the Google Play system update | [report] | [firmware 01](../research/13-fold7-firmware-and-android/01-firmware.md), section 1.10 |
 | D10.14 | MemTotal 15,103 MiB, which the doctor printed on 2 Dec as 14.7 GB visible to Android: the 16 GB Fold 7 | [F7] | [STATE.md](../research/STATE.md), "The phone (from its own logs)" |
@@ -206,7 +206,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 | M10.13 | Kernel, ntsync and the Linux Terminal | [Wine and Proton 02](../research/13-wine-proton/02-open-questions-answered.md), section 19 | The kernel and page size; 3 ntsync, 5 the Linux Terminal |
 | M10.14 | GameNative's run file | [GameNative 06](../research/gamenative/06-privacy-and-uploads.md), section 6 | What Export last run metrics records, what to strip |
 | M10.15 | Profiling tools for Vulkan | [Vulkan 09](../research/vulkan/09-performance-playbook.md), section 8 | Sokatoa, GFXReconstruct, RenderDoc, Snapdragon Profiler, AGI |
-| M10.16 | The doctor's probes | [doctor.py](../kit/f7kit/doctor.py) | The 18 reads, what each check prints, doctor.json |
+| M10.16 | The doctor's probes | [doctor.py](../kit/f7kit/doctor.py) | The 20 reads, what each check prints, doctor.json |
 
 ## Changed by later links
 

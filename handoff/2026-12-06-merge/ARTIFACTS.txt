@@ -3,3 +3,5 @@ handoff/2026-12-06-merge/context/request.md
 handoff/2026-12-06-merge/context/decisions.md
 handoff/2026-12-06-merge/LEDGER.md
 handoff/2026-12-06-merge/ARTIFACTS.txt
+handoff/2026-12-06-merge/kit-lines-decisions.jsonl
+chain-inbox/2026-12-06-merged-kit/kit-lines.md

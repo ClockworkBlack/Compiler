@@ -45,4 +45,4 @@
 |---|---|---|
 | 1 | done: link 20 is link 45 (323 IDs in 46 files rewritten; the handoff records of 5–6 Dec keep their old IDs) | see git log |
 | 2 | done: both lineages merged; conflicts resolved by the sources, the kit by both sides' features and the tests (375 pass); the lines `chain verify` guards made true of the merged kit; then the default branch's two runs of 5 Dec (the pool's data taken as it ran, the generated files rebuilt) | see git log |
-| 2b | next: the kit's lines (step 3's list above) | |
+| 2b | in progress: the 421 rows that name the kit read by six checkers against the merged kit; from five of them, 18 new lines folded with their marks and 48 edits ([kit-lines.md](../../chain-inbox/2026-12-06-merged-kit/kit-lines.md), [the decisions](kit-lines-decisions.jsonl)); next: checker B2's 22 stale and 4 pointer findings, read at the code, then an independent check of every applied change | see git log |

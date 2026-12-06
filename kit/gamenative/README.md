@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Five patches against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Six patches against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`: 0001–0005 below and 0006, the download wake lock ([its section](#downloads-in-the-background-patch-0006)). All six apply cleanly with `git am`, in order (tried 6 Dec 2026). As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|

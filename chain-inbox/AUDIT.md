@@ -2118,5 +2118,6 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-05-predictive-models | 0 | 0 | 0 | 13 |
 | chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 0 | 1 |
 | chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1411 | 249 |
+| all | 0 | 2 | 1411 | 257 |

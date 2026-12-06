@@ -8,3 +8,7 @@
 | 2b: the kit's lines, checker D2 (probe and docs, links 15-18, 30; 75 rows) | done: 2 pointer, 5 stale | MEASURED 247,299 (completion notice) | scratch `kitlines/out-D2-probe-docs.json` |
 | 2b: the kit's lines, checker C (bench and doctor; 39 rows) | done: 3 pointer, 9 stale, 1 unsure | MEASURED 257,023 (completion notice) | scratch `kitlines/out-C-bench-doctor.json` |
 | 2b: the kit's lines, checker D1 (probe and docs, links 1-14, 21-28; 71 rows) | done: 2 pointer, 4 stale | MEASURED 294,452 (completion notice) | scratch `kitlines/out-D1-probe-docs.json` |
+| 2b: the kit's lines, checker A (the measuring and chain lines) | done | MEASURED 182,811 (completion notice) | scratch `kitlines/out-A-measure-chain.json` |
+| 2b: the kit's lines, checker B1 (heat, part 1) | done | MEASURED 238,807 (completion notice) | scratch `kitlines/out-B1-heat.json` |
+| 2b: the kit's lines, checker B2 (heat, part 2) | output written: 31 holds, 22 stale, 15 not-kit, 4 pointer, 1 past; completion notice not yet received | not yet measured | scratch `kitlines/out-B2-heat.json` |
+| 2b: lead review and fold of checkers A, B1, C, D1 and D2: 18 new lines (MK) with their marks, 48 edits; STATE, STALE-FIXED, the inbox row; 375 tests pass, `chain verify` 20 pass, 3 skipped | done | ESTIMATED 150k-250k (the lead's reading and writing; not measurable here) | `chain-inbox/2026-12-06-merged-kit/kit-lines.md`, `handoff/2026-12-06-merge/kit-lines-decisions.jsonl`, `chain-inbox/FOLDED.tsv` |

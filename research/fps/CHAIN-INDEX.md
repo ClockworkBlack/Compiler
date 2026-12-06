@@ -200,9 +200,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | M23.2 |
-| 1. The definition | D20.64, D23.10 |
+| 1. The definition | D5.193, D20.64, D23.10 |
 | 2. Tools without root | D24.52, D24.53, D24.54, D24.55 |
-| 3. The kit today | D7.35, D7.36, D7.37, D27.10 |
+| 3. The kit today | D7.35, D7.36, D7.37, D7.51, D27.10 |
 | 4. Day-one reads | D25.2 |
 | 5. The run protocol | D24.56, D24.57 |
 | 6. The order of experiments | D22.5, D22.6 |

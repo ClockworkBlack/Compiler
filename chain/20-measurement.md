@@ -12,7 +12,7 @@ Opened on 5 December 2026, when the measurement research of 4–5 Dec (error bar
 
 | Page | Holds |
 |---|---|
-| [2](20-measurement.2.md) | D20.64–D20.77 · L20.17–L20.39 · C20.5–C20.13 · B20.1 · O20.7–O20.20 |
+| [2](20-measurement.2.md) | D20.64–D20.78 · L20.17–L20.40 · C20.5–C20.13 · B20.1 · O20.7–O20.20 |
 
 ## Data
 
@@ -87,7 +87,7 @@ Opened on 5 December 2026, when the measurement research of 4–5 Dec (error bar
 | ID | From | Therefore |
 |---|---|---|
 | L20.1 | D20.5, D20.4, D20.1, D20.3 | Banana Native F7's pace-line headroom is the 0 s value, the current SKIN on Android's scale (D20.5). LayerWatch asks for the 10 s forecast at most every 10 s (D20.5), right at the 10 s point where the service forgets its samples (D20.4, D20.1), so its "forecast" is often the current value. On Android 16 the 10 s forecast may come from Samsung's HAL rather than AOSP's slope (D20.3) [inferred] |
-| L20.2 | D20.7, D20.8, D20.9, D20.14, D7.45 | Battery current on the Fold 7 is in µA (312.5 µA steps, AOSP's sign), from the µA path of Samsung's SM8750 battery driver (D20.7–D20.9). Power is \|I_µA\| × V_mV × 10⁻⁹ W (D20.14). The kit's bench reads a file the phone refuses, and its mA guess would misread small currents (D7.45), so the kit should parse `dumpsys battery` or read the gauge live |
+| L20.2 | D20.7, D20.8, D20.9, D20.14, D7.45 | **Partly replaced by L20.40.** Was: "Battery current on the Fold 7 is in µA (312.5 µA steps, AOSP's sign), from the µA path of Samsung's SM8750 battery driver (D20.7–D20.9). Power is \|I_µA\| × V_mV × 10⁻⁹ W (D20.14). The kit's bench reads a file the phone refuses, and its mA guess would misread small currents (D7.45), so the kit should parse `dumpsys battery` or read the gauge live" |
 | L20.3 | D20.13, D20.10 | `dumpsys battery` shows a sample cached about every 30 s (D20.13), so polling it faster repeats numbers. A live current needs `dumpsys battery get -f current_now`, Perfetto's `android.power` source, or BatteryManager inside the app (D20.10) [inferred] |
 | L20.4 | D20.24, D20.19, D20.22 | Noise inside one run on the Fold 7 depends on the thermal state (0.1–1.2 % cool, 5–8 % throttled: D20.24). Noise between runs is unmeasured on this phone, and a same-chip phone's developer reports about 10 % (D20.19). Pairing two runs a night saves runs only if they share noise, ρ > 0 (D20.22), which is unmeasured [inferred] |
 | L20.5 | D20.23, D5.77, D5.78, D5.91, D5.92, D5.93, L20.4 | Large effects need few nights: a difference like the 22 → 29 fps between run A's and run E's house (about 30 %, D5.77, D5.78, D5.91, D5.92, D5.93; confounded) is resolved by 2–3 paired nights if σ_d is under about 5 %; a 5 % effect needs about 6 nights if σ_d ≤ 3 %; two nights resolve nothing under about 20 % (D20.23) [inferred] |

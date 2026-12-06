@@ -12,7 +12,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 
 | Page | Holds |
 |---|---|
-| [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.88 · L11.27–L11.36 · C11.13–C11.14 · O11.14–O11.23 |
+| [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.89 · L11.27–L11.37 · C11.13–C11.14 · B11.7 · O11.14–O11.23 |
 
 ## How it works
 
@@ -146,7 +146,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 |---|---|---|---|---|
 | B11.1 | f7 bench: busy once a second (5 → 1 s); gpu_clock_stats, thermal_time and ifpc_count at start and end; max_pwrlevel, min_pwrlevel and thermal_pwrlevel beside max_gpuclk (bench.py, heat.py, doctor.py). | D11.11, L11.5, L45.5 | A summary with each step's share of busy time and the share at 1,050 MHz or more, agreeing with Banana Native's lines. | built in part: heat check, heat wait and bench read thermal_pwrlevel and max_pwrlevel (4 Dec; D10.57), bench reads the clock from clock_mhz and heat check reads gpu_clock_stats (5 Dec; L45.5); busy each second, gpu_clock_stats at bench's start and end, thermal_time and ifpc_count are still an idea; whether the level follows the cap is O11.15 |
 | B11.2 | Reading rules in heatlog.py and bench summaries: each GPU step's memory request beside GPU_STEPS_MHZ; the ceiling as the lower of max_gpuclk and the step max_pwrlevel names; 'clock = cap' read as capped only with the floor off; a run mostly at 160–222 MHz marked void. | D11.6, L11.1, L11.5 | On the stored 1 Dec log, the 23:30 session is marked void and each line shows its memory request. | idea: it needs no shell access |
-| B11.3 | f7 doctor records the driver: `cmd gpu vkjson`, the build hash, compiler and extension count, and a plain 'not readable over adb' where a file is refused. | C11.1, D11.12, D11.17 | On this phone it names 4316f069ec and E031.47.18.30 and says 'not readable over adb' for the GPU clock. | idea: doctor already prints the GLES driver line (version, hash) and 'not readable over adb' for gpuclk; vkjson, compiler and extension count are not built |
+| B11.3 | f7 doctor records the driver: `cmd gpu vkjson`, the build hash, compiler and extension count, and a plain 'not readable over adb' where a file is refused. Refined by B11.7. | C11.1, D11.12, D11.17 | On this phone it names 4316f069ec and E031.47.18.30 and says 'not readable over adb' for the GPU clock. | idea: doctor already prints the GLES driver line (version, hash) and 'not readable over adb' for gpuclk; vkjson, compiler and extension count are not built |
 | B11.4 | A sharper upscaling pass with VK_QCOM_filter_cubic_weights, which .39 lists (line 142). | D11.20 | None yet: a picture and GPU-time A/B against SGSR 1 in one runner. | idea: no runner named; an upscaling filter, not frame generation |
 | B11.5 | Use VK_QCOM_tile_memory_heap and tile_shading on the system driver. | D11.24, D11.27 | None: no stock build lists them. | rejected: only Qualcomm's 891.14 package has them; reopen if a stock build lists them (O11.1, O11.8) |
 | B11.6 | Banana Native F7 logs ASystemHealth_getGpuHeadroom once a session from a side thread, discarding the first reading. | D11.12, L45.5 | One session's log line: a value, NaN or ENOTSUP (O11.12). | idea: a banana/ patch, after run A |

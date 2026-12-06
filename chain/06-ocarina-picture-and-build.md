@@ -97,7 +97,7 @@ Checked line by line on 3 December against those files, the build 3 analysis's J
 
 | ID | Topic | Read | What is there |
 |---|---|---|---|
-| M6.1 | Every Ocarina session on the phone, as recorded | [oot-switch2.json](../kit/manifests/oot-switch2.json) | The results list: the official app's session and the F7 sessions of 1 Dec, and build 4's of 2 Dec, each with its build, what its log showed and its grade, fix or decision. Only the 23:30 log of 1 Dec is stored (research/12-fold7-heat-fix/logs/) |
+| M6.1 | The Ocarina sessions of 1 Dec and 2 Dec (14:39), as the kit's manifest records them | [oot-switch2.json](../kit/manifests/oot-switch2.json) | The results list: the official app's session and the F7 sessions of 1 Dec, and build 4's of 2 Dec, each with its build, what its log showed and its grade, fix or decision. Of these, only the 23:30 log of 1 Dec is stored (research/12-fold7-heat-fix/logs/); the later sessions (2 Dec 16:24, D5.103; the 3 Dec title-screen warm-up; runs A and E of 4 Dec; run A2 of 5 Dec) are not in the results list, and their logs are in that folder |
 | M6.2 | The A/B's set-up, and what follows it | [README.md](../banana/research/2026-12-02-build3/README.md), "User actions" and "Implementation steps" | The build 3 analysis: user action 9 (the two A/B sessions, their arms and the restart arms), action 3 (finishing the pipeline cache once) and steps 14–19 (what the build after the A/B adopts, and what follows if no arm is clean) |
 
 ## Changed by later links

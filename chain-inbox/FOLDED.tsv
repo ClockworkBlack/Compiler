@@ -1498,3 +1498,21 @@ BFO2	O13.21	2026-12-05	already in the chain: O13.21 asks whether the kernel answ
 BFO3	O10.1	2026-12-05	already in the chain: O10.1 includes the CPU Features line and part
 BFO4	D13.18	2026-12-05	already in the chain: answered: D13.18 already reads 149
 BGO1	O10.3	2026-12-05	already in the chain: O10.3 asks the same of Qualcomm's package; BGL1 refines it with the primaryCpuAbi test
+MKD1	D11.89	2026-12-06	src: read at HEAD: bench.py 66-84 (SAMPLE_SCRIPT), 160-166 (clock_mhz fallback), 382-385 (warning); heat.py 49-59, 145-153, judge's level and pace-line branches; doctor.py 49-52, 222-231; report 13 README line 20; checkers C and B1 agree
+MKD2	D10.131	2026-12-06	src: read at HEAD: doctor.py 28-65 (PROBES, counted: 20), 108 (raw names), 245 (versionName), 265-273 (game modes, installed apps only); checkers B1 and C agree
+MKD3	D10.132	2026-12-06	src: read at HEAD: prep.py 31-66 (PRIVATE, SCANNED_TYPES, NOT_SCANNED, scan_files); .github/workflows: ten files, none names gitleaks, trufflehog or a redactor; 185b808 is 'Audit: scan whole inbox files for personal details' (4 Dec 21:45 UTC); checker A
+MKD4	D7.51	2026-12-06	src: read at HEAD: bench.py 210-213, 762-773; stats.py 110-112, 183-188, 263-300, 315-324, 340-350; FPS 07 lines 87-95; checker C ran summarise_dir on made-up runs (external power: void; first status 2: void with judged_result)
+MKD5	D20.78	2026-12-06	src: read at HEAD: bench.py 316-339 (poll, overrun, debug line), 366-371 (wait less the adb time), 476-479, 760-762, 830-833; log.py 100-117; the same at 685056e (poll wait, line 309); checker A reproduced the 5 Dec run on made-up frames
+MKD6	D5.193	2026-12-06	src: read at HEAD: heatlog.py 45-47, 81-88, 556-558, 716-726, 744-755; SAMSUNG_APP_CEILING_MHZ absent (removed by 6def12c, 5 Dec); checker B1
+MKD7	D5.194	2026-12-06	src: run on 6 Dec: HEAD's `f7 heat log` on the A2 log gives light 21.3 fps (118 windows), status 3 19.9 (60), open 11.6 (153); the other line's kit (HEAVY_DRAWS 1,000) gives light 21.5 (79), status 3 20.0, open 11.7 (192)
+MKD8	D16.58	2026-12-06	src: ls kit/gamenative/patches (six); git am of all six on a clean c1dc119 worktree on 6 Dec: exit 0, six commits; gamenative-f7.yml line 60; checker D1
+MKL1	L7.34	2026-12-06	src: rests on MKD4 and MKD1 (read at HEAD); D7.31 still holds (no bench run in any manifest's results)
+MKL2	L10.37	2026-12-06	src: rests on MKD1 (read at HEAD); no /sys/kernel/gpu/ in kit/f7kit; checker B1
+MKL3	L11.37	2026-12-06	src: read at HEAD: heat.py 57 (GPUSTATS), judge; bench.py (levels logged, the verdict's only GPU rule is the clock's); heatlog.py 1005 (table columns); make_timeline.py 37-38; checker B1
+MKL4	L5.63	2026-12-06	src: headroom = (skin - 15) / 30 (D45.1): 0.55, 0.70, 0.80, 0.85 give 31.5, 36, 39, 40.5 °C; heatlog.py 36-40; patch 0001 THERMAL_STEP_HEADROOM 0.80f
+MKL5	L20.40	2026-12-06	src: read at HEAD: bench.py 179-186 (sysfs, then dumpsys battery), 723-724 (battery-only samples); thermal.py 116-123; checker C ran parse_sample: -812500 µA at 4,100 mV gives 3.331 W
+MKC1	C5.27	2026-12-06	src: read at HEAD: cli.py heat --headroom default heatlog.START_TEST_HEADROOM (0.55); heatlog.py 36 (0.70), 587, 603-604, 1072; status copied unchanged (0.72 fails 0.55 too)
+MKB1	B5.4	2026-12-06	src: the start check's mark at HEAD is 0.55 (cli.py, heatlog.START_TEST_HEADROOM); proof and status copied unchanged
+MKB2	B11.7	2026-12-06	src: read at HEAD: doctor.py 222-231; build cell copied unchanged
+MKO1	O19.9	2026-12-06	src: read at HEAD: cli.py 974-977 (heat log refuses a log with no [nxlaunch] or [dm] line); bench.py 178, 214, 754-755; the other cells copied unchanged
+MKS1	S15.16	2026-12-06	src: read at HEAD: d3d12probe README lines 13, 38-42, 47-55 (four operations; driver's choice, WaveSize 64 and 128); f7d3d12probe.c 1612-1617 ('Tile mapping: works'); ENHANCED.md step 2's table (Tile mapping FAILS: that driver is out); checker D2

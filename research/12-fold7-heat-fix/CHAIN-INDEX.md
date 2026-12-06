@@ -543,7 +543,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D45.3, D45.6
+- **Cited as a whole by:** D5.194, D45.3, D45.6
 
 ### logs/2026-12-05-1447-cpu.txt
 

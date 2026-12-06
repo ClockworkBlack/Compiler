@@ -35,7 +35,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** D20.65, D20.76, D21.10, D21.12
+- **Cited as a whole by:** D11.89, D20.65, D20.76, D21.10, D21.12
 
 | Section | Chain lines |
 |---|---|

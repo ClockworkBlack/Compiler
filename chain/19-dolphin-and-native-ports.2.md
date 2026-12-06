@@ -44,6 +44,7 @@ Page 2 of [link 19](19-dolphin-and-native-ports.md), whose first page holds the 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
 | O19.8 | Which Vulkan version each Turnip the owner might load in Dolphin reports. | Dolphin's log line 'Using Vulkan 1.{}, supported: …' and the driver block, per driver. | phone | Vulkan 1.4 from every current Turnip for this chip: Turnip reports 1.4 on generation 7 and later (D14.3), and the Banners-AIO zip's meta.json says 1.4.368 (D19.54); so Dolphin reads the driver ID and classes it as Turnip [inferred]. | D19.58 |
+| O19.9 | The size of the NFL Street Reborn texture pack, and MemAvailable with Prefetch Custom Textures on and off. Partly replaces O26.1: where the kit reads MemAvailable. | `du -sh` of the `Load/Textures/GN7E69` folder; two cool sessions of the same scene, MemAvailable read from `dumpsys meminfo` or from `f7 bench`'s samples (`mem_available_mib` in each, the lowest as `mem_available_min_mib` in its summary): as the kit's code reads after the merge of 6 Dec 2026, `f7 heat log` reads only Banana Native logs, so not Dolphin's | phone, the patched image, Reborn's pack | No pack size is known. With Prefetch on, MemAvailable falls by roughly the decoded size of the textures the game loads; a fall past 1 GiB would be a reason to leave Prefetch off [inferred] | L26.1, S19.8 |
 
 ## Where the detail is
 
