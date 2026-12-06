@@ -13,7 +13,8 @@
 | 26 Banana A | done (57 D) | was running: unchecked |
 | 30 Turnip A | done (95 D) | **mostly done**: a script checked every hash, date and code token. The checker fixed 14 rows, removed none and confirmed none of the dropped facts. D30.49–D30.88 were only partly read by hand, and logic rows were read but not re-derived: finish those |
 | 42 Dolphin A | done (102 D) | **done** except the duplicate search over links 1–22 (5 rows fixed, none removed) |
-| 27, 28, 31, 34, 38, 43 | folders were running; empty or partial when committed | not started |
+| 34 Wine A | done (87 D, 54.9 KB). 8 staged lines were left in the inbox for lack of room: VUD9, VZD9, VZD18, VZD19, WCD33, WCD40, WCD45, WCD46 | not started |
+| 27, 28, 31, 38, 43 | folders were running; empty or partial when committed | not started |
 | 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
 
 The link headers say every line "was checked again by a second reader": that is true only once that link's check is done. Slices whose note says "Folded into the chain on 6 Dec 2026" are folded (into a link above); the rest are not.
@@ -56,6 +57,7 @@ Tokens per agent:
 | Fold 24 | 262,388 |
 | Check 42, full (part 2) | 146,974 |
 | Check 30 | 172,801 |
+| Fold 34 | 261,758 |
 | Check 42, part 1 | 90,696 |
 
 A fold of about 120 staged lines costs about 180–250 K tokens. A full check is expected to cost about 100–150 K tokens.
