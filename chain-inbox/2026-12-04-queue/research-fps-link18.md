@@ -2,6 +2,8 @@
 
 > **Slice:** `research-fps-link18` · **Prefix:** `YF` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 22 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YFD1 is chain D27.1, YFD2 D27.2, YFD3 D27.3; YFD4 is held by D6.33 (an estimate there: FPS 01's [F7] label overstates it) and D6.1; YFD5's rule is held by D6.22 and its reason is D27.4; YFD6 is D27.5, YFD7 D27.6, YFD8 D27.7, YFD9 D27.8, YFD10 D27.9; YFD11 was stale (the kit's `bench` samples MemAvailable and saves `exit-info` since 5 Dec) and is folded corrected as D27.10; YFD12 is D27.11, YFD13 D27.12, YFD14 D27.13, YFD15 D27.14, YFD16 D27.15, YFD17 D27.16, YFD18 D27.17, YFD19 D27.18; YFD20 is D27.19 (its reason is held by D3.7); YFD21 is D27.20 (D18.17 puts the test on an Adreno 840, not [8E]); YFD22 is D27.21; YFL1 is folded corrected as L27.1, YFL2 as L27.2; YFO1 is held by O18.4 (with O27.1), YFO2 by O20.1. Sections 2.1 and 3.3 staged nothing new and are cited from M27.1. Of the corrections below, prior-ocarina-106 is already marked corrected in the ledger.
+
 Link 18 already holds the build, Recommended, the cap and frame step, Keep cave walls and the warm-up; these sections add the numbers under the distance settings, the F7 build's memory rules for compiles (patch 0003, read in the patch), how to tell lmkd, Android 17's limiter and the map limit apart after an exit, the project's pacing measurements, and why the driver gate exists. Most consequential: the kit cannot yet say why a session ended (no `exit-info`, no MemAvailable sampling in `bench`), and the prior-Ocarina ledger still marks "the phone is on Android 17 / One UI 9" as current.
 
 ## Sections read
