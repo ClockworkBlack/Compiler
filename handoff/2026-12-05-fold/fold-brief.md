@@ -4,7 +4,7 @@ Repository: /home/user/Compiler (a public research repo about running games on a
 
 **Upstream clones you can read:** the folder your task names (`expert-src/` in the lead's scratchpad) holds git clones of dolphin, dxvk, fex and mesa at the pins in `expert/pins.json` (read-only: use git log, git show, git tag --contains, grep; never fetch, checkout or edit). Check a commit hash, date, tag or code claim there when the report alone does not settle it.
 
-**Model and effort (measured 6 Dec, `MODEL-EVAL.md`):** a fold runs on Sonnet at its default effort, and every folded link then gets a full second check. Use Opus for a fold only where a Sonnet fold of the same topic needed fixes in more than 10 % of its rows.
+**Model and effort (the owner's decision, 6 Dec: zero errors; `MODEL-EVAL.md`):** a fold runs on Opus at its default effort, and every folded link then gets two full checks, Opus then Sonnet.
 
 ## Your job
 You own ONE link file (named in your task, already created with empty tables) and the slice files listed in your task, in `chain-inbox/2026-12-04-queue/`. For every staged line in your slices:

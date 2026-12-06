@@ -6,7 +6,7 @@ Repository: /home/user/Compiler. Read `CLAUDE.md` and `chain/README.md` first. A
 
 **Upstream clones you can read:** the folder your task names (`expert-src/` in the lead's scratchpad) holds git clones of dolphin, dxvk, fex and mesa at the pins in `expert/pins.json` (read-only: use git log, git show, git tag --contains, grep; never fetch, checkout or edit). Check a commit hash, date, tag or code claim there when the report alone does not settle it.
 
-**Model and effort (measured 6 Dec, `MODEL-EVAL.md`):** a check runs on Sonnet at its default effort. In the trial it found 7 of 7 planted errors and 2 real ones.
+**Model and effort (the owner's decision, 6 Dec: zero errors; `MODEL-EVAL.md`):** every folded link gets two full checks, Opus first and then Sonnet, both at default effort. The second checker reads the link as the first left it.
 
 For every row of your link:
 1. **Data rows:** open the Source cell's file at the cited section and confirm every number, date, version, commit hash, name, menu path and quantity in the Fact. Where an upstream repository or page is the source (a commit, tag or code line), the report or expert note cited must say it; you need not go online. Confirm the label fits ([F7] only for the owner's own Fold 7 logs or runs; [inferred] for arithmetic or reasoning).

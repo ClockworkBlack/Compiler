@@ -1,5 +1,15 @@
 # Which model and effort for each kind of agent work (measured 6 Dec 2026)
 
+> **The owner's decision (6 Dec): "We want ZERO errors."** So the cheapest setting is not used. **Each fold runs on Opus at its default effort, and each folded link gets two independent full checks: Opus, then Sonnet, both at default effort.** In the trial each checker found a real error the other missed (Opus D42.16, Sonnet D42.7), so the two together catch more than either. Links 31–33 and 35–37 wait, because folding them here would repeat 442 lines the other branch already holds. Staging and the exam follow the same rule: staging on Opus, the exam's graders on Opus.
+>
+> **The estimate under this decision:**
+> - folding 7 links (27, 29, 39–41, 43, 44): 1.3–2.0 M tokens;
+> - two checks for each of 16 links (23–30, 34, 38–44): 5.4–7.7 M;
+> - the lead's work: 0.5–1.0 M;
+> - in all, **7–11 M tokens**, about 75 % of it checking.
+>
+> The table below is the measurement and the cheaper choice it supported.
+
 **The result.** Fold with Sonnet at its default effort and check every link with Sonnet at its default effort. Opus folds a little more cleanly, but at twice the price per token. Haiku and Sonnet at low effort make too many errors to fold. The lead (planning, review, commits) stays on Opus.
 
 ## What was run
