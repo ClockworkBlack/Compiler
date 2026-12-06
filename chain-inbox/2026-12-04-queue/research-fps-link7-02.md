@@ -2,7 +2,7 @@
 
 > **Slice:** `research-fps-link7-02` · **Prefix:** `XX` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 6 data lines
 
-> **Folded into the chain on 6 Dec 2026:** XXD1 is chain D23.7, XXD2 is D23.8, XXD3 is D23.9, XXD4 is D23.10, XXD5 is D23.11; XXL1 is L23.4 (with D23.12, the figures from RD24 and RD37), XXL4 is L23.5. XXD6 and XXL5 are held by D22.6, L22.4 and O20.1; XXL2 by D22.5; XXL3 by L22.1 and L20.4 (M23.5). Sections that staged nothing new are cited from M23.2 and M23.3.
+> **Folded into the chain on 6 Dec 2026:** XXD1 is chain D23.7, XXD2 is D23.8, XXD3 is D23.9, XXD4 is D23.10, XXD5 is D23.11; XXL1 is L23.4 (with D23.12, the figures from RD24 and RD37), XXL4 is L23.5. XXD6 and XXL5 are held by D22.6, L22.4 and O45.1; XXL2 by D22.5; XXL3 by L22.1 and L45.4 (M23.5). Sections that staged nothing new are cited from M23.2 and M23.3.
 
 The most important finding: report 12's pass test, which FPS 07 makes half of every Ocarina floor verdict, cannot be passed as written in a 30-minute session on this phone. Its GPU rule (a cap of 1,020 MHz or more in play) fails from headroom about 0.76, inside thermal status 0, and its memory rule (MemAvailable above about 2 GiB) failed in both runs of 3–4 December, including the cooler run that held Link's house at 29–30 fps. Second: the staged run A used Draw distance Auto, not the proof plan's run A settings (Draw distance 150, Fog Light), so its village figures say nothing about Medium. The two prior-research ledgers still mark as "current" the cap list 60/30/20/15 and the 20 fps step at a 30 cap, both overturned by D7.33.
 

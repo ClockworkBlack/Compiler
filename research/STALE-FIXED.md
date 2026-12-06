@@ -15,23 +15,23 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `research/STATE.md` (Banana Native F7 build 4) | Automatic settings: "Keep it off for run A and the flicker A/B" | Keep it off: its rule reads this phone's normal GPU cap at status 0 as heat (chain C22.2) |
 | `research/turnip-adreno830/02` (GameNative's fix) | v1.4.2-prerelease "tagged 2 December 2026 at `645da3f`" | The tag moved to `f674209` on 3 Dec; the published APK was built from it (chain D12.68, D13.50; staged YVD16) |
 | `research/fps/notes/gap-gtav-enhanced.md` (stage 3) | Pass if no 5-minute block is under 29 fps | Marked superseded: the per-minute late-frame verdict of FPS 07 (chain D7.15, C7.6; staged XYD5) |
-| `kit/README.md` (`heat check`, `heat wait`); `kit/f7kit/cli.py` | Cool at "headroom 0.70 or less" by default | 0.55 by default (chain C20.1); `heat log` keeps 0.70 for a log's start |
+| `kit/README.md` (`heat check`, `heat wait`); `kit/f7kit/cli.py` | Cool at "headroom 0.70 or less" by default | 0.55 by default (chain C45.1); `heat log` keeps 0.70 for a log's start |
 | `kit/f7kit/doctor.py` (phantom) | The limit judged from the global setting alone | Also the `persist.sys.fflag.override` flag that Developer options writes (chain O22.4) |
 | `kit/f7kit/heat.py`, `heatlog.py`, `kit/README.md` (CPU caps) | 1,996 / 1,958 MHz is "Samsung's ceiling for the app", "not heat" | The pair Samsung holds for a warm skin; a start at 0.55 or less gets the top clocks (chain C22.1). The verdict rules are unchanged |
 | `kit/f7kit/cli.py` (`--minutes` of `bench`, `repeat`, `ab`) | Default 10 minutes, too short for a floor verdict | 21 by default (chain D7.14, L7.19) |
-| `kit/f7kit/bench.py`, `cli.py` (power, cool-down) | A cable with the battery full passed the floor verdict; `repeat` and `ab` waited for 34 °C | Any external power voids the verdict; they wait for 31.5 °C, headroom 0.55 (chain C20.1; FPS 07, gap 4) |
+| `kit/f7kit/bench.py`, `cli.py` (power, cool-down) | A cable with the battery full passed the floor verdict; `repeat` and `ab` waited for 34 °C | Any external power voids the verdict; they wait for 31.5 °C, headroom 0.55 (chain C45.1; FPS 07, gap 4) |
 | `kit/f7kit/bench.py` (`power_w_avg`, `fps_per_watt`) | Averaged every sample, plugged in or not | Samples on the battery alone (FPS 07, gap 5) |
 | `kit/f7kit/cli.py`, `bench.py` (the floor) | The floor verdict judged against the cap; the manifests' `targets` unread | `--floor`, by default `targets.sustained_fps` (FPS 07, gap 2) |
 | `kit/f7kit/stats.py` `compare()`; `cli.py` `ab`, `compare` | Decided on medians; the larger frame-time spread "won" | Lead with the late-frame share; lower wins for late frames and spread (FPS 07, gap 7) |
 | `kit/f7kit/doctor.py`; `research/fps/07` (gap 6) | `doctor` took none of section 4's reads 2, 4–7; game mode for GameNative only | Takes them, game modes for each back end |
 | `kit/f7kit/bench.py`; `research/fps/07` (gap 8) | `MemAvailable` at start and end only; one refresh warning; no exit record; no timestats | Per sample; every refresh change; `exit-info` at the end; timestats every 5 minutes |
 | `research/STATE.md` (open item 6) | The proton-11.0-3 tags unread for our patches | Read: #142 in, all but three diagnostic hunks apply; the base stays `63a44331fa` (chain D22.31) |
-| `research/STATE.md` (The GPU: Samsung's kernel source; open item 13, test 2) | The phone "most likely" runs revision 2 [inferred]; test 2 open | `gpu_model` reads `Adreno830v2` (chain D20.11); test 2 answered |
-| `research/STATE.md` (open item 8) | Cool-down, the cooler and the outdoor GPU work unmeasured; "proof-plan run E" still to run | Each measured once (chain D20.5, D20.7) |
+| `research/STATE.md` (The GPU: Samsung's kernel source; open item 13, test 2) | The phone "most likely" runs revision 2 [inferred]; test 2 open | `gpu_model` reads `Adreno830v2` (chain D45.11); test 2 answered |
+| `research/STATE.md` (open item 8) | Cool-down, the cooler and the outdoor GPU work unmeasured; "proof-plan run E" still to run | Each measured once (chain D45.5, D45.7) |
 | `research/STATE.md` (open item 4) | Wine 12.0-rc1 "set for Friday 4 Dec" (future) | Past: whether it came is read in the source pool |
 | `research/STATE.md` (Housekeeping: branches) | Everything since 2 Dec on `claude/handoff-continuation-jub178` | The work of 5 Dec on `ccr-5756739d-dxf694`, which contains it |
 | `research/STATE.md` (doctor line, F7 Wine, GameNative F7, Kit, open item 5) | Patch-by-patch and gap-by-gap detail kept in the page every session loads | Status and next step only; the detail is in `kit/wine/README.md`, `kit/gamenative/README.md`, `kit/README.md`, FPS 07 section 3 and chain links 10, 16, 20 (budget kept at 32 KiB, 5 Dec) |
-| `kit/f7kit/heatlog.py` (`HEAVY_DRAWS`) | Light scenes under 1,000 draws a frame, open from 1,000: Link's house (about 1,025–1,055) counted as open | 2,000 (chain D20.16) |
+| `kit/f7kit/heatlog.py` (`HEAVY_DRAWS`) | Light scenes under 1,000 draws a frame, open from 1,000: Link's house (about 1,025–1,055) counted as open | 2,000 (chain D45.16) |
 | `kit/f7kit/bench.py` (power) | Watts only from sysfs `current_now`, refused over adb on the Fold 7 | Falls back to `dumpsys battery`'s `current now` (µA) and voltage |
 | `kit/f7kit/heat.py` (`heat check`) | The GPU's `thermal_pwrlevel` unread | Read; a level above 0 means wait |
 | `kit/f7kit/stats.py`, `cli.py` (`compare`, `repeatability`, `ab --runs`); `research/STATE.md` (Kit) | A winner from three runs per arm; the 1% low judged under a cap; "217 tests pass" | Four runs per arm; the 1% low left out under a cap; a Wilson interval and late events in the floor (chain D21.13); 221 tests |

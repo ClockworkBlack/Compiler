@@ -1,5 +1,5 @@
 #!/bin/bash
-# Read-only adb reads for EO6, EO8, O20.4 and O22.4 (chain links 20 and 22), and the battery current's unit and
+# Read-only adb reads for EO6, EO8, O45.4 and O22.4 (chain links 20 and 22), and the battery current's unit and
 # sign (FPS 07, gap 5).
 # Run from the Compiler folder on the Chromebook, with wireless debugging connected and Ocarina running.
 # Each read goes to research/12-fold7-heat-fix/logs/<date-time>-<name>.txt as the command wrote it.

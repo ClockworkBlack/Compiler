@@ -2,7 +2,7 @@
 
 > **Slice:** `research-13-measurement-gaps-link11` · **Prefix:** `XJ` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 6 of 10 data lines
 
-> **Folded into the chain on 6 Dec 2026:** XJD1 is chain D28.69, XJD2 D28.70, XJD3 D28.71, XJD4 D28.72, XJD5 D28.73, XJD9 D28.74, XJD6 D28.75, XJD7 D28.76, XJD8 D28.77, XJD10 D28.78; XJL1 is L28.10 (with the note that D20.11 now has adb reading `max_gpuclk` and `clock_mhz`), XJL2 is L28.11; XJO1 is O28.6. Chain link 28 (`chain/28-q-gpu-a.md`).
+> **Folded into the chain on 6 Dec 2026:** XJD1 is chain D28.69, XJD2 D28.70, XJD3 D28.71, XJD4 D28.72, XJD5 D28.73, XJD9 D28.74, XJD6 D28.75, XJD7 D28.76, XJD8 D28.77, XJD10 D28.78; XJL1 is L28.10 (with the note that D45.11 now has adb reading `max_gpuclk` and `clock_mhz`), XJL2 is L28.11; XJO1 is O28.6. Chain link 28 (`chain/28-q-gpu-a.md`).
 
 Read in the same-chip Galaxy S25+ kernel source (KGSL's `kgsl_pwrctrl.c` and `kgsl_trace.h`, from the GoRhanHee/android_kernel_samsung_sm8750_pa2q mirror's main branch, fetched 4 Dec outside the four pinned trees), the study's claims hold: KGSL sends `power/gpu_frequency` in kHz at every level change and 0 on sleep, `max_gpuclk` and `thermal_pwrlevel` both give the slower of the thermal and PM-QoS levels, and Samsung's own utilisation and limit events are compiled out of shipping builds. Since the phone's adb shell can read `thermal_pwrlevel` (RD4, 3 Dec) but not `gpuclk`, the cap is readable without root as a level index; the section's "adb has never been tried" is contradicted by the phone (correction below).
 

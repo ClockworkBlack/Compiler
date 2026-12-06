@@ -2,7 +2,7 @@
 
 **Question.** On 4 December, five branches were merged into the chain's branch without their STATE lines. What did they find about GTA V's Steam routes, Banana Native's memory maps, the next firmware, the kit, and the gaps in measurement? And what does that change in links 5, 7, 8, 10, 11, 16 and 18?
 
-**Rests on:** D8.46, B8.2, C8.6, D16.34, C16.9, C7.6, D5.5, D7.2, C11.5, link 18 (#776). **Leads to:** [link 8](08-gta-v-on-the-phone.md) (routes B and C), [link 9](09-next-data.md) (the next reads), [link 20](20-phone-runs-and-reads.md).
+**Rests on:** D8.46, B8.2, C8.6, D16.34, C16.9, C7.6, D5.5, D7.2, C11.5, link 18 (#776). **Leads to:** [link 8](08-gta-v-on-the-phone.md) (routes B and C), [link 9](09-next-data.md) (the next reads), [link 45](45-phone-runs-and-reads.md).
 
 **Read in full:** the staged lines it folds in, [chain-inbox: merged branches](../chain-inbox/2026-12-04-merged-branches/README.md) (MD1–MD13, MO1–MO4); `kit/gamenative/README.md`, the paragraph on `0004` and the section on patch 0006; `kit/gamenative/FULL-STEAM.md`, route C; [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md) and [03](../research/memory-maps/03-the-fold-7-map-budget.md); [pool/DIGEST](../research/pool/DIGEST.md); [13-measurement-gaps](../research/13-measurement-gaps/README.md) and its [MERGE.md](../research/13-measurement-gaps/MERGE.md).
 
@@ -39,10 +39,10 @@ Written on 5 December 2026. The last section lists each change it makes in earli
 |---|---|---|
 | L21.1 | D21.1, D8.46, D8.10 | Show CD key timed out, so it neither showed a key nor confirmed `steam-cdkey`'s `Fail`. B8.2 has run but has not answered; the Legacy row's block stands on D8.10 alone |
 | L21.2 | D21.2, C8.6 | Route C passed its own step (the client updated) and failed at the next one (the web helper). Retry it with GPU acceleration off before route B |
-| L21.3 | D21.4, D21.5, D21.6 | At 95 s Banana Native used under half the inferred limit with the arena on, and its own count reads about a point high. Maps are not what limits Ocarina here; heat and work per frame are (L20.3) |
+| L21.3 | D21.4, D21.5, D21.6 | At 95 s Banana Native used under half the inferred limit with the arena on, and its own count reads about a point high. Maps are not what limits Ocarina here; heat and work per frame are (L45.3) |
 | L21.4 | D21.8, C10.1, D10.54 | Android 17 is offered to this model, but nothing in it is shown to run cooler or bring GPU clock control. C10.1 holds: no update until a cool baseline exists |
-| L21.5 | D21.10, D20.11 | Report 13's open question about adb and the GPU clock is answered by link 20: only `gpuclk` is refused |
-| L21.6 | D21.11, D20.5 | Run E's porch figures (GPU 48.5 ms at the top clock) fall in report 13's 38–47 ms band, so "about 20 fps at full clock" was too high outdoors: 12 fps there |
+| L21.5 | D21.10, D45.11 | Report 13's open question about adb and the GPU clock is answered by link 45: only `gpuclk` is refused |
+| L21.6 | D21.11, D45.5 | Run E's porch figures (GPU 48.5 ms at the top clock) fall in report 13's 38–47 ms band, so "about 20 fps at full clock" was too high outdoors: 12 fps there |
 
 ## Conclusions
 
@@ -60,7 +60,7 @@ Written on 5 December 2026. The last section lists each change it makes in earli
 | O21.1 | Why Steam did not answer Show CD key | The same tap with `adb logcat \| grep -i -E "CD key\|LegacyGameKey\|AsyncJob\|logged"` running | phone, adb | The app was not logged on at that moment (a reply in time reads `Fail`, as `steam-cdkey` did) | C21.1, B8.2 |
 | O21.2 | Whether Valve's client gets past its web helper | *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then `connection_log.txt` and `content_log.txt` | phone | It gets further, then meets the same CDN refusal as route A (C8.6) | C21.2 |
 | O21.3 | The phone's real memory-map limit | `python3 kit/f7.py maps limit --probe f7-maplimit` | phone, adb | 65,530 (D21.4) | C21.3 |
-| O21.4 | Report 13's five-minute probe and three CPU readings | `research/13-measurement-gaps/README.md`, sections 3 and 4 | phone, adb | The GPU parts are answered by D20.11; the CPU readings are not | D21.10 |
+| O21.4 | Report 13's five-minute probe and three CPU readings | `research/13-measurement-gaps/README.md`, sections 3 and 4 | phone, adb | The GPU parts are answered by D45.11; the CPU readings are not | D21.10 |
 
 ## Where the detail is
 
@@ -77,6 +77,6 @@ Each line named below was also marked in place on 5 Dec (long quotes of old text
 - **Link 5 and 7:** D5.5 and D7.2's "about 20 fps at full clock" is a lead (D21.11), and outdoors it is 12 (L21.6). C7.6's floor test lacked report 13's interval and late-event count (D21.12); it has them since 5 Dec (D21.13).
 - **Link 8:** B8.2 has run (D21.1, C21.1); C8.6's route C has run to the web helper (D21.2, C21.2).
 - **Link 10:** D21.8 is the Android 17 build; C10.1 stands (C21.4). The map limit is inferred (D21.4).
-- **Link 11:** D21.10's question is answered by D20.11 (L21.5).
+- **Link 11:** D21.10's question is answered by D45.11 (L21.5).
 - **Link 16:** D16.34 and C16.9 ("none has run"): 0004 has run once (D21.1). There is a sixth patch, 0006, built in `c0115b2` (D21.3).
 - **Link 18:** #776 works on this phone (D21.5); the 2.6 blocks a pipeline is an Odin 3 figure (D21.6).

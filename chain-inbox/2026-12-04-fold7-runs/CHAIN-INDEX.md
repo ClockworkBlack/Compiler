@@ -39,7 +39,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
 - **Labels used:** [F7] [vendor]
-- **Cited as a whole by:** D20.14, D20.16, M20.2, D22.3, D22.74
+- **Cited as a whole by:** D45.14, D45.16, M45.2, D22.3, D22.74
 
 | Section | Chain lines |
 |---|---|
@@ -66,7 +66,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Open items after the 4 December runs
 - **Labels used:** [inferred]
-- **Cited as a whole by:** D20.16
+- **Cited as a whole by:** D45.16
 
 ### readings.tsv
 
@@ -78,4 +78,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
 - **Labels used:** none
-- **Cited as a whole by:** M20.1
+- **Cited as a whole by:** M45.1

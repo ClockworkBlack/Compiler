@@ -35,7 +35,7 @@
 | ID | From | Therefore |
 |---|---|---|
 | L27.1 | D27.9, D27.10, O18.4, L7.8 | A session's end can now be put on a cause from the kit's own records: a `bench` run keeps a MemAvailable trace and saves `exit-info` at its end, which answers O18.4 for bench runs once it reads on this firmware (O27.1). Outside `bench`, read `adb shell dumpsys activity exit-info dev.nxnative.android.f7` by hand after the exit. The limiter matters only on Android 17 (YFL1, corrected) |
-| L27.2 | D27.7, D27.8, D6.22, D10.15, D5.43, C20.1 | On the owner's 16 GB phone none of Banana Native's automatic low-memory keys apply, the game adds about 6 GB after its first frame, and the F7 build throttles compiles only under about 4 GB available; so free memory at the start (8,000 MiB or more after a restart, C20.1) is the first lever, before lmkd acts. RAM saver is unmeasured here (YFL2) |
+| L27.2 | D27.7, D27.8, D6.22, D10.15, D5.43, C45.1 | On the owner's 16 GB phone none of Banana Native's automatic low-memory keys apply, the game adds about 6 GB after its first frame, and the F7 build throttles compiles only under about 4 GB available; so free memory at the start (8,000 MiB or more after a restart, C45.1) is the first lever, before lmkd acts. RAM saver is unmeasured here (YFL2) |
 | L27.3 | D27.19, D11.14, D3.7, C10.1 | One UI 9's driver reports 512.800.64, that is 0x80320040, the Adreno 830 build Banana Native lists as known good, so an update would keep Recommended's system driver for Ocarina [inferred]. It is no reason to update: C10.1 holds |
 | L27.4 | D27.10, O9.6 | O9.6's gap 8 (second frame source, refresh changes, memory) is closed in the kit's code since 5 Dec; what stays open is that no `bench` run has used it on the phone |
 
@@ -49,7 +49,7 @@
 
 | ID | Topic | Read | What is there |
 |---|---|---|---|
-| M27.1 | Sections of the slice that staged nothing new, or only lines the chain holds | [fps/01](../research/fps/01-action-plan.md), section 2.1; [fps/03](../research/fps/03-ocarina-of-time-in-banana-native.md), section 3.3; [fps/01](../research/fps/01-action-plan.md), section 2.2 (Keep cave walls' encoder figure); [fps/06](../research/fps/06-memory-and-platform-stability.md), section 3.5 (its open item); [fps/notes/ocarina-banana-state](../research/fps/notes/ocarina-banana-state.md), "Open questions" (question 4) | The build, install and key change (D18.3, D18.44, D6.4, D7.11, C18.5); the S25 Edge, S25 and Fold 8 rows (D7.4, D3.19, D5.33, D22.69); the 36-42 ms of encoder CPU, an estimate (D6.33), with the fences still flashing (D6.1, L6.3); why the app stopped (O18.4); Draw distance 150 and 80 in fps on this phone (O20.1) |
+| M27.1 | Sections of the slice that staged nothing new, or only lines the chain holds | [fps/01](../research/fps/01-action-plan.md), section 2.1; [fps/03](../research/fps/03-ocarina-of-time-in-banana-native.md), section 3.3; [fps/01](../research/fps/01-action-plan.md), section 2.2 (Keep cave walls' encoder figure); [fps/06](../research/fps/06-memory-and-platform-stability.md), section 3.5 (its open item); [fps/notes/ocarina-banana-state](../research/fps/notes/ocarina-banana-state.md), "Open questions" (question 4) | The build, install and key change (D18.3, D18.44, D6.4, D7.11, C18.5); the S25 Edge, S25 and Fold 8 rows (D7.4, D3.19, D5.33, D22.69); the 36-42 ms of encoder CPU, an estimate (D6.33), with the fences still flashing (D6.1, L6.3); why the app stopped (O18.4); Draw distance 150 and 80 in fps on this phone (O45.1) |
 
 ## What this link changes in earlier links
 

@@ -2,7 +2,7 @@
 
 > **Slice:** `research-fps-link7-01` · **Prefix:** `XW` · **Sections:** 14 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 6 data lines
 
-> **Folded into the chain on 6 Dec 2026:** XWD1 is chain D23.1, XWD2 is D23.2, XWD3 is D23.3, XWD4 is D23.4, XWD5 is D23.5, XWD6 is D23.6; XWL3 is L23.1, XWL4 is L23.2, XWL6 is L23.3; XWO1 is O23.4. XWL1 and XWL2 are held by C5.4, C7.1, L20.3 and C20.2, and XWL5 by D22.4 and L22.3 (M23.5). Sections with nothing new are cited from M23.1, M23.3 and M23.4. The staged corrections stand: the Settings › Display path is already D6.23's.
+> **Folded into the chain on 6 Dec 2026:** XWD1 is chain D23.1, XWD2 is D23.2, XWD3 is D23.3, XWD4 is D23.4, XWD5 is D23.5, XWD6 is D23.6; XWL3 is L23.1, XWL4 is L23.2, XWL6 is L23.3; XWO1 is O23.4. XWL1 and XWL2 are held by C5.4, C7.1, L45.3 and C45.2, and XWL5 by D22.4 and L22.3 (M23.5). Sections with nothing new are cited from M23.1, M23.3 and M23.4. The staged corrections stand: the Settings › Display path is already D6.23's.
 
 Most of these sections are already in link 7 (the frame step, the late-frame test, the cap advice, frame generation); what is new is how the phone's runs of 3–4 December (staged in `chain-inbox/2026-12-04-fold7-runs`) land on their "what to expect" tables. The most important finding: F7 build 4's **Automatic settings** counts a GPU cap under 85 % of the highest seen as a warm phone, and on this phone Samsung cuts the GPU to 900–967 MHz already at thermal status 0 (headroom 0.76–0.80), where Link's house still held 29–30 fps with the cooler; switched on, it would have held that room at 20. The tables' cool-start cells (interiors 30, the village 20 even with a cooler) do not hold at Draw distance Auto with Keep cave walls on.
 
