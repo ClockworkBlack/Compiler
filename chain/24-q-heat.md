@@ -2,7 +2,7 @@
 
 **Question.** What do the staged lines of the 4 December queue on heat (link 5) add to the chain, once each is read again at its source?
 
-**Rests on:** [link 22](22-queue-findings-4-dec.md) and the links named above. **Leads to:** the links it adds to.
+**Rests on:** [link 20](20-phone-runs-and-reads.md), [link 22](22-queue-findings-4-dec.md), D5.5, D5.9, D5.31, D5.43, D7.14, D11.19, D11.40, D20.4, D20.5, D21.13, D22.1, S5.1. **Leads to:** [link 5](05-heat.md), [link 7](07-thirty-fps-floor.md), [link 11](11-gpu-and-qualcomm-driver.md) and [link 19](19-dolphin-and-native-ports.md).
 
 **Read in full:** the slice files of `chain-inbox/2026-12-04-queue/` listed in this link's map. Folded on 6 December 2026; each line was checked at its source when folded and again by a second reader.
 
@@ -85,16 +85,50 @@
 
 | ID | From | Therefore |
 |---|---|---|
+| L24.1 | D24.3, D22.1, D5.43, D20.1 | Samsung starts cutting inside thermal status 0: the GPU cap leaves 1,200 MHz from about headroom 0.75 and reads 832–967 by 0.76–0.80 (the CPU's share is L22.1). So "GPU cap 1,200" in the start check is a real gate, and headroom, not the status, predicts the clocks (QAL1) |
+| L24.2 | D24.12, D24.20, D20.4, D20.5 | GPU time follows the clock: run A's 76.0 ms at 734 MHz scales to 46.5 ms at 1,200 MHz, against 48.6 ms measured at status 0. The porch needs about 56–58 million cycles a frame, hot or cool, against 40 million for 30 fps and 60 million for 20 fps at 1,200 MHz, so a cooler cannot bring that view to 30, 20 needs the full clock, and the distance settings are the lever there [inferred] (QAL5, XVL1) |
+| L24.3 | D24.5 | The warm-up was finished on this install before runs A and E, so the compile threads were not a heat or CPU source in them; D20.3 holds the later starts (QAL7) |
+| L24.4 | D24.21, D24.22, D22.40, S5.1 | Under the cooler the battery cell read 15–24 °C against a room of 20.6 °C and 16.1 °C at the end, so D22.40's dew-point worry applies to this phone; the glass stayed dry. A heat check within a minute of taking the cooler off (READY at 0.50) measures the cooler's chill, not a rested phone, so read it after the cooler has been off for a while [inferred] (QAD32, QAD34) |
+| L24.5 | D24.23, D5.9, D5.10, D24.34 | 27 % of a 17.1 Wh battery in 34 minutes is about 8 W of whole-phone draw (good to about ±0.3 W for the gauge's two readings), above D5.10's 3.6–5.6 W for outdoors at a 20 cap. Run E ran the house at a 30 cap and the porch at 20, with the screen on and the cooler on its own charger; a 30-minute budget of 3–4 W (D5.9) is nowhere near it [inferred] (QAD35) |
+| L24.6 | D24.31, D24.32, D7.14, D21.13 | Every A/B on the phone needs four cool-start runs per arm (A B B A) or six pairs to be able to reach p below 0.05; the old three-run "win" was a hint, and two passing runs of two are not a verdict on a floor. The kit changed on 5 Dec (D21.13) (XGL3) |
+| L24.7 | D24.28, D24.29, D5.5, D20.5 | The hot 1 Dec log cannot give the heavy scene's frame time at full clock (28–64 ms, 16–36 fps); the cool porch of 4 Dec, 48.6 ms at 1,200 MHz, falls inside that bound and replaces the projection D5.5 and D5.52 rested on: 20 fps, not 30 (XGL1) |
+| L24.8 | D24.30, D22.1, D20.5 | With both clusters held near 2 GHz the encoder's 48–63 ms a frame bounds that scene at about 16–21 fps whatever the GPU does. At the top clocks the host CPU needs about 43 ms (D20.5), under a 50 ms frame, so the CPU limit lifts with a cool start but leaves little margin: 20 fps outdoors needs both less GPU and less CPU work [inferred] (XGL2) |
+| L24.9 | D24.38, D24.39, D5.31 | A prime core costs about twice the watts of a performance core near 2 GHz for 5.7 % more capacity per clock, so keeping busy threads off them (run K, `DM_VK_AFF_ALL=63`) may save about 0.4 W a thread; only an A/B on late frames decides, as it can cost 6 to 30 % of that thread's speed [inferred] (XGL4) |
+| L24.10 | D24.59, D24.60, D24.61, D24.62 | On the phone Dolphin paces with a plain `sleep_until` throttle, no VI skip and timing that relaxes after 100 ms behind, so a heat dip shows as slower game time and lower-pitched sound, not dropped frames; a frame-time A/B of `PrecisionFrameTiming` is possible only through `Dolphin.ini`, as the Android UI does not offer it [inferred] (QJL1) |
+| L24.11 | D24.64, D22.1, O9.2 | Run A answers C5.13's test, since the CPU caps do not depend on draw distance, but its frame rates and the manifest's first 1 Dec record come from different settings. Only the last 1 Dec session shares run A's distance, and it started hot, so a like-for-like cool-against-warm comparison pairs run A with that session (WYL1) |
+| L24.12 | D24.66, D11.40 | Against the "for Galaxy" field the Fold 7 unit's peak GPU score is about 10 % behind on screen and 19 % offscreen, while its sustained loss (D11.40) is far larger, so most of its gap is cooling, not silicon [inferred] (XML1) |
+| L24.13 | D24.69, D24.70, D11.19 | With no per-queue clock hint in either driver, the one GPU-side heat lever a game has here is less work a second: a frame that ends early should sleep to the next present, as the 30 and 20 caps do. "Sleep, don't spin" is the playbook's advice [inferred] (ZGL1) |
 
 ## Open items: the data still missing
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O24.1 | Run E repeated cleanly: the same start state as run A, the cooler on a firm mount, no AC (QAO1) | Two sessions from the same title-screen headroom, the house then the porch, the cooler on in one | the phone, the cooler, a cool start (C20.1) | House 29–30 fps at status 0 again and the porch about 12, as D24.19 and D24.20 [inferred] | D24.19, S5.1, C20.2 |
+| O24.2 | Whether the Fold 7 reports measured energy or headroom (XGO2) | `adb shell 'dumpsys batterystats --measured-energy \| head -n 20; dumpsys performance_hint \| grep -i headroom'` | adb | No GPU rail, a CPU-cluster line at most, headroom lines present but unproven [inferred] | D24.42 |
+| O24.3 | The share of each five-second window spent at each GPU step (XGO3) | A Banana Native F7 pace-line change: the minimum and maximum clock, or the share per step, in the window | a build change in `banana/` | Splits the hot windows' clock labels, so D24.29's 28–64 ms narrows [inferred] | D24.29, L24.7 |
+| O24.4 | Whether `PrecisionFrameTiming` on changes frame-time spread or power in NFL Street (QJO1) | Two cool sessions, `[Core] PrecisionFrameTiming = True` in one, `f7 bench` on both | the phone, a working NFL Street | A smaller spread and a higher draw; both small [inferred] | L24.10, D24.61 |
+| O24.5 | Which of the audit's heat and GTA V findings are not yet in the chain (WYO1) | Read `audit/2026-12-03/03-heat-and-phone.md` and `05-gta-v-and-wine.md` fix lists against links 5 and 8 | a desk read | A few rows already carried by links 20 and 22 [inferred] | L24.11, D24.64 |
 
 ## Where the detail is
 
 | ID | Topic | Read | What is there |
 |---|---|---|---|
+| M24.1 | The sections of the runs of 3–4 Dec that staged nothing new | [runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/data.md), "The phone's own heat table and platform" and "Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)" | QAD1–QAD3 are D20.1 and D20.2 (thresholds; the skin's status 1 from 38 °C; the battery's two steps); QAD6 is D20.16; QAD7 is D22.3 and D20.14; QAD4's kernel is D20.8; QAD8 is D22.1; QAD19 to QAD22 are in D20.4 (D24.11 and D24.12 add the ranges and draws); QAL2 is L22.1, QAL4 is L20.4, QAL6 is L22.2 with L20.7 |
+| M24.2 | FPS 02, 03 and 07's open questions, their "what changes" table and the README's short answer | [fps/02](../research/fps/02-fold-7-heat-power-and-samsung-limits.md), "What changes against the earlier reports" and "Open questions and what would settle them"; [fps/03](../research/fps/03-ocarina-of-time-in-banana-native.md), "Open questions and what would settle them"; [fps/07](../research/fps/07-proving-a-30-fps-floor.md), "Open questions and what would settle them"; [fps/README](../research/fps/README.md), "The short answer" | Each row restates a line held in link 5 or 7. The phone's runs answered four of the questions (the thresholds D20.1, what adb reads D20.11, the cool-down to READY D24.15, a cool start's heating D20.4); the README's "light scenes at 30 likely" is replaced by C20.2 and L20.4 (XVL2, XVL3) |
+| M24.3 | Error bars: the note's levers table | [13/gap-error-bars](../research/13-measurement-gaps/notes/gap-error-bars.md), "Levers" | Its kit rows (no Wilson interval or late-event count, `compare()` naming winners below four runs, `low1_fps` under a cap) were done on 5 Dec: D21.13. XGD3 is therefore not folded. XGO1 (is there a 2.0 GHz ceiling on a cool phone) is answered by D22.1 and D24.17 (top clocks at status 0 up to about headroom 0.73) |
 
 ## What this link changes in earlier links
+
+- **D5.5.** Its 285–305 ms and 209–211 ms are subsets: the eleven heavy windows read 210.1–304.8 ms at 160 MHz and 209.0–346.3 at 222 (D24.28), and the projection to full clock is bounded at 28–64 ms (D24.29, L24.7).
+- **D20.4.** The status-3 GPU cap ranged 525–1,100 MHz (607–900 is the common band) and the CPU caps 960 / 1,017 MHz up; headroom 0.94–1.03, not 0.96–1.00 (D24.11).
+- **D20.5.** "Started at 0.47" is the rested read of 03:01; the game's own start check read 0.60 (D24.17). The cooler's battery reads 15–24 °C (D24.21).
+- **S5.1 and S18.16.** The cooler sits on a magnetic sheet over the camera-side back, not a "ring plate" (D24.16); its modes are Overclocking (the default), Intelligent, Silent and Custom, not "low, medium, max" (D24.26); run E used Intelligent.
+- **D5.34.** The model of 4 minutes to half open: run A's skin fell from 42.0 to 36.0 °C in 3.0 minutes (D24.15), the battery slower (D24.7).
+- **D5.35.** On the owner's wall charger the battery stayed at 33.1–34.1 °C (D24.6).
+- **D5.9.** Its 3.6 W has bounds 3.1–4.1 W (D24.34).
+- **D11.12, C20.3.** `max_pwrlevel` and `thermal_pwrlevel` read 0 on 3 Dec (D24.1).
+- **D11.19, D11.35.** `VK_QCOM_queue_perf_hint` dates from Vulkan spec 1.4.348 (3 Apr 2026) and Turnip lacks it (D24.69, D24.70).
+- **STALE-FIXED, 3 Dec night, the privacy row.** The patch files hold 35 `Date:` lines, not 34 (D24.65).
+- **Report 12, evidence W1.** The Fold 7 unit's 5,575 is the offscreen Wild Life Extreme score, not an on-screen one (D24.66).
+- **O9.6 and the gap-error-bars note.** The kit lacks neither the Wilson interval nor the late-event count any longer (D21.13).
 
