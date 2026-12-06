@@ -8,3 +8,4 @@
 Made by the session, with reasons:
 - 6 Dec: the kit's lines (step 2b) are checked by six Opus agents that only read and propose (`/tmp` scratch, not the repository); the lead verifies each proposal at the code, new lines enter through `chain fold` from a staged folder (prefix MK, free), and a Sonnet check reads the applied changes. Reason: the owner's model rule, and the fold tool's checks and trail.
 - 6 Dec: `heat log`'s 0.70 start mark stays as the code has it and is recorded as an open gap against C45.1 (0.55), not changed: which runs a log calls warm decides how runs A and A2 are used, an owner's call.
+- 6 Dec, on effort, verbatim: "Instead of default effort let's change it fo 'Chosen Effort'". Documents now say "chosen effort": the effort picked for each step on the evidence. The owner's earlier words above stay as they were written.

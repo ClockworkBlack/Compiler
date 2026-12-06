@@ -4,3 +4,6 @@ Owner, 6 Dec, in answer to the skill's cards: mode Interactive, not kept as the 
 
 --- 2026-12-06T21:35:59+00:00 ---
 Owner, 6 Dec: "Okay so handoff dession of new Opus should be on High." The fresh Opus session that does step 4, the lead's gold check, runs at high effort (/model opus, /effort high). The two test agents ran at medium (measured with token_counter --by effort); that comparison stands as run.
+
+--- 2026-12-06T21:40:26+00:00 ---
+Owner, 6 Dec: "Instead of default effort let's change it fo 'Chosen Effort'". From here the documents say "chosen effort": the effort picked for each step on the evidence, not the environment's default. Chosen so far: the two test agents ran at medium (measured), step 4 runs on Opus at high; the fold's effort is chosen after step 4's score. The owner's earlier words in decisions.md stay verbatim.

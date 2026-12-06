@@ -1,7 +1,7 @@
 # Step 5 of the merge: the working files
 
 Step 5 of [the merge plan](../PLAN.md) folds the staged lines still in `chain-inbox/` (2,787 on 6 Dec, after step 3) into links 1–20.
-- **Agents propose.** Opus agents, at their default effort, read each staged line at its sources and write a decision file, following [BRIEF.md](BRIEF.md).
+- **Agents propose.** Opus agents, at their chosen effort, read each staged line at its sources and write a decision file, following [BRIEF.md](BRIEF.md).
 - **The lead checks.** The lead reads each proposal's changes to the staged text, and every mark and edit, again at their sources, then folds them with `chain fold --write`.
 
 The scripts were run from the session's scratch folder and name it. They are copied here at each commit.

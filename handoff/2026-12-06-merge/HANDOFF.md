@@ -8,7 +8,7 @@ Branch `ccr-5756739d-dxf694`. Checkpoint written after step 3, so that a stop at
 
 ## Decisions and constraints
 
-- The owner's, verbatim: [context/decisions.md](context/decisions.md). In short: zero errors; Opus folds at its default effort, and each folded link gets two independent full checks, Opus then Sonnet; stop at 99 % usage and update the handoff; log runs in the repository, delete nothing.
+- The owner's, verbatim: [context/decisions.md](context/decisions.md). In short: zero errors; Opus folds at its chosen effort, and each folded link gets two independent full checks, Opus then Sonnet; stop at 99 % usage and update the handoff; log runs in the repository, delete nothing.
 - Standing rules (CLAUDE.md and the session's):
   - Push only to this branch, and open no pull request.
   - Make no edits under `banana/` without asking, as a push there starts a build.
@@ -45,9 +45,9 @@ Nothing is half-finished: the working tree was clean at commit `cd6fcd5` (step 3
 
 | # | Step | Tier | Model and effort | Estimate | Done when |
 |---|---|---|---|---|---|
-| 5 | Fold what remains, link by link: 3,034 staged lines (`python3 kit/f7.py chain plan`; 129 name no link). Phone logs first (`2026-12-04-fold7-runs`, the Gemini [F7] lines), then links with the fewest lines. Per link, an Opus agent proposes a decision file, the lead checks each decision at its sources, then dry run, write, regenerate, tests, commit | C | Opus, default effort | about 1–1.5 k tokens a staged line for the agent [ESTIMATED], plus the lead's checks | `chain fold` writes 0 problems; `chain check`, `chain verify` and the tests pass; one commit a link |
-| 6 | Two full checks of every line added or changed since the audit of 3 Dec, page by page: Opus, then Sonnet, each with planted errors and a row log | C, then B | Opus, then Sonnet, both at default effort | about one batch-A cost (about 200 k tokens [MEASURED for 157 rows]) for each 150–200 lines | each check finds its plants; every finding fixed or answered at its source |
-| 7 | Synthesis: the marks each fold asked for; STATE.md and its topic pages; STALE-FIXED and the README corrections log; the spine; then sit the exam again (`chain/exam/`) | C | Opus, default effort | about 200 k tokens [ESTIMATED] | the exam graded at its sources; STATE.md within its budget |
+| 5 | Fold what remains, link by link: 3,034 staged lines (`python3 kit/f7.py chain plan`; 129 name no link). Phone logs first (`2026-12-04-fold7-runs`, the Gemini [F7] lines), then links with the fewest lines. Per link, an Opus agent proposes a decision file, the lead checks each decision at its sources, then dry run, write, regenerate, tests, commit | C | Opus, chosen effort | about 1–1.5 k tokens a staged line for the agent [ESTIMATED], plus the lead's checks | `chain fold` writes 0 problems; `chain check`, `chain verify` and the tests pass; one commit a link |
+| 6 | Two full checks of every line added or changed since the audit of 3 Dec, page by page: Opus, then Sonnet, each with planted errors and a row log | C, then B | Opus, then Sonnet, both at chosen effort | about one batch-A cost (about 200 k tokens [MEASURED for 157 rows]) for each 150–200 lines | each check finds its plants; every finding fixed or answered at its source |
+| 7 | Synthesis: the marks each fold asked for; STATE.md and its topic pages; STALE-FIXED and the README corrections log; the spine; then sit the exam again (`chain/exam/`) | C | Opus, chosen effort | about 200 k tokens [ESTIMATED] | the exam graded at its sources; STATE.md within its budget |
 
 Follow-ups found on the way, not yet done:
 - Link 10 names two ranges across links that predate step 3: "D10.120-D11.87" in `chain/10-phone-platform.2.md` and "D10.123 to D11.88" in `chain/10-phone-platform.3.md`. Write each as the lines it means.

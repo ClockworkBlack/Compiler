@@ -18,7 +18,7 @@ Nothing half-finished: both agents are done and everything is committed and push
 
 ## Remaining steps
 - Step 4 (C, opus/high, about 18M tokens high, about $7, in a fresh session): the lead's gold check. Follow handoff/2026-12-06-merge/step5/STEP4-BRIEF.md exactly. Done when gold-S.jsonl, the score output and checks/step-4.txt exist and the owner has the table.
-- Step 5 (C, opus/default per the owner's decision after step 4; about 76 agents of about 36 lines, about $890 expected and $1,180 high at list price): fold the other 2,751 lines.
+- Step 5 (C, opus/chosen effort per the owner's decision after step 4; about 76 agents of about 36 lines, about $890 expected and $1,180 high at list price): fold the other 2,751 lines.
 
 ## Next action
 Start a fresh Claude Code session on branch ccr-5756739d-dxf694, switch it to Opus at high effort (`/model opus`, then `/effort high`: the owner's decision of 6 Dec), and say: "Use the token-budget-runner skill. Resume the task in /home/user/Compiler/handoff/2026-12-06-merge/tbr-step5: run python3 /root/.claude/skills/token-budget-runner/scripts/tbr.py status and continue from what it prints. Then do step 4 as handoff/2026-12-06-merge/step5/STEP4-BRIEF.md says."
