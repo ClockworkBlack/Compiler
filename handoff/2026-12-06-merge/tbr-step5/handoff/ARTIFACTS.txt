@@ -1,0 +1,3 @@
+handoff/context/request.md
+/home/user/Compiler/handoff/2026-12-06-merge/step5/batch-S.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/sample/planted-rows.md
