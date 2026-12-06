@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-fex-link13-06` · **Prefix:** `VZ` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 17 of 26 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VZD1 is chain D34.31, VZD2 D34.32, VZD3 D34.33, VZD4 D34.34, VZD5 D34.35, VZD6 D34.36, VZD7 D34.37, VZD8 D34.38, VZD10 D34.39, VZD11 D34.40, VZD12 D34.41, VZD13 D34.42, VZD14 D34.43, VZD15 D34.44, VZD16 D34.45, VZD17 D34.46, VZD20, VZD21 and VZD22 D34.47, VZD23 D34.51, VZD24 D34.48, VZD25 D34.49, VZD26 D34.50; VZD9, VZD18 and VZD19 were not folded (the link was near its size budget; they stay here); VZL1 to VZL4 are L34.8 to L34.11; VZO1 is O34.4. The sections that staged nothing new (expert/fex/05 "Terms" and "Not covered"; expert/fex/06 section 2, "How to change it", "In flux at the pin", "Terms", "Not covered") are cited from M34.2.
+
 These sections are the mechanism under the chain's TSO decisions (D17.21, L13.13, L13.14, C13.8): what each of FEX's four TSO switches makes the generated code do, at the pin `efe2bb7` (FEX-2611 + 149 commits). The key facts for the Fold 7: FEX's own defaults (TSO on, half-barrier on, vector and memcpy TSO off) are exactly GameNative's Intermediate preset; turning half-barrier TSO off is not a pure speed win, because an unaligned TSO access is then patched into a plain access with no barrier for every later run of that instruction; FEX turns LDAPUR off only on a list of Arm cores that excludes Oryon; and the hardware-TSO path is a `prctl` FEX defines itself, which confirms B13.10's rejection from the code side.
 
 ## Sections read

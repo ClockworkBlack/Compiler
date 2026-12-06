@@ -2,6 +2,8 @@
 
 > **Slice:** `research-gamenative-link13` · **Prefix:** `YL` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 6 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YLD1 is chain D34.12, YLD2 D34.13, YLD3 D34.14, YLD4 D34.15, YLD5 D34.16, YLD6 D34.17; YLL1 is L34.4; YLO1 is O34.2. All five sections are cited from chain link 34.
+
 The anti-cheat mode's cost and its builds are held (D13.43, D13.49 to D13.51, L13.23); new is that it cannot reach kernel-level anti-cheat at all and needs the developer's opt-in, so it is no route to GTA Online. GameNative 07 gives a [doc] source (Valve's changelog, via GamingOnLinux) for Proton 11.0-3 bundling FEX 2610, which the chain holds only as a [lead] from the raw report (D13.15). Mesa's source confirms that a Turnip option such as `heap_memory_percent` can be set by an environment variable of the same name.
 
 ## Sections read

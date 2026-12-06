@@ -2,6 +2,8 @@
 
 > **Slice:** `research-link13` · **Prefix:** `XA` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 10 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XAD1 is chain D34.1, XAD2 D34.2, XAD3 D34.3, XAD4 D34.4 (refines D6.23), XAD5 D34.5 and D34.6, XAD6 D34.7, XAD7 D34.8, XAD8 D34.9, XAD9 D34.10, XAD10 D34.11; XAL1 is L34.1 (changed: the pin's pass-4 gain is within the noise, D1.9), XAL2 L34.2, XAL3 L34.3; XAO1 is O34.1. XAD5's remark that builds older than 20 Nov have the 65 KiB typo does not hold for V30; XAD6 to XAD9 sit under the "source check" heading of STALE-FIXED, not the "evening" one. All three sections are cited from chain link 34.
+
 Most of these three sections is already in the chain; what is new is the Thor's full container recipe and its overall-FPS column (the pin's pass-4 gain did not survive into the whole benchmark), the exact thresholds of Banana Native F7 patches 0014 and 0015 (two heat marks, 0.85 in Banana and 0.80 in GameNative, the Banana one compiled in), and Mesa's Adreno 830 entry, which also names a KGSL chip ID 0x44050100 as "Adreno (TM) 831". No report statement was found that its source contradicts; XAD4 refines D6.23's "ends after 30 s below" to "below 0.80".
 
 ## Sections read

@@ -55,6 +55,7 @@ Tokens per agent:
 | Fold 25 | 266,593 |
 | Fold 24 | 262,388 |
 | Check 42, full (part 2) | 146,974 |
+| Check 30 | 172,801 |
 | Check 42, part 1 | 90,696 |
 
 A fold of about 120 staged lines costs about 180–250 K tokens. A full check is expected to cost about 100–150 K tokens.

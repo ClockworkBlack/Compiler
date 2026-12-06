@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-fex-link13-01` · **Prefix:** `VU` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 15 of 16 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VUD1 is chain D34.18, VUD2 and VUD3 D34.19, VUD4 D34.20, VUD5 D34.21, VUD6 D34.22, VUD7 D34.23, VUD8 D34.24, VUD10 D34.25, VUD11 D34.26, VUD12 D34.27, VUD13 D34.28, VUD14 D34.29 (its part number is [F7] by D20.9), VUD15 D34.30; VUD16 is held by D22.13; VUD9 was not folded (the link was near its size budget: FEX ships no profile for GTA V); VUL1 is L34.5, VUL2 L34.6, VUL3 L34.7; VUO1 is O34.3. Sections 2 and 4, section 7, "External code (.gitmodules and vendored)", "The documentation, and what each file gives you", "Invariants" and "Pitfalls" staged nothing new and are cited from M34.1.
+
 These sections say how FEX reads its settings and the CPU, which decides whether a setting written by GameNative or by F7 Wine's patches takes effect on the phone. The variables in this repository (`FEX_TSOENABLED=1`, `FEX_SMCCHECKS=full` and the others) are all in a form FEX reads, and the phone's probe showing the CPU as "Oryon-1" means FEX's Oryon random-number erratum applies there. One contradiction: the chain's count of FEX commits waiting after FEX-2611.1 (349) does not match the pinned tree (149).
 
 ## Sections read
