@@ -2,6 +2,12 @@
 
 **Stopped at 99 % usage while agents were still writing.** Everything below was committed as it stood, so some of it is unfinished and unchecked.
 
+## Model and effort (decided 6 Dec, measured: [MODEL-EVAL.md](MODEL-EVAL.md))
+- Folds and checks: Sonnet, default effort. Staging: Sonnet, default effort. Exam: answerers Sonnet, graders Opus. Lead: Opus.
+- Estimate for what is left: queue fold 6.5–10.1 M tokens (about 55 % checking); staging the 853 sections 8.6–10.8 M; the exam 3.3–4.8 M.
+- Links 31–33 and 35–37 repeat 442 lines the branch `ccr-ecf8ad58-30ngeg` already folded: the owner's call (MODEL-EVAL.md, last section).
+- The check trial found three real errors in link 42 that its first check passed (D42.7, D42.15, D42.16): fixed on 6 Dec.
+
 ## Status, link by link (links 23–44, `chain/NN-q-*.md`)
 
 | Link | Folded | Second check |
