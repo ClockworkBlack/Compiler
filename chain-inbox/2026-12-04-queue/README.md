@@ -31,7 +31,7 @@ The facts that change what the chain or `research/STATE.md` says are listed belo
 
 378 sections staged nothing new: the chain already held them (the slice names the chain lines), or they held method and no fact. Each is still listed in its slice with the reason.
 
-**How it was done.** Twelve agents each took about 130 sections, read each in full, searched the chain for what it already held, and checked figures, defaults, flags, environment variables, versions and orderings in the upstream trees at the commits in [`expert/pins.json`](../../expert/pins.json) (Mesa `d6cc2dc`, FEX `efe2bb7`, DXVK `736e80b`, Dolphin `44f6a70`). A few lines were checked in other public trees, named in the line (Banana Native v0.3.54, a mirror of Samsung's S25+ kernel source). The label rules: one of the project's labels on each part of a line; a line that joins facts of different origins carries each, and counts as its weakest.
+**How it was done.** Twelve agents each took about 130 sections, read each in full, searched the chain for what it already held, and checked figures, defaults, flags, environment variables, versions and orderings in the upstream trees at the commits in [`expert/pins.json`](../../expert/pins.json) (Mesa `d6cc2dc`, FEX `efe2bb7`, DXVK `736e80b`, Dolphin `44f6a70`). A few lines were checked in other public trees, named in the line (Banana Native v0.3.54, a mirror of Samsung's S25+ kernel source). The label rules: one of the project's labels on each part of a line; a line that joins facts of different origins carries each, and counts as its weakest. Since 5 December 2026 [F7] is the owner's phone only and another person's Fold 7 is [F7-other], saying whose: every data line here with an [F7] label was read again that day, and 14 rows changed (13 from [F7] to [F7-other]: XFD2, XMD1, XOD5, XUD6, XUD7, XUD8, XUD10, XUD12, XVD5, XVD6, XYD9, XZD21 and YMD8; XOD3 gained [F7-other] for the review unit's figure beside its [8E]).
 
 ## What changes
 
@@ -39,10 +39,10 @@ The facts that change what the chain or `research/STATE.md` says are listed belo
 
 | Finding | Staged lines | Chain lines it moves |
 |---|---|---|
-| On the bare phone, Ocarina did not hold 30 in light scenes: run A went from headroom 0.70 to status 3 in about 3 min and held Link's house at 21.9 fps; only run E with the cooler held 29–30. The village view ran 11.8–12.3 fps with every clock at its top (Draw distance Auto, Keep cave walls on) | XVL3, XWL1, XWL2, QAD22, QAL5 | C5.4, C7.1 (older) |
-| The 1,996 / 1,958 MHz CPU pair is a step for a warm skin, not a ceiling: at status 0 with headroom 0.73 or less the top clocks were 3,532 / 4,473 MHz | QAD8, QAL2, XUL2, WYD1 | C5.13 (older) |
+| On the bare phone, Ocarina did not hold 30 in light scenes: run A went from headroom 0.70 to status 3 in about 3 min and held Link's house at 21.9 fps; only run E with the cooler held 29–30. The village view ran 11.8–12.3 fps with every cap at its top (Draw distance Auto, Keep cave walls on) | XVL3, XWL1, XWL2, QAD22, QAL5 | C5.4, C7.1 (older) |
+| The 1,996 / 1,958 MHz CPU pair is a step for a warm skin, not a ceiling: at status 0 the top pair, 3,532 / 4,473 MHz, held on 234 of the 500 lines (headroom 0.55–0.77), on 188 of the 220 under 0.73 (RD8) | QAD8, QAL2, XUL2, WYD1 | C5.13 (older) |
 | A restart does not empty the swap: 4,706 MiB stayed | QAD7, XUL1 | C5.12 (older) |
-| Build 4's Automatic settings would have held Link's house at 20 in run E, where it held 29–30: it counts a GPU cap under 85 % as a warm phone, and this phone caps the GPU at 900–967 MHz already at status 0. Keep it off | XWL5 | D6.23; Banana Native patch 0015 |
+| Build 4's Automatic settings would have held Link's house at 20 in run E, where it held 29–30: it counts a GPU cap under 85 % as a warm phone, and this phone capped the GPU at 832–967 MHz there already at status 0. Keep it off | XWL5 | D6.23; Banana Native patch 0015 |
 | Report 12's pass test cannot be passed in a 30-minute session here: its GPU mark (1,020 MHz or more) fails from headroom about 0.76, its memory mark (more than about 2 GiB free) failed in both runs | XXL2 | D5.30 (older) |
 | Run A was played at Draw distance Auto, not at the plan's Draw distance 150 with Fog Light: O9.2 is answered for Auto only | XXD6, XXL5, WYD3 | O9.2 |
 | `thermal_pwrlevel` and `max_pwrlevel` are readable over adb (only `gpuclk` is refused), so the GPU cap can be logged for any app without root | QAD4, XJL1, XHD1 | C11.5 (partly older) |

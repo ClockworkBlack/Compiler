@@ -16,7 +16,7 @@ The note's Legacy table is already in links 14 and 17 (DXVK 2.4.1-gplasync with 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XQD1 | DXVK commit 8b751b0b (4 Jul 2026, "Disable secondary command buffers on desktop", body "Tired of getting undebuggable GPU hangs."), first in v3.0.1, turned secondary command buffers off on desktop GPUs; with d92226b6 ("Use secondary command buffers for all render passes on tilers") tiler mode keeps them for every render pass (read at 736e80be). | [doc] | src | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "GTA V Legacy (DirectX 11)" | link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on any DXVK 3.x (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync |
+| XQD1 | DXVK commit 8b751b0b (4 Jul 2026, "Disable secondary command buffers on desktop", body "Tired of getting undebuggable GPU hangs."), first in v3.0.1, turned secondary command buffers off on desktop GPUs; with d92226b6 ("Use secondary command buffers for all render passes on tilers") tiler mode keeps them for every render pass (read at 736e80be). | [doc] | src | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "GTA V Legacy (DirectX 11)" | link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on DXVK 3.1 and later (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync |
 
 ## Logic
 

@@ -80,7 +80,7 @@ D3D11.2 tiled resources and D3D12-style reserved resources (through DXVK's DXGI/
 
 - `DxvkStagingBuffer` is a ring of host-visible memory used for small updates (`UpdateSubresource`, D3D9 locks); the D3D11 context keeps a **256 KiB** local staging buffer for tiny uploads and goes to the allocator for larger ones **[doc]**.
 - Initial data and big uploads go through `uploadBuffer`/`uploadImage` on the **transfer queue** when the resource is not in use (chapter 04), and since 2.6 resource initialisation runs on the asynchronous transfer queue whenever it can **[doc]**.
-- 2.5 added **throttling**: once staging and discard memory allocated since the last submission exceeds the per-submission limit (48 MiB on 64-bit, 12 MiB on 32-bit), DXVK submits, and beyond 4× in flight it waits. It fixed out-of-memory crashes in 32-bit games and removed `d3d11.maxDynamicImageBufferSize` and `d3d11.maxImplicitDiscardSize`, at a CPU cost in a few games (Shadow Warrior 2 is named) **[doc]**.
+- 2.5 added **throttling**: once staging and discard memory allocated since the last submission exceeds the per-submission limit (48 MiB on 64-bit, 12 MiB on 32-bit), DXVK submits, and beyond 3× in flight it waits (4× from 3.2; *corrected 5 Dec 2026*, chain D14.41). It fixed out-of-memory crashes in 32-bit games and removed `d3d11.maxDynamicImageBufferSize` and `d3d11.maxImplicitDiscardSize`, at a CPU cost in a few games (Shadow Warrior 2 is named) **[doc]**.
 - D3D9 since 3.0 uploads several buffer types on demand instead of placing them in VRAM, and limits memory in flight, which fixed address-space crashes in 32-bit D3D9 games and may help GTA IV on systems without resizable BAR (chapter 12) **[doc]**.
 
 ## 8. Shared resources and interop

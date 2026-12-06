@@ -193,7 +193,7 @@ What was removed, so that old notes and patches are read correctly:
 | The old non-unixlib path on Windows | `51c241d1f` (#5881) | Aug |
 | The syscall optimisation | `a6e74cdbe` (#5889) | Aug |
 | Decoder subflags DST_RAX, SRC_RCX, SRC_RAX, DST_RDX | `2790f8994`, `f2e8f580a`, `82510eb45`, `3af19acdd` | Sep |
-| `CONTEXT_ARM64_FEX_YMMSTATE` (Wine now has Windows-compatible flags) | `15f30601b` | Nov, after FEX-2611 |
+| `CONTEXT_ARM64_FEX_YMMSTATE` (Wine now has Windows-compatible flags) | `15f30601b` | Nov, after FEX-2611; released in FEX-2612 (4 Dec) |
 | `ExitOnHLT` | `7f8486851` | Nov, after FEX-2611 |
 | Backend-aware fault-based synchronous faults | `065ea01e1` (merge `0e911b1a7`, #6156) | Nov, after FEX-2611 |
 
@@ -346,7 +346,7 @@ Everything below is **missing from a build of FEX-2611 or FEX-2611.1**, by area 
 - `63ff922e7`: `int 0x81` for WOW64.
 - `ba800514b`: reserve-only allocations no longer tracked, on both WOW64 and ARM64EC.
 - `71444c94b`: the `NtTerminateProcess` race (section 3.8).
-- `15f30601b`: the FEX-private YMM context flag removed. It relies on Wine's Windows-compatible context flags, so pairing a new FEX with an old Wine is a [lead] to check.
+- `15f30601b`: the FEX-private YMM context flag removed. It relies on Wine's Windows-compatible context flags, so pairing a new FEX with an old Wine is a [lead] to check. It shipped in FEX-2612 (4 Dec 2026); GameNative's Wine still keys YMM state on the removed flag (`dlls/ntdll/unwind.h` of proton-11.0-3-20261203).
 
 **Synchronous faults, core and Linux:**
 - `42412a75d`: fault address set;

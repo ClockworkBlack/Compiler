@@ -156,6 +156,8 @@ class DoctorTest(unittest.TestCase):
         self.assertEqual(rep["qualcomm_driver"], "0800.64")
         self.assertFalse(rep["gpu_sysfs_readable"])
         self.assertEqual(rep["gpu_mhz_files"], {})
+        self.assertEqual((rep["gpu_heat_level"], rep["gpu_user_level"]), (None, None))
+        self.assertIn(("gpu_levels", "info"), levels)
         self.assertIn("app.gamenative", rep["backends"])
         # FPS 07, section 4, reads 2, 4, 5, 6 and 7
         self.assertEqual(rep["game_modes"]["app.gamenative"], "standard performance battery")
@@ -171,6 +173,14 @@ class DoctorTest(unittest.TestCase):
         self.assertFalse(rep2["gpu_sysfs_readable"])
         self.assertEqual(rep2["gpu_mhz_files"]["clock_mhz"], "222")
         self.assertIn(("gpu_sysfs", "ok"), {(c["item"], c["level"]) for c in rep2["checks"]})
+        self.assertEqual((rep2["gpu_heat_level"], rep2["gpu_user_level"]), (0, 0))     # the @@ lines are read apart
+        # as the Fold 7 answered on 3 Dec 2026: gpuclk refused, both cap levels readable; each answer is kept
+        kgsl = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n0\n"
+        rep = doctor.run(FakeAdb([(k, kgsl if k == "kgsl" else v) for k, v in table]))
+        self.assertFalse(rep["gpu_sysfs_readable"])
+        self.assertEqual((rep["gpu_heat_level"], rep["gpu_user_level"]), (0, 0))
+        self.assertIn("OK   gpu_levels: GPU cap levels readable over adb: thermal_pwrlevel 0, max_pwrlevel 0",
+                      doctor.render(rep))
 
 
 class CliTest(unittest.TestCase):

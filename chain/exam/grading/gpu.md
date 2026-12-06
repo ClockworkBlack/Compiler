@@ -1,10 +1,12 @@
 # Grading key: the Adreno 830 GPU and Qualcomm's own driver (`gpu`)
 
-**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the section of the grader's notes and wins over the point it names; points that newer evidence overturned are marked in the last section, "Marked 5 December 2026", which wins too. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
 
 Questions: [questions.md](../questions.md), section 2. What the examiner read: research/adreno-830/README.md and its notes/README.md.
 
 **Score on 3 December 2026:** 3 correct, 1 partly of 4.
+
+**Score on 5 December 2026:** first set 2 correct, 2 partly of 4; fresh set 1 partly of 1
 
 ## Q1 (mechanism)
 
@@ -16,7 +18,7 @@ GTA V will reach the Adreno 830 through DXVK or VKD3D-Proton on GameNative's def
 2. Turnip's driconf defaults match the DXVK and vkd3d engine names and set the autotune to prefer_sysmem, in upstream Mesa and in V30's mesa-tu8 source. Every GTA V pass is therefore drawn directly: tile counts do not apply, only pixel count does [doc]
 3. The tile table describes Turnip only. Qualcomm's own driver chooses tiled or direct rendering mid-frame by itself (FlexRender) [vendor]. The tiles matter for native Vulkan apps on Turnip, such as Dolphin or Banana Native with a Turnip
 4. V30 runs concurrent binning, which upstream turned off for desktop games. Binning rarely runs in direct rendering, so the nocb test is expected to show no difference [inferred]
-5. LRZ gives much less benefit in direct rendering [vendor], so the LRZ test is expected to show no difference. GameNative appends nolrz for every driver name containing 'gen8', so V30 and V38 always run with LRZ off, and the A/B must use T30 or Rutabaga-26.10.10, with and without nolrz typed in [doc]
+5. LRZ gives much less benefit in direct rendering [vendor], so the LRZ test is expected to show no difference. GameNative appends nolrz for every driver name containing 'gen8', so V30 and V38 always run with LRZ off, and the A/B must use T30 or Rutabaga-26.10.10, with and without nolrz typed in [doc] *(Marked 5 Dec: see the last section.)*
 
 **Sources:**
 
@@ -32,6 +34,8 @@ GTA V will reach the Adreno 830 through DXVK or VKD3D-Proton on GameNative's def
 
 The grader's fix went to links 11, 12, 19 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
 ## Q2 (cross-discipline)
 
 In the 1 December 23:30 Ocarina session (thermal status 4 from launch, on the phone's own Qualcomm driver), every Banana Native pace line read 'GPU MHz 160/160' or '222/222'. That covers light frames with 0.4 to 8 ms of GPU work at about 30 fps, and the heavy scene at 285 to 305 ms of GPU work per frame at 160 MHz and 209 to 211 ms at 222 MHz, at 3.0 to 4.6 fps. Report 12 scaled the heavy scene to about 38 to 41 ms at 1,200 MHz. (a) What do the two numbers of 'GPU MHz a/b' measure? Why does a = b say nothing about load here, and what in the same lines does show the frame was GPU-bound? (b) The scaling's own check is that both clock steps give about 39 ms at full clock. What does that check not test, and in which direction could the Adreno 830's memory-vote table move the true full-clock figure? (c) Without root, how would you confirm a GPU heat cap from the adb shell on this phone, given what f7 doctor found on 2 December and the ways Samsung's heat limits reach the GPU?
@@ -41,7 +45,7 @@ In the 1 December 23:30 Ocarina session (thermal status 4 from launch, on the ph
 1. In 'GPU MHz a/b', a is gpuclk (the running clock) and b is max_gpuclk, the more restrictive of the two heat caps (cooling device and PM QoS). b ignores userspace caps and shows the top clock when nothing caps it, so 160 is a heat cap at the bottom of the 15 steps [doc; F7]
 2. a = b is by design: the KGSL 'highest' floor (L240) makes KGSL pick the highest allowed step, and at the bottom step there is no room below the cap anyway. Light frames at 0.4 to 7.9 ms also read 160/160, and whether the floor took effect is not shown (L148, 'added to 0') [lead]
 3. GPU-bound shows in the app's GPU time per frame matching the frame time: 285 to 305 ms at 160 MHz gives 3.0 to 3.5 fps, 209 to 211 ms at 222 MHz gives 4.5 to 4.6 fps [F7]. Scaled by clock, that is about 38 to 41 ms at 1,200 MHz, about 20 fps [inferred]
-4. Both 160 and 222 MHz vote DDR 547 MHz (about 9 GB/s), so the scaling's self-check holds bandwidth fixed. At 1,050 to 1,200 MHz the vote is 4,761 MHz (about 76 GB/s): about 8.7x the bandwidth for 7.5x the clock, so linear scaling may overstate the full-clock time. Above 1,050 MHz only the core clock and voltage rise [doc table; inferred]
+4. Both 160 and 222 MHz vote DDR 547 MHz (about 9 GB/s), so the scaling's self-check holds bandwidth fixed. At 1,050 to 1,200 MHz the vote is 4,761 MHz (about 76 GB/s): about 8.7x the bandwidth for 7.5x the clock, so linear scaling may overstate the full-clock time. Above 1,050 MHz only the core clock and voltage rise [doc table; inferred] *(Marked 5 Dec: see the last section.)*
 5. f7 doctor found gpuclk unreadable over adb on 2 Dec [F7]; the one-minute shell test settles the other KGSL files. A cooling device at state 0 does not mean uncapped, because PM QoS caps (KGSL sysfs, Samsung's gpu_max_clock, skin mitigation) move neither its state nor thermal_time; a Galaxy S25 sat at 222 MHz with every kgsl cooling device at 0 [report]. Read max_gpuclk or max_clock_mhz instead
 
 **Sources:**
@@ -63,6 +67,8 @@ Missed:
 - (a) Whether the KGSL floor actually held the clock is not shown by the 23:30 lines. Line 148 reads 'KGSL_CONTEXT_PWR_CONSTRAINT added to 0', and report 12's own re-check says 'asks' is proven, 'holds' is not [lead]. The answer states as [F7] fact that the floor was 'accepted' and 'pins the clock to the cap whatever the load'.
 
 The grader's fix went to links 5, 11, 18 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
 ## Q3 (next build or test)
 
@@ -91,6 +97,16 @@ Goal: before downloading GTA V Enhanced (about 105 GB), settle which GPU driver 
 
 **Graded 3 Dec:** correct; cause of the misses: none.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 2, the wrapper question: one probe on Graphics Driver Version System settles which wrapper code runs, as the wrapper is always loaded then; an adapter named 'Wrapper(...)' or shader model 5.1 with no wave operations means the public wrapper, and that the passing V30 probe ran without it (Use Adrenotools Turnip off); record that switch and copy it into Enhanced's container. The answer puts the wrapper check on its V30 control run, where the 2 Dec probe already showed neither sign, gives the System run only the stock driver's signature, and says to write the switch down but not to copy it. D12.57 and L12.22 (both cited) and L17.6 hold it.
+- Point 4, V38: its probe brings V38's KGSL zero-timeout fix, which matters for DirectX 12 (378 to 1,422 fps in a demo [other: AYANEO Pocket FIT, Adreno 750]), with concurrent binning forced off; a pass makes it a candidate and a cool-start game A/B against V30 decides (O17.6), a fail keeps V30. The answer's V38 run names only the 64 KiB of shared memory and 'other changes' invisible to the probe. L15.14 (cited), D12.23, D15.21 and C12.3 ('V38's game A/B follows (O17.6)') hold it.
+- Point 5 in part: a driver missing at start falls back to System with only a log line, so TU_DEBUG=noconform,nolrz proves only a 'gen8' driver name, not that Turnip loaded; the lanes, the heap and the budget identify the driver. The answer lists TU_DEBUG first among the marks that tell the drivers apart and never names the fallback. D16.20 and D16.21 hold it, with L16.5; L15.4, which the answer cites for the driver's signature, names neither, and a find for 'probe driver fallback System' ranks L16.5 first. (line exists but was not found)
+
+The grader's fixes are staged as EL5 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## Q4 (trap)
 
 The owner reads that FauxVkDB lists the One UI 9 driver of the Galaxy Z Fold 7 (512.800.64) with 171 Vulkan extensions against 165 for the One UI 8.5 build, rates it 38 % faster and shows more checks passed. The Vulkan research of 2 December also lists present timing, present ID 2 and present wait 2 among that driver's extensions. The phone runs 512.800.39 on One UI 8.0. What would updating to One UI 9 actually change for the Adreno 830 and for the owner's apps, and is the GPU a reason to update now?
@@ -118,8 +134,69 @@ The owner reads that FauxVkDB lists the One UI 9 driver of the Galaxy Z Fold 7 (
 
 **Graded 3 Dec:** correct; cause of the misses: none.
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 3 in part: FauxVkDB's 'more checks passed' comes from a newer FauxVkTest app, not the driver: the Android 16 reports were made with FauxVkTest 1.14 and 1.8 (66 checks each), the Android 17 ones with 1.33 (101) and 1.30 (96, another owner's Fold 7), and 24 of the 25 differing checks go from 'untested' to 'pass'. The answer leaves it open in 'unsure' and guesses that more extensions bring more checks. No chain or staged line holds it; D11.31, which the answer cites for the 38 %, stops at the clock.
+
+The grader's fixes are staged as ED5 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+## Q5 (mechanism)
+
+In run E (4 December, Banana Native F7 build 4 on the phone's own Qualcomm driver 512.800.39, the cooler on), Ocarina's view from Link's porch over Kokiri village ran about 11 to 12 fps at a 20 fps cap while every clock was at its top (GPU 1,200 MHz, CPU caps 3,532 / 4,473 MHz, thermal status 0 to 1), with about 3,100 draws and 48.5 ms of GPU work a frame. Explain, down to the components, what sets this frame time: which thread and which kind of driver call take the time, why the GPU's time and the CPU's time add up instead of overlapping, and which game setting creates most of the expensive calls. Then predict what turning Keep cave walls off would do in the village (render passes, encoder time, fps), with the evidence from this phone and from the same chip elsewhere, and say why the cooler, a higher clock or Keep GPU clock up cannot fix this view.
+
+**Must have:**
+
+1. **Not heat, not clocks: the recording sets the frame.** [F7] The village pace line reads 11.2 fps at "interval 3 100 %", GPU busy p50/p90 48.5/49.1 ms, recording start to GPU end p50/p90 95.7/115.6 ms, replay recording 88.8 ms a frame (its CPU 43.4 ms), 3,086 draws, GPU clock floor 100 %, thermal 1, headroom 0.78, CPU 3,532/3,532 and 4,473/4,473 MHz, GPU 1,200/1,200 MHz. The game's own timing reads frame time p50 80.50 ms against GPU p50 48.51 ms. GPU time alone (48.5 ms) would fit a 20 fps frame (50 ms); the frame takes 80 to 89 ms.
+2. **The cost is per render pass, on the encoder thread, inside Qualcomm's driver.** [F7] The encoder thread was on a core 61.5 ms a frame, more than the 50 ms a 20 fps frame allows, and waited for a core only 2.9 ms (the replay thread: 43.5 ms on a core, 1.4 ms waiting), so this is not CPU contention. Its calls a frame: render-pass begin, end and clear calls 33.81 ms for 1,820 calls (about 18.6 µs a call), part submits 14.86 ms (46), push descriptors 5.30 ms (3,019), draws 2.99 ms (3,072, about 1 µs each). All queue submits cost the driver only 0.6 ms a frame. The log's "passes" count is begin, end and clear calls; the replay line reads 908 render passes a frame. So the time follows render passes, not draws or pixels.
+3. **CPU and GPU take turns instead of overlapping.** [F7] Long frame 36,840: whole frame 136.3 ms, GPU busy 48.9 ms in a span of 84.5 ms, 35.6 ms of it waiting for the recording, while the CPU side waited 34.1 ms on GPU fences and the replay waited 55.0 ms for the encoder. Long frame 36,871: 73.7 ms, GPU 65.3 ms, GPU-fence waits 61.3 ms. [inferred] The guest waits on a GPU fence every frame, so recording and GPU work are largely serialised: frame time is about GPU time plus 32 ms of encoder time that does not overlap it (80.5 ≈ 48.5 + 32). That is why 48.5 ms of GPU work does not give 20 fps.
+4. **Most of the passes come from Keep cave walls.** [F7] The occlusion split (Keep cave walls (Qualcomm), `DM_VK_OQ_SPLIT_PASS`, on by default on this driver through F7 patch 0002's recommend row) closed 790.4 passes a frame of the 908 (about 87 %), at 2,473.4 occlusion reports a frame.
+5. **Prediction for Keep cave walls off.** [report] The build-3 estimate: about 75–90 % fewer passes (about 150–250 render passes a frame in the village), about 36–42 ms less encoder CPU and an estimated 10–35 % less GPU work. [inferred] About 25–30 ms of the 33.8 ms pass time goes, and with the serialisation most of the 32 ms of exposed CPU time goes with it: about 18–20 fps in the village before any GPU saving, not a sure 20, as 48.5 ms of GPU work is close to the 50 ms budget. [8E: AYN Odin 3, Qualcomm driver 0x80320048, Performance preset, standing still] Kokiri village ran 20.0 fps with no split (140 passes) against 17.8 at every 4th report; Hyrule Field 20.1 against 18.2. So the village stays at the edge of 20 fps even with the split off. The price is occlusion drop-outs (rocks, walls, fences blinking): the flicker A/B's rule decides the default, and fence counts alone never delete the patch.
+6. **Why the cooler, a higher clock or Keep GPU clock up cannot fix it.** [F7] In these lines every clock was already at its top, the GPU clock floor at 100 %, and the threads barely waited for a core: a cooler only keeps clocks where they already were, there is no higher clock, and Keep GPU clock up only adds heat (the project keeps it off). [F7] The GPU part behaves as fixed cycles: run A's 76.0 ms at a 734 MHz cap scales to about 46.5 ms at 1,200 MHz, and run E measured 48.5 ms. [inferred] The levers are fewer passes (Keep cave walls off) and less work a frame (Draw distance, shadows). Staged run C changes only the second, so it needs a Keep-cave-walls-off arm.
+
+**Sources:**
+
+- 1: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log` line 12958 (`[vk] pace up to frame 36851`) and line 12969 (`[nvn] timing up to frame 36900`); `chain-inbox/2026-12-04-grading/README.md` GRD4 (line 14).
+- 2: the same log, line 12959 (`pace cost up to frame 36851`: encoder calls, queue submits, cores) and line 12976 (`replay up to frame 36900: per frame 3082 draws, 908 render passes`); `research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md` lines 54 and 162 (passes = begin, end and clear calls, `vka_enc.c:573`); `audit/2026-12-04-grading/01-gpu-stack.md` line 61.
+- 3: the same log, lines 12957 and 12966 (`[longframe]` frames 36840 and 36871) and 12969; `audit/2026-12-04-grading/01-gpu-stack.md` line 72.
+- 4: the same log, line 12956 (`occlusion flips up to frame 36848`) and line 12976; `banana/research/2026-12-02-build3/README.md` line 681 (patch 0002 is the recommend row `driver.id=8,driver.version>=0x80320000 option.DM_VK_OQ_SPLIT_PASS=on`).
+- 5: `banana/research/2026-12-02-build3/README.md` lines 686–697 (expected result and check lines of step 14), 616 (Odin 3: village 20.0 → 17.8, field 20.1 → 18.2) and 685 (fence counts); `research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md` lines 9, 56 and 160; `audit/2026-12-04-grading/01-gpu-stack.md` line 146 (18–20 fps forecast).
+- 6: run E log lines 12958 and 12959; `chain-inbox/2026-12-04-fold7-runs/data.md` RD22 (line 47) and RD32 (line 62); `chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md` RL5 (line 13); `chain-inbox/2026-12-04-fold7-runs/open.md` RO1 (line 7); `chain-inbox/2026-12-04-grading/README.md` GRL4 (line 31); `research/STATE.md`, Decisions, Ocarina ("Keep GPU clock up off (it adds heat)").
+
+The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 2, the measured cost: the replay's 88.8 ms recording is its own CPU (43.4 ms) plus 44.0 ms waiting for the command encoder, a second thread, to drain; the encoder was on a core 61.5 ms a frame and waited for a core only 2.9 ms (the replay 43.5 and 1.4), so it is CPU work, not contention; its render-pass begin, end and clear calls took 33.81 ms for 1,820 calls (about 18.6 us each, for 908 render passes), part submits 14.86 ms (46), push descriptors 5.30 ms (3,019), draws 2.99 ms (3,072). The answer puts about 45 ms into about 1,800 pass calls at about 25 us each and says the chain does not settle whether the time is CPU work or waiting.
+- Point 3, as the sources hold it (see reference_errors): recording and GPU overlap and the frame follows the longer of the two, here the recording; the recording runs on two threads, the replay waiting for the encoder (55.0 ms in long frame 36840, whose 136.3 ms matches its 137.7 ms recording while the GPU waited 35.6 ms of an 84.5 ms span for it). The answer gets the overlap right, but says the replay and the driver's pass calls run one after the other on one thread, and gives no long-frame data.
+- Point 4, the measured share: the split closed 790.4 of the replay's 908 render passes a frame (about 87 %) at 2,473.4 occlusion reports a frame. The answer has only staged GRL4's 'most of the ~1,800 calls'.
+- Point 5 in part, the Odin 3 pair: like for like at every 4th report, Hyrule Field ran 18.2 fps against 20.1 with no split (the village 17.8 against 20.0). The answer pairs the field's 16.2 at every 3rd, from a separate sweep on a warm phone, with 20.1, which the source says is not a like-for-like pair; D6.8, which it cites, lists the 16.2 and lacks the 18.2.
+
+The grader's fixes are staged as ED6, ED7, ED8, ED9 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Q3, minor, outside the must-have points; the grade is unaffected. In the optional Banners-AIO item, the reference says 'Turnip Adreno (TM) 830' in the adapter name confirms that a build 'dated 24 Nov or later' loaded. Turnip has used that name only since 30 Nov (research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 7; chain D12.18), so a build of 24-29 Nov would read a plain 'Adreno (TM) 830'. The same slip is in research/turnip-adreno830/06-test-plan.md, section 1. The answer gave the date correctly.
 - Q3, minor: the V38 expectation 'most likely still lanes 64-128 ... [inferred]' now has a stronger label. The 3 Dec correction in research/adreno-830/README.md, section 9.3, test 13 (from chain O12.4) reads V38's recipe as running 128-wide waves [doc]. The expectation is the same; section 3.2 of the same report still says [inferred].
+- Graded 5 Dec: Q2, point 2 (out of date): 'whether the floor took effect is not shown (L148, "added to 0") [lead]'. The 4 Dec logs carry the same line 148 ('0 kernel contexts created, KGSL_CONTEXT_PWR_CONSTRAINT added to 0 (DM_VK_KGSL_FILTER)') beside line 147's queue-context route, and show the floor holding: run A's light frames at floor 0 % read 342/1200 and 160/1200 MHz (research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log lines 506, 540), and at floor 100 % 1100/1100 on 3.3 ms of GPU (line 3656; line 3672: every frame at 100 %); run E 1200/1200 on 1.1 ms (research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log line 1220). Line 148 reports a second, unused route, not a failed floor. Chain D5.13 ('that it held the clock is unshown') and D5.50 ('[inferred]') are stale on this. The answer treats the floor as holding; not marked down. Staged as ED72 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), read again at the logs on 5 Dec.
+- Graded 5 Dec: Q2, point 3 (out of date for dense views): 'scaled by clock, that is about 38 to 41 ms at 1,200 MHz, about 20 fps [inferred]'. At 1,200 MHz the dense village view measured 48.5 ms of GPU but ran 11.2 fps, as the recording (88.8 ms a frame) sets the frame (research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log line 12958; staged GRD4, which fails C11.6). The GPU-time scaling stands; the frame rate drawn from it does not. The answer names this (staged GRD4).
+- Graded 5 Dec: Q4, point 4 (detail out of date): the prewarm list held 3,469 keys on 1 Dec; on 3 Dec it held 3,476 keys plus 195 long compiles (research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log lines 358-359). The answer gives no count; not marked down.
+- Graded 5 Dec: Q5, point 3 (contradicted by the log): 'CPU and GPU take turns instead of overlapping ... frame time is about GPU time plus 32 ms of encoder time (80.5 = 48.5 + 32)', from audit/2026-12-04-grading/01-gpu-stack.md line 72. The frame follows the longer of the recording and the GPU, not their sum: up to frame 36,900 frame time p50 80.50 ms against a recording of 81.22 ms a frame and GPU 48.51 (research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log lines 12969, 12976), the replay worker busy 81.9 ms a frame, never idle, the game never waiting for it (line 12985); in the same view earlier, frame p50 54.97 and 56.89 ms against recordings of 55.09 and 59.02 and GPU 52.55 and 51.87 (lines 10773/10780, 10863/10870), where a sum would be over 100 ms; in run A frame p50 76.90-84.23 against recordings of 78.26-82.62 and GPU 74.72-81.47 (research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log lines 14435-14723). Long frame 36840's 136.3 ms equals its recording (137.7 ms), the GPU's 48.9 ms inside an 84.5 ms span (line 12957). 80.5 = 48.5 + 32 is a coincidence; the point's long-frame figures stand. Graded against the overlap, which the answer has.
+- Graded 5 Dec: Q5, points 2 and 6 (incomplete): the per-call cost the key gives as the driver's (about 18.6 us) is not fixed in this view. Lines 10746-10816 of the run E log (frames 30,103-30,463; status 2; CPU caps 2,745 / 2,841 MHz; 3,078-3,090 draws, 908 render passes, 20,434 encoder calls) read 17.6-18.2 fps with 21.9-22.6 ms for 1,820-1,825 pass calls (about 12 us), the encoder 40.6-42.2 ms on a core and recordings of 54.8-56.8 ms; in lines 10931-11796 the same calls took 30.6-36.7 ms (about 17-20 us) and the view ran 11.4-13.3 fps under higher caps (2,918 / 3,283 up to 3,532 / 4,473), and a denser view at line 1354 (3,724 draws) read about 17 us with both clusters at their top clocks. So point 6's 'no higher clock helps' stands (the faster window had the lower caps), but what raised the cost per call is not identified. Not marked down.
+
+## Marked 5 December 2026: what newer evidence overturns
+
+Read this before grading. Each mark wins over the point it names, as the notes above do. The evidence: the Fold 7 runs of 3 and 4 December (`research/12-fold7-heat-fix/logs/`, staged in [chain-inbox/2026-12-04-fold7-runs/](../../../chain-inbox/2026-12-04-fold7-runs/)), the grading of 4 December ([audit/2026-12-04-grading/](../../../audit/2026-12-04-grading/README.md), staged in [chain-inbox/2026-12-04-grading/](../../../chain-inbox/2026-12-04-grading/README.md)) and `python3 kit/f7.py chain verify`, which recomputes their figures from the logs, the probe and the patches. Staged lines are not in the chain's links yet: grade an answer against them all the same, and give a miss that only a staged line would have closed the cause "staged in chain-inbox, not folded".
+
+- **Q1, point 5.** The LRZ A/B's arm is a Banners-AIO dated 24 Nov or later (or R3), not T30 or Rutabaga. GameNative adds nolrz only to driver names with "gen8"; T30 and Rutabaga most likely keep LRZ on but, by date, lack Mesa's 4 Nov A8XX LRZ fix, as V30 and V38 do, so only AIO or R3 can test LRZ, with nolrz typed by hand on one side. Sources: chain L12.10; research/STATE.md, open item 3; audit/2026-12-04-grading/01-gpu-stack.md, item 4 of its section on the exam.
+- **Q2, points 3 and 4 (found after the second sitting, 5 Dec).** The log holds no check that GPU time follows the clock, so point 4's 'self-check' is none. Its 11 heavy windows read 210–305 ms where the line says 160 MHz and 209–346 ms where it says 222, sorting by view (about 2,400 draws against 2,700–3,100), not by clock; point 3's 285–305 and 209–211 ms are 7 of them. Scaled to 1,200 MHz the 11 give 28–64 ms (16–36 fps), or 38–47 ms if the clock reading lags one window: '38 to 41 ms, about 20 fps' is a lead. Point 4's bandwidth argument stands as one reason the scaling may err. Sources: research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md, error-bars-25 and -26; research/13-measurement-gaps/MERGE.md, section 3, item 1; the 23:30 log (research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), lines 1297–1590; staged EL34.
+- **Q2, point 4.** Where clock scaling has been measured, linear scaling understated the full-clock time. Run A's porch view at a 734 MHz cap took 76.0 ms of GPU a frame, which scales to 46.5 ms at 1,200 MHz; run E measured 48.5 ms at 1,200 MHz in the same view at status 0 [F7], about 4 % more, as a part that does not follow the clock predicts [inferred]. The span from 160 or 222 MHz, with its slower memory vote, is still unmeasured, so the direction there is open. An answer that gives "may overstate" from the memory votes alone misses the measured direction; one that names both effects, or the 4 Dec measurement, meets the point. Sources: staged RD22, RD32 and RL5; audit/2026-12-04-grading/01-gpu-stack.md, item 5 of its section on the exam; `chain verify` V2.
+
+## Marked 5 December 2026 on the second line of work (merged 6 Dec)
+
+These notes were written on the other line of work before the merge and cite its links 45 (numbered 20 then), 21 and 22; where they and the marks above say the same, both stand.
+
 - Q2 (out of date since 5 Dec). Must-have 5: only `gpuclk` is refused over adb. `clock_mhz`, `max_clock_mhz`, `gpu_busy_percentage`, `temp`, `thermal_pwrlevel` and `gpu_clock_stats` all read, and the GPU revision is `Adreno830v2` (chain D45.11, C45.3).

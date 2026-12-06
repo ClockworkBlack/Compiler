@@ -1,8 +1,8 @@
 # Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
-> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands. *Corrected 4 Dec 2026:* where to send them (below).
 
-Two issues ready to file at <https://github.com/utkarshdalal/GameNative/issues>. **Neither has been filed.** Before filing, check that the version and device line is still true, and attach your own log with the sign-in codes removed (the `authCode` and `loginGuid` values in the `Rockstar sign-in:` lines).
+Two reports ready to send to GameNative. **Neither has been sent.** *Corrected 4 Dec 2026 (GameNative's README at `4e1ccf5`, "Support"):* GameNative closes GitHub issues automatically and asks for reports on its [Discord server](https://discord.gg/2hKv4VfZfE), so send them there, not to the GitHub issue page this file first named. Its [GameNative/gamenative-compat](https://github.com/GameNative/gamenative-compat) issues are written each night from usage data, not by hand. For a code change, its README asks to message them for the **#development** channel. Issue A also has a one-line fix to offer: `Launcher.exe` is missing from `FEXCoreManager.java`'s list of programs with their own FEX settings (read at `4e1ccf5`; GameNative puts its stand-in in `Launcher.exe`'s place, so only the real launcher, started through `STEAMHOST_LAUNCH_PARAMS`, misses them). Before sending, check that the version and device line is still true, and attach your own log with the sign-in codes removed (the `authCode` and `loginGuid` values in the `Rockstar sign-in:` lines).
 
 What changed since earlier drafts:
 - The first draft blamed an unredeemed Steam CD key. That is wrong for this account: Steam has no key for it.

@@ -1,0 +1,153 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/rejected.schema.json",
+ "title": "Staged lines that did not pass (chain-inbox/rejected-data/lines.json)",
+ "description": "One entry per staged line the judge failed or could not settle, or the inbox audit found a problem in; and lines that left the inbox without a pass (gone_since set).",
+ "type": "object",
+ "properties": {
+  "version": {
+   "const": 1
+  },
+  "written_by": {
+   "type": "string"
+  },
+  "schema": {
+   "type": "string"
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "failed",
+       "unsure"
+      ]
+     },
+     "folder": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string"
+     },
+     "data": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "digest": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "audit": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "answers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "question": {
+         "enum": [
+          "label",
+          "one_fact",
+          "faithful",
+          "chain"
+         ]
+        },
+        "verdict": {
+         "enum": [
+          "fail",
+          "cannot tell"
+         ]
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "question",
+        "verdict",
+        "reason"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "judged": {
+      "type": "object",
+      "properties": {
+       "run": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       },
+       "model": {
+        "type": "string"
+       },
+       "prompt_version": {
+        "type": "string"
+       },
+       "procedure": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "run",
+       "at",
+       "model",
+       "prompt_version",
+       "procedure"
+      ],
+      "additionalProperties": false
+     },
+     "first_seen": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "gone_since": {
+      "type": "string",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "folder",
+     "where",
+     "data",
+     "label",
+     "source",
+     "digest",
+     "status",
+     "audit",
+     "answers",
+     "judged",
+     "first_seen",
+     "gone_since"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "version",
+  "written_by",
+  "schema",
+  "lines"
+ ],
+ "additionalProperties": false
+}

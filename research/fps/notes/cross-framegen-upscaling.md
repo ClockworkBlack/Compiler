@@ -26,7 +26,7 @@ Researcher notes, cross-cutting track. Written 2 December 2026. Every claim belo
 
 ## Claims
 
-Grades: `measured-fold7`, `measured-same-soc`, `measured-other-device`, `read-in-source-or-docs`, `vendor-statement`, `community-report`, `inferred`, `unverified-lead`. No claim reached `measured-fold7`: no measurement on a Galaxy Z Fold 7 was found for anything in this track.
+Grades: `measured-fold7`, `measured-fold7-other`, `measured-same-soc`, `measured-other-device`, `read-in-source-or-docs`, `vendor-statement`, `community-report`, `inferred`, `unverified-lead`. No claim reached `measured-fold7`: no measurement on a Galaxy Z Fold 7 was found for anything in this track.
 
 | id | Statement | Value | Grade | Source | Source date | Device and conditions |
 |---|---|---|---|---|---|---|

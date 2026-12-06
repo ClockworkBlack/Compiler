@@ -69,7 +69,7 @@ Nothing is from memory.
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades: measured-fold7 (the owner's phone), measured-fold7-other (another Fold 7, named), measured-same-soc (not a Fold 7), measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 Short source names are expanded in "Sources" at the end. "ATN" is averagetechnerds.com. "Odin 3 Portal" is the AYN Odin 3 Portal Max tested by ATN: Dragonwing Q8, Adreno 830, 16 GB, fan, stock firmware. The Dragonwing Q8 is "essentially Qualcomm's Snapdragon 8 Elite without its cellular modem" (gardinerbryant).
 
 | id | statement | value | grade | source | source date | device and conditions |
@@ -117,7 +117,7 @@ Short source names are expanded in "Sources" at the end. "ATN" is averagetechner
 | emu-eco-41 | "The brand-new Adreno 8xx Turnip has a rare post-unlock race that serializing GPU submission (flushall,syncdraw) tames." The project sets these flags automatically on Adreno 8xx. | — | community-report | Azkali phosh-termux-gpu | undated | Linux desktop on Android; Adreno 8xx |
 | emu-eco-42 | Release notes of an older Gen8 build, as reposted: "A830 – works (sysmem-only, GMEM hangs)"; "TU_DEBUG=sysmem,nolrz"; "Use TU_DEBUG=deck_emu if a game won't start"; "Use TU_DEBUG=nolrz if unstable". | — | unverified-lead | Telegram repost (not linked, see Sources) | undated | build a8xx-gen8-V20.2 |
 | emu-eco-43 | Odin 3 Portal benchmarks:<br>• Wild Life Extreme 6,658 points (39.87 fps); Steel Nomad Light 2,485 points (18.41 fps);<br>• Wild Life Extreme stress stability 94.1 % (6,625 best, 6,232 lowest, 23–26 °C);<br>• Geekbench 2,310 single-core, 8,137 multi-core; AnTuTu v12 3,397,636. | 94.1 % stability | measured-same-soc | ATN benchmarks; ATN setup | 2026-11-26 (modified 2026-12-02) | fan, stock firmware |
-| emu-eco-44 | Published Fold 7 stress runs: lowest loop 45.4–66.9 % of the best (median 52 %); 22 % "when the ambient temperatures were higher"; Sogi Wild Life Extreme 5,417 best, 2,548 lowest (47 %). | 52 % median | measured-fold7 | repository: device-fold7-thermal-envelope.md | 2026-12 | reviewers' Fold 7 units, not the owner's phone |
+| emu-eco-44 | Published Fold 7 stress runs: lowest loop 45.4–66.9 % of the best (median 52 %); 22 % "when the ambient temperatures were higher"; Sogi Wild Life Extreme 5,417 best, 2,548 lowest (47 %). | 52 % median | measured-fold7-other | repository: device-fold7-thermal-envelope.md | 2026-12 | reviewers' Fold 7 units, not the owner's phone |
 | emu-eco-45 | Sustained GPU work: the Odin 3 Portal's lowest stress loop (6,232 points) is 2.4 times the Fold 7's (2,548 points), though the best loops differ by only 1.23 times (6,658 against 5,417). A frame rate a fan-cooled Odin 3 holds in a GPU-bound game can fall to about half on a hot Fold 7. | ×2.4 sustained | inferred | emu-eco-43, 44 | 2026-12-03 | GPU-bound only; CPU-bound emulation is not covered by this benchmark |
 | emu-eco-46 | Dolphin's `Externals/libadrenotools` submodule is `8fae8ce` (2024-09-10, "Update linkernsbypass"), libadrenotools master HEAD. PR 27 ("hook_impl: Check linkernsbypass_load_status() before using it", head 2b227dd, 2026-11-09), the Android 17 fix, is not merged. | not merged | read-in-source-or-docs | Dolphin git; libadrenotools PR 27 | 2026-12-03 | — |
 | emu-eco-47 | PPSSPP has no Adreno 8xx-specific path:<br>• Qualcomm sets `isTilingGPU = true`; Turnip is detected by "turnip" in the device name;<br>• `SUBPASS_FEEDBACK_BROKEN` is applied to all Adreno ("artifacts on triangle boundaries on Adreno");<br>• the other flags target Adreno 5xx and 6xx;<br>• Qualcomm on Android gets PerfClass SLOW ("The roughest heuristic ever"). | — | read-in-source-or-docs | PPSSPP thin3d_vulkan.cpp; VulkanContext.cpp | 2026-12-02 | — |
@@ -311,7 +311,7 @@ Dolphin 2609b is the first release that works around Qualcomm's colour miscompil
   - A third-party DXVK page admits "We did not test any phone" — [dxvk.dev](https://dxvk.dev/android/).
 
 ### Inferences
-- **The 12_0 snippet is outdated for the Fold 7.** The Fold 7's own DirectX 12 probe (STATE.md, 2 Dec) found feature level 12_0 real and tiled resources working, which a sparse-memory gap would have stopped.
+- **The 12_0 snippet is outdated for the Fold 7.** The Fold 7's own DirectX 12 probe (STATE.md, 2 Dec) found feature level 12_0 real and tiled resources created, which a sparse-memory gap would have stopped (*corrected 5 Dec 2026, chain-inbox GRD7, GRL5: it said "working"; the probe maps no tile*).
 - **A ray-tracing probe.** If GTA V Enhanced checks for DXR on a Turnip driver that claims 12_2, it can hit Hitman's crash. `nodxr` with 12_1 is the first fix to try. Whether GameNative's VKD3D defaults claim 12_2 was not checked.
 - **`DEVICE_LOST` on Turnip.** A `DEVICE_LOST` in GTA V on Turnip is likely the same family of Adreno 8xx Turnip races. The cheapest test is `TU_DEBUG=flushall`. Measure the cost against the repository's 30 fps cap, because syncdraw alone halved one game.
 

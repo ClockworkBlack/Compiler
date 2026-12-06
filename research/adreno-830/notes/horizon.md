@@ -57,7 +57,7 @@ No number here comes from the owner's phone. The driver comparisons use other ph
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades: measured-fold7 (the owner's phone), measured-fold7-other (another Fold 7, named), measured-same-soc (not a Fold 7), measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 Short names for sources are expanded in "Sources" at the end. FVK = FauxVkDB, GN = GameNative, BN = Banana Native, SMX = StevenMXZ/Adreno-Tools-Drivers, lat = libadrenotools. "Repo note" = `research/fps/notes/ocarina-adreno830-driver-mesh.md`.
 
 | id | statement | value | grade | source | source date | device and conditions |

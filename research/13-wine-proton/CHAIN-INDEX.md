@@ -3,9 +3,9 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 5; not cited: 0.
-- Sections: 58; in the chain: 42; not cited yet: 16.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 5 need a label first, 8 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Sections: 58; in the chain: 43; not cited yet: 15.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 12 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
 
@@ -17,7 +17,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| TL;DR | **not cited yet**; staged as YLD5 |
+| TL;DR | D34.16 |
 | Key Findings | D13.15 |
 | Details | (inside it) |
 | · 1. Upstream Wine | **not cited yet**; staged as XLD4 |
@@ -36,14 +36,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 02-open-questions-answered.md
 
 - **Title:** 02 · Every open question, answered
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
 | Answers at a glance | M13.3 |
 | 1. The hybrid_patchable fix for GTA V Enhanced | D15.28, D15.29, M15.7 |
-| 2. What changed in FEX 2611-gn-13 | D13.17, M13.5, D16.7, D17.22 |
+| 2. What changed in FEX 2611-gn-13 | D13.17, D13.262, M13.5, D16.7, D17.22 |
 | 3. /dev/ntsync on the Fold 7's kernel | D10.10, D13.33, M13.6, D17.23, M17.10 |
 | 4. Android 17 / One UI 9 with custom Adreno drivers | D12.5, D12.6, D16.5 |
 | 5. Android's Linux Terminal (AVF) with GPU acceleration | D10.44 |
@@ -85,7 +85,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Report 13: Wine and Proton for the Galaxy Z Fold 7, December 2026
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -95,7 +95,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Corrections to the deep-research report | D16.3, D17.22 |
 | 4. Newest versions on 2 December 2026 | D13.11, D13.14, M13.2 |
 | 5. Files in this folder | **not cited yet** |
-| 6. How this was checked | **not cited yet** |
+| 6. How this was checked | **not cited yet**; staged as research-13-wine-proton-link13-01 |
 
 ### sources.md
 
@@ -106,8 +106,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Read directly from git | D13.9, M13.10 |
-| Release pages, documentation and vendor pages | **not cited yet** |
-| News and user reports | **not cited yet** |
-| Repository sources relied on | **not cited yet** |
-| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | **not cited yet** |
+| Release pages, documentation and vendor pages | **not cited yet**; staged as HD74, NPD3 |
+| News and user reports | **not cited yet**; staged as KCD1, NQD1, NQD2 |
+| Repository sources relied on | **not cited yet**; staged as research-13-wine-proton-link13-01 |
+| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | **not cited yet**; staged as NPD1, NPD2 |
 | Could not be read | D13.22 |

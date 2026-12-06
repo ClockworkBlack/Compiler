@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/zorrobyte/razr-fold-2026-lindroid · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `docs/native-turnip.md` on main
+The latest commit that touched each file on its branch.
+
+- [`docs/native-turnip.md` on main](https://github.com/zorrobyte/razr-fold-2026-lindroid/blob/main/docs/native-turnip.md): 5 Jul 2026 “native-turnip: libhybris-free GPU via Turnip/freedreno on stock KGSL” · quoted in research/09-gemini-fact-check-of-report-08.md

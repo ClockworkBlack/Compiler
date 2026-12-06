@@ -56,8 +56,9 @@ The repository's labels, as in the FPS research:
 
 | Label | Meaning |
 |---|---|
-| **[F7]** | Measured on a Galaxy Z Fold 7: the owner's, unless the text names another unit |
-| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device, which the text names |
+| **[F7]** | Measured on the owner's Galaxy Z Fold 7 |
+| **[F7-other]** | Measured on another Galaxy Z Fold 7, which the text names |
+| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the text names |
 | **[other]** | Measured on different hardware, which the text names |
 | **[doc]** | Read in source code, merge requests, release notes or official documentation |
 | **[vendor]** | A vendor's statement about its own product |

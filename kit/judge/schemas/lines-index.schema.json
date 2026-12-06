@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/lines-index.schema.json",
+ "title": "Index of the staged-line files (chain-inbox/judge/lines/index.json)",
+ "description": "One entry per folder: its file, how many lines and how many of each status.",
+ "type": "object",
+ "properties": {
+  "version": {
+   "const": 1
+  },
+  "written_by": {
+   "type": "string"
+  },
+  "schema": {
+   "type": "string"
+  },
+  "line_schema": {
+   "type": "string"
+  },
+  "folders": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "folder": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "lines": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     }
+    },
+    "required": [
+     "folder",
+     "file",
+     "lines",
+     "status"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "version",
+  "written_by",
+  "schema",
+  "line_schema",
+  "folders"
+ ],
+ "additionalProperties": false
+}

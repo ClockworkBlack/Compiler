@@ -254,7 +254,7 @@ In Microsoft's ARM64EC model, native ARM64EC code and emulated x64 code share on
 ### 4.5 Android-side tuning without root
 
 - **Core affinity:** the most important measured lever on the 8 Gen 2 test device (Corrected (3 Dec 2026): those runs kept TSO off by mistake; like for like a pin gained 3%, inside the noise, and its use is to stop runs that land on the little cores), where the game was pinned to the big cores and the launchers and Social Club were parked on the small cores (Social Club's web renderer alone used **59% of a fast core** during a benchmark). *Corrected:* the 8 Elite has 2 prime + 6 performance cores and no small cores, so there are no slow cores to park the launchers on, and `f8` is the wrong mask. Use the masks and in-container pinning methods in [report 03](03-running-recompiled-ports-and-open-questions.md), B10, and treat the size of the gain on the Fold 7 as unverified.
-- **GPU floor:** GameNative's Power Control (GPU power level 8/8) gave **+22% overall** on the Thor.
+- **GPU floor:** GameNative's Power Control (GPU power level 8/8) gave **+22% overall** on the Thor. *Corrected 5 Dec 2026:* that run kept TSO off by mistake (the test's own correction, chain D1.9); with TSO on, the top clock, a pin and parking together gave 40.4 fps overall against 38.6 (about +5 %, one run).
 - **ADPF / Game Mode / thermal headroom API:** none of the sources show any launcher using Android's performance-hint sessions or `getThermalHeadroom()`. This is a clear build opportunity (Section 7).
 
 ### 4.6 Game-side CPU load
@@ -266,7 +266,7 @@ GTA V's measured CPU-relevant points under translation: VSync Off (removes the 3
 | Improvement | Plausible gain on Fold 7 | Evidence |
 |---|---|---|
 | VSync Half → Off | Up to ~2× (30 → 50–60) where the CPU allows | Measured on 8 Gen 2 |
-| GPU clock floor | ~+20% | Measured (+22%) |
+| GPU clock floor | ~+20% (Corrected (5 Dec 2026): measured with TSO off by mistake; with TSO on, the clock, a pin and parking together gave about +5% overall, one run) | Measured (+22%) |
 | Core pinning + keeping launchers off the game's cores | ~+15% on 8 Gen 2 (Corrected (3 Dec 2026): measured with TSO off by mistake; like for like a pin gained 3%, inside the noise), plus removes "half-speed" sessions. Unverified on the 8 Elite, which has no small cores (*corrected per report 03, B10*) | Measured on 8 Gen 2 |
 | TSO off | ~+2–9%, with crash risk | Measured |
 | Lazy AFP (ARM64EC) | ~6% CPU | Measured on 8 Elite (FFXIV), out-of-tree |

@@ -1,0 +1,48 @@
+check	fitted_on	tested_on	n_windows	median_error_ms	mean_abs_error_ms	mean_abs_error_pct
+form: max(R, E, G)	measured stage times	all play windows	716	-6.66	9.75	14.3
+form: max(R, E, G)	measured stage times	A_house	126	-9.05	8.91	19.3
+form: max(R, E, G)	measured stage times	A_other	51	-7.03	10.45	16.5
+form: max(R, E, G)	measured stage times	A_porch	180	-4.64	4.51	5.4
+form: max(R, E, G)	measured stage times	E_house	162	-1.39	2.31	6.0
+form: max(R, E, G)	measured stage times	E_other	6	-9.77	14.11	23.0
+form: max(R, E, G)	measured stage times	E_porch_seated	74	-22.82	22.92	27.4
+form: max(R, E, G)	measured stage times	E_porch_slipped	117	-22.83	20.18	24.5
+form: R + E + G	measured stage times	all play windows	716	67.48	62.2	98.4
+form: R + E + G	measured stage times	A_house	126	45.72	45.07	98.6
+form: R + E + G	measured stage times	A_other	51	46.92	51.0	88.5
+form: R + E + G	measured stage times	A_porch	180	93.91	95.66	116.1
+form: R + E + G	measured stage times	E_house	162	34.9	34.7	97.7
+form: R + E + G	measured stage times	E_other	6	40.08	43.37	83.4
+form: R + E + G	measured stage times	E_porch_seated	74	68.66	68.49	81.9
+form: R + E + G	measured stage times	E_porch_slipped	117	68.61	69.09	87.4
+form: max(R + E, G)	measured stage times	all play windows	716	13.08	14.11	22.5
+form: max(R + E, G)	measured stage times	A_house	126	9.76	9.25	20.2
+form: max(R + E, G)	measured stage times	A_other	51	9.47	10.29	18.8
+form: max(R + E, G)	measured stage times	A_porch	180	18.13	17.8	21.5
+form: max(R + E, G)	measured stage times	E_house	162	8.92	9.07	25.2
+form: max(R + E, G)	measured stage times	E_other	6	8.14	8.59	17.7
+form: max(R + E, G)	measured stage times	E_porch_seated	74	20.04	19.82	23.7
+form: max(R + E, G)	measured stage times	E_porch_slipped	117	19.85	18.95	23.6
+form: max(R + E - V, G + c_g)	measured stage times	all play windows	716	0.0	1.18	2.0
+form: max(R + E - V, G + c_g)	measured stage times	A_house	126	-0.76	1.23	2.7
+form: max(R + E - V, G + c_g)	measured stage times	A_other	51	-0.11	2.89	5.0
+form: max(R + E - V, G + c_g)	measured stage times	A_porch	180	0.29	1.33	1.6
+form: max(R + E - V, G + c_g)	measured stage times	E_house	162	0.0	0.63	1.7
+form: max(R + E - V, G + c_g)	measured stage times	E_other	6	-3.77	6.13	10.3
+form: max(R + E - V, G + c_g)	measured stage times	E_porch_seated	74	0.32	0.68	0.8
+form: max(R + E - V, G + c_g)	measured stage times	E_porch_slipped	117	0.28	1.0	1.3
+identity: recording = replay on a core + encoder drain + wait for the GPU	none	all play windows	716	0.6	0.68	1.2
+identity: period = recording	none	all play windows	716	-0.15	0.35	0.8
+end to end, in sample	runs A and E	all play windows	716	-0.04	3.16	5.2
+end to end, in sample	runs A and E	A_house	126	-2.05	3.1	6.8
+end to end, in sample	runs A and E	A_other	51	-2.64	7.24	11.0
+end to end, in sample	runs A and E	A_porch	180	0.4	2.51	3.0
+end to end, in sample	runs A and E	E_house	162	0.0	1.02	2.7
+end to end, in sample	runs A and E	E_other	6	2.84	4.81	10.0
+end to end, in sample	runs A and E	E_porch_seated	74	0.14	2.15	2.7
+end to end, in sample	runs A and E	E_porch_slipped	117	0.17	5.96	8.9
+end to end, out of sample: the walks between the views	house and porch windows	A_other + E_other	57	-2.0	7.15	11.2
+end to end, out of sample: walks with 1,150-2,900 draws	house and porch windows	A_other + E_other, 1,150-2,900 draws	23	-3.64	7.67	13.6
+GPU time, out of sample (alpha 1.00)	run-e	run-a	357	3.37	5.95	12.4
+GPU time, out of sample (alpha 0.87)	run-a	run-e	359	-1.5	1.18	2.6
+GPU time, out of sample: 1-2 Dec hot starts at 160-443 MHz (older builds, other views)	runs A and E	d1-2330 + d2-1624	10	-4.74	23.51	99.3

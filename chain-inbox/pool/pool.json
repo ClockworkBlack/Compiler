@@ -1,0 +1,401 @@
+{
+ "written_by": "python3 kit/f7.py chain prep",
+ "lines": [
+  {
+   "id": "PD1",
+   "event": "archived:android-adpf-unreal-plugin",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "android/adpf-unreal-plugin was archived (read-only): no more releases or fixes will come from it. https://github.com/android/adpf-unreal-plugin",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/android/adpf-unreal-plugin"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD2",
+   "event": "archived:aosp-mirror-platform_build",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "aosp-mirror/platform_build was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_build",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aosp-mirror/platform_build"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD3",
+   "event": "archived:aosp-mirror-platform_frameworks_base",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "aosp-mirror/platform_frameworks_base was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_frameworks_base",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aosp-mirror/platform_frameworks_base"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD4",
+   "event": "archived:aosp-mirror-platform_packages_apps_settings",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "aosp-mirror/platform_packages_apps_Settings was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_packages_apps_Settings",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aosp-mirror/platform_packages_apps_Settings"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD5",
+   "event": "archived:aosp-mirror-platform_system_core",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "aosp-mirror/platform_system_core was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_system_core",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aosp-mirror/platform_system_core"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD6",
+   "event": "archived:catapult-project-catapult",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "catapult-project/catapult was archived (read-only): no more releases or fixes will come from it. https://github.com/catapult-project/catapult",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/catapult-project/catapult"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD7",
+   "event": "archived:gamehublite-gamehub-oss",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "gamehublite/gamehub-oss was archived (read-only): no more releases or fixes will come from it. https://github.com/gamehublite/gamehub-oss",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/gamehublite/gamehub-oss"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD8",
+   "event": "archived:ravindu644--android_kernel_sm_s931b",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "ravindu644/-android_kernel_sm_s931b was archived (read-only): no more releases or fixes will come from it. https://github.com/ravindu644/-android_kernel_sm_s931b",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/ravindu644/-android_kernel_sm_s931b"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD9",
+   "event": "archived:slickdaddyy-gamehub-oss",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "slickdaddyy/gamehub-oss was archived (read-only): no more releases or fixes will come from it. https://github.com/slickdaddyy/gamehub-oss",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/slickdaddyy/gamehub-oss"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD10",
+   "event": "archived:sporif-dxvk-async",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "Sporif/dxvk-async was archived (read-only): no more releases or fixes will come from it. https://github.com/Sporif/dxvk-async",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/Sporif/dxvk-async"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD11",
+   "event": "archived:whitebelyash-mesa-tu8",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "whitebelyash/mesa-tu8 was archived (read-only): no more releases or fixes will come from it. https://github.com/whitebelyash/mesa-tu8",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/whitebelyash/mesa-tu8"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD12",
+   "event": "archived:winnative-emu-components",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "WinNative-Emu/Components was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Components",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/WinNative-Emu/Components"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD13",
+   "event": "archived:winnative-emu-drivers",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "WinNative-Emu/Drivers was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Drivers",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/WinNative-Emu/Drivers"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD14",
+   "event": "archived:winnative-emu-winnative",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "WinNative-Emu/WinNative was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/WinNative",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/WinNative-Emu/WinNative"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD15",
+   "event": "fw:sm-f966u1:USC:F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+   "date": "2026-12-04",
+   "section": "vendor",
+   "data": "First reading: Samsung lists SM-F966U1 (USC): F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2, Android 17 . Compare with the phone's own build (Settings › About phone › Software information)",
+   "label": "[vendor]",
+   "urls": [],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD16",
+   "event": "fw:sm-f966u1:XAA:F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+   "date": "2026-12-04",
+   "section": "vendor",
+   "data": "First reading: Samsung lists SM-F966U1 (XAA): F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2, Android 17 . Compare with the phone's own build (Settings › About phone › Software information)",
+   "label": "[vendor]",
+   "urls": [],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD17",
+   "event": "gone:notrexed-hookshot:2026-12-04",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "NotRexed/Hookshot is gone: https://github.com/NotRexed/Hookshot answers HTTP 404. The research cites it 2 times",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/NotRexed/Hookshot"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD18",
+   "event": "gone:rinto02-re5-android-recomp:2026-12-04",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "Rinto02/RE5-Android-Recomp is gone: https://github.com/Rinto02/RE5-Android-Recomp answers HTTP 404. The research cites it 1 times",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/Rinto02/RE5-Android-Recomp"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD19",
+   "event": "gone:shamonj03-banananative:2026-12-04",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "shamonj03/BananaNative is gone: https://github.com/shamonj03/BananaNative answers HTTP 404. The research cites it 1 times",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/shamonj03/BananaNative"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD20",
+   "event": "gone:wick3dphant0m-banananativefork:2026-12-04",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "Wick3dPhant0m/BananaNativeFork is gone: https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork answers HTTP 404. The research cites it 1 times",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD21",
+   "event": "gone:wiki-doitsujin:2026-12-04",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "wiki/doitsujin is gone: https://github.com/wiki/doitsujin answers HTTP 404. The research cites it 1 times",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/wiki/doitsujin"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD22",
+   "event": "gone:xlulx-droiddeck-proton:2026-12-04",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "xlulx/DroidDeck-Proton is gone: https://github.com/xlulx/DroidDeck-Proton answers HTTP 404. The research cites it 1 times",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/xlulx/DroidDeck-Proton"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD23",
+   "event": "moved:crueter-gamehub-8elite-drivers:eden-emulator/GameHub-8Elite-Drivers",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "crueter/GameHub-8Elite-Drivers has moved: https://github.com/crueter/GameHub-8Elite-Drivers now answers as eden-emulator/GameHub-8Elite-Drivers. Update the registry and the citations",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/crueter/GameHub-8Elite-Drivers"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD24",
+   "event": "moved:fex-k1r0h:K1r0h/FEX-xla",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "fex-k1r0h has moved: https://github.com/K1r0h/FEX now answers as K1r0h/FEX-xla. Update the registry and the citations",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/K1r0h/FEX"
+   ],
+   "links": [
+    13
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD25",
+   "event": "moved:gamehublite-gamehub-oss:slickdaddyy/gamehub-oss",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "gamehublite/gamehub-oss has moved: https://github.com/gamehublite/gamehub-oss now answers as slickdaddyy/gamehub-oss. Update the registry and the citations",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/gamehublite/gamehub-oss"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD26",
+   "event": "moved:whitebelyash-freedreno_turnip-ci:whitebelyash/AdrenoToolsDrivers",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "whitebelyash/freedreno_turnip-CI has moved: https://github.com/whitebelyash/freedreno_turnip-CI now answers as whitebelyash/AdrenoToolsDrivers. Update the registry and the citations",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/whitebelyash/freedreno_turnip-CI"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD27",
+   "event": "moved:zfitness-nx2androidx:zFitness/nx2arm",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "zFitness/nx2androidX has moved: https://github.com/zFitness/nx2androidX now answers as zFitness/nx2arm. Update the registry and the citations",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/zFitness/nx2androidX"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD28",
+   "event": "newer:fex:FEX-2611.1",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "FEX has 1 release newer than the research knows (FEX-2611): FEX-2611.1 (11 Nov 2026)  https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1"
+   ],
+   "links": [
+    13
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD29",
+   "event": "newer:gamenative:v1.4.2-prerelease",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "GameNative has 1 release newer than the research knows (v1.4.1, 25 Nov 2026): v1.4.2-prerelease (3 Dec 2026)  https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease"
+   ],
+   "links": [
+    16
+   ],
+   "chain_cites_url": true
+  },
+  {
+   "id": "PD30",
+   "event": "newer:proton-wine:proton-11.0-3-20261203",
+   "date": "2026-12-04",
+   "section": "look",
+   "data": "GameNative proton-wine has 5 releases newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026): proton-11.0-3-20261203 (3 Dec 2026), proton-11.0-3-20261201 (1 Dec 2026), proton-11.0-3-20261130 (30 Nov 2026), proton-11.0-3-20261127 (27 Nov 2026), proton-11.0-3-20261126 (26 Nov 2026)  https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203"
+   ],
+   "links": [
+    13
+   ],
+   "chain_cites_url": false
+  }
+ ]
+}

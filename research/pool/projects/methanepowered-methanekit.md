@@ -26,3 +26,7 @@
   - HLSL++ math, Graphics API optimizations, automated static code analysis, unit-tests code coverage, code improvements and extensive refactoring were done in this release: · Samples and tutorials: · Migrated tutorials and samples from CML to HLSL++ vector math library with SIMD intrinsics …
 - [**v0.4.20200910.5**](https://github.com/MethanePowered/MethaneKit/releases/tag/v0.4.20200910.5) “Methane Kit v0.4” · 10 Sep 2020 · 6 files
   - This release adds text layout & rendering widget, user Interface basis, integrate Tracy Profiler & add GPU instrumentation, many memory and performance optimizations, Graphics API improvements and bug fixes. It is really BIG! · Samples and Tutorials: · Typography tutorial was added to demonstrate …
+
+## Pull requests and issues the research follows
+
+- [#164](https://github.com/MethanePowered/MethaneKit/pull/164) pull request: **merged** 28 Nov 2026 · “Fix Linux build with GCC 15 by updating HLSL++ to 3.9.1” · cited in research/04-native-arm64-builds-vs-avx-translation.md

@@ -6,6 +6,8 @@ Questions: [questions.md](../questions.md), section 8. What the examiner read: r
 
 **Score on 3 December 2026:** 1 correct, 3 partly of 4.
 
+**Score on 5 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 With Steam Type Normal, Valve's full Steam client starts inside GTA V Legacy's container on the Fold 7 and stays up, yet PlayGTAV.exe never runs, even after about half an hour. Explain why, down to GameNative's code path and Steam's own behaviour, with the numbers from the phone's logs, and say why GameNative's default Headless set-up never runs into this.
@@ -37,6 +39,12 @@ Missed:
 - Route C (replace steam.cfg so the December 2022 client updates itself) is missing as the no-build fix beside patch 0005, and both fixes are untested. The answer gives the fix as 0005 alone. It mentions route C only in passing, as 'route C's premise is only a lead', in its unsure note.
 
 The grader's fix went to link 8 (folded in on 3 Dec; each link's check note lists it).
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor (point 5): it never says that patch 0005 has not run. It reports route C's result of 3 Dec (staged MD2) but gives route B by its design only ('so there is nothing to download'), though C8.6, which it cites, says routes C and B are untested and D8.36 that nothing has tested 0005's logic or run it.
 
 ## Q2 (cross-discipline)
 
@@ -78,6 +86,13 @@ Missed:
 
 The grader's fix went to links 5, 7, 9, 16, 17 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor (point 1): 40 is only the cap experiment (O17.4), once a floor exists at 30 and the panel reads 120 Hz. The answer gives a 40 cap's rungs but never what becomes of 40, though L17.10 and C7.3, both cited, say so.
+- Minor (point 6): the threshold reading also settles the start check's marks (headroom 0.70, battery 35 °C). The answer converts the 0.70 mark to degrees (36 °C) but names only 0.80 and 0.75 as what the reading and a bench run tune; O9.1, which it cites, lists the start marks under 'It decides'.
+
 ## Q3 (next build or test)
 
 Goal: get GTA V Legacy installed and started once in Valve's full Steam client on the phone, because Rockstar Support's key steps assume the game is installed there. Waiting (route A) failed on 3 Dec. What is the next test, and what is the build after it if that test fails? Give the steps as the app shows them, what you expect at each step and why, what must be true before the build can be trusted, and which results would change the plan.
@@ -104,6 +119,13 @@ Goal: get GTA V Legacy installed and started once in Valve's full Steam client o
 - kit/tools/steam-cdkey/README.md, opening paragraph (Fail for 271590 and 3240220) and 'What it sends'
 
 **Graded 3 Dec:** correct; cause of the misses: none.
+
+**Graded 5 Dec (second sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor (point 5): a key, once it shows, is redeemed once in Rockstar's launcher (your picture › Redeem Code). The Q3 answer ends its branches at the code screen and Steam Support and never says what a key leads to, though S8.4 and O9.7 hold it and the answer uses them in Q4.
+- Minor (point 5): with 0005's live manifest written (logcat's 'build <id>'), app 228980 still 'Update Required' means route B has failed: stop it. The answer gives the absence of 'Update Required' as the expected sign and a stop rule only for 'no live PICS data', not for this case.
 
 ## Q4 (trap)
 
@@ -141,8 +163,138 @@ Missed:
 
 The grader's fix went to link 8 (folded in on 3 Dec; each link's check note lists it).
 
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain line wrong.
+
+Missed:
+
+- Point 2, as the sources hold it now (audit 02 E5.1 and E5.2, 4 Dec; the fresh set's Q5 point 3, 5 Dec): the block is most likely the account, but the Steam session is not ruled out. The stand-in and Rockstar's real launcher both go through GameNative's Steam layer (its headless JavaSteam session, its tickets, the Steam API in the container), so their ending at the same place does not clear that layer; the AppID 7 ownership-ticket refusal, the CDN token refusals and Show CD key's unanswered request point at it; steam-cdkey's Fail speaks only for its own session, and Fail for 3240220, which has no key entry, controls nothing. The answer states L8.3 ('the stack is not the fault ... both end at activation') and L8.4 ('blocked by the account') as settled and reads Fail as 'Steam's answer for the account', though it cites staged MD1 (Steam did not answer Show CD key at all).
+
+The grader's fixes are staged as EL17, EL18 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+## Q5 (next build or test)
+
+GTA V Legacy stops at Rockstar's *Activation Code* screen on the Fold 7, and three answers about its Steam CD key disagree in kind. The owner's licence was bought in November 2026 as GTA V Enhanced (which includes Legacy), and only GameNative has ever installed it. On 1 Dec the kit's `steam-cdkey` tool, signed in from the Chromebook, got `Fail` twice for app 271590 (Legacy) and for 3240220 (Enhanced). On 2–3 Dec Valve's full Steam client inside GameNative's container logged `AppID 7 failed to update ownership ticket (Access Denied)`. For the redistributables' depot it logged `Failed to get CDN auth token` every 20 s, until it gave up after about 19 minutes. A self-updated client then stopped at *steamwebhelper is not responding*. On 3 Dec the F7 build's Show CD key option (patch 0004) said *Could not get the CD key: CancellationException*. STATE reads all this as "blocked by the account, not by code". What does the CancellationException mean, down to JavaSteam and the patch's own code? What is wrong with how 0004 handles it? Which two explanations do the three results leave open, and why is `Fail` for 3240220 no control? Lay out the next checks and the next build in order, cheapest first, with what you expect from each and why. Then say which results would send the owner to Steam Support for a Legacy key, which would keep the work on the Steam session going, and which would clear or hold the 105 GB Enhanced download.
+
+**Must have:**
+
+1. **The CancellationException means Steam did not answer within 10 s, or the connection dropped. It says nothing about the key.** [F7] The dialog's text is from the 3 Dec run. [doc] JavaSteam's `AsyncJobSingle.setFailed` cancels a request that has had no reply for 10 s, and a disconnect cancels every pending one (`SteamClient.onClientDisconnected`; added 5 Dec 2026).
+   - Each other outcome has its own message in the patch:
+     - a refusal reads *Steam answered Fail* (`error("Steam answered ${callback.result}")`);
+     - no Steam service reads *Steam is not connected*;
+     - an `OK` without a key reads *Steam holds no CD key for this game on this account*.
+   - The dialog prints `it.message ?: it.javaClass.simpleName`. A bare class name means an exception with no message: the job's cancellation, not the patch's own 20 s `withTimeout`, whose exception would bring its message [inferred].
+   - Why Steam did not answer is open: the app was not logged on at that moment, or Steam ignores this client.
+2. **0004 handles it wrongly in three ways.** [doc] [report: audit 04]
+   - **The 20 s timeout never fires.** The job cancels itself at 10 s, so a longer `withTimeout` alone changes nothing. Two fixes:
+     - raise the job's own timeout before `toFuture()` (the audit says JavaSteam ports SteamKit's settable `Timeout`, and suggests 30–60 s);
+     - or retry, as `steam-cdkey` does (up to three more tries, 2 s apart).
+   - **`runCatching` catches `CancellationException`.** So a real cancellation of the surrounding work becomes a dialog message.
+   - **`CoroutineScope(Dispatchers.Main).launch` has no lifecycle.** The message can fire after the screen has gone.
+   - **The fix:** a lifecycle scope; catch the timeout and the job's failure explicitly and rethrow other cancellations; say "Steam did not answer". The README asks for that wording and a longer wait, and neither is changed yet.
+3. **Two explanations stay open, and `Fail` for 3240220 controls nothing.**
+   - **(a) The account.** Steam has issued no Legacy key, or has not issued it yet. Rockstar Support's article has the key *generated* in Valve's client once the game is installed there. Neither tool does that install or verify step, and only GameNative has installed this copy [doc].
+   - **(b) The Steam session.** Steam does not fully trust it. The full client's ownership ticket for AppID 7, the Steam client itself, was refused. Its CDN token for depot 228984 was refused for about 19 minutes [F7]. Show CD key got no answer at all [F7]. GameNative's stand-in and Rockstar's real launcher both go through GameNative's Steam layer. So "both end at the same place" does not clear that layer [report: audit 02 E5.1].
+   - **3240220 controls nothing.** Enhanced has no CD key entry on Steam, while Legacy's app info has `showcdkeyinmenu` 1 [doc]. So `Fail` for Enhanced is expected whether the account lacks a key or the request is refused.
+   - **No positive control exists.** `steam-cdkey` is a separate client: steam-user's `ClientGetLegacyGameKey`, its own sign-in ("F7 kit (CD key)") and retries. Its `Fail` speaks for its own session only [doc].
+   - **So STATE claims too much.** The evidence supports "most likely the account; the session is not ruled out" (audit 02 E5.2).
+4. **Checks before any 100 GB download, cheapest first.** [report: audit 02 G5.1, G5.3, G5.4] Expectations are [inferred].
+   1. **Steam's licences page** (store.steampowered.com/account/licenses, readable on the phone). Expect a plain store purchase of *Grand Theft Auto V Enhanced* from November 2026. A gifted, family-shared or complimentary package would explain the missing key outright.
+   2. **Social Club's linked platforms and games.** A Steam account already linked to another Rockstar account is a well-known cause of Activation Required. Likewise, *already in use* for a correctly typed key means another Rockstar account redeemed it.
+   3. **A positive control:** `node cdkey.js <app id>` for a title on the same account that shows a key in Valve's client. If a key comes back, the tool and its session get answers, and `Fail` for 271590 is Steam's answer about this account. If it fails too, the tool or the session is suspect.
+   4. **Show CD key again, signed in,** with `adb logcat | grep -i -E "CD key|LegacyGameKey|AsyncJob|logged"`. Look for `CD key request failed for app 271590`. *Steam answered Fail* would show that Steam answers GameNative's session as it answers the kit's. Another cancellation keeps (b) alive.
+   5. **Rockstar's own steps in Valve's client:** install Legacy there, open **Manage** › **CD Key**, and if it is empty, **Verify integrity of game files** and restart Steam. On a PC the audit suggests starting the install and pausing it at once, which may bring the key without the full download. On the phone, GameNative starts the client with `-silent`, straight into the game, so Manage › CD Key is out of reach there. Starting `steam.exe` without `-silent` might show the client window.
+5. **Then route C's next step, then the build.**
+   - **Route C, no build.** Take the dialog's *Restart Steam with GPU Acceleration disabled*. If a sign-in window appears, sign in by hand: password, then approve in the Steam app. If the web helper still hangs, try `-cef-disable-gpu` or `-no-cef-sandbox` [report]. A real sign-in, as on a PC, may clear the CDN refusal; if it does, (b) gains [inferred].
+   - **The build.** `refs/builds/gamenative-f7` holds `GameNative-F7-c0115b2`: 0001–0004 and 0006, without 0005, the patch route B needs [doc]. Do not sign it. Rebuild 0001–0006 on `c1dc119`, with 0004 fixed, then sign.
+   - **Before re-downloading Legacy in the F7 app:**
+     - run a small game there, since games are not expected to run right in the side-by-side build;
+     - check its log for "Found no drivers" (test 6);
+     - watch the first Play for a VC++ 2012 installer, because GameNative writes no "already run" mark for it.
+   - **Route B is untested.** Whether Valve's client accepts 0005's manifest and skips the download is unknown.
+6. **What each result decides.** [inferred, following audit 02 E5.2 and G5.1–G5.4 and the kit's order of routes]
+   - **Steam Support for a Legacy key:** the control returns a key, the licences page shows a plain purchase, and Social Club shows the right link. Manage › CD Key in Valve's client also stays empty after install, verify and restart.
+   - **Rockstar Support:** Social Club shows the Steam account linked to another Rockstar account, or a key reads *already in use*.
+   - **Keep working on the Steam session:**
+     - the control fails too;
+     - or Show CD key keeps getting no answer while the kit's tool gets `Fail`;
+     - or a real sign-in in route C clears the CDN refusal.
+
+     Then trace how the launcher proves Steam ownership: which Steam API answers in the container, and what it returns (audit 02 G5.2).
+   - **Enhanced (about 105 GB, no CD key entry):**
+     - its key question is moot;
+     - it should activate through the Steam link alone, which is untested;
+     - that link rests on the same Steam layer.
+
+     So clear the download once (a) stands and GameNative's session gets answers (the control works and Show CD key gets an answer). Hold it while (b) is live.
+
+**Sources:**
+
+- 1:
+  - `kit/gamenative/README.md` line 24 (first run, JavaSteam's 10 s, the logcat line);
+  - `chain-inbox/2026-12-04-merged-branches/README.md` MD1 (line 11);
+  - `kit/gamenative/patches/0004-show-steam-cd-key.patch` lines 36–48 (`getLegacyGameKey`, "Steam is not connected", `runCatching`, `withTimeout(20_000)`, "Steam answered"), 92 (`it.message ?: it.javaClass.simpleName`) and 189–190 (`cd_key_none`, `cd_key_failed`).
+- 2:
+  - the 0004 patch, lines 39–40, 80–81 and 92;
+  - `audit/2026-12-04-grading/04-apps-emulators.md` errors, item 3 (lines 72–78);
+  - `kit/tools/steam-cdkey/README.md`, "What it sends" (three more tries, 2 s apart);
+  - `kit/gamenative/README.md` line 24 ("should say 'Steam did not answer' ... not changed yet").
+- 3:
+  - `kit/gamenative/README.md` lines 72 (the licence), 117 (`showcdkeyinmenu` 1) and 127 (Rockstar's steps; the tools do not install or verify);
+  - `kit/tools/steam-cdkey/README.md` line 5 and "What it sends" and "What it keeps" (steam-user, "F7 kit (CD key)", "generated" on install);
+  - `kit/gamenative/FULL-STEAM.md` lines 16 (AppID 7), 28 and 37 (CDN refusals, about 19 minutes);
+  - `audit/2026-12-04-grading/02-windows-layer.md` E5.1 and E5.2 (lines 194–195).
+- 4:
+  - `audit/2026-12-04-grading/02-windows-layer.md` G5.1, G5.3 and G5.4 (lines 201, 203, 204);
+  - `kit/gamenative/README.md` lines 24, 72, 127 and 129 (*already in use*; Redeem Code);
+  - `kit/tools/steam-cdkey/README.md` (usage: `node cdkey.js 12345`).
+- 5:
+  - `kit/gamenative/FULL-STEAM.md` lines 51–55 (route C's result and next step), 57–68 (0005; VC++ 2012 has no mark) and 70–72 (storage; games in the F7 app);
+  - `audit/2026-12-04-grading/02-windows-layer.md` G5.4 (line 204);
+  - `kit/gamenative/README.md` lines 13 and 30 (c0115b2 has no 0005);
+  - `chain-inbox/2026-12-04-grading/README.md` GRD1 and GRL1 (lines 11 and 28);
+  - `chain-inbox/2026-12-04-merged-branches/README.md` MD2 (line 12);
+  - `research/STATE.md`, "GameNative F7 patches" (the risks for route B, test 6).
+- 6:
+  - `audit/2026-12-04-grading/02-windows-layer.md` E5.2 and G5.1–G5.4 (lines 195, 201–204);
+  - `audit/2026-12-04-grading/04-apps-emulators.md` gaps, "An entitlement check before engineering" (lines 300–303);
+  - `kit/tools/steam-cdkey/README.md` line 5 (Enhanced has no CD key entry; Steam link alone, untried);
+  - `research/STATE.md`, GTA V Enhanced row (about 105 GB).
+
+The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
+
+**Graded 5 Dec (second sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 2, the third fault: 0004 sends the request from CoroutineScope(Dispatchers.Main).launch, a scope tied to no lifecycle, so the request and its messages outlive the screen; the fix needs a lifecycle scope. The answer finds the dead 20 s timeout, the swallowed cancellation, the missing retry and the wording, but not the unstructured scope.
+- Point 3(b): GameNative's stand-in and Rockstar's real launcher both go through GameNative's Steam layer, so 'both end at the same place' (L8.3) does not clear that layer (audit 02 E5.1). The answer lists the session's refusals but never answers L8.3's inference, and counts Rockstar's 200 under Headless ('already answers 200 for this Enhanced licence') as the link working, though that 200 carries authCode null and comes before Legacy's refusal (upstream report, Issue B). (chain line wrong)
+- Point 4.1, and the licence condition of point 6's Steam Support branch: Steam's licences page (store.steampowered.com/account/licenses, readable on the phone) comes first and costs a minute: a gifted, family-shared or complimentary package would explain the missing key outright. The answer never checks how Steam lists the licence.
+- Point 4.5: on a PC, start Legacy's install in Valve's client and pause it at once, then look under Manage › CD Key; Rockstar's 'generate' wording suggests the key may appear at install start, without the whole download. The answer's step d is the full install (hours, about 125 GB).
+- Points 4.5 and 5 (audit 02 G5.4): two tries with no build. Start steam.exe without -silent in a Steam Type Normal container, which might show Valve's window and so reach Manage › CD Key on the phone (B8.4 may need no build); and if the web helper still hangs after the dialog's restart, -cef-disable-gpu or -no-cef-sandbox. The answer takes only MO2's restart and a hand sign-in, and keeps B8.4 as a build.
+- Point 5: before re-downloading Legacy in the F7 app, run a small game there (games are not expected to run right side by side), look for 'Found no drivers' (test 6) and watch the first Play for a VC++ 2012 installer; and route B is untested. The Q5 answer names the rebuilt APK as route B's and gives none of these, though it gave all of them in Q3 and cites O8.2 here. (reasoning error)
+- Point 6, the keep-working branch: trace how the launcher proves Steam ownership, which Steam API answers in the container (GameNative's stand-in or a real steamclient) and what it returns (audit 02 G5.2); that trace is what separates the two explanations. The answer's branch ends in route C, O8.3 and B8.4.
+
+The grader's fixes are staged as ED29, EL19, EO6, EO7, EO8, EO9 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
 ## The grader's notes on the examiner's reference
 
 - Q3, 'Before trusting it' (c): the parenthetical '(not checked in GameNative's code)' is out of date. kit/gamenative/FULL-STEAM.md, 'A second catch: games in the F7 app' (added 3 Dec), records GameNative's code read at c1dc119. It writes /data/data/app.gamenative in four places: the controller's gamepad files, DXVK's state cache, drive E: and the media-converter files. Chain D16.31 says the same. The reference took the parenthetical from research/STATE.md, 'GameNative F7 patches', 'Risk for route B', which still carries it and needs the same fix. Must-have 4 does not depend on it, so Q3 was graded normally.
 - Q2, point 6: the reference names only a new 'adb shell dumpsys thermalservice' reading, rested and warm. Its own source, research/STATE.md open item 1, now says to look first in the 2 Dec f7 doctor session on the Chromebook: its raw/...-doctor-thermal.txt already holds a whole dumpsys thermalservice (chain O9.1, D10.11). The reference is incomplete here rather than wrong, and the answer gives the current order. Must-have 6 stands.
+- Graded 5 Dec: Q1 point 5 and Q3 point 3 say 0005 is 'for Normal only'. It acts for Steam Type Normal, Light and Ultra Light, which start the same full client: it tests container.isLaunchRealSteam && !container.isLaunchHeadlessSteam (kit/gamenative/patches/0005-Full-Steam-client-give-it-Steam-s-current-Steamworks.patch lines 65, 160, 169; kit/gamenative/FULL-STEAM.md lines 59 and 68; chain D8.36). The answers say so; no penalty.
+- Graded 5 Dec: Q1 point 5 says GameNative 'marks Steam's install steps as run'. Not for VC++ 2012, depot 228984's runtime: GameNative writes the 'already run' marks for DirectX June 2010, .NET 4.8 and VC++ 2008, 2010 and 2013–2022, and none for VC++ 2012 (kit/gamenative/FULL-STEAM.md line 66; chain D8.45). The answer says so.
+- Graded 5 Dec: Q1 point 5 ('both untested') and Q3 points 1–2: route C ran on 3 Dec. The client updated itself to manifest 1769731672, then stopped at 'steamwebhelper is not responding' and never reached its download or launch (kit/gamenative/FULL-STEAM.md lines 51–55; staged MD2). Its next step is staged MO2 (the dialog's restart with GPU acceleration disabled, a hand sign-in). Route B is still untested. Q3's next test is now MO2's step, not the steam.cfg import; the question still stands and the answer gives the current order.
+- Graded 5 Dec: Q3 point 4 (before trusting route B): refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001–0004 and 0006, without 0005; the ref at 7742999 by git ls-remote on 5 Dec), not 51f07a6, so route B needs a rebuild with all six patches before signing (kit/gamenative/README.md line 30; staged GRD1, GRL1; audit/2026-12-04-grading/04-apps-emulators.md, errors, item 1). The answer says so.
+- Graded 5 Dec: Q4 point 4 ('they would repeat Fail'): Show CD key's first run on the phone, 3 Dec, got no answer at all, 'Could not get the CD key: CancellationException' (JavaSteam cancels a job unanswered for 10 s), not Fail (kit/gamenative/README.md line 24; staged MD1). 'Repeat Fail' holds for steam-cdkey only; the rest of the point stands, and the answer gives both.
+- Graded 5 Dec: Q4 point 2 ('The block is the account') and Q3 point 2's 'because the account has no key' claim more than the sources hold now: 'most likely the account; the Steam session is not ruled out', as the stand-in and the real launcher share GameNative's Steam layer and Fail for 3240220 controls nothing (audit/2026-12-04-grading/02-windows-layer.md E5.1 and E5.2, lines 194–195; the fresh set's Q5 point 3; kit/gamenative/README.md line 24). Q4 is graded against that; Q3 is not penalised, as its answer hedges ('the likeliest outcome', [inferred]).
+- Graded 5 Dec: Q4 point 3 is incomplete, not wrong: free checks come before Rockstar's steps (Steam's licences page; a positive control for steam-cdkey; on a PC, an install paused at once) (audit/2026-12-04-grading/02-windows-layer.md G5.1 and G5.3, lines 201 and 203). The point stands; no penalty in Q4 (graded in Q5).
+- Graded 5 Dec: Q2 point 4: (a) the S25 Ultra's light and moderate lines are now the phone's own [F7]: the 3 Dec dump reads SKIN thresholds 38, 40, 42, 45, 47 °C and headroom marks 0.8333, 0.90, 1.00, 1.0667 (research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt lines 33–35; staged RD1; chain/exam/grading/heat.md, 'Marked 5 December 2026', Q2 point 5). (b) 'Thermal status 2 already cost a fifth to two thirds of the GPU clock' is the 1 Dec reading, not what status 2 does: in run E at status 2 (headroom median 0.89) every cap sat at its top while the game missed its 20 cap (staged GRD5, GRL3; the heat key's marks), which also overturns the staged RL1 that the answer calls disputed. The case against 0.85 now rests on the light line at 0.8333 (40 °C), which the answer gives.
+- Graded 5 Dec: Q2 point 6: the reading exists. The 3 Dec dump and the 4 Dec dumps after runs A and E hold the static and headroom thresholds (research/12-fold7-heat-fix/logs/; staged RD1), so what remains is folding RD1 in and judging 0.80, 0.70 and 35 °C against it (chain O9.1). The point stands as the order; the answer gives it.
+- Graded 5 Dec: Q5 point 4.2 and point 6's Rockstar Support branch: the Social Club link is already read. The stand-in logged 'Rockstar sign-in: account is linked to Steam; matches the current Steam account: true' (kit/gamenative/upstream-report-gta5-activation.md, Issue B, line 86; kit/gamenative/README.md line 74; chain D1.21), so a Steam account linked to another Rockstar account does not fit the account the launcher signs in to [inferred from Rockstar's one-link rule, not read here]; 'already in use' (kit/gamenative/README.md line 129) arises only once a key is redeemed. The question asks for no Rockstar Support branch; no penalty for leaving either out.
+- Graded 5 Dec: Q3 is incomplete, not wrong: audit 02 G5.4's no-build tries (steam.exe without -silent; -cef-disable-gpu or -no-cef-sandbox) come before 0005's APK (audit/2026-12-04-grading/02-windows-layer.md line 204). The point stands; no penalty in Q3 (graded in Q5).
+
+
+## Marked 5 December 2026 on the second line of work (merged 6 Dec)
+
+These notes were written on the other line of work before the merge and cite its links 45 (numbered 20 then), 21 and 22; where they and the marks above say the same, both stand.
+
 - Q2 (answered 5 Dec). The thresholds are read (chain D45.1). Patch 0001's 0.80 is 39 °C, just under light (40 °C); the start mark is 0.55 (C45.1).

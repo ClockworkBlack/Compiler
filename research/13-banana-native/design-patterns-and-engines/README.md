@@ -3,7 +3,7 @@
 > **Status on 2 December 2026.** [STATE.md](../../STATE.md) has what is true now; where it and this study disagree, STATE.md wins. This study builds on the architecture decision already made (a thin shell over separately updated apps; no new Wine, Proton, JIT or translator). Where this repository's own work overrules or goes further than it, the summary on this page has been brought in line and the detail files carry a *Repository note*. The points:
 > - **Already in the kit.** `f7 bench` and `f7 heat` already read `dumpsys SurfaceFlinger --latency` and `dumpsys thermalservice` over wireless adb, and `f7 doctor` already runs `cmd game list-modes` for GameNative. New here: `dumpsys gfxinfo <pkg> framestats`, Shizuku as an on-phone helper, and the same probe for the other engines.
 > - **Frame caps.** The contract's `f7.cap` list (20, 24, 30, 40, 60, 120) is a superset. Each engine must refuse or round what it cannot hold: Ocarina's real caps are 60, 30 and 20 only (a 24 step is impossible there), and GameNative F7's caps are divisors of 120 Hz.
-> - **Heat step at headroom 0.80.** Provisional until the Fold 7's own thresholds are read (STATE.md, open item 1).
+> - **Heat step at headroom 0.80.** Provisional until the Fold 7's own thresholds are read (STATE.md, open item 1). *5 Dec 2026:* read on 3 Dec: light 0.8333 (40 °C), moderate 0.90 (42 °C); judging 0.80 against them is still open (STATE.md, open item 1).
 > - **GameNative F7 patch 0002 (Samsung Performance SDK declaration).** Not "still needed": the GitHub Standard APK targets SDK 28, where no declaration is needed, so the patch matters at most for the Play build ([FPS 04](../../fps/04-gta-v-in-gamenative.md)).
 > - **GameNative Power Control** starts switched off on a Fold 7, and pinning and per-cluster tuning are unavailable on Samsung phones (FPS 04).
 > - **The ladder.** The kit already routes by content type (`kit/f7kit/routes.py`): Switch 2 games to the Banana Native runner, disc images to Dolphin, N64 ROMs to native ports, and Windows releases down the rungs native APK → Windows ARM64 in GameNative → Windows x64 in GameNative (FEX) → Linux ARM64 → stream. Section 04's single ladder simplifies that.
@@ -33,7 +33,7 @@ The shell should copy Banana Native's patterns, not its code. That means per-gam
 | Lead maintainer | moceure | Wick3dPhant0m from 30 Nov 2026; `git.eden-emu.dev/moceure/BananaNative` redirects once transferred | [doc] |
 | Signing key | — | v0.3.54 is "the last release signed with the current key"; the next release "installs once as a new app" | [doc] |
 | Scope | Switch 2 | "Switch 1 and 2 titles"; the default APK carries experimental profiles for 87 Switch titles from Peanuts Native 0.1.9 | [doc] |
-| Licence of the app | MIT code + GPL translator | "GPL-3.0-or-later as a whole (android/NOTICE.md)" | [doc] |
+| Licence of the app | MIT code + GPL translator | "GPL-3.0-or-later as a whole (android/NOTICE.md)" (the README's sentence, which links NOTICE.md; *corrected 5 Dec 2026*, 06 section 1) | [doc] |
 | Repo size | — | 2,049 commits, 62 branches, 43 tags, 37 releases, 153 open issues, 30 open PRs (fetch on 2 Dec 2026); a search snapshot the same day showed 2,100 commits and PR #812 merged 15:15 +01:00 | [doc] |
 | Ocarina (0400486024DEC000) | Experimental | Still Experimental on v2.0: about 30 fps in Kokiri Forest and 50 indoors, on both the system driver and Turnip (Adreno 840 phone) | [vendor] |
 

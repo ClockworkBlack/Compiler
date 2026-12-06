@@ -127,7 +127,7 @@ F7RK
 
 **B5 — Launcher-aware core pinning (keep, narrowed)**
 - Design: export `WINE_CPU_TOPOLOGY` and affinity into launcher-spawned processes so Rockstar Launcher children inherit it. Default game threads to performance cores cpu0–5, leave prime cores cpu6–7 unpinned. Confirm the core map from `/sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq` (inferred in report 03).
-- Gain: **unverified** on the 8 Elite. **Measured** on the 8 Gen 2 AYN Thor (tarikbc v0.2.0): pass 4 from 42 to 52 fps (57 with `FEX_TSOENABLED=0`); GPU top clock +22% overall; Android parked the heaviest threads on slow cores in 3 of 12 runs. Effort 3 days. Risk low.
+- Gain: **unverified** on the 8 Elite. **Measured** on the 8 Gen 2 AYN Thor (tarikbc v0.2.0): pass 4 from 42 to 52 fps (57 with `FEX_TSOENABLED=0`); GPU top clock +22% overall (with TSO off by mistake: chain D1.9); Android parked the heaviest threads on slow cores in 3 of 12 runs. Effort 3 days. Risk low.
 
 **B6 — Sync primitives probe (measurement only)**
 - `ls /dev/ntsync` (very likely absent on a phone GKI kernel); esync needs eventfd and a raised `ulimit -n`; fsync needs `futex_waitv`. Keep `WINEESYNC=1`; build nothing unless ntsync appears. Effort 1 hour.

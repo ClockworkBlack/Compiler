@@ -19,10 +19,14 @@
    - Generated files are rebuilt, never hand-merged.
    - Chain rows are merged row by row; where the two sides changed the same row, the source decides.
    - The kit keeps both sides' features, and the tests decide.
-3. **One scheme.** Re-home the rows of links 45 (formerly 20) and 23–44 into the topic links' pages, as the other lineage does, so each topic's facts sit in one link:
-   - A row whose staged line the other lineage already folded is not copied; its old ID maps to that twin.
-   - Every old ID maps to its new ID in `chain-inbox/RENUMBERED.tsv`, and every citation in the repository is rewritten.
-   - Links 21 and 22 keep their numbers. So the chain is links 1–22, and the numbers 23–45 are never used again.
+3. **One scheme.** Every row of links 21–45 moves into the topic links' pages, as the other lineage does, so each topic's facts sit in one link (revised 6 Dec: links 21 and 22 move too, as they hold facts by the day they came, not by topic, and the other lineage's scheme gives every link a topic):
+   - **Through the fold tool.** Each row becomes a decision for `f7 chain fold`, which writes it on its topic link's last page with the next free ID, rewrites the IDs its cells name, writes `FOLDED.tsv` and takes the staged line out of its slice. A row from a staged line is a decision on that line, its cells our row's, minus the trailing staged-ID marker. A row from no staged line (this branch's own logic, conclusions and open items, link 21's facts and link 45's runs and reads) is first staged in its own folder under an unused prefix, then folded the same way.
+   - **Twins.** A row whose staged line the other lineage already folded is not copied: its old ID maps to that line (165 rows). Each pair is compared; where our row carries a correction the other lacks, the correction is read at the source and made on the standing line as an edit. A row whose staged line the other lineage held (11) is decided again at its source.
+   - **Map rows** (53) are not folded: the lines they mapped cite their own sources. They stay in the retired files.
+   - **The record.** Every old ID maps to its new ID in `chain-inbox/RENUMBERED.tsv`, and every citation in the repository is rewritten, except in the handoff records of 5–6 Dec. The emptied files move to `handoff/2026-12-06-merge/retired-links/`, nothing deleted.
+   - **Retired numbers.** The chain is links 1–20. The numbers 21–45 are never used again: `chain check` learns them as retired (the next new topic is link 46), and `chain show` of a retired ID names its new line. Since the merge the kit names them (`chain.RETIRED_LINKS`): `chain fold` refuses them and the queue guesses no section into them.
+   - **Known errors to settle on the way:** L42.8 (names a staged line QSL5 that does not exist), and the corrections link 24 found in D45.4, D45.5, S5.1 and S18.16 (QUEUE-FOLD.md). Settled in the merge: run A2's timing (D45.6, L45.2, O45.2: moderate about 50 s and severe about 5 minutes after the save load).
+   - **The kit's lines.** The merged kit holds this branch's 5 Dec changes, so the other lineage's lines that describe the kit (about 146 rows in links 1–20 name it) describe a kit that no longer exists where the two differ: defaults, what `bench` reads, what voids a verdict, how `ab` and `compare` decide, and line numbers in the kit's files. The merge settled the ones `chain verify` guards (D5.192, D7.50, O9.19, C5.14); every other row is read against the merged code, and each one that moved gets a new line and its mark, or an edit where only a pointer moved. Also: `heat log` still advises a start at 0.70, against C45.1; and `chain fold` cites a staged line written as several parts by every part (D10.57–D10.60 where only D10.57 applies).
 4. **Ledger.** Every staged line folded on this branch goes into `chain-inbox/FOLDED.tsv`, and the folded lines leave their slices, as `FOLDING.md` says.
 5. **Fold what remains,** with `f7 chain fold`:
    - Opus agents write decision files; dry runs; the lead writes them.
@@ -40,4 +44,5 @@
 | Step | State | Commit |
 |---|---|---|
 | 1 | done: link 20 is link 45 (323 IDs in 46 files rewritten; the handoff records of 5–6 Dec keep their old IDs) | see git log |
-| 2 | under way | |
+| 2 | done: both lineages merged; conflicts resolved by the sources, the kit by both sides' features and the tests (375 pass); the lines `chain verify` guards made true of the merged kit | see git log |
+| 2b | next: the kit's lines (step 3's list above) | |

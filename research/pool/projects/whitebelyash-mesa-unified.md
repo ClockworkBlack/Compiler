@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/whitebelyash/mesa-unified · checked monthly · followed because the research cites it 2 times
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `gen8/src/freedreno/common/freedreno_devices.py` on turnip
+The latest commit that touched each file on its branch.
+
+- `gen8/src/freedreno/common/freedreno_devices.py` on turnip: **no longer there** · quoted in research/adreno-830/notes/verification/silicon-architecture.verify.md

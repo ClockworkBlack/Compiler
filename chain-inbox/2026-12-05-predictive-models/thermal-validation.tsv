@@ -1,0 +1,40 @@
+check	gamma	quantity	observed	predicted	unit
+fit, in sample: RMS error of headroom, warm-up + run A + cool-down	1.0	all		0.0231	headroom
+fit, in sample: cool-down after run A, 180 s	1.0	headroom at 180 s	0.7	0.696	headroom
+balance at run A's throttled load (minutes 18-41)	1.0	headroom	0.98	0.976	headroom
+balance if nothing cut the clocks (the first 15 s of play, held)	1.0	headroom		1.0	headroom
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	1.0	seconds to status 1	15	33	s
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	1.0	seconds to status 2	40	56	s
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	1.0	seconds to status 3	176	not reached	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	1.0	seconds to status 1	15	360	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	1.0	seconds to status 2	40	590	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	1.0	seconds to status 3	176	not reached	s
+out of sample: run E (cooler), rise over the first 15 s of play	1.0	headroom rise	0.13	0.054	headroom
+out of sample: 2 Dec hot start, change over its 67 s (outside the model's range)	1.0	headroom change	0.08	0.063	headroom
+out of sample: 3 Dec title screen, fall over 410 s, fitted on run A alone	1.0	headroom at the end	0.71	0.786	headroom
+fit, in sample: RMS error of headroom, warm-up + run A + cool-down	2.0	all		0.0248	headroom
+fit, in sample: cool-down after run A, 180 s	2.0	headroom at 180 s	0.7	0.656	headroom
+balance at run A's throttled load (minutes 18-41)	2.0	headroom	0.98	0.987	headroom
+balance if nothing cut the clocks (the first 15 s of play, held)	2.0	headroom		1.18	headroom
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	2.0	seconds to status 1	15	29	s
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	2.0	seconds to status 2	40	50	s
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	2.0	seconds to status 3	176	not reached	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	2.0	seconds to status 1	15	289	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	2.0	seconds to status 2	40	620	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	2.0	seconds to status 3	176	not reached	s
+out of sample: run E (cooler), rise over the first 15 s of play	2.0	headroom rise	0.13	0.092	headroom
+out of sample: 2 Dec hot start, change over its 67 s (outside the model's range)	2.0	headroom change	0.08	-0.036	headroom
+out of sample: 3 Dec title screen, fall over 410 s, fitted on run A alone	2.0	headroom at the end	0.71	0.731	headroom
+fit, in sample: RMS error of headroom, warm-up + run A + cool-down	3.0	all		0.0269	headroom
+fit, in sample: cool-down after run A, 180 s	3.0	headroom at 180 s	0.7	0.723	headroom
+balance at run A's throttled load (minutes 18-41)	3.0	headroom	0.98	0.955	headroom
+balance if nothing cut the clocks (the first 15 s of play, held)	3.0	headroom		1.48	headroom
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	3.0	seconds to status 1	15	31	s
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	3.0	seconds to status 2	40	51	s
+closed loop from run A's start (0.71, house, cap 30); parameters fitted on run A	3.0	seconds to status 3	176	not reached	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	3.0	seconds to status 1	15	1476	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	3.0	seconds to status 2	40	1637	s
+out of sample: run A's first 190 s of play left out of the fit, then forecast closed loop	3.0	seconds to status 3	176	not reached	s
+out of sample: run E (cooler), rise over the first 15 s of play	3.0	headroom rise	0.13	0.105	headroom
+out of sample: 2 Dec hot start, change over its 67 s (outside the model's range)	3.0	headroom change	0.08	-0.036	headroom
+out of sample: 3 Dec title screen, fall over 410 s, fitted on run A alone	3.0	headroom at the end	0.71	0.738	headroom

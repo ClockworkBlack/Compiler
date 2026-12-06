@@ -18,7 +18,7 @@ Research session: 2 December 2026. Every claim below comes from a page opened in
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 Source keys are expanded in "Sources".
 
 | id | Statement | Value | Grade | Source | Source date | Device and conditions |

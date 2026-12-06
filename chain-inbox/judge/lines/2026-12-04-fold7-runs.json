@@ -1,0 +1,3396 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-04-fold7-runs",
+ "lines": [
+  {
+   "id": "RD1",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 13,
+   "data": "Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "38.0",
+     "unit": ""
+    },
+    {
+     "value": "40.0",
+     "unit": ""
+    },
+    {
+     "value": "42.0",
+     "unit": ""
+    },
+    {
+     "value": "45.0",
+     "unit": ""
+    },
+    {
+     "value": "47.0",
+     "unit": ""
+    },
+    {
+     "value": "60.0",
+     "unit": ""
+    },
+    {
+     "value": "90.0",
+     "unit": "°C"
+    },
+    {
+     "value": "0.8333",
+     "unit": ""
+    },
+    {
+     "value": "0.90",
+     "unit": ""
+    },
+    {
+     "value": "1.00",
+     "unit": ""
+    },
+    {
+     "value": "1.0667",
+     "unit": ""
+    },
+    {
+     "value": "1.5",
+     "unit": ""
+    },
+    {
+     "value": "2.5",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": "°C"
+    },
+    {
+     "value": "42",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps",
+    "file": "logs/2026-12-03-thermalservice.txt",
+    "heading": null,
+    "lines": "33–35"
+   },
+   "belongs": "link 5; answers O9.1 (light 40, moderate 42 and critical 47 °C, beside the severe line D5.38 holds); staged again as QAD1",
+   "checked": "",
+   "digest": "c5c653f889d5",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The headroom values are rounded differently from the excerpt’s figures."
+     },
+     "chain": {
+      "v": "fail",
+      "r": "The newer record says the light, moderate, and critical thresholds remain unread."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD2",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 14,
+   "data": "Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "55",
+     "unit": "°C"
+    },
+    {
+     "value": "85",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "same file, line 32",
+    "file": null,
+    "heading": null,
+    "lines": "32"
+   },
+   "belongs": "link 5; adds to D5.38 (the battery's own thresholds); staged again as QAD2",
+   "checked": "",
+   "digest": "ed91fe65bad6",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The battery threshold values and absence of lower steps describe one threshold state."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt shows five absent lower thresholds followed by 55.0 and 85.0 °C."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records battery thresholds under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD3",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 15,
+   "data": "The skin sensor still read status 1 at 38.7 °C (39.8 cached, `mStatus=1`) while cooling; rising, status 1 came at 40 °C (headroom 0.84; run A line 2745, run E line 10665) *(corrected 5 Dec: this said \"status 1 from about 38 °C\")*",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "38.7",
+     "unit": "°C"
+    },
+    {
+     "value": "39.8",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": "°C"
+    },
+    {
+     "value": "0.84",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "10665",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "same file, lines 18, 27",
+    "file": null,
+    "heading": null,
+    "lines": "18, 27"
+   },
+   "belongs": "link 5; adds to D5.19 and D5.38 (Samsung's sensor held status 1 down to about 38 °C while cooling; rising, it came at the 40 °C light line); staged again as QAD3",
+   "checked": "",
+   "digest": "bb56b6de0517",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt gives readings but does not identify the device or how they were obtained."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The paired readings and status describe one skin-sensor state."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt gives both readings but does not identify either as current or cached."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate status and threshold readings are from different conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD4",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 16,
+   "data": "`f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "45",
+     "unit": ""
+    },
+    {
+     "value": "4096",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 11, link 10 and link 16; corrects C11.5 in part (only `gpuclk` is refused; `thermal_pwrlevel` and `max_pwrlevel` are readable); adds to D11.12 and D16.33 (the library is on the phone); answers O9.11 in part (kernel, page size); staged again as QAD4",
+   "checked": "",
+   "digest": "d7b1b956959c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "No source excerpt identifies the device or origin of these figures."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines kernel, page-size, permission, game-mode, and library-presence findings."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source excerpt is available to verify the claims."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates mention related GPU readings, but for another date or device."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD5",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 17,
+   "data": "`/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "465172",
+     "unit": ""
+    },
+    {
+     "value": "971516",
+     "unit": ""
+    },
+    {
+     "value": "640764",
+     "unit": ""
+    },
+    {
+     "value": "4.1",
+     "unit": "GiB"
+    },
+    {
+     "value": "1408068",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`logs/2026-12-03-meminfo.txt`",
+    "file": "logs/2026-12-03-meminfo.txt",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 10; answers O9.11 in part (memory and swap; `/proc/swaps` is refused over adb); adds to D10.17; staged again as QAD5",
+   "checked": "",
+   "digest": "93a49c8b222c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt contains memory readings but does not identify the device or how they were obtained."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines several memory quantities, a derived swap amount, and a permission result."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt omits the claimed `/proc/swaps` permission result."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records these memory quantities under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD6",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 18,
+   "data": "Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "4032812",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "owner's terminal (chat, 4 Dec 02:4x); C",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7 and link 10; adds to D7.37 (where the kit can read battery current: `dumpsys battery`, not the sysfs file); staged again as QAD6",
+   "checked": "",
+   "digest": "691556789abf",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt gives battery readings but does not identify whose device they came from."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines an access error, a current reading, and several other battery measurements."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The current reading is present, but the excerpt is silent about the permission error."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records battery current under these conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD7",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 19,
+   "data": "4,706 MiB was in compressed swap at the heat check at 01:28, minutes after a fresh restart *(corrected 5 Dec: this said a restart \"left\" it; zram is RAM and starts empty at boot, so the swap had refilled [inferred; the grading of 4 Dec, P3])*",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "4706",
+     "unit": "MiB"
+    },
+    {
+     "value": "28",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "R, RR3",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 and link 10; contradicts C5.12's \"restart the phone (it empties the swap)\" (the chain line is older); bears on C10.5; staged again as QAD7",
+   "checked": "",
+   "digest": "6e4e3350e7cc",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source identifies the readings as the owner's terminal output and kit log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports one memory quantity, with units and restart context."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source records 4,706 MiB still in swap after the fresh restart."
+     },
+     "chain": {
+      "v": "fail",
+      "r": "C5.12 says a restart empties swap, contradicting the recorded 4,706 MiB."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD8",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 25,
+   "data": "CPU caps rise as headroom falls, all at status 0. At the title screen on 3 Dec (84 lines): 2,400 / 2,438 MHz at 0.77–0.80; 2,745 / 2,649–3,072 at 0.76–0.78; 3,072 / 3,513–3,840 at 0.74–0.76; the top clocks 3,532 / 4,473 at 0.71–0.74. Over all 500 status-0 lines of the three logs the steps overlap: the top pair on 234 lines (headroom 0.55–0.77), a lower pair on 32 lines under 0.73, and 2,227 / 2,246 (29 lines) and 1,996 / 1,958 (25 lines) only in run E's house minutes, at 0.73–0.80",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "84",
+     "unit": ""
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    },
+    {
+     "value": "2438",
+     "unit": "MHz"
+    },
+    {
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "2649",
+     "unit": ""
+    },
+    {
+     "value": "3072",
+     "unit": ""
+    },
+    {
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "0.78",
+     "unit": ""
+    },
+    {
+     "value": "3513",
+     "unit": ""
+    },
+    {
+     "value": "3840",
+     "unit": ""
+    },
+    {
+     "value": "0.74",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
+     "value": "500",
+     "unit": ""
+    },
+    {
+     "value": "234",
+     "unit": ""
+    },
+    {
+     "value": "0.55",
+     "unit": ""
+    },
+    {
+     "value": "32",
+     "unit": ""
+    },
+    {
+     "value": "0.73",
+     "unit": ""
+    },
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "2246",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W overlay lines 244, 845; T (warmup-3dec rows; every status-0 row for the second sentence)",
+    "file": null,
+    "heading": null,
+    "lines": "244, 845"
+   },
+   "belongs": "link 5; contradicts C5.13's \"policy, not heat\" (the chain line is older): at status 0 the CPU caps follow headroom; staged again as QAD8",
+   "checked": "",
+   "digest": "f57d50ae79ab",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is the Fold 7 warmup log and its corresponding timeline."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports CPU caps across headroom conditions as one comparative finding, with MHz units."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt supports some caps, but does not show the stated 0.73-and-under condition."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates discuss CPU caps at different headroom readings or on another date."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD9",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 26,
+   "data": "GPU cap at status 0, over the 500 status-0 lines of the three logs: 1,200 MHz on 355 (headroom 0.55–0.80; 314 of the 322 lines at 0.75 and under); 1,050–1,100 on 19 (0.71–0.78); **832–967 MHz on 126, at 0.76–0.80**, every line of run E from 03:14:34 to 03:24:59 (the house; the last line, at cap 20, is the porch's first): 900 on 93, 967 on 21, 832 on 12 (at 0.77–0.79) *(corrected 5 Dec: this said 900–967, leaving out 832; then \"12 of the 147 status-0 lines\", which counted a porch line)*",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "500",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "355",
+     "unit": ""
+    },
+    {
+     "value": "0.55",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "314",
+     "unit": ""
+    },
+    {
+     "value": "322",
+     "unit": ""
+    },
+    {
+     "value": "0.75",
+     "unit": ""
+    },
+    {
+     "value": "1050",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
+     "value": "0.78",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": ""
+    },
+    {
+     "value": "967",
+     "unit": "MHz"
+    },
+    {
+     "value": "126",
+     "unit": ""
+    },
+    {
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "34",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "59",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": ""
+    },
+    {
+     "value": "93",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "0.79",
+     "unit": ""
+    },
+    {
+     "value": "147",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "T (every status-0 row; run-e rows 03:12–03:25)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 and link 11; adds to D5.40 and D11.5 (the GPU cap falls to 832–967 MHz inside status 0, from headroom 0.76); bears on D6.23, which counts a GPU cap under 85 % as a warm phone; staged again as QAD9",
+   "checked": "",
+   "digest": "798c3800411d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source identifies run E's Fold 7 timeline."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports GPU cap ranges across headroom conditions, with MHz units."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "The related GPU-cap candidate is from a different run, date, and thermal condition."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD10",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 27,
+   "data": "At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "160",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    }
+   ],
+   "source": {
+    "cell": "T (all three runs' title rows); owner's screen, 01:42",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18 and link 11; beside D5.50 (with the floor at 0 the title screen runs at the GPU's lowest step); staged again as QAD10",
+   "checked": "",
+   "digest": "5fc2e963c903",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is the Fold 7 title-screen warmup log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one GPU clock reading and cap, with MHz units and context."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source records GPU clocks of 160/1,200 MHz during the warmup."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate describes documented clock tables, not a reading under this condition."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD11",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 33,
+   "data": "The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either",
+   "label": "[F7]",
+   "figures": [],
+   "source": {
+    "cell": "W line 501; A line 460",
+    "file": null,
+    "heading": null,
+    "lines": "501"
+   },
+   "belongs": "link 18 and link 5; contradicts D18.32's \"The warm-up is unfinished\" (the chain line is older); the end line D18.44 describes, read on the phone; meets the condition C5.8 sets; staged again as QAD11",
+   "checked": "",
+   "digest": "1b4dfe9da1ab",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The dated Fold 7 log excerpts tie the prewarm figures to the owner's phone."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines warm-up counts and times with a separate claim about missing log lines."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpts show both prewarm times but do not establish whether the specified lines are absent from either full log."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "The conflicting unfinished-warm-up candidate refers to earlier dates, so it does not settle these runs."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD12",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 34,
+   "data": "Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true`",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "3.9",
+     "unit": ""
+    },
+    {
+     "value": "4.0",
+     "unit": ""
+    },
+    {
+     "value": "4.17",
+     "unit": ""
+    },
+    {
+     "value": "4.20",
+     "unit": "V"
+    },
+    {
+     "value": "16.5",
+     "unit": "W"
+    },
+    {
+     "value": "33.1",
+     "unit": ""
+    },
+    {
+     "value": "34.1",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "C rows 02:42–02:43",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to D5.53 (the owner's charger: about 16.5 W, battery 33–34 °C); staged again as QAD12",
+   "checked": "",
+   "digest": "9348bf992019",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The charging table is the owner's logged battery reading."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines current, voltage, power, temperature, and charger state."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt does not identify the charger as the owner's wall charger."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate reports a battery temperature on another phone during charging."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD13",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 35,
+   "data": "Between 02:41:00 and 02:41:38 the charger connection dropped and came back 8 times",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "C",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; a condition of the 4 Dec sitting, beside RD12; staged again as QAD13",
+   "checked": "",
+   "digest": "8f958bf9c2b5",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The owner-linked charging log records this connection event."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the number of connection drops in a stated interval."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives the same interval and says the connection dropped and came back eight times."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records a conflicting charger-connection count for this interval."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD14",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 36,
+   "data": "Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "34.1",
+     "unit": ""
+    },
+    {
+     "value": "25.2",
+     "unit": "°C"
+    },
+    {
+     "value": "57",
+     "unit": ""
+    },
+    {
+     "value": "20.6",
+     "unit": "°C"
+    },
+    {
+     "value": "63",
+     "unit": ""
+    },
+    {
+     "value": "90",
+     "unit": "mA"
+    },
+    {
+     "value": "3.9",
+     "unit": "V"
+    },
+    {
+     "value": "0.3",
+     "unit": "W"
+    }
+   ],
+   "source": {
+    "cell": "C",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; answers O9.8 in part (cool-down of the battery reading, open, screen off, unplugged); beside D5.34; staged again as QAD14",
+   "checked": "",
+   "digest": "6364443bb3fc",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The dated battery and rest-current readings come from the owner's log."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines cooling, room temperature, current draw, and power."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt supports the unplugged interval, temperatures, room reading, and stated rest-draw figures."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate gives a charging temperature on another phone, not a comparable post-unplug reading."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD15",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 37,
+   "data": "03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "15",
+     "unit": "min"
+    },
+    {
+     "value": "29.1",
+     "unit": "°C"
+    },
+    {
+     "value": "0.47",
+     "unit": ""
+    },
+    {
+     "value": "26.1",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "R, RR6",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to D5.34 (the state after 15 min of rest: skin 29.1 °C, headroom 0.47); staged again as QAD15",
+   "checked": "",
+   "digest": "41d7b05a4bbf",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies the owner's terminal and kit log as the reading sources."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one timed heat-check reading with its conditions and measurements."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The time, conditions, and four readings match the RR6 excerpt."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates report similar readings on other dates or under different conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD16",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 38,
+   "data": "21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "18",
+     "unit": ""
+    },
+    {
+     "value": "34.3",
+     "unit": "°C"
+    },
+    {
+     "value": "0.64",
+     "unit": ""
+    },
+    {
+     "value": "31.7",
+     "unit": "°C"
+    },
+    {
+     "value": "21.1",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "R, RR2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; beside RD15 (on the charger, screen off, the skin sits at 34.3 °C); staged again as QAD16",
+   "checked": "",
+   "digest": "3fa28007ad3d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies these readings as the owner's terminal readings."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines separate skin, headroom, battery, and room measurements."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The time, charging context, and listed readings match RR2."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates touch headroom or battery readings under different dates or conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD17",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 39,
+   "data": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.76–0.80 at the start, then 0.71–0.74, and first read 0.70 at 01:41, 8 min in (the log's pace lines; 0.72–0.74 was the overlay's 10 s forecast)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.69",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": ""
+    },
+    {
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
+     "value": "0.74",
+     "unit": ""
+    },
+    {
+     "value": "0.70",
+     "unit": ""
+    },
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "8",
+     "unit": "min"
+    },
+    {
+     "value": "0.72",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; refines C5.7 and C5.12 (read the start check at the title screen after it settles, not at idle); staged again as QAD17",
+   "checked": "",
+   "digest": "91011877003a",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The readings come from the owner's run log and notes."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It describes one headroom trend across idle and title-screen conditions."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The notes give 0.69 idle, 0.72–0.74 on the title screen, then 0.70."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate discusses title-screen heat on a different date."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD18",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 45,
+   "data": "Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.70",
+     "unit": ""
+    },
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "20.6",
+     "unit": ""
+    },
+    {
+     "value": "21.1",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "T; notes A",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; the start state of run A, the run O9.2 asks for; staged again as QAD18",
+   "checked": "",
+   "digest": "2b9e94a8be5f",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt ties the run and setup to the owner's phone."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one start reading and its accompanying conditions."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt does not show the claimed 01:43:23 reading."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate gives a related start headroom reading from another date."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD19",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 46,
+   "data": "The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "44",
+     "unit": ""
+    },
+    {
+     "value": "13",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "s"
+    },
+    {
+     "value": "0.84",
+     "unit": ""
+    },
+    {
+     "value": "35",
+     "unit": "s"
+    },
+    {
+     "value": "0.92",
+     "unit": ""
+    },
+    {
+     "value": "2",
+     "unit": "min"
+    },
+    {
+     "value": "55",
+     "unit": "s"
+    },
+    {
+     "value": "1.00",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "T (run-a rows 01:44:13–01:47:08)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; answers O9.2 (status 2 at 35 s and status 3 at 2 min 55 s, from a 0.70 start); beside D5.33; staged again as QAD19",
+   "checked": "",
+   "digest": "9cc32177c0b2",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies a run log but not whose device produced it."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports one sequence of status and headroom changes after the save loaded."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The logged timestamps and status/headroom values match the stated elapsed times."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates mention status readings from different dates or session conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD20",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 47,
+   "data": "From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "0.94",
+     "unit": ""
+    },
+    {
+     "value": "1.03",
+     "unit": ""
+    },
+    {
+     "value": "525",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": "MHz"
+    },
+    {
+     "value": "607",
+     "unit": ""
+    },
+    {
+     "value": "734",
+     "unit": ""
+    },
+    {
+     "value": "287",
+     "unit": ""
+    },
+    {
+     "value": "331",
+     "unit": ""
+    },
+    {
+     "value": "960",
+     "unit": ""
+    },
+    {
+     "value": "2918",
+     "unit": "MHz"
+    },
+    {
+     "value": "1017",
+     "unit": ""
+    },
+    {
+     "value": "3283",
+     "unit": "MHz"
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "T",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 and link 11; adds to D5.40 and D11.5 (the caps while status 3 held for 27 min); staged again as QAD20",
+   "checked": "",
+   "digest": "0486e02c2998",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies a run log but not whose device produced it."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines status, headroom, GPU cap, and CPU cap claims."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt records a 1,100 MHz GPU cap, exceeding the claimed 1,050 MHz maximum."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates discuss CPU or GPU caps from other dates or conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD21",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 48,
+   "data": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 pass calls (286 render passes). *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "1055",
+     "unit": ""
+    },
+    {
+     "value": "126",
+     "unit": ""
+    },
+    {
+     "value": "21.9",
+     "unit": "fps"
+    },
+    {
+     "value": "607",
+     "unit": ""
+    },
+    {
+     "value": "660",
+     "unit": "MHz"
+    },
+    {
+     "value": "107",
+     "unit": ""
+    },
+    {
+     "value": "65",
+     "unit": ""
+    },
+    {
+     "value": "45.5",
+     "unit": "ms"
+    },
+    {
+     "value": "11.3",
+     "unit": ""
+    },
+    {
+     "value": "22.1",
+     "unit": "ms"
+    },
+    {
+     "value": "13.9",
+     "unit": ""
+    },
+    {
+     "value": "576",
+     "unit": ""
+    },
+    {
+     "value": "286",
+     "unit": ""
+    },
+    {
+     "value": "33.0",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "T (run-a rows with 1,000–1,100 draws; medians)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 and link 7; contradicts C5.4's \"30 in light scenes (likely, unproven)\" and C7.1's 30 in light scenes, on the bare phone (the chain lines are older); staged again as QAD21",
+   "checked": "",
+   "digest": "885b9ea76593",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "FPS, GPU time, and host CPU time are separate quantities that could each stand as a line."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt does not identify Link's house or substantiate the stated median."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "The closest house comparison is on another device, so it neither confirms nor contradicts this result."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD22",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 49,
+   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 pass calls (933 render passes). *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "3250",
+     "unit": ""
+    },
+    {
+     "value": "191",
+     "unit": ""
+    },
+    {
+     "value": "12.2",
+     "unit": "fps"
+    },
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "734",
+     "unit": "MHz"
+    },
+    {
+     "value": "172",
+     "unit": ""
+    },
+    {
+     "value": "95",
+     "unit": ""
+    },
+    {
+     "value": "82.1",
+     "unit": "ms"
+    },
+    {
+     "value": "39.2",
+     "unit": ""
+    },
+    {
+     "value": "58.1",
+     "unit": "ms"
+    },
+    {
+     "value": "31.8",
+     "unit": ""
+    },
+    {
+     "value": "1869",
+     "unit": ""
+    },
+    {
+     "value": "933",
+     "unit": ""
+    },
+    {
+     "value": "40.8",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "T (run-a rows with 3,200–3,400 draws; medians)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7 and link 5; contradicts C7.1's \"20 before open areas\" and C5.4's 20 outdoors, at Draw distance Auto (the chain lines are older); staged again as QAD22",
+   "checked": "",
+   "digest": "e0857327c55b",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "FPS, draw count, GPU time, and host CPU time are separate quantities that could each stand as a line."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt gives 76.0 ms at 660 MHz, not 734 MHz; it also does not identify the porch setting."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate gives a conflicting porch result under these same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD23",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 50,
+   "data": "The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen",
+   "label": "[F7]",
+   "figures": [],
+   "source": {
+    "cell": "T (floor column)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18 and link 5; answers O9.5 in part (the floor that follows the frame sits at 100 % in every play window); staged again as QAD23",
+   "checked": "",
+   "digest": "33d74a467a57",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The play-window state and title-screen state are two separate findings."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt shows 100% readings but does not identify a title-screen reading."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate records 0% in menus and 100% in play, consistent with the line."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD24",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 51,
+   "data": "MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1090",
+     "unit": "MiB"
+    },
+    {
+     "value": "5190",
+     "unit": "MiB"
+    },
+    {
+     "value": "3610",
+     "unit": ""
+    },
+    {
+     "value": "6878",
+     "unit": "MiB"
+    }
+   ],
+   "source": {
+    "cell": "A `[mem] rss` lines (`f7 heat log`)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 and link 10; adds to D5.55 and D5.12 (memory in a session: 5.2 GiB of the game in compressed swap); bears on C10.5; staged again as QAD24",
+   "checked": "",
+   "digest": "4e9912817523",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies a Banana Native test log but does not say whose device produced it."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "Available memory, game memory in swap, and total swap use are separate findings."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt does not contain the stated 1,090 MiB, 5,190 MiB, or 6,878 MiB figures."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates report swap and memory readings from other dates or sessions, not these conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD25",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 52,
+   "data": "End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "45.0",
+     "unit": "°C"
+    },
+    {
+     "value": "42.0",
+     "unit": ""
+    },
+    {
+     "value": "50.3",
+     "unit": ""
+    },
+    {
+     "value": "43.0",
+     "unit": ""
+    },
+    {
+     "value": "32.7",
+     "unit": ""
+    },
+    {
+     "value": "36.4",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "R, RR4",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; the end state of run A; staged again as QAD25",
+   "checked": "",
+   "digest": "9adf64210bf7",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt explicitly identifies the readings as an owner's ADB dump."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "Thermal status, skin temperature, AP temperature, and battery temperature are separate findings."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The end-of-run excerpt matches the stated status and cached/current temperature pairs."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate conflicts with these end-of-run readings under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD26",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 53,
+   "data": "Cool-down, open, screen off, unplugged: skin 42.0 → 36.0 °C, headroom 0.90 → 0.70, battery 36.4 → 33.1 °C; READY after 3.0 min",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "42.0",
+     "unit": ""
+    },
+    {
+     "value": "36.0",
+     "unit": "°C"
+    },
+    {
+     "value": "0.90",
+     "unit": ""
+    },
+    {
+     "value": "0.70",
+     "unit": ""
+    },
+    {
+     "value": "36.4",
+     "unit": ""
+    },
+    {
+     "value": "33.1",
+     "unit": "°C"
+    },
+    {
+     "value": "3.0",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "R, RR5",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; answers O9.8 in part (cool-down time, skin only); beside D5.34's model for the open phone (the skin's excess over the room fell 28 % in 3.0 min, where the model gives 40 %); staged again as QAD26",
+   "checked": "",
+   "digest": "2a55a0feeeb3",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies these readings as the owner's run A cool-down log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The measurements and READY time describe one cool-down state under the stated conditions."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The values and conditions match RR5, with 3.03 minutes rounded to 3.0."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this cool-down sequence under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD27",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 54,
+   "data": "The owner felt the back near the bottom of the camera \"noticeably warm\" at 1:57",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "57",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "notes A",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; the owner's own observation in run A, beside RD25",
+   "checked": "",
+   "digest": "4e94e9c22c6d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt attributes this observation to the owner's notes for run A."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "This is one timed observation of the phone's warmth."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The location, wording, and time match the run A notes."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate gives a conflicting warmth observation under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD28",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 60,
+   "data": "Cooler BR62 on its magnetic sheet over the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the title-screen check; phone unplugged, open, on a stand",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "40",
+     "unit": "W"
+    }
+   ],
+   "source": {
+    "cell": "notes E; the cooler's manual",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; corrects S5.1 (the cooler's modes and its mount); the set-up of run E, the first cooler run O9.8 asks for; staged again as QAD27",
+   "checked": "",
+   "digest": "00b6c4f85d34",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies this as the owner's run E setup."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "These details together describe one run setup."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The cooler, charging, lighting, attachment, and phone setup match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts this recorded setup under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD29",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 61,
+   "data": "Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.60",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": "°C"
+    },
+    {
+     "value": "20",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "E line 244 (overlay); RD15",
+    "file": null,
+    "heading": null,
+    "lines": "244"
+   },
+   "belongs": "link 5; the start state of run E; staged again as QAD28",
+   "checked": "",
+   "digest": "56a5ed5ecca9",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows a runtime log reading but does not identify whose device produced it."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The values and rest condition describe one start state."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt supports the overlay values, but not the first-line timing or roughly 20-minute post-charge rest."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates discuss headroom in other sessions or settings, so they neither confirm nor contradict this reading."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD30",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 62,
+   "data": "Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "34",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "notes E",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; confounds of run E (the mount slid, the room's AC ran): read RD31 and RD32 with them; staged again as QAD29",
+   "checked": "",
+   "digest": "a898e4f1849d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies these confounds in the owner's run E notes."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "Cooler reseating and apartment airflow are separate findings that could each stand alone."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt does not establish that the cooler slid before every listed reseating."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records these run E confounds differently under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD31",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 63,
+   "data": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 pass calls (281 render passes) (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "1025",
+     "unit": ""
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "54",
+     "unit": ""
+    },
+    {
+     "value": "162",
+     "unit": ""
+    },
+    {
+     "value": "0.73",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "1050",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": ""
+    },
+    {
+     "value": "967",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": ""
+    },
+    {
+     "value": "92",
+     "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "2.0",
+     "unit": ""
+    },
+    {
+     "value": "2.7",
+     "unit": "GHz"
+    },
+    {
+     "value": "28.8",
+     "unit": "fps"
+    },
+    {
+     "value": "29.7",
+     "unit": ""
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "34.6",
+     "unit": "ms"
+    },
+    {
+     "value": "31",
+     "unit": ""
+    },
+    {
+     "value": "46",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "37",
+     "unit": ""
+    },
+    {
+     "value": "8.0",
+     "unit": ""
+    },
+    {
+     "value": "17.8",
+     "unit": "ms"
+    },
+    {
+     "value": "22",
+     "unit": ""
+    },
+    {
+     "value": "10.8",
+     "unit": ""
+    },
+    {
+     "value": "565",
+     "unit": ""
+    },
+    {
+     "value": "281",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "T (run-e rows 03:11–03:24 at cap 30)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 and link 7; answers O9.8 in part (the cooler); first support for the 30 in light scenes of C7.1 and C5.4, with a cooler, in one confounded run; staged again as QAD30",
+   "checked": "",
+   "digest": "500254082d26",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It joins multiple independent findings: status, headroom, clocks, frame rate and frame times."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts the house run's measured frame rate under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD32",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 64,
+   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the caps at their top; the prime cores ran 1,017 MHz on 43; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 pass calls (909 render passes); recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87; \"render passes\" were pass calls (begin, end and clear: `vka_enc.c` L573)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "20",
+     "unit": "s"
+    },
+    {
+     "value": "3090",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "33",
+     "unit": ""
+    },
+    {
+     "value": "89",
+     "unit": ""
+    },
+    {
+     "value": "0.83",
+     "unit": ""
+    },
+    {
+     "value": "0.94",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "56",
+     "unit": ""
+    },
+    {
+     "value": "34",
+     "unit": ""
+    },
+    {
+     "value": "78",
+     "unit": ""
+    },
+    {
+     "value": "0.68",
+     "unit": ""
+    },
+    {
+     "value": "0.74",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": ""
+    },
+    {
+     "value": "76",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": ""
+    },
+    {
+     "value": "64",
+     "unit": ""
+    },
+    {
+     "value": "1017",
+     "unit": "MHz"
+    },
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
+     "value": "36",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": ""
+    },
+    {
+     "value": "1050",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": "MHz"
+    },
+    {
+     "value": "2918",
+     "unit": ""
+    },
+    {
+     "value": "3283",
+     "unit": ""
+    },
+    {
+     "value": "11.95",
+     "unit": "fps"
+    },
+    {
+     "value": "11.3",
+     "unit": ""
+    },
+    {
+     "value": "14.7",
+     "unit": ""
+    },
+    {
+     "value": "83.7",
+     "unit": "ms"
+    },
+    {
+     "value": "41.3",
+     "unit": ""
+    },
+    {
+     "value": "61.1",
+     "unit": "ms"
+    },
+    {
+     "value": "33.2",
+     "unit": ""
+    },
+    {
+     "value": "1820",
+     "unit": ""
+    },
+    {
+     "value": "909",
+     "unit": ""
+    },
+    {
+     "value": "94.0",
+     "unit": "ms"
+    },
+    {
+     "value": "87",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "T (run-e rows 03:25–03:41)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7 and link 11; bears on L11.3: 48.6 ms of GPU at 1,200 MHz in a dense view, close to its 38–45 ms, not confirmed (the L11.3 row of logic-and-conclusions.md); contradicts C7.1's \"20 before open areas\" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31",
+   "checked": "",
+   "digest": "171901539f73",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the status timeline with several independent performance measurements."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The stated porch readings and time ranges match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate's 20 fps inference concerns a different scene workload, not this porch run."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD33",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 65,
+   "data": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 15–24 °C in the overlay's log lines during play (15 from 03:34); room 20.6 °C *(corrected 5 Dec from 18–20)*",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "21",
+     "unit": "°C"
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": "°C"
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "34",
+     "unit": ""
+    },
+    {
+     "value": "20.6",
+     "unit": "°C"
+    },
+    {
+     "value": "18",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "notes E; E overlay lines",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to S5.1 and D5.51 (the cooler chilled the battery under it below the room's temperature); staged again as QAD32",
+   "checked": "",
+   "digest": "3070600ba548",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt ties these overlay readings to the Fold 7 run and its phone."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports battery temperature over one run; room temperature is a condition."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt shows 19 °C in a log line but does not establish the full 18–20 °C range."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates mention battery temperatures under different dates or conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD34",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 66,
+   "data": "End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "42",
+     "unit": ""
+    },
+    {
+     "value": "31.7",
+     "unit": "°C"
+    },
+    {
+     "value": "29.8",
+     "unit": "°C"
+    },
+    {
+     "value": "16.1",
+     "unit": "°C"
+    },
+    {
+     "value": "25.6",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "R, RR7; notes E",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; the end state of run E; staged again as QAD33",
+   "checked": "",
+   "digest": "eaf3ff8897e3",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The readings are from the Fold 7 run's thermal-service dump."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines thermal status, several temperatures and the glass condition."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The glass being dry is recorded at 03:43, not at the 03:42 dump."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates touch skin temperature or thermal status under different dates or conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD35",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 67,
+   "data": "Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
+     "value": "29.9",
+     "unit": "°C"
+    },
+    {
+     "value": "0.50",
+     "unit": ""
+    },
+    {
+     "value": "21.1",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "R, RR8",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; answers O9.8 in part (after the cooled run the start check passed at once); staged again as QAD34",
+   "checked": "",
+   "digest": "d5dddf65631e",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The check is identified as the Fold 7 run's reading."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one cool-down check with its measured readings."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The 03:43 READY result and all three readings match RR8."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates touch these quantities under different dates or conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD36",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 68,
+   "data": "Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": "%"
+    },
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": "%"
+    },
+    {
+     "value": "34",
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "cell": "E overlay lines 244 ff.; the 03:41:15 log's overlay line",
+    "file": null,
+    "heading": null,
+    "lines": "244"
+   },
+   "belongs": "link 5 and link 7; adds to D5.52 (battery drain in play with the cooler, the kit's watts unread); staged again as QAD35",
+   "checked": "",
+   "digest": "e3e5e89ff682",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The F7 app path and overlay log tie the battery reading to the owner's phone."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The percentages and elapsed time describe one battery change over an interval."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt shows 51%, but not 24% at 03:41 or the stated interval."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same battery change."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD37",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 69,
+   "data": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 922 MiB (E line 1244; 1,289 in the `[mem]` lines); 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "922",
+     "unit": "MiB"
+    },
+    {
+     "value": "1244",
+     "unit": ""
+    },
+    {
+     "value": "1289",
+     "unit": ""
+    },
+    {
+     "value": "5167",
+     "unit": "MiB"
+    },
+    {
+     "value": "2898",
+     "unit": ""
+    },
+    {
+     "value": "8829",
+     "unit": "MiB"
+    }
+   ],
+   "source": {
+    "cell": "T; E `[mem] rss` lines",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18, link 10 and link 5; beside RD23 and RD24, for run E; staged again as QAD35",
+   "checked": "",
+   "digest": "5ed8e091fd36",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The timeline and log paths identify Fold 7 runs."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines GPU floor, available memory, game swap, and total swap as separate findings."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt supports the GPU floor, but does not show the memory or swap figures."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "The candidates' memory and swap figures concern other dated sessions."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD38",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 75,
+   "data": "2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "0.89",
+     "unit": ""
+    },
+    {
+     "value": "35",
+     "unit": "°C"
+    },
+    {
+     "value": "8",
+     "unit": "s"
+    },
+    {
+     "value": "85",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "`logs/2026-12-02-162444-…log` line 47 and its digest",
+    "file": null,
+    "heading": null,
+    "lines": "47"
+   },
+   "belongs": "link 5 and link 18; a hot start, void under C5.1; build 4's warm-start notice shown on the phone; beside D5.55 (closed in the background for memory); staged again as QAD36",
+   "checked": "",
+   "digest": "082a32da612f",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "No source text identifies where these observations came from."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines start conditions, a notice and launch timing, and a later background closure."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text was available to verify the claims."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Candidates discuss other starts or sessions, not this 16:24 run."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD39",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 76,
+   "data": "Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read",
+   "label": "[F7]",
+   "figures": [],
+   "source": {
+    "cell": "owner's `dumpsys package` output (chat, 4 Dec)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; beside S5.1 (the cooler's companion app, not needed to run the cooler); staged again as QAD37",
+   "checked": "",
+   "digest": "ed49420b0615",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "No source text identifies where the permission findings came from."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines install-time permission grants with the separate finding about runtime grants."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text was available to verify the permissions."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this app's permission grants."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD40",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 77,
+   "data": "The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area",
+   "label": "[vendor]",
+   "figures": [
+    {
+     "value": "40",
+     "unit": "W"
+    }
+   ],
+   "source": {
+    "cell": "the printed manual (owner's photos, 4 Dec)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; corrects S5.1 (the manual's mode names, its charger and its plate); staged again as QAD38",
+   "checked": "",
+   "digest": "bc0320138eb2",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "No source text is available to establish that these are the maker's claims."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines operating modes, button functions, a charger requirement, and mounting instructions."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text was available to verify the manual's details."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates do not record these cooler specifications or controls."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD41",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 78,
+   "data": "Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick",
+   "label": "[F7]",
+   "figures": [],
+   "source": {
+    "cell": "owner's terminal (chat)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; bears on C5.1's \"over wireless debugging\" and on the kit's device pick; staged again as QAD39",
+   "checked": "",
+   "digest": "ab70aa4b80cd",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "No source excerpt identifies where these observations came from."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It joins the debugging shutdown, duplicate listing, and kit refusal as separate findings."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text is available to verify the claims."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts these specific observations."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD42",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 79,
+   "data": "The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/`",
+   "label": "[F7]",
+   "figures": [],
+   "source": {
+    "cell": "owner's terminal (chat, 4 Dec)",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18; how logs leave the F7 app (Share log sends only the newest); staged again as QAD39",
+   "checked": "",
+   "digest": "d4e823d9f001",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "No source excerpt identifies where these claims came from."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It makes separate claims about Share log and reading older logs with adb."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text is available to verify the claims."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts these specific log-access claims."
+     }
+    }
+   }
+  },
+  {
+   "id": "RD43",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
+   "row": 80,
+   "data": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play, other than from the overlay's whole percents (the kit's bench was not run; those give about 6.0–6.8 W in run A's play and 8.1–8.9 W in run E: GRD6, `chain verify` V3; *corrected 5 Dec:* this said battery watts were not measured at all); the fully rested values after hours",
+   "label": "—",
+   "figures": [
+    {
+     "value": "6.0",
+     "unit": ""
+    },
+    {
+     "value": "6.8",
+     "unit": "W"
+    },
+    {
+     "value": "8.1",
+     "unit": ""
+    },
+    {
+     "value": "8.9",
+     "unit": "W"
+    }
+   ],
+   "source": {
+    "cell": "—",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; what the two runs did not measure",
+   "checked": "",
+   "digest": "646ecb8a425c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The dash marks missing measurements, as specified."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It lists several distinct missing measurements."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text is available to verify the missing-data statement."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates mention proposed readings and methods, not contrary measured values."
+     }
+    }
+   }
+  }
+ ]
+}

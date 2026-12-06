@@ -4,6 +4,6 @@
 
 [doc] GitHub · https://github.com/Sikarugir-App/Sikarugir · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Pull requests and issues the research follows
 
-**Pull requests and issues it will follow:** #258
+- [#258](https://github.com/Sikarugir-App/Sikarugir/issues/258) issue: **closed** 3 Sep 2026 · “Rockstar Games Launcher: installer deadlocks waiting on its service; launcher then fails to initialize (CX 25/26-only today)” · cited in kit/gamenative/README.md

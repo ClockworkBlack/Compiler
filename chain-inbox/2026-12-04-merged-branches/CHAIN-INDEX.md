@@ -5,17 +5,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - Files: 1; cited by the chain: 1; not cited: 0.
 - Sections: 2; in the chain: 2; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
 
 ### README.md
 
 - **Title:** Facts from the branches merged on 4 December 2026, staged for the chain
-- **Labels used:** [F7] [other] [doc] [vendor] [inferred]
-- **Cited as a whole by:** M21.3
+- **Labels used:** [doc]
+- **Cited as a whole by:** D20.65, M21.3
 
 | Section | Chain lines |
 |---|---|
-| Data | (the file as a whole) |
+| Data | M25.1 |
 | Open items | (the file as a whole) |

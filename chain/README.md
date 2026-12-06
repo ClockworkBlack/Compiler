@@ -1,19 +1,19 @@
 # Chain of thought: the research as data and logic
 
-This folder is the project's reasoning in a form that can be followed step by step. The reports under `research/` are the long form; here each step is reduced to its **data** (what was measured or read, and where), its **logic** (what follows from which data) and its **conclusions** (with whether they still hold). `CLAUDE.md` loads this page into every Claude session, so the spine below is always in mind; open a link's file for its data, or ask `f7 chain` (below).
+The project's reasoning, step by step. The reports under `research/` are the long form; here each step is reduced to its **data** (what was measured or read, and where), its **logic** (what follows from which data) and its **conclusions** (with whether they still hold). `CLAUDE.md` loads this page into every session; open a link's file for its data, or ask `f7 chain` (below).
 
 ## How to read it
 
-- Links 1–19 and 21–45 (20 is free until the merge): 1–9 the reasoning as it ran; 10–19 the research tracks of 2–3 December, one layer each (the phone, GPU, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative, Banana Native, Dolphin and the ports); 21 the branches merged on 4 Dec; 22 the queue's findings; 23–44 the rest of the queue, by layer; 45 the phone's runs and reads of 3–5 Dec (numbered 20 until 6 Dec). Each link names at its top the links it rests on and leads to.
-- Every line has an ID: **D** data, **L** logic, **C** conclusion, **O** open item; many links also have **S** settings (where, and its state), **B** builds and **M** pointers to the detail. `D5.3` is the third data line of link 5. Logic, conclusions, settings and builds name the IDs they follow from, so any of them can be traced back to its evidence.
-- Data carries the research labels: [F7] a Fold 7 (whose, when not the owner's), [8E] another 8 Elite device, [other], [doc], [vendor], [report], [inferred], [lead]; a dash marks missing data.
+- There are twenty links. Links 1–9 are the reasoning as it ran, from the first question to the next data. Links 10–19 hold what the research tracks of 2–3 December found, one layer each, from the phone up (the spine names them); link 20, measuring on the phone, came with the fold-in of 5 December. Links 21–45 came from a second line of work of 4–6 December, merged here on 6 December; their lines are being moved into links 1–20 ([the merge plan](../handoff/2026-12-06-merge/PLAN.md), step 3), after which the numbers 21–45 are not used again (the next new link is 46). Each link names at its top the links it rests on and leads to.
+- Every line has an ID: **D** data, **L** logic, **C** conclusion, **O** open item; many links also have **S** settings (where each is in the app, and its state: in use, untested, unknown, ruled out, not available), **B** builds (idea, specified, built, run, proven, rejected) and **M** pointers to the detail. `D5.3` is the third data line of link 5. Logic, conclusions, settings and builds name the IDs they follow from, so any of them can be traced back to its evidence.
+- Data carries the labels: [F7] measured on the owner's Fold 7, [F7-other] on another's, saying whose; [8E] another Snapdragon 8 Elite device, not a Fold 7; [other] different hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]. A dash marks a line that records missing data.
 - **Later links overrule earlier ones, and the phone's own logs overrule everything.** An overturned line stays, marked "Replaced by", "Withdrawn" or "Answered by"; each of links 1–8 ends with what later links changed.
-- Every data line's Source cell gives the report and section it was read from. Every link was checked line by line at its sources on 3 December; the desk reads, the exam's fixes and the later cross-checks were each read at their sources before they went in. Reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 or a later research track checked, and report 13's raw 01 only as [lead].
-- Each open item says what it needs and what we expect, so a result can surprise us.
+- Every data line's Source cell gives the report and section it was read from. Every link was checked line by line at its sources on 3 December ([the audit](../audit/2026-12-03/README.md)), and `chain verify` checks the weightiest against the evidence (below); the desk reads, the exam's fixes and the later cross-checks were each read at their sources before they went in. Reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 or a later research track checked, and report 13's raw 01 only as [lead].
+- Each open item says what it needs and, before it runs, what we expect and why, so a result can surprise us.
 
 ## Asking it
 
-`python3 kit/f7.py chain` reads the chain as a graph: `find WORDS`, `link N`, `show ID`, `read ID`, `trace ID`, `uses ID`, `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`. `index`: each research folder's `CHAIN-INDEX.md`.
+`python3 kit/f7.py chain` reads the chain as a graph: `find WORDS` (any form: stems, US or UK spelling, parts, synonyms; best first, standing lines first, then staged ones), `link N`, `show ID` and `read ID` (just the cited report section; staged IDs too), `trace ID` (a line and everything it rests on, down to the data; `--assumed`), `uses ID` (what rests on a line, and the pages that restate it: what to redo when it changes), `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`. `index`: each research folder's `CHAIN-INDEX.md`. `verify`: lines checked against the evidence itself (logs, probe, kit code, patches; `--refs`: build refs). `recall`: how often `find` reaches the lines the exam needed.
 
 ## The spine
 
@@ -38,39 +38,26 @@ This folder is the project's reasoning in a form that can be followed step by st
 | [17. GameNative's settings](17-gamenative-settings.md) | Which settings matter, where are they, and what are they set to? | No variable or field caps a game, only the FPS limiter (L17.3); five settings were never written down (D17.12, D17.25, D17.28, D17.29) | Both containers start from GameNative's defaults; Target FPS 30; read the five before the next run (C17.1, C17.2, C17.5) |
 | [18. Banana Native](18-banana-native.md) | Which Banana Native, set how, and what does the project's hand-over change? | Recommended picks the system driver on this phone's 0x80320027 (D18.12), and 891.14 is not shown faster (D18.17); no warm-up has finished (D18.32); the next release installs as a new app under a new key (D18.3); the app is GPL-3.0-or-later as a whole (D18.37) | System driver, Recommended then C6.2's profile; a new cache's first session is a warm-up, never a test; back up saves and export the pack before the key change; publish each F7 APK with its source (C18.1–C18.3, C18.5, C18.6) |
 | [19. Dolphin and ports](19-dolphin-and-native-ports.md) | How should NFL Street and Ship of Harkinian run? | Dolphin 2609b is the first with the colour work-around, whose gate covers this driver; whether this driver shows the bug is unknown (D19.2, L19.1); no Dolphin figure comes from a bare 8 Elite phone (L19.9) | Dolphin 2609b or newer on the system driver, Turnip last; 60 fps has no basis yet (C19.1, C19.3, C19.6) |
+| [20. Measuring](20-measurement.md) | How sure is a reading, and what predicts the next run? | Links 5 and 7 measure the phone; how far a reading can be trusted, how to repeat a run and what to expect before it were researched on 4–5 Dec | Error bars, a repeat-run design and two scored models, folded in on 5 Dec |
 | [21. Merged branches](21-merged-branches-4-dec.md) | What did the 4 Dec branches find? | Show CD key timed out (D21.1); route C hung (D21.2) | Tap again with logcat; GPU acceleration off (C21.1–C21.4) |
 | [22. The queue's findings](22-queue-findings-4-dec.md) | What does the 4 Dec staging change? | The 2 GHz CPU pair follows the skin (D22.1); a Turnip A/B changes more (L22.5) | Cool start; Automatic settings off; pin the name (C22.1–C22.3) |
 | 23–44. The queue, folded | What do the rest add? | Each was read again at its source | [23](23-q-routes.md) [24](24-q-heat.md) [25](25-q-phone.md) [26](26-q-banana-a.md) [27](27-q-banana-b.md) [28](28-q-gpu-a.md) [29](29-q-gpu-b.md) [30](30-q-turnip-a.md) [31](31-q-turnip-b.md) [32](32-q-turnip-c.md) [33](33-q-turnip-d.md) [34](34-q-wine-a.md) [35](35-q-wine-b.md) [36](36-q-wine-c.md) [37](37-q-wine-d.md) [38](38-q-dxvk-a.md) [39](39-q-dxvk-b.md) [40](40-q-dxvk-c.md) [41](41-q-dxvk-d.md) [42](42-q-dolphin-a.md) [43](43-q-dolphin-b.md) [44](44-q-dolphin-c.md) |
-| [45. The phone's runs and reads](45-phone-runs-and-reads.md) | What did the phone show on 3–5 Dec? | 0.70 is 36 °C; bare runs hit severe in 3 min (D45.1, D45.4); cooled, the porch ran 12 fps (D45.5) | Start at 0.55; run C; GPU clock over adb (C45.1–C45.3) |
+| [45. The phone's runs and reads](45-phone-runs-and-reads.md) | What did the phone show on 3–5 Dec? | 0.70 is 36 °C; bare runs hit severe 3–5 min after the load (D45.1, D45.4, D45.6); cooled, the porch ran 12 fps (D45.5) | Start at 0.55; run C; GPU clock over adb (C45.1–C45.3) |
 
 ## Tracing one question
 
-| Question | Follow |
-|---|---|
-| Why is Ocarina slow? | D5.2, D5.3 → L5.1 → C5.1; then D7.1, D7.2 → L7.1 → C7.1 |
-| Why does Ocarina flicker? | D6.1, D6.4–D6.6, D6.13, D6.14 → L6.3; D6.15, D6.19, D6.33 → L6.9 → C6.3 → O9.3 |
-| Why do objects flash gold? | D6.1, D6.2, D6.11, D6.16, D6.17, D6.30 → L6.7 |
-| Why won't GTA V start? | D8.1 → L8.1 → L8.8 → D8.9 → L8.3 → D8.10, D8.20 → L8.4 → D8.26 → L8.13 → C8.3 |
-| Which F7 Wine patches does the launcher need? | D8.15–D8.18 → L8.9; L8.8 → C8.5; then a lean build needs its own run, L8.11 |
-| Why try Enhanced? | D8.12 → L8.5 → D8.27, D8.23 → L8.14 → C8.4 → O9.4 |
-| Which driver starts GTA V Enhanced? | D12.22, D12.59, D12.60 → L12.4; L12.10 → C12.3 → O12.1, O12.2 |
-| Which driver for each app? | D11.13, L11.9 → C11.4; D12.46, D12.56 → C12.2; D15.8, D15.2 → L15.1 → C15.2 |
-| Why keep the firmware? | D10.1, D10.4, D10.5 → L10.2 → C10.1; D5.16 → L10.3; D10.54 → C10.1; L11.14 → C11.2 |
-| What caps GTA V's frame rate? | D16.15, D17.8 → L14.13 → C14.5; L17.3 → C17.2 |
-| Why not build our own translator or one big app? | D1.6 → L1.4 → C1.4; D4.2, D4.23 → L4.12 → C4.1; D4.4, D4.5 → L4.4 → C4.2 |
-| What must a start look like? | D5.14, D5.18, D5.22 → L5.9; D5.16, D5.22–D5.24 → L5.20 → C5.7 → O9.1 |
-| How is a 30 fps floor proven? | D7.9, D7.16, D7.33 → L7.6 → D7.14, D7.15, D7.35 → L7.11 → C7.6 → O9.6 |
-| Why cap GTA V at 30 and not 40? | D5.8 → L7.2 → L7.13; D7.25 → L7.15; D7.5, D7.6 → L7.20 → C7.3; D7.36 → L7.28 |
-| Why 2.0 GHz on a cool phone? | D5.42, D5.48, D5.49 → L5.26 → L5.20 → C5.13 |
-| Why does the heat step sit at 0.80? | D5.14, D5.18, D5.3 → L5.6; D5.38, D5.40, D5.42 → L5.22 → C5.3 → O9.1 |
-| What does run A decide? | D5.30, D5.54 → L5.28 → O9.2 |
-| How is 30 fps paced on Android 16? | D11.28, D18.30 → L11.13 → C11.9; D18.41, D7.33 → B18.9 |
-| Why is 60 fps for NFL Street unproven? | D19.28, D5.8 → L19.9; D19.31 → L19.11 → C19.6 |
+[TRACES.md](TRACES.md) follows 24 questions through their IDs (why Ocarina is slow, why GTA V will not start, which driver starts Enhanced, ...); `f7 chain trace ID` does it for any line.
+
+## Growing The Chain
+
+- **A link that outgrows its page** (56 KB; `f7 chain plan` shows the room) continues on a numbered page, opened by `f7 chain page N --write`: `05-heat.md` is link 5's first page, `05-heat.2.md` its second, with the heading `# Link 5, page 2: ...`, its own tables and the same IDs (`D5.n`), and the first page opens each page in a `## Pages` table, which its 56 KB does not count. The spine opens only the first page. Never move a line between pages: an ID's page is where it was written, so a full page keeps a 4 KB reserve for its lines' marks and edits, never new rows. A link takes any number of pages: the Pages table's budget grows a row a page, and its Holds cells are the kit's (`f7 chain page --write` rewrites them; `chain check` names a stale one). **The spine** grows only by a row a new link: its budget is 6 KB plus 432 bytes a link, and a row may take 640.
+- **A new topic** gets the next number (20, 21, ...), one row here, its words in `kit/f7kit/chainindex.py` (`LINK_WORDS`, so the queue can place sections) and a test that fails until both are done.
+- **What waits:** everything staged in [chain-inbox/](../chain-inbox/README.md) is outside the chain until a session folds it in; `f7 chain plan` lists, per link, the staged lines bound for it, the chain lines they contest and the room left. Fold in by the protocol in [chain-inbox/README.md](../chain-inbox/README.md): newest evidence first, the phone's own logs over everything.
 
 ## Keeping it true
 
 - **New data from the phone:** add a D line to the link it belongs to, redo every L line that named the data it replaces, and change the status of each C line that moves. Then update `research/STATE.md` in the same commit.
 - **Never renumber or reuse an ID.** If a line is overturned, keep it and mark it "replaced by" the new one; a standing line that rests on it then names the new one, or writes the old one as "ID (replaced)".
 - **A new topic** gets a new link file and a row in the spine.
-- `f7 chain check` (and `kit/tests/test_chain.py`) checks IDs, labels, links and each page's budget.
-- **The exam** ([exam/](exam/README.md)): 52 questions graded at the sources (3 Dec: 16 correct, 35 partly, none wrong); sit it again after a large change.
+- `f7 chain check` (and `kit/tests/test_chain.py`) checks that every ID named here and in `STATE.md` is defined once and stands, every data line has a label, every file link opens and no page outgrows its budget.
+- **The exam** ([exam/](exam/README.md)) tests the chain: 52 questions in 13 disciplines, answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, 1 reference wrong; 5 Dec: 23, 29; 15 fresh: 0, 15; fixes staged). Sit it again after a large change.

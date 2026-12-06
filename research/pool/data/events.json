@@ -2,6 +2,96 @@
  "events": [
   {
    "date": "2026-12-04",
+   "id": "gone:wick3dphant0m-banananativefork:2026-12-04",
+   "section": "look",
+   "title": "**Wick3dPhant0m/BananaNativeFork** is gone: https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork answers HTTP 404. The research cites it 1 times [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "gone:notrexed-hookshot:2026-12-04",
+   "section": "look",
+   "title": "**NotRexed/Hookshot** is gone: https://github.com/NotRexed/Hookshot answers HTTP 404. The research cites it 2 times [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:ravindu644--android_kernel_sm_s931b",
+   "section": "look",
+   "title": "**ravindu644/-android_kernel_sm_s931b** was archived (read-only): no more releases or fixes will come from it. https://github.com/ravindu644/-android_kernel_sm_s931b [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "gone:rinto02-re5-android-recomp:2026-12-04",
+   "section": "look",
+   "title": "**Rinto02/RE5-Android-Recomp** is gone: https://github.com/Rinto02/RE5-Android-Recomp answers HTTP 404. The research cites it 1 times [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "gone:shamonj03-banananative:2026-12-04",
+   "section": "look",
+   "title": "**shamonj03/BananaNative** is gone: https://github.com/shamonj03/BananaNative answers HTTP 404. The research cites it 1 times [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:slickdaddyy-gamehub-oss",
+   "section": "look",
+   "title": "**slickdaddyy/gamehub-oss** was archived (read-only): no more releases or fixes will come from it. https://github.com/slickdaddyy/gamehub-oss [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:sporif-dxvk-async",
+   "section": "look",
+   "title": "**Sporif/dxvk-async** was archived (read-only): no more releases or fixes will come from it. https://github.com/Sporif/dxvk-async [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "moved:whitebelyash-freedreno_turnip-ci:whitebelyash/AdrenoToolsDrivers",
+   "section": "look",
+   "title": "**whitebelyash/freedreno_turnip-CI** has moved: https://github.com/whitebelyash/freedreno_turnip-CI now answers as **whitebelyash/AdrenoToolsDrivers**. Update the registry and the citations [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:whitebelyash-mesa-tu8",
+   "section": "look",
+   "title": "**whitebelyash/mesa-tu8** was archived (read-only): no more releases or fixes will come from it. https://github.com/whitebelyash/mesa-tu8 [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "gone:wiki-doitsujin:2026-12-04",
+   "section": "look",
+   "title": "**wiki/doitsujin** is gone: https://github.com/wiki/doitsujin answers HTTP 404. The research cites it 1 times [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:winnative-emu-components",
+   "section": "look",
+   "title": "**WinNative-Emu/Components** was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Components [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:winnative-emu-drivers",
+   "section": "look",
+   "title": "**WinNative-Emu/Drivers** was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Drivers [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:winnative-emu-winnative",
+   "section": "look",
+   "title": "**WinNative-Emu/WinNative** was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/WinNative [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "gone:xlulx-droiddeck-proton:2026-12-04",
+   "section": "look",
+   "title": "**xlulx/DroidDeck-Proton** is gone: https://github.com/xlulx/DroidDeck-Proton answers HTTP 404. The research cites it 1 times [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "moved:zfitness-nx2androidx:zFitness/nx2arm",
+   "section": "look",
+   "title": "**zFitness/nx2androidX** has moved: https://github.com/zFitness/nx2androidX now answers as **zFitness/nx2arm**. Update the registry and the citations [doc]"
+  },
+  {
+   "date": "2026-12-04",
    "id": "newer:gamenative:v1.4.2-prerelease",
    "section": "look",
    "title": "**GameNative** has 1 release newer than the research knows (v1.4.1, 25 Nov 2026): v1.4.2-prerelease (3 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease",

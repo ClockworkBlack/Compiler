@@ -74,7 +74,7 @@ Leave every Extra environment line empty for play. [§4](#4-leave-these-alone) l
 | `DM_VK_MESH=1` on Qualcomm, or `DM_VK_MESH_EMU=0` | Qualcomm's native mesh path draws the foliage depth pass as white spikes; turning mesh emulation off makes trees, plants, houses and doors vanish |
 | Keep cave walls spacing above 3 (`DM_VK_OQ_SPLIT_EVERY` ≥ 4) | Objects blink out for single frames |
 | Hidden layers off, or any hand-set `DM_VK_SKIP_FS` / draw-skip key | Drops every draw of a shader; one former key made Castle Town objects glow |
-| `DM_VK_PSO_WAIT_MS=0`, `DM_VK_CS_WAIT_MS=0` | Brings back skipping at once: sky-coloured object shapes and missing or frozen effects (the whole-scene veil stays fixed by v0.3.51's kept-texture rule) |
+| `DM_VK_PSO_WAIT_MS=0`, `DM_VK_CS_WAIT_MS=0` | (v0.3.54; on `android` since 4 Dec `DM_VK_CS_WAIT_MS` applies only with `DM_VK_CS_ASYNC=1`) Brings back skipping at once: sky-coloured object shapes and missing or frozen effects (the whole-scene veil stays fixed by v0.3.51's kept-texture rule) |
 | Tapping Skip on "Compiling shaders"; `DM_VK_PREPARE=0`, `DM_VK_PREWARM=0`, `DM_VK_PREWARM_SEED=0` | The game starts before known pipelines exist: stutter and pop-in. One exception: report 12 sets `DM_VK_PREWARM=0` until the one-off warm-up at the title screen is done, because on the owner's phone the compiles beside the game took 29 % of its CPU time; afterwards prewarm stays on |
 | `DM_VK_PCACHE=0`, or clearing the game's temporary folder or pipeline cache | Every start becomes a cold start |
 | Shaders while playing Off with a code-only library | Missing shaders stay skipped for good |

@@ -1,0 +1,37 @@
+held back: RD39: unverifiable and out of scope: the owner's dumpsys package output for the cooler's companion app is not stored, and the app is not needed to run the cooler or the games
+held back: RD40: unverifiable: the cooler's printed manual is known only from the owner's photos, which are not stored; S5.1's edit uses run E's notes instead (mode, charger, sheet)
+held back: RD43: a missing-data line ('—' label) the tool does not take; its gaps are carried by RO3 (rested values), RO8 (humidity) and GRO2 (watts)
+held back: GD15: Out of scope: the sec-thermistor driver on a Galaxy Note10, A71 and S25 says nothing the chain uses; the Fold 7's own board thermistors are staged as FKD9 (p1-sources)
+held back: GD16: Superseded: pa2q's thermistor nodes stood in for the Fold 7's, which are now read in the Fold 7's own board file (staged FKD9: sec-wf, -lp, -ap, -pa, -cp, -cf); its 'not known' is stale
+held back: GD18: Out of scope: a 2019 Galaxy S9+ log format (SDHMS 'ATC' lines); nothing rests on it and no Fold 7 line of the kind is known (GD17 covers the SIOP question)
+held back: GD21: Out of scope: older Samsung phones' HIDL thermal extension (Tab A7, S23); the Fold 7's AIDL HAL is GD8, and the extension bears on nothing the chain decides
+held back: GD23: Out of scope: Qualcomm's virtual-sensor driver on an SM8250 tree; the line itself says nothing links the Fold 7's SKIN to it
+held back: GD30: Out of scope: cpufreq_limit built on a Galaxy A71 and a Tab S9 Ultra adds nothing once the driver is read in the Fold 7's own source (staged FKD10) and in the S25's (chain D5.49)
+held back: GD80: Out of scope: the Galaxy Z Fold 6's vapour chamber size; the Fold 7 has none (chain D5.8, GD77), and nothing rests on the older model's
+held back: GD82: Out of scope: Panasonic's PGS sheet figures; which graphite grade the Fold 7 uses is unknown, so nothing on this phone follows from them
+held back: GD87: Assumed values only: the layer stack (0.55 mm glass at 1.05 W/(m·K), 0.15 mm adhesive, 0.30 mm steel) and the uniform air gap are assumptions with no Fold 7 value measured; the arithmetic is right (verify-T5), but nothing on this phone follows from it
+held back: GD89: Out of scope: a correction of Gemini's citation of a PinePhone battery model (its specific heat and electrochemical time constants); nothing about the Fold 7 follows
+held back: GD95: Repeats staged RD7 (4,706 MiB at 01:28 after the restart) and RD24 (3,610 MiB at run A's first frame), both p1-phone; only MemAvailable 2,732 MiB at the first frame (run A log line 412) is new, too little for a line
+held back: GD99: Out of scope: a leaked One UI 8 build's 12 GB RAM Plus option on a Galaxy Z Flip 6; the Fold 7's options are read in its own Settings, and nothing rests on it
+held back: GD106: Too weak to fold: a cooler seller's blog caution resting on one YouTube comparison of two RedMagic runs on different dates; no figure or method the chain can use
+held back: HC5: answered by KL9: a thermal model is now fitted to the logs (p1-models), so 'until one is fitted' no longer holds
+held back: XD13: Misread at its source: the '4 % steps' (50 to 46, 43 to 39) are gaps between sparse overlay readings, not the gauge's resolution. In the run E log the 50 % reading at line 1602 is followed by 46 % at line 5322 and 43 % at 8167 by 39 % at 9891, minutes apart with no reading between (timed by the pace lines: 50 % last near minute 4, 46 % at 7.5; 43 % at 12.0, 39 % at 15.8); GRD6 times the 30 readings at 0.83 points a minute
+held back: XD30: Out of scope as a chain fact: a list of BIPM/JCGM publications; no staged or chain line reasons from it, and the method it bears on (bootstrap intervals for non-linear derived numbers) is carried by XL10 and XC5
+held back: XL4: Contradicted at its source data by KL8 and KD12 (newer, same logs): the porch windows hold 57-72 frames and long frames lie no nearer to refresh multiples than chance, so '12 fps = 5 refreshes' is not a rule; its surviving advice is KC8
+held back: XL5: Overruled by KL1, KL3 and KD4 (newer, same logs): the frame is replay plus the encoder's drain, not the slowest stage, and run A's porch was held by the CPU chain and the GPU together, not GPU-bound
+held back: XL6: Overruled by KL6 (newer, same logs): inside each run the encoder follows its cluster's clock (exponent 0.5-0.7); across runs the threads ran on different clusters, so 'more clock did not shorten it' is a cross-run artefact
+held back: XL7: Overruled by KL6 as a cross-run reading (the threads moved clusters between runs A and E); C5.13's caps are handled by the p1-phone lines (GRL3, RL2)
+held back: XL8: Superseded by KL2 and KL4 (fitted on 716 windows, with the CPU chain): the two-point fit's 7.5 + 0.0133 ms a draw and RO1's '1,300-1,700 draws for 25-30 ms of GPU' are replaced by 7.96 + 0.01306 and 1,740 draws for 20 fps on the CPU chain
+held back: XL17: Contested, for the session: it says the DPC values 1,894/588 and 1,792/238 are 'unexplained and unmerged' and so say nothing about Oryon, but p1-gemini2's GMD7 reads the same values in Qualcomm's own SM8750 device tree (sun.dtsi, LineageOS's copy). Its main point (no per-core watt figure for Oryon survives) still stands, and GMD7 says the coefficients are ratios, not watts; the data XD17, XD18, XD31 are folded beside GMD7 in link 10
+held back: XC2: Rests on XL5, XL6 and XL7, all overruled by KL1, KL3 and KL6; KC2 and KC3 replace it
+held back: SL4: Overruled by KL6 (newer, same logs): the porch's encoder does follow its cluster's clock inside each run; the cross-run 'ceilings left it unchanged' reflects the threads moving from cpu6-7 to cpu0-5
+held back: SC4: Rests on SL4, overruled by KL6; its advice to read the thread's own clock first is KO1
+held back: MD9: A repository workflow fact (the source pool's schedule and its POOL_ENABLED switch): no link's reasoning rests on it, and CLAUDE.md and research/pool/README.md already hold it. STATE's Housekeeping is its place, if anywhere
+held back: MD13: A pointer to a folder (expert/), not one fact; its sections are staged one by one in the queue slices
+held back: BGD12: A fact about what this session could reach (no Android 17 tag on aosp-mirror; googlesource blocked), not about the phone or its software; BGO3 keeps the open question
+held back: FKL7: Withdrawn by its own folder's audit of 5 Dec: the 900 MHz map is the low-battery one and run E's battery read 51-24 %; it also rests on a misreading of APC1
+held back: FKO6: Answered no by its own folder's audit of 5 Dec (the 900 MHz map is the low-battery one; run E's battery was 51-24 %); it tested FKL7, which is withdrawn
+held back: BXO4: Decides nothing: it only re-pins D14.42 and a release-note quote
+held back: BTO1: Decides nothing for V30, whose commit is fixed; whether mesa-tu8 is archived matters only for later V-numbers
+held back: BGO4: Only upgrades BGD10 and BGD11's label from the LineageOS stand-in to the AOSP tag; decides nothing
+would write (add --write): 643 folded in (link 1: 1, link 4: 3, link 5: 165, link 6: 5, link 7: 15, link 8: 10, link 9: 21, link 10: 96, link 11: 50, link 12: 21, link 13: 13, link 14: 14, link 15: 11, link 16: 6, link 17: 2, link 18: 53, link 19: 7, link 20: 150), 157 already in the chain, 36 held back, 81 edits, 0 pages opened, 0 problems

@@ -209,7 +209,12 @@ def run(adb: Adb) -> Dict:
            "Samsung Performance SDK library present: GameNative's power control can use it if the app declares it "
            "(kit patch 0002)" if rep["samsung_perf_sdk"] else "Samsung Performance SDK library not found")
     gs = raw["gpu_sysfs"]
-    rep["gpu_sysfs_readable"] = bool(re.search(r"^\d+\s*$", gs, re.M)) and "denied" not in gs.splitlines()[0]
+    # The three cat answers by file (the @@ lines after them are read below)
+    kgsl = thermal.parse_sysfs_values("\n".join(ln for ln in gs.splitlines() if not ln.startswith("@@")),
+                                      ("gpuclk", "max_pwrlevel", "thermal_pwrlevel"))
+    rep["gpu_sysfs_readable"] = kgsl["gpuclk"] is not None
+    # Each answer is kept: the doctor run of 2 Dec 2026 recorded only that gpuclk was refused (chain D11.12)
+    rep["gpu_heat_level"], rep["gpu_user_level"] = kgsl["thermal_pwrlevel"], kgsl["max_pwrlevel"]
     # gpuclk is refused on F966U1UES5AYJ3, while clock_mhz, max_clock_mhz, temp and gpu_model read (5 Dec 2026,
     # research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt).
     mhz = dict(re.findall(r"^@@(\w+) (.*)$", gs, re.M))
@@ -220,10 +225,18 @@ def run(adb: Adb) -> Dict:
         msg = "GPU clock readable over adb"
     elif mhz_ok:
         msg = ("gpuclk refused, but clock_mhz reads (" + ", ".join(f"{k} {v}" for k, v in rep["gpu_mhz_files"].items())
-               + "): bench GPU columns stay empty until bench reads it")
+               + "): bench and heat check read the GPU clock from it")
     else:
-        msg = "GPU clock not readable over adb on this firmware: bench GPU columns stay empty"
+        msg = "GPU clock not readable over adb on this firmware: bench's GPU clock column stays empty"
     _check(checks, "ok" if rep["gpu_sysfs_readable"] or mhz_ok else "info", "gpu_sysfs", msg)
+    if rep["gpu_heat_level"] is not None:
+        _check(checks, "ok", "gpu_levels",
+               f"GPU cap levels readable over adb: thermal_pwrlevel {rep['gpu_heat_level']}, max_pwrlevel "
+               + ("not readable" if rep["gpu_user_level"] is None else str(rep["gpu_user_level"]))
+               + " (0 is the top clock): heat check and bench log the GPU's heat cap as a level")
+    else:
+        _check(checks, "info", "gpu_levels", "GPU cap level (thermal_pwrlevel) not readable over adb: heat check and "
+               "bench cannot see the GPU's heat cap; the runner's own pace line shows it")
     pkgs = sorted(ln.split(":", 1)[1].strip() for ln in raw["packages"].splitlines() if ln.startswith("package:"))
     found = {}
     for pkg in pkgs:

@@ -1,0 +1,1238 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-05-predictive-models",
+ "lines": [
+  {
+   "id": "KD1",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 11,
+   "data": "The frame period (1000 / fps) equals the replay thread's recording time: median difference 0.15 ms, mean absolute difference 0.35 ms (0.8 %) over 716 play windows",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1000",
+     "unit": ""
+    },
+    {
+     "value": "0.15",
+     "unit": "ms"
+    },
+    {
+     "value": "0.35",
+     "unit": "ms"
+    },
+    {
+     "value": "0.8",
+     "unit": "%"
+    },
+    {
+     "value": "716",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, columns `fps` and `rec_ms`; [frame-validation.tsv](frame-validation.tsv), row \"identity: period = recording\"; checked at the source, read 5 Dec",
+    "file": "frame-validation.tsv",
+    "heading": "identity: period = recording",
+    "lines": null
+   },
+   "belongs": "link 7; adds to XL5",
+   "checked": "",
+   "digest": "7ddb3bff20ac",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD2",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 12,
+   "data": "The recording time is the replay thread's on-core time plus its wait for the encoder to drain plus its wait for the GPU: the three sum to within 0.68 ms (1.2 %, mean absolute) of it over 716 windows",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.68",
+     "unit": "ms"
+    },
+    {
+     "value": "1.2",
+     "unit": "%"
+    },
+    {
+     "value": "716",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, columns `replay_core_ms`, `rec_enc_drain_ms`, `rec_wait_slot_ms`; [frame-validation.tsv](frame-validation.tsv), row \"identity: recording = …\"; E line 14550 shows one such line; checked at the source, read 5 Dec",
+    "file": "frame-validation.tsv",
+    "heading": "identity: recording = …",
+    "lines": "14550"
+   },
+   "belongs": "link 7; newer than XL5",
+   "checked": "",
+   "digest": "0f2ca1643234",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD3",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 13,
+   "data": "Cooled porch, seated (74 windows, GPU 1,200 MHz, caps 3,532 / 4,473): period 84.0 ms; replay thread on a core 43.0 ms; encoder on a core 61.1 ms, of which 19.7 ms ran while the replay thread still recorded and 41.3 ms after it (the drain); wait for the GPU 0.1 ms; GPU busy 48.6 ms; 3,084 draws",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "74",
+     "unit": ""
+    },
+    {
+     "value": "200",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "4473",
+     "unit": ""
+    },
+    {
+     "value": "84.0",
+     "unit": "ms"
+    },
+    {
+     "value": "43.0",
+     "unit": "ms"
+    },
+    {
+     "value": "61.1",
+     "unit": "ms"
+    },
+    {
+     "value": "19.7",
+     "unit": "ms"
+    },
+    {
+     "value": "41.3",
+     "unit": "ms"
+    },
+    {
+     "value": "48.6",
+     "unit": "ms"
+    },
+    {
+     "value": "3084",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[frame-model.json](frame-model.json), `scene_medians.E_porch_seated`; checked at the source, read 5 Dec",
+    "file": "frame-model.json",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7; adds to XD8",
+   "checked": "",
+   "digest": "936e9f2613e8",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD4",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 14,
+   "data": "Bare porch at status 3 (180 windows, GPU 734 MHz, caps 1,996 / 1,958): period 82.0 ms; replay 40.8 ms; encoder 58.1 ms (19.2 ms of it overlapping, drain 39.2 ms); wait for the GPU 1.5 ms; GPU busy 76.2 ms; 3,241 draws",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "180",
+     "unit": ""
+    },
+    {
+     "value": "4",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "82.0",
+     "unit": "ms"
+    },
+    {
+     "value": "40.8",
+     "unit": "ms"
+    },
+    {
+     "value": "58.1",
+     "unit": "ms"
+    },
+    {
+     "value": "19.2",
+     "unit": "ms"
+    },
+    {
+     "value": "39.2",
+     "unit": "ms"
+    },
+    {
+     "value": "76.2",
+     "unit": "ms"
+    },
+    {
+     "value": "3241",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[frame-model.json](frame-model.json), `scene_medians.A_porch`; checked at the source, read 5 Dec",
+    "file": "frame-model.json",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7; qualifies XL5's \"GPU-bound\": co-limited (in the 180 windows the chain's median is 79.5 ms and G + c_g's 79.9 ms, G + c_g the larger in 60 %; audit of 5 Dec)",
+   "checked": "",
+   "digest": "afa9e16dc6d0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD5",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 15,
+   "data": "House: cooled (162 windows, GPU 900 MHz, cap of cpu0–5 2,400) period 34.7 ms, replay 26.1, encoder 17.8, drain 8.0, GPU 27.0; bare at status 3 (126 windows, GPU 660 MHz, caps 1,996 / 1,958) period 45.7 ms, replay 33.1, encoder 22.1, drain 11.2, wait for the GPU 2.1, GPU 36.0",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "162",
+     "unit": ""
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    },
+    {
+     "value": "34.7",
+     "unit": "ms"
+    },
+    {
+     "value": "26.1",
+     "unit": ""
+    },
+    {
+     "value": "17.8",
+     "unit": ""
+    },
+    {
+     "value": "8.0",
+     "unit": ""
+    },
+    {
+     "value": "126",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "45.7",
+     "unit": "ms"
+    },
+    {
+     "value": "33.1",
+     "unit": ""
+    },
+    {
+     "value": "22.1",
+     "unit": ""
+    },
+    {
+     "value": "11.2",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[frame-model.json](frame-model.json), `scene_medians.E_house` and `A_house`; checked at the source, read 5 Dec",
+    "file": "frame-model.json",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7",
+   "checked": "",
+   "digest": "168515feac68",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD6",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 16,
+   "data": "The replay thread waited 5 ms a frame or more for the GPU in 40 play windows, all in run A, at GPU clocks of 525–832 MHz; the median wait by clock was 3.7 ms at 607 MHz (44 windows), 1.9 at 660 (143), 1.7 at 734 (100) and 0.1–0.6 from 832 MHz up. In run E it was 0.1 ms at the porch",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "5",
+     "unit": "ms"
+    },
+    {
+     "value": "40",
+     "unit": ""
+    },
+    {
+     "value": "525",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": "MHz"
+    },
+    {
+     "value": "3.7",
+     "unit": "ms"
+    },
+    {
+     "value": "607",
+     "unit": "MHz"
+    },
+    {
+     "value": "44",
+     "unit": ""
+    },
+    {
+     "value": "1.9",
+     "unit": ""
+    },
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "143",
+     "unit": ""
+    },
+    {
+     "value": "1.7",
+     "unit": ""
+    },
+    {
+     "value": "734",
+     "unit": ""
+    },
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "0.1",
+     "unit": "ms"
+    },
+    {
+     "value": "0.6",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, column `rec_wait_slot_ms`; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 11; adds to L11.3",
+   "checked": "",
+   "digest": "7abef7719482",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD7",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 17,
+   "data": "Cooled house, by the cap of cpu0–5: at 1,996 MHz (24 windows) replay 32.4 ms, encoder 20.2 ms, 24.6 fps; at 2,227 (29) 29.5, 19.1, 26.8; at 2,400 (48) 26.5, 17.9, 28.8; at 2,745 (61) 24.0, 16.5, 30.0 fps",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1996",
+     "unit": "MHz"
+    },
+    {
+     "value": "24",
+     "unit": ""
+    },
+    {
+     "value": "32.4",
+     "unit": "ms"
+    },
+    {
+     "value": "20.2",
+     "unit": "ms"
+    },
+    {
+     "value": "24.6",
+     "unit": "fps"
+    },
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "29.5",
+     "unit": ""
+    },
+    {
+     "value": "19.1",
+     "unit": ""
+    },
+    {
+     "value": "26.8",
+     "unit": ""
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    },
+    {
+     "value": "48",
+     "unit": ""
+    },
+    {
+     "value": "26.5",
+     "unit": ""
+    },
+    {
+     "value": "17.9",
+     "unit": ""
+    },
+    {
+     "value": "28.8",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "61",
+     "unit": ""
+    },
+    {
+     "value": "24.0",
+     "unit": ""
+    },
+    {
+     "value": "16.5",
+     "unit": ""
+    },
+    {
+     "value": "30.0",
+     "unit": "fps"
+    }
+   ],
+   "source": {
+    "cell": "W, run-e rows with 950–1,100 draws and cap 30, grouped by `cpu0_mhz_cap`; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; contradicts XL6 and XL7 inside one run",
+   "checked": "",
+   "digest": "6d911486e247",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD8",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 18,
+   "data": "Bare porch, by the cap of cpu6–7: at 1,689 MHz (52 windows) replay 44.2 ms, encoder 64.0 ms, period 87.0; at 1,958 (110) 39.6, 57.4, 80.6; at 2,246 (13) 41.9, 53.8, 78.1; at 2,649 (2) 31.2, 47.4, 69.7",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1689",
+     "unit": "MHz"
+    },
+    {
+     "value": "52",
+     "unit": ""
+    },
+    {
+     "value": "44.2",
+     "unit": "ms"
+    },
+    {
+     "value": "64.0",
+     "unit": "ms"
+    },
+    {
+     "value": "87.0",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "110",
+     "unit": ""
+    },
+    {
+     "value": "39.6",
+     "unit": ""
+    },
+    {
+     "value": "57.4",
+     "unit": ""
+    },
+    {
+     "value": "80.6",
+     "unit": ""
+    },
+    {
+     "value": "2246",
+     "unit": ""
+    },
+    {
+     "value": "13",
+     "unit": ""
+    },
+    {
+     "value": "41.9",
+     "unit": ""
+    },
+    {
+     "value": "53.8",
+     "unit": ""
+    },
+    {
+     "value": "78.1",
+     "unit": ""
+    },
+    {
+     "value": "2649",
+     "unit": ""
+    },
+    {
+     "value": "31.2",
+     "unit": ""
+    },
+    {
+     "value": "47.4",
+     "unit": ""
+    },
+    {
+     "value": "69.7",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, run-a rows with 3,200–3,400 draws and cap 20, grouped by `cpu6_mhz_cap`; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; contradicts XL6 inside one run",
+   "checked": "",
+   "digest": "feec1bc1c839",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD9",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 19,
+   "data": "Which cluster was busy, by the one clock sample a window: at the bare porch cpu6–7 stood at their cap in 100 % of 180 windows and cpu0–5 at 1,200 MHz or less in 83 %; at the cooled porch, seated, cpu6–7 stood at 1,100 MHz or less in 57 % of 74 windows and at their cap in 4 %; in the cooled house cpu6–7 were at 1,100 or less in 85 % of 162 windows while cpu0–5 stood at their cap in 98 %",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "100",
+     "unit": "%"
+    },
+    {
+     "value": "180",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "83",
+     "unit": "%"
+    },
+    {
+     "value": "1100",
+     "unit": "MHz"
+    },
+    {
+     "value": "57",
+     "unit": "%"
+    },
+    {
+     "value": "74",
+     "unit": ""
+    },
+    {
+     "value": "4",
+     "unit": "%"
+    },
+    {
+     "value": "85",
+     "unit": "%"
+    },
+    {
+     "value": "162",
+     "unit": ""
+    },
+    {
+     "value": "98",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[frame-model.json](frame-model.json), `cluster_use`; W, `cpu0_mhz_now`, `cpu6_mhz_now`; checked at the source, read 5 Dec",
+    "file": "frame-model.json",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 10; adds to XD10",
+   "checked": "",
+   "digest": "a523e35839a7",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD10",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 20,
+   "data": "At the cooled porch, seated, cpu0–5 ran under their cap in 99 % of 74 windows: median 2,745 MHz (exactly 2,745 in 54 %, quartiles 2,227–2,745) under a cap of 3,532 in 92 %",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "99",
+     "unit": "%"
+    },
+    {
+     "value": "74",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": "MHz"
+    },
+    {
+     "value": "54",
+     "unit": "%"
+    },
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "3532",
+     "unit": ""
+    },
+    {
+     "value": "92",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "W, run-e rows from 1,640 s with over 2,500 draws; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 10; adds to XD10",
+   "checked": "",
+   "digest": "372c89012606",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD11",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 21,
+   "data": "The encoder's 61.1 ms at the cooled porch, by call: pass calls 33.2 ms (1,822 a frame; 909 render passes), part submits 15.3 ms (46), push descriptors 5.2 ms, draws 2.9 ms; it waited 0.2 ms for a core and was switched out 9 times blocked and 5 times preempted a frame. In the cooled house: pass calls 10.8 ms (565), part submits 0.0",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "61.1",
+     "unit": "ms"
+    },
+    {
+     "value": "33.2",
+     "unit": "ms"
+    },
+    {
+     "value": "1822",
+     "unit": ""
+    },
+    {
+     "value": "909",
+     "unit": ""
+    },
+    {
+     "value": "15.3",
+     "unit": "ms"
+    },
+    {
+     "value": "46",
+     "unit": ""
+    },
+    {
+     "value": "5.2",
+     "unit": "ms"
+    },
+    {
+     "value": "2.9",
+     "unit": "ms"
+    },
+    {
+     "value": "0.2",
+     "unit": "ms"
+    },
+    {
+     "value": "10.8",
+     "unit": "ms"
+    },
+    {
+     "value": "565",
+     "unit": ""
+    },
+    {
+     "value": "0.0",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, columns `enc_*`; E line 14550 is one such line; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": "14550"
+   },
+   "belongs": "link 7; adds to XD8",
+   "checked": "",
+   "digest": "a5f8b67c35a9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD12",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 22,
+   "data": "The seated porch windows held 57–72 frames each (11.3–14.3 fps), not a fixed 60; of the frames the log times singly (its long-frame lines), 28 % of 53 at the cooled porch and 19 % of 31 at the bare porch (≤ 2.0 ms, as for the 53) lay within 2 ms of a whole number of 60 Hz refreshes, where chance gives 24 %",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "57",
+     "unit": ""
+    },
+    {
+     "value": "72",
+     "unit": ""
+    },
+    {
+     "value": "11.3",
+     "unit": ""
+    },
+    {
+     "value": "14.3",
+     "unit": "fps"
+    },
+    {
+     "value": "60",
+     "unit": "Hz"
+    },
+    {
+     "value": "28",
+     "unit": "%"
+    },
+    {
+     "value": "53",
+     "unit": ""
+    },
+    {
+     "value": "19",
+     "unit": "%"
+    },
+    {
+     "value": "31",
+     "unit": ""
+    },
+    {
+     "value": "2.0",
+     "unit": "ms"
+    },
+    {
+     "value": "2",
+     "unit": "ms"
+    },
+    {
+     "value": "24",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "W, column `frames`; E and A, `[longframe]` lines of 1,650–2,020 s and 1,600–2,440 s (only frames the runner calls long are listed); checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 7; contradicts XL4",
+   "checked": "",
+   "digest": "899351a834c3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD13",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 28,
+   "data": "Run A, counted from the end of the last quiet window (634 s, headroom 0.70): 0.77 at 10 s, 0.84 and status 1 at 15 s, 0.92 and status 2 at 40 s, 1.00 at 176 s. RD19 counts the same events from the save's load, 5 s later",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "634",
+     "unit": "s"
+    },
+    {
+     "value": "0.70",
+     "unit": ""
+    },
+    {
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "s"
+    },
+    {
+     "value": "0.84",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": "s"
+    },
+    {
+     "value": "0.92",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": "s"
+    },
+    {
+     "value": "1.00",
+     "unit": ""
+    },
+    {
+     "value": "176",
+     "unit": "s"
+    },
+    {
+     "value": "5",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "W, run-a rows 634–814 s; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to RD19",
+   "checked": "",
+   "digest": "235093891ae6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD14",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 29,
+   "data": "In run E's 107 play windows at headroom 0.82–0.94 the GPU cap was 1,200 MHz in 82 % and the cap of cpu0–5 3,532 MHz in 74 %; in run A's 12 windows in that band, 17 % and 8 %. In run E's 155 windows at 0.75–0.80 the GPU cap was 1,200 in 12 % (median 900) and the CPU cap 3,532 in 1 % (median 2,400)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "107",
+     "unit": ""
+    },
+    {
+     "value": "0.82",
+     "unit": ""
+    },
+    {
+     "value": "0.94",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "82",
+     "unit": "%"
+    },
+    {
+     "value": "3532",
+     "unit": "MHz"
+    },
+    {
+     "value": "74",
+     "unit": "%"
+    },
+    {
+     "value": "12",
+     "unit": "%"
+    },
+    {
+     "value": "17",
+     "unit": "%"
+    },
+    {
+     "value": "8",
+     "unit": "%"
+    },
+    {
+     "value": "155",
+     "unit": ""
+    },
+    {
+     "value": "0.75",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": ""
+    },
+    {
+     "value": "1",
+     "unit": "%"
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, `headroom`, `gpu_mhz_cap`, `cpu0_mhz_cap`; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; contradicts RL1 as a general rule",
+   "checked": "",
+   "digest": "55dd8b852106",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD15",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 30,
+   "data": "With the cooler on, as the view went from house to porch (960 to 2,939 draws, cap 30 to 20), headroom stepped from 0.77 to 0.91 in one five-second window (1,053 to 1,058 s, status 0 to 2) and from 0.81 to 0.70 in 15 s (1,611 to 1,627 s, about 3,080 draws, as the AC went off by the notes); the porch read a median of 0.89 before 1,640 s and 0.70 after, at the same load. The owner's notes put a re-seating of the cooler at the first step",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "960",
+     "unit": ""
+    },
+    {
+     "value": "2939",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "0.91",
+     "unit": ""
+    },
+    {
+     "value": "1053",
+     "unit": ""
+    },
+    {
+     "value": "1058",
+     "unit": "s"
+    },
+    {
+     "value": "0.81",
+     "unit": ""
+    },
+    {
+     "value": "0.70",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": "s"
+    },
+    {
+     "value": "1611",
+     "unit": ""
+    },
+    {
+     "value": "1627",
+     "unit": "s"
+    },
+    {
+     "value": "3080",
+     "unit": ""
+    },
+    {
+     "value": "0.89",
+     "unit": ""
+    },
+    {
+     "value": "1640",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "W, run-e rows 1,038–1,098 s and 1,586–1,657 s; [run E's notes](../../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md); checked at the source, read 5 Dec",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to RD30, RD32",
+   "checked": "",
+   "digest": "e004178f8624",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD16",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 31,
+   "data": "Run A, two pauses in play: with the load gone (about 200 draws) headroom fell from 0.96 to 0.90 in 15 s (728 to 743 s) and was back at 0.95 within 10 s of play resuming; later from 0.99 to 0.96 in 10 s (818 to 828 s)",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "200",
+     "unit": ""
+    },
+    {
+     "value": "0.96",
+     "unit": ""
+    },
+    {
+     "value": "0.90",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": "s"
+    },
+    {
+     "value": "728",
+     "unit": ""
+    },
+    {
+     "value": "743",
+     "unit": "s"
+    },
+    {
+     "value": "0.95",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "s"
+    },
+    {
+     "value": "0.99",
+     "unit": ""
+    },
+    {
+     "value": "818",
+     "unit": ""
+    },
+    {
+     "value": "828",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "W, run-a rows 723–768 s and 808–848 s; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to RL3",
+   "checked": "",
+   "digest": "1fac1c73aedd",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD17",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 32,
+   "data": "Run E, the save's load with the cooler on: headroom 0.55 before, 0.68 at 10 s, 0.71 at 15 s, 0.73 at 25 s, 0.74 at 45 s",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "0.55",
+     "unit": ""
+    },
+    {
+     "value": "0.68",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "s"
+    },
+    {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": "s"
+    },
+    {
+     "value": "0.73",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": "s"
+    },
+    {
+     "value": "0.74",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": "s"
+    }
+   ],
+   "source": {
+    "cell": "W, run-e rows 203–258 s; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to RL3",
+   "checked": "",
+   "digest": "ebf154e38455",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "KD18",
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/2026-12-05-predictive-models/data.md",
+   "row": 33,
+   "data": "The bare phone at the title screen (GPU at 160 MHz, 30 fps): run A fell from 0.78 to 0.71 in about 120 s and read 0.69–0.71 in minutes 8 to 10; the 3 Dec warm-up fell from 0.78 to 0.71 in 410 s; both were still falling. Run E's bare title screen, started from rest (0.47 screen off, RD15), read 0.61–0.65 before the cooler went on",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "160",
+     "unit": "MHz"
+    },
+    {
+     "value": "30",
+     "unit": "fps"
+    },
+    {
+     "value": "0.78",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
+     "value": "120",
+     "unit": "s"
+    },
+    {
+     "value": "0.69",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "410",
+     "unit": "s"
+    },
+    {
+     "value": "0.47",
+     "unit": ""
+    },
+    {
+     "value": "0.61",
+     "unit": ""
+    },
+    {
+     "value": "0.65",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "W, run-a rows 8–620 s and warmup rows; checked at the source, read 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to RD17",
+   "checked": "",
+   "digest": "e77d208ea908",
+   "status": "not graded",
+   "judged": null
+  }
+ ]
+}

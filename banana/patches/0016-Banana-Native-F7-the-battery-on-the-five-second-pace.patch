@@ -1,0 +1,213 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 18:00:00 +0000
+Subject: [PATCH] Banana Native F7: the battery on the five-second pace line
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The repository's question (chain D11.10, D11.49): the pace line's GPU cap (max_gpuclk) shows
+every limit at once, the kernel's GPU cooling device, which Samsung's S25 and S25+ trees move
+only at an SoC overcurrent trip, battery current limits or 78-95 °C, and PM QoS votes such as
+Samsung's own cap. Whether a cut follows the heat or the battery's current cannot be told from
+a line that has only the heat on it.
+
+The launcher (GameActivity.batteryTick) now reads the battery every 2 s while the game is on
+screen, overlay or not: the sticky ACTION_BATTERY_CHANGED broadcast's level, temperature,
+voltage, status and plugged, and BatteryManager's BATTERY_PROPERTY_CURRENT_NOW. It hands them
+to the host (Native.battery, nxlaunch.c, input_android.c nxhost_battery_set), and pace_tick
+prints them last on its line:
+
+  ...; GPU MHz 1200/1200; battery 78 % discharging, unplugged, current_now -523000, 3870 mV, 31.4 C
+
+- The status and the plug apart: "not charging, USB" is a charger that holds the level
+  (paused or bypass charging), which neither alone shows.
+- current_now as the phone reports it: microamperes by the API, but sign and unit differ
+  between makers and are not yet checked on the Fold 7, so it is logged raw; "unknown" where
+  the phone gives none (Integer.MIN_VALUE).
+- "(N s old)" when the launcher has sent nothing for more than 5 s; "battery not read"
+  before its first reading.
+
+The overlay's own battery reading (patch 0011) is unchanged. The repository's
+kit/f7kit/heatlog.py reads the new field (optional: older logs still parse) and sorts each
+GPU cap cut by what moved with it.
+---
+ android/app/src/main/cpp/nxlaunch.c           |  6 ++++
+ .../dev/nxnative/android/GameActivity.java    | 22 ++++++++++++++
+ .../java/dev/nxnative/android/Native.java     |  3 ++
+ dm/gfx/vk_android/vka_perf.c                  |  6 ++--
+ dm/host/android/input_android.c               | 29 +++++++++++++++++++
+ dm/host/android/input_android.h               |  6 ++++
+ 6 files changed, 70 insertions(+), 2 deletions(-)
+
+diff --git a/android/app/src/main/cpp/nxlaunch.c b/android/app/src/main/cpp/nxlaunch.c
+index a79fd95..aeb23f8 100644
+--- a/android/app/src/main/cpp/nxlaunch.c
++++ b/android/app/src/main/cpp/nxlaunch.c
+@@ -32,6 +32,7 @@ int nxhost_main(int argc, char **argv);
+ #pragma weak nxhost_env_changed
+ void nxhost_env_changed(void);
+ #pragma weak nxhost_set_window
++#pragma weak nxhost_battery_set
+ #pragma weak nxhost_vk_selftest
+ #pragma weak nxhost_input_device_added
+ #pragma weak nxhost_input_device_removed
+@@ -454,6 +455,11 @@ JNIEXPORT jstring JNICALL Java_dev_nxnative_android_Native_frameGenStatus(JNIEnv
+     return (*env)->NewStringUTF(env, out);
+ }
+ 
++// Banana Native F7: the battery for the pace line (nxhost_battery_set, input_android.h), every 2 s from GameActivity.batteryTick
++JNIEXPORT void JNICALL Java_dev_nxnative_android_Native_battery(JNIEnv *env, jclass cls, jint level, jint temp_dC, jint current_now, jint voltage_mV, jint status, jint plugged) {
++    (void)env; (void)cls; if (nxhost_battery_set) nxhost_battery_set(level, temp_dC, current_now, voltage_mV, status, plugged);
++}
++
+ // The frame rate cap (nxhost_fps_cap_set / _status): "<cap> <rates> <game fps> <limit held>" (input_android.h), "-1 0 0" when this host has no cap
+ JNIEXPORT void JNICALL Java_dev_nxnative_android_Native_fpsCapSet(JNIEnv *env, jclass cls, jint fps) { (void)env; (void)cls; if (nxhost_fps_cap_set) nxhost_fps_cap_set(fps); }
+ JNIEXPORT jstring JNICALL Java_dev_nxnative_android_Native_fpsCapStatus(JNIEnv *env, jclass cls) {
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index ddbf24d..d7cdff3 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -400,6 +400,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+      */
+     private void fpsTick() {
+         if (stopped || paused) { ui.postDelayed(this::fpsTick, 2000); return; }   // nothing to show: no readings (thermal, battery, the host's counters) while suspended
++        if (!batteryOff && ++batteryTicks % 4 == 1) batteryTick();   // Banana Native F7: every 2 s, overlay or not
+         boolean on = overlayOn();
+         CharSequence t = on ? stats.tick() : null, g = on && Prefs.overlayItem(this, "tag") ? tag.getText() : null;
+         boolean host = tagBlock.host(g) & fpsBlock.host(t);   // both every time: a block that is off empties its corner
+@@ -412,6 +413,27 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+         ui.postDelayed(this::fpsTick, 500);
+     }
+ 
++    /**
++     * Banana Native F7: the battery beside the host's five-second pace line, so a GPU or CPU cap can be read against the battery's current and charging as well as the heat
++     * (Samsung's kernel lowers the GPU's limit at battery current limits too). The sticky broadcast (no receiver is registered) and BatteryManager's CURRENT_NOW, which is
++     * microamperes by the API but whose sign and unit differ between makers: the host logs it raw
++     */
++    private int batteryTicks;
++    private boolean batteryOff;
++    private android.os.BatteryManager batteryManager;
++    private void batteryTick() {
++        Intent b = registerReceiver(null, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));
++        if (b == null) return;
++        if (batteryManager == null) batteryManager = getSystemService(android.os.BatteryManager.class);
++        int l = b.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1), s = b.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100);
++        int now = batteryManager != null ? batteryManager.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) : Integer.MIN_VALUE;
++        try {
++            Native.battery(l >= 0 && s > 0 ? l * 100 / s : -1, b.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE), now,
++                           b.getIntExtra(android.os.BatteryManager.EXTRA_VOLTAGE, -1), b.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1),
++                           b.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0));
++        } catch (UnsatisfiedLinkError e) { batteryOff = true; }   // a launcher library without it: stop asking
++    }
++
+     private String saveHow = "new", saveNote;
+ 
+     /**
+diff --git a/android/app/src/main/java/dev/nxnative/android/Native.java b/android/app/src/main/java/dev/nxnative/android/Native.java
+index 0bd0862..f3917a6 100644
+--- a/android/app/src/main/java/dev/nxnative/android/Native.java
++++ b/android/app/src/main/java/dev/nxnative/android/Native.java
+@@ -113,6 +113,9 @@ final class Native {
+ 
+     /** The frame rate cap while the game runs: 0 = the game's own, else 15, 20, 30 or 60, the launcher's choices (Prefs.FPS_CAPS; nxhost_fps_cap_set) */
+     static native void fpsCapSet(int fps);
++    /** Banana Native F7: the battery for the five-second pace line (input_android.h nxhost_battery_set): level %, tenths of a degree, BATTERY_PROPERTY_CURRENT_NOW
++     *  as the phone reports it (Integer.MIN_VALUE: none), mV, BatteryManager status and plugged */
++    static native void battery(int level, int tempDeciC, int currentNow, int voltageMv, int status, int plugged);
+ 
+     /** "<cap> <rates> <game fps>[ <limit held>]": the cap in effect, a bit per cap this game can hold (the host's bits: 15, 20, 30, 40, 45, 60), the game's frame rate now, and the rate
+      *  the frame limit holds (0 = none; a game that steps in whole vsyncs holds 60, 30 or 20: 45 and 40 run at 30); "-1 0 0" without a cap in the host. rates 0: the game picks its own frame rate */
+diff --git a/dm/gfx/vk_android/vka_perf.c b/dm/gfx/vk_android/vka_perf.c
+index d28178b..72a2e8b 100644
+--- a/dm/gfx/vk_android/vka_perf.c
++++ b/dm/gfx/vk_android/vka_perf.c
+@@ -178,6 +178,7 @@ void vka_perf_frame(double period_s) {
+ // panel's refresh show whether the panel runs below the game's rate (vka_present.c frame_rate, DM_VK_FRAME_RATE_HOLD)
+ void vka_worker_waits(uint64_t *room_ns, uint64_t *sub_ns); uint64_t vka_worker_sub_cpu(void); void mtl_stats(uint64_t *passes, uint64_t *draws);
+ const char *vka_floor_state(int *pct, int *res); void vka_present_rates(int *fps, double *hz);
++void dm_battery_line(char *b, size_t n);   // Banana Native F7: input_android.c, from the launcher every 2 s
+ static int pace_thermal(float *headroom) {   // the thermal status (-1: not available) and the headroom (NaN when the platform has none)
+     static int looked; static void *mgr; static int (*st)(void *); static float (*hr)(void *, int);
+     if (!looked) { looked = 1; void *h = dlopen("libandroid.so", RTLD_NOW); void *(*acq)(void) = h ? (void *(*)(void))dlsym(h, "AThermal_acquireManager") : NULL;
+@@ -316,11 +317,12 @@ static void pace_tick(double period_s) {
+     int pct = H.report2 && H.wd_create && H.wd_gpu && VKA_ENV("DM_VK_ADPF_GPU", 1) ? span_pct() : 0;
+     pthread_mutex_lock(&g_mu); int have = g_state > 0 && g_s; int64_t tg = g_target; pthread_mutex_unlock(&g_mu);   // (other threads join the session under g_mu)
+     char adpf[64]; if (!have) snprintf(adpf, sizeof adpf, "no session"); else if (pct) snprintf(adpf, sizeof adpf, "span against %.1f ms", tg / 1e6); else snprintf(adpf, sizeof adpf, "present period against %.1f ms", tg / 1e6);
++    char bat[192]; dm_battery_line(bat, sizeof bat);   // Banana Native F7: the battery last, so a cap can be read against the current as well as the heat
+     char flb[48]; if (fl < 0) snprintf(flb, sizeof flb, "%s", fk); else snprintf(flb, sizeof flb, "%s %d %% (%d)", fk, fl, flr);
+     VLOG("pace up to frame %llu (%.1f s): interval %s; %.1f fps; GPU busy p50/p90 %.1f/%.1f ms, recording start to GPU end p50/p90 %.1f/%.1f ms; replay recording %.1f ms a frame (its CPU %.1f), %.0f draws; "
+-         "GPU clock floor %s; ADPF %s; window %d fps, panel %.2f Hz; thermal %d, headroom %.2f; CPU MHz %s; GPU MHz %s",
++         "GPU clock floor %s; ADPF %s; window %d fps, panel %.2f Hz; thermal %d, headroom %.2f; CPU MHz %s; GPU MHz %s; %s",
+          (unsigned long long)f, s, itv, nf / s, vkpace_pct(P.gpu_us, P.ng, 50), vkpace_pct(P.gpu_us, P.ng, 90), vkpace_pct(P.span_us, P.ns, 50), vkpace_pct(P.span_us, P.ns, 90),
+-         nf ? (rec - P.rec0) / 1e6 / nf : 0.0, nf ? (cpu - P.cpu0) / 1e6 / nf : 0.0, nf ? (draws - P.draws0) / nf : 0.0, flb, adpf, wfps, hz, th, (double)head, cpus, gpus);
++         nf ? (rec - P.rec0) / 1e6 / nf : 0.0, nf ? (cpu - P.cpu0) / 1e6 / nf : 0.0, nf ? (draws - P.draws0) / nf : 0.0, flb, adpf, wfps, hz, th, (double)head, cpus, gpus, bat);
+     pace_cost(f, nf, draws - P.draws0, nf ? (rec - P.rec0) / 1e6 / nf : 0.0);
+     adapt_tick(nf ? (draws - P.draws0) / nf : 0.0, vkpace_pct(P.gpu_us, P.ng, 50), th, head, gpus);   // Banana Native F7: automatic settings (off unless DM_VK_ADAPT=1)
+     vkpace_reset(&P, now, f, draws, rec, cpu);
+diff --git a/dm/host/android/input_android.c b/dm/host/android/input_android.c
+index 9f1e99a..3a79424 100644
+--- a/dm/host/android/input_android.c
++++ b/dm/host/android/input_android.c
+@@ -18,6 +18,8 @@
+ #include <math.h>
+ #include <pthread.h>
+ #include <stdatomic.h>
++#include <stdint.h>
++#include <time.h>
+ 
+ static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;   // pads, slots, touch, shake
+ static pad_slots g_slots;
+@@ -625,6 +627,33 @@ void nxhost_codecs_log(void) {
+     }
+ }
+ 
++// ---- Banana Native F7: the battery beside the five-second pace line (input_android.h) ----
++static pthread_mutex_t bat_mu = PTHREAD_MUTEX_INITIALIZER;
++static struct { int set, level, temp_dC, current_now, voltage_mV, status, plugged; struct timespec at; } bat;
++void nxhost_battery_set(int level, int temp_dC, int current_now, int voltage_mV, int status, int plugged) {
++    pthread_mutex_lock(&bat_mu);
++    bat.set = 1; bat.level = level; bat.temp_dC = temp_dC; bat.current_now = current_now; bat.voltage_mV = voltage_mV; bat.status = status; bat.plugged = plugged;
++    clock_gettime(CLOCK_MONOTONIC, &bat.at);
++    pthread_mutex_unlock(&bat_mu);
++}
++// "battery 78 % discharging, unplugged, current_now -523000, 3870 mV, 31.4 C": the status and the plug apart, so a charger that holds the level ("not charging, USB": paused or
++// bypass charging) shows; "(12 s old)" when the launcher has not sent a reading for more than 5 s (the game in the background, or its thread late); "battery not read" before the first
++void dm_battery_line(char *b, size_t n) {
++    static const char *const st[] = {"status 0", "status unknown", "charging", "discharging", "not charging", "full"};
++    pthread_mutex_lock(&bat_mu); __typeof__(bat) c = bat; pthread_mutex_unlock(&bat_mu);
++    if (!c.set) { snprintf(b, n, "battery not read"); return; }
++    struct timespec now; clock_gettime(CLOCK_MONOTONIC, &now); long age = (long)(now.tv_sec - c.at.tv_sec);
++    char cur[24], volt[16], temp[24], status[24], plug[24], old[32] = "";
++    if (c.current_now == INT32_MIN) snprintf(cur, sizeof cur, "unknown"); else snprintf(cur, sizeof cur, "%d", c.current_now);
++    if (c.voltage_mV <= 0) snprintf(volt, sizeof volt, "unknown"); else snprintf(volt, sizeof volt, "%d", c.voltage_mV);
++    if (c.temp_dC == INT32_MIN) snprintf(temp, sizeof temp, "unknown"); else snprintf(temp, sizeof temp, "%.1f", c.temp_dC / 10.0);
++    if (c.status >= 0 && c.status <= 5) snprintf(status, sizeof status, "%s", st[c.status]); else snprintf(status, sizeof status, "status %d", c.status);
++    switch (c.plugged) { case 0: snprintf(plug, sizeof plug, "unplugged"); break; case 1: snprintf(plug, sizeof plug, "AC"); break; case 2: snprintf(plug, sizeof plug, "USB"); break;
++                         case 4: snprintf(plug, sizeof plug, "wireless"); break; case 8: snprintf(plug, sizeof plug, "dock"); break; default: snprintf(plug, sizeof plug, "plugged %d", c.plugged); }
++    if (age > 5) snprintf(old, sizeof old, " (%ld s old)", age);
++    snprintf(b, n, "battery %d %% %s, %s, current_now %s, %s mV, %s C%s", c.level, status, plug, cur, volt, temp, old);
++}
++
+ // ---- Frame rate cap ----
+ void dm_fps_target_set(int t, const char *src); int dm_fps_target(void); int dm_fps_lock_rates(void); int dm_fps_lock_pending(void); int nvn_game_fps(void); int nxhost_fps_limit_get(void);
+ void nxhost_fps_cap_set(int fps) { dm_fps_target_set(fps, "the launcher's in-game panel"); }
+diff --git a/dm/host/android/input_android.h b/dm/host/android/input_android.h
+index bbea402..dc5b438 100644
+--- a/dm/host/android/input_android.h
++++ b/dm/host/android/input_android.h
+@@ -100,5 +100,11 @@ NXHOST_API void nxhost_audio_route_changed(void);
+ // 0 = none, the game keeps its own frame rate) and the rate the game presents at; returns the cap
+ NXHOST_API void nxhost_fps_cap_set(int fps);
+ NXHOST_API int nxhost_fps_cap_status(char *buf, int n);
++// ---- Banana Native F7: the battery beside the five-second pace line ----
++// The launcher (GameActivity.batteryTick, every 2 s while the game is on screen) hands over the sticky ACTION_BATTERY_CHANGED broadcast's level (%), temperature
++// (tenths of a degree), voltage (mV), status (BatteryManager.BATTERY_STATUS_*: 2 charging, 3 discharging, 4 not charging, 5 full) and plugged (BATTERY_PLUGGED_*: 0 none,
++// 1 AC, 2 USB, 4 wireless, 8 dock), and BatteryManager.getIntProperty(BATTERY_PROPERTY_CURRENT_NOW) as the phone reports it (microamperes by the API, but sign and unit
++// differ between makers, so it is logged raw; Integer.MIN_VALUE: not reported). vka_perf.c pace_tick prints them (dm_battery_line)
++NXHOST_API void nxhost_battery_set(int level, int temp_dC, int current_now, int voltage_mV, int status, int plugged);
+ // Logs which decoders the phone has for H.264, HEVC, VP8, VP9, AV1 and AAC (AMediaCodec_createDecoderByType), for a bring-up log
+ NXHOST_API void nxhost_codecs_log(void);
+-- 
+2.43.0
+

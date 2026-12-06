@@ -99,7 +99,7 @@ Written on 5 December 2026. Each source below was read again on 4 Dec, when the 
 
 | ID | From | Therefore |
 |---|---|---|
-| L22.1 | D22.1, D22.2, C5.13 | The 1,996 / 1,958 pair is a step for a warm skin (about headroom 0.73–0.80), and it also comes at status 4; at 0.73 and under the CPU had its top clocks. C5.13's "policy, not heat" does not hold: a cool start (C45.1) gives back CPU clock too |
+| L22.1 | D22.1, D22.2, C5.13 (replaced) | The 1,996 / 1,958 pair is a step for a warm skin (about headroom 0.73–0.80), and it also comes at status 4; at 0.73 and under the CPU had its top clocks. C5.13's "policy, not heat" does not hold: a cool start (C45.1) gives back CPU clock too |
 | L22.2 | D22.3, C5.12, C45.5 | A restart does not empty the swap, so "restart" alone is not the memory test: read MemAvailable (8,000 MiB or more) after it, as C45.1 says |
 | L22.3 | D22.4 | Automatic settings would hold 20 fps in a scene that runs 29–30 at status 0. Keep it off until its rule uses headroom, not the cap's share |
 | L22.4 | D22.5, D22.6, L45.3 | Report 12's pass test fails runs that held their target, so judge Ocarina runs by the late-frame floor (C7.6) until it is rewritten. O9.2 is answered for Draw distance Auto only; run C (O45.1) is the read on draw distance |

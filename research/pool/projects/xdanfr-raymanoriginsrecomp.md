@@ -4,4 +4,7 @@
 
 [doc] GitHub · https://github.com/XDanfr/RaymanOriginsRecomp · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Tags (newest first)
+
+- [v0.4.0](https://github.com/XDanfr/RaymanOriginsRecomp/releases/tag/v0.4.0)
+- [v0.3.0](https://github.com/XDanfr/RaymanOriginsRecomp/releases/tag/v0.3.0)

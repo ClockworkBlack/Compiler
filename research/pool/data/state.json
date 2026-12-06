@@ -7,8 +7,8 @@
    "url": "https://gitlab.com/Ph42oN/dxvk-gplasync"
   }
  ],
- "last_run": "2026-12-04T15:29:19+00:00",
- "rendered": "2026-12-04T15:29:20+00:00",
+ "last_run": "2026-12-04T15:37:24+00:00",
+ "rendered": "2026-12-04T15:52:42+00:00",
  "sources": {
   "feed:9to5google": {
    "last_ok": "2026-12-04T14:59:19+00:00",
@@ -199,7 +199,8 @@
    "status": "ok"
   },
   "links:bugs.winehq.org": {
-   "status": "partial (api full): 4 new / 4 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:17+00:00",
+   "status": "ok"
   },
   "links:buymeacoffee.com": {
    "last_ok": "2026-12-04T15:04:01+00:00",
@@ -1321,6 +1322,10 @@
    "last_ok": "2026-12-04T15:19:32+00:00",
    "status": "ok"
   },
+  "links:www.allaboutcookies.org": {
+   "last_ok": "2026-12-04T15:34:17+00:00",
+   "status": "ok"
+  },
   "links:www.amazon.de": {
    "last_ok": "2026-12-04T15:19:32+00:00",
    "status": "ok"
@@ -1343,6 +1348,10 @@
   },
   "links:www.androidsage.com": {
    "last_ok": "2026-12-04T15:19:40+00:00",
+   "status": "ok"
+  },
+  "links:www.apache.org": {
+   "last_ok": "2026-12-04T15:34:17+00:00",
    "status": "ok"
   },
   "links:www.apkmirror.com": {
@@ -1930,7 +1939,8 @@
    "status": "ok"
   },
   "links:www.youtube.com": {
-   "status": "partial (api full): 11 new / 11 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:17+00:00",
+   "status": "ok"
   },
   "links:www.ytechb.com": {
    "last_ok": "2026-12-04T15:23:25+00:00",
@@ -2545,7 +2555,8 @@
    "status": "ok"
   },
   "p:magicbeandev-longshot": {
-   "status": "partial (api full): 13 new / 13 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:17+00:00",
+   "status": "ok"
   },
   "p:mahmutaunal-adaptive-hz": {
    "last_ok": "2026-12-04T15:29:06+00:00",
@@ -2568,63 +2579,80 @@
    "status": "ok"
   },
   "p:metalsharp-metalsharp-wine": {
-   "status": "partial (api full): 10 new / 10 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:17+00:00",
+   "status": "ok"
   },
   "p:methanepowered-methanekit": {
-   "status": "partial (api full): 10 new / 10 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:17+00:00",
+   "status": "ok"
   },
   "p:microsoft-directx-headers": {
-   "status": "partial (api full): 10 new / 10 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:19+00:00",
+   "status": "ok"
   },
   "p:microsoftdocs-sdk-api": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:20+00:00",
+   "status": "ok"
   },
   "p:mihsian77-wine-proton-builder": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:22+00:00",
+   "status": "ok"
   },
   "p:misobadev-neostation-frontend": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:23+00:00",
+   "status": "ok"
   },
   "p:misteralex95-xrecomp": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:24+00:00",
+   "status": "ok"
   },
   "p:mobdon-rustcube": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:25+00:00",
+   "status": "ok"
   },
   "p:mohitkyadav-gta-v-fps-fix-patch": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:27+00:00",
+   "status": "ok"
   },
   "p:mrpurple666-purple-turnip": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:27+00:00",
+   "status": "ok"
   },
   "p:mythosofs-orchid": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:29+00:00",
+   "status": "ok"
   },
   "p:n64hub-oot-recompiled-web": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:30+00:00",
+   "status": "ok"
   },
   "p:n64recomp": {
    "last_ok": "2026-12-04T15:00:54+00:00",
    "status": "ok"
   },
   "p:niceandeevee-gamenative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:32+00:00",
+   "status": "ok"
   },
   "p:notrexed-hookshot": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:33+00:00",
+   "status": "ok"
   },
   "p:novaoot-oot-pc": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:33+00:00",
+   "status": "ok"
   },
   "p:ntsync-android": {
    "last_ok": "2026-12-04T15:00:57+00:00",
    "status": "ok"
   },
   "p:official-stockfish-stockfish": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:34+00:00",
+   "status": "ok"
   },
   "p:omnicrash-banananative-fork": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:35+00:00",
+   "status": "ok"
   },
   "p:oot-native": {
    "last_ok": "2026-12-04T15:00:58+00:00",
@@ -2635,218 +2663,279 @@
    "status": "ok"
   },
   "p:optiscaler-optiscaler": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:37+00:00",
+   "status": "ok"
   },
   "p:otpr26-ocarina-retuned": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:39+00:00",
+   "status": "ok"
   },
   "p:p1r4n351-banananative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:39+00:00",
+   "status": "ok"
   },
   "p:pancaketas-lsfg-vk": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:39+00:00",
+   "status": "ok"
   },
   "p:pareshvpk-bhashabridgev4-arm-ai-optimization": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:40+00:00",
+   "status": "ok"
   },
   "p:pepelespooder-proton-arm64-nightlies": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:42+00:00",
+   "status": "ok"
   },
   "p:petarkirov-sparkles": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:42+00:00",
+   "status": "ok"
   },
   "p:peterknecht93-samsungsiopcrypt": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:43+00:00",
+   "status": "ok"
   },
   "p:ph42on-dxvk-gplasync": {
    "status": "robots.txt asks crawlers not to read it"
   },
   "p:phforner0-xendroid-plus": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:44+00:00",
+   "status": "ok"
   },
   "p:picklehik3-tlstore": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:45+00:00",
+   "status": "ok"
   },
   "p:piperella-piperella-turnip": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:48+00:00",
+   "status": "ok"
   },
   "p:pipetto-crypto-mesa": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:50+00:00",
+   "status": "ok"
   },
   "p:pixl27-projectrelink": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:51+00:00",
+   "status": "ok"
   },
   "p:praydog-reframework": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:51+00:00",
+   "status": "ok"
   },
   "p:prodante69-gamenative67": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:54+00:00",
+   "status": "ok"
   },
   "p:producdevity-gamehub-lite": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:55+00:00",
+   "status": "ok"
   },
   "p:proton-wine": {
    "last_ok": "2026-12-04T14:59:22+00:00",
    "status": "ok"
   },
   "p:ptitseb-box64": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:57+00:00",
+   "status": "ok"
   },
   "p:pythonlover02-dxvk-sarek": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:58+00:00",
+   "status": "ok"
   },
   "p:qemu-qemu": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:34:59+00:00",
+   "status": "ok"
   },
   "p:qualcomm-linux-kgsl": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:00+00:00",
+   "status": "ok"
   },
   "p:ravindu644--android_kernel_sm_s931b": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:02+00:00",
+   "status": "ok"
   },
   "p:rdevz-ph-fps-meter-android": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:06+00:00",
+   "status": "ok"
   },
   "p:recompia": {
    "last_ok": "2026-12-04T15:01:04+00:00",
    "status": "ok"
   },
   "p:retrodeck-es-de": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:08+00:00",
+   "status": "ok"
   },
   "p:rexglue-sdk": {
    "last_ok": "2026-12-04T15:01:08+00:00",
    "status": "ok"
   },
   "p:rinto02-re5-android-recomp": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:12+00:00",
+   "status": "ok"
   },
   "p:roadrash64": {
    "last_ok": "2026-12-04T15:01:12+00:00",
    "status": "ok"
   },
   "p:robzombie91-gcn-recomp": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:14+00:00",
+   "status": "ok"
   },
   "p:rt64-rt64": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:14+00:00",
+   "status": "ok"
   },
   "p:ruban0-banananative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:15+00:00",
+   "status": "ok"
   },
   "p:sabamdarif-termux-desktop": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:19+00:00",
+   "status": "ok"
   },
   "p:sargunv-orbis": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:20+00:00",
+   "status": "ok"
   },
   "p:sebsth-fex": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:20+00:00",
+   "status": "ok"
   },
   "p:seedds-nxnative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:23+00:00",
+   "status": "ok"
   },
   "p:shader-slang-slang": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:24+00:00",
+   "status": "ok"
   },
   "p:shamonj03-banananative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:27+00:00",
+   "status": "ok"
   },
   "p:shineex1-a8xx-mesa-turnip": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:28+00:00",
+   "status": "ok"
   },
   "p:shipwright-ports": {
    "last_ok": "2026-12-04T15:01:13+00:00",
    "status": "ok"
   },
   "p:shirai91-nx2android": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:29+00:00",
+   "status": "ok"
   },
   "p:shizcalev-quiver-launcher": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:30+00:00",
+   "status": "ok"
   },
   "p:sikarugir-app-sikarugir": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:32+00:00",
+   "status": "ok"
   },
   "p:simdjson-simdjson": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:35+00:00",
+   "status": "ok"
   },
   "p:slickdaddyy-gamehub-oss": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:37+00:00",
+   "status": "ok"
   },
   "p:slopization-wine": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:40+00:00",
+   "status": "ok"
   },
   "p:snapdragongamestudios-adreno-neural-fusion": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:41+00:00",
+   "status": "ok"
   },
   "p:snapdragongamestudios-snapdragon-gsr": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:42+00:00",
+   "status": "ok"
   },
   "p:sodrooome-debloat-samsung-and-genshin": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:44+00:00",
+   "status": "ok"
   },
   "p:solarwolf07-dualkinian": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:45+00:00",
+   "status": "ok"
   },
   "p:sp00nznet-ikaruga": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:47+00:00",
+   "status": "ok"
   },
   "p:sp00nznet-rt64": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:49+00:00",
+   "status": "ok"
   },
   "p:sp00nznet-ww": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:52+00:00",
+   "status": "ok"
   },
   "p:spacefarergames-redtunic": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:52+00:00",
+   "status": "ok"
   },
   "p:sporif-dxvk-async": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:53+00:00",
+   "status": "ok"
   },
   "p:stenzek-duckstation": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:56+00:00",
+   "status": "ok"
   },
   "p:stevenmxz-drivers": {
    "last_ok": "2026-12-04T15:01:21+00:00",
    "status": "ok"
   },
   "p:stevenmxz-winlator-ludashi": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:57+00:00",
+   "status": "ok"
   },
   "p:swap2-native": {
    "last_ok": "2026-12-04T15:01:23+00:00",
    "status": "ok"
   },
   "p:tangerineturtle1-nx2navi": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:58+00:00",
+   "status": "ok"
   },
   "p:tapiocafox-daijishou": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:35:58+00:00",
+   "status": "ok"
   },
   "p:tarikbc-gtav-android": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:01+00:00",
+   "status": "ok"
   },
   "p:termux-termux-packages": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:02+00:00",
+   "status": "ok"
   },
   "p:the-gekko-gekko-adb": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:03+00:00",
+   "status": "ok"
   },
   "p:the412banner-bannerlator": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:05+00:00",
+   "status": "ok"
   },
   "p:the412banner-nightlies": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:08+00:00",
+   "status": "ok"
   },
   "p:the412banner-proton-wine": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:09+00:00",
+   "status": "ok"
   },
   "p:thebcd69-bcd-games": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:10+00:00",
+   "status": "ok"
   },
   "p:torvalds-linux": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:14+00:00",
+   "status": "ok"
   },
   "p:unleashed-recomp": {
    "last_ok": "2026-12-04T15:01:26+00:00",
@@ -2857,97 +2946,124 @@
    "status": "ok"
   },
   "p:utkarshdalal-fex": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:14+00:00",
+   "status": "ok"
   },
   "p:utkarshdalal-gamenative-landing-page": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:15+00:00",
+   "status": "ok"
   },
   "p:utkarshdalal-vkd3d-proton": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:17+00:00",
+   "status": "ok"
   },
   "p:valvesoftware-dxvk": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:21+00:00",
+   "status": "ok"
   },
   "p:valvesoftware-proton": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:22+00:00",
+   "status": "ok"
   },
   "p:valvesoftware-wine": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:23+00:00",
+   "status": "ok"
   },
   "p:vauzi-17-proton-wine": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:36+00:00",
+   "status": "ok"
   },
   "p:vita3k-vita3k": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:40+00:00",
+   "status": "ok"
   },
   "p:vkd3d-proton": {
    "last_ok": "2026-12-04T15:01:34+00:00",
    "status": "ok"
   },
   "p:waterdish-shipwright-android": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:44+00:00",
+   "status": "ok"
   },
   "p:wcandillon-react-native-skia": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:46+00:00",
+   "status": "ok"
   },
   "p:wcw-nwo-world-tour": {
    "last_ok": "2026-12-04T15:01:37+00:00",
    "status": "ok"
   },
   "p:weab-chan-freedreno_turnip-ci": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:48+00:00",
+   "status": "ok"
   },
   "p:whitebelyash-adrenotoolsdrivers": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:49+00:00",
+   "status": "ok"
   },
   "p:whitebelyash-freedreno_turnip-ci": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:52+00:00",
+   "status": "ok"
   },
   "p:whitebelyash-mesa-tu8": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:53+00:00",
+   "status": "ok"
   },
   "p:whitebelyash-mesa-unified": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:53+00:00",
+   "status": "ok"
   },
   "p:wick3dphant0m-banananativefork": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:56+00:00",
+   "status": "ok"
   },
   "p:wiki-doitsujin": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:56+00:00",
+   "status": "ok"
   },
   "p:wine": {
    "last_ok": "2026-12-04T15:01:39+00:00",
    "status": "ok"
   },
   "p:winebox64-winlator": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:36:58+00:00",
+   "status": "ok"
   },
   "p:winnative-emu-components": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:00+00:00",
+   "status": "ok"
   },
   "p:winnative-emu-drivers": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:01+00:00",
+   "status": "ok"
   },
   "p:winnative-emu-winnative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:03+00:00",
+   "status": "ok"
   },
   "p:wintersnowfall-d7vk": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:03+00:00",
+   "status": "ok"
   },
   "p:wraphs-banananative": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:06+00:00",
+   "status": "ok"
   },
   "p:xdanfr-raymanoriginsrecomp": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:07+00:00",
+   "status": "ok"
   },
   "p:xlulx-droiddeck-proton": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:07+00:00",
+   "status": "ok"
   },
   "p:yoshirodriguez-longshot": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:08+00:00",
+   "status": "ok"
   },
   "p:yurnayt-yurnlator": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:09+00:00",
+   "status": "ok"
   },
   "p:zelda64recomp": {
    "last_ok": "2026-12-04T15:01:40+00:00",
@@ -2958,25 +3074,32 @@
    "status": "ok"
   },
   "p:zeldawwhdrecomp-zeldawwhdrecomp": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:10+00:00",
+   "status": "ok"
   },
   "p:zfitness-gow3_android": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:12+00:00",
+   "status": "ok"
   },
   "p:zfitness-nixport": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:14+00:00",
+   "status": "ok"
   },
   "p:zfitness-nx2androidx": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:15+00:00",
+   "status": "ok"
   },
   "p:zoerakk-qualcomm-adreno-driver": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:15+00:00",
+   "status": "ok"
   },
   "p:zorrobyte-razr-fold-2026-lindroid": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:16+00:00",
+   "status": "ok"
   },
   "p:zortos293-lichii": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:18+00:00",
+   "status": "ok"
   },
   "page:android-adpf-thermal": {
    "last_ok": "2026-12-04T15:29:18+00:00",
@@ -2991,7 +3114,8 @@
    "status": "ok"
   },
   "page:android-thermal-mitigation": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:19+00:00",
+   "status": "ok"
   },
   "page:fex-wiki-gtav-enhanced": {
    "last_ok": "2026-12-04T15:01:51+00:00",
@@ -3014,7 +3138,8 @@
    "status": "ok"
   },
   "page:lossless-scaling-lsfg3": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:21+00:00",
+   "status": "ok"
   },
   "page:mesa-freedreno-doc": {
    "last_ok": "2026-12-04T15:29:18+00:00",
@@ -3049,16 +3174,20 @@
    "status": "ok"
   },
   "page:pcgw-gtav-enhanced": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:22+00:00",
+   "status": "ok"
   },
   "page:recompendium-recomps": {
-   "status": "partial (api full): 1 new / 1 seen"
+   "last_ok": "2026-12-04T15:37:23+00:00",
+   "status": "ok"
   },
   "page:samsung-perf-sdk": {
-   "status": "partial (api full): 1 new / 1 seen"
+   "last_ok": "2026-12-04T15:37:24+00:00",
+   "status": "ok"
   },
   "page:samsung-perf-sdk-faq": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-04T15:37:24+00:00",
+   "status": "ok"
   },
   "page:samsung-security-bulletin": {
    "last_ok": "2026-12-04T15:02:01+00:00",

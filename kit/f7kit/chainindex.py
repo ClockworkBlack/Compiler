@@ -34,7 +34,8 @@ FIXED_FOLDERS: Tuple[Tuple[str, bool], ...] = (
 )
 # Not banana/: any pushed file under it starts a full Banana Native build, and an index changes with the chain.
 # Machine-written folders: their top level is indexed (FIXED_FOLDERS), not every generated file.
-GENERATED = (("research", "pool"), ("expert", "tools"))
+GENERATED = (("research", "pool"), ("expert", "tools"), ("chain-inbox", "judge"),
+             ("chain-inbox", "rejected-data"))
 SUFFIXES = (".md", ".json", ".txt", ".tsv", ".log")
 QUEUE_NAME = "CHAIN-QUEUE.json"
 # DIGEST.md: the source pool rewrites it every day; an index of it would be out of date after every run
@@ -76,6 +77,8 @@ LINK_WORDS: Dict[int, Tuple[str, ...]] = {
     17: ("edit container", "environment variable", "preset", "setting", "menu"),
     18: ("banana native", "bananative", "pipeline cache", "prewarm", "ocarina", "frame generation"),
     19: ("dolphin", "nfl street", "harkinian", "gamecube", "efb"),
+    20: ("error bar", "repeat run", "repeat-run", "confidence", "variance", "predictive model", "frame-time model",
+         "thermal model", "prediction", "sample size", "measurement"),
 }
 # Where a folder's research mostly belongs when the words do not say.
 FOLDER_LINKS: Dict[str, Tuple[int, ...]] = {
@@ -323,8 +326,9 @@ class Index:
                f"{count[READY]} ready to fold in, {count[NEEDS_LABEL]} need a label first, "
                f"{count[STAGED]} staged in `chain-inbox/` (read, waiting to be folded in), "
                f"{count[NOTHING]} hold nothing to fold in.",
-               "- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other "
-               "hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]."]
+               "- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] "
+               "another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or "
+               "documentation, [vendor], [report], [inferred], [lead]."]
         if not deep:
             out.append("- This index covers the files directly in this folder; each subfolder has its own.")
         if uncited:
@@ -367,6 +371,10 @@ class Index:
                 facts = sum(1 for l in body.splitlines() if FACT.search(l))
                 if s["staged"]:
                     status = STAGED
+                elif rel.startswith("chain-inbox/"):
+                    # the inbox's own files are staging, not research: their lines are staged where they stand.
+                    # Queued, they were staged a second time (the QA lines of 4 Dec restate the RD lines).
+                    status = NOTHING
                 elif NAVIGATION.match(s["heading"]) or words < 25 or (s["parent"] and facts < 2):
                     status = NOTHING
                 elif labels or rel in FOLDER_LABEL:

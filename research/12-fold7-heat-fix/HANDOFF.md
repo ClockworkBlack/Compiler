@@ -13,7 +13,7 @@ Finished on 2 December 2026, except what only the phone can settle. The work is 
 
 ## Still open: things only the phone can settle
 
-No session has started cool yet. The runs are in [08-proof-plan.md](08-proof-plan.md): A (a cool start), B (the GPU clock floor: on F7 build 3, `DM_VK_GPU_FLOOR_AUTO=0` against no line), C (the cool profile outdoors). One `adb shell dumpsys thermalservice` gives this phone's own thresholds (08, section 2). README.md section 8 lists the open questions.
+No session has started cool yet. *Corrected 5 Dec 2026:* runs A and E of 4 Dec did, bare from headroom 0.70 and with the cooler from 0.60 (staged in [chain-inbox](../../chain-inbox/2026-12-04-fold7-runs/README.md), RD18, RD29). The runs are in [08-proof-plan.md](08-proof-plan.md): A (a cool start), B (the GPU clock floor: on F7 build 3, `DM_VK_GPU_FLOOR_AUTO=0` against no line), C (the cool profile outdoors). One `adb shell dumpsys thermalservice` gives this phone's own thresholds (08, section 2). *Read 3 Dec 2026 ([the dump](logs/2026-12-03-thermalservice.txt), lines 33–35; staged RD1):* skin light 40, moderate 42, severe 45, critical 47 °C, at headroom 0.8333, 0.90, 1.00 and 1.0667. README.md section 8 lists the open questions.
 
 When a log comes:
 

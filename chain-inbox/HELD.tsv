@@ -1,0 +1,281 @@
+staged_id	date	reason
+BGD12	2026-12-05	A fact about what this session could reach (no Android 17 tag on aosp-mirror; googlesource blocked), not about the phone or its software; BGO3 keeps the open question
+BGO4	2026-12-05	Only upgrades BGD10 and BGD11's label from the LineageOS stand-in to the AOSP tag; decides nothing
+BTO1	2026-12-05	Decides nothing for V30, whose commit is fixed; whether mesa-tu8 is archived matters only for later V-numbers
+BXO4	2026-12-05	Decides nothing: it only re-pins D14.42 and a release-note quote
+FKL7	2026-12-05	Withdrawn by its own folder's audit of 5 Dec: the 900 MHz map is the low-battery one and run E's battery read 51-24 %; it also rests on a misreading of APC1
+FKO6	2026-12-05	Answered no by its own folder's audit of 5 Dec (the 900 MHz map is the low-battery one; run E's battery was 51-24 %); it tested FKL7, which is withdrawn
+GD106	2026-12-05	Too weak to fold: a cooler seller's blog caution resting on one YouTube comparison of two RedMagic runs on different dates; no figure or method the chain can use
+GD15	2026-12-05	Out of scope: the sec-thermistor driver on a Galaxy Note10, A71 and S25 says nothing the chain uses; the Fold 7's own board thermistors are staged as FKD9 (p1-sources)
+GD16	2026-12-05	Superseded: pa2q's thermistor nodes stood in for the Fold 7's, which are now read in the Fold 7's own board file (staged FKD9: sec-wf, -lp, -ap, -pa, -cp, -cf); its 'not known' is stale
+GD18	2026-12-05	Out of scope: a 2019 Galaxy S9+ log format (SDHMS 'ATC' lines); nothing rests on it and no Fold 7 line of the kind is known (GD17 covers the SIOP question)
+GD21	2026-12-05	Out of scope: older Samsung phones' HIDL thermal extension (Tab A7, S23); the Fold 7's AIDL HAL is GD8, and the extension bears on nothing the chain decides
+GD23	2026-12-05	Out of scope: Qualcomm's virtual-sensor driver on an SM8250 tree; the line itself says nothing links the Fold 7's SKIN to it
+GD30	2026-12-05	Out of scope: cpufreq_limit built on a Galaxy A71 and a Tab S9 Ultra adds nothing once the driver is read in the Fold 7's own source (staged FKD10) and in the S25's (chain D5.49)
+GD80	2026-12-05	Out of scope: the Galaxy Z Fold 6's vapour chamber size; the Fold 7 has none (chain D5.8, GD77), and nothing rests on the older model's
+GD82	2026-12-05	Out of scope: Panasonic's PGS sheet figures; which graphite grade the Fold 7 uses is unknown, so nothing on this phone follows from them
+GD87	2026-12-05	Assumed values only: the layer stack (0.55 mm glass at 1.05 W/(m·K), 0.15 mm adhesive, 0.30 mm steel) and the uniform air gap are assumptions with no Fold 7 value measured; the arithmetic is right (verify-T5), but nothing on this phone follows from it
+GD89	2026-12-05	Out of scope: a correction of Gemini's citation of a PinePhone battery model (its specific heat and electrochemical time constants); nothing about the Fold 7 follows
+GD95	2026-12-05	Repeats staged RD7 (4,706 MiB at 01:28 after the restart) and RD24 (3,610 MiB at run A's first frame), both p1-phone; only MemAvailable 2,732 MiB at the first frame (run A log line 412) is new, too little for a line
+GD99	2026-12-05	Out of scope: a leaked One UI 8 build's 12 GB RAM Plus option on a Galaxy Z Flip 6; the Fold 7's options are read in its own Settings, and nothing rests on it
+HC5	2026-12-05	answered by KL9: a thermal model is now fitted to the logs (p1-models), so 'until one is fitted' no longer holds
+JXD1	2026-12-05	out of scope: who writes freedreno decides nothing for the phone; and the counts depend on the cut-off (909 commits 1 Jun to 3 Dec by commit date here, gmail.com 134, against the staged 900 and 122), though Qualcomm's 274 (about 30 %) holds either way
+JXD2	2026-12-05	out of scope as a fact of its own: the commits are held (39ab13b615 and 5b2db4b8e3 in D15.22 and D12.132, 901c006e67 in D12.170, 2a1934e29b's prefix in D12.72); who wrote them decides nothing, and 'builders who also ship their own Turnips' is not shown in the source. Commits read and true at the pin
+KED2	2026-12-05	out of scope: a stale sentence in Mesa's docs ('a Vulkan 1.3 driver for Adreno 6xx GPUs', last changed 29 May 2024 by git log -L, not 9 Oct 2025 as staged, which is an author date of a later commit to the file) decides nothing; D12.108 holds what Turnip reports, read in the code
+KED3	2026-12-05	out of scope: the drm/msm A8xx kernel series is for Linux devices, not the Fold 7's KGSL, as the staged line itself says
+KED5	2026-12-05	report only and undated: XDA's recommendation of StevenMXZ's v33 ('v26.2.0 R6') cannot be checked here and no chain line considers that build; C12.6's rule decides which Turnip to import
+KED8	2026-12-05	a lead with no runner, device or build named (report 07 labels it measured; the branch's notes are not public, TWD7): a figure not from this phone must name its device
+KEO1	2026-12-05	decides nothing: D12.23 already carries the sourced figure (378 to 1,422 fps, Banners-Turnip's notes via Turnip 05), and report 10's 588 to 3,449 is raw Gemini output, which enters the chain only as a lead; KED14 records that neither is in the commit
+LDD1	2026-12-05	out of scope: when Turnip's packet builders (`1b93a4b7787`) landed matters only to someone reading V30's source; the project builds no Turnip (B12.5). Read and true at the pin (cd 2025-12-11; ancestor of 26.0-branchpoint and of 642bed9eba)
+LDD3	2026-12-05	out of scope: the ir3 shader bisect tool is for driver developers on a debug build; the project builds no Turnip (B12.5). Read and true at the pin (b101aecb03 cd 2025-08-03, ancestor of 642bed9eba)
+LDD4	2026-12-05	out of scope: crashdec's gen8 support reads drm/msm crash dumps, not KGSL's (WJD6), so the phone gains nothing either way. Read and true at the pin (f0db87c0a4 cd 2026-11-20; not in 26.3-branchpoint or mesa-26.3.1; neither relnotes file names crashdec)
+LDD5	2026-12-05	out of scope: a NIR metadata fix whose commit names no symptom, game or GPU; nothing on the phone can be traced to it. Read and true at the pin (36c632c530 ad 2026-09-01, cd 2026-11-17, not in 26.3-branchpoint)
+LDD6	2026-12-05	out of scope: four common Vulkan runtime commits with no observed effect on this phone (Turnip on Android takes its swapchain from Android's loader, D12.137). Read and true at the pin (cd 11 Nov, 29 Nov, 30 Nov, 1 Dec 2026; none in 26.3-branchpoint or mesa-26.3.1)
+MD13	2026-12-05	A pointer to a folder (expert/), not one fact; its sections are staged one by one in the queue slices
+MD9	2026-12-05	A repository workflow fact (the source pool's schedule and its POOL_ENABLED switch): no link's reasoning rests on it, and CLAUDE.md and research/pool/README.md already hold it. STATE's Housekeeping is its place, if anywhere
+NED1	2026-12-05	source not readable: the Banners-Turnip README readings at tags v26.2.0-20260611-r7 and v26.3.0-20260916 are not in the cited section (gamenative/sources, 'Drivers', which names the tags only) and no clone of Banners-Turnip is here; D12.26 already holds that Banners' A8xx driver is whitebelyash's stack
+NED2	2026-12-05	source not readable: the release notes are cited only through newreleases.io mirrors the report never quotes; the staged line itself doubts the September date (NED1); D12.35 holds the A830 sysmem tip
+NED3	2026-12-05	source not readable: StevenMXZ's v40 README (NDK r29, KGSL) is not quoted in the cited section, which names the README only, and cannot be read here; D12.29 holds tag v40
+QLD7	2026-12-05	a reading guide to the expert notes' files, not a fact: no figure, setting or behaviour to fold (an M line is the session's to add if wanted)
+RD39	2026-12-05	unverifiable and out of scope: the owner's dumpsys package output for the cooler's companion app is not stored, and the app is not needed to run the cooler or the games
+RD40	2026-12-05	unverifiable: the cooler's printed manual is known only from the owner's photos, which are not stored; S5.1's edit uses run E's notes instead (mode, charger, sheet)
+RD43	2026-12-05	a missing-data line ('—' label) the tool does not take; its gaps are carried by RO3 (rested values), RO8 (humidity) and GRO2 (watts)
+SBD101	2026-12-05	out of scope: bears on no package on the phone or chain line: Meson's default drivers on an arm64 Linux host (WKD11 held back for the same reason; judge: one_fact fail)
+SBD105	2026-12-05	out of scope: bears on no package on the phone or chain line: an include rule for Mesa developers
+SBD106	2026-12-05	out of scope: bears on no package on the phone or chain line: CI's warning flags and compilers (left out of WKD7 for the same reason; judge: one_fact fail)
+SBD107	2026-12-05	out of scope: bears on no package on the phone or chain line: a compiler warning setting
+SBD108	2026-12-05	out of scope: bears on no package on the phone or chain line: CI expectation files (WKD17 held back for the same reason)
+SBD109	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI suite variable
+SBD11	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD111	2026-12-05	wrong as written: 'Backport-to: is not read by resolve_nomination()' is false, the pinned bin/pick/core.py 321-332 reads it whenever the message has no Fixes:; WKD22 has the rule right (judge: one_fact fail)
+SBD113	2026-12-05	out of scope: bears on no package on the phone or chain line: register XML validation
+SBD114	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's commit-prefix habit
+SBD115	2026-12-05	records no fact (the report's 'How to check' holds commands only; judge: faithful cannot tell)
+SBD116	2026-12-05	out of scope: bears on no package on the phone or chain line: a generator rework for Mesa developers (judge: one_fact fail)
+SBD117	2026-12-05	out of scope: bears on no package on the phone or chain line: CI job history
+SBD118	2026-12-05	out of scope: bears on no package on the phone or chain line: CI flake reporting
+SBD119	2026-12-05	out of scope: bears on no package on the phone or chain line: CI concurrency
+SBD12	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD120	2026-12-05	out of scope: bears on no package on the phone or chain line: AMD build options
+SBD121	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD122	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WKD19 holds the Part-of trailer)
+SBD123	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WLD1 in expert-mesa-link12-02 holds it)
+SBD124	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WLD1)
+SBD125	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WLD1)
+SBD126	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD127	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD128	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD13	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD130	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD14	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD15	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD18	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree; WXD2 in expert-mesa-link12-14 holds what -Dandroid-stub=true changes)
+SBD19	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD2	2026-12-05	out of scope: build-host Python modules (judge: one_fact fail)
+SBD20	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD21	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD22	2026-12-05	out of scope: bears on no package on the phone or chain line: the AOSP build is not how any candidate package is made (judge: one_fact fail)
+SBD23	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree; judge: one_fact and faithful fail)
+SBD24	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD25	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's CI farm switch (left out of WKD19 for the same reason)
+SBD26	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree; judge: one_fact fail)
+SBD27	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD28	2026-12-05	out of scope: bears on no package on the phone or chain line: build order inside src/freedreno (judge: one_fact fail)
+SBD29	2026-12-05	out of scope: bears on no package on the phone or chain line: build conditions of tool directories (judge: one_fact fail)
+SBD3	2026-12-05	out of scope: build-host tools; its 'no LLVM' half is WKD1 (judge: one_fact fail)
+SBD30	2026-12-05	out of scope: bears on no package on the phone or chain line: where register XML lives (judge: one_fact fail)
+SBD31	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD32	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD33	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD34	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD35	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD36	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD37	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD38	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno)
+SBD39	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno)
+SBD40	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno)
+SBD41	2026-12-05	out of scope: bears on no package on the phone or chain line: what Turnip links
+SBD47	2026-12-05	out of scope: bears on no package on the phone or chain line: the mirror build layout
+SBD48	2026-12-05	out of scope: bears on no package on the phone or chain line: Meson's default driver list on an aarch64 Linux host (WKD11 held back for the same reason)
+SBD49	2026-12-05	out of scope: bears on no package on the phone or chain line: an empty Gallium list (judge: chain cannot tell)
+SBD51	2026-12-05	out of scope: bears on no package on the phone or chain line: the default window-system platforms (judge: one_fact fail)
+SBD52	2026-12-05	out of scope: bears on no package on the phone or chain line: sanitizer builds (judge: one_fact fail)
+SBD53	2026-12-05	out of scope: bears on no package on the phone or chain line: the shader-cache build feature; the run-time default on Android is WTD21's (expert-mesa-link12-10) (judge: one_fact fail)
+SBD59	2026-12-05	out of scope: bears on no package on the phone or chain line: the ICD manifest's API version; the phone's packages are loaded by adrenotools, not through a manifest (judge: one_fact fail)
+SBD6	2026-12-05	out of scope: how Mesa's CI includes jobs and merges (WKD13 held back for the same reason; judge: one_fact fail)
+SBD63	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's CI stage order
+SBD64	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI run limit
+SBD65	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds (WKD13 held back for the same reason; judge: one_fact fail)
+SBD66	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds (judge: one_fact fail)
+SBD67	2026-12-05	out of scope: bears on no package on the phone or chain line: the nightly CI time
+SBD68	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds
+SBD69	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds
+SBD70	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14 held back for the same reason)
+SBD71	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD72	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD73	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD74	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD75	2026-12-05	wrong as written: it calls 2b0901be020, the commit that added hw_jobs (authored 10 Mar, committed 30 Jun 2026), 'the pin'; Mesa's pin is d6cc2dc2e4 (chain-inbox/README.md says so too); and CI trigger inputs bear on no phone fact (judge: one_fact fail)
+SBD76	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI pipeline input
+SBD77	2026-12-05	out of scope: bears on no package on the phone or chain line: CI board parallelism (judge: one_fact fail)
+SBD78	2026-12-05	out of scope: bears on no package on the phone or chain line: CI timeouts (judge: one_fact fail)
+SBD79	2026-12-05	out of scope: bears on no package on the phone or chain line: CI board parallelism
+SBD8	2026-12-05	out of scope: expectation-file practice (WKD17, WKD24 held back for the same reason)
+SBD80	2026-12-05	out of scope: bears on no package on the phone or chain line: CI board parallelism (judge: one_fact fail)
+SBD81	2026-12-05	out of scope: bears on no package on the phone or chain line: the A702 board's farm; WKD15 lists a702-vk
+SBD82	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI driver-name variable
+SBD85	2026-12-05	records no fact: the report's Linux build command was never configured (the hand slice: 'nothing new')
+SBD88	2026-12-05	wrong at its source: the calendar's 3 Feb 2027 row is '27.0.0-rc4 ... Or 27.0.0 final' (docs/release-calendar.csv at d6cc2dc2e4), not a fourth candidate for certain; D12.13 has the final about 3 Feb (judge: faithful and chain fail)
+SBD89	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's general release cadence (judge: one_fact fail)
+SBD9	2026-12-05	out of scope: Mesa's general release cadence; WKD20 holds the calendar the chain uses
+SBD90	2026-12-05	out of scope: bears on no package on the phone or chain line: the general bug-fix rule; WKD20 has the calendar the chain uses
+SBD91	2026-12-05	out of scope: bears on no package on the phone or chain line: who pushes to release branches (judge: one_fact fail)
+SBD93	2026-12-05	out of scope: bears on no package on the phone or chain line: the version scope of Backport-to (bin/pick/core.py 321-332, read and true) is used by no chain line; WKD22 holds the rule L12.3 needs (judge: one_fact fail)
+SBD94	2026-12-05	out of scope: bears on no package on the phone or chain line: the stable branch's acceptance criteria (judge: one_fact fail)
+SBD95	2026-12-05	out of scope: bears on no package on the phone or chain line: build-order invariant (judge: one_fact fail)
+SBD96	2026-12-05	out of scope: bears on no package on the phone or chain line: XML include rule
+SBD97	2026-12-05	out of scope: bears on no package on the phone or chain line: the Linux export list; the Android half (only HMI) is WJD26 in expert-mesa-link11-02
+SBD98	2026-12-05	out of scope: bears on no package on the phone or chain line: the CI baseline (WKD17 held back for the same reason)
+SBD99	2026-12-05	out of scope: bears on no package on the phone or chain line: Marge tests only a series' tip (the hand slice: I5 bears on no phone fact)
+SC4	2026-12-05	Rests on SL4, overruled by KL6; its advice to read the thread's own clock first is KO1
+SL4	2026-12-05	Overruled by KL6 (newer, same logs): the porch's encoder does follow its cluster's clock inside each run; the cross-run 'ceilings left it unchanged' reflects the threads moving from cpu6-7 to cpu0-5
+UND1	2026-12-05	a search snippet of a Reddit post that was never opened (no date, device driver unknown); the phone's own probe (D8.27) already settles 12_0 on Turnip V30, so the lead adds nothing a line can rest on
+UND6	2026-12-05	out of scope: a third-party patch set (airidosas252's README, patch 0003, 32-wide subgroups) that no build for this phone carries; D12.15 holds that author's set and why it is not used; the README itself cannot be read here
+UNL1	2026-12-05	rests on held UND1, and overstates the probe: 'working tiled buffers and textures' is more than the 2 Dec probe showed, which created reserved resources but mapped no tile (grading of 4 Dec, error 6; GRD7)
+VCD10	2026-12-05	too thin to fold: only the titles of DXVK issues #5899 and #6022 were read (report only, expert/dxvk/11 section 9); no driver version, device or fault is named
+VCD12	2026-12-05	out of scope: DXVK's Direct3D 9 vendor masking; no game of this project runs on Direct3D 9. Verified: d121ec5d first in v2.7
+VCD4	2026-12-05	out of scope: DXVK's Direct3D 9 float emulation; no game of this project runs on Direct3D 9 (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin). Verified correct at dxvk@736e80bedeb4 src/d3d9/d3d9_options.cpp lines 90-104 and at v2.4.1
+VCD5	2026-12-05	out of scope: what Turnip's integrated device type does to DXVK's Direct3D 9 constant buffers; no game of this project runs on Direct3D 9
+VCD6	2026-12-05	out of scope: DXVK's Direct3D 9 ProcessVertices path; no game of this project runs on Direct3D 9
+VWD10	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the dispatcher's 64-slot register cache and its carry convention, a reading aid for IR dumps)
+VWD12	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the IR is SSA local to a block; its validation pass)
+VWD13	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (IR.json's size: 445 ops in 14 classes and 28 IR types at efe2bb7, counted again; correct, but no bearing on running a game)
+VWD15	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the IR emitter's per-block constant pool of 32 and no common-subexpression elimination)
+VWD16	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (IR.json's rule for named destinations; 43 x87 op definitions, counted again and used in VXD1)
+VWD20	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the bit layout of IR node references and PhysicalRegister, a reading aid for IR dumps)
+VWD24	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the dead-flag pass as FEX's only dead-code pass)
+VWD26	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the register allocator's design and spill heuristic; note: the staged 'adds 100000 to the next-use distance' reads backwards, as the code counts positions from the block's end and spills the smallest, RegisterAllocationPass.cpp lines 285-312)
+VWD27	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the peephole merges after register allocation)
+VWD3	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how to add an x86 instruction to FEX's tables and tests; C4.2 and C13.5 already rule out translator work of ours)
+VWD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the history of passes FEX removed from 2022 to 2025)
+VWD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the names of FEX's CMake test targets)
+VWD9	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a register-cache flush heuristic in GenerateIR(); also the staged 'after each guest instruction' is 'before every instruction' at the source, Core.cpp lines 626-638)
+VWO2	2026-12-05	already answered at the source: GameNative 1.4.1's FEXCorePresetManager.java (14c5905, read now) sets FEX_X87REDUCEDPRECISION=1 in Intermediate, Performance, Extreme and Denuvo and 0 in Stability and Compatibility; the answer is staged as TUD12 (and BFD3), which should be folded instead of this question
+VXD11	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (spill slots of 32 bytes)
+VXD16	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the dispatcher's code size and its ARM64EC loop top)
+VXD2	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (TiedSource as a preference; per-block constant pooling; report only)
+VXD23	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (FEX's assembler checks no host features; report only; SVE is off under Wine anyway, VYD12)
+VXD24	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a constant-padding fix; its cache consequence is an inference)
+VXD25	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the relocation kinds of FEX's code)
+VXD28	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (when FEX checks the trap flag; thunk calls by SHA-256 name; report only)
+VXD3	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how to add an op to the flag pass; FEX's example commits for IR changes)
+VXD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (an SVE-width override; the staged line itself says it is irrelevant on the Fold 7, whose FEX has SVE off)
+VXD31	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (exit compares and a stale comment, reading aids; report only)
+VXD32	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a range-check fix and a function rename)
+VXD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the names of InstructionCountCI's multi-instruction test files)
+VXD5	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a clean-up series of the x87 pass with no change in behaviour; the tag-word fixes are VWD23)
+VXD7	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the per-thread temporary emit buffer and its retry)
+VXD8	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the count of back-end op handlers, 327, counted again; the RIP table layout)
+VYD11	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (x87 FIP emulation off by default; the five open x87 pull requests were read on the web only)
+VYD14	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (VZEROUPPER and VEX.128 zeroing rules; report only)
+VYD18	2026-12-05	a lead the report itself leaves open (whether ARM's default NaN matches x86's), with no consequence for the phone named; FEX never setting FPCR.DN was not contradicted by a grep at efe2bb7, but the line's point is unsettled
+VYD27	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (invariants of the x87 engines and the AVX upper halves for FEX's own code; report only)
+VYD28	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the diagnosis order for FEX's 64-bit x87 mode, with web-only pull requests)
+VYD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (FEX's x87 test folders and game-derived test blocks)
+VYD31	2026-12-05	restates VYD26 (CPUID still changing at the pin) and VYD11 (FIP emulation, held)
+VYD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how FEX keeps x86 flags in NZCV and pinned registers)
+VZD17	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (fault exactness at x86-instruction granularity; the gap it names needs 256-bit SVE, off under Wine)
+VZD18	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (deferred signals in FEX's Linux mode; report only)
+VZD19	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (signal 63 reserved in FEX's Linux mode; SA_RESETHAND support)
+VZD21	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the address-space split of FEX's Linux mode for 32-bit guests; report only)
+VZD22	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the 32-bit guest allocator of FEX's Linux mode)
+VZD23	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (an invariant of FEX's back-patching for FEX's own code)
+WBD16	2026-12-05	Out of scope: FEX's Linux mode for 32-bit guests only, which the staged line itself says is not the phone's path; GameNative's anti-cheat mode runs x86-64 Wine (D13.43, D13.51).
+WCD15	2026-12-05	A stale statement of expert/fex/09 section 6 (the service 'ran at FEX defaults', 0006 'Needed'), which the chain already overturns (D8.7 replaced by D8.15; D8.16, L8.9, C8.5); it belongs as a fix to that report and a STALE-FIXED row, not as a chain line.
+WDD27	2026-12-05	Out of scope: FEX's developer procedure for changing code generation (ninja targets), for a private FEX build that the project has not specified (no build line rests on it); the rule behind it is WAD19.
+WKD11	2026-12-05	out of scope: Meson's default driver list on an aarch64 Linux host (meson.build 274-282, read and true) bears on no package on the phone; the project builds no Turnip of its own (B12.5)
+WKD13	2026-12-05	out of scope: how code lands on Mesa's main (Marge, manual pre-merge jobs, nightlies) bears on no phone fact; WKD19 keeps the one part the project uses (Part-of names the MR)
+WKD14	2026-12-05	out of scope: which paths trigger Mesa's Turnip CI jobs and the hw_jobs input (gitlab-ci-inc.yml 6-9, 68-75, read and true) bear on no package on the phone; WKD15 holds what CI does not cover
+WKD17	2026-12-05	out of scope: the semantics of Mesa CI's expectation files bear on no phone fact (twin WLD1 in expert-mesa-link12-02 says the same)
+WKD24	2026-12-05	out of scope: Mesa's exemplar for updating expectation files in a fix bears on no phone fact
+WKL1	2026-12-05	names staged lines that are not folded in: WJD20, WJD21
+WKL4	2026-12-05	names staged lines that are not folded in: WJD10, WJD12
+WLD1	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Mesa CI expectation files)
+WLD10	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's template code layout)
+WLD11	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (a GCC 11 build fix for self-builders)
+WLD12	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (commit-subject statistics)
+WLD13	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (commit-message rules)
+WLD14	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Part-of and Signed-off-by trailers)
+WLD16	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (trailer counts, report only)
+WLD17	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (shader statistics in ir3 commit messages)
+WLD18	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (MR pipeline rules)
+WLD19	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (what Mesa reviewers expect of a performance change); C12.12 already makes no speed claim
+WLD22	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (CODEOWNERS)
+WLD24	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (AGENTS.md's no-AI directories)
+WLD25	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (what a Turnip merge request for the A830 must carry; the project prepares none). Its point for a bug report is in WLL1
+WLD3	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (merge requests; a report from the owner goes to Mesa's issue tracker, WLD26)
+WLD4	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (how Marge merges)
+WLD6	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (formatting and licence form of a Mesa patch)
+WLD7	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (formatting and licence form of a Mesa patch)
+WLD8	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (formatting and licence form of a Mesa patch)
+WLD9	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's C++ build flags, for a self-built Turnip; B12.5, its only consumer, is rejected)
+WLL3	2026-12-05	its step is already in the chain: D15.22 (no GTA V entry in Turnip's defaults) and L12.24 (only the container's variables override the DXVK and vkd3d engine defaults); its grounds WLD21 is held as D15.22, so it adds nothing
+WMD1	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (dates of Mesa's AI rules; WLD5 holds the rule that matters)
+WMD10	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (a NIR optimisation pass)
+WMD12	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (ir3's optimisation loop)
+WMD13	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's SPIR-V options)
+WMD16	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR's unit tests)
+WMD2	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (the function chain of Turnip's shader compile, report only)
+WMD4	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR API and float-control changes that matter to whoever ports a Turnip patch stack)
+WMD5	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR API and float-control changes that matter to whoever ports a Turnip patch stack)
+WMD6	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR API and float-control changes that matter to whoever ports a Turnip patch stack)
+WMD7	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR API and float-control changes that matter to whoever ports a Turnip patch stack)
+WMD8	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR_DEBUG switches of debug builds only; D12.83 says release builds lack them)
+WMD9	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (ir3's unfused multiply-add; no chain line or test rests on it)
+WML1	2026-12-05	rests on held lines (WMD4, WMD5, WMD6: NIR API changes, out of scope) and is about porting community patch stacks, which the project does not do; L12.6 already dates builds by base
+WND1	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (NIR changes of late Nov 2026)
+WND10	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (what the runtime's stage hash covers, report only)
+WND13	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (TU_DEBUG=dynamic, a switch for Turnip's own render-pass code)
+WND14	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (a pNext-walking rewrite)
+WND17	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Mesa's frame pacer, used only by RADV)
+WND18	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (diagnosis switches for Turnip developers; WND9 holds the KGSL part)
+WND2	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (which parts of Turnip Mesa's runtime implements, report only)
+WND3	2026-12-05	out of scope as a separate line: generic device-creation checks of Mesa's runtime (report only); the Android-strict consequence for DXVK is in D12.136 and L12.32
+WND4	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (entry-point generation)
+WND5	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (a runtime workaround layer Turnip does not use)
+WND6	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (dynamic-state bookkeeping)
+WOD17	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's GPU tracepoints, report only; no plan uses them)
+WOD18	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (tessellation buffer sizes)
+WOD22	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's command-stream internals)
+WOD23	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's command-stream internals)
+WOD24	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's command-stream internals)
+WOD4	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (Turnip's memory-type order; no chain line rests on it)
+WOD7	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (KGSL's single queue priority; no chain line proposes hiprio)
+WOD8	2026-12-05	out of scope: Mesa's contribution process or compiler internals for driver developers, with no consequence for running the games on this phone; the project builds and submits no Turnip of its own (B12.5 rejected) (a second queue emulated only for Android's own framework, not GameNative)
+WUD17	2026-12-05	out of scope: a NIR API change that matters only to someone rebasing Turnip patches; the project builds no Turnip (B12.5)
+WUD19	2026-12-05	out of scope: Mesa's AI-disclosure trailer rule; no Turnip patch is planned (B12.5)
+WUD20	2026-12-05	out of scope and report only: who writes Turnip's KGSL code and review-trailer counts
+WUD3	2026-12-05	an inference the source does not carry: Mesa's runner pushes to /data/deqp, which itself needs root, and a shell binary could bring its own loader; whether dEQP can run a Turnip package on this unrooted phone is not shown
+WUO1	2026-12-05	decides nothing: present timing gives nothing on Android 16 (L12.23, WUL1), and VK_EXT_shader_subgroup_ballot is not shown to matter to DXVK or VKD3D-Proton; the probe's lanes (D12.56) already show V30's 128
+WVD8	2026-12-05	out of scope: the naming change is for drm/msm's fuse-less id; under KGSL the name was always 'Adreno (TM) 830' (D12.18, D12.72)
+WWD1	2026-12-05	out of scope: counts of Mesa fix trailers by hand classification, with no consequence for this phone beyond L12.8
+WWD10	2026-12-05	report only and [inferred]: a reading of Mesa's fix counts; L12.8 already makes every import a first test
+WWD2	2026-12-05	out of scope and report only: a classification of Mesa fix classes
+WWD9	2026-12-05	out of scope: further detail of Mesa's stable tooling beyond WVD2
+WXD15	2026-12-05	not a fact: the expert README's symptom table restates WXD4 and the TU_DEBUG parser as advice
+XC2	2026-12-05	Rests on XL5, XL6 and XL7, all overruled by KL1, KL3 and KL6; KC2 and KC3 replace it
+XD13	2026-12-05	Misread at its source: the '4 % steps' (50 to 46, 43 to 39) are gaps between sparse overlay readings, not the gauge's resolution. In the run E log the 50 % reading at line 1602 is followed by 46 % at line 5322 and 43 % at 8167 by 39 % at 9891, minutes apart with no reading between (timed by the pace lines: 50 % last near minute 4, 46 % at 7.5; 43 % at 12.0, 39 % at 15.8); GRD6 times the 30 readings at 0.83 points a minute
+XD30	2026-12-05	Out of scope as a chain fact: a list of BIPM/JCGM publications; no staged or chain line reasons from it, and the method it bears on (bootstrap intervals for non-linear derived numbers) is carried by XL10 and XC5
+XL17	2026-12-05	Contested, for the session: it says the DPC values 1,894/588 and 1,792/238 are 'unexplained and unmerged' and so say nothing about Oryon, but p1-gemini2's GMD7 reads the same values in Qualcomm's own SM8750 device tree (sun.dtsi, LineageOS's copy). Its main point (no per-core watt figure for Oryon survives) still stands, and GMD7 says the coefficients are ratios, not watts; the data XD17, XD18, XD31 are folded beside GMD7 in link 10
+XL4	2026-12-05	Contradicted at its source data by KL8 and KD12 (newer, same logs): the porch windows hold 57-72 frames and long frames lie no nearer to refresh multiples than chance, so '12 fps = 5 refreshes' is not a rule; its surviving advice is KC8
+XL5	2026-12-05	Overruled by KL1, KL3 and KD4 (newer, same logs): the frame is replay plus the encoder's drain, not the slowest stage, and run A's porch was held by the CPU chain and the GPU together, not GPU-bound
+XL6	2026-12-05	Overruled by KL6 (newer, same logs): inside each run the encoder follows its cluster's clock (exponent 0.5-0.7); across runs the threads ran on different clusters, so 'more clock did not shorten it' is a cross-run artefact
+XL7	2026-12-05	Overruled by KL6 as a cross-run reading (the threads moved clusters between runs A and E); C5.13's caps are handled by the p1-phone lines (GRL3, RL2)
+XL8	2026-12-05	Superseded by KL2 and KL4 (fitted on 716 windows, with the CPU chain): the two-point fit's 7.5 + 0.0133 ms a draw and RO1's '1,300-1,700 draws for 25-30 ms of GPU' are replaced by 7.96 + 0.01306 and 1,740 draws for 20 fps on the CPU chain
+XPD16	2026-12-05	out of scope: OpenGL games in GameNative (Zink, VirGL); none of the project's games uses that path
+YVD2	2026-12-05	report only, 'as the track reads it', with no file or line named; the virtual buffers and preemption it adds feed no chain step
+YVD3	2026-12-05	out of scope: the Termux and Linux-container route (lfdevs), used by none of the project's games
+YVD4	2026-12-05	out of scope: an lfdevs Termux/X11 present-wait patch, absent from every adrenotools Turnip
+YVD5	2026-12-05	out of scope: a Termux-X11 artefact report and PRoot benchmarks on a REDMI K80 Pro
+YVD6	2026-12-05	out of scope: Eden and Winlator forks, apps the project does not use
+ZLD2	2026-12-05	out of scope: Intel ANV's descriptor heaps on desktop; no effect on the phone (D12.54)

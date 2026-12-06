@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/stager-state.schema.json",
+ "title": "The stager's state (chain-inbox/judge/stager.json)",
+ "description": "Which sections are staged or claimed, by which slice, and each slice's status.",
+ "type": "object",
+ "properties": {
+  "sections_done": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "prefixes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Z]{1,3}$"
+   }
+  },
+  "slices": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "folder": {
+      "type": "string"
+     },
+     "link": {
+      "type": "integer"
+     },
+     "prefix": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "sections": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "type": "string"
+     },
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "folder",
+     "link",
+     "prefix",
+     "date",
+     "sections",
+     "status"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "pace": {
+   "type": "object"
+  },
+  "last_run": {
+   "type": "object"
+  },
+  "summary": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "sections_done",
+  "prefixes",
+  "slices"
+ ],
+ "additionalProperties": false
+}
