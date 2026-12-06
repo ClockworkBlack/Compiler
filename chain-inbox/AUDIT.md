@@ -656,8 +656,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XUD13 | `chain-inbox/2026-12-04-queue/research-fps-link5-01.md:41` | touches D5.10: compare before folding in |
 | XUD14 | `chain-inbox/2026-12-04-queue/research-fps-link5-01.md:42` | touches D5.52, D7.37: compare before folding in |
 | XUD15 | `chain-inbox/2026-12-04-queue/research-fps-link5-01.md:43` | touches D7.2, L7.2: compare before folding in |
-| XVD1 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:29` | touches D5.54, O7.1: compare before folding in |
-| XVD2 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:30` | touches O7.1: compare before folding in |
+| XVD1 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:29` | names lines that no longer stand: O7.1; touches D5.54, O7.1: compare before folding in |
+| XVD2 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:30` | names lines that no longer stand: O7.1; touches O7.1: compare before folding in |
 | XVD3 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:31` | touches D5.54: compare before folding in |
 | XVD4 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:32` | touches D5.44: compare before folding in |
 | XVD5 | `chain-inbox/2026-12-04-queue/research-fps-link5-02.md:33` | touches D5.9: compare before folding in |
@@ -1135,16 +1135,16 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | KZD11 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39` | touches D5.38: compare before folding in |
 | KZD12 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:40` | names lines that no longer stand: O9.1; touches O9.1: compare before folding in |
 | KZD14 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42` | touches D10.34: compare before folding in |
-| KZD15 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43` | touches D10.51, O7.1: compare before folding in |
+| KZD15 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43` | names lines that no longer stand: O7.1; touches D10.51, O7.1: compare before folding in |
 | KZD17 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45` | touches D10.28: compare before folding in |
 | KZD19 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47` | touches D5.31: compare before folding in |
 | KZD20 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48` | names lines that no longer stand: O9.1; touches O9.1: compare before folding in |
 | KZD26 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54` | touches D1.9: compare before folding in |
 | KZD27 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55` | touches D7.5, S13.3: compare before folding in |
 | KZD28 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56` | touches D5.52: compare before folding in |
-| KZD29 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57` | touches D7.5, O7.1: compare before folding in |
+| KZD29 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57` | names lines that no longer stand: O7.1; touches D7.5, O7.1: compare before folding in |
 | KZD30 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:58` | touches D10.51, D5.42, D5.9: compare before folding in |
-| KZD31 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59` | touches O7.1: compare before folding in |
+| KZD31 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59` | names lines that no longer stand: O7.1; touches O7.1: compare before folding in |
 | KZD35 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63` | touches D5.52: compare before folding in |
 | KZD36 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64` | touches D5.42: compare before folding in |
 | KZD37 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65` | touches D5.18, D5.7: compare before folding in |

@@ -39537,6 +39537,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: O7.1",
     "touches D5.54, O7.1: compare before folding in"
    ],
    "text": "The kit's `f7 bench` samples only current clocks and load (`scaling_cur_freq` per CPU policy, KGSL `gpuclk` and `gpu_busy_percentage`; kit/f7kit/bench.py lines 58–59), never the ceilings; `f7 heat check` reads `scaling_max_freq` and `max_gpuclk` once (heat.py lines 37–38).",
@@ -39564,6 +39565,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: O7.1",
     "touches O7.1: compare before folding in"
    ],
    "text": "FPS 02's ceiling log for GameNative: once a second, each CPU policy's `cpuinfo_max_freq`, `scaling_max_freq` and `scaling_cur_freq`, KGSL `max_gpuclk`, `gpuclk` and `gpu_busy_percentage`, `getprop sys.siop.level` and the thermal status; once per run `dumpsys vendor.perfservice` (who holds performance locks) and `dumpsys power` (a sustained-performance request). On this firmware `gpuclk` is refused over adb while `max_pwrlevel` and `thermal_pwrlevel` read (RD4, staged).",
@@ -39958,7 +39960,7 @@
    "ok": true,
    "problems": [],
    "notes": [
-    "names lines that no longer stand: O9.1"
+    "names lines that no longer stand: O7.1, O9.1"
    ],
    "text": "Of these sections' open questions, the phone's own runs of 3–4 Dec answer four: the thresholds (RD1), what adb may read (RD4: no `gpuclk`; RD6: `dumpsys battery` but no `current_now`), the cool-down from status 3 to READY (3.0 min open, screen off, RD26) and how soon a cool start heats (status 3 about 3 minutes after the save loaded, RD19). Still open: the refresh mode under each app hot and cold, GameNative's ceilings (O7.1), and minutes 20–30 at a cap on the bare phone outdoors.",
    "labels": [],
@@ -40282,7 +40284,9 @@
    "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:48",
    "ok": true,
    "problems": [],
-   "notes": [],
+   "notes": [
+    "names lines that no longer stand: O7.1"
+   ],
    "text": "GameNative patch 0001's heat step at headroom 0.80 (D16.32), set before the Fold 7's table was read, sits just under this phone's light line (0.8333, RD1) and at the headroom where Samsung's GPU cut is already in place (RD9); its probe block at 0.75 sits where the CPU caps are still stepping (RD8). The table no longer argues for moving the step; whether 0.80 is early for GameNative's CPU-bound load is unmeasured (O7.1).",
    "labels": [],
    "label": "",
@@ -40531,7 +40535,7 @@
    "ok": true,
    "problems": [],
    "notes": [
-    "names lines that no longer stand: C5.13"
+    "names lines that no longer stand: C5.13, O7.1"
    ],
    "text": "FPS 07's experiment 2 (\"does One UI hold the app's clocks down at any temperature?\") is answered for Banana Native: at thermal status 0 and headroom 0.73 or less the app got the top clocks, 3,532 / 4,473 MHz and 1,200 MHz (RD8, RD32), so cold rates are the hardware's and the heat rows apply. Experiment 6 (a cooler) has a first answer: Link's house from 21.9 fps at status 3 to 29–30 at status 0, the village view unmoved at about 12 (RD21, RD31, RD32), single runs with confounds (RD30). GameNative's side (O7.1) is still open.",
    "labels": [],
@@ -58775,6 +58779,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: O7.1",
     "touches D10.51, O7.1: compare before folding in"
    ],
    "text": "A Samsung Members (Korea) post of 5 Aug 2025, phone model not stated, Game Optimizing Service 4.2.00.3 on the One UI 8 fourth beta: Game Booster's balanced mode held the CPU mostly at 900–1,100 MHz and the GPU at 220–604 MHz by load; performance mode \"still boosts the CPU clock\"; Wuthering Waves at full options held 50–60 fps for over an hour in a 28 °C room; frame interpolation made the CPU clock jump.",
@@ -59104,6 +59109,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: O7.1",
     "touches D7.5, O7.1: compare before folding in"
    ],
    "text": "GTA V Legacy at a 30 cap, estimated from an AYN Thor profile (D7.5) and the tuner's per-core watts: CPU 1.0–1.7 W with clocks near 2 GHz, 1.6–3.3 W with free clocks; GPU 0.3–1.4 W; base 0.9–1.2 W; total 2.2–4.3 W or 2.8–5.9 W; the CPU 28–59 % or 38–73 %, the largest part the game controls. An order of magnitude: an Oryon core at 2 GHz is taken to equal a Thor core at clocks nobody recorded.",
@@ -59158,6 +59164,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: O7.1",
     "touches O7.1: compare before folding in"
    ],
    "text": "What the kit reads from the CPU (read 4 Dec 2026): `f7 bench` samples only `scaling_cur_freq` per policy (`kit/f7kit/bench.py`, `SAMPLE_SCRIPT`); `f7 doctor` reads `related_cpus`, `cpuinfo_max_freq`, each CPU's `cpu_capacity` and `dumpsys performance_hint` (`kit/f7kit/doctor.py` lines 41–42, 53). Neither reads `scaling_max_freq`, `time_in_state` or per-thread CPU time, so neither can tell a ceiling from an idle governor.",
@@ -61777,7 +61784,9 @@
    "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:45",
    "ok": true,
    "problems": [],
-   "notes": [],
+   "notes": [
+    "names lines that no longer stand: O7.1"
+   ],
    "text": "Samsung's cap driver sets its limit as a `freq_qos` maximum request (D5.49; `cpufreq_limit.c` lines 545–546 in the Galaxy S25+ kernel, re-read 5 Dec 2026), which in Linux 6.6 ends in `power/cpu_frequency_limits` (LCD1). So a shell Perfetto trace with that event, beside `power/gpu_frequency`, would most likely record every CPU cap step with its time, with no polling of `scaling_max_freq` [inferred]. Untested on the Fold 7: its kernel and Samsung's SELinux labels for the event are unread",
    "labels": [],
    "label": "",

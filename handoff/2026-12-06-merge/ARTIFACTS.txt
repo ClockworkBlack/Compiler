@@ -6,3 +6,4 @@ handoff/2026-12-06-merge/ARTIFACTS.txt
 handoff/2026-12-06-merge/kit-lines-decisions.jsonl
 chain-inbox/2026-12-06-merged-kit/kit-lines.md
 handoff/2026-12-06-merge/kit-lines-decisions-2.jsonl
+handoff/2026-12-06-merge/kit-lines-decisions-3.jsonl
