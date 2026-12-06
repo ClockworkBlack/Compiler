@@ -2,6 +2,8 @@
 
 > **Slice:** `research-link5` · **Prefix:** `WY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 5 data lines (repo)
 
+> **Folded into the chain on 6 Dec 2026:** WYD1 is held by D22.2; WYD2 and WYD3 are chain D24.64; WYD4 is D24.65 (recounted: 35 files); WYD5 staged only that the audit left a fix queue and is carried by O24.5. WYL1 is L24.11; WYL2 is held by L22.1. WYO1 is O24.5.
+
 This section is the record of the 3 Dec audit's corrections. Most rows only say where a chain line was changed, and those lines are already in the chain. The most important finding: since then, run A of 4 Dec settled the test this section set for C5.13. At thermal status 0 the game got the top CPU clocks, so the 1,996 / 1,958 MHz pair is a warm-skin step, not a ceiling (QAD8, QAL2, slice `chain-inbox-2026-12-04-fold7-runs-link5`). But run A was not played with the settings this section chose for it (WYD3). The status-4 reading the audit cited checks out in the stored log (WYD1).
 
 ## Sections read

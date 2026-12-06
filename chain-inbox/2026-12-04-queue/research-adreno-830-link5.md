@@ -2,6 +2,8 @@
 
 > **Slice:** `research-adreno-830-link5` · **Prefix:** `XM` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XMD1 is chain D24.66 (labelled [other]: it is a reviewer's unit, not the owner's; the review page was not re-opened); XMD2 is D24.67; XMD3 is D24.68. XML1 is L24.12. The section's two overtaken statements (the perf-mode tag from 1,050 MHz, the untested adb side) are held by D11.8 and D11.12.
+
 The Fold 7's 5,575 at Notebookcheck is Wild Life Extreme **Unlimited** (offscreen), not an on-screen run; on screen the review unit scored 6,126 against a 6,722 average for "for Galaxy" phones, 10 % behind rather than 19 %. The section's other rows are held in link 11 (the memory votes per step, `max_gpuclk`'s two caps, the 1-second busy window), but two of its statements are themselves overtaken: its "perf-mode tag from 1,050 MHz" is wrong by the chain's own reading (D11.8: the bit is set from DDR 2,736 MHz, so from 734 MHz up), and its "the adb side is still untested" is wrong by the phone's doctor runs (D11.12, RD4).
 
 ## Sections read

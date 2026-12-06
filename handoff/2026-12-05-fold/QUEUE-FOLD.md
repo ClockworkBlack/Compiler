@@ -12,7 +12,7 @@
 | 25 phone | done (83 D; its folder finished after the commit, same size) | not started |
 | 26 Banana A | done (57 D) | was running: unchecked |
 | 30 Turnip A | done (95 D) | was running: unchecked (it had dates and hashes from the staging session that the reports lack) |
-| 42 Dolphin A | done (102 D) | partly: three flagged items checked and fixed; full row check was running |
+| 42 Dolphin A | done (102 D) | **done** except the duplicate search over links 1–22 (5 rows fixed, none removed) |
 | 27, 28, 31, 34, 38, 43 | folders were running; empty or partial when committed | not started |
 | 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
 

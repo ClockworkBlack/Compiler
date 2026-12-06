@@ -2,6 +2,8 @@
 
 > **Slice:** `research-13-measurement-gaps-link5` · **Prefix:** `XG` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 17 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XGD1 is chain D24.28; XGD2 is D24.29; XGD3 is not folded: the kit it describes changed on 5 Dec (D21.13); XGD4 is D24.31; XGD5 and XGD7 are D24.32; XGD6 is D24.33; XGD8 is D24.34; XGD9 is D24.35; XGD10 is D24.36; XGD11 is D24.37; XGD12 is D24.38; XGD13 is D24.39; XGD14 is D24.40; XGD15 is D24.41; XGD16 is D24.30 (verified: seven samples); XGD17 is D24.42. XGL1 is L24.7; XGL2 is L24.8; XGL3 is L24.6; XGL4 is L24.9. XGO1 is answered by D22.1 and D24.17 (M24.3); XGO2 is O24.2; XGO3 is O24.3. The section "Levers" is cited from M24.3.
+
 The fourth 1 Dec log's eleven heavy windows contradict D5.5: the windows marked 160 MHz read 210–305 ms (D5.5 has 285–305) and those marked 222 MHz 209–346 ms (D5.5 has 209–211), so the "about 20 fps at full clock" projection is only bounded at 28–64 ms and 30 fps is not excluded. The same log puts the runner's two frame threads at 43.0–48.1 and 48.2–62.9 ms of core time a frame with the CPU capped near 2 GHz, a CPU limit of about 16–21 fps in that scene whatever the GPU does. The rest is statistics for the kit's verdicts (three runs per arm cannot reach p < 0.05; `compare()` names false winners 7–21 % of the time) and per-core watt estimates that rest on one unlabelled table.
 
 ## Sections read
