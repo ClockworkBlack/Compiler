@@ -21,3 +21,19 @@ A second session wrote B1 at the same time as the session that committed it (`ae
 | XVL3 | held, same_as C5.17 | held, no same_as | held by several lines together, not by C5.17 alone |
 
 Each disputed line's score is reported both ways; neither reading is preferred here.
+
+## Batch B3: a second, independent reading
+
+A second session wrote B3 at the same time as the session that committed it (`0fa4537`), from the same sources, before seeing its gold. The two agree on 25 of 33 lines. On one of the 8 others, TVD2, the committed gold is right and the second reading was wrong: D8.55 already holds the 720p figure (about 4 GB free). The 7 that remain:
+
+| Line | Committed gold | Second reading | Why |
+|---|---|---|---|
+| QBD7 | held, same_as D18.85 | held, same_as D18.99 | both hold every figure; D18.99 adds the 47.4 % and the build |
+| VED12 | fold [doc] | hold (scope) | DXVK's shutdown-time early returns are source internals, not a fact about the phone or a game; the committed note itself leaves it to the owner |
+| VQD5 | fold [doc] | fold [inferred] | that `866228a3` is the fix for the 2.5 regression on Qualcomm's driver is an inference: the notes name no commit, as the committed note says |
+| WFD3 | held, same_as D13.287 | held, same_as D13.174 | both say the point releases are side branches, not ancestors of main |
+| QCD8 | hold (scope) | held, same_as D4.52 | D4.52 already holds the rule (long upstream code excluded, excerpts at most 25 lines) from the same section |
+| JRD3 | fold [report] | hold (scope) | Peanuts Native's 87 Switch 1 profiles concern no game of the project's |
+| UGD4 | fold, label [8E] (Galaxy S25 Ultra); [F7-other] (the reviewer's Fold 7) | fold [inferred] | the row's 86.6 % and 1.33 are arithmetic on the reviewers' figures; the figures themselves carry the committed labels |
+
+Each disputed line's score is reported both ways; neither reading is preferred here.
