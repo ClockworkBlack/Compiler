@@ -276,6 +276,13 @@ class ChainReaderTest(unittest.TestCase):
         self.assertIn("is not in link 2's own file", faults("01-one.md", "| M1.1 |", "| M2.1 |"))
         self.assertIn("S2.1: its State does not start with", faults("02-two.md", "untested: never run", "maybe"))
         self.assertIn("B2.1: its Status does not start with", faults("02-two.md", "| idea |", "| soon |"))
+        # a later line's mark at the head of the cell: the state words are checked inside its Was quote
+        self.assertNotIn("B2.1: its Status does not start with",
+                         faults("02-two.md", "| idea |", '| **Replaced by B2.2.** Was: "idea" |'))
+        self.assertIn("B2.1: its Status does not start with",
+                      faults("02-two.md", "| idea |", '| **Replaced by B2.2.** Was: "soon" |'))
+        self.assertNotIn("S2.1: its State does not start with",
+                         faults("02-two.md", "untested: never run", '**Replaced by S2.2.** Was: "untested: never run"'))
         self.assertIn("O2.1: 'It decides' names no line", faults("02-two.md", "| C1.2, S2.1 |", "| the cap |"))
         self.assertIn("no row that opens 02-two.md", faults("README.md", "| [2. Two](02-two.md) | b |\n", ""))
         self.assertIn("rests on itself", faults("01-one.md", "| L1.1 | D1.1, D1.5 |", "| L1.1 | D1.1, C1.1 |"))

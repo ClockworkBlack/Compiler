@@ -57,6 +57,9 @@ TEXT_COLUMN = {"D": "fact", "L": "therefore", "C": "conclusion", "S": "setting",
 # A citation: a link to a file, then the section by number ("section 3.2") or by its heading in quotes.
 CITATION = re.compile(r"\]\(([^)#]+\.md)\)(?:,? (?:sections? ([0-9][0-9.]*)|\"([^\"]+)\"))?")
 GONE = re.compile(r"^\W*(partly replaced|replaced|withdrawn|answered|rejected)\b", re.I)
+# A later line's mark goes at the head of a row's state cell, as `chain fold` writes it ("**Replaced by B5.4.** Was:
+# "idea: ..."): a setting's State and a build's Status are checked on the words the row was written with.
+MARK_HEAD = re.compile(r'^\*\*(?:Replaced by|Partly replaced by|Answered by|Withdrawn by) [^*]+\*\*\s*(?:Was:\s*")?')
 SETTING_STATES = ("in use", "untested", "ruled out", "unknown", "not available")
 BUILD_STATES = ("idea", "specified", "built", "run", "proven", "rejected")
 # A "no" keeps its way back: these rows must say "reopen if ..." somewhere.
@@ -100,6 +103,12 @@ SPINE_ROW = re.compile(r"^\| \[\d+\. ")
 # queue guesses no section into them, so they have no LINK_WORDS. Their numbers are never used again: the next new
 # link is 46.
 RETIRED_LINKS = frozenset(range(21, 46))
+
+
+def unmarked(cell: str) -> str:
+    """A state cell without the mark a later line put at its head (MARK_HEAD)."""
+    m = MARK_HEAD.match(cell)
+    return cell[m.end():] if m else cell
 
 
 def spine_budget(links: int) -> int:
@@ -919,9 +928,9 @@ class Chain:
                 elif not r.grounds and r.ground_cell != "—":
                     p.append(f"{where} names no line it follows from (write — only where there is none, and say why "
                              f"in the row)")
-            if r.kind == "S" and not any(r.cells.get("state", "").lower().startswith(s) for s in SETTING_STATES):
+            if r.kind == "S" and not any(unmarked(r.cells.get("state", "")).lower().startswith(s) for s in SETTING_STATES):
                 p.append(f"{where}: its State does not start with one of: {', '.join(SETTING_STATES)}")
-            if r.kind == "B" and not any(r.cells.get("status", "").lower().lstrip("* ").startswith(s)
+            if r.kind == "B" and not any(unmarked(r.cells.get("status", "")).lower().lstrip("* ").startswith(s)
                                          for s in BUILD_STATES):
                 p.append(f"{where}: its Status does not start with one of: {', '.join(BUILD_STATES)}")
             if r.kind == "M" and not FILE_LINK.search(r.cells.get("read", "")):
@@ -974,12 +983,12 @@ class Chain:
         out = [
             ("Settings nobody has tried, that no open item would settle",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "S"
-              and r.state_cell.lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
+              and unmarked(r.state_cell).lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
             ("Conclusions with nothing measured on this phone under them, that no open item would move",
              [(r.id, why) for r, why in weak(self) if r.kind == "C" and not moved_by_open(r.id)]),
             ("Builds whose proof names no open item",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "B"
-              and r.state_cell.lower().lstrip("* ").startswith(("idea", "specified", "built"))
+              and unmarked(r.state_cell).lower().lstrip("* ").startswith(("idea", "specified", "built"))
               and not any(i.startswith("O") for i in ids_in(r.cells.get("proof", "")))]),
             ("Data nothing rests on or names",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "D" and r.id not in named_anywhere

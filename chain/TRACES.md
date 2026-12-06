@@ -18,7 +18,7 @@ Each row follows one question through the chain's IDs, from the data to the conc
 | Why not build our own translator or one big app? | D1.6 → L1.4 → C1.4; D4.2, D4.23 → L4.12 → C4.1; D4.4, D4.5 → L4.4 → C4.2 |
 | Why is a run from a warm start worthless? | D5.6, D5.7 → L5.3 → C5.1 |
 | What must a start look like? | D5.14, D5.18, D5.22 → L5.9; D5.16, D5.22–D5.24 → L5.20 → C5.7 → O9.1 |
-| How is a 30 fps floor proven? | D7.9, D7.16, D7.33 → L7.6 → D7.14, D7.15, D7.35 → L7.11 → C7.6 → O9.6 |
+| How is a 30 fps floor proven? | D7.9, D7.16, D7.33 → L7.6 → D7.15, D7.34, D7.51, D7.53 → L7.35 → C7.6 → O9.6 |
 | Why cap GTA V at 30 and not 40? | D5.8 → L7.2 → L7.13; D7.25 → L7.15; D7.5, D7.6 → L7.20 → C7.3; D7.36 → L7.28 |
 | Does a 30 cap drop Ocarina to 20? | D7.33, D7.34 → L7.1 → C7.1 |
 | Why 2.0 GHz on a cool phone (staged GRD5 and GRL3 contest the premise: the caps follow the load too)? | D5.42, D5.48, D5.49 → L5.26 → L5.20 → C5.13 |

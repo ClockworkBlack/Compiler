@@ -38657,6 +38657,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: L7.11",
     "touches L7.11: compare before folding in"
    ],
    "text": "The kit's `bench` records lmkd and phantom kills and `memory maps:` lines and saves `dumpsys meminfo <package>` at the start and end, but does not sample MemAvailable, read `exit-info` or query the limiter; `f7 heat log` reports when a Banana Native log's MemAvailable fell under 2,048 MiB (`MEM_LOW_MIB`).",
@@ -54281,6 +54282,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: B5.1",
     "touches B5.1, S18.12: compare before folding in"
    ],
    "text": "The warm-start notice as F7 patch 0014 builds it (`HeatStart.java` and the `GameActivity.java` hunk; in builds 3 and 4). It is titled \"The phone is hot\" from thermal status 3 or a forecast headroom of 1.0, else \"The phone is warm\". It reads again every 2 s and, after 5 readings in a row under both marks (status under 2, headroom under 0.85), says the phone has cooled and changes its button from Start anyway to Start. While it waits it lets the screen time out; Back ends the start, and it never starts the game by itself. Every start passes through it (the game's card, a shortcut, a front end), so an unattended start waits there unless `DM_START_HOT=0` is set. Its eight texts are English only: the patch adds no resource strings.",
@@ -54308,6 +54310,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: B5.1",
     "touches B5.1, L5.11: compare before folding in"
    ],
    "text": "Patch 0014's start line (`[nxlaunch] heat at start: …`) is in all four stored build-4 logs of the owner's phone, at line 46, 47 or 48. The notice was shown once, on 2 Dec 2026 at thermal status 2 (staged as QAD36). At three starts at status 0 it stayed silent and wrote `cool enough, no notice`: on 3 Dec at a forecast headroom of 0.77 with the battery at 35 °C, and at the starts of runs A and E on 4 Dec (their start states are staged as QAD18 and QAD28). The 1 Dec log, from a build before the patch, has no such line.",
@@ -54480,6 +54483,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: B5.1",
     "touches B5.1, S18.12: compare before folding in"
    ],
    "text": "Why the start notice never blocks: upstream's Prepare once had a hard heat hold, and it stranded a device. In v0.3.54's own notes (`docs/reference/packing.md`, lines 275–281; public mirror Kaoz625/BananaNative, tag `v0.3.54`) Prepare stayed \"Paused: the phone is too hot\" at 1 % on an Ayaneo Pocket DS (Snapdragon G3x Gen 2, Android 13; the project's issue 38) \"although the device reads about 45 °C\": the job paused at thermal status severe or worse, the handheld's thermal service \"by all signs\" reported severe, or was stuck there, and the pause showed neither its readings nor a way past it. Resolved on 16 Nov 2026: heat no longer pauses a job.",
@@ -54556,7 +54560,9 @@
    "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:63",
    "ok": true,
    "problems": [],
-   "notes": [],
+   "notes": [
+    "names lines that no longer stand: B5.1"
+   ],
    "text": "The start notice is no start check. Its mark of 0.85 is a skin of 40.5 °C on this phone (0.85 × 30 + 15, by QAD1 and GD1), above Samsung's light line at 40.0 °C, while the start check's 0.70 is 36.0 °C. On 3 Dec the notice called a start at a forecast of 0.77 (38.1 °C), with the battery at the check's 35 °C mark, \"cool enough\" (TCD14): a start that the check's headroom mark fails. A silent notice therefore shows only that the phone is under about 40 °C [inferred]; B5.1's wider notice would close the gap.",
    "labels": [],
    "label": "",
@@ -64158,6 +64164,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: B11.3",
     "touches B11.3, C11.1: compare before folding in"
    ],
    "text": "The kit's `f7 doctor` (`kit/f7kit/doctor.py` line 38 and 140) records the GPU driver only from the GLES line of `dumpsys SurfaceFlinger`; it runs no `cmd gpu vkjson` and records no Vulkan feature or extension list.",
@@ -68878,6 +68885,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: D10.11",
     "touches D10.11: compare before folding in"
    ],
    "text": "The kit's `f7 doctor` reads `ro.build.display.id`, the Android release, SDK, security patch and bootloader, but not `ro.build.id` (whose prefix, `CP2A` on One UI 9, names the Android base), and it does not query Android 17's memory limiter (`kit/f7kit/doctor.py`, lines 29–31).",
