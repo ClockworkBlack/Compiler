@@ -2,7 +2,7 @@
 
 > **Slice:** `expert-dolphin-link5` · **Prefix:** `QJ` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 11 data lines (src)
 
-> **Folded into the chain on 6 Dec 2026:** QJD1 and QJD10 are chain D24.58; QJD2 and QJD3 are D24.59; QJD4, QJD7 and QJD9 are D24.60; QJD5 is D24.61; QJD6, QJD7's pitch line and QJD8 are D24.62; QJD11 is D24.63. QJL1 is L24.10; QJO1 is O24.4. Each was re-read in the pinned Dolphin tree on 6 Dec (`44f6a703`); the staged line numbers and the merge dates (`16260040`, 27 Oct 2025; `b1020186`, 30 Jan 2026) hold.
+> **Folded into the chain on 6 Dec 2026:** QJD1 and QJD10 are chain D24.58; QJD2 and QJD3 are D24.59; QJD4, QJD7 and QJD9 are D24.60; QJD5 is D24.61; QJD6, QJD7's pitch line and QJD8 are D24.62; QJD11 is held by D26.41 (the same OpenSL ES default), so it is not a row of its own. QJL1 is L24.10; QJO1 is O24.4. Each was re-read in the pinned Dolphin tree on 6 Dec (`44f6a703`); the staged line numbers and the merge dates (`16260040`, 27 Oct 2025; `b1020186`, 30 Jan 2026) hold.
 
 How Dolphin paces emulation against the host clock, re-read at the pinned tree (`44f6a703cbf2`). It belongs to link 19 (NFL Street's frame pacing in Dolphin), with one tie to link 5: on Android Dolphin's precise frame timer is off by default "for concern of increased power usage while on battery", so the throttle sleeps with `std::this_thread::sleep_until`. Also new: the timing defaults (MaxFallback 100 ms, TimingVariance 40 ms, AudioBufferSize 80 ms) and that a slow host relaxes its timing instead of racing to catch up, unless Correct Time Drift is on.
 

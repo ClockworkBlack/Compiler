@@ -2,7 +2,7 @@
 
 > **Slice:** `research-vulkan-link5` · **Prefix:** `ZG` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines
 
-> **Folded into the chain on 6 Dec 2026:** ZGD1 is chain D24.69 and ZGD2 is D24.70, both re-read in the pinned Mesa tree on 6 Dec (`d6cc2dc`; the header's `VK_HEADER_VERSION` there is 368). ZGL1 is L24.13.
+> **Folded into the chain on 6 Dec 2026:** ZGD1 is chain D24.69, re-read in the pinned Mesa tree on 6 Dec (`d6cc2dc`; the header's `VK_HEADER_VERSION` there is 368); ZGD2 (Turnip lists no `VK_QCOM_queue_perf_hint`, also re-read there) is held by D28.63, so it was not kept as a row of its own. ZGL1 is L24.13.
 
 The playbook's heat section adds no new measurement: the missing per-queue clock hint is already D11.19 [F7] and D11.35, and "sleep, don't spin" is the reason behind the caps the chain already holds. Re-read in Mesa main (d6cc2dc): `VK_QCOM_queue_perf_hint` entered the Vulkan headers with spec 1.4.348 (3 Apr 2026), and Turnip does not implement it, so neither driver choice gives this phone a per-queue clock hint.
 
