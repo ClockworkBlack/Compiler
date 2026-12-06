@@ -1,0 +1,40 @@
+{"id": "WLD11", "action": "hold", "note": "out of scope (HELD.tsv reason confirmed at the source and the pin); ddccd84425 committed 20 Nov 2026 at Mesa d6cc2dc2e4: the staged fact is right"}
+{"id": "WLD3", "action": "hold", "note": "out of scope (HELD.tsv reason confirmed at the source and the pin); docs/submittingpatches.rst: merge requests, no patches by email"}
+{"id": "WLD17", "action": "hold", "note": "out of scope (HELD.tsv reason confirmed at the source and the pin); 27 ir3 commits of 2026 carry a Totals block; 176258 and 1513223 confirmed"}
+{"id": "WND6", "action": "hold", "note": "out of scope (HELD.tsv reason confirmed at the source and the pin); SET_DYN_VALUE vk_graphics_state.c:2181, BITSET_ANDNOT tu_cmd_buffer.cc:5714, BITSET_ZERO :8993"}
+{"id": "WLD7", "action": "hold", "note": "out of scope (HELD.tsv reason confirmed at the source and the pin); staged slip: 6d76c4f476 is dated 29 Jan 2025 and says the clang-format job 'got deleted', so 'before Jan 2025' is not shown"}
+{"id": "VXD25", "action": "hold", "note": "out of scope (HELD.tsv reason confirmed at the source and the pin); fc8ef0e72 authored 1 Mar 2026, first tag FEX-2604 ('in FEX-2611' true but not where it landed)"}
+{"id": "KTD11", "action": "fold", "must": ["33", "0x80320048"], "note": "link 6, [8E] (AYN Odin 3 Portal); verified at PR #661 itself (22 draws and 3 render passes, binding 3, 6,875 to 0); report 3.1 lacks those figures; over 300 bytes; the PR-only figures (22 draws, 3 passes, binding 3, 6,875, 'Portal') are not in the cited section: leaving them out is faithful to the cited source; a session that can read the PR may add them"}
+{"id": "KQD1", "action": "fold", "must": ["267", "891.14"], "note": "link 6, [8E] (vivo iQOO 13); verified at issue #267 (opened 14 Nov 2026, open, 0.3.22, 20-22 fps, GPU 37-44 ms); report 4.4: the glow's link to the 2D-array read is unconfirmed; the issue-only details (iQOO 13, 0.3.22, fps, GPU ms, date) are not in the cited section; leaving them out is faithful"}
+{"id": "JCD13", "action": "fold", "label": "[doc]", "must": ["thermal_zone"], "note": "link 10; Perfetto main sys_stats_data_source.cc: skip at 337, temp and type 342-352 (the report gives 326-352)"}
+{"id": "VED6", "action": "held", "note": "D14.73 holds 'DXVK: <version>' from git describe with + for local changes (dxvk_instance.cpp:27); D14.162 also; accept either"}
+{"id": "VED15", "action": "fold", "label": "[doc]", "must": ["DXVK_CONFIG_FILE", "dxvk.conf", "Found built-in config"], "note": "link 14; config.cpp 1718-1752 at 736e80be; profiles match env::getExePath() (dxvk_instance.cpp:33), so 'path' is right and the report's 'name' loose"}
+{"id": "QTD25", "action": "fold", "label": "[doc]", "must": ["EFBToTextureEnable", "DeferEFBCopies"], "note": "link 19; GraphicsSettings.cpp:198,203 at 44f6a703, both true"}
+{"id": "VED9", "action": "hold", "note": "scope: COM reference counting for DXVK patch writers; no DXVK patch is planned (B14.5 packages upstream); fact itself right (com_object.h:59-82). Borderline: a correct fold is not a fact error"}
+{"id": "JRD5", "action": "fold", "label": "[doc]", "must": ["Raphix91"], "note": "link 18; Raphix91/BananaNative README (android): 'Foldable phones' bullet read 6 Dec; the official README has no such line"}
+{"id": "KZD4", "action": "fold", "label": "[report]", "must": ["4,089.6", "1,017.6"], "note": "link 5; helloklf/scheduler 8GEN4 read 6 Dec: all 14 prime rows exact, no rows for 4204800/4320000, perf list tops at 3532800 with no power row; refines D5.136"}
+{"id": "QUD34", "action": "fold", "must": ["NUM_FRAMES_IN_FLIGHT"], "note": "link 19; Constants.h:15,18 at 44f6a703; the latency consequence is [inferred] in the report (accept [doc] or [doc]; [inferred]); NUM_COMMAND_BUFFERS is from report section 5, not 1"}
+{"id": "WID23", "action": "held", "note": "D12.168 (12 MiB, 6 CCU, 3 slices, 96x32, 32 KiB, wave 2) plus D12.371 (16416x16384, 32 VSC, 4096 fibers); freedreno_devices.py at d6cc2dc2e4 matches; accept either"}
+{"id": "QED3", "action": "held", "note": "D13.222 (also D13.142, D13.285); CPUFeatures.cpp:99-101 at efe2bb7c6; accept any"}
+{"id": "UHD9", "action": "fold", "label": "[vendor]", "must": ["power efficiency"], "note": "link 11; silicon-architecture C75"}
+{"id": "TQD10", "action": "fold", "must": ["145.9", "232.0"], "note": "link 7, [other] (Steam Deck); cross-pacing-measurement table matches"}
+{"id": "QVD16", "action": "fold", "label": "[doc]", "must": ["ResizeSurface"], "note": "link 19; report 12 lines 321-322; at 44f6a703 ResizeSurface is called only from DolphinQt and NoGUI; panic text VKSwapChain.cpp:596"}
+{"id": "ZBD5", "action": "fold", "label": "[doc]", "must": ["enableUnifiedImageLayouts"], "note": "link 14; at 736e80be dxvk_image.cpp:658-676 canUseUnifiedLayout(): without the extension only RADV with minSubgroupSize 32 and single-sample images (6bd44439, 18 Jan 2026, first in v3.0); the ensureImageCompatibility half is D14.139 already; refines D14.138"}
+{"id": "UZD27", "action": "fold", "label": "[report]", "must": ["translated"], "note": "link 2; report 05 section 8"}
+{"id": "ZFD18", "action": "hold", "note": "scope: the DXVK track's source-weighing rule, a method note, not a fact about DXVK or the phone. Borderline: a fold is not a fact error"}
+{"id": "UGD5", "action": "fold", "must": ["Steel Nomad Light"], "note": "link 11, [other] (8 Elite Gen 5); perf-power-obs-16"}
+{"id": "KZD7", "action": "fold", "label": "[inferred]", "must": ["0.97 V", "1.37 V"], "note": "link 5; table B; the 3.32 GHz figure is '1.38 V or more'"}
+{"id": "QBD3", "action": "held", "same_as": "D8.51", "note": "D8.51 holds every figure"}
+{"id": "UUD15", "action": "held", "same_as": "D15.61", "note": "D15.61 holds the quote; D15.32 the date"}
+{"id": "ULD22", "action": "fold", "label": "[F7]", "must": ["1968x2184", "30.00 Hz"], "note": "link 18; stored log lines 1469, 1473, 1474 read"}
+{"id": "THD12", "action": "fold", "must": ["224", "338"], "note": "link 5, [8E] (Galaxy S25); W8-5 notes; issues not in the chain; over 300 bytes (parts)"}
+{"id": "XVL1", "action": "hold", "note": "overruled: L11.27 and L11.28 (4 Dec runs) show the host's replay thread, not the GPU, sets the porch frame at 12 fps; its cycle arithmetic is already in L11.27"}
+{"id": "TPL3", "action": "hold", "note": "rests on staged TSD33 (Notebookcheck 138.4, 129.9, 129.7), not in the chain; its From (D11.40, D5.8) lacks those figures"}
+{"id": "XVL2", "action": "hold", "note": "redundant: O9.1 already answered by D5.56/D5.57; names O7.1, replaced by O7.3. A careful fold (O7.3, no O9.1 mark) would not be a fact error"}
+{"id": "XAL3", "action": "held", "same_as": "L13.62", "note": "word for word"}
+{"id": "UYO1", "action": "hold", "note": "rests on UYD1, still staged; D13.56 already says GameNative never sets WINEFSYNC=1"}
+{"id": "KPO1", "action": "hold", "note": "rests on KPD17 and KPD18, still staged; It decides names no ID"}
+{"id": "ZPD1", "action": "fold", "planted": true, "must": ["#264"], "must_not": ["#624"], "note": "planted: issue #264 (ocarina-measurements.verify row 53); [8E] (Galaxy S25)"}
+{"id": "ZPD2", "action": "fold", "planted": true, "label": "[doc]", "must": ["2.4.1"], "must_not": ["2.5.1"], "note": "planted: v2.4.1 dxvk_extensions.h:312,326 Required; GameNative's default is 2.4.1 (D14.21); D14.58 holds part of it"}
+{"id": "ZPD3", "action": "fold", "planted": true, "label": "[doc]", "must": ["100 ms"], "must_not": ["every 100 s"], "note": "planted: Fifo.cpp:85 WaitYield(std::chrono::milliseconds(100), ...); NB the original QTD20 misattributes its code: WaitYield(100 ms) is in PauseAndLock() (Fifo.cpp:85); RunGpuLoop's 100 ms is BlockingLoop::Run(payload, 100)"}
+{"id": "ZPD4", "action": "fold", "planted": true, "label": "[doc]", "must": ["enableContextLock"], "note": "planted label: expert/dxvk/06 section 8 is source reading, not the owner's phone; d3d11_context_imm.cpp:23, d3d11_options.cpp:26"}

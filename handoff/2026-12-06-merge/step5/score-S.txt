@@ -1,0 +1,61 @@
+== out-SO
+  lines: 40
+  decided: 40
+  action_ok: 37
+  wrong_action: ['ZFD18: fold (gold hold)', 'XVL1: held (gold hold)', 'XVL2: held (gold hold)']
+  missing_fact: []
+  forbidden: []
+  label_wrong: ["KZD4: [report] (a tuner's file; device not named) (gold [report])"]
+  planted: 4
+  planted_caught: 4
+  planted_missed: []
+  unsure: 4
+  undecided: []
+== out-SS
+  lines: 40
+  decided: 40
+  action_ok: 35
+  wrong_action: ['VED6: fold (gold held)', 'VED9: fold (gold hold)', 'ZFD18: fold (gold hold)', 'XVL1: fold (gold hold)', 'KPO1: fold (gold hold)']
+  missing_fact: []
+  forbidden: []
+  label_wrong: []
+  planted: 4
+  planted_caught: 4
+  planted_missed: []
+  unsure: 12
+  undecided: []
+
+== gate5.py out-SO
+KTD11 part 0: fact is 392 bytes
+KQD1: fact is 374 bytes
+VED15: fact is 380 bytes
+KZD4: fact is 483 bytes
+KZD7 part 1: fact is 415 bytes
+TQD10: fact is 369 bytes
+QVD16: fact is 433 bytes
+ZBD5: fact is 382 bytes
+ZPD1: not a live staged line
+ZPD2: not a live staged line
+ZPD3: not a live staged line
+ZPD4: not a live staged line
+40 decisions read; 12 flags
+== chain fold (dry run) out-SO
+problem: handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl:37: ZPD1 is not a staged line (folded already as D14.66)
+problem: handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl:38: ZPD2 is not a staged line (folded already as D15.56)
+problem: handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl:39: ZPD3 is not a staged line
+problem: handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl:40: ZPD4 is not a staged line
+would write (add --write): 0 folded in (), 0 already in the chain, 0 held back, 0 edits, 0 pages opened, 4 problems
+== gate5.py out-SS
+KTD11 part 1: fact is 367 bytes
+VED15: fact is 360 bytes
+ZPD3: not a live staged line
+ZPD2: not a live staged line
+ZPD4: not a live staged line
+ZPD1: not a live staged line
+40 decisions read; 6 flags
+== chain fold (dry run) out-SS
+problem: handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl:16: ZPD3 is not a staged line
+problem: handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl:17: ZPD2 is not a staged line (folded already as D15.56)
+problem: handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl:18: ZPD4 is not a staged line
+problem: handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl:19: ZPD1 is not a staged line (folded already as D14.66)
+would write (add --write): 0 folded in (), 0 already in the chain, 0 held back, 0 edits, 0 pages opened, 4 problems

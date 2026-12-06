@@ -9,13 +9,13 @@
  - its marks name standing lines and their notes no IDs; each edit's old text occurs once in its line;
  - its link exists and is not retired.
 Usage: gate5.py OUTDIR. Prints one line per problem; the lead reads every flag at its source."""
-import json, re, subprocess, sys
+import os, json, re, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, '/home/user/Compiler/kit')
 from f7kit.chain import Chain
 R = Path('/home/user/Compiler')
-CLONES = [Path('/tmp/claude-0/s/333219825567/scratchpad/expert-src') / p for p in ('mesa', 'dxvk', 'fex', 'dolphin')] + \
-         [Path('/tmp/claude-0/s/333219825567/scratchpad/gn')]
+SRC = Path(os.environ.get('EXPERT_SRC') or Path.home() / '.cache' / 'expert-src')  # expert/tools/fetch_sources.sh
+CLONES = [SRC / p for p in ('mesa', 'dxvk', 'fex', 'dolphin', 'gn')]
 out = Path(sys.argv[1])
 ch = Chain(R / 'chain', root=R)
 st = json.load(open(R / 'chain-inbox/STAGED.json', encoding='utf-8'))
