@@ -1,6 +1,6 @@
-# Step 4 of the model test: the lead's gold check (for a fresh Opus session)
+# Step 4 of the model test: the lead's gold check (for a fresh Opus session at high effort)
 
-The owner asked for this step to run in a fresh Opus session, started from the handoff, because this session's context is large and each request in it costs about six times a fresh one. The owner's rules are in [../context/decisions.md](../context/decisions.md) and `../PLAN.md`; `CLAUDE.md` loads the project's.
+The owner asked for this step to run in a fresh Opus session at high effort (`/model opus`, then `/effort high`), started from the handoff, because this session's context is large and each request in it costs about six times a fresh one. The owner's rules are in [../context/decisions.md](../context/decisions.md) and `../PLAN.md`; `CLAUDE.md` loads the project's.
 
 ## What was done
 
