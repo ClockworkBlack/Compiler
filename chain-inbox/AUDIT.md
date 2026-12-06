@@ -559,7 +559,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XZD10 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:39` | touches D7.11: compare before folding in |
 | XZD15 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:44` | touches D10.15, L10.13: compare before folding in |
 | XZD16 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:45` | touches C17.5, D13.32: compare before folding in |
-| XZD17 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:46` | touches D17.31: compare before folding in |
+| XZD17 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:46` | names lines that no longer stand: D17.31; touches D17.31: compare before folding in |
 | XZD19 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:48` | touches D7.23: compare before folding in |
 | XZD20 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:49` | touches C10.1, D11.14, L3.25: compare before folding in |
 | XZD21 | `chain-inbox/2026-12-04-queue/research-fps-link10.md:50` | touches D11.14, D7.29: compare before folding in |
@@ -2085,7 +2085,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/14-expert-measurement-gaps | 0 | 0 | 0 | 0 |
 | research/14-gemini-measurement-gaps | 0 | 0 | 27 | 1 |
 | research/adreno-830 | 0 | 0 | 110 | 9 |
-| research/fps | 0 | 0 | 204 | 15 |
+| research/fps | 0 | 0 | 201 | 15 |
 | research/gamenative | 0 | 0 | 10 | 2 |
 | research/memory-maps | 0 | 0 | 7 | 3 |
 | research/objects | 0 | 0 | 70 | 5 |
@@ -2120,4 +2120,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 0 | 3 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1411 | 257 |
+| all | 0 | 2 | 1408 | 257 |

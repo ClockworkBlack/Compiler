@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 32; not cited: 14.
-- Sections: 494; in the chain: 275; not cited yet: 219.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 204 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Files: 46; cited by the chain: 33; not cited: 13.
+- Sections: 494; in the chain: 278; not cited yet: 216.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 201 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -18,7 +18,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `notes/verification/README.md`: Fact-check files
 - `notes/verification/cross-android17-platform.verify.md`: Verification of cross-android17-platform.md (adversarial check, 2 December 2026)
 - `notes/verification/cross-framegen-upscaling.verify.md`: Verification: frame generation and upscaling on an Adreno 830 phone
-- `notes/verification/cross-memory-stability.verify.md`: Verification of cross-memory-stability.md
 - `notes/verification/device-cooling-charging.verify.md`: Verification of device-cooling-charging.md
 - `notes/verification/device-fold7-thermal-envelope.verify.md`: Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
 - `notes/verification/device-samsung-software-levers.verify.md`: Verification: device-samsung-software-levers (One UI 9 / Android 17 software switches)
@@ -762,13 +761,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-memory-stability.md
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.133
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | **not cited yet**; staged as TQD2, UBD5, UBD6 |
-| New findings (not in the researcher's notes, or correcting them) | **not cited yet**; staged as TQD3, UBD10, UBD11, UBD12 … |
-| Could not be opened | **not cited yet**; staged as research-fps-link7-04 |
+| Verdict table | (the file as a whole) |
+| New findings (not in the researcher's notes, or correcting them) | (the file as a whole) |
+| Could not be opened | (the file as a whole) |
 
 ### notes/verification/cross-pacing-measurement.verify.md
 

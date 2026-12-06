@@ -400,7 +400,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Current state: what is true now, what is done, what is open
 - **Labels used:** [F7] [F7-other] [inferred]
-- **Cited as a whole by:** D10.116, D18.84
+- **Cited as a whole by:** D18.84
 
 | Section | Chain lines |
 |---|---|
@@ -411,7 +411,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Decisions already made (do not reopen without new evidence) | (the file as a whole) |
 | Open items, in order | (the file as a whole) |
 | Stale statements fixed | (the file as a whole) |
-| Housekeeping | (the file as a whole) |
+| Housekeeping | D10.116 |
 
 ### STATE.open-items.md
 

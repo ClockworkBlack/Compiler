@@ -104,7 +104,7 @@
 
 | ID | From | Therefore |
 |---|---|---|
-| L25.1 | D25.17, D25.24, D17.31, D13.32, O22.4 | D17.31's "the switch is off" came from a doctor that read only the global setting, which the switch may not write. The doctor now reads the persist flag too, and neither value is read on the phone since: whether the limit is on is open until O22.4's read (XZL1) |
+| L25.1 | D25.17, D25.24, D17.31 (replaced), D13.32, O22.4 | D17.31's "the switch is off" came from a doctor that read only the global setting, which the switch may not write. The doctor now reads the persist flag too, and neither value is read on the phone since: whether the limit is on is open until O22.4's read (XZL1) |
 | L25.2 | D25.9–D25.15, D7.11, D10.15, L10.13, D7.15 | Memory can fail a floor run three ways no thermal line shows (a kill, paging, a squeezed texture cache), each seen on other phones, one at 16 GB. A run's void and fail rules need MemAvailable, swap at the start and the kill lines in logcat, not only the thermal status (XZL2) |
 | L25.3 | D25.41–D25.45, D25.48, D21.4 | The published crashes all fit a real limit of 65,530 plus one phone's pad lines, so none shows a raised or lowered limit. Banana Native's "N of 65530" counts lines, so on the Fold 7 it reads at least 631 high and about 1 point high in percent, and the first refusal should come near 66,160 of its lines (YPL1) |
 | L25.4 | D25.60–D25.62, D11.28, D11.29, D14.28 | Present timing is shut off on this phone at three points, any one enough: Android 16's loader does not list it, DXVK attaches it only in FIFO (VSync on) while the project keeps VSync off, and Turnip offers it only with calibrated timestamps. DXVK's "Timing:" line shows the outcome on a real run (ZHL1) |

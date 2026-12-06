@@ -40,6 +40,7 @@ Page 2 of [link 16](16-gamenative-app.md), whose first page holds the question, 
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O16.7 | Which GameNative F7 APK ran patch 0004 on 3 Dec (D16.53): D8.22 and B16.2 (`GameNative-F7-3686bc9`), D16.38 (`51f07a6`) and D16.54 (`c0115b2`) each say theirs has not run on the phone, and each of the three holds 0004 | `adb shell dumpsys package app.gamenative.f7 \| grep -E 'versionName\|versionCode\|lastUpdateTime'`, or the owner's word on the APK installed | the phone and adb, or the owner | `3686bc9` [inferred]: the only one signed with the owner's key (D8.22); `51f07a6` carried only CI's debug key (D16.38), and `c0115b2` was not signed (D16.54) | D8.22, B16.2, D16.38, D16.54: which of them takes a mark; the 'Not yet run' lines in `kit/gamenative/README.md` |
 
 ## Where the detail is
 

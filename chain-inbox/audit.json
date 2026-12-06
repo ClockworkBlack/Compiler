@@ -36088,6 +36088,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: D17.31",
     "touches D17.31: compare before folding in"
    ],
    "text": "The kit's `f7 doctor` reads the phantom-process limit only with `settings get global settings_enable_monitor_phantom_procs` and `device_config get activity_manager max_phantom_processes` (`kit/f7kit/doctor.py`, lines 44–45); it does not read `persist.sys.fflag.override.settings_enable_monitor_phantom_procs`, the store FPS 06 says the Developer options switch writes.",
@@ -36372,7 +36373,9 @@
    "where": "chain-inbox/2026-12-04-queue/research-fps-link10.md:62",
    "ok": true,
    "problems": [],
-   "notes": [],
+   "notes": [
+    "names lines that no longer stand: D17.31"
+   ],
    "text": "D17.31's \"Disable child process restrictions is off\" rests on the doctor's global-setting read; if the switch writes only the `persist.` flag, the doctor would warn even with it on. The flag read (`adb shell getprop persist.sys.fflag.override.settings_enable_monitor_phantom_procs`, `false` with the switch on) settles whether the limit is really on.",
    "labels": [],
    "label": "",
@@ -36420,7 +36423,9 @@
    "where": "chain-inbox/2026-12-04-queue/research-fps-link10.md:69",
    "ok": true,
    "problems": [],
-   "notes": [],
+   "notes": [
+    "names lines that no longer stand: D17.31"
+   ],
    "text": "Whether the phantom-process limit is really on: the `persist.` flag beside the doctor's setting",
    "labels": [],
    "label": "",
@@ -94849,6 +94854,7 @@
    "ok": true,
    "problems": [],
    "notes": [
+    "names lines that no longer stand: D17.31",
     "a reference to lines defined elsewhere, not a definition"
    ],
    "text": "",
@@ -95405,7 +95411,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 204,
+   "staged": 201,
    "nothing to fold in": 15
   },
   "research/gamenative": {
