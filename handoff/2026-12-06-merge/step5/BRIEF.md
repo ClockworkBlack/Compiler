@@ -42,6 +42,15 @@ A TSV with these columns: staged ID, kind, slice file, line, and the link the li
    - **fold:** it goes in. Where it is newer than a chain line or corrects one, give a mark: replaced, partly replaced, answered, withdrawn or refined. Give an **edit** for each line that rests on a line you mark replaced, answered or withdrawn.
    - **hold:** it stays staged, with the reason.
 
+## Scope and the three rules of the blind test
+
+The blind test of 6 Dec ([blind/](blind/README.md), 264 lines read by two arms and a gold) found that most wrong decisions broke one of these. They are rules, not judgement calls:
+
+- **Hold what is only about the repository itself.** A line that describes the project's own notes, reports, methods or tools (what a note covers or leaves out, how a file is laid out, a convention, a checking method) and states no fact about the phone, a game, a driver or an app is out of scope: **hold**, with the reason "out of scope: about the repository's own notes". A line about the kit's behaviour that a chain line on the kit depends on is in scope.
+- **Never fold a raw Gemini figure.** A figure or claim whose only origin is report 09 or 10 (or their working notes), which no later track or source has checked, holds: "unchecked Gemini claim". Marking it "unchecked" in the fact does not make it foldable. Report 13's raw 01 enters only as [lead].
+- **Held means every figure and name.** Decide **held** only when the standing chain line (or the lines you name, together) already has every figure, name, date, version and condition of the staged line. If one is missing, fold the staged line and mark the chain line refined; say in `checked` which detail the chain line lacks. Before you fold, search for it: a fold that repeats a standing line is an error too.
+- **Fold the verified figures.** Where a note has a later verification, correction or "checked" file, fold its figures, never the note's earlier claim, and add that file to the source. Keep every identifier the source gives (hashes, blob IDs, function names): if one looks wrong, check it at its origin before you leave it out.
+
 ## Writing a fold
 
 **Cells** use the link's lower-case column names:
