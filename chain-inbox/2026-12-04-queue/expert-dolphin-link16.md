@@ -2,7 +2,7 @@
 
 > **Slice:** `expert-dolphin-link16` · **Prefix:** `QM` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 13 data lines (src)
 
-> **Folded into the chain on 6 Dec 2026:** QMD1 and QMD5 are chain D25.49, QMD2 and QMD3 D25.50, QMD4 D25.51, QMD6 D25.52, QMD7 and QMD13 D25.53, QMD8 and QMD12 D25.54, QMD9 D25.55, QMD10 and QMD11 D25.56, QML1 L25.5. Each was re-read in the pinned tree (44f6a703); the version-code times 2 is in `build.gradle.kts`.
+> **Folded into the chain on 6 Dec 2026:** QMD1 and QMD5 are chain D25.49, QMD2 and QMD3 D25.50, QMD7 and QMD13 D25.53, QMD8 and QMD12 D25.54, QMD9 D25.55, QMD10 and QMD11 D25.56, QML1 L25.5; QMD4 is held by D42.98 and QMD6 by D26.47 (both cited from M25.2). Each was re-read in the pinned tree (44f6a703); the version-code times 2 is in `build.gradle.kts`.
 
 What a self-built Dolphin APK must respect, re-read at the pinned tree (`44f6a703cbf2`). It belongs to link 19 (and link 4's build rules), not to GameNative's link 16. The fact that matters if the project ever builds Dolphin for the Fold 7: the Android version code is twice the first-parent commit count (plus 1 for a non-release build), so a shallow clone gives an APK that cannot install over the official one; and Dolphin's master now targets SDK 37 with NDK 30 and ships only arm64-v8a and x86_64.
 
