@@ -4,7 +4,7 @@
 handoff/context/request.md (verbatim); the whole merge's request and the owner's decisions are in handoff/2026-12-06-merge/context/ in the repository.
 
 ## Decisions and constraints
-handoff/context/decisions.md. In short: interactive mode, not kept as the default; budget "use the estimate", set by hand to $42 for the model test because the tool parsed two of the plan's steps; the models are chosen by a test first (36 real lines and 4 planted, one Opus agent and one Sonnet agent, both at default effort, scored against the lead's gold); the owner chose that step 4, the lead's gold check, run in a fresh Opus session at high effort (the two test agents ran at medium, measured). Standing: zero errors; Opus folds, two full checks per link unless the test shows otherwise and the owner agrees; push only to ccr-5756739d-dxf694; no pull request; no history rewrites; the repository is public.
+handoff/context/decisions.md. In short: interactive mode, not kept as the default; budget "use the estimate", set by hand to $42 for the model test because the tool parsed two of the plan's steps; the models are chosen by a test first (36 real lines and 4 planted, one Opus agent and one Sonnet agent, both at medium effort, this environment's default (measured), scored against the lead's gold); the owner chose that step 4, the lead's gold check, run in a fresh Opus session at high effort (the two test agents ran at medium, measured). Standing: zero errors; Opus folds, two full checks per link unless the test shows otherwise and the owner agrees; push only to ccr-5756739d-dxf694; no pull request; no history rewrites; the repository is public.
 
 ## Done
 - Step 0: setup (handoff/checks has no file: nothing to check).
