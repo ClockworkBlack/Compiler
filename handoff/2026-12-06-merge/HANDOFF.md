@@ -55,7 +55,7 @@ Follow-ups found on the way, not yet done:
 
 ## Next action
 
-Run `sha256sum -c --quiet handoff/2026-12-06-merge/MANIFEST.sha256` from the repository root. Then start step 5 with `python3 kit/f7.py chain plan` and the phone's own staged runs (`chain-inbox/2026-12-04-fold7-runs`).
+Step 5 is paused for the model test the owner asked for. Both test agents are done (`step5/out-SO/`, `step5/out-SS/`, 40 lines each, 4 of them planted, key `step5/sample-key.json`). Next: a **fresh Opus session** does the lead's gold check as [step5/STEP4-BRIEF.md](step5/STEP4-BRIEF.md) says, shows the owner the score table, and folds nothing until the owner chooses the routing. The budget-runner task folder is [tbr-step5/](tbr-step5/handoff/HANDOFF.md) (sealed); its resume prompt starts that session. Measured on 6 Dec: the weekly limit read 25 % used, reset 13 Dec 11:00 UTC; batch size drives cost (an agent's cost grows with the square of its requests, so about 36 lines an agent, not 140).
 
 ## Open questions
 

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "ZPD1",
+  "real": "TXD25",
+  "mutation": "digits of '264' swapped to '624'",
+  "original": "Banana Native issue #264 (Galaxy S25, Banana 0.3.22): the replay's recording took 54.9 ms a frame of wall time at 954 draws, its CPU 32.2 ms, the rest waiting for a command-buffer slot's GPU work (10.7 ms) and the encoder's drain (10.0 ms); the run made 4,309 pipelines, pruned the image cache 19 times and MemAvailable fell from 6,760 to 1,873 MiB, at thermal status 2 throughout with a 30 fps median.",
+  "label": "[8E]"
+ },
+ {
+  "id": "ZPD2",
+  "real": "VMD24",
+  "mutation": "version '2.4.1' raised",
+  "original": "DXVK 2.4.1 (GameNative's default) required only two device extensions, VK_EXT_robustness2 and VK_KHR_swapchain (`DxvkExtMode::Required` in `src/dxvk/dxvk_extensions.h` at v2.4.1); depth clip and maintenance5 were optional, and required core features were chosen per API and feature level.",
+  "label": "[doc]"
+ },
+ {
+  "id": "ZPD3",
+  "real": "QTD20",
+  "mutation": "unit ms changed to s",
+  "original": "Dolphin's video loop (`RunGpuLoop()`) wakes at least every 100 ms (`WaitYield(std::chrono::milliseconds(100), …)` in `Fifo.cpp`), runs queued requests, and once the FIFO is empty flushes the current batch and refreshes the EFB peek cache.",
+  "label": "[doc]"
+ },
+ {
+  "id": "ZPD4",
+  "real": "VKD6",
+  "mutation": "label changed to [F7] on a line that is not from the owner's phone",
+  "original": "DXVK's Direct3D 11 immediate context is not locked unless the game calls `ID3D10Multithread::SetMultithreadProtected(TRUE)` or `d3d11.enableContextLock` is set; two threads calling it at once race, as on Windows. Deferred contexts never lock.",
+  "label": "[doc]"
+ }
+]

@@ -16,3 +16,11 @@ handoff/2026-12-06-merge/kit-lines-decisions-4.jsonl
 handoff/2026-12-06-merge/kit-lines-decisions-4b.jsonl
 handoff/2026-12-06-merge/kit-lines-decisions-5.jsonl
 handoff/2026-12-06-merge/kit-lines-decisions.jsonl
+handoff/2026-12-06-merge/step5/STEP4-BRIEF.md
+handoff/2026-12-06-merge/step5/batch-S.tsv
+handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl
+handoff/2026-12-06-merge/step5/out-SO/notes.tsv
+handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl
+handoff/2026-12-06-merge/step5/out-SS/notes.tsv
+handoff/2026-12-06-merge/step5/sample-key.json
+handoff/2026-12-06-merge/step5/score.py
