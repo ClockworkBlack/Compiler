@@ -1,6 +1,6 @@
 package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk
 total 8
--rw-r--r-- 1 root root 13101 2021-12-31 19:00 GameDriver-SM8750.apk
+-rw-r--r-- 1 root root 13101 2022-01-01 00:00 (UTC) GameDriver-SM8750.apk
     legacyNativeLibraryDir=/system/priv-app/GameDriver-SM8750/lib
     primaryCpuAbi=null
     versionCode=1600000000 minSdk=36 targetSdk=36

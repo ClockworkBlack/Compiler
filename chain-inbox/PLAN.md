@@ -77,8 +77,8 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `43-q-dolphin-b.md` | 934 | 57,344 | 56,410 |  |
 | `44-q-dolphin-c.md` | 934 | 57,344 | 56,410 |  |
 | `45-phone-runs-and-reads.md` | 17,669 | 57,344 | 39,675 |  |
-| `research/STATE.md` | 29,533 | 32,768 | 3,235 |  |
-| `research/STATE.fixes.md` | 7,393 | 57,344 | 49,951 |  |
+| `research/STATE.md` | 29,618 | 32,768 | 3,150 |  |
+| `research/STATE.fixes.md` | 7,407 | 57,344 | 49,937 |  |
 | `research/STATE.open-items.md` | 13,995 | 57,344 | 43,349 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).

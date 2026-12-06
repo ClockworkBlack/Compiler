@@ -909,7 +909,7 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertIn("COOL, but fix this first", heat.render(r, v))
         # a restart left 4,706 MiB in swap on 4 Dec 2026: the swap line must not send the owner to restart
         swap = next(x for x in v["fix"] if "compressed swap" in x)
-        self.assertIn("A restart does not clear it", swap)
+        self.assertIn("A restart does not keep it down", swap)
         self.assertIn("Close the other apps (Recents › Close all)", swap)
         self.assertNotIn("Restart the phone", swap)
         self.assertFalse(heat.judge(heat.parse(phone(wireless="true", charge_status=2)))["ready"])
@@ -1333,7 +1333,7 @@ class GpuLevelAndSwapTest(unittest.TestCase):
         busy = heat.judge(heat.parse(phone(swap_free_kb=total - 4706 * 1024)))     # 4 Dec, right after a restart
         msg = [x for x in busy["fix"] if "compressed swap" in x]
         self.assertEqual(len(msg), 1)
-        self.assertIn("A restart does not clear it", msg[0])
+        self.assertIn("A restart does not keep it down", msg[0])
         self.assertIn("Close the other apps", msg[0])
 
 

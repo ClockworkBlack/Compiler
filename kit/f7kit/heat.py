@@ -38,9 +38,10 @@ from .heatlog import (CAP_FREE, GPU_STEPS_MHZ, GPU_TOP_MHZ, START_OK_BATTERY_C,
 
 BATTERY_OK_C = START_OK_BATTERY_C   # the kit's cool-down target since report 06; not yet tuned on a rested Fold 7
 MEM_OK_MIB = 8000            # the game adds about 6 GiB after its first frame; under 4.6 GiB free it compiles one at a time
-# This much already in compressed swap: other apps are holding memory. A restart does not clear it: on 4 Dec 2026
-# the Fold 7 kept 4,706 MiB after one, and closing the other apps, then about five minutes, brought it to
-# 3,610 MiB (chain-inbox 2026-12-04-fold7-runs, RD7 and RD24) [F7]. So the mark stays where closing apps reaches.
+# This much already in compressed swap: other apps are holding memory. A restart does not keep it down: zram starts
+# empty at boot, but on 4 Dec 2026 the Fold 7 was back at 4,706 MiB minutes after one, and closing the other apps,
+# then about five minutes, brought it to 3,610 MiB (chain-inbox 2026-12-04-fold7-runs, RD7 and RD24) [F7]. So the
+# mark stays where closing apps reaches.
 SWAP_BUSY_MIB = 4000
 UNREAD_LIMIT = 3             # heat wait stops after this many readings in a row with no thermal reading
 FROM_ANDROID = "Android's forecast"
@@ -309,11 +310,12 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         fix.append(f"Only {m} MiB of memory is available: restart the phone or close other apps (aim for {MEM_OK_MIB} or more).")
     s = r.get("swap_used_mib")
     if s is not None and s > SWAP_BUSY_MIB:
-        # A restart is no fix: on 4 Dec 2026 the Fold 7 still had 4,706 MiB in swap right after one; closing the other
-        # apps, then about five minutes, brought it to 3,610 (run A's notes and its first [mem] line).
-        fix.append(f"{s} MiB is already in compressed swap: other apps hold memory. A restart does not clear it "
-                   "(4,706 MiB stayed after one on 4 Dec). Close the other apps (Recents › Close all), wait a few "
-                   "minutes and check again: on 4 Dec that brought it to 3,610 MiB. Leave RAM Plus at its default: "
+        # A restart is no fix: on 4 Dec 2026 the Fold 7 was back at 4,706 MiB in swap minutes after one (zram starts
+        # empty at boot); closing the other apps, then about five minutes, brought it to 3,610 (run A's notes and its
+        # first [mem] line).
+        fix.append(f"{s} MiB is already in compressed swap: other apps hold memory. A restart does not keep it down "
+                   "(on 4 Dec it was back at 4,706 MiB minutes after one). Close the other apps (Recents › Close all), "
+                   "wait a few minutes and check again: on 4 Dec that brought it to 3,610 MiB. Leave RAM Plus at its default: "
                    "turning it off is a test of its own, one change per run.")
     # Cool needs a whole reading: the thermal status (not a tester's override) and at least one of headroom or
     # battery temperature.

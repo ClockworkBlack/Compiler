@@ -95947,7 +95947,7 @@
    "marked": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "375 tests, 57 in test_chain, test_search and test_verify; STATE.md says 375 and 57"
+   "detail": "376 tests, 58 in test_chain, test_search and test_verify; STATE.md says 376 and 58"
   },
   {
    "id": "V40",
