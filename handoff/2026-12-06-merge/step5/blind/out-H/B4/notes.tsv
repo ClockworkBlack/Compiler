@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QND41	held	19	D19.122, D19.123	none	yes
+QYD2	fold	19	D19.7, D19.157, D19.238, D19.241	staged says FIFO-log bounds (a95137ad) are not in 2609b, but expert/dolphin/10 line 226 lists 2609b with the FIFO-log bounds (322d8b8d, merging a95137ad); the cited section does not mention 2609b; folded without that clause and without the a95137ad part (D19.238 holds it)	yes
+QZD19	held	19	D19.177, D19.195, D19.239	none	yes
+VED1	fold	14	D14.39, D14.161	none	yes
+VHD15	fold	14	D14.1, D14.3, D14.152	none (the report names the flag SupportsSubDwordPushData; the source sets it from storagePushConstant16 and storagePushConstant8, as staged)	yes
+VND20	fold	14	D14.19, D14.69, D14.86, D14.154, L14.13	none; the DXVK_FRAME_RATE and state-cache parts are held by D14.154 and D14.19/D14.86 and left out	yes
+VND19	fold	14	D14.19, D14.75, D14.78, D16.16, D14.69	none	yes
+VOD18	fold	14	D14.34, D14.93, D14.165, D14.74	none	yes
+QCD2	held	4	D4.49, L4.20	none	yes
+WOD8	hold	12	D12.88, D12.93	none (the staged fact is right at the source; held as out of scope)	yes
+THD20	fold	5	D5.8, D5.137, D7.4, D5.208, D5.240	none (the source itself is a search summary of Samsung's page; not opened here either)	no: the vapour chamber rests on a search summary of Samsung's page, which neither the report nor this session opened
+TAD22	fold	18	D5.26, D5.27, B18.8, D18.45, D18.21	none (merge time of day left out: it carries a time zone)	yes
+TDD13	fold	5	D5.140, D5.141, S5.1, C5.21	none	yes
+TGD4	fold	18	D18.101, D18.15, L7.8	none	yes
+XLD4	fold	13	D13.11, D13.46, D13.47, D13.18	label: staged [doc] for the whole, but the source marks 11.21 [report] and the plumbing reading [inferred]; folded with those labels	yes
+ULD17	fold	18	D18.30, D18.77	none	yes
+UMD5	fold	11	D11.29, D11.31	none	yes
+UJD19	fold	11	D11.35, D11.52, D12.371, D12.168	none	yes
+TTD29	fold	7	D7.29, D7.24, D10.150	none	yes
+YED6	fold	18	D7.4, D5.208, D5.234, D5.240, D18.23	none	yes
+TXD29	fold	18	L18.2, D18.44, D3.21, D18.9, D6.22, C3.7	none	yes
+TMD5	fold	7	D7.28, D17.27, S17.25, C7.9	none	yes
+TND25	fold	5	D5.9, D5.210, L5.36, D3.20, D7.2	none	yes
+TND28	hold	5	D5.9, D5.210, D5.227, L5.36, L5.68, D7.21	none (figures faithful)	yes
+TRD18	fold	3	D7.2, D18.130, O9.37, L3.15	the cited section holds only the quote; the figures are in the same file's Claims row banana-state-48 and table C; folded with the driver and Android version from that row	yes
+KFD7	fold	2	D11.32, O11.11, C1.10	none (the staged citation carries a stray f after the heading's closing quote; kept as written)	yes
+KJD3	fold	3	D3.4, D18.3, D12.3	none	yes
+YQD3	fold	11	D18.87, D18.136, D18.100, D7.23	none	yes
+KQD15	fold	18	D4.2, D18.24, D18.3	none	yes
+ZLD2	hold	11	D12.54, D12.353, D15.59	none (26 Jun 2026 is the commit date; authored 25 Jun)	yes
+VUL2	held	13	L13.65, D13.280, D13.281, D13.53, D13.70	none (the chain line is partly replaced by D13.70 since)	yes
+TBL2	fold	5	L5.14, L11.27, L11.28, C5.4, C5.17, D5.239	staged names XVL1 (staged, not in the chain) for 56–58 million cycles; re-grounded on L11.27 (about 58 million, from the phone's own runs)	yes
+UYL2	fold	13	D13.60, D13.18, D13.76, D4.14	none	yes

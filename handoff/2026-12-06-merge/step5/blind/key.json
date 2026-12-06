@@ -1,0 +1,146 @@
+[
+ {
+  "id": "TSD20",
+  "mutation": "date 7 Sep -> 7 Oct",
+  "original": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile 7 Sep 2026); the Fold 7 is not named.",
+  "label": "[report]"
+ },
+ {
+  "id": "QYD10",
+  "mutation": "digits 2609 -> 2069",
+  "original": "Dolphin commit `847ac88a` (27 Nov 2026, master only) removed the custom-driver vendor check and the unused JNI functions `supportsForceMaxGpuClocks` and `forceMaxGpuClocks` (which called `adrenotools_set_turbo()`); at tag 2609 Kotlin declares `forceMaxGpuClocks` but nothing calls it, so no Dolphin release offers GPU-clock control.",
+  "label": "[doc]"
+ },
+ {
+  "id": "JAD14",
+  "mutation": "label -> [F7]",
+  "original": "Order-of-magnitude estimate for GTA V at a 30 cap on the Fold 7, from an AYN Thor (Snapdragon 8 Gen 2) CPU profile at unrecorded clocks and the tuner's per-core watts: CPU 1.0–1.7 W near 2 GHz or 1.6–3.3 W with free clocks, GPU 0.3–1.4 W, base 0.9–1.2 W; 2.2–4.3 W in all (clamped) or 2.8–5.9 W (free); the CPU 28–59 % (clamped) or 38–73 % (free). The arithmetic was re-run by the fact-check.",
+  "label": "[inferred]"
+ },
+ {
+  "id": "WJD1",
+  "mutation": "date 3 Dec -> 3 Jan",
+  "original": "Mesa's A8xx device table was still changing at the pin (`d6cc2dc2e4`, 3 Dec 2026): the A829 entry carries `shading_rate_matches_vk = True,  # TODO confirm this` (`src/freedreno/common/freedreno_devices.py`), and quirks keep moving into the `quirks` struct, the latest `15d4459ec6d` (landed 2 Dec 2026).",
+  "label": "[doc]"
+ },
+ {
+  "id": "TBD14",
+  "mutation": "sense 'is not' -> 'is'",
+  "original": "In Samsung's battery driver for the Galaxy S25+ (same chip; public mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfeb`, under `kernel_platform/msm-kernel/drivers/battery/common/`) the \"LRP\" temperature that the charge-current steps follow is not a sensor the driver reads. The header defines it as \"Linear Regression for Predicting Surface Temperature, this value is from SSRM\" (`sec_battery.h` line 1083). It arrives through the battery device's `lrp` attribute, whose store routine takes −20.0 to 90.0 °C (`sec_battery_sysfs.c` lines 323 and 4832–4838); the driver starts it at 0 and copies the battery temperature into it only on a board that sets `battery,lrpts_by_batts` (`sec_battery.c` lines 3789–3790 and 10324), which the S25+ board file does not. So the steps follow a surface estimate that Samsung's own service works out and writes into the kernel. Not the Fold 7's own source.",
+  "label": "[doc]"
+ },
+ {
+  "id": "QYD1",
+  "mutation": "label -> [F7]",
+  "original": "Dolphin's unit tests pass when gtest prints `[  PASSED  ]` with no `[  FAILED  ]` line; on Android that output, not the script's 'Total failed tests' line, is the verdict.",
+  "label": "[doc]"
+ },
+ {
+  "id": "KZD57",
+  "mutation": "label -> [F7]",
+  "original": "On a Nexus 9 (Android 6), an identical CPU-bound workload after each fresh boot gave a different energy distribution; the study runs variants in rotated round-robin order so close-in-time runs share a battery state (Bokhari and others, arXiv 2004.04500, 2020).",
+  "label": "[other]"
+ },
+ {
+  "id": "VND26",
+  "mutation": "digits 100 -> 010",
+  "original": "DXVK prints heap and budget sizes of 1 GiB and more as `size / 100 \".\" size % 100` with no zero padding (`src/dxvk/dxvk_device_info.cpp`), so 1.05 GiB prints as \"1.5 GiB\"; sizes under 1 GiB print in MiB.",
+  "label": "[doc]"
+ },
+ {
+  "id": "WID26",
+  "mutation": "sense 'before' -> 'after'",
+  "original": "Mesa's named Qualcomm quirks (`QCTDD…`, tested with `FD_QUIRK()` or `IR3_QUIRK()`) were introduced by `a3c6dff67a6` (Rob Clark, 28 Jul 2026), and older `*_quirk` properties were converted over the following weeks; builds based on Mesa before August 2026 carry the same workarounds under older property names.",
+  "label": "[doc]"
+ },
+ {
+  "id": "TCD12",
+  "mutation": "digits 2298 -> 2928",
+  "original": "What the frame step's cap function does with heat in v0.3.54 (`fps_step_cap` in `dm/gfx/nvn/hle_nvn.c`, lines 2298–2309, with the weak default at line 2043; public mirror Kaoz625/BananaNative, tag `v0.3.54`): the heat reading comes from `dm_thermal_now`, which only the iOS front end provides and which returns -1 elsewhere; where it works it acts from iOS's thermal state \"serious\", is read once a second and lets go after 30 s of \"fair\" or better; and it only lowers a 60 fps cap to 30, since the function returns the lower of that cap and the player's limit. A game already capped at 30, as Ocarina is here, would get nothing from it even with the reading. A movie holds 30 whatever the cap.",
+  "label": "[doc]"
+ },
+ {
+  "id": "KZD16",
+  "mutation": "unit ms -> s",
+  "original": "The kernel's cpufreq statistics: `stats/time_in_state` holds one \"<frequency> <time>\" line per clock step, time in 10 ms units, per cluster, idle time not excluded (Linux documentation as the note reads it).",
+  "label": "[doc]"
+ },
+ {
+  "id": "QYD6",
+  "mutation": "date 23 Sep -> 23 Oct",
+  "original": "Dolphin cuts a release as 'ScmRevGen: Bump version to NNNN' on a `release-prep-NNNN` branch (2609's tag commit is `f84df020`, merged back by `0d93fc03` on 23 Sep 2026); hotfixes are cherry-picks with new hashes, so a fix must be searched by subject across a release branch, never by hash.",
+  "label": "[doc]"
+ },
+ {
+  "id": "KWD2",
+  "mutation": "unit MHz -> GHz",
+  "original": "The same #248 log: the overlay's throttle line read thermal status 1, headroom 0.78 with CPU caps at full (3,532 and 4,473 MHz), then about 12 s into the run status 1, headroom 0.92 with caps of 1,996 / 3,532 and 1,958 / 4,473 MHz (a red throttle dot)",
+  "label": "[8E]"
+ },
+ {
+  "id": "QOD2",
+  "mutation": "label -> [F7]",
+  "original": "The expert's stutter test for Dolphin: Show Frame Times on, Synchronous against Hybrid Ubershaders on the same scene from a cool start, with Log Render Time to File for the per-frame record",
+  "label": "[inferred]"
+ },
+ {
+  "id": "UED23",
+  "mutation": "date 7 Nov -> 7 Dec",
+  "original": "One UI 9's only Game Booster change is access: the tools open with a swipe from the left edge during play, the tools themselves unchanged (Engadget, 7 Nov 2026).",
+  "label": "[report]"
+ },
+ {
+  "id": "TMD13",
+  "mutation": "sense 'never' -> 'always'",
+  "original": "A lead: a Reddit thread titled \"Pause USB PD not working on Gamehub and Eden Emulator\" says a hand-added runner did not get the charging pause; seen as a search snippet only, never read.",
+  "label": "[lead]"
+ },
+ {
+  "id": "QAD6",
+  "mutation": "digits 4,032 -> 4,302",
+  "original": "Over adb on the Fold 7, `/sys/class/power_supply/battery/current_now` is Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and, per battery event, `current_avg`, voltage and temperature",
+  "label": "[F7]"
+ },
+ {
+  "id": "WID21",
+  "mutation": "sense 'cannot' -> 'can'",
+  "original": "`FD_DEV_FEATURES=name=value:…` accepts every property and quirk name any entry sets (quirks by full field name, such as `QCTDD13523866_dummy_alu`); an unknown name logs \"Invalid feature\" and calls `exit(1)` inside the app that loaded the driver; top-level sizes (`gmem_size`, `num_ccu`) cannot be overridden.",
+  "label": "[doc]"
+ },
+ {
+  "id": "VID6",
+  "mutation": "unit ms -> s",
+  "original": "DXVK's pipeline and cache log lines (pin 736e80bedeb4): 'Graphics pipeline libraries supported' or 'not supported'; 'DXVK: Using N compiler threads'; 'Found cache file:' or 'Created cache file:' and 'Cache: N shaders (… MB)' at info level; 'Shader cache hit:' and 'Shader cache miss:' at debug level; 'DxvkGraphicsPipeline: Failed to compile pipeline:' with the state. DXVK_HUD's `pipelines` item shows graphics pipelines, graphics shaders and compute shaders; 'Compiling shaders...' shows a percentage after 300 ms.",
+  "label": "[doc]"
+ },
+ {
+  "id": "ZID11",
+  "mutation": "version 1.4.340 -> 1.5.340",
+  "original": "Mesa's header imports match the timeline's spec updates where both exist: 1.4.340 on 23 Jan 2026 (b30f780c4f), 1.4.348 on 3 Apr 2026 (eff4c00112), 1.4.350 on 1 May 2026 (7a56d8112f), 1.4.368 on 6 Nov 2026 (10981f211f); 1.4.369 is not in Mesa main yet.",
+  "label": "[doc]"
+ },
+ {
+  "id": "TGD7",
+  "mutation": "unit MHz -> GHz",
+  "original": "Report 12's watt estimate for the Fold 7 is a fixed part of about 0.9 W (screen at moderate brightness, radios, audio, memory) plus two shares per case, GPU with memory and CPU. Menus, title and movie at 30 fps: under 0.2 W and 0.5–1.0 W. Outdoors at 30 fps (GPU near 1,050 MHz, two threads near 3 GHz): 6–8 W and 2.6–3.6 W. Outdoors at a 20 cap with the clocks free (GPU 660–734 MHz, threads near 2 GHz): 1.4–2.7 W and 1.3–2.0 W. The same with 40 % less GPU work a frame (GPU 443–525 MHz): 0.8–1.4 W and 1.3–2.0 W. The parts add up to the totals the chain holds. The worked table is in research notes that are not stored, so only the report was read.",
+  "label": "[inferred]"
+ },
+ {
+  "id": "KGD6",
+  "mutation": "version 3.0.40 -> 3.1.40",
+  "original": "Report 02's route to the patched image: dump the owner's own US GameCube NFL Street 2 with a homebrew-enabled Wii (for example CleanRip), install Reborn's Windows launcher 3.0.40 on a PC, Mac or Steam Deck, run its first-time setup, confirm current rosters on the splash, then copy the launcher's patched image and `User/Textures/GN7E69` to the phone; after each roster update run the PC launcher again and copy both again.",
+  "label": "[report]"
+ },
+ {
+  "id": "ZAD9",
+  "mutation": "version 2.6.2 -> 2.7.2",
+  "original": "DXVK's GPU choice: `DXVK_FILTER_DEVICE_NAME` (a substring, falling back to `dxvk.deviceFilter`) and `DXVK_FILTER_DEVICE_UUID` (since 2.6.2); a filter that matches nothing leaves the game with no adapter. `dxvk.hideIntegratedGraphics` (default false) hides integrated GPUs when a discrete one exists; an integrated GPU beside a discrete one reports only 512 MiB of dedicated memory to DXGI.",
+  "label": "[doc]"
+ },
+ {
+  "id": "VMD18",
+  "mutation": "version 2.4.1 -> 2.5.1",
+  "original": "The game's VSync Half (interval 2, windowed) is, from DXVK 2.5, FIFO plus a limit of half the refresh rate Wine reports; in 2.4.1 DXVK presented each frame twice. `c678e8c8` (\"Remove additional swap chain context\", v2.5) removed the double present and `89ebabd8` (v2.5) added the limit.",
+  "label": "[doc]"
+ }
+]

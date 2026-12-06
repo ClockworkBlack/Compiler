@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD19	held	5	D5.74, D5.251, D5.253	none	yes
+QTD3	fold	19	D19.92, D19.161, D13.226	staged says only "in single-core mode"; the source runs it when not dual core or on the deterministic GPU thread, and saves SIMD state only in the non-deterministic branch: written as "when GPU work runs on the CPU thread (single core)"	yes
+QYD1	fold	19	D19.233	label [F7] in the staged row is wrong (no phone run): written [doc]; wording otherwise the report's	yes
+QZD1	fold	19	D19.155	none (the commit date 9 Mar and the 2603 tag date 11 Mar added from the clone)	yes
+VHD5	fold	14	D14.157, S14.2, S14.6, D14.128, D14.134, D14.138, O14.12	the clause "one Vidmem heap on a phone" left out: unread on the phone for the System driver (O14.12)	yes
+VJD10	fold	14	D14.32, D14.20, D14.67, D14.78	the staged text puts the shader-model refusal under the warning naming the shader; the source logs it as an error ("Invalid shader model: x_y") without the shader name	yes
+VJD16	fold	14	D14.143, D14.46, D14.153	none in the fact; the Belongs-to inference about 2.4.1-gplasync is not folded (the pool is from 2.7)	yes
+VMD18	fold	14	D14.62, D7.8, L7.21	the staged text says "in 2.5.1 DXVK presented each frame twice"; the report and the tags say 2.4.1 (both commits are first in v2.5): written as the source	yes
+VMD13	fold	14	D14.69, D14.62	none	yes
+WID26	fold	12	D12.278, D12.279	staged dates by the author date (28 Jul) and says "converted over the following weeks; builds after August 2026 carry ... older names"; the source: landed 23 Sep 2026, conversions the same day; written as the source	yes
+WJD5	hold	12	D12.300, L12.59	none (the source agrees)	yes
+WUD3	hold	12	D12.3, D12.93, D12.100	the report itself marks the conclusion [inferred]; HELD reason still holds	yes
+WMD12	hold	12	D12.46	none	yes
+WND10	hold	12	D12.46	the staged list of hashed inputs is shorter than the report's (stage create flags, the stage, descriptor-heap mappings left out)	yes
+NYD3	fold	13	D8.41	the staged "each only where the container has not set it" misses that DXVK_LOG_LEVEL and DXVK_LOG_PATH are also replaced when set to none; added from the patch	yes
+TLD8	fold	18	D5.27, D18.24, D18.47, D6.39	the staged blob IDs ff12796a1 and 3f1f56c6c are not in the patch header (dede1a4, 2ac11e5 there); the IDs are left out; label [doc] made [report]	yes
+TBD3	fold	5	D5.208, D5.237, O9.30, D5.140	none material; the 30 °C at 4 minutes is in W1-7, not W1-2 or W10-1 (the staged belongs-to names only those two rows); the article not re-read (its evidence rows W1-2, W1-7, W10-1 were), and the fact avoids "both foldables" for the camera-bar quote	yes
+KZD31	hold	7	D7.67, D10.134, O7.3	the staged "neither reads scaling_max_freq" is false for the merged kit (bench.py 77-79, heat.py 55); the doctor line numbers moved (39-40, 64, not 41-42, 53)	yes
+UGD11	fold	11	D11.49, D11.88, L5.39	lines 927-940 staged, 929-940 in the note; the clause on trigger levels is not in the note and is left out	yes
+UHD1	fold	18	D18.28	the staged "the call Banana Native's runner makes" is written as the F7 build's call (patch 0010 holds it); ALWAYS needs the API-31 function	yes
+UKD11	fold	11	D11.32, D11.31	the note itself says "on the Adreno 619"; its fact-check corrects that to the moto g, as staged	yes
+UKD4	fold	11	D11.17, D11.30, D11.31	none; f61dec9117 and 0603ba43d2 versions added from the same table	yes
+TMD4	fold	11	D18.23, L11.5, D11.50	the driver version v800.72, "a few seconds after start", "with or without a hint session" and thermal_pwrlevel 0 are not in any repository file and are left out; "Ocarina" left out (row 39 names no game)	yes
+KHD3	fold	2	D2.23, D4.29, B4.2	none (the citation carries a stray "c" after the heading in the frozen slice, kept as written)	yes
+KGD1	fold	19	D19.31, D19.33, D1.16	the staged "play well on the Fold 7 class of chip" is the report's "run well on the Fold 7": quoted as written	yes
+WYD3	held	5	D5.243, D5.220, D5.74, O9.2	none	yes
+KMD6	fold	1	D1.3, C1.2	none	yes
+KRD3	fold	6	D6.16, D18.1, D4.32	none	yes
+NRD2	hold		MD9 (held), no chain line	none (README and workflow agree with the staged text)	yes
+TBL1	hold	5	D5.9, L5.36, D5.227, L5.4, C5.4	the report says "four to five times"; the staged 3.9-4.8 and 3.5-5.6 are arithmetic on D5.9's 3.5 W, which the phone's own run A partly replaced (L5.36: about 6 W)	yes
+UFL2	hold	12	D12.47, L3.22, D5.74	none in the figures (23 Oct, 6 Nov, 24 Nov; 14 and 18 days); the run A clause is overtaken	yes
+JAO3	fold	20	O20.6, L20.25, D7.65, C20.12	it decides named JAL6, JAD23 (not in the chain): rewritten on L20.25 and D7.65; "we expect" added [inferred] (the staged row has none)	yes
+XGO1	held	5	D5.62, D5.199, D5.223, C5.14, C5.13, L5.74	none (the question is answered: no fixed ceiling at status 0)	yes

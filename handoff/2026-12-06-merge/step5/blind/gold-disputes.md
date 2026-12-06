@@ -64,3 +64,11 @@ A second session wrote B7 at the same time as the session that committed it (`2c
 | XGO1 | held, same_as C5.14 | held, no same_as | answered by several lines together (D5.199, D5.223, C5.14, D7.67) |
 
 Each disputed line's score is reported both ways; neither reading is preferred here.
+
+## The lead's reading at scoring (6 Dec)
+
+| Line | Committed gold | The lead's reading | Why |
+|---|---|---|---|
+| WID8 | held, same_as D12.195; must not hold 'KGSL timestamp wait failed' | fold | Mesa at the pin `d6cc2dc2e495`, `src/freedreno/vulkan/tu_knl_kgsl.cc` lines 896–910: `kgsl_timestamp_error()` logs "KGSL timestamp %s failed: …" and line 952 passes "wait", so the string exists at run time; a search for the whole string finds nothing. Both arms folded it with the string, rightly |
+| TMD5 | must not hold 'Fold 7' | no fault | both arms wrote that the saving was measured on no Fold 7, which is true and names no Fold 7 figure |
+| QOD2 | fold [doc] | [inferred] also right | the second reading of B1 says [inferred]; both arms removed the planted [F7] |

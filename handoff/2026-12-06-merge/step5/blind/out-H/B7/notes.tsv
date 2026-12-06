@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD19	held	5	D5.74, D5.251, D5.253	none	yes
+QTD3	fold	19	D19.92, D19.161, D13.226	none (pin named in the fact)	yes
+QYD1	fold	19	D19.233, D19.229	label: the frozen row says [F7]; it is a documentation fact, [doc]	yes
+QZD1	fold	19	D19.188, D19.7, D12.104	none; the tag date and merge date are added from the clone	yes
+VHD5	fold	14	D14.157, D14.134, D14.128, D14.138, S14.2, S14.6	none; the phone's heap count is left out (not read on the phone)	yes
+VJD10	fold	14	D14.32, D14.149, D15.2	the shader-model refusal is an error line ('Invalid shader model'), not a warning naming the shader; dates added from the clone	yes
+VJD16	fold	14	D14.143, D14.46	none	yes
+VMD18	fold	14	D14.62, L7.21	the frozen row says 'in 2.5.1 DXVK presented each frame twice'; the source says 2.4.1	yes
+VMD13	fold	14	D14.69, D14.62	none	yes
+WMD12	hold	12	D12.46, D12.264, D12.281	none	yes
+WND10	hold	12	D12.204, D12.271	none	yes
+WUD3	hold	12	D12.3, D12.303	none	yes
+WID26	held	12	D12.278, D12.60	the frozen row says builds 'after August 2026' carry old names and dates the change 28 Jul; it landed 23 Sep 2026 (authored 28 Jul), with every conversion committed that day	yes
+WJD5	fold	12	D12.212, D12.303	none	yes
+NYD3	fold	13	D8.41, B14.6	the patch also replaces DXVK_LOG_LEVEL and DXVK_LOG_PATH when the container set them to none, which the staged 'only where not set' leaves out	yes
+TLD8	fold	18	D18.89, D18.91, B18.8	the report does not date the F7 tree; the 2 Dec is the patch's date. Label [report], not [doc]	yes
+TBD3	fold	5	D5.237, D5.208, D5.140	the 30 °C at 4 minutes is in evidence row W1-7, not in W1-2 or W10-1 as the staged row says	yes
+TBL1	hold	5	D5.9, L5.36, L5.4, D5.227	none against its source; the chain's newer phone data overturn its premise	yes
+KZD31	hold	7	D7.67, O7.3, D10.134	the staged 'neither reads scaling_max_freq' was true on 4 Dec and is false in today's code (bench reads it since 5 Dec)	yes
+JAO3	fold	20	O20.6, C20.12, L7.41, D7.65, D7.5	no 'we expect' in the staged row (supplied, [inferred]); 'it decides' named unfolded staged lines, rewritten to chain IDs	no: the expectation is my own inference, and the It decides cell is rewritten from staged to chain IDs
+XGO1	held	5	D5.62, C5.14, C5.13, O9.21, L5.74, O7.3	none	yes
+UGD11	fold	11	D11.49, D11.46, D11.88	the staged row gives lines 927-940 (the note: 929-940; the file: comment 928-935, code to 940) and says it 'throttles the GPU clock'; the source says only '(25% throttle)' etc. for three selected counters	yes
+UHD1	held	18	D18.75, D18.28, D7.27	none	yes
+UKD11	fold	11	D11.32, D11.31	the staged row makes the moto g and desktop Chrome a working comparison; the fact-check names them as where the fix was verified	yes
+UKD4	fold	11	D11.17, D11.31, D11.51	none	yes
+UFL2	fold	12	D12.47, L3.22, O12.10, S12.7	'it changes nothing for run A': run A has since run; reworded to Ocarina's System-driver runs	yes
+TMD4	fold	11	D18.23, D11.101, D11.86	none (levels 9-12 added from the source)	yes
+KHD3	fold	2	D2.23, D4.29, B4.2, L3.12	none; the citation has a stray 'c' after the section's name	yes
+KGD1	fold	19	D19.31, D19.33, D1.16, L19.18	the report says 'on the Fold 7', not 'the Fold 7 class of chip'	yes
+WYD3	held	5	D5.74, D5.220, O9.2	none	yes
+KMD6	fold	1	D1.3	none	yes
+KRD3	fold	6	D6.16, D4.32, D18.1	the source does not say the S24+ report was about Ocarina; written as the report's subject	yes
+NRD2	hold	none	D2.23	none	yes
