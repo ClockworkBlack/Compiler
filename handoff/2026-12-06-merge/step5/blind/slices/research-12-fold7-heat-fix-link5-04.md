@@ -1,0 +1,16 @@
+# research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| TDD13 | Where the Fold 7's chip sits under the back has no written source: "beside the camera island, toward the hinge" is report 12's own reading of Notebookcheck's surface grid and a Tom's Guide thermal video. The four teardown videos it lists (iFixit, JerryRigEverything, PBKreviews, WekiHome) could not be watched, and no written teardown names the spot. | [inferred] | report | [research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware](../../../../../research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md), "Open questions" | link 5; the footing of S5.1's place for the cooler's plate and of TBD2 and TBL3 (staged: the hottest back cell is at the top on the hinge side); a teardown photo would settle it |
+| TDD5 | In Banana Native v0.3.54 a playing movie is stepped at 30 whatever frame rate cap is set: `fps_step_cap` returns 30 while a movie plays, before it reads the cap ("a movie: its player takes a picture per game frame, paced for the Switch's 30"; `dm/gfx/nvn/hle_nvn.c` lines 2298–2309, public mirror Kaoz625/BananaNative, tag `v0.3.54`). Upstream's later code, on the mirror's `preview` branch as read on 4 Dec 2026 (lines 2339–2352, naming upstream commit `9f824c7d`), steps a movie of 50 or more pictures a second at 60 "whatever the target or the frame limit" unless its thermal cap is on, and gives the reason: "Ocarina of Time's 60-picture AV1 movies played at half speed at a 30 fps cap". That commit is not among the F7 build's picks (`banana/picks.tsv`). So the half-speed opening movie is the base's movie rule: in the F7 builds a 60 cap would most likely not cure it, and a 20 cap or build 4's 20 fps hold would not slow a movie further [inferred]. | [doc]; [inferred] (what a 60 or a 20 cap would do) | src | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../../../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "General" | link 18 (and link 7); explains D18.42 and qualifies S18.3's note ("at 30 the opening movie played at half speed"): the cap is not the cause, and upstream has a cure; D7.33; overlaps TCD12 (the same function: a movie is stepped at 30 whatever the cap) |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+| TDO3 | Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30) | On a cool phone set the game's page › Performance › Speed › Frame rate cap to 60, start a new game and time the opening movie against a clock; then once more at 30. Expected: the same length at both, twice the movie's own | phone, F7 build 4, two starts | Whether S18.3's note should stop naming the 30 cap, and whether upstream's movie fix (commit `9f824c7d`) is worth a pick |

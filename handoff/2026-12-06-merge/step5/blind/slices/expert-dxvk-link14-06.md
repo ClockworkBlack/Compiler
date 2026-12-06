@@ -1,0 +1,11 @@
+# expert/dxvk, link 14: dxbc-spirv's robustness and tessellation rules, its tools, and the Direct3D 11 front end's device, binding and state objects
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue/expert-dxvk-link14-06.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| VJD15 | When the immediate context executes a command list, DXVK dispatches every recorded chunk with its recorded cost, using a strong flush hint instead of a weak one for a chunk that touched a tracked resource, and restores or resets the context state as `RestoreContextState` says. | [doc] | report | [expert/dxvk/06](../../../../../expert/dxvk/06-d3d11-and-dxgi.md), section 5 | link 14; on a tiler strong hints still flush (VFD14 of `expert-dxvk-link14-02`), so command-list replays may add submissions |
+| VJD10 | DXVK validates each Direct3D 11 shader on creation by parsing its DXBC with dxbc-spirv's parser (2e2340d2, first in 3.0): shader models other than 4.0, 4.1 and 5.0 are refused, and so are features the device lacks (inner coverage, stencil-reference export, viewport or layer output from VS/DS without support, doubles without `shaderFloat64`/`shaderInt64`, sparse-residency opcodes below tiled resources tier 2), each with `E_INVALIDARG` and a warning naming the shader. Since 8be1ef91 (first in 3.1) a bad shader model returns an error instead of throwing. | [doc] | src | [expert/dxvk/06](../../../../../expert/dxvk/06-d3d11-and-dxgi.md), section 3 | link 14; a missing driver feature shows as a named shader warning in the log, not as a crash (adds to D14.32) |
+| VJD16 | DXVK keeps one Direct3D 11 state object per distinct description (blend, depth-stencil, rasteriser, sampler; `D3D11StateObjectSet`), so equal states are the same object; since 5c68150f (10 Dec 2025, first in 3.0) they are destroyed when unreferenced, because the number of samplers is limited (2,048, VGD20 of `expert-dxvk-link14-03`). | [doc] | src | [expert/dxvk/06](../../../../../expert/dxvk/06-d3d11-and-dxgi.md), section 6 | link 14; on 2.4.1-gplasync state objects are never freed, so a game that creates many samplers can hit the 'Failed to allocate sampler' fallback sooner |
