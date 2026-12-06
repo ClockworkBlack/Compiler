@@ -11,7 +11,7 @@
 | 24 heat | done (70 D) | not started |
 | 25 phone | done (83 D; its folder finished after the commit, same size) | not started |
 | 26 Banana A | done (57 D) | was running: unchecked |
-| 30 Turnip A | done (95 D) | was running: unchecked (it had dates and hashes from the staging session that the reports lack) |
+| 30 Turnip A | done (95 D) | **mostly done**: a script checked every hash, date and code token. The checker fixed 14 rows, removed none and confirmed none of the dropped facts. D30.49–D30.88 were only partly read by hand, and logic rows were read but not re-derived: finish those |
 | 42 Dolphin A | done (102 D) | **done** except the duplicate search over links 1–22 (5 rows fixed, none removed) |
 | 27, 28, 31, 34, 38, 43 | folders were running; empty or partial when committed | not started |
 | 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
@@ -35,6 +35,12 @@ Its folder recounted the stored run logs and found errors in standing lines. Its
 
 ## Upstream clones
 The folders used read-only clones of Dolphin (`44f6a703`), DXVK (`736e80be`), FEX (`efe2bb7c6`) and Mesa (`d6cc2dc2e4`) in the old session's scratchpad. A new session must clone them again at those commits, outside the repository.
+
+## Evidence for the model choice
+- **Link 30:** the Sonnet folder carried 12 or more exact dates and commit hashes that no repository file holds (taken over from the staged lines), and the checker cut them. So a fold without a second check is not safe at Sonnet default effort.
+- **Link 42:** its checker fixed 5 rows.
+
+The model evaluation should weigh this.
 
 ## Measured cost (Sonnet, default effort)
 Tokens per agent:
