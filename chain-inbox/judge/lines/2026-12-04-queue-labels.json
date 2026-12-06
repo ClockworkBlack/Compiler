@@ -5,26 +5,6 @@
  "folder": "2026-12-04-queue-labels",
  "lines": [
   {
-   "id": "JKD1",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/expert-link12-01.md",
-   "row": 20,
-   "data": "Turnip at Mesa's pin (`d6cc2dc2e495`): when a draw's depth-compare direction differs from the last known one (greater against less), `tu6_calculate_lrz_state()` in `src/freedreno/vulkan/tu_lrz.cc` invalidates LRZ only if the draw writes depth (\"Depth write + compare-op direction change\"; the file's header says LRZ stays disabled until the depth attachment is cleared); a draw that does not write depth only skips LRZ for itself (\"Skipping LRZ due to direction change\"). Compare ops ALWAYS and NOT_EQUAL give no direction.",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[expert/CONVENTIONS](../../expert/CONVENTIONS.md), section 5",
-    "file": "../../expert/CONVENTIONS.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 12; adds to L12.10 and O12.2 (the LRZ arm B2: Turnip can turn LRZ off by itself mid-pass, so LRZ on is not LRZ used in every pass)",
-   "checked": "src",
-   "digest": "618f47519520",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "JMD1",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md",
@@ -24328,209 +24308,10 @@
    "judged": null
   },
   {
-   "id": "UND2",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 31,
-   "data": "Pixels per GMEM tile under upstream Turnip on the A830 (10,032 KiB usable, blocks of 24,576 B): 1,284,096 at 8 bytes per pixel (RGBA8 + D24S8), 854,016 at 12, 509,952 at 20 (four RGBA8 targets + D24S8), 319,488 at 32 (4x MSAA RGBA8) and 211,968 at 48 (4x MSAA RGBA16F + D32); computed from Mesa main's tables, not measured.",
-   "label": "[inferred]",
-   "figures": [
-    {
-     "value": "10032",
-     "unit": "KiB"
-    },
-    {
-     "value": "24576",
-     "unit": ""
-    },
-    {
-     "value": "1284096",
-     "unit": ""
-    },
-    {
-     "value": "8",
-     "unit": "bytes"
-    },
-    {
-     "value": "854016",
-     "unit": ""
-    },
-    {
-     "value": "12",
-     "unit": ""
-    },
-    {
-     "value": "509952",
-     "unit": ""
-    },
-    {
-     "value": "20",
-     "unit": ""
-    },
-    {
-     "value": "319488",
-     "unit": ""
-    },
-    {
-     "value": "32",
-     "unit": ""
-    },
-    {
-     "value": "211968",
-     "unit": ""
-    },
-    {
-     "value": "48",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
-    "file": "../../research/adreno-830/notes/silicon-architecture.md",
-    "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-    "lines": null
-   },
-   "belongs": "link 11; adds to D11.52 (re-run with `research/adreno-830/tools/a830_tiles.py` on 4 Dec 2026, same figures; the fact-check's C44 also matches)",
-   "checked": "repo",
-   "digest": "cbad552908ad",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "UND3",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 32,
-   "data": "Tiles per frame under upstream Turnip on the A830 in GMEM mode, by the same script: 1280×720 is 1 tile at 8 bytes per pixel, 2 at 12 and at 20 (a deferred G-buffer), 4 with 4x MSAA; 1600×900 is 2, 2, 4 and 5; a 20-byte G-buffer is 5 tiles at 1920×1080 and 9 (1×9 tiles of 2208×224) at the inner screen; 2 tiles or fewer run no binning pass.",
-   "label": "[inferred]",
-   "figures": [
-    {
-     "value": "1280",
-     "unit": ""
-    },
-    {
-     "value": "720",
-     "unit": ""
-    },
-    {
-     "value": "8",
-     "unit": "bytes"
-    },
-    {
-     "value": "12",
-     "unit": ""
-    },
-    {
-     "value": "20",
-     "unit": ""
-    },
-    {
-     "value": "1600",
-     "unit": ""
-    },
-    {
-     "value": "900",
-     "unit": ""
-    },
-    {
-     "value": "1920",
-     "unit": ""
-    },
-    {
-     "value": "1080",
-     "unit": ""
-    },
-    {
-     "value": "2208",
-     "unit": ""
-    },
-    {
-     "value": "224",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
-    "file": "../../research/adreno-830/notes/silicon-architecture.md",
-    "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-    "lines": null
-   },
-   "belongs": "link 11; adds to D11.52 and WQD10 (1920×1080 at 8 bytes); applies only where Turnip renders in GMEM, not to DXVK or VKD3D games by default (D15.15, L15.17); re-run with the folder's script on 4 Dec 2026",
-   "checked": "repo",
-   "digest": "843d31983926",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "UND4",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 33,
-   "data": "With D32S8 depth in place of D24S8, Turnip stores stencil separately at 1 byte per pixel, the tile width steps by 192 px and a tile holds 1,136,640 px: the inner screen then takes 5 tiles, 1920×1080 2 and 1280×720 1 (computed from Mesa main's tables).",
-   "label": "[inferred]",
-   "figures": [
-    {
-     "value": "192",
-     "unit": ""
-    },
-    {
-     "value": "1136640",
-     "unit": ""
-    },
-    {
-     "value": "1920",
-     "unit": ""
-    },
-    {
-     "value": "1080",
-     "unit": ""
-    },
-    {
-     "value": "1280",
-     "unit": ""
-    },
-    {
-     "value": "720",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
-    "file": "../../research/adreno-830/notes/silicon-architecture.md",
-    "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-    "lines": null
-   },
-   "belongs": "link 11; adds to D11.52 (script re-run on 4 Dec 2026; WQD10 states the 192-px step for 1-byte attachments)",
-   "checked": "repo",
-   "digest": "eb1a82b2fdd9",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "UND5",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 34,
-   "data": "Mesa models the A830 as 6 shader processors, two per slice: its entry has `num_ccu = 6` and `num_slices = 3`, and `freedreno_dev_info.py` sets `num_sp_cores = num_ccu` (\"The # of SP cores seems to always match # of CCU\"). Mesa's model, not a die figure.",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Inferences",
-    "file": "../../research/adreno-830/notes/silicon-architecture.md",
-    "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-    "lines": null
-   },
-   "belongs": "link 11; adds to D11.1 (three slices); read in the pinned Mesa tree d6cc2dc2e4",
-   "checked": "src",
-   "digest": "2727a0a1f51e",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "UND6",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 35,
+   "row": 31,
    "data": "airidosas252's third-party Turnip patch set lists patch 0003, \"Emulate 32-wide subgroups\", for A8XX (README of airidosas252/turnip-patches, branch main, raw file read 4 Dec 2026).",
    "label": "[doc]",
    "figures": [],
@@ -24543,51 +24324,6 @@
    "belongs": "link 12; beside D12.74 (Banners-AIO's half-wave subgroups) and D12.15 (the same author's mesh patches); no A830 run of it",
    "checked": "src",
    "digest": "1660481b1d13",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "UND7",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 36,
-   "data": "Mainline Linux's A830 register list (`a8xx_catalog.c`, torvalds/linux master, raw file read 4 Dec 2026) has \"/* Enable full concurrent resolve and unresolves */\", and upstream Turnip has two matching run-time switches, `TU_DEBUG=noconcurrentresolves` and `noconcurrentunresolves` (`tu_util.cc`, pinned Mesa d6cc2dc2e4, both among the flags `TU_DEBUG_FILE` can change while running).",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ\", under Cited Findings",
-    "file": "../../research/adreno-830/notes/silicon-architecture.md",
-    "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-    "lines": null
-   },
-   "belongs": "link 12; adds two switches to D12.42 and XPD7's run-time list; no reason found to use them",
-   "checked": "src",
-   "digest": "5509c21f959c",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "UND8",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
-   "row": 37,
-   "data": "Qualcomm's best-practices page (last published 22 Sep 2026): in binning mode a triangle that spans several tiles is rasterized in full for each tile, with no added vertices at tile edges, and \"MSAAx2 is likely to be practically free\".",
-   "label": "[vendor]",
-   "figures": [
-    {
-     "value": "22",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ\", under Cited Findings",
-    "file": "../../research/adreno-830/notes/silicon-architecture.md",
-    "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-    "lines": null
-   },
-   "belongs": "link 11; adds to D11.37; docs.qualcomm.com not reachable here",
-   "checked": "report",
-   "digest": "bd41c5745bcf",
    "status": "not graded",
    "judged": null
   },
@@ -40932,35 +40668,10 @@
    "judged": null
   },
   {
-   "id": "KED1",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 23,
-   "data": "Mesa 26.0.0 (11 Feb 2026), the first release with Turnip gen8, aimed it at the Adreno 840 and X2-85; for the Adreno 830 it carried only a drm-shim test entry (report 02)",
-   "label": "[doc]",
-   "figures": [
-    {
-     "value": "11",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.1",
-    "file": "../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 12; adds to D12.7 (A830 support first released in 26.1.0)",
-   "checked": "report",
-   "digest": "08015e6d9ef3",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "KED2",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 24,
+   "row": 23,
    "data": "Mesa's own freedreno documentation is out of date for the A830: at the pin `d6cc2dc2e495` `docs/drivers/freedreno.rst` still says \"Turnip is a Vulkan 1.3 driver for Adreno 6xx GPUs\" (file last changed 9 Oct 2025)",
    "label": "[doc]",
    "figures": [],
@@ -40980,7 +40691,7 @@
    "id": "KED3",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 25,
+   "row": 24,
    "data": "Qualcomm's Akhil P Oommen posted the drm/msm A8xx series (v3, November 2025) adding the A8xx GMU and the Adreno 840 / X2-85 to the upstream Linux kernel driver; it concerns Linux devices, not the Fold 7's KGSL",
    "label": "[doc]",
    "figures": [],
@@ -40997,30 +40708,10 @@
    "judged": null
   },
   {
-   "id": "KED4",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 26,
-   "data": "whitebelyash, whose gen8 patch set (KGSL and gen8 bring-up, A830, A829, A825 and A810 enablement) underlies most community A8xx Turnips, asks that issues with his patched builds not be reported to Mesa; report 02 advises reporting to Mesa only what reproduces on an unpatched upstream-main build",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.2",
-    "file": "../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 12; bears on C3.5 (report the private-memory bug to Mesa) and D12.26",
-   "checked": "report",
-   "digest": "cb8beb332276",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "KED5",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 27,
+   "row": 25,
    "data": "XDA's community recommendation for the Snapdragon 8 Elite is StevenMXZ's Turnip from Winlator Ludashi (v33, \"v26.2.0 R6\"); K11MCH1, MrPurple666 and Weab-Chan builds are recommended for older chips (865/870, 8 Gen 2 and 3)",
    "label": "[report]",
    "figures": [
@@ -41042,71 +40733,10 @@
    "judged": null
   },
   {
-   "id": "KED6",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 28,
-   "data": "Anka Native on a POCO F8 Pro (Adreno 830, Turnip; by the status board's row): its bilinear stand-in for the game's NDSR upscaling network (`DM_VK_NDSR_STANDIN`) took a frame from 127.4 to 92.9 ms of GPU time, and Ground plants at Lowest from 78.8 to 55–56 ms",
-   "label": "[8E]",
-   "figures": [
-    {
-     "value": "127.4",
-     "unit": ""
-    },
-    {
-     "value": "92.9",
-     "unit": "ms"
-    },
-    {
-     "value": "78.8",
-     "unit": ""
-    },
-    {
-     "value": "55",
-     "unit": ""
-    },
-    {
-     "value": "56",
-     "unit": "ms"
-    }
-   ],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 3; behind D3.10 (59.1 ms, about 14 fps); staged again as TWD17; overlaps TXD9 (the stand-in's 127.4 to 92.9 ms, read there in Anka's note: src)",
-   "checked": "report",
-   "digest": "e1979a1db1c9",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED7",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 29,
-   "data": "Anka Native 0.3.0 shows shimmer and pop-in, and its SMAA blend weights are all zero (likely a translator bug)",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 3; with D3.4",
-   "checked": "report",
-   "digest": "e55a434ae3b3",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "KED8",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 30,
+   "row": 26,
    "data": "A translator fix branch (`oot30-xlate`) cut a GPU probe from 158 to 53 ms on Turnip (report 07, labelled measured; runner and device not named, needs the branch's notes)",
    "label": "[lead]",
    "figures": [
@@ -41128,201 +40758,6 @@
    "belongs": "link 12; with L3.15 (Turnip about 20 % behind here)",
    "checked": "report",
    "digest": "de34946ed875",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED9",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 31,
-   "data": "Banana Native built 42,766 of Ocarina's 42,852 shaders on 7 Nov; the library now holds 42,848 of 42,848 (D18.34)",
-   "label": "[doc]",
-   "figures": [
-    {
-     "value": "42766",
-     "unit": ""
-    },
-    {
-     "value": "42852",
-     "unit": ""
-    },
-    {
-     "value": "42848",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 18; adds to D3.12 (about 42,300–42,850 shaders)",
-   "checked": "report",
-   "digest": "e308c49cee39",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED10",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 32,
-   "data": "Banana Native's release notes list \"Ocarina of Time is slow on Turnip drivers\" as a known issue (late Nov 2026)",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 18; with L3.15 and C3.5 (system driver the default)",
-   "checked": "report",
-   "digest": "6ef5005cfbe8",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED11",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 33,
-   "data": "Anka Native's v0.2.0 notes give about 3 hours to prepare Ocarina on a POCO F8 Pro; a later README figure of about an hour was not re-checked",
-   "label": "[8E]",
-   "figures": [],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 3; differs from D3.12 and KDD14 (staged: 2–2.5 hours)",
-   "checked": "report",
-   "digest": "ad1806ac3c59",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED12",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 34,
-   "data": "Anka Native's README: at a low frame rate the game now runs at about 0.8–1.0 of normal speed, and Banana Native offers an Unlocked frame rate option for the same tie between game step and present interval",
-   "label": "[doc]",
-   "figures": [
-    {
-     "value": "0.8",
-     "unit": ""
-    },
-    {
-     "value": "1.0",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 7; with L3.26 and D7.33 (Banana's frame step)",
-   "checked": "report",
-   "digest": "850eb9dd30a4",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED13",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 35,
-   "data": "Banana Native runs a clang-tidy ratchet in CI (PR #425) and unit tests named `t_android_*`",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-    "file": "../../research/07-closing-open-challenges-banana-anka.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 18; adds to D3.17 (trust: AI-written code, tested by hand)",
-   "checked": "report",
-   "digest": "4e68b888c191",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED14",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 36,
-   "data": "Report 10 says Mesa's KGSL zero-timeout fix (`e984ef29`, MR 44838) took a DirectX 12 test on an Adreno 750 from 588 to 3,449 fps on Wayland. The commit itself (pinned Mesa, authored 30 Sep 2026) gives no figure: it says KGSL's `WAITTIMESTAMP_CTXTID` turned a 0 wait into a forever wait, credits The412Banner with finding that it caused GPU underutilisation, and is marked \"Assisted-by: LLM\"",
-   "label": "[doc]",
-   "figures": [
-    {
-     "value": "588",
-     "unit": ""
-    },
-    {
-     "value": "3449",
-     "unit": "fps"
-    },
-    {
-     "value": "30",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools\"",
-    "file": "../../research/10-gemini-fact-check-of-research-archive.md",
-    "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
-    "lines": null
-   },
-   "belongs": "link 12; the figures differ from YBD10 (staged: 378 to 1,422 fps on X11, per FPS 04); neither figure is in the commit",
-   "checked": "src",
-   "digest": "0b392f0b0609",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED15",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 37,
-   "data": "Report 10 credits Mesa `1da50a1b` (MR 44838) with fixing frame-1 crashes in Dolphin, Cemu and RPCS3 by converting GPU timestamps to sync files. The commit (pinned Mesa, authored 1 Oct 2026, \"tu/kgsl: Correctly merge timestamps and sync files\") says only that merging timestamps from different queues, and a timestamp with a sync file, worked incorrectly before; it names no emulator or crash",
-   "label": "[doc]",
-   "figures": [],
-   "source": {
-    "cell": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools\"",
-    "file": "../../research/10-gemini-fact-check-of-research-archive.md",
-    "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
-    "lines": null
-   },
-   "belongs": "link 12; adds to WID18 and WOD21 (staged: the KGSL sync rework); staged again as KGD8",
-   "checked": "src",
-   "digest": "f1e09f072348",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KED16",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-link12.md",
-   "row": 38,
-   "data": "Report 10 says libadrenotools needs `useLegacyPackaging = true` in Gradle so its hook libraries are extracted to the native library folder; no source given",
-   "label": "[lead]",
-   "figures": [],
-   "source": {
-    "cell": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools\"",
-    "file": "../../research/10-gemini-fact-check-of-research-archive.md",
-    "heading": "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools",
-    "lines": null
-   },
-   "belongs": "link 12; with D16.5 (the namespace bypass) and QQD6 (staged: Dolphin sets `jniLibs.useLegacyPackaging`)",
-   "checked": "report",
-   "digest": "4242b882c280",
    "status": "not graded",
    "judged": null
   },
@@ -45601,150 +45036,6 @@
    "judged": null
   },
   {
-   "id": "KXD1",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link12.md",
-   "row": 18,
-   "data": "Banana's Ocarina game note (entry of 16 Nov 2026, at `f885e9e7`; device not named): on Turnip V39 only, the whole screen is white for about 40 s after loading at the Castle Town gate, then fades, and Link and some stalls glow green for a while, with or without the Speedhack, while graphics pipelines grow from 405 to 607 and Background pipelines skip each draw until its pipeline is made; the system driver does not show it; not fixed",
-   "label": "[doc]",
-   "figures": [
-    {
-     "value": "16",
-     "unit": ""
-    },
-    {
-     "value": "40",
-     "unit": "s"
-    },
-    {
-     "value": "405",
-     "unit": ""
-    },
-    {
-     "value": "607",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.7",
-    "file": "../../research/objects/01-symptoms-causes-fixes.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 12; adds to D6.30",
-   "checked": "src",
-   "digest": "ecb1340bcb1b",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KXD2",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link12.md",
-   "row": 19,
-   "data": "Banana issue #285 (14 Nov 2026, closed into the crash tracker #409): a Galaxy S24 Ultra SM-S928U (Snapdragon 8 Gen 3, Adreno 750, 12 GB, Android 17) crashed at the title on its system driver; on Banners Turnip v27.0.0-20261113-r4 the game ran but \"shaders will turn gold\"; the folder adds an r3 build (20261114) turning the floor gold or yellow once",
-   "label": "[other] (Galaxy S24 Ultra, Adreno 750)",
-   "figures": [
-    {
-     "value": "14",
-     "unit": ""
-    },
-    {
-     "value": "12",
-     "unit": "GB"
-    }
-   ],
-   "source": {
-    "cell": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.7",
-    "file": "../../research/objects/01-symptoms-causes-fixes.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 12; adds to D6.6",
-   "checked": "src",
-   "digest": "a22a9d061242",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KXD3",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link12.md",
-   "row": 20,
-   "data": "#285's attached Turnip log (Mesa 27.0.0-devel `26a390213a`, driver ID 18, Adreno 750): background compiles 1 at once (by memory), 386 draws skipped waiting by frame 4,500 and 390 by frame 4,800, longest wait from the miss 4,262 ms, and about 3,008 MiB of the game's memory in file-backed pools (RAM saver)",
-   "label": "[other] (Galaxy S24 Ultra, Adreno 750)",
-   "figures": [
-    {
-     "value": "386",
-     "unit": ""
-    },
-    {
-     "value": "4500",
-     "unit": ""
-    },
-    {
-     "value": "390",
-     "unit": ""
-    },
-    {
-     "value": "4800",
-     "unit": ""
-    },
-    {
-     "value": "4262",
-     "unit": "ms"
-    },
-    {
-     "value": "3008",
-     "unit": "MiB"
-    }
-   ],
-   "source": {
-    "cell": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.7",
-    "file": "../../research/objects/01-symptoms-causes-fixes.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 6; adds to D6.30, D6.16 (rank 1: a skipped draw shows the sky)",
-   "checked": "src",
-   "digest": "07aa2e2e78ac",
-   "status": "not graded",
-   "judged": null
-  },
-  {
-   "id": "KXD4",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link12.md",
-   "row": 21,
-   "data": "Banana's `rendering.md` at `f885e9e7`, \"A Qualcomm custom driver silently falls back on Android 15\": on an AYN Odin 3 (Adreno 830, Android 15) a selected Qualcomm 891.14 ran the system driver (Vulkan 1.3.284, `0x80320048`) while the log named the custom one, because a Binder annotation stub was not visible in the vendor driver's linker namespace; after the fix (11 Nov 2026) the same driver loads as Vulkan 1.3.351, `0x8037b00e`, and neither lists `VK_EXT_mesh_shader`. The host now checks that the custom driver's library is mapped and otherwise logs `[RED] custom GPU driver <name> did not take`; on an AYN Thor Max (Android 13) Qualcomm 842.8, 849 and 891.7 still fall back (open)",
-   "label": "[8E] (AYN Odin 3)",
-   "figures": [
-    {
-     "value": "11",
-     "unit": ""
-    },
-    {
-     "value": "849",
-     "unit": ""
-    },
-    {
-     "value": "891.7",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[objects/03](../../research/objects/03-settings-profile.md), section 5",
-    "file": "../../research/objects/03-settings-profile.md",
-    "heading": null,
-    "lines": null
-   },
-   "belongs": "link 12; adds to D12.1, D18.18",
-   "checked": "src",
-   "digest": "959a2cc5ab6b",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "KVD1",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md",
@@ -48740,47 +48031,10 @@
    "judged": null
   },
   {
-   "id": "LDD2",
-   "folder": "2026-12-04-queue-labels",
-   "file": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md",
-   "row": 20,
-   "data": "Mesa `789e7651610` (\"turnip, ir3: Use shader for vertex input count\", draw-time validation of vertex inputs for maintenance9) was written 20 Mar 2026 and landed on main 1 May 2026, after V30's base `642bed9eba` (25 Apr) and before the 26.2 branch point; the dirty-bit collision it caused was fixed by `6de00252ff7` (28 May 2026). So V30 most likely has neither, unless StevenMXZ's fork carries them [inferred]. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
-   "label": "[doc]",
-   "figures": [
-    {
-     "value": "20",
-     "unit": ""
-    },
-    {
-     "value": "25",
-     "unit": ""
-    },
-    {
-     "value": "26.2",
-     "unit": ""
-    },
-    {
-     "value": "28",
-     "unit": ""
-    }
-   ],
-   "source": {
-    "cell": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
-    "file": "../../research/STALE-FIXED.md",
-    "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-    "lines": null
-   },
-   "belongs": "link 12; beside D12.60 (what V30 lacks against later Mesa)",
-   "checked": "src",
-   "digest": "5ceb2489b52c",
-   "status": "not graded",
-   "judged": null
-  },
-  {
    "id": "LDD3",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md",
-   "row": 21,
+   "row": 20,
    "data": "Mesa `b101aecb03e` (\"ir3: add shader bisect debug tool\") was written 18 Feb 2025 and landed on main 3 Aug 2025, so every 2026 Turnip, V30 (base `642bed9eba`) included, carries the ir3 shader bisect. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
    "label": "[doc]",
    "figures": [
@@ -48809,7 +48063,7 @@
    "id": "LDD4",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md",
-   "row": 22,
+   "row": 21,
    "data": "Mesa `f0db87c0a43` (\"freedreno/crashdec: gen8 support\") was written 14 Oct 2026 and landed on main 20 Nov 2026, after the 26.3 branch point (15 Oct 2026), and neither the 26.3.0 nor the 26.3.1 release notes (`docs/relnotes/26.3.0.rst`, `26.3.1.rst`) name it. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
    "label": "[doc]",
    "figures": [
@@ -48846,7 +48100,7 @@
    "id": "LDD5",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md",
-   "row": 23,
+   "row": 22,
    "data": "Mesa `36c632c5303` (\"nir/skip_helpers: invalidate divergence metadata\") was written 1 Sep 2026 and landed on main 17 Nov 2026, after the 26.3 branch point. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
    "label": "[doc]",
    "figures": [
@@ -48875,7 +48129,7 @@
    "id": "LDD6",
    "folder": "2026-12-04-queue-labels",
    "file": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md",
-   "row": 24,
+   "row": 23,
    "data": "Four commits of Mesa's common Vulkan runtime cited by expert/mesa/04 landed on main between 11 Nov and 1 Dec 2026, all after the 26.3 branch point: `db5503a26f7` (swapchain private mutex initialised, written 16 Oct, landed 11 Nov), `d0d6612b58e` (`vk_device_memory::alignment`, 26 Nov, landed 29 Nov), `a22d259f797` (COMMAND allocation scope for single-batch submits without waits, 24 Nov, landed 30 Nov), `3a8ab87f927` (cloned initial sample locations in `CmdBeginRenderPass2`, 27 Nov, landed 1 Dec). Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
    "label": "[doc]",
    "figures": [
