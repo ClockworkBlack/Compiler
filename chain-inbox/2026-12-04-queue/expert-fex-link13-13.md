@@ -1,6 +1,6 @@
 # expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
 
-> **Slice:** `expert-fex-link13-13` · **Prefix:** `WG` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 13 data lines
+> **Slice:** `expert-fex-link13-13` · **Prefix:** `WG` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 13 data lines (as staged: 10 of 13)
 
 These sections classify 176 FEX fixes of 2025–2026 and give the checklists for a private FEX patch and for the facts of an upstream report the owner writes. The most useful fact for the phone is in the folder's index and was re-read in FEX's source: FEX converts every boolean option from text with `strtoull`, so a value written as `true` reads as false; any `FEX_*` variable or FEX JSON value in a GameNative container must be `1` or `0`. The taxonomy adds that Wine hides FEX's Windows-module mistakes inside its own handlers, so they tend to look like slowness rather than crashes, and that 14 of 21 Windows-module fixes are from May 2026 or later.
 
@@ -53,7 +53,6 @@ These sections classify 176 FEX fixes of 2025–2026 and give the checklists for
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| WGO1 | Whether GameNative 1.4.1 writes FEX values as `1`/`0` or as `true`/`false` in the container's FEX `Config.json`, the per-program files (`RockstarService.exe`) and its `FEX_*` variables | Read `FEXCoreManager.java` and `BionicProgramLauncherComponent.java` at v1.4.1 (the D8.16 sources), or the container's FEX files on the phone | desk; phone for the files | Whether GameNative's presets and its Stability file for the service do what their names say (D8.16, D17.21); a `true` would mean the option was off |
 
 ## Corrections found
 

@@ -14,13 +14,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Source pool
 - **Labels used:** [F7] [doc] [vendor] [report] [lead]
-- **Cited as a whole by:** D21.9
+- **Cited as a whole by:** D4.44
 
 | Section | Chain lines |
 |---|---|
 | Turn it on (once) | (the file as a whole) |
 | What it reads | (the file as a whole) |
-| How far to trust each line | D22.34 |
+| How far to trust each line | D4.45 |
 | What "Needs a look" means | (the file as a whole) |
 | Folders | (the file as a whole) |
 | Change what it reads | (the file as a whole) |

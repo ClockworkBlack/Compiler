@@ -195,7 +195,7 @@ def run(adb: Adb) -> Dict:
     ph = dict(re.findall(r"(monitor|max|flag)=(\S*)", raw["phantom"]))
     rep["phantom"] = ph
     # Developer options > 'Disable child process restrictions' writes the persist.sys.fflag.override property
-    # (Android 14 and later), not the global setting, which then reads null (chain O22.4)
+    # (Android 14 and later), not the global setting, which then reads null (chain O17.12)
     if ph.get("monitor") == "false" or ph.get("flag") == "false":
         _check(checks, "ok", "phantom", "phantom-process monitoring is off"
                + (" (Developer options' flag)" if ph.get("flag") == "false" else ""))

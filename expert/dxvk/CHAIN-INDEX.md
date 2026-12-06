@@ -2,15 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 11; not cited: 2.
-- Sections: 280; in the chain: 69; not cited yet: 211.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 211 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 10; not cited: 3.
+- Sections: 280; in the chain: 51; not cited yet: 229.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 229 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `04-pipelines-and-shaders.md`: Pipelines and shaders: how a D3D shader becomes a Vulkan pipeline, and when that stalls
 - `05-dxbc-spirv-compiler.md`: The dxbc-spirv shader compiler: DXBC and Shader Model 1–3 to IR to SPIR-V
+- `07-d3d9-and-d3d8.md`: The Direct3D 9 and Direct3D 8 front ends
 
 ## Files
 
@@ -41,14 +42,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Small helpers a patch is expected to use | **not cited yet**; staged as VDD2 |
 | 6. Coding style, as the code shows it | **not cited yet**; staged as expert-dxvk-link14-01 |
 | 7. Contributing | **not cited yet**; staged as VED17, VED18 |
-| 8. Licence and third-party code | D23.43 |
+| 8. Licence and third-party code | D4.48 |
 | Invariants | **not cited yet**; staged as VED19 |
 | Pitfalls | **not cited yet**; staged as VDD2 |
 | How to change it | **not cited yet**; staged as VED20 |
 | How to check | **not cited yet**; staged as VED21 |
 | In flux at the pin | **not cited yet**; staged as VED22 |
-| Terms | M38.1 |
-| Not covered | M38.1 |
+| Terms | **not cited yet**; staged as expert-dxvk-link14-02 |
+| Not covered | **not cited yet**; staged as expert-dxvk-link14-02 |
 
 ### 02-device-context-and-cs-thread.md
 
@@ -58,29 +59,29 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D38.1, D38.2 |
-| 2. Map | M38.1 |
-| 3. Start-up: instance, adapters, device | D38.3, D38.4, D38.5, D38.6, D38.7 |
+| 1. The model in one screen | D14.94, D14.95 |
+| 2. Map | **not cited yet**; staged as expert-dxvk-link14-02 |
+| 3. Start-up: instance, adapters, device | D14.96, D14.97, D14.98, D14.99, D14.100 |
 | 4. The CS command stream | (inside it) |
-| · Recording | D38.8 |
-| · Dispatch and execution | D38.9, D38.10, D38.11 |
-| 5. When work is submitted | D38.12, D38.13, D38.14, D38.15 |
+| · Recording | D14.101 |
+| · Dispatch and execution | D14.102, D14.103, D14.104 |
+| 5. When work is submitted | D14.105, D14.106, D14.107, D14.108 |
 | 6. DxvkContext: state, draws and render passes | (inside it) |
-| · 6.1 State and dirty flags | D38.16 |
-| · 6.2 How a draw is prepared | D38.17, D38.18 |
-| · 6.3 Render passes, clears, discards and resolves | D38.19, D38.20, D38.21, D38.22 |
-| · 6.4 Barriers | M38.1 |
-| · 6.5 Side command buffers ("init" and "SDMA") | D38.23, D38.24 |
-| · 6.6 Queries and events | D38.25 |
-| 7. Command lists, submission and completion | D38.26, D38.27, D38.28 |
-| 8. Threads, and what each may touch | D38.29, D38.30 |
-| Invariants | M38.1 |
-| Pitfalls | D38.31 |
-| How to change it | M38.1 |
-| How to check | D38.32 |
-| In flux at the pin | D38.33 |
-| Terms | M38.2 |
-| Not covered | M38.2 |
+| · 6.1 State and dirty flags | D14.109 |
+| · 6.2 How a draw is prepared | D14.110, D14.111 |
+| · 6.3 Render passes, clears, discards and resolves | D12.365, D14.112, D14.113, D14.114 |
+| · 6.4 Barriers | **not cited yet**; staged as VFD24 |
+| · 6.5 Side command buffers ("init" and "SDMA") | D14.115, D14.116 |
+| · 6.6 Queries and events | D14.117 |
+| 7. Command lists, submission and completion | D14.118, D14.119, D14.120 |
+| 8. Threads, and what each may touch | D14.121, D14.122 |
+| Invariants | **not cited yet**; staged as VFD8 |
+| Pitfalls | D14.123 |
+| How to change it | **not cited yet**; staged as expert-dxvk-link14-02 |
+| How to check | D14.124 |
+| In flux at the pin | D14.125 |
+| Terms | **not cited yet**; staged as expert-dxvk-link14-03 |
+| Not covered | **not cited yet**; staged as VFO1 |
 
 ### 03-memory-and-resources.md
 
@@ -90,32 +91,32 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | M38.2 |
-| 2. Map | M38.2 |
+| 1. The model in one screen | **not cited yet**; staged as expert-dxvk-link14-03 |
+| 2. Map | **not cited yet**; staged as expert-dxvk-link14-03 |
 | 3. The allocator | (inside it) |
-| · 3.1 Heaps, types and pools | D38.34 |
-| · 3.2 Choosing a memory type | D38.35, D38.36, D38.37 |
-| · 3.3 Chunks and suballocation | D38.38, D38.39 |
-| · 3.4 Small mappable allocations: the caches | D38.40 |
-| · 3.5 Freeing chunks | D38.41, D38.42 |
-| · 3.6 Timed tasks, defragmentation and eviction | D38.43, D38.44 |
-| 4. DxvkResourceAllocation: the storage | D38.45 |
-| 5. Buffers | D38.46 |
-| 6. Images | D38.47, D38.48 |
+| · 3.1 Heaps, types and pools | D14.126 |
+| · 3.2 Choosing a memory type | D12.366, D14.127, D14.128 |
+| · 3.3 Chunks and suballocation | D14.129, D14.130 |
+| · 3.4 Small mappable allocations: the caches | D14.131 |
+| · 3.5 Freeing chunks | D14.132, D14.133 |
+| · 3.6 Timed tasks, defragmentation and eviction | D14.134, D14.135 |
+| 4. DxvkResourceAllocation: the storage | D14.136 |
+| 5. Buffers | D14.137 |
+| 6. Images | D14.138, D14.139 |
 | 7. Lifetime: who keeps what alive | (inside it) |
-| · 7.1 One counter per resource | M38.2 |
-| · 7.2 What a command list holds | M38.2 |
-| · 7.3 CPU waits | D38.49 |
-| · 7.4 The recycler | M38.2 |
-| 8. Uploads: staging and the unbound buffer | D38.50, D38.51 |
-| 9. Samplers | D38.52, D38.53 |
+| · 7.1 One counter per resource | **not cited yet**; staged as expert-dxvk-link14-03 |
+| · 7.2 What a command list holds | **not cited yet**; staged as expert-dxvk-link14-03 |
+| · 7.3 CPU waits | D14.140 |
+| · 7.4 The recycler | **not cited yet**; staged as VFD16 |
+| 8. Uploads: staging and the unbound buffer | D14.141, D14.142 |
+| 9. Samplers | D14.143, D14.144 |
 | 10. Formats | **not cited yet**; staged as VHD1 |
 | 11. Descriptors, the resource side | **not cited yet**; staged as VHD2, VHD3, VHD4 |
 | · 11.1 Which binding model | **not cited yet**; staged as VHD2 |
 | · 11.2 Legacy pools | **not cited yet**; staged as VHD3 |
 | · 11.3 How a draw writes descriptors | **not cited yet**; staged as VHD4 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-04 |
-| Pitfalls | D12.178, D14.46, D30.84, D30.85, D30.86 |
+| Pitfalls | D12.178, D14.14, D14.46 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-04 |
 | How to check | **not cited yet**; staged as VHD5 |
 | In flux at the pin | **not cited yet**; staged as VGD3 |
@@ -199,7 +200,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The context: state, redundancy filtering, lazy binding, draw batching | **not cited yet**; staged as VJD12, VJD13 |
 | 5. Immediate and deferred contexts, command lists | **not cited yet**; staged as VJD14, VJD15 |
 | 6. State objects and their caches | **not cited yet**; staged as VJD16, VJD17, VJD18 |
-| 7. Resources and mapping | D22.12 |
+| 7. Resources and mapping | D14.61 |
 | 8. Flushes and multithread protection, from the front end's side | **not cited yet**; staged as VKD5, VKD6 |
 | 9. Queries, predication, stream output, tessellation, UAVs, tiled resources | **not cited yet**; staged as VKD7, VKD8 |
 | 10. Shaders, class linkage, video, 11-on-12, annotations | **not cited yet**; staged as VKD9 |
@@ -228,11 +229,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. The adapter: what a game sees, and what that switches on | **not cited yet**; staged as VKD18, VKD19 |
 | 4. The device: state, dirty flags, CS commands and draw batching | **not cited yet**; staged as VKD20 |
 | 5. Fixed function at the pin | **not cited yet**; staged as VKD21 |
-| 6. Programmable shaders, constants and samplers | D30.87, D30.88 |
+| 6. Programmable shaders, constants and samplers | **not cited yet**; staged as VCD4, VCD5 |
 | 7. Buffers and the draw paths | **not cited yet**; staged as VLD1 |
 | 8. Textures, surfaces and locking | **not cited yet**; staged as VLD2 |
 | 9. Formats, conversion and the special depth formats | **not cited yet**; staged as VLD3 |
-| 10. Software vertex processing and ProcessVertices | D30.89 |
+| 10. Software vertex processing and ProcessVertices | **not cited yet**; staged as VCD6 |
 | 11. State blocks, queries and presentation objects | **not cited yet**; staged as VLD4 |
 | 12. Direct3D 8 on top of D3D9 | **not cited yet**; staged as VLD5 |
 | 13. Options | **not cited yet**; staged as VLD6 |
@@ -259,7 +260,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Surface and swap chain: creation, re-creation, loss | **not cited yet**; staged as VLD14 |
 | 6. Present modes, image count and the sync interval | **not cited yet**; staged as VLD15, VLD16, VLD17 |
 | 7. Frame latency, the brake on the app thread | **not cited yet**; staged as VLD18, VLD19 |
-| 8. Frame-rate limits at the pin | D22.16 |
+| 8. Frame-rate limits at the pin | D14.62 |
 | 9. Present timing (VK_EXT_present_timing) and frame statistics | **not cited yet**; staged as VMD10, VMD11, VMD8, VMD9 |
 | 10. Latency: Reflex only | **not cited yet**; staged as VMD12 |
 | 11. Window-system back ends (src/wsi/) | **not cited yet**; staged as VMD13, VMD14 |
@@ -295,7 +296,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Elsewhere | **not cited yet**; staged as VBD5, VBD6 |
 | · Qualcomm and Turnip, in one list | **not cited yet**; staged as VBD7, VBD8 |
 | 7. Device filtering and selection | **not cited yet**; staged as VND2 |
-| 8. Tile-based GPUs: every place the core adapts | **not cited yet**; staged as VND3, VND4, VND5 |
+| 8. Tile-based GPUs: every place the core adapts | D14.64 |
 | 9. Feature levels | **not cited yet**; staged as VND6 |
 | 10. The owner's phone | **not cited yet**; staged as VND7 |
 | Invariants | **not cited yet**; staged as VBD9 |
@@ -304,7 +305,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to check | **not cited yet**; staged as expert-dxvk-link14-10 |
 | In flux at the pin | **not cited yet**; staged as VND10 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-10 |
-| Not covered | M30.6 |
+| Not covered | **not cited yet**; staged as expert-dxvk-link12 |
 
 ### 10-config-debugging-testing.md
 
@@ -319,7 +320,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Where options come from, and who wins | **not cited yet**; staged as VND12, VND13, VND14 |
 | 4. Syntax and value types | **not cited yet**; staged as VND15 |
 | 5. Built-in application profiles | **not cited yet**; staged as VND16, VND17 |
-| 6. Every environment variable DXVK reads | D22.17 |
+| 6. Every environment variable DXVK reads | D14.63 |
 | 7. The option reference | **not cited yet**; staged as VND21, VND22, VND23, VND24 |
 | 8. Logs | **not cited yet**; staged as VND25, VND26, VND27 |
 | 9. Debug modes and tools | **not cited yet**; staged as VND28, VND29 |
@@ -354,15 +355,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. After 3.2, up to the pin | **not cited yet**; staged as VOD15 |
 | 6. Open pull requests and issues [web] | **not cited yet**; staged as VOD16, VOD17, VOD18 |
 | 7. Who works on what | **not cited yet**; staged as VOD19, VOD20 |
-| 8. The shader compiler's own history | D22.49 |
-| 9. Watch list for the phone's path | D14.47, D14.48, D14.49, D30.90, D30.91, D30.92, D30.93 |
-| 10. Reading this folder for an older DXVK | D22.50 |
-| · Per area | D22.51, D22.52 |
-| · Two settings the owner's notes use, read against 2.4.1 | D22.53 |
-| · The gplasync fork [web] | D22.54 |
-| Invariants | M22.4 |
+| 8. The shader compiler's own history | D14.67 |
+| 9. Watch list for the phone's path | D14.47, D14.48, D14.49, D14.93 |
+| 10. Reading this folder for an older DXVK | D14.68 |
+| · Per area | D14.69, D14.70 |
+| · Two settings the owner's notes use, read against 2.4.1 | D14.71 |
+| · The gplasync fork [web] | D14.72 |
+| Invariants | **not cited yet**; staged as expert-dxvk-link14-12 |
 | Pitfalls | **not cited yet**; staged as expert-dxvk-link14-12 |
-| How to check | D22.55 |
+| How to check | D14.73 |
 | In flux at the pin | **not cited yet**; staged as expert-dxvk-link14-12 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-12 |
 | Not covered | **not cited yet**; staged as VPO1 |
@@ -375,15 +376,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D22.56 |
-| 2. Map of the recipes | M22.4 |
-| 3. Adding a configuration option | D22.57 |
+| 1. The model in one screen | D14.74 |
+| 2. Map of the recipes | **not cited yet**; staged as expert-dxvk-link14-12 |
+| 3. Adding a configuration option | D14.75 |
 | 4. Adding a per-game profile entry | **not cited yet**; staged as VPD10 |
 | 5. A game workaround in a front end | **not cited yet**; staged as expert-dxvk-link14-12 |
-| 6. A mapping or lifetime bug | D22.58 |
-| 7. Using an optional Vulkan feature | D22.59 |
-| 8. A driver workaround | D22.60 |
-| 9. A shader-compiler fix | D22.61, D22.62 |
+| 6. A mapping or lifetime bug | D14.76 |
+| 7. Using an optional Vulkan feature | D12.335 |
+| 8. A driver workaround | D14.77 |
+| 9. A shader-compiler fix | D14.78, D14.79 |
 | 10. A presenter fix | **not cited yet**; staged as VQD1 |
 | 11. A CS-thread or queue-thread change | **not cited yet**; staged as VQD2, VQD3 |
 | 12. What broke in 2025–2026: a taxonomy | **not cited yet**; staged as VQD4, VQD5, VQD6 |
@@ -396,7 +397,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to check | **not cited yet**; staged as VQD4 |
 | In flux at the pin | **not cited yet**; staged as expert-dxvk-link14-13 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-13 |
-| Not covered | M30.6 |
+| Not covered | **not cited yet**; staged as VCO2 |
 
 ### README.md
 
@@ -407,6 +408,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The files | **not cited yet**; staged as expert-dxvk-link14-13 |
-| By symptom on the phone | D14.50, D30.94, D30.95 |
+| By symptom on the phone | D14.50 |
 | Facts that hold across the folder | **not cited yet**; staged as expert-dxvk-link14-13 |
 | How these files were checked | **not cited yet**; staged as expert-dxvk-link14-13 |

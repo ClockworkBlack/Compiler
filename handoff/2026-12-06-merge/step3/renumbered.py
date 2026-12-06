@@ -29,7 +29,7 @@ for o in cls:
     if cid in twin_final:
         t = twin_final[cid]
         new = [to_chain(x) for x in t['to']]
-        why = t['why']
+        why = re.sub(r"\bMT[DLCO]\d+\b", lambda m: folded.get(m.group(0), m.group(0)), t['why'])   # the new lines' chain IDs
     elif o['class'] == 'map':
         new, why = [], "a map row of a retired link: its pointer to the reports stays on the retired page"
     elif cid in plan:

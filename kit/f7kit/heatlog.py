@@ -34,7 +34,7 @@ from .thermal import DEGREES_BETWEEN_ZERO_AND_ONE, status_name
 # 9 degrees under it. The runner's own overlay turns yellow at 0.85 and red at 1.0.
 START_OK_STATUS = 0          # thermal status "none"
 START_OK_HEADROOM = 0.70
-# The mark a test session starts from (chain C45.1, 5 Dec 2026): runs A and A2 passed the 0.70 mark (a skin of 35-36 C)
+# The mark a test session starts from (chain C5.29, 5 Dec 2026): runs A and A2 passed the 0.70 mark (a skin of 35-36 C)
 # and still reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; 0.55 is about
 # 31.5 C. `heat check` and `heat wait` use it by default; a runner log is still judged warm only past START_OK_HEADROOM.
 START_TEST_HEADROOM = 0.55

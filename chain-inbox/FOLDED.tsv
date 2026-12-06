@@ -1533,3 +1533,874 @@ MKD14	D10.134	2026-12-06	"src: heat-check.txt 8 and heat-wait.txt 9 ('No CPU clu
 MKD15	D5.197	2026-12-06	src: heat-check.txt 3 and heat-wait.txt 4 (the one [FIX] line each; no swap line in either); meminfo.txt 15-16 (SwapTotal 20971516 kB, SwapFree 18113264 kB: 2,858,252 kB in use); heat.py 44 (SWAP_BUSY_MIB = 4000); follow-up reader item 27
 MKD16	D20.79	2026-12-06	src: stats.py 172-176 (late_pct_95 over the whole judged run; late_events overall and per minute); bench.py 839-847 (one interval line; a Late events column); e3ece60 is the one commit that adds late_pct_95 (git log -S); follow-up reader item 28
 MKO7	O16.7	2026-12-06	src: kit/gamenative/README.md 24 (the first run, 3 Dec, names no APK), 30 and 32 ('Not yet run on the phone' for c0115b2 and 3686bc9); D8.22, B16.2, D16.38, D16.54 as written; follow-up reader item 20
+MWD1	D16.59	2026-12-06	moved from D21.3 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D16.54; D16.58
+MWD2	D10.135	2026-12-06	moved from D21.4 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D10.119; D10.118
+MWD3	D18.99	2026-12-06	moved from D21.5 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D18.85; its date corrected: the session's log is research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log (1 Dec, 23:30), as D18.85 dates it; its finer figures stand (review batch A: contests, on the date only)
+MWD4	D10.136	2026-12-06	moved from D21.8 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D10.4; D11.15
+MWD5	D4.44	2026-12-06	moved from D21.9 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+MWD6	D11.90	2026-12-06	moved from D21.10 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D11.12; a record of report 13's claim, already marked; its mark now names D11.12 too, as the adb read was tried and refused on 2 and 3 Dec (D45.11); its Perfetto and measured-energy part is still unread (L10.37, O20.19)
+MWD7	D5.198	2026-12-06	moved from D21.11 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.112
+MWD8	D7.54	2026-12-06	moved from D21.13 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D20.79; D7.50; D7.51; moved as it stands, already marked partly replaced by D20.79; the rest is held by D7.50 and D7.51, but a map to those lines would make D20.79, which names it, cite itself
+MWD9	D5.199	2026-12-06	moved from D22.1 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.62; D5.61; read again by the lead at D5.62 and D5.161; its marker of a staged line still in the inbox dropped (it waits for step 5)
+MWD10	D6.40	2026-12-06	moved from D22.4 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.63; D6.23; D5.92; read again by the lead at D5.63; research/STATE.fixes.md repeated the 75–81 % and is corrected in the same commit
+XLD2	D13.266	2026-12-06	moved from D22.8 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D13.71; D13.75; D13.60; its markers of staged lines still in the inbox dropped (they wait for step 5)
+YED1	D14.60	2026-12-06	moved from D22.10 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds S14.8
+VKD3	D14.61	2026-12-06	moved from D22.12 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.41
+MWD11	D13.267	2026-12-06	moved from D22.13 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D13.18; D13.174
+MWD12	D14.62	2026-12-06	moved from D22.16 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.26; L7.21; its markers of staged lines still in the inbox dropped (they wait for step 5)
+MWD13	D14.63	2026-12-06	moved from D22.17 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.13; D14.31; its markers of staged lines still in the inbox dropped (they wait for step 5)
+MWD14	D19.67	2026-12-06	moved from D22.18 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D19.12; D19.21; D19.10; its markers of staged lines still in the inbox dropped (they wait for step 5)
+MWD15	D14.64	2026-12-06	moved from D22.24 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D14.6; its marker '(XQD1, folded 5 Dec)' dropped: XQD1 was not folded and waits in the inbox (step 5); read again by the lead at expert/dxvk/09, section 8, and upstream-dxvk/01 (3.1, 27 Aug 2026): every render pass in a secondary command buffer on tilers came with d92226b6 in 3.1, as D14.6 says, not on any 3.x (the staged line was corrected the same way on 5 Dec); C14.2 agrees and is not marked
+YDD1	D15.55	2026-12-06	moved from D22.25 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L15.12; D15.38; D1.12
+YDD2	D8.53	2026-12-06	moved from D22.26 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D15.31; D1.4
+YND1	D17.51	2026-12-06	moved from D22.28 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D17.2; S17.13; D16.3
+XBD1	D12.330	2026-12-06	moved from D22.29 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D12.112; D12.116; D12.126
+YGD1	D17.52	2026-12-06	moved from D22.30 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new; the trial is report gamenative/05's plan, section 5; GameNative suggests none (corrected 5 Dec in STALE-FIXED)
+MWD16	D13.268	2026-12-06	moved from D22.31 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D13.10; D13.56
+MWD17	D10.137	2026-12-06	moved from D22.22 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D10.60; D16.33; its markers of staged lines still in the inbox dropped (they wait for step 5)
+XLD9	D13.269	2026-12-06	moved from D22.23 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D13.42
+YOD1	D18.100	2026-12-06	moved from D22.32 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D3.11
+YOD2	D18.101	2026-12-06	moved from D22.33 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D7.23; D18.15; D18.97
+YTD1	D4.45	2026-12-06	moved from D22.34 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+ZMD1	D14.65	2026-12-06	moved from D22.35 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.21
+ZMD2	D13.270	2026-12-06	moved from D22.36 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D13.16; D15.26; D13.15
+ZPD1	D14.66	2026-12-06	moved from D22.37 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.9; D14.11
+ZPD2	D15.56	2026-12-06	moved from D22.38 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D11.24; D12.109
+XCD1	D5.200	2026-12-06	moved from D22.39 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.114
+XCD2	D5.201	2026-12-06	moved from D22.40 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XKD1	D10.138	2026-12-06	moved from D22.41 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XKD2	D10.139	2026-12-06	moved from D22.42 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new; a press report is [report], on [8E] phones (corrected 5 Dec in STALE-FIXED)
+XND1	D11.91	2026-12-06	moved from D22.43 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D10.120; D11.82; its clause 'the Fold 7's own tree is unread' dropped: since 5 Dec the SM-F966U tree is read from a mirror (D10.120, D11.82); only the U1 build is unread (O10.18)
+XSD1	D12.331	2026-12-06	moved from D22.44 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D12.52; D12.39; S12.6; D12.28
+XSD2	D12.332	2026-12-06	moved from D22.45 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+YJD1	D17.53	2026-12-06	moved from D22.46 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+YJD2	D12.333	2026-12-06	moved from D22.47 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D12.47; D12.48; L12.51; read again by the lead at gamenative/07, section 4, and gamenative/03 (both corrected 5 Dec): the two 24 Nov tags are Qualcomm driver packages, not Turnips, so its last sentence (newer community packages turn concurrent binning off too) is dropped: Turnips built after 14 May 2026 bin concurrently only by opt-in, from upstream's default (L12.51); the row now reads as its staged line, corrected 5 Dec
+YJD3	D12.334	2026-12-06	moved from D22.48 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D12.24; D12.311
+VPD1	D14.67	2026-12-06	moved from D22.49 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.20
+VPD2	D14.68	2026-12-06	moved from D22.50 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.22; D14.21
+VPD3	D14.69	2026-12-06	moved from D22.51 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds S14.6; D14.33
+VPD4	D14.70	2026-12-06	moved from D22.52 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.26; S14.5; S14.9; D17.8
+VPD5	D14.71	2026-12-06	moved from D22.53 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.14
+VPD6	D14.72	2026-12-06	moved from D22.54 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D17.19
+VPD7	D14.73	2026-12-06	moved from D22.55 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.32; D14.15
+VPD8	D14.74	2026-12-06	moved from D22.56 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.34
+VPD9	D14.75	2026-12-06	moved from D22.57 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.19
+VPD11	D14.76	2026-12-06	moved from D22.58 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+VPD12	D12.335	2026-12-06	moved from D22.59 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+VPD13	D14.77	2026-12-06	moved from D22.60 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D14.59; its 'not found in the commits or code' corrected: D14.59 quotes 2.6's comment that it 'will fail device creation if we enable EXT_multi_draw'
+VPD14	D14.78	2026-12-06	moved from D22.61 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+VPD15	D14.79	2026-12-06	moved from D22.62 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XUD1	D5.202	2026-12-06	moved from D22.63 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds C5.2; D5.81
+XUD2	D5.203	2026-12-06	moved from D22.64 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XUD3	D5.204	2026-12-06	moved from D22.65 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XUD4	D5.205	2026-12-06	moved from D22.66 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D17.45; D5.37
+XUD5	D5.206	2026-12-06	moved from D22.67 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.16; D5.48; D5.187
+XUD6	D5.207	2026-12-06	moved from D22.68 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D11.40; a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)
+XUD7	D5.208	2026-12-06	moved from D22.69 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.33; D7.4; a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)
+XUD8	D5.209	2026-12-06	moved from D22.70 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.113; a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)
+XUD10	D7.55	2026-12-06	moved from D22.71 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D7.25; D5.51; a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)
+XUD12	D5.210	2026-12-06	moved from D22.72 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D7.21; read again by the lead at FPS 02, section 1.7 (the figures and the arithmetic hold), D7.21 and L5.36: ZOL's about 4 W at 59.9 fps is a third Fold 7 point at a set frame rate, so 'the only' is dropped, and D5.9's 3–4 W is partly replaced by run A's about 6 W at status 3; the Fold 7 was a reviewer's, so [F7-other]
+XUD13	D5.211	2026-12-06	moved from D22.73 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.134; D5.135; D10.54
+XUD14	D5.212	2026-12-06	moved from D22.74 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D20.40; L20.40
+XUD15	D7.56	2026-12-06	moved from D22.75 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L7.2; D5.8; D7.2
+XWD1	D7.57	2026-12-06	moved from D23.1 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.14
+XWD2	D6.41	2026-12-06	moved from D23.2 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D6.23
+XWD3	D7.58	2026-12-06	moved from D23.3 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XWD4	D7.59	2026-12-06	moved from D23.4 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XWD5	D7.60	2026-12-06	moved from D23.5 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.2
+XWD6	D7.61	2026-12-06	moved from D23.6 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XXD1	D3.27	2026-12-06	moved from D23.7 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D3.13
+XXD2	D7.62	2026-12-06	moved from D23.8 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.11
+XXD3	D7.63	2026-12-06	moved from D23.9 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.11
+XXD5	D7.64	2026-12-06	moved from D23.11 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D17.26
+MWD18	D5.213	2026-12-06	moved from D23.12 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: contests D5.101; the lead read run E's log line 1244 (MemAvailable 922 MiB) and marks the line partly replaced
+XHD2	D5.214	2026-12-06	moved from D23.14 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XHD3	D10.140	2026-12-06	moved from D23.15 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XYD1	D8.54	2026-12-06	moved from D23.16 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XYD3	D8.55	2026-12-06	moved from D23.17 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D1.10
+XYD4	D8.56	2026-12-06	moved from D23.18 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L15.19
+XYD5	D8.57	2026-12-06	moved from D23.19 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XYD6	D8.58	2026-12-06	moved from D23.20 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XYD7	D17.54	2026-12-06	moved from D23.21 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XYD8	D16.60	2026-12-06	moved from D23.22 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.10
+XYD9	D8.59	2026-12-06	moved from D23.23 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.13
+YXD1	D14.80	2026-12-06	moved from D23.24 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D14.11
+YXD2	D14.81	2026-12-06	moved from D23.25 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D14.11
+YXD3	D14.82	2026-12-06	moved from D23.26 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YXD4	D14.83	2026-12-06	moved from D23.27 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D14.18
+YXD5	D14.84	2026-12-06	moved from D23.28 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YXD6	D14.85	2026-12-06	moved from D23.29 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YXD8	D14.86	2026-12-06	moved from D23.30 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D14.19
+YXD9	D14.87	2026-12-06	moved from D23.31 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D14.11
+QHD1	D19.68	2026-12-06	moved from D23.32 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D19.65
+QHD3	D19.69	2026-12-06	moved from D23.33 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QHD5	D19.70	2026-12-06	moved from D23.34 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QHD6	D19.71	2026-12-06	moved from D23.35 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QHD7	D19.72	2026-12-06	moved from D23.36 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QGD1	D19.73	2026-12-06	moved from D23.37 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QGD3	D19.74	2026-12-06	moved from D23.38 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QGD4	D19.75	2026-12-06	moved from D23.39 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D19.18
+QGD7	D19.76	2026-12-06	moved from D23.40 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QID1	D4.46	2026-12-06	moved from D23.41 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D4.23
+QID3	D4.47	2026-12-06	moved from D23.42 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+VAD1	D4.48	2026-12-06	moved from D23.43 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+VRD1	D13.271	2026-12-06	moved from D23.44 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D13.164
+VRD2	D13.272	2026-12-06	moved from D23.45 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D13.160
+WHD1	D12.336	2026-12-06	moved from D23.46 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+WHD2	D12.337	2026-12-06	moved from D23.47 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+WHD3	D12.338	2026-12-06	moved from D23.48 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D12.83
+WHD5	D12.339	2026-12-06	moved from D23.49 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+WHD7	D12.340	2026-12-06	moved from D23.50 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YHD1	D8.60	2026-12-06	moved from D23.51 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds S8.1
+YHD2	D16.61	2026-12-06	moved from D23.52 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YHD3	D16.62	2026-12-06	moved from D23.53 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QCD1	D4.49	2026-12-06	moved from D23.54 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QCD3	D4.50	2026-12-06	moved from D23.55 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QCD5	D4.51	2026-12-06	moved from D23.56 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QCD7	D4.52	2026-12-06	moved from D23.57 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+MWD19	D5.215	2026-12-06	moved from D24.3 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.63; its note on the staged line QAD9 written without the ID, which is held as this line
+QAD10	D5.216	2026-12-06	moved from D24.4 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.81, D5.64
+QAD11	D18.102	2026-12-06	moved from D24.5 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D18.52, D18.53
+QAD12	D5.217	2026-12-06	moved from D24.6 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests D5.65; the lead read chain-inbox/2026-12-04-fold7-runs/charging-events.tsv (3,928,437-4,002,812 uA only from 51 %) and marks the line partly replaced
+QAD15	D5.218	2026-12-06	moved from D24.8 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests D5.69, D5.88; the lead read readings.tsv RR6 (03:01) and charging-events.tsv (unplugged 02:43:47 at 53 %) and marks the line partly replaced; its mid-text marker of the staged line QAD16 dropped (QAD16, which also holds the room's 21.1 °C, stays staged)
+QAD17	D5.219	2026-12-06	moved from D24.9 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests D5.71; the lead read timeline.tsv's run-a rows (0.70 first at 01:41:18) and marks the line partly replaced
+QAD18	D5.220	2026-12-06	moved from D24.10 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.72, D5.73, D5.180
+QAD24	D5.221	2026-12-06	moved from D24.13 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.82, D5.83, D5.101, D5.102, D5.196
+QAD25	D5.222	2026-12-06	moved from D24.14 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.84
+QAD28	D5.223	2026-12-06	moved from D24.17 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.88
+QAD35	D5.224	2026-12-06	moved from D24.23 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D20.40
+XGD1	D5.225	2026-12-06	moved from D24.28 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.5, L5.54
+XGD2	D5.226	2026-12-06	moved from D24.29 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.112, L5.54
+XGD16	D18.103	2026-12-06	moved from D24.30 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D18.70
+XGD4	D7.65	2026-12-06	moved from D24.31 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XGD5	D20.80	2026-12-06	moved from D24.32 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D20.43
+XGD6	D7.66	2026-12-06	moved from D24.33 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XGD8	D5.227	2026-12-06	moved from D24.34 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.9
+XGD9	D5.228	2026-12-06	moved from D24.35 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds L7.2, D5.10
+XGD10	D5.229	2026-12-06	moved from D24.36 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.18, D20.2
+XGD12	D5.230	2026-12-06	moved from D24.38 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.136
+XGD14	D5.231	2026-12-06	moved from D24.40 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XGD15	D5.232	2026-12-06	moved from D24.41 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XGD17	D10.141	2026-12-06	moved from D24.42 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D10.101, D10.95, D20.65
+XVD1	D7.67	2026-12-06	moved from D24.43 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D11.89
+XVD2	D5.233	2026-12-06	moved from D24.44 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XVD3	D5.234	2026-12-06	moved from D24.45 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D7.4, D5.54, D7.12
+XVD4	D5.235	2026-12-06	moved from D24.46 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XVD5	D5.236	2026-12-06	moved from D24.47 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XVD6	D5.237	2026-12-06	moved from D24.48 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XVD7	D5.238	2026-12-06	moved from D24.49 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.53, D7.40, D7.41
+XVD8	D5.239	2026-12-06	moved from D24.50 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D6.12, D5.21
+XVD9	D5.240	2026-12-06	moved from D24.51 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D7.4, D5.33
+XVD10	D7.68	2026-12-06	moved from D24.52 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D20.74, D20.42, L20.8
+XVD11	D7.69	2026-12-06	moved from D24.53 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D20.78, D20.42, D20.74
+XVD12	D5.241	2026-12-06	moved from D24.54 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds L5.21, D5.196, D18.32
+XVD13	D7.70	2026-12-06	moved from D24.55 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XVD14	D7.71	2026-12-06	moved from D24.56 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XVD15	D5.242	2026-12-06	moved from D24.57 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D5.110
+QJD1	D19.77	2026-12-06	moved from D24.58 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QJD2	D19.78	2026-12-06	moved from D24.59 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new; refined by D42.31's line (review batch G): the 'relaxing timings' line is DEBUG level, so a release APK never prints it
+QJD4	D19.79	2026-12-06	moved from D24.60 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QJD5	D19.80	2026-12-06	moved from D24.61 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QJD6	D19.81	2026-12-06	moved from D24.62 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+WYD2	D5.243	2026-12-06	moved from D24.64 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D18.42, D5.72, D5.74
+WYD4	D10.142	2026-12-06	moved from D24.65 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new; its count corrected: banana/withdrawn/ holds a 36th Date: line, also +0000 (recounted by the lead on 6 Dec)
+XMD1	D11.92	2026-12-06	moved from D24.66 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D11.40
+XMD2	D11.93	2026-12-06	moved from D24.67 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D10.128
+XMD3	D10.143	2026-12-06	moved from D24.68 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D10.34, D10.68
+ZGD1	D11.94	2026-12-06	moved from D24.69 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XZD1	D10.144	2026-12-06	moved from D25.1 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD2	D20.81	2026-12-06	moved from D25.2 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D20.69
+XZD3	D20.82	2026-12-06	moved from D25.3 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD4	D5.244	2026-12-06	moved from D25.4 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD5	D5.245	2026-12-06	moved from D25.5 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD6	D5.246	2026-12-06	moved from D25.6 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D5.35
+XZD7	D5.247	2026-12-06	moved from D25.7 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D5.53
+XZD8	D17.55	2026-12-06	moved from D25.8 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds S17.33
+MWD20	D7.72	2026-12-06	moved from D25.9 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds L7.8
+XZD10	D18.104	2026-12-06	moved from D25.10 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD11	D7.73	2026-12-06	moved from D25.11 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD12	D7.74	2026-12-06	moved from D25.12 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD13	D18.105	2026-12-06	moved from D25.13 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD14	D18.106	2026-12-06	moved from D25.14 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD15	D10.145	2026-12-06	moved from D25.15 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD27	D18.107	2026-12-06	moved from D25.16 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: contests D3.11; review batch D found the row right against D3.11; the lead read FPS 06's table ('That figure is memory in use on the whole phone ... peaked at 7.8-8.2 GB PSS')
+XZD16	D17.56	2026-12-06	moved from D25.17 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds S17.32
+XZD18	D10.146	2026-12-06	moved from D25.18 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD19	D18.108	2026-12-06	moved from D25.19 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.23
+XZD21	D10.147	2026-12-06	moved from D25.20 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D11.14; label [F7] corrected to [F7-other]: another owner's phone
+XZD22	D10.148	2026-12-06	moved from D25.21 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZD23	D10.149	2026-12-06	moved from D25.22 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D16.30
+XZD24	D16.63	2026-12-06	moved from D25.23 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D16.29
+XZD17	D17.57	2026-12-06	moved from D25.24 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D10.131
+XZD25	D10.150	2026-12-06	moved from D25.25 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.29
+XZD26	D11.95	2026-12-06	moved from D25.26 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFD1	D10.151	2026-12-06	moved from D25.27 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFD2	D10.152	2026-12-06	moved from D25.28 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFD3	D10.153	2026-12-06	moved from D25.29 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFD4	D10.154	2026-12-06	moved from D25.30 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D10.4
+XFD5	D10.155	2026-12-06	moved from D25.31 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFD6	D16.64	2026-12-06	moved from D25.32 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: contests D16.33; the lead read research/fps/notes/verification/gtav-gamenative-state.verify.md item 6 (no native library is named) and marks the line partly replaced
+XFD8	D10.156	2026-12-06	moved from D25.34 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFD9	D10.157	2026-12-06	moved from D25.35 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+YPD1	D18.109	2026-12-06	moved from D25.36 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.23
+YPD2	D10.158	2026-12-06	moved from D25.37 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+YPD3	D18.110	2026-12-06	moved from D25.38 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D18.97
+YPD4	D18.111	2026-12-06	moved from D25.39 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.23; the two sources differ on which frame rate came with the arena (FPS 06 line 129, the map study's 01 line 85), so the row no longer pairs them
+YPD6	D18.112	2026-12-06	moved from D25.40 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D18.85
+YPD8	D10.159	2026-12-06	moved from D25.41 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.23
+YPD9	D10.160	2026-12-06	moved from D25.42 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D10.89
+YPD10	D10.161	2026-12-06	moved from D25.43 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: contests D10.90; the lead read D10.90 (f7 doctor's adb read failed on 2 Dec) and marks the line partly replaced
+YPD11	D10.162	2026-12-06	moved from D25.44 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D10.119
+YPD12	D10.163	2026-12-06	moved from D25.45 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.23
+YPD13	D18.113	2026-12-06	moved from D25.46 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+YPD14	D10.164	2026-12-06	moved from D25.47 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D20.75
+YPD15	D18.114	2026-12-06	moved from D25.48 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D7.23
+QMD1	D19.82	2026-12-06	moved from D25.49 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+QMD2	D19.83	2026-12-06	moved from D25.50 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+QMD7	D19.84	2026-12-06	moved from D25.53 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+QMD8	D19.85	2026-12-06	moved from D25.54 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+QMD9	D19.86	2026-12-06	moved from D25.55 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+QMD10	D19.87	2026-12-06	moved from D25.56 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+ZHD1	D12.341	2026-12-06	moved from D25.57 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D12.78
+ZHD2	D12.342	2026-12-06	moved from D25.58 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: contests D12.107; the lead read handoff/2026-12-05-fold/generators/gen-p2-17.py line 40 ('846390f259 committed 2026-01-27, in 26.1') and marks the line partly replaced
+ZHD5	D12.343	2026-12-06	moved from D25.59 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D11.28
+ZHD3	D12.344	2026-12-06	moved from D25.60 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D12.107
+ZHD6	D14.88	2026-12-06	moved from D25.61 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D14.28
+MWD21	D14.89	2026-12-06	moved from D25.62 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D14.32
+ZHD7	D14.90	2026-12-06	moved from D25.63 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds S14.9
+ZHD11	D15.57	2026-12-06	moved from D25.64 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+ZHD8	D12.345	2026-12-06	moved from D25.65 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D12.121
+ZHD9	D16.65	2026-12-06	moved from D25.66 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D17.10
+ZHD10	D10.165	2026-12-06	moved from D25.67 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+ZOD2	D15.58	2026-12-06	moved from D25.68 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D14.20
+ZOD1	D15.59	2026-12-06	moved from D25.69 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D12.54
+XRD4	D17.58	2026-12-06	moved from D25.70 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D17.13
+XRD3	D15.60	2026-12-06	moved from D25.71 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D17.13
+XRD1	D15.61	2026-12-06	moved from D25.72 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D15.1
+XRD2	D17.59	2026-12-06	moved from D25.73 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+VSD1	D13.273	2026-12-06	moved from D25.74 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D13.89
+VSD2	D13.274	2026-12-06	moved from D25.75 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D13.157
+YMD1	D16.66	2026-12-06	moved from D25.76 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D17.28
+YMD2	D16.67	2026-12-06	moved from D25.77 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D17.28
+YMD3	D16.68	2026-12-06	moved from D25.78 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+YMD4	D16.69	2026-12-06	moved from D25.79 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds S17.27
+YMD5	D16.70	2026-12-06	moved from D25.80 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+YMD6	D16.71	2026-12-06	moved from D25.81 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+YMD8	D16.72	2026-12-06	moved from D25.83 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D16.28; label [F7] corrected to [F7-other]: crowd data, not the owner's phone
+QND1	D19.88	2026-12-06	moved from D26.1 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D19.65, D19.53, D19.55
+QND2	D19.89	2026-12-06	moved from D26.2 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND3	D19.90	2026-12-06	moved from D26.3 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D19.66
+QND4	D19.91	2026-12-06	moved from D26.4 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND5	D19.92	2026-12-06	moved from D26.5 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND7	D19.93	2026-12-06	moved from D26.6 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND9	D19.94	2026-12-06	moved from D26.7 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND10	D19.95	2026-12-06	moved from D26.8 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND11	D19.96	2026-12-06	moved from D26.9 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND12	D19.97	2026-12-06	moved from D26.10 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND13	D19.98	2026-12-06	moved from D26.11 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND14	D19.99	2026-12-06	moved from D26.12 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND15	D19.100	2026-12-06	moved from D26.13 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND16	D19.101	2026-12-06	moved from D26.14 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND17	D19.102	2026-12-06	moved from D26.15 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND18	D19.103	2026-12-06	moved from D26.16 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND19	D19.104	2026-12-06	moved from D26.17 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND20	D19.105	2026-12-06	moved from D26.18 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND21	D19.106	2026-12-06	moved from D26.19 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D10.58
+QND24	D19.107	2026-12-06	moved from D26.21 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND26	D19.108	2026-12-06	moved from D26.22 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND27	D19.109	2026-12-06	moved from D26.23 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND28	D19.110	2026-12-06	moved from D26.24 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D19.9, S19.4
+QND29	D19.111	2026-12-06	moved from D26.25 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND30	D19.112	2026-12-06	moved from D26.26 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND31	D19.113	2026-12-06	moved from D26.27 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND32	D19.114	2026-12-06	moved from D26.28 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND33	D19.115	2026-12-06	moved from D26.29 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND34	D19.116	2026-12-06	moved from D26.30 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds S19.8, D19.53, D19.9
+QND35	D19.117	2026-12-06	moved from D26.31 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND36	D19.118	2026-12-06	moved from D26.32 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND37	D19.119	2026-12-06	moved from D26.33 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND38	D19.120	2026-12-06	moved from D26.34 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND39	D19.121	2026-12-06	moved from D26.35 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND40	D19.122	2026-12-06	moved from D26.37 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QND42	D19.123	2026-12-06	moved from D26.38 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D19.66, D19.55, D19.64
+QPD1	D19.124	2026-12-06	moved from D26.39 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D19.65, D19.53, D19.55
+QPD3	D19.125	2026-12-06	moved from D26.41 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPD6	D19.126	2026-12-06	moved from D26.42 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D19.65
+QPD10	D19.127	2026-12-06	moved from D26.43 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPD11	D19.128	2026-12-06	moved from D26.44 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPD14	D19.129	2026-12-06	moved from D26.45 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPD15	D19.130	2026-12-06	moved from D26.46 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPD17	D19.131	2026-12-06	moved from D26.47 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPD19	D19.132	2026-12-06	moved from D26.48 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED1	D18.115	2026-12-06	moved from D26.49 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D18.7, D18.35
+XED2	D18.116	2026-12-06	moved from D26.50 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D18.37, D4.23, D18.38
+XED3	D18.117	2026-12-06	moved from D26.51 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED5	D18.118	2026-12-06	moved from D26.52 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED6	D18.119	2026-12-06	moved from D26.53 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED8	D18.120	2026-12-06	moved from D26.54 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED9	D18.121	2026-12-06	moved from D26.55 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED10	D18.122	2026-12-06	moved from D26.56 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XED11	D18.123	2026-12-06	moved from D26.57 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+YFD1	D3.28	2026-12-06	moved from D27.1 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD2	D6.42	2026-12-06	moved from D27.2 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD3	D18.124	2026-12-06	moved from D27.3 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD5	D6.43	2026-12-06	moved from D27.4 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D5.12
+YFD6	D18.125	2026-12-06	moved from D27.5 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.11
+YFD8	D18.126	2026-12-06	moved from D27.7 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD9	D5.248	2026-12-06	moved from D27.8 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D5.43
+YFD10	D18.127	2026-12-06	moved from D27.9 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L7.8
+YFD11	D7.75	2026-12-06	moved from D27.10 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.51
+YFD13	D8.61	2026-12-06	moved from D27.12 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD14	D7.76	2026-12-06	moved from D27.13 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.33
+YFD15	D18.128	2026-12-06	moved from D27.14 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D5.13
+YFD16	D5.249	2026-12-06	moved from D27.15 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD17	D18.129	2026-12-06	moved from D27.16 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD18	D3.29	2026-12-06	moved from D27.17 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YFD19	D18.130	2026-12-06	moved from D27.18 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D18.73; its second clause is dropped: D18.73 answers it for the Fold 7's inner screen (the runner voted 20 fps and the panel went to 60 Hz)
+YFD20	D18.131	2026-12-06	moved from D27.19 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D3.7
+YFD21	D11.96	2026-12-06	moved from D27.20 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D18.17
+YFD22	D12.346	2026-12-06	moved from D27.21 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D18.79
+YAD1	D3.30	2026-12-06	moved from D28.1 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD2	D3.31	2026-12-06	moved from D28.2 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD3	D18.132	2026-12-06	moved from D28.3 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new; the two sources differ on which frame rate came with the arena (FPS 06 line 129, the map study's 01 line 85), so the row no longer pairs them
+YAD4	D18.133	2026-12-06	moved from D28.4 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D7.23
+YAD5	D18.134	2026-12-06	moved from D28.5 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D7.23
+MWD22	D18.135	2026-12-06	moved from D28.6 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D7.23
+YAD6	D18.136	2026-12-06	moved from D28.7 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.87
+YAD7	D10.166	2026-12-06	moved from D28.8 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: contests D7.23; the lead read research/memory-maps/02-the-fold-7-limit.md, section 4 (its table: lines at the crash, 66,071, 66,084 and 66,085 among them) and FPS 06, section 3.4 (counts of lines, not maps; the fit [inferred]): the row is right and D7.23 and D3.11 are not; [inferred] added to its label for the fit, as both sources label it
+YAD9	D7.77	2026-12-06	moved from D28.9 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD10	D18.137	2026-12-06	moved from D28.10 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.25
+YAD11	D18.138	2026-12-06	moved from D28.11 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD12	D7.78	2026-12-06	moved from D28.12 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD13	D7.79	2026-12-06	moved from D28.13 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD14	D18.139	2026-12-06	moved from D28.14 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D7.10
+YAD15	D18.140	2026-12-06	moved from D28.15 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.25
+YAD16	D7.80	2026-12-06	moved from D28.16 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD17	D3.32	2026-12-06	moved from D28.17 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D3.13
+YAD18	D7.81	2026-12-06	moved from D28.18 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D7.33
+YAD19	D18.141	2026-12-06	moved from D28.19 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD20	D18.142	2026-12-06	moved from D28.20 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.21
+YAD21	D18.143	2026-12-06	moved from D28.21 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD22	D3.33	2026-12-06	moved from D28.22 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D2.16
+YAD23	D16.73	2026-12-06	moved from D28.23 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds S16.8
+YAD24	D17.60	2026-12-06	moved from D28.24 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D17.1
+YAD25	D17.61	2026-12-06	moved from D28.25 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D1.14
+YAD26	D16.74	2026-12-06	moved from D28.26 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD27	D10.167	2026-12-06	moved from D28.27 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD28	D7.82	2026-12-06	moved from D28.28 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD29	D7.83	2026-12-06	moved from D28.29 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD30	D17.62	2026-12-06	moved from D28.30 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD31	D7.84	2026-12-06	moved from D28.31 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D7.10
+YAD32	D10.168	2026-12-06	moved from D28.32 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+YAD33	D3.34	2026-12-06	moved from D28.33 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D3.19
+YAD34	D12.347	2026-12-06	moved from D28.34 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.24
+QKD1	D19.133	2026-12-06	moved from D28.36 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD2	D19.134	2026-12-06	moved from D28.37 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD3	D19.135	2026-12-06	moved from D28.38 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new; its citation corrected: the stock driver's missing memory budget is D11.19 (log line 368), not D11.13
+QKD4	D19.136	2026-12-06	moved from D28.39 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD8	D19.137	2026-12-06	moved from D28.41 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D19.2
+QKD11	D19.138	2026-12-06	moved from D28.42 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D19.3
+QKD10	D19.139	2026-12-06	moved from D28.43 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD14	D19.140	2026-12-06	moved from D28.44 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD15	D19.141	2026-12-06	moved from D28.45 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D19.16
+QKD17	D19.142	2026-12-06	moved from D28.46 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD18	D19.143	2026-12-06	moved from D28.47 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D19.16
+QKD19	D19.144	2026-12-06	moved from D28.48 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D19.60
+QKD21	D19.145	2026-12-06	moved from D28.49 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD23	D19.146	2026-12-06	moved from D28.50 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD24	D19.147	2026-12-06	moved from D28.51 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKD25	D19.148	2026-12-06	moved from D28.52 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+WZD2	D12.348	2026-12-06	moved from D28.54 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.168
+WZD3	D12.349	2026-12-06	moved from D28.55 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.142; its dated tail corrected: the revision was read on 5 Dec (gpu_model Adreno830v2)
+ZID1	D12.350	2026-12-06	moved from D28.56 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.108
+ZID2	D12.351	2026-12-06	moved from D28.57 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.78
+ZID3	D12.352	2026-12-06	moved from D28.58 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.109
+ZID4	D11.97	2026-12-06	moved from D28.59 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+ZID5	D12.353	2026-12-06	moved from D28.60 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.54
+ZID7	D12.354	2026-12-06	moved from D28.61 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+ZID8	D11.98	2026-12-06	moved from D28.62 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+ZID10	D12.355	2026-12-06	moved from D28.63 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+ZID12	D11.99	2026-12-06	moved from D28.64 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.26
+ZJD2	D14.91	2026-12-06	moved from D28.65 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new; its citation corrected: D11.28 does not name the EXT version; research/adreno-830/notes/stock-driver.md line 438 does ('yes*', inferred for .39)
+ZJD3	D11.100	2026-12-06	moved from D28.66 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D14.28
+ZJD5	D14.92	2026-12-06	moved from D28.67 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+ZJD6	D12.356	2026-12-06	moved from D28.68 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+XJD2	D11.101	2026-12-06	moved from D28.70 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.85
+XJD4	D11.102	2026-12-06	moved from D28.72 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D10.33
+XJD5	D11.103	2026-12-06	moved from D28.73 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.70
+XJD9	D11.104	2026-12-06	moved from D28.74 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.86
+XJD6	D10.169	2026-12-06	moved from D28.75 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.66
+XJD8	D10.170	2026-12-06	moved from D28.77 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.73
+XJD10	D10.171	2026-12-06	moved from D28.78 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D10.68
+YUD1	D18.144	2026-12-06	moved from D28.79 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.18; 'are in D16.13' was only partly true (review batch E)
+YUD2	D12.357	2026-12-06	moved from D28.80 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.30
+YUD4	D12.358	2026-12-06	moved from D28.82 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D12.109
+XDD1	D18.145	2026-12-06	moved from D28.83 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+XDD2	D18.146	2026-12-06	moved from D28.84 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.44
+XDD3	D18.147	2026-12-06	moved from D28.85 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D3.22
+MWD23	D12.359	2026-12-06	moved from D30.41 (link 30) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.273
+WVD8	D12.360	2026-12-06	moved from D30.79 (link 30) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VCD10	D14.93	2026-12-06	moved from D30.93 (link 30) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new; VCD10's hold reason misread the source: expert/dxvk/11 line 232 (read again by the lead) names the driver (Qualcomm 842.xx), the device (Adreno 840), the fault (The Witcher 3 and GTA V freeze) and the work-around (tiler mode off)
+XAD1	D1.30	2026-12-06	moved from D34.1 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D1.10
+XAD2	D1.31	2026-12-06	moved from D34.2 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D1.9
+XAD3	D5.250	2026-12-06	moved from D34.3 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L5.11
+XAD4	D6.44	2026-12-06	moved from D34.4 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D6.23
+MWD24	D12.361	2026-12-06	moved from D34.5 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.170
+XAD5	D12.362	2026-12-06	moved from D34.6 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.168; the closing clause 'the 831 ID is in no chain line' is dropped: D12.168 names 0x44050100 as the 831
+XAD6	D13.275	2026-12-06	moved from D34.7 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.42
+XAD7	D16.75	2026-12-06	moved from D34.8 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+XAD8	D17.63	2026-12-06	moved from D34.9 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds S8.1
+XAD9	D17.64	2026-12-06	moved from D34.10 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D17.43
+XAD10	D12.363	2026-12-06	moved from D34.11 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.48
+YLD1	D12.364	2026-12-06	moved from D34.12 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.149
+YLD2	D16.76	2026-12-06	moved from D34.13 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+YLD3	D17.65	2026-12-06	moved from D34.14 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D17.24
+YLD4	D13.276	2026-12-06	moved from D34.15 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D1.4
+YLD5	D13.277	2026-12-06	moved from D34.16 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.15
+YLD6	D13.278	2026-12-06	moved from D34.17 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VUD2	D13.279	2026-12-06	moved from D34.19 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.149
+VUD4	D13.280	2026-12-06	moved from D34.20 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.70
+VUD5	D13.281	2026-12-06	moved from D34.21 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.62
+VUD6	D13.282	2026-12-06	moved from D34.22 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.119
+VUD10	D13.283	2026-12-06	moved from D34.25 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VUD11	D13.284	2026-12-06	moved from D34.26 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.249
+VUD13	D13.285	2026-12-06	moved from D34.28 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.222
+VUD14	D13.286	2026-12-06	moved from D34.29 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.228
+VUD15	D13.287	2026-12-06	moved from D34.30 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D13.174
+VZD17	D13.288	2026-12-06	moved from D34.46 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VZD23	D13.289	2026-12-06	moved from D34.51 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD1	D14.94	2026-12-06	moved from D38.1 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.16
+VFD2	D14.95	2026-12-06	moved from D38.2 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD3	D14.96	2026-12-06	moved from D38.3 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD4	D14.97	2026-12-06	moved from D38.4 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD5	D14.98	2026-12-06	moved from D38.5 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD6	D14.99	2026-12-06	moved from D38.6 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.37
+VFD7	D14.100	2026-12-06	moved from D38.7 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.32
+VFD8	D14.101	2026-12-06	moved from D38.8 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.16
+VFD10	D14.102	2026-12-06	moved from D38.9 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD11	D14.103	2026-12-06	moved from D38.10 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.36
+VFD12	D14.104	2026-12-06	moved from D38.11 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD13	D14.105	2026-12-06	moved from D38.12 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD14	D14.106	2026-12-06	moved from D38.13 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.6
+VFD15	D14.107	2026-12-06	moved from D38.14 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD16	D14.108	2026-12-06	moved from D38.15 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD17	D14.109	2026-12-06	moved from D38.16 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD18	D14.110	2026-12-06	moved from D38.17 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD19	D14.111	2026-12-06	moved from D38.18 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.4
+VFD20	D14.112	2026-12-06	moved from D38.19 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.6
+VFD21	D14.113	2026-12-06	moved from D38.20 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.231
+VFD22	D12.365	2026-12-06	moved from D38.21 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD23	D14.114	2026-12-06	moved from D38.22 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.6; the in-pass copy's condition added from D14.48, so the clause does not read as happening on Turnip
+VFD25	D14.115	2026-12-06	moved from D38.23 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD26	D14.116	2026-12-06	moved from D38.24 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD27	D14.117	2026-12-06	moved from D38.25 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD28	D14.118	2026-12-06	moved from D38.26 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.37
+VFD29	D14.119	2026-12-06	moved from D38.27 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.33
+VFD30	D14.120	2026-12-06	moved from D38.28 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.37
+VFD31	D14.121	2026-12-06	moved from D38.29 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.18
+VFD32	D14.122	2026-12-06	moved from D38.30 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFD33	D14.123	2026-12-06	moved from D38.31 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.48
+VFD34	D14.124	2026-12-06	moved from D38.32 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.36
+VGD1	D14.125	2026-12-06	moved from D38.33 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD2	D14.126	2026-12-06	moved from D38.34 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.14
+VGD3	D14.127	2026-12-06	moved from D38.35 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: contests D14.6; review batch F found the row right: D14.6's 'always' needs DXVK's fallback; on the Fold 7 both drivers list a cached coherent type (D11.21)
+VGD4	D12.366	2026-12-06	moved from D38.36 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD5	D14.128	2026-12-06	moved from D38.37 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD6	D14.129	2026-12-06	moved from D38.38 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.14
+VGD7	D14.130	2026-12-06	moved from D38.39 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD8	D14.131	2026-12-06	moved from D38.40 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD9	D14.132	2026-12-06	moved from D38.41 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.14
+VGD10	D14.133	2026-12-06	moved from D38.42 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.14
+VGD11	D14.134	2026-12-06	moved from D38.43 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD12	D14.135	2026-12-06	moved from D38.44 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD13	D14.136	2026-12-06	moved from D38.45 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD14	D14.137	2026-12-06	moved from D38.46 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD15	D14.138	2026-12-06	moved from D38.47 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD16	D14.139	2026-12-06	moved from D38.48 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD17	D14.140	2026-12-06	moved from D38.49 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGD18	D14.141	2026-12-06	moved from D38.50 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.41
+VGD19	D14.142	2026-12-06	moved from D38.51 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.2
+VGD20	D14.143	2026-12-06	moved from D38.52 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.46
+VGD21	D14.144	2026-12-06	moved from D38.53 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+ZCD1	D14.145	2026-12-06	moved from D38.54 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.11
+ZCD2	D14.146	2026-12-06	moved from D38.55 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.10
+ZCD3	D14.147	2026-12-06	moved from D38.56 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.11
+ZCD4	D14.148	2026-12-06	moved from D38.57 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.36
+ZCD6	D14.149	2026-12-06	moved from D38.58 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+ZCD8	D14.150	2026-12-06	moved from D38.59 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.38
+ZCD9	D14.151	2026-12-06	moved from D38.60 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.7
+ZCD13	D14.152	2026-12-06	moved from D38.61 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.1
+ZCD14	D14.153	2026-12-06	moved from D38.62 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.46
+ZCD17	D14.154	2026-12-06	moved from D38.63 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.26
+ZCD18	D14.155	2026-12-06	moved from D38.64 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.27
+ZCD19	D14.156	2026-12-06	moved from D38.65 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+ZED9	D14.157	2026-12-06	moved from D38.69 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.36
+ZED10	D14.158	2026-12-06	moved from D38.70 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.32; '258 general profiles' corrected: 7 + 90 + 121 + 39 is 257, and the report's 258 counts the Steam Deck profile (research/upstream-dxvk/14-app-profiles.md line 7)
+ZED11	D14.159	2026-12-06	moved from D38.71 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.30
+ZED15	D14.160	2026-12-06	moved from D38.73 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+ZED16	D14.161	2026-12-06	moved from D38.74 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+ZED18	D14.162	2026-12-06	moved from D38.75 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+YCD1	D17.66	2026-12-06	moved from D38.76 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D17.17; the closing sentence limited to the memory value, as its source says (FPS 06 line 157); D17.17's Optimize exception stands
+YCD2	D14.163	2026-12-06	moved from D38.77 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds S14.4
+ZND1	D14.164	2026-12-06	moved from D38.78 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+ZND2	D12.367	2026-12-06	moved from D38.79 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D12.178
+ZND3	D14.165	2026-12-06	moved from D38.80 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds D14.34
+ZND4	D11.105	2026-12-06	moved from D38.81 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+QQD2	D19.149	2026-12-06	moved from D42.1 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD3	D19.150	2026-12-06	moved from D42.2 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD4	D19.151	2026-12-06	moved from D42.3 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD5	D19.152	2026-12-06	moved from D42.4 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD6	D19.153	2026-12-06	moved from D42.5 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD7	D19.154	2026-12-06	moved from D42.6 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.37
+QQD8	D19.155	2026-12-06	moved from D42.7 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD9	D19.156	2026-12-06	moved from D42.8 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD10	D19.157	2026-12-06	moved from D42.9 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.7
+QQD11	D19.158	2026-12-06	moved from D42.10 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD12	D19.159	2026-12-06	moved from D42.11 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD13	D19.160	2026-12-06	moved from D42.12 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD14	D19.161	2026-12-06	moved from D42.13 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD15	D19.162	2026-12-06	moved from D42.14 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD16	D19.163	2026-12-06	moved from D42.15 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.17
+QQD17	D19.164	2026-12-06	moved from D42.16 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QQD18	D19.165	2026-12-06	moved from D42.17 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD1	D19.166	2026-12-06	moved from D42.18 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD2	D19.167	2026-12-06	moved from D42.19 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD3	D19.168	2026-12-06	moved from D42.20 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD4	D19.169	2026-12-06	moved from D42.21 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD5	D19.170	2026-12-06	moved from D42.22 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD6	D19.171	2026-12-06	moved from D42.23 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD7	D19.172	2026-12-06	moved from D42.24 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD8	D19.173	2026-12-06	moved from D42.25 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD9	D19.174	2026-12-06	moved from D42.26 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD10	D19.175	2026-12-06	moved from D42.27 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD11	D19.176	2026-12-06	moved from D42.28 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD12	D19.177	2026-12-06	moved from D42.29 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD13	D19.178	2026-12-06	moved from D42.30 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD14	D19.179	2026-12-06	moved from D42.31 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new; it refines D24.59's line, which moves in the same step (review batch G)
+QRD15	D19.180	2026-12-06	moved from D42.32 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD16	D19.181	2026-12-06	moved from D42.33 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRD17	D19.182	2026-12-06	moved from D42.34 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD1	D19.183	2026-12-06	moved from D42.35 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD2	D19.184	2026-12-06	moved from D42.36 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD3	D19.185	2026-12-06	moved from D42.37 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD4	D19.186	2026-12-06	moved from D42.38 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD5	D19.187	2026-12-06	moved from D42.39 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD6	D19.188	2026-12-06	moved from D42.40 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD7	D19.189	2026-12-06	moved from D42.41 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD8	D19.190	2026-12-06	moved from D42.42 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD9	D19.191	2026-12-06	moved from D42.43 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD10	D19.192	2026-12-06	moved from D42.44 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD11	D19.193	2026-12-06	moved from D42.45 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD12	D19.194	2026-12-06	moved from D42.46 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD13	D19.195	2026-12-06	moved from D42.47 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new; the slip 'warnings and info only' corrected: the LINFO cap keeps notice and error lines too (Log.h at the pin, as D42.91 lists the levels)
+QSD14	D19.196	2026-12-06	moved from D42.48 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD15	D19.197	2026-12-06	moved from D42.49 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD16	D19.198	2026-12-06	moved from D42.50 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD17	D19.199	2026-12-06	moved from D42.51 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD18	D19.200	2026-12-06	moved from D42.52 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD19	D19.201	2026-12-06	moved from D42.53 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD20	D19.202	2026-12-06	moved from D42.54 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD21	D19.203	2026-12-06	moved from D42.55 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD22	D19.204	2026-12-06	moved from D42.56 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD23	D19.205	2026-12-06	moved from D42.57 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD24	D19.206	2026-12-06	moved from D42.58 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD25	D19.207	2026-12-06	moved from D42.59 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD26	D19.208	2026-12-06	moved from D42.60 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD27	D19.209	2026-12-06	moved from D42.61 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD28	D19.210	2026-12-06	moved from D42.62 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD29	D19.211	2026-12-06	moved from D42.63 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD30	D19.212	2026-12-06	moved from D42.64 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD31	D19.213	2026-12-06	moved from D42.65 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD32	D19.214	2026-12-06	moved from D42.66 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD33	D19.215	2026-12-06	moved from D42.67 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD34	D19.216	2026-12-06	moved from D42.68 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD35	D19.217	2026-12-06	moved from D42.69 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD36	D19.218	2026-12-06	moved from D42.70 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD37	D19.219	2026-12-06	moved from D42.71 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD38	D19.220	2026-12-06	moved from D42.72 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD39	D19.221	2026-12-06	moved from D42.73 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD40	D19.222	2026-12-06	moved from D42.74 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD41	D19.223	2026-12-06	moved from D42.75 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSD42	D19.224	2026-12-06	moved from D42.76 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD1	D19.225	2026-12-06	moved from D42.77 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.65
+QXD2	D19.226	2026-12-06	moved from D42.78 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.65
+QXD3	D19.227	2026-12-06	moved from D42.79 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.65
+QXD4	D19.228	2026-12-06	moved from D42.80 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.55
+QXD5	D19.229	2026-12-06	moved from D42.81 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD6	D19.230	2026-12-06	moved from D42.82 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD7	D19.231	2026-12-06	moved from D42.83 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD8	D19.232	2026-12-06	moved from D42.84 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD9	D19.233	2026-12-06	moved from D42.85 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD10	D19.234	2026-12-06	moved from D42.86 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD11	D19.235	2026-12-06	moved from D42.87 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD12	D19.236	2026-12-06	moved from D42.88 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD13	D19.237	2026-12-06	moved from D42.89 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD14	D19.238	2026-12-06	moved from D42.90 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD15	D19.239	2026-12-06	moved from D42.91 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD16	D19.240	2026-12-06	moved from D42.92 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new; review batch G: D19.61 and O19.8 read lines of Dolphin's log, which print only once their log type is on
+QXD17	D19.241	2026-12-06	moved from D42.93 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD18	D19.242	2026-12-06	moved from D42.94 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD19	D19.243	2026-12-06	moved from D42.95 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: adds D19.52
+QXD20	D19.244	2026-12-06	moved from D42.96 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD21	D19.245	2026-12-06	moved from D42.97 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD22	D19.246	2026-12-06	moved from D42.98 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD23	D19.247	2026-12-06	moved from D42.99 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD24	D19.248	2026-12-06	moved from D42.100 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD25	D19.249	2026-12-06	moved from D42.101 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXD26	D19.250	2026-12-06	moved from D42.102 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+MWD25	D5.251	2026-12-06	moved from D45.1 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.56; D5.57
+MWD26	D5.252	2026-12-06	moved from D45.2 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.59; read again by the lead at D5.59
+MWD27	D18.148	2026-12-06	moved from D45.3 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D18.52; D18.44
+MWD28	D5.253	2026-12-06	moved from D45.4 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.75; D5.76; read again by the lead at D5.75 and D5.76
+MWD29	D5.254	2026-12-06	moved from D45.5 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.91; L5.29; L11.27; three slips corrected as it moves: its 43 ms was the replay thread's own CPU work (run E's notes, line 43 and their correction of 4 Dec, line 47); its 0.47 and 29.1 °C were read at 03:01, before the cooler went on (D5.69); the log has the house at 0.73–0.80 (D5.91). The porch's 0.85–0.94 at status 2 is kept: the log's 0.83–0.94 is over all its 89 porch lines (L5.29)
+MWD30	D5.255	2026-12-06	moved from D45.6 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.194
+MWD31	D5.256	2026-12-06	moved from D45.7 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D10.134; its source's pointer FRD17, a row of the 5 Dec reads folder that is no inbox line, written as the row it names
+MWD32	D10.172	2026-12-06	moved from D45.8 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D19.47; D10.1; D10.25; ours is right (review batch A): it reads what D19.47, D10.1 and D10.25 call unread
+MWD33	D10.173	2026-12-06	moved from D45.9 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D13.23; L10.11; L13.13; L13.52; D13.261; D2.9; ours is right (review batch A); the lead read research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt, its one Features line: fp asimd ... lrcpc ... uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres (no sve, sme, mte, lrcpc3 or cssc); FlagM, FlagM2, AFP and RPRES added to the line
+MWD34	D11.106	2026-12-06	moved from D45.10 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new; it answers O10.3 and O12.8 (review batch A)
+MWD35	D11.107	2026-12-06	moved from D45.11 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+MWD36	D11.108	2026-12-06	moved from D45.12 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+MWD37	D10.174	2026-12-06	moved from D45.13 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D10.74; ours is right (review batch A): it reads what D10.74 calls unknown and answers O10.2 by O10.2's own test (a path in backing_dev means write-back)
+MWD38	D5.257	2026-12-06	moved from D45.14 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.197; D5.60; already marked by D5.197; its mark now says what D5.197 and D5.60 replace (review batch A)
+MWD39	D11.109	2026-12-06	moved from D45.15 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+MWD40	D5.258	2026-12-06	moved from D45.16 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch lead: new; the twin review (batch T2) paired it with O9.19 in error: O9.19 is the open item it answers. It moves whole, as D5.194 and D5.196 cite it for the 2,000 split and D7.45, D20.66, D20.69, L20.40 and O20.21 for the power read. Its draw counts are written as recounted with the kit's parser by the twin review and again by a second reader (1,020 windows: 429 at 750-1,250, 532 at 3,000-3,500, 4 at 1,500-1,999; 'other light rooms' is in no log, and the house counted as open only in runs A and E), with the house's and the porch's draws from runs A's and E's notes (read again by the lead); its closing marker (RO7), after the thermal_pwrlevel read, is written as D11.89, as RO7 was folded into O9.19 without that part (FOLDED.tsv)
+MTD1	D12.368	2026-12-06	repo: what the twin D22.19 (link 22) adds to L15.21, checked at the source in step 3 of the merge of 6 Dec 2026: Both trailers hold: `5b2db4b8e3e` 'has a `Fixes:` and was picked into 26.3.0' (expert/mesa/12:81, :203; 14:171), and `baa85bd0782`'s rests on the staged source check WJD13 (chain-inbox/STAGED.json:45398, 'checked 4 Dec against the pin'), now named in Source; but `baa85bd0782` is only picked onto staging/26.3, unreleased (custom-drivers.verify.md:220-221), so 'holds for the fixes not yet released' contradicted the line and now reads 'in no 26.3 ref' (verify.md:222, :225). D12.67's lead 'Qualified by D22.19: two released fixes carry trailers too' should then name the new line and drop 'released'.
+MTD2	D12.369	2026-12-06	repo: what the twin D30.12 (link 30) adds to D12.117, checked at the source in step 3 of the merge of 6 Dec 2026: expert/mesa/10:69 (`max_texel_buffer_range_elements = (1 << 29) - 1` in `a8xx_base`), 08:189 ('`1 << 27` before A8XX'; the emulation 'exists only for generation 7 and earlier'), 13:79 (the `<= 7` assert), custom-drivers.md:55 and FOLDED.tsv:629 (`652864e385f` committed 10 Jun, after V30's base) support every part. D12.117 holds only the storage limit, although FOLDED.tsv:653 and :660 say it holds both.
+MTD3	D12.370	2026-12-06	repo: what the twin D30.17 (link 30) adds to D12.115, checked at the source in step 3 of the merge of 6 Dec 2026: expert/mesa/08:197 and :202 (section 10) give both conditions, the quote 'never sample [D24S8] with border color' and the rounding option, as written.
+MTD4	D12.371	2026-12-06	repo: what the twin D30.54 (link 30) adds to D12.168, checked at the source in step 3 of the merge of 6 Dec 2026: expert/mesa/10:60 (the template list, applied in order, later overriding earlier), :125 (the sizes), :52 (a KGSL id with no exact entry 'can still match a fuse-wildcard entry such as `0xffff44050000`') and D11.46 (revision 1 is 0x44050000) support every part.
+MWL1	L18.26	2026-12-06	moved from L21.3 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L7.25
+MWL2	L5.64	2026-12-06	moved from L21.6 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L5.54; read again by the lead at L5.54
+MWL3	L5.65	2026-12-06	moved from L22.1 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L5.37; D5.161; L5.29; read again by the lead at L5.29, D5.161 and C5.14
+MWL4	L10.38	2026-12-06	moved from L22.2 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L10.24; D10.74; L5.33; read again by the lead at L10.24 and D5.60; the rule it draws (read MemAvailable after a restart) stands
+MWL5	L6.14	2026-12-06	moved from L22.3 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D6.23; L5.13; D6.23's bold lead already cites it by ID, so D6.23 is not marked as refined by it; with D22.4's range corrected (69–81 % at status 0) its reasoning holds, as every such cap is under the rule's 85 %
+MWL6	L7.36	2026-12-06	moved from L22.4 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests C7.8; C5.6; D5.193; D5.195; L20.37; read again by the lead at report 12's proof plan (08, the GPU and CPU cap rows and the heat log's rule, each corrected 5 Dec), FPS 07, section 4 ('judge each run by its pass test and by the late-frame test'), C7.8, D5.193 and D5.195; the rest stands: the late-frame verdict proves a floor (C7.6), and O9.2 is answered at Draw distance Auto (D5.74)
+MWL7	L12.68	2026-12-06	moved from L22.5 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests S14.8; read again by the lead at FPS 04 ('Silent resets': the reset on a new adapter name is inferred from source and untested; its guard, open Settings > Graphics after every driver change); S14.8's state is changed once, through C22.3's decision
+MWL8	L13.58	2026-12-06	moved from L22.6 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L13.25
+XQL1	L14.27	2026-12-06	moved from L22.8 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D14.25; C14.4; D14.6
+XBL1	L12.69	2026-12-06	moved from L22.9 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L12.10; D12.112; O12.2
+MWL9	L13.59	2026-12-06	moved from L22.10 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds C13.1; L13.5
+YTL1	L4.17	2026-12-06	moved from L22.11 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XCL1	L5.66	2026-12-06	moved from L22.12 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds D5.113; C5.14; L5.35; S5.1
+XKL1	L10.39	2026-12-06	moved from L22.13 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XNL1	L11.38	2026-12-06	moved from L22.14 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds C11.11; L11.4
+XNL2	L5.67	2026-12-06	moved from L22.15 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L11.2; L5.54; L20.7
+XSL1	L12.70	2026-12-06	moved from L22.16 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L12.47; L12.35
+VPL1	L14.28	2026-12-06	moved from L22.17 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L17.3; S14.5; S14.6
+VPL2	L14.29	2026-12-06	moved from L22.18 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+VPL3	L14.30	2026-12-06	moved from L22.19 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XUL3	L5.68	2026-12-06	moved from L22.20 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L5.36; D7.21; read again by the lead at L5.36, D7.21 and FPS 02, section 1.7
+XWL3	L7.37	2026-12-06	moved from L23.1 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: contests D20.73; the lead read kit/f7kit/cli.py (refresh = --refresh or the manifest's refresh_hz, else 120.0) and the manifests (refresh_hz 120 in each) and marks the line partly replaced
+XWL4	L5.69	2026-12-06	moved from L23.2 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: contests L5.37; the lead read chain-inbox/2026-12-04-fold7-runs/timeline.tsv lines 785-787 (03:24:54-03:25:04, status 0, headroom 0.77, GPU cap 900 then 1,200 MHz) and marks the line partly replaced
+XWL6	L5.70	2026-12-06	moved from L23.3 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: contests C5.23; the lead read the same timeline rows and marks the line partly replaced
+XXL1	L7.38	2026-12-06	moved from L23.4 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: contests L5.33; the lead read run E's log line 1244 and marks the line partly replaced
+XXL4	L7.39	2026-12-06	moved from L23.5 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.33
+XYL1	L7.40	2026-12-06	moved from L23.6 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L7.6
+XYL2	L8.22	2026-12-06	moved from L23.7 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds C15.7
+MWL10	L8.23	2026-12-06	moved from L23.8 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.13
+YXL1	L14.31	2026-12-06	moved from L23.9 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L14.5
+QHL1	L19.24	2026-12-06	moved from L23.10 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L19.22
+QHL2	L19.25	2026-12-06	moved from L23.11 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D19.12
+QGL1	L19.26	2026-12-06	moved from L23.12 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QIL1	L4.18	2026-12-06	moved from L23.13 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+VAL1	L4.19	2026-12-06	moved from L23.14 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+VRL1	L13.60	2026-12-06	moved from L23.15 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+WHL1	L12.71	2026-12-06	moved from L23.16 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L12.43
+QCL1	L4.20	2026-12-06	moved from L23.17 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XHL1	L11.39	2026-12-06	moved from L23.18 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: contests L10.37; the lead read kit/f7kit/bench.py's sample script (clock_mhz read in each sample, for any app) and marks the line partly replaced
+YHL1	L16.23	2026-12-06	moved from L23.19 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QAL1	L5.71	2026-12-06	moved from L24.1 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests L5.29, L5.37; the lead read timeline.tsv's run-a rows 01:40:43-01:41:43 (status 0, headroom 0.70-0.71, GPU cap 1,200 MHz) and marks the line partly replaced
+QAL7	L18.27	2026-12-06	moved from L24.3 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds L18.19
+MWL11	L5.72	2026-12-06	moved from L24.4 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds L5.35, L5.41, C5.19, D5.100
+MWL12	L5.73	2026-12-06	moved from L24.5 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D20.40, L5.36
+XGL3	L7.41	2026-12-06	moved from L24.6 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests C7.8; review batch C found the row right against C7.8; the lead read research/13-measurement-gaps/README.md (two passes of two only bound the share of bad sessions below 78 %, [inferred])
+XGL2	L5.74	2026-12-06	moved from L24.8 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests L11.31, L11.28; the lead read D5.181 (top caps: encoder 61.0 ms, replay 43.0 ms) and L11.28 (84 ms with every cap at its top) and marks the line partly replaced
+XGL4	L5.75	2026-12-06	moved from L24.9 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests D5.181; the lead read D5.181 (58.1 x 1,958 against 61.0 x 2,745, not report 13's +5.7 %) and marks the line partly replaced
+QJL1	L19.27	2026-12-06	moved from L24.10 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+WYL1	L5.76	2026-12-06	moved from L24.11 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests L5.37; the lead read L5.37 and C5.13 (replaced by C5.14) and marks the line partly replaced
+XML1	L5.77	2026-12-06	moved from L24.12 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds D11.40
+ZGL1	L5.78	2026-12-06	moved from L24.13 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XZL1	L17.16	2026-12-06	moved from L25.1 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XZL2	L7.42	2026-12-06	moved from L25.2 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds L7.8
+YPL1	L10.40	2026-12-06	moved from L25.3 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds D10.119
+ZHL1	L14.32	2026-12-06	moved from L25.4 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds C14.6
+QML1	L19.28	2026-12-06	moved from L25.5 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: contests D16.47; the lead read D16.47 (Android refuses an update with a signer outside the lineage) and marks the line partly replaced
+VSL1	L13.61	2026-12-06	moved from L25.6 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XRL1	L15.27	2026-12-06	moved from L25.7 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds C15.3
+XFL2	L10.41	2026-12-06	moved from L25.8 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+XFL1	L16.24	2026-12-06	moved from L25.9 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: contests O17.9; the lead read gtav-gamenative-state.verify.md items 2, 3 and 5 (the GitHub build targets 28, the Play build 36; the declaration is needed only from API 31) and marks the line partly replaced
+YML1	L16.25	2026-12-06	moved from L25.10 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds C17.5
+QNL1	L19.29	2026-12-06	moved from L26.1 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests S19.8, C19.2; review batch C: neither the row nor S19.8 is shown; S19.8 is untested and O19.9 reads the pack and MemAvailable, so the row folds as a caution
+QNL2	L19.30	2026-12-06	moved from L26.2 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QNL3	L19.31	2026-12-06	moved from L26.3 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QPL2	L19.32	2026-12-06	moved from L26.4 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+MWL13	L19.33	2026-12-06	moved from L26.5 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+MWL14	L19.34	2026-12-06	moved from L26.6 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XEL1	L18.28	2026-12-06	moved from L26.7 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XEL2	L18.29	2026-12-06	moved from L26.8 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds S18.8, C3.6
+MWL15	L7.43	2026-12-06	moved from L27.1 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L7.8; its marker of the staged line YFL1, which it corrects, dropped; YFL1 is held as this line
+YFL2	L18.30	2026-12-06	moved from L27.2 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds L7.8
+MWL16	L18.31	2026-12-06	moved from L27.3 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+MWL17	L7.44	2026-12-06	moved from L27.4 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds D7.51
+MWL18	L7.45	2026-12-06	moved from L28.1 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds L7.7
+MWL19	L7.46	2026-12-06	moved from L28.2 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+MWL20	L18.32	2026-12-06	moved from L28.3 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+MWL21	L19.35	2026-12-06	moved from L28.4 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+MWL22	L19.36	2026-12-06	moved from L28.5 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds L19.21
+MWL23	L19.37	2026-12-06	moved from L28.6 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+WZL1	L11.40	2026-12-06	moved from L28.7 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: contests L11.26; the lead read research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt (gpu_model Adreno830v2) and marks the line partly replaced
+ZIL1	L11.41	2026-12-06	moved from L28.8 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D11.26
+ZJL1	L14.33	2026-12-06	moved from L28.9 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+MWL24	L10.42	2026-12-06	moved from L28.10 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds L10.37
+XJL2	L11.42	2026-12-06	moved from L28.11 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds L11.32; its item corrected: the 20 s trace is O11.21's (O11.3 is test 3)
+YUL1	L12.72	2026-12-06	moved from L28.12 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds L12.50
+XDL1	L18.33	2026-12-06	moved from L28.13 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds D18.44
+XAL1	L7.47	2026-12-06	moved from L34.1 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+MWL25	L13.62	2026-12-06	moved from L34.3 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L13.21
+YLL1	L13.63	2026-12-06	moved from L34.4 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L15.11
+VUL1	L13.64	2026-12-06	moved from L34.5 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L13.30
+MWL26	L13.65	2026-12-06	moved from L34.6 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: contests D13.70; the lead read D13.70 (the config id is the constant 0) and marks the line partly replaced
+MWL27	L13.66	2026-12-06	moved from L34.7 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: contests D13.167; the lead read D13.167 (FEX_HOSTFEATURES takes enable and disable for rng and avx; under Wine SVE is forced off) and marks the line partly replaced
+MWL28	L13.67	2026-12-06	moved from L34.10 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L13.51
+MWL29	L13.68	2026-12-06	moved from L34.13 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L13.31
+VFL1	L14.34	2026-12-06	moved from L38.1 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L14.15
+VFL2	L14.35	2026-12-06	moved from L38.2 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFL3	L14.36	2026-12-06	moved from L38.3 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VFL4	L14.37	2026-12-06	moved from L38.4 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds O14.4
+VGL1	L14.38	2026-12-06	moved from L38.5 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L14.4
+VGL2	L14.39	2026-12-06	moved from L38.6 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VGL3	L14.40	2026-12-06	moved from L38.7 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new; the small-chunk rule (D38.41, 3.2), which needs no budget, added to the rules that free chunks on Qualcomm's driver
+VGL4	L14.41	2026-12-06	moved from L38.8 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: contests D14.14; the lead read expert/dxvk/03 line 100 (534f0a12 limits one of the freeing rules) and marks the line partly replaced
+ZCL1	L14.42	2026-12-06	moved from L38.9 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds L14.5
+QQL1	L19.38	2026-12-06	moved from L42.1 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRL1	L19.39	2026-12-06	moved from L42.2 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRL2	L19.40	2026-12-06	moved from L42.3 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSL1	L19.41	2026-12-06	moved from L42.4 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSL2	L19.42	2026-12-06	moved from L42.5 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSL3	L19.43	2026-12-06	moved from L42.6 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSL4	L19.44	2026-12-06	moved from L42.7 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+MWL30	L19.45	2026-12-06	moved from L42.8 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new; its pointer to the staged open item QSO2 replaced by the answer, D10.58 (the kernel's 4 KB pages); QSO2 is held as answered
+QXL1	L19.46	2026-12-06	moved from L42.9 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXL2	L19.47	2026-12-06	moved from L42.10 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXL3	L19.48	2026-12-06	moved from L42.11 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+MWL31	L5.79	2026-12-06	moved from L45.2 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L5.30; C5.27; D5.192
+MWL32	L11.43	2026-12-06	moved from L45.3 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L11.27; L11.31; read again by the lead at L11.27 and L11.31
+MWL33	L5.80	2026-12-06	moved from L45.4 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L5.31; D5.194; read again by the lead at L5.31 and D5.194
+MWL34	L11.44	2026-12-06	moved from L45.5 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L10.37; D11.89; D11.11
+MWL35	L11.45	2026-12-06	moved from L45.6 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L10.19; L11.16; L12.18; ours is right (review batch A): D45.10 reads both packages as shells
+MWL36	L10.43	2026-12-06	moved from L45.7 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L10.13; S10.9; ours is right (review batch A)
+MWL37	L5.81	2026-12-06	moved from L45.8 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.180; its 'the first' corrected: run A's cool-down (4 Dec, D5.180) came first
+MTL1	L15.28	2026-12-06	repo: what the twin L30.5 (link 30) adds to L15.5, checked at the source in step 3 of the merge of 6 Dec 2026: D8.27 (tiled resources created), D15.2 (they need sparse binding and residency), D15.14 and D12.250 (on KGSL both come from `kgsl_is_virtual_bo_supported()`) and expert/mesa/08:190 (a [lead], as the probe names no driver) support the hedged inference. L15.3's 'Refined by ... L30.5' should then name the new line.
+MTL2	L12.73	2026-12-06	repo: what the twin L30.11 (link 30) adds to L12.32, checked at the source in step 3 of the merge of 6 Dec 2026: D14.50 (`maintenance5` required from 2.7, `maintenance6` from 3.0), D14.57 (load-store-op-none from 3.0), C14.4's ladder (2.4.1-gplasync, gplasync 2.7.1-1, 3.1.1, 3.2) and expert/dxvk/09:61-64, :249 (the 'Skipping:' line with '(extension: ...)') support each step; L12.32 names no step of the ladder (the fold's 'already in L12.32', FOLDED.tsv:508, misses this).
+MWC1	C5.28	2026-12-06	moved from C22.1 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L5.37; C5.14; read again by the lead at L5.37, C5.14 and C5.16
+MWC2	C6.7	2026-12-06	moved from C22.2 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests C7.8; C5.6; D5.193; D5.195; read again by the lead at report 12's proof plan (08, corrected 5 Dec), FPS 07, section 4, and C7.8; its first half stands (D6.23 holds the warm rule, L5.13 keeps it off for tests), so D6.23 and STATE.md keep citing it for that half
+MWC3	C12.13	2026-12-06	moved from C22.3 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests S14.8; ours is right (review batch A): S14.8's state is edited to name the pin
+MWC4	C5.29	2026-12-06	moved from C45.1 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+MWC5	C5.30	2026-12-06	moved from C45.2 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests O9.13; C5.17; read again by the lead at O9.13, C5.17 and C5.16
+MWC6	C11.15	2026-12-06	moved from C45.3 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds L10.37
+MWC7	C11.16	2026-12-06	moved from C45.4 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds C11.8
+MWC8	C10.16	2026-12-06	moved from C45.5 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests L5.33; D20.77; read again by the lead at L5.33 and D20.77
+MWO1	O8.8	2026-12-06	moved from O21.2 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds O8.7
+MWO2	O20.22	2026-12-06	moved from O21.4 (link 21) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds O20.19; read again by the lead at report 13's measurement gaps (sections 3 and 4): the five-minute probe stops when a step gives the clock, which the 5 Dec reads did; Perfetto's GPU frequency event stays untried (L10.37, O11.3)
+WGO1	O13.25	2026-12-06	moved from O22.2 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+WJO1	O12.33	2026-12-06	moved from O22.3 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds O12.13
+XZO1	O17.12	2026-12-06	moved from O22.4 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+YNO1	O17.13	2026-12-06	moved from O22.6 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds O17.8
+VPO1	O14.14	2026-12-06	moved from O22.7 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+XUO1	O20.23	2026-12-06	moved from O22.8 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests O20.4; L5.36; its expectation, written from D5.52's marks, is replaced by what runs A and E drew in play (L5.36), as O20.4 expects; its method stands
+YXO1	O14.15	2026-12-06	moved from O23.1 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+QHO1	O19.11	2026-12-06	moved from O23.2 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XYO1	O8.9	2026-12-06	moved from O23.3 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XWO1	O9.34	2026-12-06	moved from O23.4 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+VRO1	O13.26	2026-12-06	moved from O23.5 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds O13.23; the lead read research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt (Features: asimddp, flagm, flagm2, afp, rpres; no cssc) and marks the item answered
+YSO1	O9.35	2026-12-06	moved from O23.6 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: answered D18.34; the lead read run A's log line 343 (the pack's shader library: 42,848 shaders) and marks the item answered
+YSO2	O9.36	2026-12-06	moved from O23.7 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YSO3	O9.37	2026-12-06	moved from O23.8 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+YSO4	O9.38	2026-12-06	moved from O23.9 (link 23) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: new
+XGO2	O10.21	2026-12-06	moved from O24.2 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: adds O10.15
+XGO3	O18.12	2026-12-06	moved from O24.3 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+QJO1	O19.12	2026-12-06	moved from O24.4 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+WYO1	O9.39	2026-12-06	moved from O24.5 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+YMO1	O16.8	2026-12-06	moved from O25.1 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: new
+VSO1	O13.27	2026-12-06	moved from O25.2 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds O13.12
+ZHO1	O14.16	2026-12-06	moved from O25.3 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: adds O14.2
+QPO1	O19.13	2026-12-06	moved from O26.2 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: new
+XEO1	O18.13	2026-12-06	moved from O26.3 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: answered D18.15, D11.19; the lead read line 144 of the 1 Dec log and of run A's log ('placed maps: not advertised by the driver; a placed map does not work') and marks the item partly answered
+MWO3	O10.22	2026-12-06	moved from O27.1 (link 27) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch B: adds O18.4
+YAO1	O7.4	2026-12-06	moved from O28.1 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+QKO1	O19.14	2026-12-06	moved from O28.2 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds O10.6
+QKO2	O11.25	2026-12-06	moved from O28.3 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds O11.1
+WZO1	O12.34	2026-12-06	moved from O28.4 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds O12.14; its 'It decides' is moot for the revision, read on 5 Dec as Adreno830v2 (research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt line 8)
+ZIO1	O11.26	2026-12-06	moved from O28.5 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: new
+XJO1	O11.27	2026-12-06	moved from O28.6 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: adds O11.21
+XAO1	O16.9	2026-12-06	moved from O34.1 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+YLO1	O13.28	2026-12-06	moved from O34.2 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+VUO1	O13.29	2026-12-06	moved from O34.3 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: contests D13.168; review batch F: the log line cannot give the version (D13.168); the item folds with that mark
+VFO1	O14.17	2026-12-06	moved from O38.1 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds O14.1
+VFO2	O14.18	2026-12-06	moved from O38.2 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds O14.6
+VGO1	O14.19	2026-12-06	moved from O38.3 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds O14.2
+ZCO1	O14.20	2026-12-06	moved from O38.4 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: adds O14.5
+ZEO1	O16.10	2026-12-06	moved from O38.5 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: new
+MWO4	O19.15	2026-12-06	moved from O42.1 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QRO1	O19.16	2026-12-06	moved from O42.2 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSO1	O19.17	2026-12-06	moved from O42.3 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QSO3	O19.18	2026-12-06	moved from O42.4 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+QXO1	O19.19	2026-12-06	moved from O42.5 (link 42) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch G: new
+MWO5	O9.40	2026-12-06	moved from O45.1 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests O9.13; read again by the lead at O9.13
+MWO6	O9.41	2026-12-06	moved from O45.2 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds O20.11
+MWO7	O11.28	2026-12-06	moved from O45.4 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: adds O11.1
+MWO8	O10.23	2026-12-06	moved from O45.5 (link 45) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: new
+WYD1	D5.16	2026-12-06	already in the chain: moved from D22.2 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: same D5.16; D5.7
+QAD7	D5.60	2026-12-06	already in the chain: moved from D22.3 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: contests D5.60; read again by the lead at D5.60 and run A's notes (line 7, corrected 5 Dec): the row's wording, that a restart left the swap, is the old error; D5.60 holds the reading corrected (zram starts empty at boot, so the swap had refilled minutes after the restart), and so does its staged line
+XXD6	D5.72	2026-12-06	already in the chain: moved from D22.6 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: same D5.72; D5.74; D18.42
+YBD15	D13.146	2026-12-06	already in the chain: moved from D22.9 (link 22) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch A: same D13.146; D12.199
+QAD14	D5.67	2026-12-06	already in the chain: moved from D24.7 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.67, D5.68
+QAD20	D5.75	2026-12-06	already in the chain: moved from D24.11 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.75, D5.76
+QAD26	D5.85	2026-12-06	already in the chain: moved from D24.15 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.85, D5.159
+QAD27	D5.87	2026-12-06	already in the chain: moved from D24.16 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.87, D5.91
+QAD29	D5.89	2026-12-06	already in the chain: moved from D24.18 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.89, D5.90
+QAD30	D5.91	2026-12-06	already in the chain: moved from D24.19 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.91, D5.92, D5.93
+QAD31	D5.94	2026-12-06	already in the chain: moved from D24.20 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.94, D5.95, D5.96
+QAD32	D5.97	2026-12-06	already in the chain: moved from D24.21 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.97
+QAD33	D5.98	2026-12-06	already in the chain: moved from D24.22 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: contests D20.41; every fact of the row is in D5.98, D5.99, D5.100 and, corrected, D20.41
+QAD36	D5.103	2026-12-06	already in the chain: moved from D24.24 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D5.103, D5.104
+QAD39	D10.63	2026-12-06	already in the chain: moved from D24.27 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D10.63, D10.64, D18.54, D18.55
+XGD11	D20.62	2026-12-06	already in the chain: moved from D24.37 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D20.62, L20.28
+XGD13	D10.104	2026-12-06	already in the chain: moved from D24.39 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same D10.104
+QAL5	L20.7	2026-12-06	already in the chain: moved from L24.2 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same L20.7, L11.34, D20.39, C20.6
+XGL1	L5.54	2026-12-06	already in the chain: moved from L24.7 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same L5.54, D5.112, L11.34
+QAO1	O9.14	2026-12-06	already in the chain: moved from O24.1 (link 24) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same O9.14
+XFD7	D16.30	2026-12-06	already in the chain: moved from D25.33 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: same D16.30
+YMD7	D11.34	2026-12-06	already in the chain: moved from D25.82 (link 25) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch D: same D11.34
+QNO1	O19.9	2026-12-06	already in the chain: moved from O26.1 (link 26) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch C: same O19.9
+YAD35	D16.5	2026-12-06	already in the chain: moved from D28.35 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D16.5
+QKD6	D19.62	2026-12-06	already in the chain: moved from D28.40 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D19.62
+WZD1	D15.8	2026-12-06	already in the chain: moved from D28.53 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D15.8
+XJD1	D11.67	2026-12-06	already in the chain: moved from D28.69 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D11.67
+XJD3	D10.129	2026-12-06	already in the chain: moved from D28.71 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D10.129
+XJD7	D11.68	2026-12-06	already in the chain: moved from D28.76 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D11.68
+YUD3	D12.173	2026-12-06	already in the chain: moved from D28.81 (link 28) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch E: same D12.173
+VUD1	L13.29	2026-12-06	already in the chain: moved from D34.18 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: same L13.29
+VUD7	D13.125	2026-12-06	already in the chain: moved from D34.23 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: same D13.125
+VUD8	D13.121	2026-12-06	already in the chain: moved from D34.24 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: same D13.121
+VUD12	D13.75	2026-12-06	already in the chain: moved from D34.27 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: same D13.75
+WCD15	D8.49	2026-12-06	already in the chain: moved from D34.62 (link 34) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: contests D8.49; the row restates expert note 09's stale lines, which D8.49 records as corrected by 312ec05; 0006's need stays untested (D8.16, L8.9, C8.5)
+ZED12	D14.30	2026-12-06	already in the chain: moved from D38.72 (link 38) in the merge of 6 Dec 2026 (step 3); compared with links 1-20 by review batch F: same D14.30
+XUD11	D5.206	2026-12-06	already in the chain: merged into D22.67 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+XYD2	D8.54	2026-12-06	already in the chain: merged into D23.16 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QID5	D4.47	2026-12-06	already in the chain: merged into D23.42 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+YHD4	D16.61	2026-12-06	already in the chain: merged into D23.52 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QCD6	D4.50	2026-12-06	already in the chain: merged into D23.55 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QAD34	D5.98	2026-12-06	already in the chain: merged into D24.22 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QJD3	D19.78	2026-12-06	already in the chain: merged into D24.59 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QMD5	D19.82	2026-12-06	already in the chain: merged into D25.49 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QMD3	D19.83	2026-12-06	already in the chain: merged into D25.50 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QMD12	D19.85	2026-12-06	already in the chain: merged into D25.54 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QMD11	D19.87	2026-12-06	already in the chain: merged into D25.56 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+ZOD3	D15.58	2026-12-06	already in the chain: merged into D25.68 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+XED4	D18.117	2026-12-06	already in the chain: merged into D26.51 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QPL1	L19.30	2026-12-06	already in the chain: merged into L26.2 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QKD13	D19.137	2026-12-06	already in the chain: merged into D28.41 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QKD20	D19.144	2026-12-06	already in the chain: merged into D28.48 by this branch's fold; every figure and name of the staged line is in the row (6 Dec 2026, step 3)
+QAD9	D10.135	2026-12-06	already in the chain: the same minutes as D24.3's recount (93 / 21 / 12 of 147 lines), of which its 89 / 19 / 12 of 120 is a narrower cut (6 Dec 2026, step 3)
+YFL1	L7.36	2026-12-06	already in the chain: L27.1 is its corrected version: the kit's bench now keeps a MemAvailable trace, and the limiter matters only on Android 17 (6 Dec 2026, step 3)
+QSO2	D10.58	2026-12-06	already in the chain: answered: the Fold 7's kernel uses 4 KB pages (D10.58, read on 3 and 5 Dec), which is what the item asked (6 Dec 2026, step 3)

@@ -1,0 +1,1247 @@
+[
+ {
+  "id": "D21.1",
+  "link": 16,
+  "verdict": "same",
+  "other": "D16.53; D8.50",
+  "why": "A partly replaced record of 0004's first run: D16.53 holds the 3 Dec tap, the CancellationException, JavaSteam's 10 s cancel and that a Steam refusal would read Fail; D8.50 holds the run for GTA V. Nothing in the Was text is absent from them."
+ },
+ {
+  "id": "D21.2",
+  "link": 8,
+  "verdict": "same",
+  "other": "D8.51",
+  "why": "D8.51 holds route C of 3 Dec: the update from the December 2022 client to manifest 1769731672, the restart with -applaunch 271590, the steamwebhelper dialog and the logs that gained no lines."
+ },
+ {
+  "id": "D21.3",
+  "link": 16,
+  "verdict": "adds",
+  "other": "D16.54; D16.58",
+  "adds": "0006 keeps the CPU awake with a partial wake lock while any store's download transfers; its five tests passed in the build workflow; it has not run on the phone; the build's package is app.gamenative.f7",
+  "why": "D16.54 and D16.58 hold the c0115b2 build of 3 Dec (run 47146998748, 0001-0004 and 0006 on c1dc119, no 0005, unsigned); the wake-lock detail and the test count are not in them. Nothing contradicts."
+ },
+ {
+  "id": "D21.4",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D10.119; D10.118",
+  "adds": "the split of the 631 or more [page size compat] lines: 463 of 64 KiB or less and 168 of 4 KiB or less (memory-maps/02 section 4), so the app's 'N of 65530' reads 631 or more too high",
+  "why": "D10.118 holds the inferred 65,530 limit and the refused read; D10.119 the compat lines that are not maps. The split by size is ours alone; figures agree."
+ },
+ {
+  "id": "D21.5",
+  "link": 18,
+  "verdict": "contests",
+  "other": "D18.85",
+  "right": "theirs",
+  "evidence": "research/memory-maps/03-the-fold-7-map-budget.md:3-4 (the session and the test build 775548b are of 1 Dec 23:30, as D18.85 says)",
+  "adds": "the finer figures, which agree with D18.85 and D18.87: 94.8 s (D18.85: 95 s), 47.4 %, 18,271 of the maps Banana Native's guest memory, 34,467 maps to spare",
+  "why": "Ours dates the test build's session 2 Dec 23:30; D18.85 and the report date it 1 Dec 23:30. Fold the figures into D18.85's link with the date 1 Dec."
+ },
+ {
+  "id": "D21.6",
+  "link": 18,
+  "verdict": "same",
+  "other": "D18.86; D18.87",
+  "why": "D18.86 holds that 2.6 host blocks a pipeline is the Odin 3's figure (512.800.72); D18.87 the 0.63-0.68 and 1.13-1.19 arena blocks a live pipeline on this phone and that the owner of the /kgsl-3d0 maps is open."
+ },
+ {
+  "id": "D21.7",
+  "link": 20,
+  "verdict": "same",
+  "other": "D20.75",
+  "why": "D20.75 holds f7 maps log (maps counted without the lines that are not maps) and f7 maps limit --probe f7-maplimit, not yet run on the phone."
+ },
+ {
+  "id": "D21.8",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D10.4; D11.15",
+  "adds": "Samsung's server listed F966U1UESECZK2 / F966U1OYMECZK2 / F966U1UESECZK2, Android 17, for SM-F966U1 on the XAA and USC codes on 3 Dec [vendor] (pool DIGEST)",
+  "why": "D10.4 and D11.15 hold the one-way updates and the One UI 9 / Android 17 build, not this server listing by region code and date. STATE cites it as D21.8; give it a link 10 ID."
+ },
+ {
+  "id": "D21.9",
+  "link": 4,
+  "verdict": "new",
+  "why": "The source pool (kit/pool) is a kit tool; no standing line of links 1-20 states its POOL_ENABLED switch or that scheduled runs need the default branch."
+ },
+ {
+  "id": "D21.10",
+  "link": 11,
+  "verdict": "contests",
+  "other": "D11.12",
+  "right": "theirs",
+  "evidence": "research/13-measurement-gaps/MERGE.md:51 (item 13 withdrawn 5 Dec: 'it was tested: f7 doctor was refused gpuclk on 2 and 3 Dec')",
+  "why": "Ours (a Was record) says whether adb can read the GPU clock had never been tested; D11.12 records the doctor's refused gpuclk read of 2 and 3 Dec, and report 13 withdrew its own claim. The Perfetto and measured-energy part is held by L10.37 and O20.19; D11.89 already replaced the kit part."
+ },
+ {
+  "id": "D21.11",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.112",
+  "adds": "report 13's MERGE.md section 3 lists 13 proposed edits to reports 12, FPS 02 and FPS 07; as of 5 Dec items 1 and 12 are made and item 13 is withdrawn, so 'not applied' holds for ten of them",
+  "why": "D5.112 holds report 13's verdict that report 12's 'about 20 fps at full clock' is a lead (28-64 ms outer bound, 38-47 ms if the clock label lags). Ours' 'not applied' is stale for two items (research/13-measurement-gaps/MERGE.md:35) and one is withdrawn (:51): fold with that correction."
+ },
+ {
+  "id": "D21.12",
+  "link": 20,
+  "verdict": "same",
+  "other": "D20.76",
+  "why": "D20.76 holds report 13's three kit asks: a Wilson interval and late-event count in floor_test, no 1 % low under a cap, no winner below four runs per arm."
+ },
+ {
+  "id": "D21.13",
+  "link": 7,
+  "verdict": "contests",
+  "other": "D20.79; D7.50; D7.51",
+  "right": "theirs",
+  "evidence": "kit/f7kit/stats.py:172 (floor_test gives the late share's Wilson interval once, over all judged minutes: late_pct_95), :173 and :176 (late events over the whole run and in each minute's row); research/STALE-FIXED.md:77",
+  "why": "Ours gives the late share's Wilson interval 'overall and per minute'; D20.79 reads the code: the interval is overall only, and only the late events are also per minute. The chain file has marked ours 'Partly replaced by D20.79' since commit 230e4c8, after this batch was cut. The rest is held: D7.50 has compare's four-run minimum (MIN_RUNS_FOR_WINNER, ab four an arm by default) and the 1 % low left out under a cap, D7.51 has repeat judging the 1 % low only without a cap. Nothing is left to fold: it can retire into D20.79, D7.50 and D7.51."
+ },
+ {
+  "id": "L21.1",
+  "link": 8,
+  "verdict": "same",
+  "other": "L8.20",
+  "why": "L8.20 draws the same: the tap timed out, so it neither showed a key nor confirmed steam-cdkey's Fail, and the Legacy block stands on D8.10; B8.2 records it as run but unanswered."
+ },
+ {
+  "id": "L21.2",
+  "link": 8,
+  "verdict": "same",
+  "other": "O8.7; C8.6",
+  "why": "Route C passed its update and stopped at the web helper (D8.51); the retry with GPU acceleration off before route B is O8.7's step and C8.6's order."
+ },
+ {
+  "id": "L21.3",
+  "link": 18,
+  "verdict": "adds",
+  "other": "L7.25",
+  "adds": "this phone's grounds: 47 % of the inferred limit at 95 s with the arena (D18.85), the app's count about a point high (D10.119), and that heat and work a frame, not maps, limit Ocarina here (L11.27, C5.17)",
+  "why": "L7.25 concludes the map limit is not what stops Ocarina with #776; ours adds the measured share, the count's error and the limits that bind instead. Cite D18.85, D10.119 and C5.17 in place of D21.4-D21.6 and L45.3."
+ },
+ {
+  "id": "L21.4",
+  "link": 10,
+  "verdict": "same",
+  "other": "C10.1; D10.54; D10.4",
+  "why": "C10.1 (no update until a cool baseline) with D10.54 (nothing shows an update running cooler or bringing GPU clock control) and D10.4/D11.15 (Android 17 offered) draw all of it."
+ },
+ {
+  "id": "L21.5",
+  "link": 11,
+  "verdict": "same",
+  "other": "L10.37",
+  "why": "L10.37 already records report 13's question answered by the adb reads of 5 Dec: only gpuclk is refused, the clock reads as clock_mhz (C45.3, D45.11 moving with it)."
+ },
+ {
+  "id": "L21.6",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.54",
+  "right": "theirs",
+  "evidence": "research/13-measurement-gaps/README.md:22 and :36 (the band is 38-47 ms; the outer bound 28-64 ms); research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:43,47 (GPU 48.5 ms at 1,200 MHz; the host's frame 84 ms set the 12 fps)",
+  "why": "48.5 ms is above the 38-47 ms band, not in it; L5.54 says it lies inside the 28-64 ms outer bound and that the CPU-side recording, not the GPU, set the frame. Ours' conclusion (about 20 fps too high outdoors: 12 fps) stands, for the host's reason, not the band."
+ },
+ {
+  "id": "C21.1",
+  "link": 8,
+  "verdict": "same",
+  "other": "O8.6; B8.2",
+  "why": "O8.6 is the same next step (the tap again with logcat running) and B8.2 records that 0004 has run without settling the key."
+ },
+ {
+  "id": "C21.2",
+  "link": 8,
+  "verdict": "same",
+  "other": "O8.7",
+  "why": "O8.7 holds the step: restart Steam with GPU acceleration disabled, read connection_log.txt and content_log.txt, route B after it (STATE open item 7)."
+ },
+ {
+  "id": "C21.3",
+  "link": 18,
+  "verdict": "same",
+  "other": "L7.25; O10.16; B4.19",
+  "why": "L7.25 (maps need no work with #776), O10.16 (measure the limit once with f7 maps limit) and B4.19 (no arena of our own) hold it all."
+ },
+ {
+  "id": "C21.4",
+  "link": 10,
+  "verdict": "same",
+  "other": "C10.1",
+  "why": "C10.1 holds: stay on F966U1UES5AYJ3, no update until a cool baseline; Android 17's offer is already in its status."
+ },
+ {
+  "id": "O21.1",
+  "link": 8,
+  "verdict": "same",
+  "other": "O8.6",
+  "why": "O8.6 is the same item: why Steam did not answer, by the same tap with logcat; its expectation (a dropped connection or no logon) matches ours."
+ },
+ {
+  "id": "O21.2",
+  "link": 8,
+  "verdict": "adds",
+  "other": "O8.7",
+  "adds": "the expectation that the client gets further, then meets the same CDN refusal as route A (C8.6)",
+  "why": "O8.7 is the same item (route C with GPU acceleration off) but expects 'Unknown'; ours adds a stated expectation. Nothing contradicts."
+ },
+ {
+  "id": "O21.3",
+  "link": 10,
+  "verdict": "same",
+  "other": "O10.16",
+  "why": "O10.16 is the same item: the real map limit by f7 maps limit --probe f7-maplimit, expecting 65,530."
+ },
+ {
+  "id": "O21.4",
+  "link": 20,
+  "verdict": "adds",
+  "other": "O20.19",
+  "adds": "that the probe's GPU clock part is answered by the 5 Dec reads (D45.11: the driver's files print numbers, where report 13's probe stops: research/13-measurement-gaps/README.md:114 and :138), so the three CPU readings are what remain",
+  "why": "O20.19 holds the same probe and three CPU readings, expecting gpu_frequency events and unknown measured energy; its expectation does not count the 5 Dec reads. Ours' 'GPU parts answered' holds for the clock, not for Perfetto's power/gpu_frequency event, which L10.37 and O11.3 keep untried and O20.19 still asks; read so, nothing contradicts."
+ },
+ {
+  "id": "D22.1",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.62; D5.61",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:44-47,900 (the top pair 3,532 / 4,473 at status 0, headroom 0.74), :787 (the top pair at 0.77), :620 (2,400 / 2,438 at 0.68)",
+  "why": "Ours puts the top pair at headroom 0.55-0.73 and 2,400 / 2,438 at 0.76-0.80 only; the timeline has the top pair up to 0.77 (D5.62: 234 lines, 0.55-0.77) and 2,400 / 2,438 down to 0.68. The title-screen staircase is D5.61's and the stepped caps against headroom D5.161's; nothing of ours is left to add."
+ },
+ {
+  "id": "D22.2",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.16; D5.7",
+  "why": "D5.16 and D5.7 hold the 1 Dec 23:30 log's 1,996 / 1,958 pair at thermal status 4 and its headroom (the log's line 1444 reads 1.05, line 1574 1.04)."
+ },
+ {
+  "id": "D22.3",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.60",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:7 (4,706 MiB in compressed swap minutes after the restart; corrected 5 Dec: zram starts empty at boot, so the swap had refilled); research/STALE-FIXED.md:115 (the staged twin's 'restart' wording among the old errors, corrected as RD7)",
+  "why": "Ours says the restart left 4,706 MiB in swap, as if it came through the restart; D5.60 holds the same reading, the 01:28 heat check of 4 Dec minutes after a fresh restart, with the correction: zram is RAM and starts empty at boot, so the swap had refilled. The figure and the moment agree; ours adds nothing beyond D5.60."
+ },
+ {
+  "id": "D22.4",
+  "link": 6,
+  "verdict": "contests",
+  "other": "D5.63; D6.23; D5.92",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:670,687-689 (run E, status 0, headroom 0.77-0.79, GPU cap 832 MHz)",
+  "why": "Ours says the status-0 cap sits at 900-967 MHz (75-81 %); D5.63 counts 832-967 MHz (900 on 93, 967 on 21, 832 on 12 lines), so 69-81 % of 1,200. Patch 0015's 85 % rule is D6.23's and Link's house at 29-30 fps D5.92's; with the range corrected ours adds nothing."
+ },
+ {
+  "id": "D22.5",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.30; L20.37; D5.195; D5.76; D5.82",
+  "why": "The staged line (XXL2) is held across these: the runs' figures (D5.76, D5.82), the cap rows as notes (D5.195, L20.37) and D5.30's reading. Its 'needs a GPU clock of 1,020 MHz or more in play' is the test as first written (D5.30): on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew the CPU-cap row (research/12-fold7-heat-fix/08-proof-plan.md:43, :45), as D5.193 and D5.195 hold for f7 heat log."
+ },
+ {
+  "id": "D22.6",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.72; D5.74; D18.42",
+  "why": "Run A's settings are D5.72's (Draw distance Auto, Keep cave walls on); D5.74 says it ran with Draw distance Auto, not the 08:05 settings that the proof plan's run A meant (O9.2, answered by D5.74, says so), and D18.42 holds those: Draw distance 150, Fog at the cut Light. The staged XXD6 and WYD3 add nothing beyond them."
+ },
+ {
+  "id": "D22.7",
+  "link": 5,
+  "verdict": "same",
+  "other": "L5.54; D5.112",
+  "why": "Report 13's reading of report 12's full-clock figure (the 210-305 and 209-346 ms windows, the 28-64 ms outer bound, a lead) is L5.54 with D5.112."
+ },
+ {
+  "id": "D22.8",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.71; D13.75; D13.60",
+  "adds": "FEX reads its options with strtoull, so `true` reads as off and only `1` turns an option on; only FEX's Steam template turns DiskCache on",
+  "why": "The standing lines hold FEX's options and GameNative's FEX settings, not the strtoull parse or the DiskCache template. D34.25, also moving, holds strtoull: fold the two together."
+ },
+ {
+  "id": "D22.9",
+  "link": 13,
+  "verdict": "same",
+  "other": "D13.146; D12.199",
+  "why": "D13.146 and D12.199 hold the staged YBD15 and QED10 facts word for word in substance."
+ },
+ {
+  "id": "D22.10",
+  "link": 14,
+  "link_why": "DXVK's adapter description and its dxgi.customDeviceDesc setting (S14.8) are DXVK's, not Turnip's or a GameNative menu's",
+  "verdict": "adds",
+  "other": "S14.8",
+  "adds": "DXVK's default adapter description is the driver's deviceName; GTA V keys its settings reset on it (VideoCardDescription in settings.xml); the -ignoreDifferentVideoCard switch is unconfirmed",
+  "why": "S14.8 holds dxgi.customDeviceDesc as the way to pin the name; the reason it matters for GTA V is ours. Nothing contradicts."
+ },
+ {
+  "id": "D22.12",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.41",
+  "adds": "the in-flight totals, 144 MiB (3 x 48 MiB) from 2.5 to 3.1 and 192 MiB (4 x 48 MiB) only from commit 97a20610 (3.2), with its source, expert/dxvk/06, section 7",
+  "why": "D14.41 holds the 48 MiB submission mark and 'over three times that (four from 3.2)' without the totals or the commit. Nothing contradicts."
+ },
+ {
+  "id": "D22.13",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.18; D13.174",
+  "adds": "96 of the 149 commits, counted without merges",
+  "why": "The standing lines hold the comparison of the two Wine trees without the non-merge count."
+ },
+ {
+  "id": "D22.16",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.26; L7.21",
+  "adds": "the commit e7162359 (std::abs), that the limiter 'engages only if exceeded' in 2.x to 3.1.1, and that Half is FIFO plus a limit at half the refresh rate from 2.5",
+  "why": "D14.26 and L7.21 hold DXVK's frame limiter and its use; the commit, the version span and Half's meaning are ours. The bold leads of standing lines cite D22.16: renumber them at the fold."
+ },
+ {
+  "id": "D22.17",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.13; D14.31",
+  "adds": "that both facts hold at 2.4.1 and at the pin, and the budget named as QueryVideoMemoryInfo's (expert/dxvk/10, sections 6 and 7)",
+  "why": "D14.13's and D14.31's bold leads already state both facts (the two options lower only the adapter description, not the budget; DXVK_LOG_LEVEL also takes trace), citing D22.17 by ID: retarget them at the fold. Nothing contradicts."
+ },
+ {
+  "id": "D22.18",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.12; D19.21; D19.10",
+  "adds": "the commit 82c86221 (2609a), read in source, for ordinary settings saving at once (D19.12 has only one tester's report); that the GPU Driver choice reaches GFX.ini only when the settings screen closes; that master dropped the KGSL and Mali device check on 2 Dec 2026 (D19.10 has the Adreno kernel device check in 2609b); that on a SUBOPTIMAL from the acquire Dolphin submits and waits before it resizes the swap chain, in 2603 and 2609; and the save-state versions, 177 in 2603 and 192 in 2609",
+  "why": "D19.12's and D19.21's bold leads cite D22.18 by ID for the save timing and the resize: retarget them at the fold. D19.21's 'ignores the SUBOPTIMAL warning on purpose' is about the present, ours about the acquire (expert/dolphin/06-vulkan-backend.md:326-327), and D19.10's check is 2609b's, ours master's, so nothing contradicts."
+ },
+ {
+  "id": "D22.24",
+  "link": 14,
+  "verdict": "contests",
+  "other": "D14.6",
+  "right": "theirs",
+  "evidence": "expert/dxvk/02-device-context-and-cs-thread.md:188 (desktop drivers lost secondary command buffers in 8b751b0b; 'tilers got them for every pass in d92226b6'); research/upstream-dxvk/01-what-dxvk-is-and-history.md:102 (3.1, 27 Aug 2026: 'every render pass in a secondary command buffer on tilers'); expert/dxvk/09-vulkan-requirements-and-drivers.md:261 (00299b26 in 2.6, d92226b6 in 3.1); research/STALE-FIXED.md:152 (the staged XQD1's 'secondary command buffers on any DXVK 3.x' corrected to 'DXVK 3.1 and later (d92226b6 is first in v3.1)')",
+  "adds": "the two commits: 8b751b0b (4 Jul 2026, first in v3.0.1, 'Tired of getting undebuggable GPU hangs.') turned secondary command buffers off on desktop GPUs; d92226b6 (first in v3.1) records every render pass in one on tilers; 2.4.1-gplasync has none of it",
+  "why": "Ours has the Adreno 830 take the every-pass path 'on any DXVK 3.x'; d92226b6 is first in v3.1, so on 3.0.x tilers record only some passes in secondary command buffers (from 2.6's 00299b26), as D14.6's 'every pass since 3.1' says and as the other line corrected the staged XQD1 (STALE-FIXED). Fold the commits and dates as an addition to D14.6, with 3.1, not 'any 3.x'. C14.2 (tiler path from 2.6, not in 2.4.1-gplasync) agrees with ours' 'never on 2.4.1-gplasync'."
+ },
+ {
+  "id": "D22.25",
+  "link": 15,
+  "verdict": "adds",
+  "other": "L15.12; D15.38; D1.12",
+  "adds": "that VKD3D-Proton 2.14.1 is a January 2025 release",
+  "why": "The standing lines name 2.14.1 without its date."
+ },
+ {
+  "id": "D22.26",
+  "link": 8,
+  "verdict": "adds",
+  "other": "D15.31; D1.4",
+  "adds": "that Valve rates GTA V Enhanced Unsupported on Steam Deck for its anti-cheat set-up, and that story mode there starts with the launch option SteamDeck=1 %command%, which drops BattlEye",
+  "why": "D15.31 holds Enhanced running on Linux Proton (ProtonDB gold, 421 reports); D1.4 that the Steam Deck cannot play GTA Online and that story mode works there. Nothing contradicts."
+ },
+ {
+  "id": "D22.28",
+  "link": 17,
+  "verdict": "adds",
+  "other": "D17.2; S17.13; D16.3",
+  "adds": "ALSA is among the audio choices; GNAudio is an in-process ALSA plugin, lower in CPU by its own text, with Low latency off by default, Bionic only and no microphone; its heat saving is unmeasured",
+  "why": "The standing lines hold the audio driver setting without these properties. Nothing contradicts."
+ },
+ {
+  "id": "D22.29",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.112; D12.116; D12.126",
+  "adds": "e1852a339be has no Fixes: trailer either, and neither commit is in 26.3.0 or 26.3.1",
+  "why": "The standing lines hold the Turnip fixes and their trailers without these two facts."
+ },
+ {
+  "id": "D22.30",
+  "link": 17,
+  "link_why": "a trial of a container setting (Enable Anti-Cheat: S17.17, D17.24; M17.3 is link 17's), not heat or the app's code",
+  "verdict": "new",
+  "why": "No standing line holds this trial. Fold it as report gamenative/05's plan (section 5), not GameNative's: GameNative suggests none (research/STALE-FIXED.md:151, corrected 5 Dec)."
+ },
+ {
+  "id": "D22.31",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.10; D13.56",
+  "adds": "that the tag proton-11.0-3-20261203 (4e69a3f) is a fresh port of Proton 11.0-3 (2655ade), not a descendant of F7 Wine's base a23e5548d1 (they part at dc26e61847); that #142's seven patch files are applied by build-step-arm64ec.sh and WINE_SEMAPHORE_RECYCLE=0 turns them off; that F7 Wine's 12 patches apply to its tagged files but for one hunk each of 0002, 0004 and 0007 (one-line calls into the diagnostic log), none already in, so 0001's bug is still there; read 5 Dec with git apply, not built",
+  "why": "D13.10 holds GameNative's Proton 11.0-3 builds carrying #142's patch files, applied in the ARM64EC build script; D13.56 the 11.0-3 head 4e69a3f. The tag's ancestry, the off switch and the patch fit are ours. Nothing contradicts."
+ },
+ {
+  "id": "D22.22",
+  "link": 10,
+  "link_why": "Samsung's library on the phone (D10.60) is the phone's, not GameNative's code",
+  "verdict": "adds",
+  "other": "D10.60; D16.33",
+  "adds": "what report 13 (firmware 04, section 4.5) names the library as: the Galaxy Performance SDK's native library",
+  "why": "D10.60 holds the 3 Dec doctor finding the library; D16.33's bold lead says report 13 names it, citing D22.22 by ID (retarget at the fold), without the name. Nothing contradicts."
+ },
+ {
+  "id": "D22.23",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.42",
+  "adds": "Bionic and WowBox64, and that PR #2178 keeps 0.3.7 the default",
+  "why": "D13.42 holds the Box64 versions; its lead cites D22.23: renumber at the fold."
+ },
+ {
+  "id": "D22.32",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D3.11",
+  "adds": "the Odin 3's Android 15 and driver 512.800.72; scudo 14,060, kgsl 9,069 and dma-buf 3,360 maps; host blocks 4,124 to 4,844 as pipelines went 339 to 1,762",
+  "why": "D3.11 holds the Odin 3 comparison without the map breakdown. Nothing contradicts."
+ },
+ {
+  "id": "D22.33",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D7.23; D18.15; D18.97",
+  "adds": "the arena merged 1 Dec 2026, in vka_hostmem.c, the pick 1343d316853b, the env_switches map's switches, and memory.md on the android branch",
+  "why": "The standing lines hold PR #776's arena without these source details."
+ },
+ {
+  "id": "D22.34",
+  "link": 4,
+  "link_why": "the source pool is a kit tool (kit/pool), as D21.9",
+  "verdict": "new"
+ },
+ {
+  "id": "D22.35",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.21",
+  "adds": "the tag commits and dates of v3.0.1 (5 Jul), v3.0.2 (17 Jul, UTC) and v3.1 (27 Aug); the ledger's 28 Aug; expert/dxvk/11's 23 Jun and 26 Aug",
+  "why": "D14.21 holds DXVK's 3.x releases without the tag commits and the dates' sources."
+ },
+ {
+  "id": "D22.36",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.16; D15.26; D13.15",
+  "adds": "that the Steam Frame runs Proton, FEX, Turnip and Zink, and matters here only as a source of fixes",
+  "why": "The standing lines name the Steam Frame without the full stack and its bearing here."
+ },
+ {
+  "id": "D22.37",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.9; D14.11",
+  "adds": "canUseGraphicsPipelineLibrary (dxvk_device.cpp lines 113-120 at 736e80b) needs the feature, the property and enableGraphicsPipelineLibrary not False; Turnip d6cc2dc sets the property (tu_device.cc:1472)",
+  "why": "D14.9 and D14.11 hold that DXVK's pipeline libraries need the driver's support and that Turnip has it; the exact gate and the lines are ours."
+ },
+ {
+  "id": "D22.38",
+  "link": 15,
+  "verdict": "adds",
+  "other": "D11.24; D12.109",
+  "adds": "FSR 4 runs via VK_KHR_cooperative_matrix with FP8 (RDNA4 by default); FSR SDK 2.4 (29 Oct 2026) brings Vulkan frame generation",
+  "why": "The standing lines hold the drivers' cooperative-matrix support without FSR 4's use of it."
+ },
+ {
+  "id": "D22.39",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.114",
+  "adds": "that Samsung phones throttle while their outside reads 40-43 C; that the open Fold 8 lay on a mat and its internal sensor rose from 35 to 45 C while it read 36 C outside; and report 12/06 (lines 25 and 83) as a second source",
+  "why": "D5.114 holds the same reviewer's open Fold 8 at about 36 C outside while its stress score halved (51.4 %). Ours' 51 % is the same figure. Its pointer to C5.7 should also name C5.14 and C5.22, as C5.7 is partly replaced. Nothing contradicts."
+ },
+ {
+  "id": "D22.40",
+  "link": 5,
+  "verdict": "new"
+ },
+ {
+  "id": "D22.41",
+  "link": 10,
+  "verdict": "new"
+ },
+ {
+  "id": "D22.42",
+  "link": 10,
+  "verdict": "new",
+  "why": "No line of links 1-20 mentions Samsung DeX. Label it [8E] [report] (a press report on Galaxy S25-series phones), as the other line corrected the staged XKD2 (research/STALE-FIXED.md:152)."
+ },
+ {
+  "id": "D22.43",
+  "link": 11,
+  "verdict": "contests",
+  "other": "D10.120; D11.82",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:16 (the SM-F966U package of 27 Aug 2025 read from a mirror on 5 Dec; its GPU files byte-identical to the S25+ tree)",
+  "adds": "the voltage corner by level (0 1,200 MHz TURBO_L4 ... 13 222 LOW_SVS_D2, the boot level, 14 160 LOW_SVS_D3) and adaptive clock distribution set on levels 0-11, absent on 12-14",
+  "why": "Ours says 'the Fold 7's own tree is unread (D10.51)'; since 5 Dec D10.120 and D11.82 read the SM-F966U tree from a mirror (only the U1 build is unread, O10.18). Fold the corners and ACD as an addition to D11.82, without the stale clause."
+ },
+ {
+  "id": "D22.44",
+  "link": 12,
+  "link_why": "a community Turnip build's base and patches; D12.52, D12.39 and S12.6, which name Swap2-Turnip, are link 12's",
+  "verdict": "adds",
+  "other": "D12.52; D12.39; S12.6; D12.28",
+  "adds": "Swap2-Turnip 0.1.1 (28 Nov 2026, a prerelease) is Mesa 2648b2059f (the commit V39 reports) plus patches 0001, 0002, 0004 and 0005, 'For: Swap2-Native on Adreno 8xx phones with Android 16'; 0.1.0 (23 Nov) had three patches and added the IMapper 5 backend; its base predates the 24 Nov private-memory fix (L12.6)",
+  "why": "D12.52 holds its POCO F7 Ultra test, D12.39 its IMapper 5 backend, S12.6 it as an untested option and D12.28 V39's base 2648b205; the release, its base and its patch set are ours. Nothing contradicts."
+ },
+ {
+  "id": "D22.45",
+  "link": 12,
+  "link_why": "how a Turnip build takes TU_DEBUG switches when the app cannot pass them (L12.35, L12.47) is link 12's",
+  "verdict": "new",
+  "why": "No standing line holds Swap2-Turnip's patch 0003 (a build-time TU_DEBUG default, in the README, not in release 0.1.1) or 9003 (TU_RP_NOWFI, property debug.mesa.tu.rp.nowfi); L12.35 and L12.47 hold only the setprop route."
+ },
+ {
+  "id": "D22.46",
+  "link": 17,
+  "link_why": "which components to pick in GameNative's version menus (FEXCore Version in S17.15, the driver list, VKD3D Version) is a GameNative setting",
+  "verdict": "new",
+  "why": "No standing line holds report 03's leave-alone list (drivers for Adreno 6xx/7xx, 840 and 85x; Wine's x86-64 builds except as a last resort; FEX older than 2611; VKD3D older than 2.13); S12.7 and S17.15 hold the menus, not these floors (searched)."
+ },
+ {
+  "id": "D22.47",
+  "link": 12,
+  "verdict": "contests",
+  "other": "D12.47; D12.48; L12.51",
+  "right": "theirs",
+  "evidence": "research/gamenative/07-bleeding-edge-and-upstream.md:55 and research/gamenative/03-components-for-the-adreno-830.md:43 (corrected 5 Dec: v886.6 and v891.17 are Qualcomm driver packages for A7xx and A8xx, not Turnips, tagged at the repository's commit 'restore Gen8 profiles and disable A8xx concurrent binning', which no Turnip release carries yet); research/STALE-FIXED.md:145",
+  "adds": "Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list; v40's A8xx patch set emulates mesh shaders with compute shaders; StevenMXZ's newest tags on 2 Dec were v40 (23 Nov) and the two Qualcomm packages of 24 Nov",
+  "why": "Ours reads v886.6 and v891.17 as packages that 'restore Gen8 profiles and disable A8xx concurrent binning', and so has newer community packages turn concurrent binning off; they are Qualcomm driver packages (D12.47: 891.17 an extracted A8xx driver; D12.48: 886.6 for the A7xx), tagged at the repository commit with that message, which no Turnip release carries yet. Turnips built after 14 May 2026 (V38, R3, Banners-AIO) bin concurrently only by opt-in, but from upstream's default (L12.51, D12.111), not from these tags. The rest folds in: v40 is D12.29 and D12.167; the WinNative note on 800.72 is new."
+ },
+ {
+  "id": "D22.48",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.24; D12.311",
+  "adds": "that the builds' own notes call them 'not guaranteed stable' and several come out a day; that whitebelyash's freedreno_turnip-CI tu_v32 is the gen8 stack the community A8xx builds start from; so a Banners-AIO pick is dated (24 Nov or later, C12.3) and each run records the file",
+  "why": "D12.24 holds v27.0.0-20261202, built most days and checked by CI, not on a device; D12.311 whitebelyash's gen8 patch set under most community A8xx Turnips. Nothing contradicts."
+ },
+ {
+  "id": "D22.49",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.20",
+  "adds": "that dxbc-spirv is its own repository, pulled in by submodule bumps (subprojects/dxbc-spirv; the pin 736e80b holds it at ffb2ce3d, 29 Nov 2026), any of which can change any shader, so two 3.x builds with different submodule pins can compile GTA V's shaders differently",
+  "why": "D14.20 holds that 3.0 replaced the DXBC compiler with dxbc-spirv, not how it is pinned. Nothing contradicts."
+ },
+ {
+  "id": "D22.50",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.22; D14.21",
+  "adds": "v2.4.1's tag commit 0cf05780; that its src/dxvk/dxvk_device.cpp has no tiler code (D14.22's 'predates all of its tiler work', checked at the source); that src/dxvk/ took 1,367 commits from v2.4.1 to the pin and src/dxbc/ and src/dxso/ were deleted",
+  "why": "D14.21 holds the tag's date (26 Sep 2024) and D14.22 that 2.4.1-gplasync predates the tiler work (2.6 on). Nothing contradicts."
+ },
+ {
+  "id": "D22.51",
+  "link": 14,
+  "verdict": "adds",
+  "other": "S14.6; D14.33",
+  "adds": "the environment variables v2.4.1 reads (DXVK_CONFIG, DXVK_CONFIG_FILE, DXVK_DEBUG, DXVK_ENABLE_NVAPI, DXVK_FILTER_DEVICE_NAME, DXVK_FORCE_WINDOWED, DXVK_FRAME_RATE, DXVK_HDR, DXVK_HUD, DXVK_LOG_LEVEL, DXVK_LOG_PATH, DXVK_NO_VR, DXVK_SHADER_DUMP_PATH, DXVK_STATE_CACHE, DXVK_STATE_CACHE_PATH, DXVK_WSI_DRIVER, SteamDeck) and those it does not (DXVK_SHADER_CACHE, DXVK_SHADER_CACHE_PATH, DXVK_FILTER_DEVICE_UUID, DXVK_CAPTURE_FRAMES, ENABLE_GAMESCOPE_WSI, MESA_VK_TRACE); so S14.6's DXVK_SHADER_CACHE=0 does nothing on 2.4.1-gplasync, which has no shader cache",
+  "why": "S14.6 and D14.33 offer DXVK_SHADER_CACHE=0 for A/B runs without a version; the shader cache came with 3.0 (D14.19), so ours is a version qualifier, not a contradiction: add 'from 3.0' to S14.6 when folding."
+ },
+ {
+  "id": "D22.52",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.26; S14.5; S14.9; D17.8",
+  "adds": "that v2.4.1 does not read dxvk.maxFrameRate (added in 3.0, 3db36db2), dxvk.tilerMode (2.6, 821386ae), dxvk.maxMemoryBudget (2.7, 6a785068), dxvk.enableDescriptorHeap (3.0) or dxvk.enablePresentTiming (3.2), but reads dxgi.maxFrameRate (dxgi_options.cpp); that an unknown key is ignored without a message; so on the default 2.4.1-gplasync only the dxgi.* and d3d11.* keys of S14.3-S14.9 act",
+  "why": "D14.26 holds the 3.x limiter keys (dxvk.maxFrameRate wins), S14.5 the tiler path from 2.6, S14.9 present timing (3.2); D17.8's 'DXVK 3.0 dropped DXVK_FRAME_RATE, keeping dxvk.maxFrameRate' reads within 3.x, as the key came with 3.0 (expert/dxvk/11-bleeding-edge-2026.md:326). No line says 2.4.1 ignores these keys; nothing contradicts."
+ },
+ {
+  "id": "D22.53",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.14",
+  "adds": "that dxvk.maxMemoryBudget arrived in 2.7 (6a785068, 8 Jun 2025) and is read only in DxvkMemoryAllocator::updateMemoryHeapBudgets(), which returns at once without VK_EXT_memory_budget, so it does nothing on 2.4.1 and nothing on Qualcomm's stock driver, which lacks the extension (D14.9); dxvk.conf calls it 'only intended to be a debug option'",
+  "why": "D14.14 holds it as a debug cap, without its version or the extension condition. Ours' last sentence (the note's 'frame-rate field sets DXVK_FRAME_RATE' is overturned) agrees with D17.42. Nothing contradicts."
+ },
+ {
+  "id": "D22.54",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D17.19",
+  "adds": "the README's 'Compatible with dxvk 2.1 and above'; async also turned on by dxvk.enableAsync = true; a global config lookup (~/.config/dxvk.conf, %APPDATA%/dxvk.conf) that upstream lacks; the warning that defragmentation may glitch with async; and that whether GameNative's 2.4.1-gplasync is built from this fork is unread [lead]",
+  "why": "D17.19 holds DXVK_ASYNC=1, the cache variable removed in v2.7-1 and the anti-cheat warning; D17.3 that GameNative sets DXVK_ASYNC=1 and DXVK_GPLASYNCCACHE=1. Nothing contradicts."
+ },
+ {
+  "id": "D22.55",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.32; D14.15",
+  "adds": "that every DXVK log starts with 'Game: <exe>', 'DXVK: <version>' (the build's DXVK_VERSION from git describe; a '+' marks local changes) and 'Build: <target> <compiler>' (DxvkInstance::DxvkInstance(), dxvk_instance.cpp lines 26-28), so any log names the version D14.15 can only infer",
+  "why": "D14.32 lists the log lines that answer link 14 without these three; D14.15 infers the probe's DXVK version from GameNative's code. Nothing contradicts."
+ },
+ {
+  "id": "D22.56",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.34",
+  "adds": "that DXVK's AGENTS.md (1 Dec 2026) forbids any trailer naming a tool or model (Assisted-by:, Co-authored-by:, Co-developed-by: or similar), wants subjects as '[module] What it does' ([util] for profile changes) and short reasons as bodies; so anything sent upstream carries no AI trailer",
+  "why": "D14.34 holds that AGENTS.md bars agents from opening issues or pull requests and asks humans for a reproducer. Nothing contradicts."
+ },
+ {
+  "id": "D22.57",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.19",
+  "adds": "that the 3.x shader cache stores each shader with its create info (options included) and discards the whole cache only when the stored DXVK_VERSION differs ('Cache was created with DXVK version ..., Discarding old cache.', dxvk_shader_cache.cpp), so two builds with the same version string share cached IR [inferred]",
+  "why": "D14.19 says the cache is thrown away by another DXVK version; ours refines it: not by another build of the same version. Nothing contradicts."
+ },
+ {
+  "id": "D22.58",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds 3c6a6ff1 (imported resources all given cookie 0, first in 3.0.1) or ca8538f2 (resource tracking during defragmentation, 3.0); C14.4's 3.x arm, 3.1.1, has both fixes."
+ },
+ {
+  "id": "D22.59",
+  "link": 12,
+  "verdict": "new",
+  "why": "No standing line names VK_AMD_mixed_attachment_samples, VK_NV_framebuffer_mixed_samples or DXVK 3.2's mixed-sample path. D12.178 (Turnip lacks VK_EXT_memory_priority, so a DXVK feature does not reach the phone) is the like case, on link 12."
+ },
+ {
+  "id": "D22.60",
+  "link": 14,
+  "verdict": "contests",
+  "other": "D14.59",
+  "right": "theirs",
+  "evidence": "expert/dxvk/12-recipes-and-pitfalls.md:168 (9c395fd6, 24 Feb 2025, disabled VK_EXT_multi_draw on Qualcomm's driver because it 'will fail device creation if we enable EXT_multi_draw, despite advertizing it as supported') and :173 (at the pin: 'EXT_multi_draw is broken on proprietary qcom on some devices')",
+  "adds": "the two commits and their dates (9c395fd6, 24 Feb 2025; 13bd234c, 25 Feb 2025, 'Actually fix multidraw workaround'), and that 7e503fa0 (21 Feb 2025, v2.6) first used VK_EXT_multi_draw, so 2.4.1-gplasync never uses the extension on either driver",
+  "why": "Ours says the device-creation failure 'was not found in the commits or code'; it is in v2.6's code comment, which D14.59 quotes (dxvk_adapter.cpp at ad253b8), and expert/dxvk/12, section 8, gives it as 9c395fd6's reason (line 168). The rest of ours agrees with D14.59 and D14.4 and folds in as an addition."
+ },
+ {
+  "id": "D22.61",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line names DXVK_SHADER_DUMP_PATH or the three places DXVK's shader bugs live (dxbc-spirv, dxvk_shader_spirv.cpp, dxvk_shader_builtin.cpp); D22.51, also moving, lists the variable among those 2.4.1 reads."
+ },
+ {
+  "id": "D22.62",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds d213771c (SPIR-V input elimination fixed, first in 3.2); it bears on D14.25's ladder (3.1.1, then 3.2)."
+ },
+ {
+  "id": "D22.63",
+  "link": 5,
+  "verdict": "adds",
+  "other": "C5.2; D5.81",
+  "adds": "the log wording that identifies the build: in builds 3 and 4 the 'GPU clock floor through KGSL' line ends 'the floor follows the frame' ('does not follow' with Keep GPU clock up on), and an earlier F7 build's line says neither",
+  "why": "C5.2 holds that the floor follows the frame in builds 3 and 4, D5.81 build 4's KGSL figures; no line gives the wording as a build check. Nothing contradicts."
+ },
+ {
+  "id": "D22.64",
+  "link": 5,
+  "verdict": "new",
+  "why": "D5.44 is report 12's checklist and holds none of FPS 01's items; no standing line names Motion smoothness, the Performance profile, power saving or brightness in a start routine (searched)."
+ },
+ {
+  "id": "D22.65",
+  "link": 5,
+  "verdict": "new",
+  "why": "D5.53 holds Samsung's bypass setting and its conditions, L20.29 that a bypass run is an arm of its own; no standing line holds a frame-rate figure for bypass charging (the OnePlus 13's +4.8 % and the same floor)."
+ },
+ {
+  "id": "D22.66",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D17.45; D5.37",
+  "adds": "that on the Galaxy Tab S8 Ultra 'settings put global restricted_device_performance 0,0' left Samsung's clamp in place, and that the refused request there was 'cmd game mode performance', refused unless the app declares the mode",
+  "why": "D17.45 holds the Fold 8 Ultra's Performance SDK test (requests held at most 1 s, no frame-rate gain); D5.37 the Tab S8 Ultra's services test and that cmd game ignores an app not declared a game. Nothing contradicts."
+ },
+ {
+  "id": "D22.67",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.16; D5.48; D5.187",
+  "adds": "the ranges of the lower CPU cap with Banana Native in front on 1 Dec: 1,363-2,227 MHz in the 22:23 log (status 2, headroom 0.89) and 960-1,958 MHz in the 23:20 and 23:30 logs (research/fps/02-fold-7-heat-power-and-samsung-limits.md:76)",
+  "why": "D5.16 holds the 22:23 overlay's 2,227 / 2,246 at status 2 (above the 1,996 / 1,958 pair) and the pair at status 4 at 23:30; D5.48 the 23:30 caps; D5.187 the pairs as limiter-table rows. Nothing contradicts. Its pointer 'Supports L22.1' must go, as L22.1 is contested (theirs): point it at L5.37."
+ },
+ {
+  "id": "D22.68",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D11.40",
+  "adds": "the Wild Life loop figures (best 129.7, lowest 66.8, mean 77.4 fps: the mean only 16 % above the lowest, so most of the 20 minutes is spent near the floor) and the time course in words (GSMArena: throttling 'shortly after the stress tests have started'; Android Authority: 'slowly tapers from start to finish')",
+  "why": "D11.40 holds the same Notebookcheck run as 51.5 % of the best loop (66.8 / 129.7). Ours' label must be [F7-other] (a reviewer's Fold 7), not [F7]. Nothing contradicts."
+ },
+ {
+  "id": "D22.69",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.33; D7.4",
+  "adds": "that a thermal camera saw an open reviewer's Fold 7 pass 40 C at about 80 s of load, and that the bare Galaxy S25 Edge in DroidPlay Core had its GPU cap down to 832-734 MHz 'from the first minutes' of Ocarina",
+  "why": "D5.33 holds other phones warming within minutes in this game; D7.4 the bare S25 Edge's 15-minute Kokiri runs, without its GPU cap. The reviewer's Fold 7 must be labelled [F7-other], not [F7]. Its pointer to run A (status 3 about 3 minutes after the load) agrees with D5.74."
+ },
+ {
+  "id": "D22.70",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.113",
+  "adds": "Android Authority's 39.2 C peak (sensor not named), 30-40 C in 3DMark's readout, Mobilissimo's 39.7 C after a 15-minute CPU test, Notebookcheck's 22 C room, and other same-chip phones peaking at 42.3-55.8 C by Android Authority's method [8E]",
+  "why": "D5.113 holds Notebookcheck's 42.5 C, Android Headlines' 110.1 F (43.4 C) and SlashGear's under 104 F, with the same point (Samsung throttles long before the phone feels hot). The reviewers' Fold 7s must be labelled [F7-other], not [F7]. Nothing contradicts."
+ },
+ {
+  "id": "D22.71",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.25; D5.51",
+  "adds": "the sources of D7.25's 56-82 % (Digit's CPU Throttling Test 'holds at 82%', no duration; Mobilissimo's 56 % after 15 minutes; GSMArena 'throttles heavily', charts only), and a RedMagic 10S Pro with the same clocks at 56 % of its CPU peak with its fan on and 54 % with it off [8E]",
+  "why": "D7.25 holds the 56-82 % range for reviewers' Fold 7s, labelled [F7-other]; D5.51 that the RedMagic 10S Pro's fan stayed within the margin of error, which ours' 56 against 54 % fits. Ours' label must be [F7-other], not [F7]. Nothing contradicts."
+ },
+ {
+  "id": "D22.72",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D7.21",
+  "right": "theirs",
+  "evidence": "research/fps/02-fold-7-heat-power-and-samsung-limits.md:80 (measured on a Fold 7 [F7-other]: MyDrivers' 2.37 W at 60 FPS and 3.36 W at 89.8 FPS, 'and about 4 W through 30 minutes of Genshin Impact at 59.9 fps (ZOL; tool and room not stated)')",
+  "why": "Ours calls MyDrivers' two figures the only measured watt points on a Fold 7 at a set frame rate; D7.21 holds a third, ZOL's about 4 W over 30 minutes of Genshin Impact at its 60 fps limit (59.9 fps), from the same section of FPS 02. The rest is new and folds in without 'the only': no standing line holds MyDrivers' points (2.37 W at 60 fps, 3.36 W at 89.8 fps, 25 C office, cable out, back at 40.3 and 41.3 C) or the K-per-watt budget (6.5 and 4.9 K per watt; 3.2-4.2 W for a 42.5 C limit in a 22 C room). Label them [F7-other] (a reviewer's Fold 7), not [F7]. Its 'supports D5.9's 3-4 W' must note that D5.9 is partly replaced by L5.36 (about 6 W shed at status 3, skin near 45 C): 3.2-4.2 W is a budget for a 42.5 C back limit, not the status-3 figure."
+ },
+ {
+  "id": "D22.73",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.134; D5.135; D10.54",
+  "adds": "that same-chip phones draw 9.3-15.9 W at the charger with the GPU flat out [8E]; that a Galaxy S25 Ultra draws 2.5-7.2 W in 60 fps games by title and tester (D5.135 holds two of its points); and a Fold 7 base draw of about 1.2 W from a 2025 review's web-browsing runtime [inferred], about twice that after One UI 8.5 by owners' reports [report]",
+  "why": "D5.134 holds a Galaxy S25 at the charger (14.1 W in Aztec Ruins, 13.33 / 16.38 W under load), D5.135 the S25 Ultra's 5.9 and 7.2 W, D10.54 owners' heavy drain after One UI 8.5. The 16.38 W is a peak, not a flat-out draw, so nothing contradicts."
+ },
+ {
+  "id": "D22.74",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D20.40; L20.40",
+  "adds": "FPS 02's proposed reading of power_w, valid only with the cable out: a mean over minutes 2-5 at or below 3.6 W should last 30 minutes, above 5 W should throttle within about 10, and 4 W is about 2 % of the battery per 5 minutes [inferred]",
+  "why": "D20.40 holds run E's 27 % in 34 min as about 8 W; L20.40 the kit's power read (dumpsys battery's current in uA times voltage) with the sign open, as ours' 'unit and sign unchecked' (STATE's open item 5). The 3.6 and 5 W marks rest on a 4 W budget that FPS 02 itself says to replace with the owner's throttled mean (research/fps/02-fold-7-heat-power-and-samsung-limits.md:84); L5.36's about 6 W at status 3 is that figure. Its pointer D7.37 is partly replaced by L20.40: cite L20.40 and D45.16."
+ },
+ {
+  "id": "D22.75",
+  "link": 7,
+  "verdict": "adds",
+  "other": "L7.2; D5.8; D7.2",
+  "adds": "the break-even rule applied to the 22 % warm-air run (136 fps cold for a 30 cap) and to D7.2's Kokiri spot (30.0 ms of GPU at 1,050 MHz would take 52-66 ms on a hot Fold 7 at 45.4-57.8 %, so holding 30 there needs a cold cost near 15-19 ms) [inferred]",
+  "why": "L7.2 holds the rule at the 45.4-66.9 % shares, D5.8 the 22 % run, D7.2 the Odin 3's spot; ours' 57.8 % is D11.40's Steel Nomad Light share. Nothing contradicts."
+ },
+ {
+  "id": "L22.1",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.37; D5.161; L5.29",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:122 (run A, status 0, headroom 0.72: CPU caps 3,321 / 4,089, under the top pair) and :100-102 (0.73: 3,532 / 4,281); :804-806 (run E's porch, status 2, headroom 0.91-0.92: GPU 1,200 MHz and CPU 3,532 / 4,473, every cap at its top)",
+  "why": "Ours reads the 1,996 / 1,958 pair as a step for a warm skin (headroom about 0.73-0.80) and the top clocks as coming at 0.73 and under. The log has caps under the top at 0.72-0.73 (D5.161: 13 of 53 lines at 0.73, 4 of 54 at 0.70) and every cap at its top at 0.83-0.94 on the porch (L5.29): the caps follow the app's load as well as heat (L5.37). That C5.13 does not hold is already C5.14's; that a cool start matters is C45.1's."
+ },
+ {
+  "id": "L22.2",
+  "link": 10,
+  "link_why": "the phone's memory after a restart (L10.24, D10.74) is link 10's",
+  "verdict": "contests",
+  "other": "L10.24; D10.74; L5.33",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:7 (corrected 5 Dec: zram starts empty at boot, so the 4,706 MiB minutes after the restart had refilled); chain/10-phone-platform.2.md:26 (D10.74, from the kernel's zram documentation: the pages are stored in memory itself)",
+  "why": "Ours says a restart does not empty the swap; zram is RAM, so a restart empties it and it refills within minutes (L10.24, D5.60). The rule ours draws stands and can fold in: a restart alone is not the memory test; read MemAvailable after it, 8,000 MiB or more (kit/f7kit/heat.py:40, MEM_OK_MIB), as C45.1 says. The kit's comment at kit/f7kit/heat.py:41-42 ('A restart does not clear it') carries the same old wording."
+ },
+ {
+  "id": "L22.3",
+  "link": 6,
+  "verdict": "adds",
+  "other": "D6.23; L5.13",
+  "adds": "the reason the warm rule misreads this phone: it would hold 20 fps in a scene that runs 29-30 at status 0, as the status-0 GPU cap there (832-967 MHz, D5.91) is under 85 % of the highest seen; so keep it off until its rule uses headroom, not the cap's share",
+  "why": "D6.23's bold lead already says the warm rule misreads this phone, citing L22.3 by ID (retarget at the fold), and holds the 85 % rule; L5.13 keeps Automatic settings off for tests. Nothing contradicts."
+ },
+ {
+  "id": "L22.4",
+  "link": 7,
+  "link_why": "how to judge an Ocarina run (the late-frame floor, C7.6 and C7.8) is link 7's",
+  "verdict": "contests",
+  "other": "C7.8; C5.6; D5.193; D5.195; L20.37",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/08-proof-plan.md:43 (corrected 5 Dec: the GPU cap is 'not a pass mark in play', run E's house the case; heat is judged by thermal status and headroom), :45 (the CPU-cap row withdrawn) and :52 (f7 heat log judges heat by thermal status and headroom only and reports the caps as notes; kit/f7kit/heatlog.py:87, CAPS_NOT_HEAT); research/fps/07-proving-a-30-fps-floor.md:139 ('judge each run by its pass test and by the late-frame test of section 1')",
+  "why": "Ours sets report 12's pass test aside, judging Ocarina runs by the late-frame floor until the test is rewritten, because it fails runs that held their target; C7.8 keeps report 12's rule for its heat runs (C5.6, read with f7 heat log) beside the late-frame test, as FPS 07 does. The cap rows ours objects to were rewritten on 5 Dec, in the report and in f7 heat log (D5.193, D5.195), and the memory row that D22.5 also names failed run E on a real shortage (L20.37), no fault of the test; L20.37's rule stands: judge heat on thermal status, headroom and battery temperature. The rest of ours is held: the floor's proof is the per-minute late-frame verdict (C7.6), O9.2 is answered at Draw distance Auto (D5.74), and run C, which ours cites as O45.1, is O9.13 (O45.1's row contests it on the arms, and O9.13 is right)."
+ },
+ {
+  "id": "L22.5",
+  "link": 12,
+  "link_why": "what a Turnip A/B changes besides the driver (L16.6, D12.199) is link 12's",
+  "verdict": "contests",
+  "other": "S14.8",
+  "right": "ours",
+  "evidence": "research/fps/04-gta-v-in-gamenative.md:180 (GTA V may reset its settings when the adapter name changes; GameNative passes the driver's own device name, so a Turnip-Qualcomm swap can trigger it [inferred from source; untested]; guard: open Settings > Graphics after every driver change)",
+  "why": "Ours pins dxgi.customDeviceDesc for a GTA V Turnip A/B; S14.8's state says the setting is not needed unless a game warns about its GPU, but GTA V's reset on a new adapter name is silent, so ours is right as a precaution (the reset is inferred and untested), as in C22.3, which draws the same rule: change S14.8's state once. The rest of ours folds in as an addition to L16.6 (the A/B also changes LRZ): it also changes FEX's host-memory caching (FEX sets the drirc, D13.146, that V30's base lacks, D12.199), V30's depth compression (D22.20) and the adapter name GTA V keys its reset on (D22.10); open Settings > Graphics after each driver change, fps/04's own guard. Nothing else contradicts."
+ },
+ {
+  "id": "L22.6",
+  "link": 13,
+  "verdict": "adds",
+  "other": "L13.25",
+  "adds": "the size of the cost, 112 MiB more code buffer per FEX process (128 instead of 16 MiB, D22.8), and that whether GameNative's FEX options take effect at all depends on its writing 1, not true (strtoull, D22.8; O22.2)",
+  "why": "L13.25 holds the 128 MiB code buffer per FEX process with the upload on. Nothing contradicts."
+ },
+ {
+  "id": "L22.7",
+  "link": 13,
+  "verdict": "same",
+  "other": "L13.41",
+  "why": "L13.41 holds that under GameNative's FEX on this phone RDTSCP and RDPID get no slow path but are hidden, as Android kernels are not known to answer the prctl [inferred], and it replaces L13.17, as ours does."
+ },
+ {
+  "id": "L22.8",
+  "link": 14,
+  "link_why": "a DXVK 3.x arm's hang risk (D14.6, D14.25, C14.4) is link 14's",
+  "verdict": "adds",
+  "other": "D14.25; C14.4; D14.6",
+  "adds": "that a 3.x arm for Legacy (3.1.1 or 3.2) runs the secondary-command-buffer path, for every pass on tilers since 3.1 (d92226b6), that DXVK's author turned off on desktop GPUs for hangs (8b751b0b, 'Tired of getting undebuggable GPU hangs'), so a hang on that arm is not evidence against Turnip alone: compare it with 2.4.1-gplasync on the same driver and record the DXVK version with every hang",
+  "why": "D14.25 and C14.4 hold the DXVK ladder (one version per session, never a driver change in the same test); D14.6 tiler mode's secondary command buffers. Nothing contradicts: the 3.x arms in D14.25's ladder are 3.1.1 and 3.2, which record every pass in one; tilers use them from 2.6 (00299b26, expert/dxvk/09-vulkan-requirements-and-drivers.md:261), so the 2.7.1-1 arm takes the path in part too. Its From cites D22.24, whose 'any 3.x' is wrong (D22.24's row contests D14.6, and D14.6 is right): cite D14.6."
+ },
+ {
+  "id": "L22.9",
+  "link": 12,
+  "verdict": "adds",
+  "other": "L12.10; D12.112; O12.2",
+  "adds": "that no 26.3.x release has the A8XX LRZ fixes (neither carries a Fixes: trailer, D22.29), so only a Turnip built from Mesa main after 4 Nov 2026 has them; O12.2's LRZ-on arm (B2) should name its build's Mesa commit, and a depth glitch there points first at a missing fix",
+  "why": "L12.10 holds that the LRZ arm must be a driver with the 4 Nov fix (AIO or R3); D12.112 that the fixes are on Mesa main only; O12.2 the B2 arm. Nothing contradicts."
+ },
+ {
+  "id": "L22.10",
+  "link": 13,
+  "verdict": "adds",
+  "other": "C13.1; L13.5",
+  "adds": "why an 11.0-3 test build is cheap: #142 is already in, the patches the launcher needs apply, and only three diagnostic call sites (one hunk each of 0002, 0004 and 0007, D22.31) need placing by hand",
+  "why": "C13.1 and L13.5 hold the rebuild on 63a44331fa and an 11.0-3 test build only for the anti-cheat mode (B13.8). Nothing contradicts."
+ },
+ {
+  "id": "L22.11",
+  "link": 4,
+  "link_why": "the source pool is a kit tool (kit/pool), as D21.9 and D22.34",
+  "verdict": "new",
+  "why": "No standing line says how a pool line may enter the chain (at its own label or lower; press stays [lead]; never [F7]); its data, D22.34, is also new on link 4."
+ },
+ {
+  "id": "L22.12",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.113; C5.14; L5.35; S5.1",
+  "adds": "the stop rule: a cooler run is stopped at the first moisture, whatever the screen's temperature reads",
+  "why": "D5.113 holds that Samsung throttles before the phone feels hot, C5.14 (headroom mark 0.55 by C45.1) the start check by its readings, with the CPU and GPU caps read with the game closed (so ours' 'GPU cap at 1,200 MHz' is heat check's reading, not the game's five-second line), and L5.35 and S5.1 the dew-point risk and that a colder mode waits on condensation (O9.20); no standing line says to stop at the first moisture. Nothing contradicts."
+ },
+ {
+  "id": "L22.13",
+  "link": 10,
+  "verdict": "new",
+  "why": "No line of links 1-20 mentions Samsung DeX (checked by a case-sensitive search); its data line D22.42 is also new on link 10. It leans on C10.1's hold on updates, which it cites through STATE."
+ },
+ {
+  "id": "L22.14",
+  "link": 11,
+  "link_why": "the GPU's clock steps, voltage corners and memory votes are link 11's (C11.11, L11.4, D11.8)",
+  "verdict": "adds",
+  "other": "C11.11; L11.4",
+  "adds": "the voltage-corner names of the step (1,050 to 1,200 MHz is TURBO_L1 to TURBO_L4, from D22.43), that this last 14 % of clock is bought with voltage alone, and the qualifier that a cap at level 2 (1,050 MHz) most likely loses little speed for a memory-bound frame",
+  "why": "L11.4 and C11.11 already infer that the 1,050-1,200 MHz steps are the costliest, as only the voltage rises there (memory pinned, D11.8), and that a lower cap may cost little speed; watts per step stay unmeasured (O11.9). Nothing contradicts."
+ },
+ {
+  "id": "L22.15",
+  "link": 5,
+  "verdict": "adds",
+  "other": "L11.2; L5.54; L20.7",
+  "adds": "the corner names of the 1 Dec log's steps (222 and 160 MHz are LOW_SVS_D2 and D3) and that adaptive clock distribution is off there and on at 1,200 MHz, as a further reason frame time need not scale with 1/clock from those steps",
+  "why": "L11.2 holds the 547 MHz memory vote at 160-222 MHz; L5.54 that the 28-64 ms full-clock scaling is a lead, a bound, not a measurement; L20.7 that clock scaling needs a band. Ours adds the corner and ACD reason; it does not contradict L20.7's band, which was fitted from 734 MHz, not from the bottom steps."
+ },
+ {
+  "id": "L22.16",
+  "link": 12,
+  "link_why": "how a Turnip takes TU_DEBUG switches in an app without an Environment field is link 12's (L12.35, L12.47), as D22.44 and D22.45",
+  "verdict": "adds",
+  "other": "L12.47; L12.35",
+  "adds": "that no Turnip with a built-in TU_DEBUG default is on offer for Banana Native (the released Swap2-Turnip lists no 0003, and no other build is known to carry one), so the property route is the only one",
+  "why": "L12.35 and L12.47 hold the adb setprop debug.mesa.tu.debug route for apps without an Environment field, set before the app starts, untested here (O12.6). Nothing contradicts."
+ },
+ {
+  "id": "L22.17",
+  "link": 14,
+  "verdict": "adds",
+  "other": "L17.3; S14.5; S14.6",
+  "adds": "which DXVK_CONFIG keys GameNative's default 2.4.1-gplasync reads: dxgi.maxFrameRate and dxgi.maxDeviceMemory work in every version, while dxvk.maxFrameRate, dxvk.tilerMode, dxvk.maxMemoryBudget and DXVK_SHADER_CACHE do nothing there, without a message",
+  "why": "L17.3 holds dxgi.maxFrameRate=30 as the one DXVK fallback cap; S14.5 says tilerMode's tiler path is 2.6 on; S14.6 lists DXVK_SHADER_CACHE as a switch without a version. No standing line says the 3.x keys are silently ignored by 2.4.1. Nothing contradicts."
+ },
+ {
+  "id": "L22.18",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line draws it: D14.15 keeps the DXVK version [inferred] and O14.2 asks the log for the driver, extensions and present mode, not the version. Its data, D22.55 (the DXVK: line), moves with this batch."
+ },
+ {
+  "id": "L22.19",
+  "link": 14,
+  "verdict": "new",
+  "why": "D14.19 holds DXVK 3.x's shader cache in the prefix's %LOCALAPPDATA%\\dxvk and the second-run rule, and O14.8 the ARM64EC against x86-64 A/B; no standing line says the two builds of one version share that cache or that it must be cleared before each arm. Add the step to O14.8's how when folding."
+ },
+ {
+  "id": "L22.20",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.36; D7.21",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:4636 (45 % at status 3, minute 14) and research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:7 (28 % before the charge that followed run A): about 6 W drawn and shed at status 3 (L5.36); research/fps/02-fold-7-heat-power-and-samsung-limits.md:80,82 (MyDrivers' points are [F7-other], one match each; the report's own estimate is 3-6 W, the MyDrivers method alone 3.2-4.2 W)",
+  "why": "Ours takes the reviewer's 3.2-4.2 W as the budget and calls D5.10's 3.6-5.6 W for outdoor 20 fps at or past the edge; L5.36, from the owner's run A, replaced D5.9's 3-4 W and L5.4's 'edge of 3-4 W' with about 6 W shed at status 3 (skin near 45 C). The reviewer's figure can stand only as one [F7-other] estimate for a 42.5 C back limit, and MyDrivers' points are not the only measured Fold 7 watts at a set frame rate: D7.21 holds ZOL's about 4 W at 59.9 fps. Its last clause (the cooler is the measured way to hold Link's house at 30) agrees with C5.16 and L5.31, one confounded run."
+ },
+ {
+  "id": "C22.1",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.37; C5.14",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:804-805 (run E on the porch, status 2, headroom 0.91-0.92: GPU cap 1,200 MHz, CPU 3,532 / 4,473) and :687 (Link's house, status 0, headroom 0.77: GPU cap 832, CPU 2,227 / 2,246)",
+  "why": "Ours calls a cool start the only lever on both clocks; L5.37 and C5.14 hold that the caps follow the app's load against its target as well as heat (lower caps at status 0 in the house, every cap at its top at status 2 on the porch), and the cooler (C5.16) is a second lever. 'Replaces C5.13' is already C5.14's. What holds: start cool (C45.1, C5.22), with MemAvailable 8,000 MiB or more (D5.43, B5.4)."
+ },
+ {
+  "id": "C22.2",
+  "link": 6,
+  "verdict": "contests",
+  "other": "C7.8; C5.6; D5.193; D5.195",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/08-proof-plan.md:43 (corrected 5 Dec: the GPU cap is 'not a pass mark in play', run E's house the case; heat is judged by thermal status and headroom), :45 (the CPU-cap row withdrawn) and :52 (f7 heat log judges heat by thermal status and headroom only and reports the caps as notes; kit/f7kit/heatlog.py:87, CAPS_NOT_HEAT); research/fps/07-proving-a-30-fps-floor.md:139 ('judge each run by its pass test and by the late-frame test of section 1')",
+  "why": "Ours' second half judges Ocarina by the late-frame floor, not report 12's pass test; C7.8 keeps report 12's rule for its heat runs (C5.6) beside the late-frame test, as FPS 07 does, and the reason ours gives (L22.4: the pass test fails runs that held their target) went on 5 Dec, when the cap rows became notes in the report and in f7 heat log (D5.193, D5.195). Its first half, keep Automatic settings off, stands: D6.23's lead holds it, with L22.3's reason (its warm rule misreads this phone), wider than C6.4's 'off for run A and the A/B'. D6.23's lead and STATE.md:57 cite C22.2 for that half: retarget them at the fold, to D6.23 or the line L22.3's addition makes."
+ },
+ {
+  "id": "C22.3",
+  "link": 12,
+  "link_why": "it is the rule for GTA V's Turnip A/Bs, drawn from L22.5 (link 12); the setting it pins is S14.8's",
+  "verdict": "contests",
+  "other": "S14.8",
+  "right": "ours",
+  "evidence": "research/fps/04-gta-v-in-gamenative.md:180 (GTA V may reset its settings when the adapter name changes; GameNative passes the driver's own device name, so a Turnip-Qualcomm swap can trigger it [inferred from source; untested]; guard: open Settings > Graphics after every driver change)",
+  "why": "S14.8's state says dxgi.customDeviceDesc is not needed unless a game warns about its GPU; GTA V's reset is silent, so a driver A/B needs the name pinned (as STATE's open item 3 already says, citing C22.3) and the settings checked. The reset itself is inferred and untested, so this is a precaution; fps/04's own guard is the settings check plus -ignoreDifferentVideoCard (unconfirmed, :178). Change S14.8's state when folding."
+ },
+ {
+  "id": "O22.2",
+  "link": 13,
+  "link_why": "FEX's option parsing and the values GameNative writes to FEX's files (D22.8, L22.6, D8.16) are link 13's",
+  "verdict": "new",
+  "why": "No standing line answers whether GameNative writes 1 or true: D8.16 and D8.52 read FEXCoreManager.java for which programs get files and which presets, not the value format."
+ },
+ {
+  "id": "O22.3",
+  "link": 12,
+  "link_why": "Turnip builds' platform-sdk-version (O12.13, D12.144) is link 12's",
+  "verdict": "adds",
+  "other": "O12.13",
+  "adds": "an expectation of 35 or more for V30 and V38, from Meson's default level of 35 (D22.21), and that the answer also decides D22.21 and O12.1",
+  "why": "O12.13 asks the same for V30, V38, AIO and R3 (with android-strict), by the same two routes (the build script, or the extension list: maintenance5 and 6, L12.32 adding load-store-op-none), expecting 'no basis per zip; one builder passes 34 then 36 (D12.144)'. Meson's default is a prior, not a reading of any zip, so the two expectations do not conflict: fold ours into O12.13 and keep its caution."
+ },
+ {
+  "id": "O22.4",
+  "link": 17,
+  "link_why": "it settles S17.32 (Disable child process restrictions) and C17.5's open question, both link 17's, which cite O22.4 by ID",
+  "verdict": "new",
+  "why": "No standing O line asks it; S17.32 and C17.5 say the limit's state is unread (L25.1, O22.4), and D10.131 has f7 doctor read the persist flag since 5 Dec, with no reading recorded. Its expectation cites D17.31, which is replaced by D25.24 and L25.1 (unread): restate it without that authority."
+ },
+ {
+  "id": "O22.6",
+  "link": 17,
+  "link_why": "the audio driver is a GameNative container setting (O17.8, S17.13)",
+  "verdict": "adds",
+  "other": "O17.8",
+  "adds": "a cool-start A/B of GNAudio against PulseAudio at a 30 cap on 1.4.2 or later, judged by the f7 bench verdict and the battery temperature, with the expectation of no measurable difference (sound is a small share of the CPU)",
+  "why": "O17.8 asks what 1.4.2's new settings, GNAudio among them, do here and expects nothing for GTA V's speed; ours adds the heat question and a method. Nothing contradicts."
+ },
+ {
+  "id": "O22.7",
+  "link": 14,
+  "link_why": "the source and patches of GameNative's DXVK build are DXVK's (D22.54, D22.55 move to link 14)",
+  "verdict": "new",
+  "why": "No standing O line asks which source GameNative's 2.4.1-gplasync is built from or what patches it carries. Its second question is already answered: D17.3 (GameNative's code at v1.4.1) sets DXVK_ASYNC=1 and DXVK_GPLASYNCCACHE=1 from the version's name. Fold it as partly answered by D17.3; whether the build honours DXVK_ASYNC still hangs on its source."
+ },
+ {
+  "id": "O22.8",
+  "link": 20,
+  "link_why": "measured watts in play are link 20's open items (O20.4, O20.10, O20.16)",
+  "verdict": "contests",
+  "other": "O20.4; L5.36",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:4636 and research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:7 (run A: 45 % to 28 % in about 27 min, about 6 W in play); research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log:904,13509 (run E: 50 % to 28 %, about 8.5 W)",
+  "why": "Ours expects near 2.5 W in a light scene and above 3.5 W outdoors (D5.52's marks); L5.36 partly replaced D5.52 ('neither run came near the 2.5 and 3.5 W targets in play': about 6 W bare in run A, Link's house included, about 8.5 W cooled) and O20.4 expects about 8.5 W cooled, more bare. Keep ours' method (f7 bench unplugged, per scene, sign and unit checked against dumpsys battery, D45.16) as an addition to O20.4, with O20.4's expectation."
+ },
+ {
+  "id": "D45.1",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.56; D5.57",
+  "adds": "the 5 Dec dump (research/12-fold7-heat-fix/logs/2026-12-05-1447-thermalservice.txt, lines 33-35) holds the same skin and headroom tables",
+  "why": "D5.56 and D5.57 hold the table, its light, moderate, severe and critical lines and headroom = (skin - 15) / 30, from the 3 Dec dump and both of 4 Dec; D5.74 holds run A's steps (status 1 at 0.84, 2 at 0.92, 3 at 1.00). Nothing contradicts. D5.193, L5.63 and STATE cite D45.1: retarget at the fold."
+ },
+ {
+  "id": "D45.2",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.59",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:2745 (rising, the first pace line at status 1, headroom 0.84, about 40 C; every earlier line reads status 0); research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt:27 (the 38.7 C current with mStatus=1 was read while cooling after the title warm-up, as D5.59 says) and :33 (38.0 is the table's index 0, which has no defined use: D5.164)",
+  "why": "Ours says the skin's mStatus turns 1 from about 38 C; rising, it turned 1 at 40 C (headroom 0.84), and 38.7 C at status 1 was a reading on the way down, as the status clears late (D5.59, D5.166, C5.22). The rest of ours is held: the battery's 55 and 85 C (D5.58), the seven sensors with no GPU sensor and no cooling device (D5.117, D5.189), the stale cached block (D20.6, D20.41); the 5 Dec dump (lines 10-35) shows the same, at status 0 with a current skin of 31.3 C."
+ },
+ {
+  "id": "D45.3",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.52; D18.44",
+  "adds": "run A2's warm-up of 5 Dec: 3,294 of 3,484 pipeline keys in 3.5 s, 7 left out (research/12-fold7-heat-fix/logs/2026-12-05-140215-fold7-oot-run-a2.log line 494; ours rounds the time to 4 s)",
+  "why": "D18.52 holds the 3 Dec title-screen warm-up finishing (3,286 of 3,476 keys in 4.7 s) and run A's start warming in 3.5 s; D18.44 the end line's form with its 'K left out'. Nothing contradicts; give the log's 3.5 s, not 4 s."
+ },
+ {
+  "id": "D45.4",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.75; D5.76",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:271 (run A at status 3, headroom 1.03, CPU caps 960 / 1,017), :390 (status 3 at 0.94), :306 (GPU cap 525), :251 (GPU cap 1,100), :389 (CPU caps 2,918 / 3,283); ours copies research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:32, a summary of the log",
+  "why": "Ours gives the status-3 stretch as headroom 0.96-1.00, GPU cap 607-900 MHz and CPU caps 1,785-2,745; the log has 0.94-1.03 over its 331 lines (0.96-1.00 on most: D20.38), the GPU cap 525-1,100 and the CPU caps 960-2,918 / 1,017-3,283 (D5.75, D5.76). The rest of ours is held: the check at 0.69 after a restart (D5.180, D5.74), the save at 0.71 and status 1, 2 and 3 at +10 s, +35 s and about +3 min (D5.74), the house and porch rows (D5.77, D5.79), the end at 42.0 C and status 3 (D5.84)."
+ },
+ {
+  "id": "D45.5",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.91; L5.29; L11.27",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:624 (the house at status 0 from headroom 0.73, 03:11:29), :876 (the porch at status 2 at 0.83, 03:32:32); research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:47 (corrected 4 Dec: 43 ms is the replay thread's own CPU; the host's frame was 84 ms, 41 of it waiting for the encoder thread, which ran 61 ms a frame)",
+  "why": "Ours takes the notes' table: the house at 0.75-0.80 (the log: 0.73-0.80, D5.91), the porch's status 2 at 0.85-0.94 (the log: 0.83-0.94 over all 89 lines, L5.29), and 'host CPU about 43 ms a frame', which the notes corrected: the host's frame was 84 ms (L11.27, D5.96; GPU 48.6 ms by the log's median, 48.5 in the notes). Its 'started at 0.47, skin 29.1 C' is the 03:01 reading, before the cooler went on (D5.69); the log began at 0.60 (D5.88) and the save loaded at 0.55 (chain-inbox/2026-12-04-fold7-runs/timeline.tsv:618-619): name the moment. The rest is held: D5.87, D5.90, D5.92, D5.95, D5.98, D5.99, D5.100. D7.2's bold lead cites D45.5 for the cooled porch's 12 fps: retarget to D5.95."
+ },
+ {
+  "id": "D45.6",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.194",
+  "adds": "run A2's start and heat: status 0 at headroom 0.67, battery 31 C, no restart, 1,481 s; the save at about 120 s; status 2 first at 169 s (about 50 s after the load), 3 at 424 s (about 5 min after it); status 2 or worse in 262 of 294 windows, 3 in 211; the GPU cap under 1,020 MHz in 246 windows (443-967); CPU caps down to 960 / 1,017; MemAvailable down to 995 MiB; swap in use 3,106 to 9,092 MiB",
+  "why": "D5.194 holds A2's light and open frame rates, explains the 21.5 (20.0 at status 3) and 11.7 as read with the old 1,000-draw split, and already partly replaces D45.6 for them; no standing line holds the rest. Keep the 'Partly replaced by D5.194' mark. D5.194 and STATE cite D45.6: retarget at the fold."
+ },
+ {
+  "id": "D45.7",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D10.134",
+  "adds": "the cool-down after run A2, open and bare, posture and screen not recorded: stopped at 14:27 at headroom 0.98 (about 44 C); skin 34.0 C at 14:35; 31.1-31.3 C at 14:47, when heat wait --headroom 0.55 passed at once",
+  "why": "D10.134 holds the 14:47 check after A2, game closed, at headroom 0.54; D5.180 holds the only other cool-down measured, after run A on 4 Dec. Nothing contradicts. STATE cites D45.7: retarget."
+ },
+ {
+  "id": "D45.8",
+  "link": 10,
+  "verdict": "contests",
+  "other": "D19.47; D10.1; D10.25",
+  "right": "ours",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1447-getprop.txt:19-20 (ro.hardware.egl=adreno; persist.graphics.egl empty) and :4 (ro.boot.rp=5); research/12-fold7-heat-fix/logs/2026-12-05-1447-device-states.txt:2-7 (six states: CLOSED, TENT, HALF_OPENED, OPENED, CONCURRENT_INNER_DEFAULT, CONCURRENT_OUTER_DEFAULT)",
+  "why": "D19.47 says ro.hardware.egl is unread on the owner's phone, D10.1 that ro.boot.rp is not read and D10.25 that the Fold 7's own list of device states is unread; all three are read here (adreno with persist empty, as D19.47 found on the carrier model; rp 5, which confirms D10.2's binary 5; six states). Fold ours as a new line and mark those three clauses. No standing line holds the rest: D10.7 and D10.8 are the carrier SM-F966U's values [F7-other], which agree, and D10.58 is the 3 Dec kernel read. It mostly answers O10.1 (marked), partly O9.11 (its platform lines), and O10.6's fold-state list (more than the three states O10.6 expects; a fold and the other games stay open), which L10.15 also waits on. O10.1, C10.10 and STATE cite it: retarget."
+ },
+ {
+  "id": "D45.9",
+  "link": 10,
+  "verdict": "contests",
+  "other": "D13.23; L10.11; L13.13; L13.52; D13.261; D2.9",
+  "right": "ours",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt:1 (Features: lrcpc, ilrcpc, uscat, afp, flagm, flagm2, rpres among them; no lrcpc3, sve, sme, mte or cssc), :2-3 (implementer 0x51, part 0x001); research/12-fold7-heat-fix/logs/2026-12-05-1447-getprop.txt:24 (dalvik.vm.isa.arm64.variant=oryon)",
+  "why": "Each says this phone's own CPU flags are unread (D13.23 'The Fold 7's own line is unread'; L10.11, L13.13, L13.52 and D13.261 likewise; D2.9 'the SVE flag has not been read from the phone'); they are read here and agree with D13.23's SM8750 list (lrcpc, ilrcpc, uscat and afp present; no sve, sme, lrcpc3 or mte) and D10.20's oryon-1 model, so D13.261's condition (cores reporting LRCPC2) holds. Fold ours as a new line and mark those clauses. It also answers O13.23: flagm, flagm2, afp and rpres are in the Features line and cssc is not, as O13.23 expected (RPRES, there 'unknown', is present). O10.1 and C10.10 cite it: retarget."
+ },
+ {
+  "id": "D45.10",
+  "link": 11,
+  "verdict": "new",
+  "why": "No standing line holds this phone's two packages: D12.49 is another owner's SM-F966U and a Canadian SM-F966W. It answers O10.3 and O12.8 (both shells: no lib folder and primaryCpuAbi null, L12.65's placeholder test) and the updatable-driver part of O11.1; L45.6 carries the contests with L10.19, L11.16 and L12.18. O10.1, C10.10 and STATE cite it: retarget."
+ },
+ {
+  "id": "D45.11",
+  "link": 11,
+  "verdict": "new",
+  "why": "No standing line holds these values. D11.12 and D5.39 are already marked partly replaced by it and O11.2 partly answered; D2.20, D5.20, L7.34, C10.10, O10.1, L10.37, L11.26, S11.5, D11.89, B11.7, O11.24 and STATE cite it: retarget. It also partly answers O10.20 (max_gpuclk reads) and O11.10's on-phone part (freq_table_mhz holds revision 2's 15 steps), and bears on O12.29 (the chip revision, from KGSL's gpu_model, not Turnip's deviceID)."
+ },
+ {
+  "id": "D45.12",
+  "link": 11,
+  "verdict": "new",
+  "why": "No standing line holds the query's result. O11.3 is marked partly answered by it; it also answers O11.17's query part (no counter or render-stage source, queried with no tool running) and narrows D11.65's 'unknown' to that, while O11.17 notes a producer may start only with a tool; libgpudataproducer.so is present. O10.1, C10.10 and STATE cite it: retarget."
+ },
+ {
+  "id": "D45.13",
+  "link": 10,
+  "verdict": "contests",
+  "other": "D10.74",
+  "right": "ours",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1458-zram.txt:5 (backing_dev: /dev/block/loop50) and :1 (bd_stat); research/12-fold7-heat-fix/logs/2026-12-05-1447-swap.txt:1 (/proc/swaps: Permission denied)",
+  "why": "D10.74 ends 'Whether the Fold 7 has one is not known' (a zram writeback file on flash); zram0 has a backing device, /dev/block/loop50 (the file behind it is unread). Fold ours as a new line and mark that clause. It answers O10.2 by its own test (a path in backing_dev means write-back) and partly O10.11 (backing_dev and bd_stat read; what fills the swap is still open); D10.78 holds mainline's bd_stat fields, and O45.5 asks for Samsung's 17. O10.1, C10.10 and STATE cite it: retarget."
+ },
+ {
+  "id": "D45.14",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.197; D5.60",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1447-heat-check.txt:3 (the fix line: 'restart the phone or close other apps (aim for 8000 or more)'); research/12-fold7-heat-fix/logs/2026-12-05-1447-meminfo.txt:15-16 (SwapTotal 20,971,516 kB, SwapFree 18,113,264 kB: 2,858,252 kB in swap)",
+  "why": "D5.197 already partly replaces D45.14: the swap was 2,791 MiB, which is 2.73 GiB, not 2.79, and the check asked to restart the phone or close other apps, not for a restart. Its 'a restart left 4,706 MiB' reads as swap carried over; D5.60: zram starts empty at boot, so the swap had refilled (D20.77 uses the same 'left')."
+ },
+ {
+  "id": "D45.15",
+  "link": 11,
+  "verdict": "new",
+  "why": "No standing line holds vkjson's top-level apiVersion. O11.1's expectation 'vkjson's apiVersion 1.3.284' must mean the device's properties.apiVersion, as the top-level one is the loader's 1.4.0 (research/12-fold7-heat-fix/logs/2026-12-05-1458-vkjson-head.txt:3): note it in O11.1 at the fold. D11.42's 'unread here' still holds for all but these 400 bytes; O45.4 (O11.1) reads the rest."
+ },
+ {
+  "id": "L45.1",
+  "link": 5,
+  "verdict": "same",
+  "other": "L5.63",
+  "why": "L5.63 replaces it (its 'Replaced by L5.63' mark stands) and holds every figure: 0.70 is 36 C, 0.80 is 39 C, 0.85 is 40.5 C, 0.55 is 31.5 C, a degree is 0.033 of headroom; the start check's mark is 0.55 since the merge (D5.192), 0.70 being heat log's."
+ },
+ {
+  "id": "L45.2",
+  "link": 5,
+  "verdict": "adds",
+  "other": "L5.30; C5.27; D5.192",
+  "adds": "run A2 as a second bare run started at 35-36 C: moderate about 50 s and severe about 5 min after the save loaded, against run A's 35 s and about 3 min; the 0.70 mark leaves 9 C to the severe line, which play spends in minutes, so it is no cool start, and 0.55 is the next mark to try [inferred: one cooled run, no bare run from 0.55]",
+  "why": "L5.30 holds run A's steps from 0.70 and that a start at 0.70 buys seconds under this load; C5.27 and D5.192 hold the kit's start mark 0.55 (heat log still 0.70). Nothing contradicts, but name the cooled run's moments at the fold: its 29 C is the 03:01 reading, before the cooler went on (D5.69); the log began at 0.60, about 33 C (D5.88), and the save loaded at 0.55, about 31.5 C, with the cooler just on (chain-inbox/2026-12-04-fold7-runs/timeline.tsv:618-619), against run A's 0.71 (research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:28). So the one cooled run is also the one start near 0.55, as ours' bracket says. C45.1 rests on it."
+ },
+ {
+  "id": "L45.3",
+  "link": 11,
+  "link_why": "the porch's host and GPU work a frame, and what 20 fps outdoors needs, are L11.27's and L11.31's",
+  "verdict": "contests",
+  "other": "L11.27; L11.31",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:47 (corrected 4 Dec: 43 ms is the replay thread's own CPU; the host's frame was 84 ms, 43 of work and 41 waiting for the encoder thread, which ran 61 ms a frame, 33 of them in 1,822 pass calls) and :43 (the same in the table)",
+  "why": "Ours sets 'host CPU about 43 ms' against the 50 ms a 20 fps frame allows, so only the GPU's 48.5 ms looks near the limit; the host's frame was 84 ms and the encoder thread alone 61 ms (L11.27, L11.31). So the lever is the host's work, fewer render passes first (C5.17, L11.29), draw distance only as far as it removes passes. Its conclusion that cooling alone does not reach 20 outdoors is L11.31's and C5.17's."
+ },
+ {
+  "id": "L45.4",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.31; D5.194",
+  "right": "theirs",
+  "evidence": "chain/05-heat.3.md:55 (D5.194: A2's light scenes at status 3 ran 19.9 fps, 20.0 with the old split; 21.5 is all statuses); research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:19 (the cooler re-seated at 3:14, 3:15 and 3:21); chain-inbox/2026-12-04-fold7-runs/timeline.tsv:618 (run E's save loaded at headroom 0.55) against research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:28 (run A's at 0.71); chain/05-heat.3.md:41 (D5.180: battery 26.1 against 33.3 C before the two runs)",
+  "why": "Ours credits the house gain to the cooler; L5.31 and C5.16 hold that it is not the cooler's alone (a cooler start with less stored heat, a slipping mount; L20.27: a difference between two sessions). Its '21.5 at status 3' is A2's light-scene median over all statuses, and D5.194 replaces A2's frame rates. 'Open ones work-bound' is C5.17's and L11.27's."
+ },
+ {
+  "id": "L45.5",
+  "link": 11,
+  "verdict": "adds",
+  "other": "L10.37; D11.89; D11.11",
+  "adds": "the GPU busy share (gpu_busy_percentage) and the GPU's temperature (temp) read over adb too, idle, 5 Dec (D45.11)",
+  "why": "L10.37 holds that only gpuclk is refused and that the kit reads clock_mhz and the caps, all read idle on this phone; D11.89 which kit command reads which file (bench whatever app runs; heat check and heat wait gpu_clock_stats); D11.11 that two gpu_clock_stats reads give exact time per step. Nothing contradicts. C45.3 brings the same addition: fold it once. Its marks on L10.16, L7.22 and L7.24 (partly replaced) and L11.6 (replaced), and B11.1 and B11.6, name L45.5: retarget."
+ },
+ {
+  "id": "L45.6",
+  "link": 11,
+  "verdict": "contests",
+  "other": "L10.19; L11.16; L12.18",
+  "right": "ours",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1458-qualcomm-driver-package.txt:2-5 ('total 4': one 8,503-byte APK, no lib folder; primaryCpuAbi=null); research/12-fold7-heat-fix/logs/2026-12-05-1458-samsung-driver-package.txt:2-5 (one 13,101-byte APK, no lib folder; primaryCpuAbi=null)",
+  "why": "L10.19 and L12.18 say Qualcomm's pre-release package is unread and L11.16 that what it holds is unknown; read on 5 Dec, both packages on this phone are shells, L12.65's placeholder test (primaryCpuAbi null). Mark those clauses. It answers O10.3 and O12.8; C45.4 follows from it."
+ },
+ {
+  "id": "L45.7",
+  "link": 10,
+  "verdict": "contests",
+  "other": "L10.13; S10.9",
+  "right": "ours",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1458-zram.txt:5 (backing_dev: /dev/block/loop50) and :1 (bd_stat's third number 2,207,232, 8.4 GiB in 4 KB pages if read as mainline's bd_writes)",
+  "why": "L10.13 ends 'Whether swapping also writes to storage is unread' and S10.9's state says the same (O10.2); zram0 has a backing device and, read as mainline's bd_stat, 8.4 GiB was written to it since start [inferred: Samsung's layout unread, O45.5]. Mark both. It answers O10.2 and moves C10.5's status ('O10.2 settles whether swap writes to storage')."
+ },
+ {
+  "id": "L45.8",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.180",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:49 (run A's cool-down of 4 Dec: skin 42.0 to 36.0 C, READY after 3.0 min)",
+  "adds": "A2's cool-down from severe to 0.54 within 20 min, open and bare, most of it (10 C) in the first 8 min",
+  "why": "Ours calls A2's cool-down (5 Dec) the first; run A's (4 Dec, D5.180) came first. A2's figures are new and fold with D45.7 (0.98 at 14:27, 34.0 C at 14:35, 0.54 at 14:47); that heat wait should log each cool-down is the proof plan's run J."
+ },
+ {
+  "id": "C45.1",
+  "link": 5,
+  "verdict": "new",
+  "why": "No standing conclusion states it: C5.14 has the old 0.70 and is marked partly replaced by C45.1; C5.27 and D5.192 give 0.55 as the kit's start mark since the merge, citing C45.1. Its 'after a restart' agrees with C5.12 and C10.5. C5.7, C5.14, D5.192, C5.27, B5.4, D7.52, O9.32 and STATE cite it: retarget."
+ },
+ {
+  "id": "C45.2",
+  "link": 5,
+  "verdict": "contests",
+  "other": "O9.13; C5.17",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/08-proof-plan.md:62 (the proof plan's run C, from before run E: cap 20, Draw distance Medium; ours' source); research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:47 (the porch's host frame 84 ms, the encoder thread 61 ms a frame, 33 of them in 1,822 pass calls); research/12-fold7-heat-fix/README.md:48 (660-900 render passes a frame with Keep cave walls on took over half a host thread)",
+  "why": "Ours makes run C Draw distance Medium, then Short; O9.13, written after run E, makes it Short with fog and shadows against Keep cave walls off, and C5.17 puts Keep cave walls off first, since the host's frame, not the GPU, sets the porch. 'At 30 in light scenes it needs a cooler or air' overstates C5.16 and L5.31: one confounded cooled run, and no bare run from 0.55 yet (O45.2)."
+ },
+ {
+  "id": "C45.3",
+  "link": 11,
+  "verdict": "adds",
+  "other": "L10.37",
+  "adds": "the busy share, the GPU's temperature and the time per step (gpu_clock_stats) read over adb too; read once, idle, not yet during a game (O45.3)",
+  "why": "L10.37 holds that adb reads the GPU clock (clock_mhz) and its limit (max_gpuclk, max_clock_mhz, thermal_pwrlevel), only gpuclk refused, read idle on this phone. Nothing contradicts. L45.5 brings the same addition: fold it once. The partly-replaced marks on C11.5, C10.7 and C5.7, and STATE, name C45.3: retarget."
+ },
+ {
+  "id": "C45.4",
+  "link": 11,
+  "verdict": "adds",
+  "other": "C11.8",
+  "adds": "on this firmware neither updatable driver package holds a driver (both shells: D45.10, L45.6), so no driver can come from them; STATE's open item 10 is closed",
+  "why": "C11.8 holds that a newer official driver comes only inside firmware and that the slots are a lead, not a route, 'until O11.1 finds a real driver in the pre-release package'; ours settles that condition. Nothing contradicts. S11.2's state ('reopen if O11.1 finds a real driver') and C10.8's status ('Unproven: nothing tried'; O10.3's look is done) move with it."
+ },
+ {
+  "id": "C45.5",
+  "link": 10,
+  "verdict": "contests",
+  "other": "L5.33; D20.77",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:7 (4,706 MiB in swap minutes after the 4 Dec restart, refilled) and :43 (run A's first memory line: swap in use 3,610 MiB); research/12-fold7-heat-fix/logs/2026-12-05-140215-fold7-oot-run-a2.log:416 (3,106 MiB at A2's start, no restart); kit/f7kit/heat.py:41-43",
+  "why": "Ours restarts to shed swap 'carried over from play'; L5.33 and D20.77 hold that a restart is not shown to bring swap down, as zram refills after boot (D5.60): run A, after a restart, began with more swap than A2 did without one. The rule (restart before a session) is C10.5's and C5.12's; what swap costs is C5.18's open item. Aside: heat.py's comment still says the phone 'kept' 4,706 MiB after the restart."
+ },
+ {
+  "id": "O45.1",
+  "link": 9,
+  "link_why": "a run to make next; O9.13 is the same run C",
+  "verdict": "contests",
+  "other": "O9.13",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:47 (the host's frame 84 ms: 43 of work, 41 waiting for the encoder thread, which ran 61 ms a frame); research/12-fold7-heat-fix/README.md:48 (render passes with Keep cave walls on took over half a host thread)",
+  "adds": "a heat check before and after the run, for the GPU's time per step (gpu_clock_stats)",
+  "why": "Both are run C on the porch with the cooler. Ours tests Draw distance Medium, then Short, and expects 15-19 fps with Medium because 'the GPU time falls more than the host CPU's 43 ms'; the host's frame is 84 ms (L11.27), so O9.13 tests Short with fog and shadows against Keep cave walls off and expects 16-19 fps from a 30-40 % cut however far the GPU falls. Ours' heat check before and after can join O9.13."
+ },
+ {
+  "id": "O45.2",
+  "link": 9,
+  "link_why": "a run to make next, as O9.13 and O9.14 are; O20.11 (link 20) asks for the same bare heating runs for the model",
+  "verdict": "adds",
+  "other": "O20.11",
+  "adds": "a bare run from headroom 0.55 exactly: as run A, after a restart, about 30 min of rest and heat wait --headroom 0.55; compare the status-3 times too; it decides C45.1",
+  "why": "O20.11 asks for two bare heating runs from about 0.50-0.65 and forecasts status 2 about 116 s after the load from 0.60 and 202 s from 0.50; ours expects only 'later than runs A and A2'. Nothing contradicts."
+ },
+ {
+  "id": "O45.3",
+  "link": 11,
+  "verdict": "contests",
+  "other": "O11.2",
+  "right": "neither",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt:11 (thermal_time 68381, unit unread, read idle after run A2) and :5 (gpu_clock_stats)",
+  "why": "O11.2 expects thermal_time to stay 0 in a hot run, as only the kgsl cooling device moves it (D11.10, D11.49); ours expects it to grow while throttled. The one read so far does not decide: thermal_time was 68381 at idle after run A2, so something moved it since start, A2's throttling or one of that device's triggers (10 % charge, battery current limits, 78-95 C). True now: it is not 0 on this phone; what moves it, and both units (ours guesses microseconds), need O45.3's two reads during a game. Fold ours into O11.2 with that expectation. D11.89 and STATE cite O45.3: retarget."
+ },
+ {
+  "id": "O45.4",
+  "link": 11,
+  "verdict": "adds",
+  "other": "O11.1",
+  "adds": "leave identifiers out of the stored vkjson; it settles D45.15 (the driver's own version, past the first 400 bytes)",
+  "why": "O11.1 holds the read (adb shell cmd gpu vkjson, the whole profile, before any update) and expects apiVersion 1.3.284 and driverVersion 0x80320027, which is 512.800.39. Nothing contradicts. STATE cites O45.4: retarget."
+ },
+ {
+  "id": "O45.5",
+  "link": 10,
+  "verdict": "new",
+  "why": "D10.78 holds mainline's bd_stat fields; no standing open item asks for Samsung's 17-field layout."
+ }
+]

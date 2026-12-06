@@ -1,0 +1,1067 @@
+{
+ "D22.11": {
+  "to": [
+   "D13.202",
+   "D13.203"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.202 holds it; D13.203 holds it"
+ },
+ "D22.14": {
+  "to": [
+   "D12.106",
+   "D12.107"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.106 holds it; D12.107 holds it, with what it adds"
+ },
+ "D22.15": {
+  "to": [
+   "D13.136"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.136 holds it"
+ },
+ "D22.19": {
+  "to": [
+   "L15.21",
+   "MTD1"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L15.21 holds it; what it adds is the new line MTD1"
+ },
+ "D22.20": {
+  "to": [
+   "L12.53"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.53 holds it"
+ },
+ "D22.21": {
+  "to": [
+   "D12.136"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.136 holds it"
+ },
+ "D22.27": {
+  "to": [
+   "D17.48",
+   "D12.41"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D17.48 holds it, with what it adds; D12.41 holds it"
+ },
+ "O22.1": {
+  "to": [
+   "O13.20"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O13.20 holds it"
+ },
+ "O22.5": {
+  "to": [
+   "O12.26"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O12.26 holds it"
+ },
+ "D30.1": {
+  "to": [
+   "D12.240"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.240 holds it"
+ },
+ "D30.2": {
+  "to": [
+   "D12.241"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.241 holds it"
+ },
+ "D30.3": {
+  "to": [
+   "D14.52"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.52 holds it, with what it adds"
+ },
+ "D30.4": {
+  "to": [
+   "D12.242"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.242 holds it"
+ },
+ "D30.5": {
+  "to": [
+   "D12.243"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.243 holds it"
+ },
+ "D30.6": {
+  "to": [
+   "D12.244"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.244 holds it; what D30.6 adds is not carried: its 'only main of 17 Nov or later' is not established at the source, as the fix may be picked into 26.3.x"
+ },
+ "D30.7": {
+  "to": [
+   "D12.245"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.245 holds it, with what it adds"
+ },
+ "D30.8": {
+  "to": [
+   "D12.246"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.246 holds it; what D30.8 adds is not carried: it is not at the source"
+ },
+ "D30.9": {
+  "to": [
+   "D12.247"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.247 holds it; what D30.9 adds is not carried: it is not true at the source"
+ },
+ "D30.10": {
+  "to": [
+   "D12.248"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.248 holds it"
+ },
+ "D30.11": {
+  "to": [
+   "D12.249"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.249 holds it"
+ },
+ "D30.12": {
+  "to": [
+   "D12.117",
+   "MTD2"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.117 holds it; what it adds is the new line MTD2"
+ },
+ "D30.13": {
+  "to": [
+   "D12.117",
+   "D12.118",
+   "MTD2"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.117 holds it; what it adds is in the new line of its sibling row D30.12 (MTD2) and in D12.118 (the setting for vkd3d with Unreal Engine 5 and named games)"
+ },
+ "D30.14": {
+  "to": [
+   "D12.118"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.118 holds it, with what it adds"
+ },
+ "D30.15": {
+  "to": [
+   "D12.250"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.250 holds it"
+ },
+ "D30.16": {
+  "to": [
+   "D12.251"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.251 holds it, with what it adds"
+ },
+ "D30.17": {
+  "to": [
+   "D12.115",
+   "MTD3"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.115 holds it; what it adds is the new line MTD3"
+ },
+ "D30.18": {
+  "to": [
+   "D12.252"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.252 holds it"
+ },
+ "D30.19": {
+  "to": [
+   "D12.253"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.253 holds it; what D30.19 adds is not carried: it is not at the source"
+ },
+ "D30.20": {
+  "to": [
+   "D12.254"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.254 holds it"
+ },
+ "D30.21": {
+  "to": [
+   "D12.255"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.255 holds it"
+ },
+ "D30.22": {
+  "to": [
+   "D12.256"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.256 holds it; what D30.22 adds is not carried: it is not true as written: no switch changes the count, but one turns prefetch off"
+ },
+ "D30.23": {
+  "to": [
+   "D12.83"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.83 holds it, with what it adds"
+ },
+ "D30.24": {
+  "to": [
+   "D12.257"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.257 holds it"
+ },
+ "D30.25": {
+  "to": [
+   "D12.258"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.258 holds it"
+ },
+ "D30.26": {
+  "to": [
+   "D12.262"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.262 holds it, with what it adds"
+ },
+ "D30.27": {
+  "to": [
+   "D12.259"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.259 holds it, with what it adds"
+ },
+ "D30.28": {
+  "to": [
+   "D12.260"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.260 holds it"
+ },
+ "D30.29": {
+  "to": [
+   "D12.261"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.261 holds it"
+ },
+ "D30.30": {
+  "to": [
+   "D12.262"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.262 holds it"
+ },
+ "D30.31": {
+  "to": [
+   "D12.263"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.263 holds it, with what it adds"
+ },
+ "D30.32": {
+  "to": [
+   "D12.264"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.264 holds it; what D30.32 adds is not carried: it is stale: the report was corrected"
+ },
+ "D30.33": {
+  "to": [
+   "D12.265"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.265 holds it; what D30.33 adds is not carried: its note on the report's date is stale; the 24 Nov cut-off is L12.55"
+ },
+ "D30.34": {
+  "to": [
+   "D12.266"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.266 holds it"
+ },
+ "D30.35": {
+  "to": [
+   "D12.267"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.267 holds it; what D30.35 adds is not carried: it is not at the source"
+ },
+ "D30.36": {
+  "to": [
+   "D12.268"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.268 holds it"
+ },
+ "D30.37": {
+  "to": [
+   "D12.269"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.269 holds it"
+ },
+ "D30.38": {
+  "to": [
+   "D12.270"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.270 holds it"
+ },
+ "D30.39": {
+  "to": [
+   "D12.271"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.271 holds it"
+ },
+ "D30.40": {
+  "to": [
+   "D12.272"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.272 holds it"
+ },
+ "D30.42": {
+  "to": [
+   "D12.274"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.274 holds it"
+ },
+ "D30.43": {
+  "to": [
+   "D12.275"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.275 holds it, with what it adds"
+ },
+ "D30.44": {
+  "to": [
+   "D12.276"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.276 holds it"
+ },
+ "D30.45": {
+  "to": [
+   "D12.277"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.277 holds it"
+ },
+ "D30.46": {
+  "to": [
+   "D12.278"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.278 holds it, with what it adds"
+ },
+ "D30.47": {
+  "to": [
+   "D12.279"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.279 holds it, with what it adds"
+ },
+ "D30.48": {
+  "to": [
+   "D12.280"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.280 holds it"
+ },
+ "D30.49": {
+  "to": [
+   "D12.281"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.281 holds it"
+ },
+ "D30.50": {
+  "to": [
+   "D12.282"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.282 holds it, with what it adds"
+ },
+ "D30.51": {
+  "to": [
+   "D12.283"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.283 holds it, with what it adds"
+ },
+ "D30.52": {
+  "to": [
+   "D12.91"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.91 holds it"
+ },
+ "D30.53": {
+  "to": [
+   "D12.284"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.284 holds it, with what it adds"
+ },
+ "D30.54": {
+  "to": [
+   "D12.168",
+   "MTD4"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.168 holds it; what it adds is the new line MTD4"
+ },
+ "D30.55": {
+  "to": [
+   "D12.286"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.286 holds it"
+ },
+ "D30.56": {
+  "to": [
+   "D12.287"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.287 holds it"
+ },
+ "D30.57": {
+  "to": [
+   "D12.133"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.133 holds it, with what it adds"
+ },
+ "D30.58": {
+  "to": [
+   "D12.134"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.134 holds it, with what it adds"
+ },
+ "D30.59": {
+  "to": [
+   "D12.135"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.135 holds it"
+ },
+ "D30.60": {
+  "to": [
+   "D12.136"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.136 holds it"
+ },
+ "D30.61": {
+  "to": [
+   "D12.137"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.137 holds it, with what it adds"
+ },
+ "D30.62": {
+  "to": [
+   "D12.138"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.138 holds it"
+ },
+ "D30.63": {
+  "to": [
+   "D12.139"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.139 holds it"
+ },
+ "D30.64": {
+  "to": [
+   "D12.140"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.140 holds it, with what it adds"
+ },
+ "D30.65": {
+  "to": [
+   "D12.141"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.141 holds it, with what it adds"
+ },
+ "D30.66": {
+  "to": [
+   "D12.142"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.142 holds it"
+ },
+ "D30.67": {
+  "to": [
+   "D12.143"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.143 holds it"
+ },
+ "D30.68": {
+  "to": [
+   "D12.144"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.144 holds it, with what it adds"
+ },
+ "D30.69": {
+  "to": [
+   "D12.145"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.145 holds it, with what it adds"
+ },
+ "D30.70": {
+  "to": [
+   "D12.146"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.146 holds it, with what it adds"
+ },
+ "D30.71": {
+  "to": [
+   "D12.147"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.147 holds it"
+ },
+ "D30.72": {
+  "to": [
+   "D12.148"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.148 holds it"
+ },
+ "D30.73": {
+  "to": [
+   "D12.149"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.149 holds it"
+ },
+ "D30.74": {
+  "to": [
+   "D12.7"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.7 holds it; what D30.74 adds is not carried: press headlines whose articles nobody read; the merge is D12.7, with its git date in D12.105, and the Steam Frame item is out of scope, as the fold judged (FOLDED.tsv, WVD1)"
+ },
+ "D30.75": {
+  "to": [
+   "D12.116"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.116 holds it, with what it adds"
+ },
+ "D30.76": {
+  "to": [
+   "D12.119"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.119 holds it"
+ },
+ "D30.77": {
+  "to": [
+   "D12.120"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.120 holds it, with what it adds"
+ },
+ "D30.78": {
+  "to": [
+   "D12.121"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.121 holds it"
+ },
+ "D30.80": {
+  "to": [
+   "D12.122"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.122 holds it, with what it adds"
+ },
+ "D30.81": {
+  "to": [
+   "D12.123"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.123 holds it, with what it adds"
+ },
+ "D30.82": {
+  "to": [
+   "D12.124"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.124 holds it, with what it adds"
+ },
+ "D30.83": {
+  "to": [
+   "D12.125"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.125 holds it, with what it adds"
+ },
+ "D30.84": {
+  "to": [
+   "D12.178"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D12.178 holds it"
+ },
+ "D30.85": {
+  "to": [
+   "D14.14"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.14 holds it, with what it adds"
+ },
+ "D30.86": {
+  "to": [
+   "D14.46"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.46 holds it, with what it adds"
+ },
+ "D30.90": {
+  "to": [
+   "D14.47"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.47 holds it"
+ },
+ "D30.91": {
+  "to": [
+   "D14.48"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.48 holds it"
+ },
+ "D30.92": {
+  "to": [
+   "D14.49"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.49 holds it"
+ },
+ "D30.94": {
+  "to": [
+   "D14.50"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D14.50 holds it"
+ },
+ "L30.1": {
+  "to": [
+   "L12.55"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.55 holds it"
+ },
+ "L30.2": {
+  "to": [
+   "L12.56"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.56 holds it, with what it adds"
+ },
+ "L30.3": {
+  "to": [
+   "L12.57"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.57 holds it"
+ },
+ "L30.4": {
+  "to": [
+   "L12.58",
+   "L12.54"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.58 holds it, with what it adds; L12.54 holds it"
+ },
+ "L30.5": {
+  "to": [
+   "L15.5",
+   "MTL1"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L15.5 holds it; what it adds is the new line MTL1"
+ },
+ "L30.6": {
+  "to": [
+   "L15.22"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L15.22 holds it"
+ },
+ "L30.7": {
+  "to": [
+   "L12.29"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.29 holds it"
+ },
+ "L30.8": {
+  "to": [
+   "L12.3"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.3 holds it"
+ },
+ "L30.9": {
+  "to": [
+   "L12.32"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.32 holds it, with what it adds"
+ },
+ "L30.10": {
+  "to": [
+   "L12.33"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.33 holds it"
+ },
+ "L30.11": {
+  "to": [
+   "L12.32",
+   "MTL2"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L12.32 holds it; what it adds is the new line MTL2"
+ },
+ "L30.12": {
+  "to": [
+   "L14.10"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): L14.10 holds it"
+ },
+ "L30.13": {
+  "to": [
+   "L14.22"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, L14.22 is right at the source"
+ },
+ "O30.1": {
+  "to": [
+   "O12.26"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O12.26 holds it, with what it adds"
+ },
+ "O30.2": {
+  "to": [
+   "O12.27"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O12.27 holds it"
+ },
+ "O30.3": {
+  "to": [
+   "O12.28"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.28 is right at the source"
+ },
+ "O30.4": {
+  "to": [
+   "O12.13"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.13 is right at the source"
+ },
+ "O30.5": {
+  "to": [
+   "O12.14"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.14 is right at the source"
+ },
+ "O30.6": {
+  "to": [
+   "O14.1"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O14.1 holds it; what O30.6 adds is not carried: its Direct3D 9 part, held as out of scope, as no game of this project runs on Direct3D 9 (HELD.tsv, VCD6)"
+ },
+ "O30.7": {
+  "to": [
+   "O12.17"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.17 is right at the source"
+ },
+ "O30.8": {
+  "to": [
+   "O12.12"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.12 is right at the source"
+ },
+ "D34.31": {
+  "to": [
+   "D13.236"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.236 holds it"
+ },
+ "D34.32": {
+  "to": [
+   "D13.237"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, D13.237 is right at the source"
+ },
+ "D34.33": {
+  "to": [
+   "D13.238"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.238 holds it"
+ },
+ "D34.34": {
+  "to": [
+   "D13.239"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.239 holds it, with what it adds"
+ },
+ "D34.35": {
+  "to": [
+   "D13.240"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.240 holds it"
+ },
+ "D34.36": {
+  "to": [
+   "D13.241"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.241 holds it, corrected where they differ"
+ },
+ "D34.37": {
+  "to": [
+   "D13.242"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.242 holds it"
+ },
+ "D34.38": {
+  "to": [
+   "D13.243"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.243 holds it"
+ },
+ "D34.39": {
+  "to": [
+   "D13.245"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.245 holds it"
+ },
+ "D34.40": {
+  "to": [
+   "D13.246"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.246 holds it"
+ },
+ "D34.41": {
+  "to": [
+   "D13.247"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.247 holds it"
+ },
+ "D34.42": {
+  "to": [
+   "D13.248"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.248 holds it, with what it adds"
+ },
+ "D34.43": {
+  "to": [
+   "D13.249"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.249 holds it, with what it adds"
+ },
+ "D34.44": {
+  "to": [
+   "D13.250"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.250 holds it, with what it adds"
+ },
+ "D34.45": {
+  "to": [
+   "D13.251"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.251 holds it"
+ },
+ "D34.47": {
+  "to": [
+   "D13.252"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.252 holds it; what D34.47 adds is not carried: FEX's Linux-mode address-space split, held as out of scope (HELD.tsv, VZD21, VZD22); the memory growth with GTA V's thread count follows from D13.252 and D13.140"
+ },
+ "D34.48": {
+  "to": [
+   "D13.253"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.253 holds it"
+ },
+ "D34.49": {
+  "to": [
+   "D13.254"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.254 holds it"
+ },
+ "D34.50": {
+  "to": [
+   "D13.255"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.255 holds it"
+ },
+ "D34.52": {
+  "to": [
+   "D13.111"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.111 holds it; what D34.52 adds is not carried: that GTA V's 32-bit helpers use libwow64fex.dll, which the source does not establish (an ARM64EC container may load wowbox64.dll for 32-bit code)"
+ },
+ "D34.53": {
+  "to": [
+   "D13.112"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.112 holds it"
+ },
+ "D34.54": {
+  "to": [
+   "D13.113",
+   "D13.114",
+   "D13.115",
+   "D13.116"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.113 holds it; D13.114 holds it; D13.115 holds it; D13.116 holds it, with what it adds"
+ },
+ "D34.55": {
+  "to": [
+   "D13.117"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.117 holds it"
+ },
+ "D34.56": {
+  "to": [
+   "D13.118"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.118 holds it"
+ },
+ "D34.57": {
+  "to": [
+   "D13.119"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.119 holds it"
+ },
+ "D34.58": {
+  "to": [
+   "D13.121"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.121 holds it"
+ },
+ "D34.59": {
+  "to": [
+   "D13.122"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.122 holds it; what D34.59 adds is not carried: that prog.exe:tso leaves vector and memcpy TSO off whatever their variables say, which is not true at the patch: with TSOEnabled set, the container's own VectorTSO and MemcpySetTSO take effect"
+ },
+ "D34.60": {
+  "to": [
+   "D13.123"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.123 holds it, with what it adds"
+ },
+ "D34.61": {
+  "to": [
+   "D13.124"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.124 holds it"
+ },
+ "D34.63": {
+  "to": [
+   "D13.126"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.126 holds it"
+ },
+ "D34.64": {
+  "to": [
+   "D13.127"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.127 holds it"
+ },
+ "D34.65": {
+  "to": [
+   "D13.128"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.128 holds it"
+ },
+ "D34.66": {
+  "to": [
+   "D13.129"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.129 holds it"
+ },
+ "D34.67": {
+  "to": [
+   "D13.130"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, D13.130 is right at the source"
+ },
+ "D34.68": {
+  "to": [
+   "D13.17"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.17 holds it, with what it adds"
+ },
+ "D34.69": {
+  "to": [
+   "D13.131"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.131 holds it"
+ },
+ "D34.70": {
+  "to": [
+   "D13.132"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.132 holds it, with what it adds"
+ },
+ "D34.71": {
+  "to": [
+   "D13.133"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.133 holds it, with what it adds"
+ },
+ "D34.72": {
+  "to": [
+   "D13.134"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.134 holds it"
+ },
+ "D34.73": {
+  "to": [
+   "D13.135"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.135 holds it, with what it adds"
+ },
+ "D34.74": {
+  "to": [
+   "D13.137"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.137 holds it, with what it adds"
+ },
+ "D34.75": {
+  "to": [
+   "D13.138"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.138 holds it"
+ },
+ "D34.76": {
+  "to": [
+   "D13.139"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.139 holds it"
+ },
+ "D34.77": {
+  "to": [
+   "D13.140"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.140 holds it"
+ },
+ "D34.78": {
+  "to": [
+   "D13.142"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.142 holds it"
+ },
+ "D34.79": {
+  "to": [
+   "D13.143"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.143 holds it"
+ },
+ "D34.80": {
+  "to": [
+   "D13.144"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.144 holds it"
+ },
+ "D34.81": {
+  "to": [
+   "D13.145"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.145 holds it"
+ },
+ "D34.82": {
+  "to": [
+   "D13.147"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.147 holds it, with what it adds"
+ },
+ "D34.83": {
+  "to": [
+   "D13.149"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.149 holds it"
+ },
+ "D34.84": {
+  "to": [
+   "D13.150"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.150 holds it"
+ },
+ "D34.85": {
+  "to": [
+   "D13.151"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.151 holds it"
+ },
+ "D34.86": {
+  "to": [
+   "D13.154"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.154 holds it; what D34.86 adds is not carried: the pointer to commit 2d4f40bf7 as the pattern for a new unix-library call, which the fold left out on purpose as for FEX developers (FOLDED.tsv, WCD47); its AppConfig recipe is D13.125 and GameNative issue A's ask is B8.3"
+ },
+ "D34.87": {
+  "to": [
+   "D13.155"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): D13.155 holds it"
+ },
+ "O34.4": {
+  "to": [
+   "O13.24"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O13.24 holds it"
+ },
+ "O34.5": {
+  "to": [
+   "O13.14"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): O13.14 holds it"
+ },
+ "O34.6": {
+  "to": [
+   "O13.15"
+  ],
+  "why": "folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O13.15 is right at the source"
+ }
+}

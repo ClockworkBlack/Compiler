@@ -711,10 +711,745 @@
   "fix": [
    [
     "fact",
-    "`heat check` reads `thermal_pwrlevel` (RO7)",
+    "Link's house and other light rooms 750–1,250, the porch facing the village 3,000–3,500, almost none from 1,500 to 2,000; `heat log` split light from open at 1,000, so the house counted as open.",
+    "of their 1,020 five-second windows at 100 draws or more, 429 are at 750–1,250, Link's house among them (about 1,055 in run A, 1,025 in run E), 532 at 3,000–3,500, the porch facing the village among them (about 3,250 in run A, 3,090 in run E), and 4 from 1,500 to 1,999; `heat log` split light from open at 1,000, so the house counted as open in runs A and E."
+   ],
+   [
+    "fact",
+    "`heat check` reads `thermal_pwrlevel`",
     "`heat check` reads `thermal_pwrlevel` (D11.89)"
+   ],
+   [
+    "source",
+    "`kit/f7kit/heatlog.py` (`HEAVY_DRAWS`)",
+    "the six Ocarina logs of 1–5 Dec in [logs](../research/12-fold7-heat-fix/logs/), five-second lines, counted with the kit's parser on 6 Dec 2026; [run A's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md) and [run E's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md), the views' draws; `kit/f7kit/heatlog.py` (`HEAVY_DRAWS`)"
    ]
   ],
-  "lead_note": "the twin review (batch T2) found it paired with O9.19 in error: O9.19 is the open item it answers. It moves whole, as D5.194 and D5.196 cite it for the 2,000 split and D7.45, D20.66, D20.69, L20.40 and O20.21 for the power read; its (RO7) after the thermal_pwrlevel read is written as D11.89, as RO7 was folded into O9.19 without that part (FOLDED.tsv)"
+  "label": [
+   "[F7]; [doc] (the kit)",
+   "[F7] (the owner's logs and run notes); [doc] (the kit)"
+  ],
+  "lead_note": "the twin review (batch T2) paired it with O9.19 in error: O9.19 is the open item it answers. It moves whole, as D5.194 and D5.196 cite it for the 2,000 split and D7.45, D20.66, D20.69, L20.40 and O20.21 for the power read. Its draw counts are written as recounted with the kit's parser by the twin review and again by a second reader (1,020 windows: 429 at 750-1,250, 532 at 3,000-3,500, 4 at 1,500-1,999; 'other light rooms' is in no log, and the house counted as open only in runs A and E), with the house's and the porch's draws from runs A's and E's notes (read again by the lead); its closing marker (RO7), after the thermal_pwrlevel read, is written as D11.89, as RO7 was folded into O9.19 without that part (FOLDED.tsv)"
+ },
+ "D21.5": {
+  "verdict": "adds",
+  "other": "D18.85",
+  "link": 18,
+  "fix": [
+   [
+    "fact",
+    "(2 Dec 23:30)",
+    "(1 Dec, 23:30)"
+   ]
+  ],
+  "lead_note": "its date corrected: the session's log is research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log (1 Dec, 23:30), as D18.85 dates it; its finer figures stand (review batch A: contests, on the date only)"
+ },
+ "D21.10": {
+  "verdict": "new",
+  "link": 11,
+  "fix": [
+   [
+    "fact",
+    "**Partly replaced by D11.89.**",
+    "**Partly replaced by D11.12, D11.89: the doctor's `gpuclk` read was refused on 2 and 3 Dec, and the kit reads the clock as `clock_mhz`.**"
+   ]
+  ],
+  "lead_note": "a record of report 13's claim, already marked; its mark now names D11.12 too, as the adb read was tried and refused on 2 and 3 Dec (D45.11); its Perfetto and measured-energy part is still unread (L10.37, O20.19)"
+ },
+ "L21.6": {
+  "verdict": "contests",
+  "other": "L5.54",
+  "link": 5,
+  "wrap": "**Partly replaced by L5.54: 48.5 ms lies above the 38–47 ms band, inside the 28–64 ms outer bound, where the CPU-side recording, not the GPU, set the frame.**",
+  "lead_note": "read again by the lead at L5.54"
+ },
+ "D22.1": {
+  "verdict": "contests",
+  "other": "D5.62",
+  "link": 5,
+  "wrap": "**Partly replaced by D5.62, D5.161: the top pair held on 234 status-0 lines up to headroom 0.77, and lower pairs came on only some lines from 0.64 to 0.73.**",
+  "lead_note": "read again by the lead at D5.62 and D5.161; its marker of a staged line still in the inbox dropped (it waits for step 5)",
+  "fix": [
+   [
+    "fact",
+    " (staged QAD8)",
+    ""
+   ]
+  ]
+ },
+ "D22.4": {
+  "verdict": "contests",
+  "other": "D5.63",
+  "link": 6,
+  "wrap": "**Partly replaced by D5.63: at status 0 the cap was 832–967 MHz (900 on 93 lines, 967 on 21, 832 on 12), 69–81 % of 1,200, at headroom 0.76–0.80.**",
+  "lead_note": "read again by the lead at D5.63; research/STATE.fixes.md repeated the 75–81 % and is corrected in the same commit"
+ },
+ "D22.43": {
+  "verdict": "adds",
+  "other": "D11.82",
+  "link": 11,
+  "fix": [
+   [
+    "fact",
+    "; the Fold 7's own tree is unread, D10.51)",
+    ")"
+   ]
+  ],
+  "lead_note": "its clause 'the Fold 7's own tree is unread' dropped: since 5 Dec the SM-F966U tree is read from a mirror (D10.120, D11.82); only the U1 build is unread (O10.18)"
+ },
+ "D22.60": {
+  "verdict": "adds",
+  "other": "D14.59",
+  "link": 14,
+  "fix": [
+   [
+    "fact",
+    "; the staged claim of a device-creation failure was not found in the commits or code",
+    "; the device-creation failure the staged line claimed is in DXVK 2.6's comment, which D14.59 quotes"
+   ]
+  ],
+  "lead_note": "its 'not found in the commits or code' corrected: D14.59 quotes 2.6's comment that it 'will fail device creation if we enable EXT_multi_draw'"
+ },
+ "L22.1": {
+  "verdict": "contests",
+  "other": "L5.37",
+  "link": 5,
+  "wrap": "**Partly replaced by L5.37, L5.29, D5.161: the caps follow the app's load as well as heat: some lines sat under the top pair at headroom 0.64–0.73, and every cap was at its top at 0.83–0.94 on run E's porch.**",
+  "lead_note": "read again by the lead at L5.29, D5.161 and C5.14"
+ },
+ "L22.2": {
+  "verdict": "contests",
+  "other": "L10.24",
+  "link": 10,
+  "wrap": "**Partly replaced by L10.24, D5.60: every restart empties zram, and it refills after boot.**",
+  "lead_note": "read again by the lead at L10.24 and D5.60; the rule it draws (read MemAvailable after a restart) stands"
+ },
+ "L22.20": {
+  "verdict": "contests",
+  "other": "L5.36; D7.21",
+  "link": 5,
+  "wrap": "**Partly replaced by D7.21, L5.36: ZOL's about 4 W at 59.9 fps is another Fold 7 point at a set frame rate, and held at status 3 the owner's bare open phone shed about 6 W at a skin near 45 °C, so the 3.2–4.2 W budget, from a reviewer's Fold 7 for a 42.5 °C back limit, is not this phone's status-3 figure.**",
+  "lead_note": "read again by the lead at L5.36, D7.21 and FPS 02, section 1.7"
+ },
+ "C22.1": {
+  "verdict": "contests",
+  "other": "L5.37; C5.14",
+  "link": 5,
+  "wrap": "**Partly replaced by L5.37, C5.14, C5.16: the caps follow the app's load as well as heat, and the cooler is a second lever.**",
+  "lead_note": "read again by the lead at L5.37, C5.14 and C5.16"
+ },
+ "C22.3": {
+  "verdict": "new",
+  "link": 12,
+  "edits": [
+   {
+    "edit": "S14.8",
+    "column": "state",
+    "old": "untested: not needed unless a game warns about its GPU",
+    "new": "untested: not needed unless a game warns about its GPU, but pinned in every GTA V driver A/B (C22.3)",
+    "why": "step 3 of the merge of 6 Dec 2026: C22.3 (moved from link 22) pins DXVK's device name in every GTA V driver A/B, as STATE's open item 3 says (review batch A, read again by the lead)"
+   }
+  ],
+  "lead_note": "ours is right (review batch A): S14.8's state is edited to name the pin"
+ },
+ "O22.8": {
+  "verdict": "adds",
+  "other": "O20.4",
+  "link": 20,
+  "fix": [
+   [
+    "we expect",
+    "Near 2.5 W in the light scene and above 3.5 W outdoors (D5.52's marks)",
+    "About 8.5 W with the cooler and about 6 W bare at status 3, as runs E and A drew in play (L5.36, O20.4), not D5.52's 2.5 and 3.5 W marks [inferred]"
+   ]
+  ],
+  "lead_note": "its expectation, written from D5.52's marks, is replaced by what runs A and E drew in play (L5.36), as O20.4 expects; its method stands"
+ },
+ "D45.2": {
+  "verdict": "contests",
+  "other": "D5.59",
+  "link": 5,
+  "wrap": "**Partly replaced by D5.59: rising, the skin's status turned 1 at 40 °C (headroom 0.84); 38.7 °C at status 1 was a reading on the way down.**",
+  "lead_note": "read again by the lead at D5.59"
+ },
+ "D45.4": {
+  "verdict": "contests",
+  "other": "D5.75",
+  "link": 5,
+  "wrap": "**Partly replaced by D5.75, D5.76: over its 331 status-3 lines the log has headroom 0.94–1.03, the GPU cap 525–1,100 MHz (607–734 on 287 lines) and the CPU caps 960–2,918 / 1,017–3,283 MHz.**",
+  "lead_note": "read again by the lead at D5.75 and D5.76"
+ },
+ "D45.5": {
+  "verdict": "new",
+  "link": 5,
+  "fix": [
+   [
+    "fact",
+    "started at 0.47, skin 29.1 °C",
+    "headroom 0.47 and skin 29.1 °C at 03:01, before the cooler went on (D5.69)"
+   ],
+   [
+    "fact",
+    "the house at 0.75–0.80",
+    "the house at 0.73–0.80 (D5.91)"
+   ],
+   [
+    "fact",
+    "GPU 48.5 ms, host CPU about 43 ms a frame",
+    "GPU 48.5 ms, the host's frame (the replay thread's recording) 84 ms: 43 of its own CPU work and 41 waiting for the encoder thread"
+   ]
+  ],
+  "edits": [
+   {
+    "edit": "D7.2",
+    "column": "fact",
+    "old": "cooled, the porch ran 12 (D45.5)",
+    "new": "cooled, the porch ran 12 (D5.95)",
+    "why": "step 3 of the merge of 6 Dec 2026: the cooled porch's 12 fps is D5.95's, a line of link 5 (review batch A)"
+   }
+  ],
+  "lead_note": "three slips corrected as it moves: its 43 ms was the replay thread's own CPU work (run E's notes, line 43 and their correction of 4 Dec, line 47); its 0.47 and 29.1 °C were read at 03:01, before the cooler went on (D5.69); the log has the house at 0.73–0.80 (D5.91). The porch's 0.85–0.94 at status 2 is kept: the log's 0.83–0.94 is over all its 89 porch lines (L5.29)"
+ },
+ "D45.8": {
+  "verdict": "new",
+  "link": 10,
+  "marks": [
+   {
+    "id": "D19.47",
+    "how": "partly replaced",
+    "note": "read on the owner's phone on 5 Dec: `ro.hardware.egl` adreno, `persist.graphics.egl` empty"
+   },
+   {
+    "id": "D10.1",
+    "how": "partly replaced",
+    "note": "`ro.boot.rp` was read on 5 Dec: 5"
+   },
+   {
+    "id": "D10.25",
+    "how": "partly replaced",
+    "note": "the Fold 7's own list was read on 5 Dec: CLOSED, TENT, HALF_OPENED, OPENED and two CONCURRENT states"
+   }
+  ],
+  "edits": [
+   {
+    "edit": "O10.6",
+    "column": "the missing data",
+    "old": "Banana Native went on through one unfold. Still open: the fold states, a fold, and the other games",
+    "new": "Banana Native went on through one unfold. **Partly answered by D45.8 (5 Dec):** the device states are CLOSED, TENT, HALF_OPENED, OPENED and two CONCURRENT ones. Still open: a fold, and the other games",
+    "why": "step 3 of the merge of 6 Dec 2026: D45.8 (moved from link 45) lists the device states read on 5 Dec (review batch A, read again by the lead)"
+   },
+   {
+    "edit": "O9.11",
+    "column": "the missing data",
+    "old": "The phone-only platform values, read in one sitting",
+    "new": "**Partly answered by D45.8, D45.10, D45.11, D45.13 (5 Dec: the firmware and kernel lines, the two driver packages, what the shell reads of the GPU, RAM Plus's backing device).** The phone-only platform values, read in one sitting",
+    "why": "step 3 of the merge of 6 Dec 2026: the 5 Dec reads (moved from link 45) answer its platform lines (review batch A)"
+   }
+  ],
+  "lead_note": "ours is right (review batch A): it reads what D19.47, D10.1 and D10.25 call unread"
+ },
+ "D45.9": {
+  "verdict": "new",
+  "link": 10,
+  "fix": [
+   [
+    "fact",
+    "I8MM and BF16, and no `lrcpc3`, `sve`, `sme` or `mte`",
+    "I8MM, BF16, FlagM, FlagM2, AFP and RPRES, and no `lrcpc3`, `sve`, `sme`, `mte` or `cssc`"
+   ]
+  ],
+  "marks": [
+   {
+    "id": "D2.9",
+    "how": "partly replaced",
+    "note": "the phone's own flags, read on 5 Dec, lack SVE"
+   },
+   {
+    "id": "D13.23",
+    "how": "partly replaced",
+    "note": "the Fold 7's own Features line, read on 5 Dec, agrees: lrcpc, ilrcpc, uscat and afp, and no sve, sme, lrcpc3 or mte"
+   },
+   {
+    "id": "L10.11",
+    "how": "partly replaced",
+    "note": "this phone's own Features line, read on 5 Dec, has LRCPC, LRCPC2 and LSE2 and no LRCPC3, SVE, SME or MTE"
+   },
+   {
+    "id": "L13.13",
+    "how": "partly replaced",
+    "note": "the Fold 7's own flags, read on 5 Dec, list LRCPC and LRCPC2"
+   },
+   {
+    "id": "L13.52",
+    "how": "partly replaced",
+    "note": "the phone's own flags, read on 5 Dec, list LRCPC and ILRCPC (LRCPC2)"
+   },
+   {
+    "id": "L13.48",
+    "how": "partly replaced",
+    "note": "the phone's own flags, read on 5 Dec, list AFP"
+   },
+   {
+    "id": "D13.261",
+    "how": "partly replaced",
+    "note": "the phone's own Features line, read on 5 Dec, lists ilrcpc (LRCPC2)"
+   }
+  ],
+  "edits": [
+   {
+    "edit": "O13.23",
+    "column": "the missing data",
+    "old": "The phone's FlagM, FlagM2, CSSC, RPRES and AFP features as FEX sees them",
+    "new": "**Partly answered by D45.9 (the kernel's Features line lists FlagM, FlagM2, RPRES and AFP and no CSSC; what FEX sees under Wine is unread).** The phone's FlagM, FlagM2, CSSC, RPRES and AFP features as FEX sees them",
+    "why": "step 3 of the merge of 6 Dec 2026: read by the lead in research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt, its one Features line (flagm, flagm2, afp and rpres; no cssc)"
+   }
+  ],
+  "lead_note": "ours is right (review batch A); the lead read research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt, its one Features line: fp asimd ... lrcpc ... uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres (no sve, sme, mte, lrcpc3 or cssc); FlagM, FlagM2, AFP and RPRES added to the line"
+ },
+ "D45.13": {
+  "verdict": "new",
+  "link": 10,
+  "marks": [
+   {
+    "id": "D10.74",
+    "how": "partly replaced",
+    "note": "zram0 on this phone has a backing device, `/dev/block/loop50`, read on 5 Dec"
+   },
+   {
+    "id": "O10.2",
+    "how": "answered",
+    "note": "zram0's backing device is `/dev/block/loop50`, so RAM Plus is set up to write back to storage"
+   }
+  ],
+  "edits": [
+   {
+    "edit": "O10.11",
+    "column": "the missing data",
+    "old": "What fills the Fold 7's swap after a restart",
+    "new": "**Partly answered by D45.13 (5 Dec: `backing_dev` and `bd_stat` read).** What fills the Fold 7's swap after a restart",
+    "why": "step 3 of the merge of 6 Dec 2026: D45.13 (moved from link 45) reads two of its files (review batch A)"
+   }
+  ],
+  "lead_note": "ours is right (review batch A): it reads what D10.74 calls unknown and answers O10.2 by O10.2's own test (a path in backing_dev means write-back)"
+ },
+ "D45.14": {
+  "verdict": "new",
+  "link": 5,
+  "fix": [
+   [
+    "fact",
+    "**Partly replaced by D5.197.**",
+    "**Partly replaced by D5.197, D5.60: the swap was 2.73 GiB and the check asked to restart the phone or close other apps; the 4,706 MiB had refilled after the restart, as zram starts empty at boot.**"
+   ]
+  ],
+  "lead_note": "already marked by D5.197; its mark now says what D5.197 and D5.60 replace (review batch A)"
+ },
+ "L45.3": {
+  "verdict": "contests",
+  "other": "L11.27",
+  "link": 11,
+  "wrap": "**Partly replaced by L11.27, L11.31: the host's frame was 84 ms and the encoder thread alone ran 61 ms a frame, so the lever is the host's work, fewer render passes first.**",
+  "lead_note": "read again by the lead at L11.27 and L11.31"
+ },
+ "L45.4": {
+  "verdict": "contests",
+  "other": "L5.31",
+  "link": 5,
+  "wrap": "**Partly replaced by L5.31, D5.194: the gain in Link's house is not the cooler's alone (a cooler start, a slipping mount), and run A2's light scenes ran 21.3 fps (19.9 at status 3).**",
+  "lead_note": "read again by the lead at L5.31 and D5.194"
+ },
+ "L45.6": {
+  "verdict": "new",
+  "link": 11,
+  "marks": [
+   {
+    "id": "L10.19",
+    "how": "partly replaced",
+    "note": "Qualcomm's pre-release package on this phone, read on 5 Dec, is a shell with no libraries too"
+   },
+   {
+    "id": "L11.16",
+    "how": "partly replaced",
+    "note": "what Qualcomm's pre-release package holds was read on 5 Dec: no libraries"
+   },
+   {
+    "id": "L12.18",
+    "how": "partly replaced",
+    "note": "Qualcomm's package on this phone, read on 5 Dec, holds no .so files"
+   }
+  ],
+  "lead_note": "ours is right (review batch A): D45.10 reads both packages as shells"
+ },
+ "D45.10": {
+  "verdict": "new",
+  "marks": [
+   {
+    "id": "O10.3",
+    "how": "answered",
+    "note": "Qualcomm's package holds no libraries (no lib folder, primaryCpuAbi null), version 0.1.0"
+   },
+   {
+    "id": "O12.8",
+    "how": "answered",
+    "note": "both packages are shells: no lib folder, primaryCpuAbi null"
+   }
+  ],
+  "lead_note": "it answers O10.3 and O12.8 (review batch A)"
+ },
+ "L45.7": {
+  "verdict": "new",
+  "link": 10,
+  "marks": [
+   {
+    "id": "L10.13",
+    "how": "partly replaced",
+    "note": "zram0 has a backing device, and read as mainline's bd_stat 8.4 GiB was written to storage since start [inferred]"
+   },
+   {
+    "id": "S10.9",
+    "how": "partly replaced",
+    "note": "write-back to storage is set up on this phone (read 5 Dec)"
+   }
+  ],
+  "edits": [
+   {
+    "edit": "C10.5",
+    "column": "status",
+    "old": "O10.2 settles whether swap writes to storage",
+    "new": "swap is set up to write back to storage (D45.13)",
+    "why": "step 3 of the merge of 6 Dec 2026: O10.2 is answered by D45.13 (review batch A)"
+   }
+  ],
+  "lead_note": "ours is right (review batch A)"
+ },
+ "L45.8": {
+  "verdict": "new",
+  "link": 5,
+  "fix": [
+   [
+    "therefore",
+    "The first cool-down: from severe",
+    "Run A2's cool-down (5 Dec; run A's came first): from severe"
+   ]
+  ],
+  "lead_note": "its 'the first' corrected: run A's cool-down (4 Dec, D5.180) came first"
+ },
+ "C45.2": {
+  "verdict": "contests",
+  "other": "O9.13",
+  "link": 5,
+  "wrap": "**Partly replaced by O9.13, C5.17, C5.16: run C is Draw distance Short with fog and shadows against Keep cave walls off, which comes first, as the host's frame sets the porch; 30 in light scenes rests on one confounded cooled run.**",
+  "lead_note": "read again by the lead at O9.13, C5.17 and C5.16"
+ },
+ "C45.5": {
+  "verdict": "contests",
+  "other": "L5.33",
+  "link": 10,
+  "wrap": "**Partly replaced by L5.33, D20.77: a restart is not shown to bring swap down, as zram refills after boot.**",
+  "lead_note": "read again by the lead at L5.33 and D20.77"
+ },
+ "O45.1": {
+  "verdict": "contests",
+  "other": "O9.13",
+  "link": 9,
+  "wrap": "**Partly replaced by O9.13: run C, written after run E, is Draw distance Short with fog and shadows against Keep cave walls off, expecting about 16–19 fps, as the host's 84 ms frame sets the porch.**",
+  "lead_note": "read again by the lead at O9.13"
+ },
+ "O45.3": {
+  "verdict": "same",
+  "other": "O11.2",
+  "link": 11,
+  "edits": [
+   {
+    "edit": "O11.2",
+    "column": "we expect",
+    "old": "Added 3 Dec: in the S25 trees that device moves only at overcurrent, current limits or 78–95 °C (D11.49).",
+    "new": "Added 3 Dec: in the S25 trees that device moves only at overcurrent, current limits or 78–95 °C (D11.49). Read 5 Dec at idle after run A2: `thermal_time` 68,381, so not 0 on this phone (D45.11); what moves it, and the units of it and `gpu_clock_stats`, need two reads 60 s apart during a game.",
+    "why": "step 3 of the merge of 6 Dec 2026: O45.3 (link 45) is folded into this item with that expectation (review batch A: neither expectation holds as written)"
+   }
+  ],
+  "lead_note": "the same open item as O11.2 (review batch A); its expectation is folded into O11.2's"
+ },
+ "D22.8": {
+  "verdict": "adds",
+  "link": 13,
+  "fix": [
+   [
+    "fact",
+    " (WGD8)",
+    ""
+   ]
+  ],
+  "lead_note": "its markers of staged lines still in the inbox dropped (they wait for step 5)",
+  "other": "D13.71; D13.75; D13.60"
+ },
+ "D22.16": {
+  "verdict": "adds",
+  "link": 14,
+  "fix": [
+   [
+    "fact",
+    " (VMD1)",
+    ""
+   ]
+  ],
+  "lead_note": "its markers of staged lines still in the inbox dropped (they wait for step 5)",
+  "other": "D14.26; L7.21"
+ },
+ "D22.17": {
+  "verdict": "adds",
+  "link": 14,
+  "fix": [
+   [
+    "fact",
+    " (VND24)",
+    ""
+   ],
+   [
+    "fact",
+    " (VND18)",
+    ""
+   ]
+  ],
+  "lead_note": "its markers of staged lines still in the inbox dropped (they wait for step 5)",
+  "other": "D14.13; D14.31"
+ },
+ "D22.18": {
+  "verdict": "adds",
+  "link": 19,
+  "fix": [
+   [
+    "fact",
+    " (QOD15, QOD16)",
+    ""
+   ],
+   [
+    "fact",
+    " (QOD5)",
+    ""
+   ],
+   [
+    "fact",
+    " (QVD18)",
+    ""
+   ]
+  ],
+  "lead_note": "its markers of staged lines still in the inbox dropped (they wait for step 5)",
+  "other": "D19.12; D19.21; D19.10"
+ },
+ "D22.24": {
+  "verdict": "adds",
+  "other": "D14.6",
+  "link": 14,
+  "fix": [
+   [
+    "fact",
+    " (XQD1, folded 5 Dec)",
+    ""
+   ],
+   [
+    "fact",
+    "on any DXVK 3.x",
+    "on DXVK 3.1 and later (`d92226b6` is first in v3.1)"
+   ],
+   [
+    "source",
+    "\"GTA V Legacy (DirectX 11)\"",
+    "\"GTA V Legacy (DirectX 11)\"; [expert/dxvk/09](../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 8 (`d92226b6` in 3.1)"
+   ]
+  ],
+  "lead_note": "its marker '(XQD1, folded 5 Dec)' dropped: XQD1 was not folded and waits in the inbox (step 5); read again by the lead at expert/dxvk/09, section 8, and upstream-dxvk/01 (3.1, 27 Aug 2026): every render pass in a secondary command buffer on tilers came with d92226b6 in 3.1, as D14.6 says, not on any 3.x (the staged line was corrected the same way on 5 Dec); C14.2 agrees and is not marked"
+ },
+ "D22.22": {
+  "verdict": "adds",
+  "link": 10,
+  "fix": [
+   [
+    "fact",
+    " (QAD4)",
+    ""
+   ]
+  ],
+  "lead_note": "its markers of staged lines still in the inbox dropped (they wait for step 5)",
+  "other": "D10.60; D16.33"
+ },
+ "D45.7": {
+  "verdict": "adds",
+  "link": 5,
+  "fix": [
+   [
+    "source",
+    ", FRD17",
+    ", the row of the first cool-down times"
+   ]
+  ],
+  "lead_note": "its source's pointer FRD17, a row of the 5 Dec reads folder that is no inbox line, written as the row it names",
+  "other": "D10.134"
+ },
+ "D22.3": {
+  "verdict": "same",
+  "other": "D5.60",
+  "link": 5,
+  "lead_note": "read again by the lead at D5.60 and run A's notes (line 7, corrected 5 Dec): the row's wording, that a restart left the swap, is the old error; D5.60 holds the reading corrected (zram starts empty at boot, so the swap had refilled minutes after the restart), and so does its staged line",
+  "stale": [
+   "A fresh restart left 4,706 MiB in compressed swap",
+   "Mapped to D5.60: the 4,706 MiB had refilled minutes after the restart, as zram starts empty at boot"
+  ],
+  "edits": [
+   {
+    "edit": "D20.77",
+    "column": "fact",
+    "old": "A restart of the owner's Fold 7 left 4,706 MiB there (D5.60)",
+    "new": "Minutes after a restart of the owner's Fold 7, 4,706 MiB was there again (D5.60)",
+    "why": "step 3 of the merge of 6 Dec 2026: zram starts empty at boot, so the swap had refilled (D5.60, run A's notes, corrected 5 Dec); read again by the lead (review batch A)"
+   }
+  ]
+ },
+ "D22.47": {
+  "verdict": "new",
+  "link": 12,
+  "fix": [
+   [
+    "fact",
+    "`v886.6` and `v891.17` (24 Nov), \"restore Gen8 profiles and disable A8xx concurrent binning\"",
+    "Qualcomm driver packages `v886.6` (A7xx) and `v891.17` (A8xx) (24 Nov), tagged at the repository's commit \"restore Gen8 profiles and disable A8xx concurrent binning\", which no Turnip release carries yet"
+   ],
+   [
+    "fact",
+    " With D12.20 and D12.19 (V30 bins concurrently): newer community packages turn it off too",
+    ""
+   ]
+  ],
+  "lead_note": "read again by the lead at gamenative/07, section 4, and gamenative/03 (both corrected 5 Dec): the two 24 Nov tags are Qualcomm driver packages, not Turnips, so its last sentence (newer community packages turn concurrent binning off too) is dropped: Turnips built after 14 May 2026 bin concurrently only by opt-in, from upstream's default (L12.51); the row now reads as its staged line, corrected 5 Dec"
+ },
+ "D22.72": {
+  "verdict": "new",
+  "link": 5,
+  "fix": [
+   [
+    "fact",
+    "The only measured watt points on a Fold 7 at a set frame rate; supports D5.9's 3–4 W",
+    "D7.21 holds another Fold 7 point at a set frame rate, ZOL's about 4 W at 59.9 fps. The budget is near D5.9's 3–4 W, which L5.36 partly replaced: held at status 3, the owner's bare open phone shed about 6 W at a skin near 45 °C"
+   ]
+  ],
+  "label": [
+   "[F7] (a reviewer's Fold 7); [inferred] (the K per watt and the budget)",
+   "[F7-other] (a reviewer's Fold 7, MyDrivers); [inferred] (the K per watt and the budget)"
+  ],
+  "lead_note": "read again by the lead at FPS 02, section 1.7 (the figures and the arithmetic hold), D7.21 and L5.36: ZOL's about 4 W at 59.9 fps is a third Fold 7 point at a set frame rate, so 'the only' is dropped, and D5.9's 3–4 W is partly replaced by run A's about 6 W at status 3; the Fold 7 was a reviewer's, so [F7-other]"
+ },
+ "L22.4": {
+  "verdict": "contests",
+  "other": "C7.8; C5.6; D5.193; D5.195; L20.37",
+  "link": 7,
+  "wrap": "**Partly replaced by C7.8, D5.193, D5.195: report 12's cap rows became notes on 5 Dec, run E's memory row failed on a real shortage, and report 12's test is kept beside the late-frame test.**",
+  "lead_note": "read again by the lead at report 12's proof plan (08, the GPU and CPU cap rows and the heat log's rule, each corrected 5 Dec), FPS 07, section 4 ('judge each run by its pass test and by the late-frame test'), C7.8, D5.193 and D5.195; the rest stands: the late-frame verdict proves a floor (C7.6), and O9.2 is answered at Draw distance Auto (D5.74)",
+  "edits": [
+   {
+    "edit": "D5.30",
+    "column": "fact",
+    "old": "The pass test, on the runner's own log after a cool start: thermal 0 or 1 on every five-second line; headroom levelling off below about 0.90 (where status 2 begins on the S25 Ultra's table); the GPU cap at 1,200 at the start and 1,020 or more in play (85%); the first `GPU MHz` number rising to what the scene needs (far below the cap while fps is short: a cap that is not heat; read it in `--table`); the CPU caps at 1,996 / 1,958 or higher; light scenes 29 fps or more at a 30 cap, outdoors 19.5 or more at a 20 cap; on build 3 or later `KGSL 0 % (0)` in menus and loading and `KGSL 100 % (0)` in play; prewarm off or finished early; MemAvailable above about 2 GiB. The full test is two 30-minute sessions, one light and one outdoors. `f7 heat log` prints HOT, WARM or COOL; COOL is the pass on heat, and a frame rate under its mark shows as `[SLOW]` without changing the verdict Refined by L20.37.",
+    "new": "**Partly replaced by D5.193: on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew its CPU cap row, and `f7 heat log` judges heat by thermal status and headroom, with the caps as notes.** Was: \"The pass test, on the runner's own log after a cool start: thermal 0 or 1 on every five-second line; headroom levelling off below about 0.90 (where status 2 begins on the S25 Ultra's table); the GPU cap at 1,200 at the start and 1,020 or more in play (85%); the first `GPU MHz` number rising to what the scene needs (far below the cap while fps is short: a cap that is not heat; read it in `--table`); the CPU caps at 1,996 / 1,958 or higher; light scenes 29 fps or more at a 30 cap, outdoors 19.5 or more at a 20 cap; on build 3 or later `KGSL 0 % (0)` in menus and loading and `KGSL 100 % (0)` in play; prewarm off or finished early; MemAvailable above about 2 GiB. The full test is two 30-minute sessions, one light and one outdoors. `f7 heat log` prints HOT, WARM or COOL; COOL is the pass on heat, and a frame rate under its mark shows as `[SLOW]` without changing the verdict Refined by L20.37.\"",
+    "why": "step 3 of the merge of 6 Dec 2026: report 12's proof plan (08, section 3) was corrected on 5 Dec and the kit's heat log follows it (D5.193); read again by the lead (review batch A)"
+   }
+  ]
+ },
+ "C22.2": {
+  "verdict": "contests",
+  "other": "C7.8; C5.6; D5.193; D5.195",
+  "link": 6,
+  "wrap": "**Partly replaced by C7.8, D5.193, D5.195: report 12's cap rows became notes on 5 Dec, and its test is kept beside the late-frame test; keeping Automatic settings off stands.**",
+  "lead_note": "read again by the lead at report 12's proof plan (08, corrected 5 Dec), FPS 07, section 4, and C7.8; its first half stands (D6.23 holds the warm rule, L5.13 keeps it off for tests), so D6.23 and STATE.md keep citing it for that half"
+ },
+ "L22.5": {
+  "verdict": "adds",
+  "other": "L16.6",
+  "link": 12,
+  "lead_note": "read again by the lead at FPS 04 ('Silent resets': the reset on a new adapter name is inferred from source and untested; its guard, open Settings > Graphics after every driver change); S14.8's state is changed once, through C22.3's decision"
+ },
+ "L22.3": {
+  "verdict": "adds",
+  "other": "L5.13",
+  "link": 6,
+  "lead_note": "D6.23's bold lead already cites it by ID, so D6.23 is not marked as refined by it; with D22.4's range corrected (69–81 % at status 0) its reasoning holds, as every such cap is under the rule's 85 %"
+ },
+ "D21.13": {
+  "verdict": "new",
+  "link": 7,
+  "lead_note": "moved as it stands, already marked partly replaced by D20.79; the rest is held by D7.50 and D7.51, but a map to those lines would make D20.79, which names it, cite itself"
+ },
+ "O21.4": {
+  "verdict": "adds",
+  "other": "O20.19",
+  "link": 20,
+  "fix": [
+   [
+    "we expect",
+    "The GPU parts are answered by D45.11; the CPU readings are not",
+    "The probe's GPU clock part is answered by D45.11 (the clock reads over adb as `clock_mhz`); Perfetto's GPU frequency stays untried (O11.3), and the CPU readings are not answered"
+   ]
+  ],
+  "lead_note": "read again by the lead at report 13's measurement gaps (sections 3 and 4): the five-minute probe stops when a step gives the clock, which the 5 Dec reads did; Perfetto's GPU frequency event stays untried (L10.37, O11.3)"
+ },
+ "D22.30": {
+  "verdict": "new",
+  "link": 17,
+  "fix": [
+   [
+    "fact",
+    "GameNative's suggested trial of its anti-cheat mode",
+    "Report gamenative/05's planned trial of GameNative's anti-cheat mode (GameNative suggests none)"
+   ]
+  ],
+  "lead_note": "the trial is report gamenative/05's plan, section 5; GameNative suggests none (corrected 5 Dec in STALE-FIXED)"
+ },
+ "D22.42": {
+  "verdict": "new",
+  "link": 10,
+  "label": [
+   "[8E] (press report)",
+   "[8E] [report] (a press report on Galaxy S25-series phones)"
+  ],
+  "lead_note": "a press report is [report], on [8E] phones (corrected 5 Dec in STALE-FIXED)"
+ },
+ "D22.68": {
+  "verdict": "adds",
+  "other": "D11.40",
+  "link": 5,
+  "label": [
+   "[F7] (a reviewer's Fold 7)",
+   "[F7-other] (a reviewer's Fold 7)"
+  ],
+  "lead_note": "a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)"
+ },
+ "D22.69": {
+  "verdict": "adds",
+  "other": "D5.33; D7.4",
+  "link": 5,
+  "label": [
+   "[F7] (a reviewer's Fold 7); [8E] (S25 Edge)",
+   "[F7-other] (a reviewer's Fold 7); [8E] (S25 Edge)"
+  ],
+  "lead_note": "a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)"
+ },
+ "D22.70": {
+  "verdict": "adds",
+  "other": "D5.113",
+  "link": 5,
+  "label": [
+   "[F7] (reviewers' Fold 7s); [8E] (other phones)",
+   "[F7-other] (reviewers' Fold 7s); [8E] (other phones)"
+  ],
+  "lead_note": "a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)"
+ },
+ "D22.71": {
+  "verdict": "adds",
+  "other": "D7.25; D5.51",
+  "link": 7,
+  "label": [
+   "[F7] (reviewers' Fold 7s); [8E] (RedMagic 10S Pro)",
+   "[F7-other] (reviewers' Fold 7s); [8E] (RedMagic 10S Pro)"
+  ],
+  "lead_note": "a reviewer's Fold 7 is [F7-other], not [F7] (the owner's phone only)"
  }
 }

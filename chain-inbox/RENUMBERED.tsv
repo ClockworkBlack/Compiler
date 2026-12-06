@@ -40,3 +40,1120 @@ EO5	FRO5	2026-12-06	chain-inbox/2026-12-05-fold7-reads	staged ID; the exam's fol
 EO6	FRO6	2026-12-06	chain-inbox/2026-12-05-fold7-reads	staged ID; the exam's folder (2026-12-05-exam) folded other lines under the same ID (FOLDED.tsv)
 EO7	FRO7	2026-12-06	chain-inbox/2026-12-05-fold7-reads	staged ID; the exam's folder (2026-12-05-exam) folded other lines under the same ID (FOLDED.tsv)
 EO8	FRO8	2026-12-06	chain-inbox/2026-12-05-fold7-reads	staged ID; the exam's folder (2026-12-05-exam) folded other lines under the same ID (FOLDED.tsv)
+D21.1	D16.53, D8.50	2026-12-06	chain/16-gamenative-app.2.md	the same fact as the standing line, which holds it (step 3)
+D21.2	D8.51	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+D21.3	D16.59	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.4	D10.135	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.5	D18.99	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.6	D18.86, D18.87	2026-12-06	chain/18-banana-native.2.md	the same fact as the standing line, which holds it (step 3)
+D21.7	D20.75	2026-12-06	chain/20-measurement.2.md	the same fact as the standing line, which holds it (step 3)
+D21.8	D10.136	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.9	D4.44	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.10	D11.90	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.11	D5.198	2026-12-06	chain/05-heat.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D21.12	D20.76	2026-12-06	chain/20-measurement.2.md	the same fact as the standing line, which holds it (step 3)
+D21.13	D7.54	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L21.1	L8.20	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+L21.2	O8.7, C8.6	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+L21.3	L18.26	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L21.4	C10.1, D10.54, D10.4	2026-12-06	chain/10-phone-platform.md	the same fact as the standing line, which holds it (step 3)
+L21.5	L10.37	2026-12-06	chain/10-phone-platform.3.md	the same fact as the standing line, which holds it (step 3)
+L21.6	L5.64	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C21.1	O8.6, B8.2	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+C21.2	O8.7	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+C21.3	L7.25, O10.16, B4.19	2026-12-06	chain/07-thirty-fps-floor.md	the same fact as the standing line, which holds it (step 3)
+C21.4	C10.1	2026-12-06	chain/10-phone-platform.md	the same fact as the standing line, which holds it (step 3)
+O21.1	O8.6	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+O21.2	O8.8	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O21.3	O10.16	2026-12-06	chain/10-phone-platform.2.md	the same fact as the standing line, which holds it (step 3)
+O21.4	O20.22	2026-12-06	chain/20-measurement.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M21.1		2026-12-06	handoff/2026-12-06-merge/retired-links/21-merged-branches-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M21.2		2026-12-06	handoff/2026-12-06-merge/retired-links/21-merged-branches-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M21.3		2026-12-06	handoff/2026-12-06-merge/retired-links/21-merged-branches-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D22.1	D5.199	2026-12-06	chain/05-heat.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.2	D5.16, D5.7	2026-12-06	chain/05-heat.md	the same fact as the standing line, which holds it (step 3)
+D22.3	D5.60	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D22.4	D6.40	2026-12-06	chain/06-ocarina-picture-and-build.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.5	D5.30, L20.37, D5.195, D5.76, D5.82	2026-12-06	chain/05-heat.md	the same fact as the standing line, which holds it (step 3)
+D22.6	D5.72, D5.74, D18.42	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D22.7	L5.54, D5.112	2026-12-06	chain/05-heat.3.md	the same fact as the standing line, which holds it (step 3)
+D22.8	D13.266	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.9	D13.146, D12.199	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+D22.10	D14.60	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.11	D13.202, D13.203	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.202 holds it; D13.203 holds it
+D22.12	D14.61	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.13	D13.267	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.14	D12.106, D12.107	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.106 holds it; D12.107 holds it, with what it adds
+D22.15	D13.136	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.136 holds it
+D22.16	D14.62	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.17	D14.63	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.18	D19.67	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.19	L15.21, D12.368	2026-12-06	chain/15-vkd3d-proton.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L15.21 holds it; what it adds is the new line D12.368
+D22.20	L12.53	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.53 holds it
+D22.21	D12.136	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.136 holds it
+D22.24	D14.64	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.25	D15.55	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.26	D8.53	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.27	D17.48, D12.41	2026-12-06	chain/17-gamenative-settings.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D17.48 holds it, with what it adds; D12.41 holds it
+D22.28	D17.51	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.29	D12.330	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.30	D17.52	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.31	D13.268	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.22	D10.137	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.23	D13.269	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.32	D18.100	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.33	D18.101	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.34	D4.45	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.35	D14.65	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.36	D13.270	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.37	D14.66	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.38	D15.56	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.39	D5.200	2026-12-06	chain/05-heat.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.40	D5.201	2026-12-06	chain/05-heat.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.41	D10.138	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.42	D10.139	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.43	D11.91	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.44	D12.331	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.45	D12.332	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.46	D17.53	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.47	D12.333	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.48	D12.334	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.49	D14.67	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.50	D14.68	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.51	D14.69	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.52	D14.70	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.53	D14.71	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.54	D14.72	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.55	D14.73	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.56	D14.74	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.57	D14.75	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.58	D14.76	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.59	D12.335	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.60	D14.77	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.61	D14.78	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.62	D14.79	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.63	D5.202	2026-12-06	chain/05-heat.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.64	D5.203	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.65	D5.204	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.66	D5.205	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.67	D5.206	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.68	D5.207	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.69	D5.208	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.70	D5.209	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.71	D7.55	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.72	D5.210	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.73	D5.211	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.74	D5.212	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D22.75	D7.56	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.1	L5.65	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.2	L10.38	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.3	L6.14	2026-12-06	chain/06-ocarina-picture-and-build.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.4	L7.36	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.5	L12.68	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.6	L13.58	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.7	L13.41	2026-12-06	chain/13-wine-proton-fex.3.md	the same fact as the standing line, which holds it (step 3)
+L22.8	L14.27	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.9	L12.69	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.10	L13.59	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.11	L4.17	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.12	L5.66	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.13	L10.39	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.14	L11.38	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.15	L5.67	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.16	L12.70	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.17	L14.28	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.18	L14.29	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.19	L14.30	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L22.20	L5.68	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C22.1	C5.28	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C22.2	C6.7	2026-12-06	chain/06-ocarina-picture-and-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C22.3	C12.13	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O22.1	O13.20	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O13.20 holds it
+O22.2	O13.25	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O22.3	O12.33	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O22.4	O17.12	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O22.5	O12.26	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O12.26 holds it
+O22.6	O17.13	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O22.7	O14.14	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O22.8	O20.23	2026-12-06	chain/20-measurement.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M22.1		2026-12-06	handoff/2026-12-06-merge/retired-links/22-queue-findings-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M22.2		2026-12-06	handoff/2026-12-06-merge/retired-links/22-queue-findings-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M22.3		2026-12-06	handoff/2026-12-06-merge/retired-links/22-queue-findings-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M22.4		2026-12-06	handoff/2026-12-06-merge/retired-links/22-queue-findings-4-dec.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D23.1	D7.57	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.2	D6.41	2026-12-06	chain/06-ocarina-picture-and-build.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.3	D7.58	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.4	D7.59	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.5	D7.60	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.6	D7.61	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.7	D3.27	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.8	D7.62	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.9	D7.63	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.10	D5.193	2026-12-06	chain/05-heat.3.md	the same fact as the standing line, which holds it (step 3)
+D23.11	D7.64	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.12	D5.213	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.13	D11.89	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	the same fact as the standing line, which holds it (step 3)
+D23.14	D5.214	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.15	D10.140	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.16	D8.54	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.17	D8.55	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.18	D8.56	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.19	D8.57	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.20	D8.58	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.21	D17.54	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.22	D16.60	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.23	D8.59	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.24	D14.80	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.25	D14.81	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.26	D14.82	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.27	D14.83	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.28	D14.84	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.29	D14.85	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.30	D14.86	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.31	D14.87	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.32	D19.68	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.33	D19.69	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.34	D19.70	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.35	D19.71	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.36	D19.72	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.37	D19.73	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.38	D19.74	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.39	D19.75	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.40	D19.76	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.41	D4.46	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.42	D4.47	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.43	D4.48	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.44	D13.271	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.45	D13.272	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.46	D12.336	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.47	D12.337	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.48	D12.338	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.49	D12.339	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.50	D12.340	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.51	D8.60	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.52	D16.61	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.53	D16.62	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.54	D4.49	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.55	D4.50	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.56	D4.51	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D23.57	D4.52	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.1	L7.37	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.2	L5.69	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.3	L5.70	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.4	L7.38	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.5	L7.39	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.6	L7.40	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.7	L8.22	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.8	L8.23	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.9	L14.31	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.10	L19.24	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.11	L19.25	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.12	L19.26	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.13	L4.18	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.14	L4.19	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.15	L13.60	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.16	L12.71	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.17	L4.20	2026-12-06	chain/04-what-to-build.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.18	L11.39	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L23.19	L16.23	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.1	O14.15	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.2	O19.11	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.3	O8.9	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.4	O9.34	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.5	O13.26	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.6	O9.35	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.7	O9.36	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.8	O9.37	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O23.9	O9.38	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M23.1		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M23.2		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M23.3		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M23.4		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M23.5		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M23.6		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M23.7		2026-12-06	handoff/2026-12-06-merge/retired-links/23-q-routes.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D24.1	D10.57, D10.59	2026-12-06	chain/10-phone-platform.2.md	the same fact as the standing line, which holds it (step 3)
+D24.2	D10.61, D10.62	2026-12-06	chain/10-phone-platform.2.md	the same fact as the standing line, which holds it (step 3)
+D24.3	D5.215	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.4	D5.216	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.5	D18.102	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.6	D5.217	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.7	D5.67, D5.68	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.8	D5.218	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.9	D5.219	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.10	D5.220	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.11	D5.75, D5.76	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.12	D5.77, D5.78, D5.79, D5.80	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.13	D5.221	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.14	D5.222	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.15	D5.85, D5.159	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.16	D5.87, D5.91	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.17	D5.223	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.18	D5.89, D5.90	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.19	D5.91, D5.92, D5.93	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.20	D5.94, D5.95, D5.96	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.21	D5.97	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.22	D5.98, D5.99, D5.100, D20.41	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.23	D5.224	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.24	D5.103, D5.104	2026-12-06	chain/05-heat.2.md	the same fact as the standing line, which holds it (step 3)
+D24.25		2026-12-06	handoff/2026-12-06-merge/retired-links/24-q-heat.md	not moved: unverifiable: its only source, the owner's chat on 4 Dec, is not stored; the same fact staged as RD39 is held for that reason (HELD.tsv)
+D24.26		2026-12-06	handoff/2026-12-06-merge/retired-links/24-q-heat.md	not moved: unverifiable: its only source, the owner's chat on 4 Dec, is not stored; the same fact staged as RD40 is held for that reason (HELD.tsv)
+D24.27	D10.63, D10.64, D18.54, D18.55	2026-12-06	chain/10-phone-platform.2.md	the same fact as the standing line, which holds it (step 3)
+D24.28	D5.225	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.29	D5.226	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.30	D18.103	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.31	D7.65	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.32	D20.80	2026-12-06	chain/20-measurement.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.33	D7.66	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.34	D5.227	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.35	D5.228	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.36	D5.229	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.37	D20.62, L20.28	2026-12-06	chain/20-measurement.md	the same fact as the standing line, which holds it (step 3)
+D24.38	D5.230	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.39	D10.104	2026-12-06	chain/10-phone-platform.2.md	the same fact as the standing line, which holds it (step 3)
+D24.40	D5.231	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.41	D5.232	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.42	D10.141	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.43	D7.67	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.44	D5.233	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.45	D5.234	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.46	D5.235	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.47	D5.236	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.48	D5.237	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.49	D5.238	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.50	D5.239	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.51	D5.240	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.52	D7.68	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.53	D7.69	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.54	D5.241	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.55	D7.70	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.56	D7.71	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.57	D5.242	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.58	D19.77	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.59	D19.78	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.60	D19.79	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.61	D19.80	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.62	D19.81	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.64	D5.243	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.65	D10.142	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.66	D11.92	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.67	D11.93	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.68	D10.143	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D24.69	D11.94	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.1	L5.71	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.2	L20.7, L11.34, D20.39, C20.6	2026-12-06	chain/20-measurement.md	the same fact as the standing line, which holds it (step 3)
+L24.3	L18.27	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.4	L5.72	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.5	L5.73	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.6	L7.41	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.7	L5.54, D5.112, L11.34	2026-12-06	chain/05-heat.3.md	the same fact as the standing line, which holds it (step 3)
+L24.8	L5.74	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.9	L5.75	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.10	L19.27	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.11	L5.76	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.12	L5.77	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L24.13	L5.78	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O24.1	O9.14	2026-12-06	chain/09-next-data.md	the same fact as the standing line, which holds it (step 3)
+O24.2	O10.21	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O24.3	O18.12	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O24.4	O19.12	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O24.5	O9.39	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M24.1		2026-12-06	handoff/2026-12-06-merge/retired-links/24-q-heat.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M24.2		2026-12-06	handoff/2026-12-06-merge/retired-links/24-q-heat.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M24.3		2026-12-06	handoff/2026-12-06-merge/retired-links/24-q-heat.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D25.1	D10.144	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.2	D20.81	2026-12-06	chain/20-measurement.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.3	D20.82	2026-12-06	chain/20-measurement.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.4	D5.244	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.5	D5.245	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.6	D5.246	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.7	D5.247	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.8	D17.55	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.9	D7.72	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.10	D18.104	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.11	D7.73	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.12	D7.74	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.13	D18.105	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.14	D18.106	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.15	D10.145	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.16	D18.107	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.17	D17.56	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.18	D10.146	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.19	D18.108	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.20	D10.147	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.21	D10.148	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.22	D10.149	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.23	D16.63	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.24	D17.57	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.25	D10.150	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.26	D11.95	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.27	D10.151	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.28	D10.152	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.29	D10.153	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.30	D10.154	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.31	D10.155	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.32	D16.64	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.33	D16.30	2026-12-06	chain/16-gamenative-app.md	the same fact as the standing line, which holds it (step 3)
+D25.34	D10.156	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.35	D10.157	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.36	D18.109	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.37	D10.158	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.38	D18.110	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.39	D18.111	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.40	D18.112	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.41	D10.159	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.42	D10.160	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.43	D10.161	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.44	D10.162	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.45	D10.163	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.46	D18.113	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.47	D10.164	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.48	D18.114	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.49	D19.82	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.50	D19.83	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.53	D19.84	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.54	D19.85	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.55	D19.86	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.56	D19.87	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.57	D12.341	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.58	D12.342	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.59	D12.343	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.60	D12.344	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.61	D14.88	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.62	D14.89	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.63	D14.90	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.64	D15.57	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.65	D12.345	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.66	D16.65	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.67	D10.165	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.68	D15.58	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.69	D15.59	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.70	D17.58	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.71	D15.60	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.72	D15.61	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.73	D17.59	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.74	D13.273	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.75	D13.274	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.76	D16.66	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.77	D16.67	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.78	D16.68	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.79	D16.69	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.80	D16.70	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.81	D16.71	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D25.82	D11.34	2026-12-06	chain/11-gpu-and-qualcomm-driver.md	the same fact as the standing line, which holds it (step 3)
+D25.83	D16.72	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.1	L17.16	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.2	L7.42	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.3	L10.40	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.4	L14.32	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.5	L19.28	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.6	L13.61	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.7	L15.27	2026-12-06	chain/15-vkd3d-proton.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.8	L10.41	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.9	L16.24	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L25.10	L16.25	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O25.1	O16.8	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O25.2	O13.27	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O25.3	O14.16	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M25.1		2026-12-06	handoff/2026-12-06-merge/retired-links/25-q-phone.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M25.2		2026-12-06	handoff/2026-12-06-merge/retired-links/25-q-phone.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M25.3		2026-12-06	handoff/2026-12-06-merge/retired-links/25-q-phone.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M25.4		2026-12-06	handoff/2026-12-06-merge/retired-links/25-q-phone.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D26.1	D19.88	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.2	D19.89	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.3	D19.90	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.4	D19.91	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.5	D19.92	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.6	D19.93	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.7	D19.94	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.8	D19.95	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.9	D19.96	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.10	D19.97	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.11	D19.98	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.12	D19.99	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.13	D19.100	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.14	D19.101	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.15	D19.102	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.16	D19.103	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.17	D19.104	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.18	D19.105	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.19	D19.106	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.21	D19.107	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.22	D19.108	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.23	D19.109	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.24	D19.110	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.25	D19.111	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.26	D19.112	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.27	D19.113	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.28	D19.114	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.29	D19.115	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.30	D19.116	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.31	D19.117	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.32	D19.118	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.33	D19.119	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.34	D19.120	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.35	D19.121	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.37	D19.122	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.38	D19.123	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.39	D19.124	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.41	D19.125	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.42	D19.126	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.43	D19.127	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.44	D19.128	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.45	D19.129	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.46	D19.130	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.47	D19.131	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.48	D19.132	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.49	D18.115	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.50	D18.116	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.51	D18.117	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.52	D18.118	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.53	D18.119	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.54	D18.120	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.55	D18.121	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.56	D18.122	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D26.57	D18.123	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.1	L19.29	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.2	L19.30	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.3	L19.31	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.4	L19.32	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.5	L19.33	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.6	L19.34	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.7	L18.28	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L26.8	L18.29	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O26.1	O19.9	2026-12-06	chain/19-dolphin-and-native-ports.2.md	the same fact as the standing line, which holds it (step 3)
+O26.2	O19.13	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O26.3	O18.13	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M26.1		2026-12-06	handoff/2026-12-06-merge/retired-links/26-q-banana-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M26.2		2026-12-06	handoff/2026-12-06-merge/retired-links/26-q-banana-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M26.3		2026-12-06	handoff/2026-12-06-merge/retired-links/26-q-banana-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M26.4		2026-12-06	handoff/2026-12-06-merge/retired-links/26-q-banana-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M26.5		2026-12-06	handoff/2026-12-06-merge/retired-links/26-q-banana-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D27.1	D3.28	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.2	D6.42	2026-12-06	chain/06-ocarina-picture-and-build.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.3	D18.124	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.4	D6.43	2026-12-06	chain/06-ocarina-picture-and-build.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.5	D18.125	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.7	D18.126	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.8	D5.248	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.9	D18.127	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.10	D7.75	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.12	D8.61	2026-12-06	chain/08-gta-v-on-the-phone.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.13	D7.76	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.14	D18.128	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.15	D5.249	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.16	D18.129	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.17	D3.29	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.18	D18.130	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.19	D18.131	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.20	D11.96	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D27.21	D12.346	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L27.1	L7.43	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L27.2	L18.30	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L27.3	L18.31	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L27.4	L7.44	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O27.1	O10.22	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M27.1		2026-12-06	handoff/2026-12-06-merge/retired-links/27-q-banana-b.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D28.1	D3.30	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.2	D3.31	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.3	D18.132	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.4	D18.133	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.5	D18.134	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.6	D18.135	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.7	D18.136	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.8	D10.166	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.9	D7.77	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.10	D18.137	2026-12-06	chain/18-banana-native.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.11	D18.138	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.12	D7.78	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.13	D7.79	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.14	D18.139	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.15	D18.140	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.16	D7.80	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.17	D3.32	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.18	D7.81	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.19	D18.141	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.20	D18.142	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.21	D18.143	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.22	D3.33	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.23	D16.73	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.24	D17.60	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.25	D17.61	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.26	D16.74	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.27	D10.167	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.28	D7.82	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.29	D7.83	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.30	D17.62	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.31	D7.84	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.32	D10.168	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.33	D3.34	2026-12-06	chain/03-ocarina-runner.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.34	D12.347	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.35	D16.5	2026-12-06	chain/16-gamenative-app.md	the same fact as the standing line, which holds it (step 3)
+D28.36	D19.133	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.37	D19.134	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.38	D19.135	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.39	D19.136	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.40	D19.62	2026-12-06	chain/19-dolphin-and-native-ports.2.md	the same fact as the standing line, which holds it (step 3)
+D28.41	D19.137	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.42	D19.138	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.43	D19.139	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.44	D19.140	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.45	D19.141	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.46	D19.142	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.47	D19.143	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.48	D19.144	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.49	D19.145	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.50	D19.146	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.51	D19.147	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.52	D19.148	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.53	D15.8	2026-12-06	chain/15-vkd3d-proton.md	the same fact as the standing line, which holds it (step 3)
+D28.54	D12.348	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.55	D12.349	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.56	D12.350	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.57	D12.351	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.58	D12.352	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.59	D11.97	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.60	D12.353	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.61	D12.354	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.62	D11.98	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.63	D12.355	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.64	D11.99	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.65	D14.91	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.66	D11.100	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.67	D14.92	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.68	D12.356	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.69	D11.67	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	the same fact as the standing line, which holds it (step 3)
+D28.70	D11.101	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.71	D10.129	2026-12-06	chain/10-phone-platform.2.md	the same fact as the standing line, which holds it (step 3)
+D28.72	D11.102	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.73	D11.103	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.74	D11.104	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.75	D10.169	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.76	D11.68	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	the same fact as the standing line, which holds it (step 3)
+D28.77	D10.170	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.78	D10.171	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.79	D18.144	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.80	D12.357	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.81	D12.173	2026-12-06	chain/12-turnip-and-driver-loading.2.md	the same fact as the standing line, which holds it (step 3)
+D28.82	D12.358	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.83	D18.145	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.84	D18.146	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D28.85	D18.147	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.1	L7.45	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.2	L7.46	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.3	L18.32	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.4	L19.35	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.5	L19.36	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.6	L19.37	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.7	L11.40	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.8	L11.41	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.9	L14.33	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.10	L10.42	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.11	L11.42	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.12	L12.72	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L28.13	L18.33	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O28.1	O7.4	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O28.2	O19.14	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O28.3	O11.25	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O28.4	O12.34	2026-12-06	chain/12-turnip-and-driver-loading.5.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O28.5	O11.26	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O28.6	O11.27	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M28.1		2026-12-06	handoff/2026-12-06-merge/retired-links/28-q-gpu-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M28.2		2026-12-06	handoff/2026-12-06-merge/retired-links/28-q-gpu-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M28.3		2026-12-06	handoff/2026-12-06-merge/retired-links/28-q-gpu-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M28.4		2026-12-06	handoff/2026-12-06-merge/retired-links/28-q-gpu-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M28.5		2026-12-06	handoff/2026-12-06-merge/retired-links/28-q-gpu-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D30.1	D12.240	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.240 holds it
+D30.2	D12.241	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.241 holds it
+D30.3	D14.52	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.52 holds it, with what it adds
+D30.4	D12.242	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.242 holds it
+D30.5	D12.243	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.243 holds it
+D30.6	D12.244	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.244 holds it; what D30.6 adds is not carried: its 'only main of 17 Nov or later' is not established at the source, as the fix may be picked into 26.3.x
+D30.7	D12.245	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.245 holds it, with what it adds
+D30.8	D12.246	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.246 holds it; what D30.8 adds is not carried: it is not at the source
+D30.9	D12.247	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.247 holds it; what D30.9 adds is not carried: it is not true at the source
+D30.10	D12.248	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.248 holds it
+D30.11	D12.249	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.249 holds it
+D30.12	D12.117, D12.369	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.117 holds it; what it adds is the new line D12.369
+D30.13	D12.117, D12.118, D12.369	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.117 holds it; what it adds is in the new line of its sibling row D30.12 (D12.369) and in D12.118 (the setting for vkd3d with Unreal Engine 5 and named games)
+D30.14	D12.118	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.118 holds it, with what it adds
+D30.15	D12.250	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.250 holds it
+D30.16	D12.251	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.251 holds it, with what it adds
+D30.17	D12.115, D12.370	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.115 holds it; what it adds is the new line D12.370
+D30.18	D12.252	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.252 holds it
+D30.19	D12.253	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.253 holds it; what D30.19 adds is not carried: it is not at the source
+D30.20	D12.254	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.254 holds it
+D30.21	D12.255	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.255 holds it
+D30.22	D12.256	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.256 holds it; what D30.22 adds is not carried: it is not true as written: no switch changes the count, but one turns prefetch off
+D30.23	D12.83	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.83 holds it, with what it adds
+D30.24	D12.257	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.257 holds it
+D30.25	D12.258	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.258 holds it
+D30.26	D12.262	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.262 holds it, with what it adds
+D30.27	D12.259	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.259 holds it, with what it adds
+D30.28	D12.260	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.260 holds it
+D30.29	D12.261	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.261 holds it
+D30.30	D12.262	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.262 holds it
+D30.31	D12.263	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.263 holds it, with what it adds
+D30.32	D12.264	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.264 holds it; what D30.32 adds is not carried: it is stale: the report was corrected
+D30.33	D12.265	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.265 holds it; what D30.33 adds is not carried: its note on the report's date is stale; the 24 Nov cut-off is L12.55
+D30.34	D12.266	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.266 holds it
+D30.35	D12.267	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.267 holds it; what D30.35 adds is not carried: it is not at the source
+D30.36	D12.268	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.268 holds it
+D30.37	D12.269	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.269 holds it
+D30.38	D12.270	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.270 holds it
+D30.39	D12.271	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.271 holds it
+D30.40	D12.272	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.272 holds it
+D30.41	D12.359	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D30.42	D12.274	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.274 holds it
+D30.43	D12.275	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.275 holds it, with what it adds
+D30.44	D12.276	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.276 holds it
+D30.45	D12.277	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.277 holds it
+D30.46	D12.278	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.278 holds it, with what it adds
+D30.47	D12.279	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.279 holds it, with what it adds
+D30.48	D12.280	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.280 holds it
+D30.49	D12.281	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.281 holds it
+D30.50	D12.282	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.282 holds it, with what it adds
+D30.51	D12.283	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.283 holds it, with what it adds
+D30.52	D12.91	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.91 holds it
+D30.53	D12.284	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.284 holds it, with what it adds
+D30.54	D12.168, D12.371	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.168 holds it; what it adds is the new line D12.371
+D30.55	D12.286	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.286 holds it
+D30.56	D12.287	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.287 holds it
+D30.57	D12.133	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.133 holds it, with what it adds
+D30.58	D12.134	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.134 holds it, with what it adds
+D30.59	D12.135	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.135 holds it
+D30.60	D12.136	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.136 holds it
+D30.61	D12.137	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.137 holds it, with what it adds
+D30.62	D12.138	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.138 holds it
+D30.63	D12.139	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.139 holds it
+D30.64	D12.140	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.140 holds it, with what it adds
+D30.65	D12.141	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.141 holds it, with what it adds
+D30.66	D12.142	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.142 holds it
+D30.67	D12.143	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.143 holds it
+D30.68	D12.144	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.144 holds it, with what it adds
+D30.69	D12.145	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.145 holds it, with what it adds
+D30.70	D12.146	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.146 holds it, with what it adds
+D30.71	D12.147	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.147 holds it
+D30.72	D12.148	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.148 holds it
+D30.73	D12.149	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.149 holds it
+D30.74	D12.7	2026-12-06	chain/12-turnip-and-driver-loading.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.7 holds it; what D30.74 adds is not carried: press headlines whose articles nobody read; the merge is D12.7, with its git date in D12.105, and the Steam Frame item is out of scope, as the fold judged (FOLDED.tsv, WVD1)
+D30.75	D12.116	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.116 holds it, with what it adds
+D30.76	D12.119	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.119 holds it
+D30.77	D12.120	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.120 holds it, with what it adds
+D30.78	D12.121	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.121 holds it
+D30.79	D12.360	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D30.80	D12.122	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.122 holds it, with what it adds
+D30.81	D12.123	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.123 holds it, with what it adds
+D30.82	D12.124	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.124 holds it, with what it adds
+D30.83	D12.125	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.125 holds it, with what it adds
+D30.84	D12.178	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D12.178 holds it
+D30.85	D14.14	2026-12-06	chain/14-dxvk.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.14 holds it, with what it adds
+D30.86	D14.46	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.46 holds it, with what it adds
+D30.87		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+D30.88		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+D30.89		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+D30.90	D14.47	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.47 holds it
+D30.91	D14.48	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.48 holds it
+D30.92	D14.49	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.49 holds it
+D30.93	D14.93	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D30.94	D14.50	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D14.50 holds it
+D30.95		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+L30.1	L12.55	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.55 holds it
+L30.2	L12.56	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.56 holds it, with what it adds
+L30.3	L12.57	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.57 holds it
+L30.4	L12.58, L12.54	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.58 holds it, with what it adds; L12.54 holds it
+L30.5	L15.5, L15.28	2026-12-06	chain/15-vkd3d-proton.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L15.5 holds it; what it adds is the new line L15.28
+L30.6	L15.22	2026-12-06	chain/15-vkd3d-proton.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L15.22 holds it
+L30.7	L12.29	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.29 holds it
+L30.8	L12.3	2026-12-06	chain/12-turnip-and-driver-loading.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.3 holds it
+L30.9	L12.32	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.32 holds it, with what it adds
+L30.10	L12.33	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.33 holds it
+L30.11	L12.32, L12.73	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L12.32 holds it; what it adds is the new line L12.73
+L30.12	L14.10	2026-12-06	chain/14-dxvk.md	folded the same staged line as a line of links 1-20 (step 3's twin review): L14.10 holds it
+L30.13	L14.22	2026-12-06	chain/14-dxvk.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, L14.22 is right at the source
+O30.1	O12.26	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O12.26 holds it, with what it adds
+O30.2	O12.27	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O12.27 holds it
+O30.3	O12.28	2026-12-06	chain/12-turnip-and-driver-loading.4.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.28 is right at the source
+O30.4	O12.13	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.13 is right at the source
+O30.5	O12.14	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.14 is right at the source
+O30.6	O14.1	2026-12-06	chain/14-dxvk.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O14.1 holds it; what O30.6 adds is not carried: its Direct3D 9 part, held as out of scope, as no game of this project runs on Direct3D 9 (HELD.tsv, VCD6)
+O30.7	O12.17	2026-12-06	chain/12-turnip-and-driver-loading.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.17 is right at the source
+O30.8	O12.12	2026-12-06	chain/12-turnip-and-driver-loading.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O12.12 is right at the source
+M30.1		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M30.2		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M30.3		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M30.4		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M30.5		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M30.6		2026-12-06	handoff/2026-12-06-merge/retired-links/30-q-turnip-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D34.1	D1.30	2026-12-06	chain/01-routes.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.2	D1.31	2026-12-06	chain/01-routes.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.3	D5.250	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.4	D6.44	2026-12-06	chain/06-ocarina-picture-and-build.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.5	D12.361	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.6	D12.362	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.7	D13.275	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.8	D16.75	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.9	D17.63	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.10	D17.64	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.11	D12.363	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.12	D12.364	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.13	D16.76	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.14	D17.65	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.15	D13.276	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.16	D13.277	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.17	D13.278	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.18	L13.29	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+D34.19	D13.279	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.20	D13.280	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.21	D13.281	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.22	D13.282	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.23	D13.125	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+D34.24	D13.121	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+D34.25	D13.283	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.26	D13.284	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.27	D13.75	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+D34.28	D13.285	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.29	D13.286	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.30	D13.287	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.31	D13.236	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.236 holds it
+D34.32	D13.237	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, D13.237 is right at the source
+D34.33	D13.238	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.238 holds it
+D34.34	D13.239	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.239 holds it, with what it adds
+D34.35	D13.240	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.240 holds it
+D34.36	D13.241	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.241 holds it, corrected where they differ
+D34.37	D13.242	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.242 holds it
+D34.38	D13.243	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.243 holds it
+D34.39	D13.245	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.245 holds it
+D34.40	D13.246	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.246 holds it
+D34.41	D13.247	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.247 holds it
+D34.42	D13.248	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.248 holds it, with what it adds
+D34.43	D13.249	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.249 holds it, with what it adds
+D34.44	D13.250	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.250 holds it, with what it adds
+D34.45	D13.251	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.251 holds it
+D34.46	D13.288	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.47	D13.252	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.252 holds it; what D34.47 adds is not carried: FEX's Linux-mode address-space split, held as out of scope (HELD.tsv, VZD21, VZD22); the memory growth with GTA V's thread count follows from D13.252 and D13.140
+D34.48	D13.253	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.253 holds it
+D34.49	D13.254	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.254 holds it
+D34.50	D13.255	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.255 holds it
+D34.51	D13.289	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D34.52	D13.111	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.111 holds it; what D34.52 adds is not carried: that GTA V's 32-bit helpers use libwow64fex.dll, which the source does not establish (an ARM64EC container may load wowbox64.dll for 32-bit code)
+D34.53	D13.112	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.112 holds it
+D34.54	D13.113, D13.114, D13.115, D13.116	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.113 holds it; D13.114 holds it; D13.115 holds it; D13.116 holds it, with what it adds
+D34.55	D13.117	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.117 holds it
+D34.56	D13.118	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.118 holds it
+D34.57	D13.119	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.119 holds it
+D34.58	D13.121	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.121 holds it
+D34.59	D13.122	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.122 holds it; what D34.59 adds is not carried: that prog.exe:tso leaves vector and memcpy TSO off whatever their variables say, which is not true at the patch: with TSOEnabled set, the container's own VectorTSO and MemcpySetTSO take effect
+D34.60	D13.123	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.123 holds it, with what it adds
+D34.61	D13.124	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.124 holds it
+D34.62	D8.49	2026-12-06	chain/08-gta-v-on-the-phone.2.md	the same fact as the standing line, which holds it (step 3)
+D34.63	D13.126	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.126 holds it
+D34.64	D13.127	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.127 holds it
+D34.65	D13.128	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.128 holds it
+D34.66	D13.129	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.129 holds it
+D34.67	D13.130	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, D13.130 is right at the source
+D34.68	D13.17	2026-12-06	chain/13-wine-proton-fex.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.17 holds it, with what it adds
+D34.69	D13.131	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.131 holds it
+D34.70	D13.132	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.132 holds it, with what it adds
+D34.71	D13.133	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.133 holds it, with what it adds
+D34.72	D13.134	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.134 holds it
+D34.73	D13.135	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.135 holds it, with what it adds
+D34.74	D13.137	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.137 holds it, with what it adds
+D34.75	D13.138	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.138 holds it
+D34.76	D13.139	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.139 holds it
+D34.77	D13.140	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.140 holds it
+D34.78	D13.142	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.142 holds it
+D34.79	D13.143	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.143 holds it
+D34.80	D13.144	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.144 holds it
+D34.81	D13.145	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.145 holds it
+D34.82	D13.147	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.147 holds it, with what it adds
+D34.83	D13.149	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.149 holds it
+D34.84	D13.150	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.150 holds it
+D34.85	D13.151	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.151 holds it
+D34.86	D13.154	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.154 holds it; what D34.86 adds is not carried: the pointer to commit 2d4f40bf7 as the pattern for a new unix-library call, which the fold left out on purpose as for FEX developers (FOLDED.tsv, WCD47); its AppConfig recipe is D13.125 and GameNative issue A's ask is B8.3
+D34.87	D13.155	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): D13.155 holds it
+L34.1	L7.47	2026-12-06	chain/07-thirty-fps-floor.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.2	C5.27	2026-12-06	chain/05-heat.3.md	the same fact as the standing line, which holds it (step 3)
+L34.3	L13.62	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.4	L13.63	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.5	L13.64	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.6	L13.65	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.7	L13.66	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.8	L13.49	2026-12-06	chain/13-wine-proton-fex.3.md	the same fact as the standing line, which holds it (step 3)
+L34.9	L13.50	2026-12-06	chain/13-wine-proton-fex.3.md	the same fact as the standing line, which holds it (step 3)
+L34.10	L13.67	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.11	L13.52	2026-12-06	chain/13-wine-proton-fex.3.md	the same fact as the standing line, which holds it (step 3)
+L34.12	L13.30	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+L34.13	L13.68	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L34.14	L13.32	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+L34.15	L13.33	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+L34.16	L13.34	2026-12-06	chain/13-wine-proton-fex.2.md	the same fact as the standing line, which holds it (step 3)
+O34.1	O16.9	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O34.2	O13.28	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O34.3	O13.29	2026-12-06	chain/13-wine-proton-fex.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O34.4	O13.24	2026-12-06	chain/13-wine-proton-fex.3.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O13.24 holds it
+O34.5	O13.14	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): O13.14 holds it
+O34.6	O13.15	2026-12-06	chain/13-wine-proton-fex.2.md	folded the same staged line as a line of links 1-20 (step 3's twin review): where they differ, O13.15 is right at the source
+M34.1		2026-12-06	handoff/2026-12-06-merge/retired-links/34-q-wine-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M34.2		2026-12-06	handoff/2026-12-06-merge/retired-links/34-q-wine-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M34.3		2026-12-06	handoff/2026-12-06-merge/retired-links/34-q-wine-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D38.1	D14.94	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.2	D14.95	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.3	D14.96	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.4	D14.97	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.5	D14.98	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.6	D14.99	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.7	D14.100	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.8	D14.101	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.9	D14.102	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.10	D14.103	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.11	D14.104	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.12	D14.105	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.13	D14.106	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.14	D14.107	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.15	D14.108	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.16	D14.109	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.17	D14.110	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.18	D14.111	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.19	D14.112	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.20	D14.113	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.21	D12.365	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.22	D14.114	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.23	D14.115	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.24	D14.116	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.25	D14.117	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.26	D14.118	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.27	D14.119	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.28	D14.120	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.29	D14.121	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.30	D14.122	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.31	D14.123	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.32	D14.124	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.33	D14.125	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.34	D14.126	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.35	D14.127	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.36	D12.366	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.37	D14.128	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.38	D14.129	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.39	D14.130	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.40	D14.131	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.41	D14.132	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.42	D14.133	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.43	D14.134	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.44	D14.135	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.45	D14.136	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.46	D14.137	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.47	D14.138	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.48	D14.139	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.49	D14.140	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.50	D14.141	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.51	D14.142	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.52	D14.143	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.53	D14.144	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.54	D14.145	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.55	D14.146	2026-12-06	chain/14-dxvk.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.56	D14.147	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.57	D14.148	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.58	D14.149	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.59	D14.150	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.60	D14.151	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.61	D14.152	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.62	D14.153	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.63	D14.154	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.64	D14.155	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.65	D14.156	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.66		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+D38.67		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+D38.68		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+D38.69	D14.157	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.70	D14.158	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.71	D14.159	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.72	D14.30	2026-12-06	chain/14-dxvk.md	the same fact as the standing line, which holds it (step 3)
+D38.73	D14.160	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.74	D14.161	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.75	D14.162	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.76	D17.66	2026-12-06	chain/17-gamenative-settings.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.77	D14.163	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.78	D14.164	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.79	D12.367	2026-12-06	chain/12-turnip-and-driver-loading.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.80	D14.165	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D38.81	D11.105	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.1	L14.34	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.2	L14.35	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.3	L14.36	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.4	L14.37	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.5	L14.38	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.6	L14.39	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.7	L14.40	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.8	L14.41	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.9	L14.42	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L38.10		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	not moved: out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+O38.1	O14.17	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O38.2	O14.18	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O38.3	O14.19	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O38.4	O14.20	2026-12-06	chain/14-dxvk.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O38.5	O16.10	2026-12-06	chain/16-gamenative-app.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M38.1		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M38.2		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M38.3		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M38.4		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M38.5		2026-12-06	handoff/2026-12-06-merge/retired-links/38-q-dxvk-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D42.1	D19.149	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.2	D19.150	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.3	D19.151	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.4	D19.152	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.5	D19.153	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.6	D19.154	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.7	D19.155	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.8	D19.156	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.9	D19.157	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.10	D19.158	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.11	D19.159	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.12	D19.160	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.13	D19.161	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.14	D19.162	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.15	D19.163	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.16	D19.164	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.17	D19.165	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.18	D19.166	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.19	D19.167	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.20	D19.168	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.21	D19.169	2026-12-06	chain/19-dolphin-and-native-ports.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.22	D19.170	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.23	D19.171	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.24	D19.172	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.25	D19.173	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.26	D19.174	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.27	D19.175	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.28	D19.176	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.29	D19.177	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.30	D19.178	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.31	D19.179	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.32	D19.180	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.33	D19.181	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.34	D19.182	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.35	D19.183	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.36	D19.184	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.37	D19.185	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.38	D19.186	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.39	D19.187	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.40	D19.188	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.41	D19.189	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.42	D19.190	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.43	D19.191	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.44	D19.192	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.45	D19.193	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.46	D19.194	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.47	D19.195	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.48	D19.196	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.49	D19.197	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.50	D19.198	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.51	D19.199	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.52	D19.200	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.53	D19.201	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.54	D19.202	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.55	D19.203	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.56	D19.204	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.57	D19.205	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.58	D19.206	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.59	D19.207	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.60	D19.208	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.61	D19.209	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.62	D19.210	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.63	D19.211	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.64	D19.212	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.65	D19.213	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.66	D19.214	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.67	D19.215	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.68	D19.216	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.69	D19.217	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.70	D19.218	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.71	D19.219	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.72	D19.220	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.73	D19.221	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.74	D19.222	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.75	D19.223	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.76	D19.224	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.77	D19.225	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.78	D19.226	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.79	D19.227	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.80	D19.228	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.81	D19.229	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.82	D19.230	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.83	D19.231	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.84	D19.232	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.85	D19.233	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.86	D19.234	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.87	D19.235	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.88	D19.236	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.89	D19.237	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.90	D19.238	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.91	D19.239	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.92	D19.240	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.93	D19.241	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.94	D19.242	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.95	D19.243	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.96	D19.244	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.97	D19.245	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.98	D19.246	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.99	D19.247	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.100	D19.248	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.101	D19.249	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D42.102	D19.250	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.1	L19.38	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.2	L19.39	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.3	L19.40	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.4	L19.41	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.5	L19.42	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.6	L19.43	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.7	L19.44	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.8	L19.45	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.9	L19.46	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.10	L19.47	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L42.11	L19.48	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O42.1	O19.15	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O42.2	O19.16	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O42.3	O19.17	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O42.4	O19.18	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O42.5	O19.19	2026-12-06	chain/19-dolphin-and-native-ports.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M42.1		2026-12-06	handoff/2026-12-06-merge/retired-links/42-q-dolphin-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M42.2		2026-12-06	handoff/2026-12-06-merge/retired-links/42-q-dolphin-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M42.3		2026-12-06	handoff/2026-12-06-merge/retired-links/42-q-dolphin-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M42.4		2026-12-06	handoff/2026-12-06-merge/retired-links/42-q-dolphin-a.md	a map row of a retired link: its pointer to the reports stays on the retired page
+D45.1	D5.251	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.2	D5.252	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.3	D18.148	2026-12-06	chain/18-banana-native.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.4	D5.253	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.5	D5.254	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.6	D5.255	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.7	D5.256	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.8	D10.172	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.9	D10.173	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.10	D11.106	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.11	D11.107	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.12	D11.108	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.13	D10.174	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.14	D5.257	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.15	D11.109	2026-12-06	chain/11-gpu-and-qualcomm-driver.2.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+D45.16	D5.258	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.1	L5.63	2026-12-06	chain/05-heat.3.md	the same fact as the standing line, which holds it (step 3)
+L45.2	L5.79	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.3	L11.43	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.4	L5.80	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.5	L11.44	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.6	L11.45	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.7	L10.43	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+L45.8	L5.81	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C45.1	C5.29	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C45.2	C5.30	2026-12-06	chain/05-heat.4.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C45.3	C11.15	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C45.4	C11.16	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+C45.5	C10.16	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O45.1	O9.40	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O45.2	O9.41	2026-12-06	chain/09-next-data.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O45.3	O11.2	2026-12-06	chain/11-gpu-and-qualcomm-driver.md	the same fact as the standing line, which holds it (step 3)
+O45.4	O11.28	2026-12-06	chain/11-gpu-and-qualcomm-driver.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+O45.5	O10.23	2026-12-06	chain/10-phone-platform.3.md	moved into a topic link in the merge of 6 Dec 2026 (step 3)
+M45.1		2026-12-06	handoff/2026-12-06-merge/retired-links/45-phone-runs-and-reads.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M45.2		2026-12-06	handoff/2026-12-06-merge/retired-links/45-phone-runs-and-reads.md	a map row of a retired link: its pointer to the reports stays on the retired page
+M45.3		2026-12-06	handoff/2026-12-06-merge/retired-links/45-phone-runs-and-reads.md	a map row of a retired link: its pointer to the reports stays on the retired page

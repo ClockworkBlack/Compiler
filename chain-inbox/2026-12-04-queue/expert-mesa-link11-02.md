@@ -1,6 +1,6 @@
 # expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 
-> **Slice:** `expert-mesa-link11-02` · **Prefix:** `WJ` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 22 of 29 data lines
+> **Slice:** `expert-mesa-link11-02` · **Prefix:** `WJ` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 22 of 29 data lines (as staged: 22 of 29)
 
 The finding that matters most for GTA V: a Turnip package built the way Mesa's Android documentation shows (`-Dplatform-sdk-version=34`, strict by default) hides `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none`, which current DXVK requires, so such a package cannot start a DXVK game whatever the phone's Android level; which level GameNative's V30 and the other candidate packages were built at is unread. Read again at the pinned Mesa tree, the two November fixes that make the firmware rollover workaround reach KGSL are only on `main` and carry no stable trailer, so 26.3.0 and 26.3.1 run the A830 without it. One chain line needs a qualifier: D12.67 says only a VPC typo fix among main's Oct–Nov A8xx fixes has a stable trailer, but the 1 GiB descriptor fix also has one; it is true only of the fixes not already released.
 
@@ -70,7 +70,6 @@ The finding that matters most for GTA V: a Turnip package built the way Mesa's A
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| WJO1 | The `platform-sdk-version` and `android-strict` setting of each candidate Turnip package (GameNative's V30 and V38, a Banners-AIO, R3) | Read each package's build recipe (meson cross file or build script); or, on the phone, the probe's or `vulkaninfo`'s extension list for `VK_KHR_maintenance5`, `6`, `load_store_op_none` and `maintenance7` to `9` | desk; phone for the lists | Whether a package can run current DXVK at all, before its first GTA V start (O12.1, C12.3) |
 | WJO2 | Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container | Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28) | phone, wireless adb | Whether a Turnip device loss can be located without a debug build (L12.11) |
 
 ## Corrections found

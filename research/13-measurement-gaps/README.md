@@ -48,7 +48,7 @@ Rules for new text and for the kit (the full list is the note's Levers table):
 - A **min-to-max of sightings is not a bound**. Write "seen: 443–967 MHz (2 sessions)".
 - **Two digits at most** on anything uncertain (the GUM's rule, section 7.2.6) **[doc]**.
 - A number carried from **another device keeps its device label and gets no ± of its own**. Same-model phones differed by 10–12 % in one 2019 study on other chips **[other]**.
-- In the kit: add a Wilson interval and a late-event count to `floor_test()`; drop `low1_fps` from `compare()` and `repeatability()` under a cap; refuse to print "wins" below four runs per arm. *Done 5 Dec 2026 (`kit/f7kit/stats.py`; chain D21.13).*
+- In the kit: add a Wilson interval and a late-event count to `floor_test()`; drop `low1_fps` from `compare()` and `repeatability()` under a cap; refuse to print "wins" below four runs per arm. *Done 5 Dec 2026 (`kit/f7kit/stats.py`; chain D7.54).*
 
 ## 3. The CPU side of the heat budget
 

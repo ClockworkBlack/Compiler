@@ -369,7 +369,7 @@ def _v8(ctx: Ctx):
 
 # ── the kit's code ───────────────────────────────────────────────────────────
 
-@check("V10", ["L5.9", "S18.12", "D5.115", "D5.192", "C5.14", "C45.1",
+@check("V10", ["L5.9", "S18.12", "D5.115", "D5.192", "C5.14", "C5.29",
                 "STATE: Open items (1: start at 0.55; battery 35 °C)"],
        "The start check (`f7 heat check`, `heat wait`): ready only at thermal status 0, headroom at or under "
        "`--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), the "

@@ -13,9 +13,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Facts from the branches merged on 4 December 2026, staged for the chain
 - **Labels used:** [doc]
-- **Cited as a whole by:** D20.65, M21.3
+- **Cited as a whole by:** D20.65
 
 | Section | Chain lines |
 |---|---|
-| Data | M25.1 |
+| Data | (the file as a whole) |
 | Open items | (the file as a whole) |

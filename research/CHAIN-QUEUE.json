@@ -114,6 +114,6 @@
   {"file": "research/11-claude-fact-check-of-gemini-f7rk-unified.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 251, "lines_with_figures": 9, "links": [13, 5], "section": "11. Corrections log lines", "sources": 0, "staged_as": ["TUD31"], "status": "staged", "words": 168},
   {"file": "research/11-claude-fact-check-of-gemini-f7rk-unified.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 263, "lines_with_figures": 15, "links": [13, 16], "section": "12. Sources with dates", "sources": 14, "status": "nothing to fold in", "words": 204},
   {"file": "research/STATE.fixes.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 5, "lines_with_figures": 12, "links": [16, 13], "section": "Fixes, and whether they work", "sources": 0, "status": "needs a label", "words": 1106},
-  {"file": "research/STATE.open-items.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 5, "lines_with_figures": 17, "links": [13, 16], "section": "Open items, in order", "sources": 4, "status": "needs a label", "words": 2112}
+  {"file": "research/STATE.open-items.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 5, "lines_with_figures": 17, "links": [13, 16], "section": "Open items, in order", "sources": 4, "status": "needs a label", "words": 2115}
  ]
 }

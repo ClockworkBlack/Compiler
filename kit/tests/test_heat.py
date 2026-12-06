@@ -1269,7 +1269,7 @@ class PhoneReviewFixesTest(unittest.TestCase):
             self.assertIn("734 MHz 66.7 %, 160 MHz 33.3 %", outs[1])
 
     def test_heat_check_starts_test_sessions_at_0_55_by_default(self):
-        # chain C45.1: runs A and A2 passed 0.70 and reached severe about 3 and 5 minutes after the save load
+        # chain C5.29: runs A and A2 passed 0.70 and reached severe about 3 and 5 minutes after the save load
         from unittest import mock
         with tempfile.TemporaryDirectory() as tmp:
             outs = []

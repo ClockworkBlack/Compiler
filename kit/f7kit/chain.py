@@ -98,10 +98,10 @@ SPINE_BASE = 6 * 1024
 SPINE_PER_LINK = 432
 SPINE_ROW_MAX = 640
 SPINE_ROW = re.compile(r"^\| \[\d+\. ")
-# Links 21-45 hold a second line of work of 4-6 Dec 2026, merged on 6 Dec. Their lines move into the topic links
-# 1-20 (handoff/2026-12-06-merge/PLAN.md, step 3), and no new line goes into them: `chain fold` refuses them, and the
-# queue guesses no section into them, so they have no LINK_WORDS. Their numbers are never used again: the next new
-# link is 46.
+# Links 21-45 held a second line of work of 4-6 Dec 2026, merged on 6 Dec. Their lines moved into the topic links
+# 1-20 that day (handoff/2026-12-06-merge/PLAN.md, step 3; the pages are in handoff/2026-12-06-merge/retired-links/),
+# and no new line goes into them: `chain fold` refuses them, and the queue guesses no section into them, so they
+# have no LINK_WORDS. Their numbers are never used again: the next new link is 46.
 RETIRED_LINKS = frozenset(range(21, 46))
 # Where the lines of retired links (and renamed staged IDs) went: old ID, new ID(s), date, where, why.
 RENUMBERED = "chain-inbox/RENUMBERED.tsv"

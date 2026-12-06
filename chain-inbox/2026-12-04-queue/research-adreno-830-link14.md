@@ -1,8 +1,8 @@
 # research/adreno-830, link 14: GTA V Legacy's DXVK settings on the Adreno 830
 
-> **Slice:** `research-adreno-830-link14` · **Prefix:** `XQ` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines
+> **Slice:** `research-adreno-830-link14` · **Prefix:** `XQ` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 1 of 1)
 >
-> **Folded into the chain on 5 Dec 2026:** XQD1 is chain D22.24, XQL1 is L22.8.
+> **Folded into the chain on 5 Dec 2026:** XQD1 is chain D14.64, XQL1 is L14.27.
 
 The note's Legacy table is already in links 14 and 17 (DXVK 2.4.1-gplasync with async and its cache, the async-cache crash step, Max Device Memory 0, `DXVK_CONFIG`). It adds one dated fact, checked in DXVK's history: DXVK turned secondary command buffers off on desktop GPUs in 3.0.1 because of "undebuggable GPU hangs" and kept them, for every render pass, on tilers such as the Adreno 830; so a DXVK 3.x arm on this phone runs the very path its author gave up on elsewhere.
 
@@ -22,7 +22,6 @@ The note's Legacy table is already in links 14 and 17 (DXVK 2.4.1-gplasync with 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XQL1 | A DXVK 3.x arm for Legacy (C14.4's later versions) runs on the Adreno 830 the secondary-command-buffer path that DXVK's author switched off on desktop GPUs for hangs he could not debug. A hang on that arm is therefore not evidence against Turnip alone: compare it with 2.4.1-gplasync on the same driver before blaming the driver, and record the DXVK version with every hang. | XQD1, D14.6, C14.4, L12.11 | link 14: C14.4; link 12: L12.11 (only DEVICE_LOST or a hang justifies flushall) |
 
 ## Open items
 

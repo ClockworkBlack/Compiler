@@ -17,13 +17,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| TL;DR | D34.16 |
+| TL;DR | D13.277 |
 | Key Findings | D13.15 |
 | Details | (inside it) |
 | · 1. Upstream Wine | **not cited yet**; staged as XLD4 |
 | · 2. Valve Proton | **not cited yet**; staged as XLD5, XLD6 |
 | · 3. GameNative's Wine/Proton line and the app | **not cited yet**; staged as XLD7, XLD8 |
-| · 4. x86-64 to ARM64 translation | D22.8, D22.23 |
+| · 4. x86-64 to ARM64 translation | D13.266, D13.269 |
 | · 5. GTA V Enhanced (DX12) and GTA V Legacy on ARM64EC | D15.31, D15.36, M15.8 |
 | · 6. Graphics layers for the Adreno 830 | **not cited yet**; staged as XLD11, XLD3 |
 | · 7. Other Android front-ends | D4.34 |
@@ -61,7 +61,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 17. FEX-2612 | D13.18 |
 | 18. GameNative 1.4.2 | D16.4, M16.11 |
 | 19. Kernel version and page size | M10.13 |
-| 20. Samsung DeX with Wine apps | D22.41, D22.42 |
+| 20. Samsung DeX with Wine apps | D10.138, D10.139 |
 | Added 3 Dec 2026 (chain link 15) | D15.38, D15.40, D15.41 |
 
 ### 03-error-433-upstream-and-default-build.md

@@ -169,9 +169,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### chain-inbox-2026-12-04-fold7-runs-link5.md
 
 - **Title:** chain-inbox/2026-12-04-fold7-runs, link 5: the phone's heat table, run A and run E (3–4 Dec)
-- **Labels used:** [F7] [vendor] [inferred]
+- **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 39 data, 7 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 15 data, 4 logic, 2 open items (not in the chain yet)
 
 ### chain-inbox-2026-12-04-merged-branches-link16.md
 
@@ -183,16 +183,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link1.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 1): Dolphin's asynchronous shader compiler
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link11.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 11): Dolphin's Vulkan start-up, its driver-bug table and the 2026 driver work
-- **Labels used:** [8E] [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 26 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 7 data, 3 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link12.md
 
@@ -206,14 +206,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 16): building Dolphin for Android, its invariants and a dependency update
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 13 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link17-01.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 1): Dolphin's threads, JIT settings, fastmem, shader modes, texture cache and metrics
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 44 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link17-02.md
 
@@ -225,30 +225,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link17-03.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 3): Dolphin's game defaults, host settings table, frame-time log, release contents and the AI limits
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 20 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 11 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-01.md
 
 - **Title:** expert/dolphin, link 19, part 1: Dolphin's tree, build, contribution rules and boot sequence
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 18 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-02.md
 
 - **Title:** expert/dolphin, link 19, part 2: Dolphin's pause and stop, cross-thread rules, CoreTiming, save states and the JIT's analyser
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 17 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-03.md
 
 - **Title:** expert/dolphin, link 19: the JIT's block cache, code memory and JitArm64's host-side machinery
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 42 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-04.md
 
@@ -281,9 +281,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link19-08.md
 
 - **Title:** expert/dolphin, link 19: game-INI pitfalls and checks; Dolphin's tests, logs, recorders, debugger, tools, fault-finding on the phone, bisecting and bug reports
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 26 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-09.md
 
@@ -302,23 +302,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link3.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 3): Dolphin's configuration layers and their precedence
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link4.md
 
 - **Title:** expert/dolphin, link 4: Dolphin's licences and file headers
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link5.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 5): Dolphin's throttle, speed limit and audio pacing
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 11 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link11.md
 
@@ -332,7 +332,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 12: what DXVK expects of Turnip: memory, Direct3D 9 paths, required extensions and the watch list
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link13.md
 
@@ -351,16 +351,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dxvk-link14-02.md
 
 - **Title:** expert/dxvk, link 14: DXVK's CS thread, render passes, flushes and submission on a tiler
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 34 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-03.md
 
 - **Title:** expert/dxvk, link 14: DXVK's allocator, resources, staging and samplers on a one-heap phone
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-04.md
 
@@ -388,7 +388,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 11 mapping, flushes, stubs, DXGI and options, and the Direct3D 9 front end's identity on an Adreno
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 20 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-08.md
 
@@ -421,9 +421,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dxvk-link14-12.md
 
 - **Title:** expert/dxvk, link 14: reading DXVK 2.4.1 against the pin, the gplasync fork, and upstream's change recipes
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 15 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-13.md
 
@@ -437,14 +437,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 4: DXVK's licence and the third-party code in its tree
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link10.md
 
 - **Title:** expert/fex, link 13 (indexed as link 10): FEX's vDSO thunks and gdb stub in its Linux mode
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link11.md
 
@@ -458,7 +458,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: FEX's tree, build, configuration layers, host features and releases
 - **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 16 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 3 data, 2 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-02.md
 
@@ -493,7 +493,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: FEX's memory model: TSO options and code, unaligned atomics, SMC, signals, threads, 32-bit space
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-07.md
 
@@ -512,9 +512,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-fex-link13-09.md
 
 - **Title:** expert/fex, link 13: FEX's two Windows modules under Wine (ARM64EC and WOW64)
-- **Labels used:** [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-10.md
 
@@ -542,21 +542,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
 - **Labels used:** [F7] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 13 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link3.md
 
 - **Title:** expert/fex, link 13 (indexed as link 3): FEX's test runners and the CPU class an 8 Elite falls into
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link0.md
 
 - **Title:** expert, link 0: the expert notes' rules of evidence and exclusions
 - **Labels used:** [F7] [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link12.md
 
@@ -591,7 +591,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 29 data, 5 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 29 data, 5 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 
@@ -673,9 +673,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-mesa-link12-12.md
 
 - **Title:** expert/mesa, link 12: Mesa outside the tree, and the routine Turnip changes that decide what a build has
-- **Labels used:** [doc] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-13.md
 
@@ -694,58 +694,58 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-mesa-link2.md
 
 - **Title:** expert/mesa, link 12 (queued under link 2): NIR's metadata contract and Turnip's IO lowering
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December sessions and what not to do
-- **Labels used:** [other]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link11.md
 
 - **Title:** research/13-banana-native, link 11: the "Recommended" rows and Qualcomm's 512.800 line
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link18.md
 
 - **Title:** research/13-banana-native, link 18: Banana Native's engine patterns read in its source
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 11 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-fold7-firmware-and-android-link10.md
 
 - **Title:** research/13-fold7-firmware-and-android, link 10: firmware files, support dates, One UI's layers and Samsung's SDK
-- **Labels used:** [F7-other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link11.md
 
 - **Title:** research/13-measurement-gaps, link 11: reading the GPU clock and its cap without root
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 10 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5.md
 
 - **Title:** research/13-measurement-gaps, link 5: error bars on the heat numbers and the CPU's share of the heat
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 17 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7.md
 
 - **Title:** research/13-measurement-gaps, link 7: the bottom line of the measurement-gaps study
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link9.md
 
@@ -757,23 +757,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-wine-proton-link10.md
 
 - **Title:** research/13-wine-proton, link 10: Samsung DeX with GameNative
-- **Labels used:** [8E] [report] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-wine-proton-link13.md
 
 - **Title:** research/13-wine-proton, link 13: Wine, Proton, FEX, Box64 and graphics-layer versions to December 2026
 - **Labels used:** [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 11 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10.md
 
 - **Title:** research/adreno-830, link 10: the Fold 7 GPU bin's voltage corners and boot level
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11.md
 
@@ -794,21 +794,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 14: GTA V Legacy's DXVK settings on the Adreno 830
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link15.md
 
 - **Title:** research/adreno-830, link 15: GTA V Enhanced's DirectX 12 settings and the 12_2 trap
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link18.md
 
 - **Title:** research/adreno-830, link 18: Banana Native's driver choice and Turnip switches
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link19.md
 
@@ -820,93 +820,93 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link5.md
 
 - **Title:** research/adreno-830, link 5: the power note's corrections to the heat reports
-- **Labels used:** [F7-other] [other] [doc]
+- **Labels used:** [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link10.md
 
 - **Title:** research/fps, link 10: day-one reads, charging, memory, process limits and the firmware
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 27 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link11.md
 
 - **Title:** research/fps, link 11: frame generation and upscaling, the memory-map table, and old driver claims
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 35 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 1 data, 3 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13.md
 
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 17 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 16 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
 - **Title:** research/fps, link 14: DXVK's memory values in GameNative, and the DXVK and VKD3D versions
-- **Labels used:** [other] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link16.md
 
 - **Title:** research/fps, link 16: GTA V Enhanced in GameNative, the summary, and frame generation in brief
-- **Labels used:** [doc] [vendor] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link17.md
 
 - **Title:** research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 9 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18.md
 
 - **Title:** research/fps, link 18: Banana Native's settings, memory on 12 and 16 GB, pacing and driver claims
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report]
+- **Labels used:** [F7] [8E] [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 22 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 3 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link5-01.md
 
 - **Title:** research/fps, link 5: the start-cool routine, the reviewers' throttling data and the watt budget
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 15 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 1 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-02.md
 
 - **Title:** research/fps, link 5: telling heat from policy, posture, and the tools and open questions of a floor run
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [inferred]
+- **Labels used:** [F7] [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 15 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 3 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-01.md
 
 - **Title:** research/fps, link 7: what to expect, the experiments, and the adaptive caps
-- **Labels used:** [8E] [other] [doc] [vendor] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 6 data, 6 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 0 data, 3 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-02.md
 
 - **Title:** research/fps, link 7: counting, memory, the floor's definition and order, and the earlier ledgers
-- **Labels used:** [F7] [other] [doc] [report] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 6 data, 5 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 1 data, 3 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link8.md
 
 - **Title:** research/fps, link 8: GTA V Enhanced's first test and the launcher's helper memory
-- **Labels used:** [F7] [F7-other] [other] [doc] [report] [inferred]
+- **Labels used:** [F7] [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link10.md
 
@@ -918,9 +918,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-gamenative-link11.md
 
 - **Title:** research/gamenative, link 11: components for the Adreno 830, and where drivers come from
-- **Labels used:** [doc] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link12.md
 
@@ -932,72 +932,72 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-gamenative-link13.md
 
 - **Title:** research/gamenative, link 13: components to add, the anti-cheat mode's limits, and upstream Proton
-- **Labels used:** [8E] [doc] [report] [inferred] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link16.md
 
 - **Title:** research/gamenative, link 16: features, caches, help, branches and the track's short answer
-- **Labels used:** [F7-other] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link17.md
 
 - **Title:** research/gamenative, link 17: GameNative's audio drivers
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link5.md
 
 - **Title:** research/gamenative, link 5: trying GameNative's anti-cheat mode on a cool phone
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link8.md
 
 - **Title:** research/gamenative, link 8: stores, launchers, accounts and saves in GameNative
-- **Labels used:** [doc] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link11.md
 
 - **Title:** research, link 11: STATE.md's GPU and driver summary, checked against the log and Mesa
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link13.md
 
 - **Title:** research, link 13: the Thor's GTA V container, round 4 and the source check
-- **Labels used:** [other] [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 10 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-link16.md
 
 - **Title:** research, link 16: the fold-ins, the exam and the desk reads of open items
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link5.md
 
 - **Title:** research, link 5: the audit's stale fixes of 3 Dec (night), read against the logs and run A
 - **Labels used:** [F7] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 5 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link10.md
 
 - **Title:** research/memory-maps, link 10: the kernel's map limit on the Fold 7, and how to read it
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 3 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-memory-maps-link11.md
 
@@ -1018,28 +1018,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 3: the Banana Native upstream sources behind the map figures
 - **Labels used:** [8E] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link6.md
 
 - **Title:** research/objects, link 6: the gold flash's open questions
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-pool-link0.md
 
 - **Title:** research/pool, link 0: how far to trust each pool line
-- **Labels used:** [F7] [doc] [vendor] [report] [lead]
+- **Labels used:** [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-turnip-adreno830-link11.md
 
 - **Title:** research/turnip-adreno830, link 11: what each app offers, two tracker issues, and the Mesa merge requests to follow
-- **Labels used:** [doc] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-turnip-adreno830-link12.md
 
@@ -1088,7 +1088,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 3): pipeline objects and refused fast links, the binding models, push data and samplers, and the present blit, Reflex and HDR
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 22 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 10 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-04.md
 
@@ -1102,7 +1102,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 5): Direct3D 9 and 8, the HUD, app profiles, and how DXVK is built and packaged
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 14 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-06.md
 
@@ -1114,30 +1114,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-upstream-dxvk-link4.md
 
 - **Title:** research/upstream-dxvk, link 4 (belongs to link 14): DXVK's pipeline-library path, its lifetime options, the state cache and async
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link10.md
 
 - **Title:** research/vulkan, link 10: present timing, present modes and GL on Vulkan
-- **Labels used:** [F7] [doc] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 11 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-01.md
 
 - **Title:** research/vulkan, link 11: the Vulkan versions, Roadmap 2026 and the 2025–2026 extensions, against the phone's drivers
-- **Labels used:** [doc] [vendor] [inferred] [lead]
+- **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 12 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-02.md
 
 - **Title:** research/vulkan, link 11: descriptor heaps, present IDs, shaders and drivers, against the phone's drivers
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-03.md
 
@@ -1156,34 +1156,34 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-vulkan-link13.md
 
 - **Title:** research/vulkan, link 13: the translation layers in short, and what they mean for the Fold 7
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link14.md
 
 - **Title:** research/vulkan, link 14: DXVK 3.x and its presentation, release notes and memory on the phone
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link15.md
 
 - **Title:** research/vulkan, link 15: the heap model, HLSL and the shader translators
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link18.md
 
 - **Title:** research/vulkan, link 18: upscaling, frame generation and shader-compile cost
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link5.md
 
 - **Title:** research/vulkan, link 5: pacing, clocks and heat in the playbook
-- **Labels used:** [F7] [doc] [report] [inferred]
+- **Labels used:** [F7] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)

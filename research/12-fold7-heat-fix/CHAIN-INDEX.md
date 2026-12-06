@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 49; not cited: 17.
-- Sections: 175; in the chain: 75; not cited yet: 100.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 89 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
+- Files: 66; cited by the chain: 48; not cited: 18.
+- Sections: 175; in the chain: 69; not cited yet: 106.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 95 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -23,6 +23,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `evidence/W6-charging-and-battery-heat.md`: Evidence W6: Charging and battery heat
 - `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
+- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - `logs/2026-12-05-1447-mainline.txt`: Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
 - `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
 - `sources.md`: Sources
@@ -117,7 +118,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** The phone's body, posture, room, coolers and charging
 - **Labels used:** none
-- **Cited as a whole by:** D22.39, D22.40
+- **Cited as a whole by:** D5.200, D5.201
 
 | Section | Chain lines |
 |---|---|
@@ -148,17 +149,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Proof plan: how to show the heat fix works
 - **Labels used:** none
-- **Cited as a whole by:** D22.6
+- **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| 1. Rules for every run | (the file as a whole) |
-| 2. Readings to take once | (the file as a whole) |
-| 3. The pass test | (the file as a whole) |
-| 4. The runs, in order | M45.3 |
+| 1. Rules for every run | **not cited yet**; staged as TBD25 |
+| 2. Readings to take once | **not cited yet**; staged as HD72 |
+| 3. The pass test | **not cited yet**; staged as TBD26 |
+| 4. The runs, in order | **not cited yet**; staged as QAD18 |
 | 5. With a PC | D5.44 |
-| 6. Without a PC | (the file as a whole) |
-| 7. Results go here | (the file as a whole) |
+| 6. Without a PC | **not cited yet**; staged as TAD6, TBD27, TBD28, TBD29 |
+| 7. Results go here | **not cited yet**; staged as research-12-fold7-heat-fix-link5-02 |
 
 ### HANDOFF.md
 
@@ -181,11 +182,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as TBD30 |
-| 2. What happened on 1 December | D5.112, M22.4 |
+| 2. What happened on 1 December | D5.112 |
 | 3. Where the heat comes from | **not cited yet**; staged as QAD1, TCD1, TCD2, TCD3 … |
 | 4. The fix, in order | **not cited yet**; staged as TAD6, TCD5, TCD6, TCD7 |
 | 5. What to expect | **not cited yet**; staged as QAD19 |
-| 6. What not to do | D5.113, D5.114, D22.39, D22.40 |
+| 6. What not to do | D5.113, D5.114, D5.200, D5.201 |
 | 7. Other runners on this phone | **not cited yet**; staged as QAD1 |
 | 8. Open questions | **not cited yet**; staged as QAD1 |
 | 9. Corrections to earlier reports | **not cited yet**; staged as research-12-fold7-heat-fix-link5-03 |
@@ -285,7 +286,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | D28.84 |
+| Sources and re-check notes | D18.146 |
 | Found by the re-check | (the file as a whole) |
 | Open questions | (the file as a whole) |
 
@@ -455,85 +456,85 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D7.34, D10.51, D11.13, D11.18, D11.19, D11.80, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D19.51, D24.28, D24.30, D24.57, D24.64, D28.53
+- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D7.34, D10.51, D11.13, D11.18, D11.19, D11.80, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 
 - **Title:** Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - **Labels used:** none
-- **Cited as a whole by:** D24.24
+- **Cited as a whole by:** no line
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log
 
 - **Title:** Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.103, D5.104, D24.24
+- **Cited as a whole by:** D5.103, D5.104
 
 ### logs/2026-12-03-204735-fold7-oot-title-warmup.log
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.61, D18.52, D18.53, D18.72, D24.5, D45.3
+- **Cited as a whole by:** D5.61, D18.52, D18.53, D18.72, D18.102, D18.148
 
 ### logs/2026-12-03-meminfo.txt
 
 - **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
 - **Labels used:** none
-- **Cited as a whole by:** D10.61, D10.62, D10.77, D24.2
+- **Cited as a whole by:** D10.61, D10.62, D10.77
 
 ### logs/2026-12-03-thermalservice.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D5.56, D5.57, D5.58, D5.59, D5.117, D5.118, D5.167, D45.1, D45.2
+- **Cited as a whole by:** D5.56, D5.57, D5.58, D5.59, D5.117, D5.118, D5.167, D5.251, D5.252
 
 ### logs/2026-12-04-013335-fold7-oot-run-a.log
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D20.53, D20.67, D24.5, D24.64
+- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D20.53, D20.67
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D5.84, D5.117, D5.118, D5.119, D5.155, D5.156, D5.166, D20.6, D24.14
+- **Cited as a whole by:** D5.84, D5.117, D5.118, D5.119, D5.155, D5.156, D5.166, D5.222, D20.6, D20.41
 
 ### logs/2026-12-04-030731-fold7-oot-run-e-cooler.log
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D6.35, D6.37, D7.47, D7.53, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D20.45, D20.52, D20.53, D20.56, D20.73, D24.17, D24.21, D24.23
+- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D20.45, D20.52, D20.53, D20.56, D20.73
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D5.98, D5.117, D5.143, D5.155, D5.156, D20.6, D20.41, D24.22
+- **Cited as a whole by:** D5.98, D5.117, D5.143, D5.155, D5.156, D20.6, D20.41
 
 ### logs/2026-12-04-run-a-notes.md
 
 - **Title:** Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - **Labels used:** [inferred]
-- **Cited as a whole by:** D5.60, D5.71, D5.72, D5.73, D5.86, D24.64, D45.4
+- **Cited as a whole by:** D5.60, D5.71, D5.72, D5.73, D5.86, D5.243, D5.253, D5.258
 
 | Section | Chain lines |
 |---|---|
-| Set-up | D24.10 |
-| Times (local) | D18.61, D24.9 |
-| Read from the log | D11.61, D45.1 |
+| Set-up | D5.220 |
+| Times (local) | D5.219, D18.61 |
+| Read from the log | D5.251, D11.61 |
 | After | (the file as a whole) |
 
 ### logs/2026-12-04-run-e-notes.md
 
 - **Title:** Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
 - **Labels used:** none
-- **Cited as a whole by:** D5.87, D5.88, D5.89, D5.90, D5.97, D5.99, D5.107, D5.173, D5.183, D5.185, D24.21, D45.5
+- **Cited as a whole by:** D5.87, D5.88, D5.89, D5.90, D5.97, D5.99, D5.107, D5.173, D5.183, D5.185, D5.254, D5.258
 
 | Section | Chain lines |
 |---|---|
-| Set-up | D24.16 |
-| Times (local) | D24.18 |
+| Set-up | (the file as a whole) |
+| Times (local) | (the file as a whole) |
 | Read from the log | (the file as a whole) |
 | After | (the file as a whole) |
 | Also stored | (the file as a whole) |
@@ -542,67 +543,67 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.194, D45.3, D45.6
+- **Cited as a whole by:** D5.194, D5.255, D18.148
 
 ### logs/2026-12-05-1447-cpu.txt
 
 - **Title:** Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
 - **Labels used:** none
-- **Cited as a whole by:** D45.9
+- **Cited as a whole by:** D10.173, D13.248
 
 ### logs/2026-12-05-1447-device-states.txt
 
 - **Title:** Text, 8 lines; first: Supported states: [
 - **Labels used:** none
-- **Cited as a whole by:** D45.8
+- **Cited as a whole by:** D10.172
 
 ### logs/2026-12-05-1447-driver-files.txt
 
 - **Title:** Text, 61 lines; first: /vendor/lib64/egl:
 - **Labels used:** none
-- **Cited as a whole by:** D45.12
+- **Cited as a whole by:** D11.108
 
 ### logs/2026-12-05-1447-driver-packages.txt
 
 - **Title:** Text, 2 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
 - **Labels used:** none
-- **Cited as a whole by:** D45.10
+- **Cited as a whole by:** D11.106
 
 ### logs/2026-12-05-1447-getprop.txt
 
 - **Title:** Text, 24 lines; first: ro.build.display.id=BP2A.250605.031.A3.F966U1UES5AYJ3
 - **Labels used:** none
-- **Cited as a whole by:** D45.8, D45.9
+- **Cited as a whole by:** D10.172, D10.173
 
 ### logs/2026-12-05-1447-gunyah.txt
 
 - **Title:** Text, 1 lines; first: crw-rw-rw- 1 root root 10, 122 1970-01-08 06:43 /dev/gunyah
 - **Labels used:** none
-- **Cited as a whole by:** D45.8
+- **Cited as a whole by:** D10.172
 
 ### logs/2026-12-05-1447-heat-check.txt
 
 - **Title:** Text, 8 lines; first: Logs: ~/.f7kit/logs/20261205-144730-heat-d63a54
 - **Labels used:** none
-- **Cited as a whole by:** D5.197, D10.134, D45.14
+- **Cited as a whole by:** D5.197, D5.257, D10.134
 
 ### logs/2026-12-05-1447-heat-wait.txt
 
 - **Title:** Text, 9 lines; first: Logs: ~/.f7kit/logs/20261205-144748-heat-00a484
 - **Labels used:** none
-- **Cited as a whole by:** D5.197, D10.134, D45.7
+- **Cited as a whole by:** D5.197, D5.256, D10.134
 
 ### logs/2026-12-05-1447-kernel.txt
 
 - **Title:** Text, 3 lines; first: 6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
 - **Labels used:** none
-- **Cited as a whole by:** D45.8
+- **Cited as a whole by:** D10.172
 
 ### logs/2026-12-05-1447-kgsl.txt
 
 - **Title:** Text, 65 lines; first: acd
 - **Labels used:** none
-- **Cited as a whole by:** D45.11
+- **Cited as a whole by:** D11.107
 
 ### logs/2026-12-05-1447-mainline.txt
 
@@ -620,19 +621,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 2 lines; first: 5      1870     1072            /system/bin/gpuservice                     Perfetto v49.0 
 - **Labels used:** none
-- **Cited as a whole by:** D45.12
+- **Cited as a whole by:** D11.108
 
 ### logs/2026-12-05-1447-swap.txt
 
 - **Title:** Text, 2 lines; first: cat: /proc/swaps: Permission denied
 - **Labels used:** none
-- **Cited as a whole by:** D45.13
+- **Cited as a whole by:** D10.174
 
 ### logs/2026-12-05-1447-thermalservice.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D45.1, D45.2
+- **Cited as a whole by:** D5.251, D5.252
 
 ### logs/2026-12-05-1447-vulkan.txt
 
@@ -644,31 +645,31 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 13 lines; first: clock_mhz: 222
 - **Labels used:** none
-- **Cited as a whole by:** D45.11
+- **Cited as a whole by:** D11.107
 
 ### logs/2026-12-05-1458-qualcomm-driver-package.txt
 
 - **Title:** Text, 7 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
 - **Labels used:** none
-- **Cited as a whole by:** D45.10
+- **Cited as a whole by:** D11.106
 
 ### logs/2026-12-05-1458-samsung-driver-package.txt
 
 - **Title:** Text, 7 lines; first: package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk
 - **Labels used:** none
-- **Cited as a whole by:** D45.10
+- **Cited as a whole by:** D11.106
 
 ### logs/2026-12-05-1458-vkjson-head.txt
 
 - **Title:** Text, 24 lines; first: {
 - **Labels used:** none
-- **Cited as a whole by:** D45.15
+- **Cited as a whole by:** D11.109
 
 ### logs/2026-12-05-1458-zram.txt
 
 - **Title:** Text, 5 lines; first: bd_stat:        0    17728  2207232  2307328    43266    15556   124736   121402        0 
 - **Labels used:** none
-- **Cited as a whole by:** D45.13
+- **Cited as a whole by:** D10.174
 
 ### sources.md
 

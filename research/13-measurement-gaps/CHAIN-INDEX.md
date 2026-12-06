@@ -2,14 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 6; not cited: 5.
-- Sections: 75; in the chain: 35; not cited yet: 40.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 37 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Files: 11; cited by the chain: 5; not cited: 6.
+- Sections: 75; in the chain: 33; not cited yet: 42.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 39 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind report 13
+- `notes/gap-error-bars.md`: Error bars on derived numbers: how sure each calculated figure is
 - `notes/gap-gpu-clock-readers.md`: Other ways to read the GPU clock: Perfetto, thermal service, sysfs and vendor tools, without root
 - `notes/verification/README.md`: Fact-check files
 - `notes/verification/gap-error-bars.verify.md`: Verification of gap-error-bars.md (error bars on derived numbers: how sure each calculated figure is)
@@ -25,9 +26,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The chain this repository uses | M22.3 |
+| 1. The chain this repository uses | **not cited yet**; staged as research-13-measurement-gaps-link9 |
 | 2. Already wired in by this branch | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
-| 3. Not applied: edits to the older reports | D21.11, M21.2 |
+| 3. Not applied: edits to the older reports | D5.198 |
 | 4. The STATE.md lines, for a conflicted merge | **not cited yet**; staged as XGD17 |
 | 5. Check before merging | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
@@ -35,14 +36,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** D11.89, D20.65, D20.76, D21.10, D21.12
+- **Cited as a whole by:** D11.89, D11.90, D20.65, D20.76
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | D23.13, D23.14, D23.15 |
-| 2. Error bars: what to change in how numbers are stated | D24.29, D24.32, D24.34, D24.35, D24.36, D24.37 |
-| 3. The CPU side of the heat budget | D24.38, D24.42 |
-| 4. Reading the GPU clock | D28.73, D28.78 |
+| 1. Bottom line | D5.214, D10.140 |
+| 2. Error bars: what to change in how numbers are stated | D5.226, D5.227, D5.228, D5.229, D20.80 |
+| 3. The CPU side of the heat budget | D5.230, D10.141 |
+| 4. Reading the GPU clock | D10.171, D11.103 |
 | 5. What this changes | (the file as a whole) |
 | 6. Limits | (the file as a whole) |
 | 7. Files in this folder | (the file as a whole) |
@@ -58,9 +59,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to read it | (the file as a whole) |
 | Summary | (the file as a whole) |
 | Gap-fill round of 4 December 2026 | (inside it) |
-| · Error bars on derived numbers | D22.7, D24.28, D24.31, D24.32, D24.33, D24.36 |
-| · The CPU side of the heat budget | D24.30, D24.38, D24.39, D24.40, D24.41, D24.42 |
-| · Other ways to read the GPU clock | D28.69, D28.70, D28.71, D28.72, D28.74, D28.75, D28.76, D28.77 |
+| · Error bars on derived numbers | D5.225, D5.229, D7.65, D7.66, D20.80 |
+| · The CPU side of the heat budget | D5.230, D5.231, D5.232, D10.141, D18.103 |
+| · Other ways to read the GPU clock | D10.169, D10.170, D11.101, D11.102, D11.104 |
 | Further findings from the fact-checkers | (the file as a whole) |
 
 ### notes/README.md
@@ -112,7 +113,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. The repository's derived numbers, with an honest interval (inferred) | **not cited yet**; staged as KYD1, KZD61, KZD62 |
 | · B. How many frames, minutes and sessions (inferred) | **not cited yet**; staged as JBD3, JBD4, JBD5, JBD6 |
 | · C. Which unit to count | **not cited yet**; staged as JAD21 |
-| Levers | M24.3 |
+| Levers | **not cited yet**; staged as XGD3 |
 | Contradictions with the earlier reports | **not cited yet**; staged as JAD1, JAD4, JAD5 |
 | Dead ends | **not cited yet**; staged as JAO1 |
 | Open questions | **not cited yet**; staged as JAO1 |

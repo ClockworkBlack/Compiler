@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 9; not cited: 2.
-- Sections: 67; in the chain: 44; not cited yet: 23.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 0 need a label first, 21 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 67; in the chain: 43; not cited yet: 24.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 0 need a label first, 22 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -43,7 +43,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. What Turnip finds in Samsung's kernel | D12.16, D12.33, D12.317, D15.14 |
 | 2. How Turnip gets onto the phone without root | D12.2, D12.3 |
 | 3. Samsung and Android problems, one by one | M12.3 |
-| · 3.1 SnapAlloc: the buffer allocator Mesa cannot read yet | D12.38, D12.39 |
+| · 3.1 SnapAlloc: the buffer allocator Mesa cannot read yet | D12.38, D12.39, D12.137 |
 | · 3.2 The KGSL alpha bug on every A8xx phone | D12.40 |
 | · 3.3 The "One UI" UBWC flag hint is an Adreno 740 switch | D12.41 |
 | · 3.4 Two GameNative switches that do less, or more, than they say | D17.7, D17.9 |
@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | In short | **not cited yet**; staged as research-turnip-adreno830-link12 |
 | 1. The builds that matter | D4.39, D12.24, D12.26, D12.29, D12.30, D12.31, D12.32, D12.52, M12.4, D17.41 |
 | · Banners-Turnip's five drivers (2 Dec 2026) | D12.25, D12.27 |
-| 2. What each app offers or ships | D28.79, D28.80 |
+| 2. What each app offers or ships | D12.357, D18.144 |
 | 3. What each driver offers on an A830 | D11.27, M11.11, D12.44, D12.45 |
 | 4. Patches that differ from Mesa on purpose | D15.17 |
 | 5. How old is V30, in fixes | D15.22 |
@@ -85,7 +85,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · DXVK and VKD3D on Turnip | (by its parent section) |
 | 2. Banana Native (Ocarina of Time, Switch 2) | M3.2, D18.19 |
 | 3. Dolphin (NFL Street Reborn) | D19.34 |
-| 4. Ship of Harkinian | M22.4 |
+| 4. Ship of Harkinian | **not cited yet**; staged as YWD1 |
 | 5. Termux and Linux builds (report 03's Linux path) | **not cited yet**; staged as YVD3, YVD4, YVD5 |
 | 6. Other apps, for reference | **not cited yet**; staged as YVD6 |
 
@@ -99,7 +99,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | In short | **not cited yet**; staged as research-turnip-adreno830-link12 |
 | 1. A830 issues in Mesa's tracker | D12.169, D12.170, D12.171, D12.172, D12.173 |
-| · Issues in community trackers that touch the A830 | D28.81 |
+| · Issues in community trackers that touch the A830 | (by its parent section) |
 | 2. Measurements on the same chip | M3.1, D12.23, D18.13, D18.14 |
 | · Ocarina of Time (Switch 2), from the FPS research | (by its parent section) |
 | · Synthetic and other workloads | (by its parent section) |
@@ -129,7 +129,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Dated | M12.8, D16.43, M16.13 |
-| Upstream merge requests to follow | D28.82 |
+| Upstream merge requests to follow | D12.358 |
 | Community builders | **not cited yet**; staged as research-turnip-adreno830-link12-01 |
 | Vendor side | **not cited yet**; staged as JXD1 |
 
@@ -150,7 +150,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 229 lines; first: # Vulkan extensions each driver reports on an Adreno 830, as listed on FauxVkDB (community
 - **Labels used:** none
-- **Cited as a whole by:** D12.54, M12.5, D14.9, D14.37, M14.11, D15.13, D15.24, D28.52
+- **Cited as a whole by:** D12.54, M12.5, D14.9, D14.37, M14.11, D15.13, D15.24, D19.148
 
 ### data/freedreno-commits-by-domain.tsv
 

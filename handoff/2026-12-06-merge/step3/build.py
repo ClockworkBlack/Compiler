@@ -6,7 +6,7 @@ staged); contests and answered -> listed for the lead (decisions in lead.json ov
 import json, re, sys, glob, collections
 from pathlib import Path
 sys.path.insert(0, '/home/user/Compiler/kit')
-from f7kit.chain import Chain, STATE_COLUMN
+from f7kit.chain import Chain, STATE_COLUMN, TEXT_COLUMN
 R = Path('/home/user/Compiler'); S = Path('/tmp/claude-0/s/333219825567/scratchpad/step3')
 ch = Chain(R / 'chain', root=R)
 st = json.load(open(R / 'chain-inbox/STAGED.json', encoding='utf-8'))
@@ -92,11 +92,11 @@ for cid in order:
             decisions.append({"staged": og, "action": "hold", "reason": rv['why']})
         continue
     if v == 'same':
-        other = rv['other'].split(',')[0].strip()          # held as the first; the map names every line it is in
+        other = re.split(r'[,;]', rv['other'])[0].strip()   # held as the first; the map names every line it is in
         if og:
             decisions.append({"staged": og, "action": "held", "same_as": other,
                               "checked": why + ("; " + rv['lead_note'] if rv.get('lead_note') else "")})
-        plan[cid] = {"to": ", ".join(rv.get('to') or [x.strip() for x in rv['other'].split(',')]), "how": "same", "staged": og}
+        plan[cid] = {"to": ", ".join(rv.get('to') or [x.strip() for x in re.split(r'[,;]', rv['other'])]), "how": "same", "staged": og}
         continue
     if og is None:
         mw_n[kind] += 1
@@ -116,7 +116,7 @@ for cid in order:
     for col, old_t, new_t in L.get('fix', []):          # a slip fixed on the way, recorded in the line's trail
         if d["cells"].get(col, "").count(old_t) != 1:
             problems.append(f"{cid}: fix: {old_t!r} is not once in its {col}"); continue
-        d["cells"][col] = d["cells"][col].replace(old_t, new_t, 1)
+        d["cells"][col] = d["cells"][col].replace(old_t, relink(new_t, base), 1)    # its links written from chain/
     for col, text in L.get('append', []):
         v = d["cells"][col].rstrip()
         d["cells"][col] = v + ("" if re.search(r"[.!?][\"')\]`*]*$", v) else ".") + " " + text
@@ -156,9 +156,20 @@ if (S / 'twin-new.json').exists():
             problems.append(f"{t['staged']}: link {link} has no {kind} table"); continue
         cl = {c: relink(str(v), MW_DIR) for c, v in t['cells'].items()}
         mt_rows.append({"staged": t['staged'], "row": t['ours'], "theirs": t['theirs'], "kind": kind, "link": link, "cells": cl})
-        decisions.append({"staged": t['staged'], "action": "fold", "link": link, "kind": kind, "cells": dict(cl),
-                          "checked": f"repo: what the twin {t['ours']} (link {t['ours'][1:].split('.')[0]}) adds to "
-                                     f"{t['theirs']}, checked at the source in step 3 of the merge of 6 Dec 2026: {t['why']}"})
+        fc, marks = dict(cl), []
+        tc = TEXT_COLUMN[kind]
+        m = re.search(r"\s*Refines ([DLCOSB]\d+\.\d+): (.+?)\.?\s*$", fc[tc])
+        if m and not t.get('nomark'):          # its closing 'Refines X: ...' becomes the mark, so X says 'Refined by' it
+            if re.search(r"\b[DLCOSB]\d+\.\d+\b", m.group(2)):
+                problems.append(f"{t['staged']}: its Refines note names an ID")
+            fc[tc] = fc[tc][:m.start()].rstrip()
+            marks.append({"id": m.group(1), "how": "refined", "note": m.group(2)})
+        dd = {"staged": t['staged'], "action": "fold", "link": link, "kind": kind, "cells": fc,
+              "checked": f"repo: what the twin {t['ours']} (link {t['ours'][1:].split('.')[0]}) adds to "
+                         f"{t['theirs']}, checked at the source in step 3 of the merge of 6 Dec 2026: {t['why']}"}
+        if marks:
+            dd["marks"] = marks
+        decisions.append(dd)
 if (S / 'twin-edits.jsonl').exists():
     edits += [json.loads(l) for l in open(S / 'twin-edits.jsonl', encoding='utf-8') if l.strip()]
 json.dump(mt_rows, open(S / 'mt-rows.json', 'w'), indent=1, ensure_ascii=False)

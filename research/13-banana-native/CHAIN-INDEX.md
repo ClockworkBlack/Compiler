@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 21; cited by the chain: 15; not cited: 6.
-- Sections: 91; in the chain: 68; not cited yet: 23.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 91; in the chain: 66; not cited yet: 25.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 17 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -157,16 +157,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | P1. Ahead-of-time code rewrite into a per-game "pack" | D18.7 |
-| P2. Code key + incremental re-prepare | D26.49 |
-| P3. Shader translation to SPIR-V with a vendored translator | D26.50, D26.51 |
-| P4. Background pipeline compile + warm-up | D26.52 |
-| P5. Per-game, per-version profiles + "Recommended" | D28.83, D28.84, D28.85 |
+| P2. Code key + incremental re-prepare | D18.115 |
+| P3. Shader translation to SPIR-V with a vendored translator | D18.116, D18.117 |
+| P4. Background pipeline compile + warm-up | D18.118 |
+| P5. Per-game, per-version profiles + "Recommended" | D18.145, D18.146, D18.147 |
 | P6. Frame cap that also sets clocks and power hints | D18.23 |
-| P7. Readiness check | M26.5 |
-| P8. Log digest and issue bot | D26.53 |
-| P9. Pinned upstream + patch files + verified archives | D26.54 |
+| P7. Readiness check | **not cited yet**; staged as research-13-banana-native-link18 |
+| P8. Log digest and issue bot | D18.119 |
+| P9. Pinned upstream + patch files + verified archives | D18.120 |
 | P10. Update channels, pack export/import, save backup before update | D18.4 |
-| P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver | D26.55, D26.56, D26.57 |
+| P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver | D18.121, D18.122, D18.123 |
 | P12. Developer switches through a file | D4.31 |
 | P13. Engine selection per game ("Auto") | D4.32 |
 | P14. AI-written code, hand-tested | D18.1 |
@@ -256,7 +256,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What changed since report 13 (all checked 2 Dec 2026) | D18.1, D18.10 |
 | What to do next, in order | D4.33, M18.10 |
 | Files | **not cited yet** |
-| Caveats | M26.5 |
+| Caveats | **not cited yet**; staged as research-13-banana-native-link18 |
 
 ### design-patterns-and-engines/sources.md
 

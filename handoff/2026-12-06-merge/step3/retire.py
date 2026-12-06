@@ -32,7 +32,9 @@ names = {p.name for p in pages}
 hits = []
 for f in subprocess.run(["git", "ls-files", "*.md"], cwd=R, capture_output=True, text=True).stdout.split():
     fp = R / f
-    if f.startswith(("handoff/2026-12-05", "handoff/2026-12-06-merge/", "audit/")) or not fp.is_file():
+    if f.startswith("handoff/2026-12-06-merge/retired-links/") or not fp.is_file():   # the moved pages are relinked above;
+        continue                                  # records elsewhere keep their words, and their links follow the move
+    if False:
         continue
     t = fp.read_text(encoding='utf-8')
     def one(m):

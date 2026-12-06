@@ -60,12 +60,21 @@ def rewrite(text, m, missing):
             return mt.group(0)
         return compress(new)
 
-    text = RANGE.sub(rng, text)
+    kept = []                                   # a range that cannot be mapped whole stays as written, both ends old
+
+    def rng_or_keep(mt):
+        out = rng(mt)
+        if out == mt.group(0):
+            kept.append(out)
+            return f"\x00{len(kept) - 1}\x00"
+        return out
+    text = RANGE.sub(rng_or_keep, text)
 
     def single(mt):
         got = one_list(mt.group(0))
         return mt.group(0) if got is None else ", ".join(got)
-    return ONE.sub(single, text)
+    text = ONE.sub(single, text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))], text)
 
 if __name__ == '__main__':
     write = '--write' in sys.argv

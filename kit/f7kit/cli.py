@@ -1206,7 +1206,7 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--arm", choices=("a", "b"), default="a")
     rp.add_argument("--runs", type=int, default=2)
     rp.add_argument("--tolerance", type=float, default=5.0, help="largest allowed spread between runs, in percent")
-    rp.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C45.1); 0 = no wait")
+    rp.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
     rp.add_argument("--cool-max-min", type=float, default=15.0)
     rp.add_argument("--no-launch", action="store_true", help="you start the game yourself")
     rp.add_argument("--label")
@@ -1229,7 +1229,7 @@ def build_parser() -> argparse.ArgumentParser:
     ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
                     help="runs per arm (default %(default)s: fewer names no winner, report 13)")
     ab.add_argument("--shuffle", action="store_true", help="random order instead of ABAB")
-    ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C45.1); 0 = no wait")
+    ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
     ab.add_argument("--cool-max-min", type=float, default=15.0)
     ab.add_argument("--force-stop", action="store_true", help="force-stop GameNative before each launch")
     ab.add_argument("--no-launch", action="store_true", help="you start the game yourself")

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 12; not cited: 2.
-- Sections: 111; in the chain: 61; not cited yet: 50.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 48 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 49; not cited yet: 62.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 60 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -23,12 +23,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D11.26 |
-| 1. Versions and how to read them | D28.56, D28.57 |
-| 2. What Vulkan 1.4 guarantees | M28.3 |
-| 3. Roadmap milestones: the "you can rely on this" lists | D28.58 |
+| 1. Versions and how to read them | D12.350, D12.351 |
+| 2. What Vulkan 1.4 guarantees | **not cited yet**; staged as ZID1 |
+| 3. Roadmap milestones: the "you can rely on this" lists | D12.352 |
 | 4. Direction: replacing subsystems instead of patching them | **not cited yet**; staged as research-vulkan-link11-01 |
-| 5. Deprecations and removals | D28.59 |
-| 6. Conformance, SDK and people | D28.64 |
+| 5. Deprecations and removals | D11.97 |
+| 6. Conformance, SDK and people | D11.99 |
 | 7. What to watch in 2027 | **not cited yet**; staged as research-vulkan-link11-01 |
 
 ### 02-new-extensions-2025-2026.md
@@ -39,17 +39,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | M28.3 |
-| 1. Binding resources and addressing memory | D28.60 |
-| 2. Synchronization, queues and memory | D28.61, D28.62 |
+| The short version | **not cited yet**; staged as ZID4 |
+| 1. Binding resources and addressing memory | D12.353 |
+| 2. Synchronization, queues and memory | D11.98, D12.354 |
 | 3. Shaders, pipelines and debugging | **not cited yet**; staged as ZID6, ZID9 |
 | 4. Presentation and frame pacing | **not cited yet**; staged as research-vulkan-link11-01 |
-| 5. Mobile and tile-based GPUs | D28.63 |
+| 5. Mobile and tile-based GPUs | D12.355 |
 | 6. Ray tracing and very large geometry | **not cited yet**; staged as research-vulkan-link11-01 |
 | 7. Machine learning and new number types | **not cited yet**; staged as research-vulkan-link11-01 |
 | 8. Video | **not cited yet**; staged as research-vulkan-link11-01 |
 | 9. Platforms and tools | **not cited yet**; staged as research-vulkan-link11-01 |
-| 10. The full timeline | D28.57 |
+| 10. The full timeline | D12.351 |
 
 ### 03-descriptor-heaps.md
 
@@ -59,15 +59,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | D28.60, M28.4 |
+| The short version | D12.353 |
 | 1. The problem it solves | **not cited yet**; staged as research-vulkan-link11-01 |
-| 2. The model in one page | D25.69 |
+| 2. The model in one page | D15.59 |
 | 3. Shaders: two ways in | **not cited yet**; staged as research-vulkan-link11-02 |
 | 4. Interactions | **not cited yet**; staged as research-vulkan-link11-02 |
 | 5. Who ships it, and how well | D12.54, D15.25 |
 | 6. Translation layers: why Valve cares | D15.25 |
 | 7. How to use it well (developer notes) | **not cited yet**; staged as research-vulkan-link11-02 |
-| 8. What it means for the Fold 7 | M28.2 |
+| 8. What it means for the Fold 7 | **not cited yet**; staged as ZJD1 |
 
 ### 04-presentation-and-frame-pacing.md
 
@@ -77,16 +77,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | D25.58, D25.61, D25.62, D25.63 |
-| 1. Three clocks | M28.4 |
-| 2. Present modes in 2026 | D25.59 |
-| 3. Present IDs, waits and swapchain fixes | D28.65 |
-| 4. VK_EXT_present_timing in detail | D28.66 |
+| The short version | D12.342, D14.88, D14.89, D14.90 |
+| 1. Three clocks | **not cited yet**; staged as research-vulkan-link11-02 |
+| 2. Present modes in 2026 | D12.343 |
+| 3. Present IDs, waits and swapchain fixes | D14.91 |
+| 4. VK_EXT_present_timing in detail | D11.100 |
 | 5. Who supports present timing | D11.30, D12.55 |
-| 6. Translation layers | D38.78, M38.5 |
+| 6. Translation layers | D14.164 |
 | 7. Android specifics | D18.30 |
-| 8. Upscaling and frame generation on Vulkan | D22.38 |
-| 9. What it means for the Fold 7 | D25.60 |
+| 8. Upscaling and frame generation on Vulkan | D15.56 |
+| 9. What it means for the Fold 7 | D12.344 |
 
 ### 05-shaders-spirv-slang-hlsl.md
 
@@ -96,14 +96,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | M28.4 |
+| The short version | **not cited yet**; staged as research-vulkan-link11-02 |
 | 1. SPIR-V: still 1.6, growing by extension | **not cited yet**; staged as research-vulkan-link11-02 |
 | · Untyped pointers and poison | **not cited yet**; staged as research-vulkan-link11-02 |
-| 2. HLSL | D25.68 |
+| 2. HLSL | D15.58 |
 | 3. Slang | **not cited yet**; staged as research-vulkan-link11-02 |
 | 4. GLSL and others | **not cited yet**; staged as research-vulkan-link11-02 |
-| 5. The translators that matter for this project | **not cited yet**; staged as ZOD2, ZOD3 |
-| 6. Shader compilation cost and caching | D22.37 |
+| 5. The translators that matter for this project | **not cited yet**; staged as ZOD2 |
+| 6. Shader compilation cost and caching | D14.66 |
 | 7. The second compiler, the one on the phone | D12.46 |
 
 ### 06-drivers-2026.md
@@ -114,12 +114,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | M28.2 |
+| The short version | **not cited yet**; staged as ZJD4 |
 | 1. Mesa release by release (Vulkan highlights) | D12.175, D12.176, D12.177 |
 | 2. Turnip, the open driver for Adreno | D12.43, M12.15 |
-| 3. The other Mesa drivers | M28.5 |
+| 3. The other Mesa drivers | **not cited yet**; staged as research-vulkan-link11-02 |
 | 4. Vendor drivers | **not cited yet**; staged as research-vulkan-link11-02 |
-| 5. How to tell which driver an app is really using | D28.67 |
+| 5. How to tell which driver an app is really using | D14.92 |
 
 ### 07-translation-layers.md
 
@@ -129,15 +129,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | D22.35, D22.36 |
-| 1. DXVK 3.x, release by release | D38.78, D38.80 |
+| The short version | D13.270, D14.65 |
+| 1. DXVK 3.x, release by release | D14.164, D14.165 |
 | 2. DXVK 3.x: what the code actually requires | M14.12 |
 | 3. vkd3d-proton 3.x | D15.1, D15.3, M15.10 |
 | 4. Proton on Arm, and the Steam Frame | D13.16 |
-| 5. OpenGL on Vulkan | D25.65, D25.66, D25.67 |
-| 6. Apple and Windows layers (for completeness) | M28.5 |
+| 5. OpenGL on Vulkan | D10.165, D12.345, D16.65 |
+| 6. Apple and Windows layers (for completeness) | **not cited yet**; staged as research-vulkan-link11-02 |
 | 7. GameNative's Wrapper, as seen on the owner's phone | D17.37 |
-| 8. What it means for the Fold 7 | M22.4 |
+| 8. What it means for the Fold 7 | **not cited yet**; staged as research-vulkan-link13 |
 
 ### 08-android-and-adreno.md
 
@@ -147,10 +147,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | M28.5 |
+| The short version | **not cited yet**; staged as research-vulkan-link11-02 |
 | 1. Android's Vulkan platform in 2026 | D7.29 |
 | 2. The Adreno 830 as a Vulkan target | D11.24, M11.8 |
-| 3. Qualcomm's extensions, explained | D28.68 |
+| 3. Qualcomm's extensions, explained | D12.356 |
 | 4. Turnip on the Adreno 830 | **not cited yet**; staged as research-vulkan-link11-02 |
 | 5. What comes next on Snapdragon | **not cited yet**; staged as research-vulkan-link11-03 |
 | 6. What it means for the Fold 7 | **not cited yet**; staged as research-vulkan-link11-03 |
@@ -168,9 +168,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Synchronization | **not cited yet**; staged as research-vulkan-link11-03 |
 | 3. Pipelines and shader compilation | D11.51 |
 | 4. Descriptors | **not cited yet**; staged as research-vulkan-link11-03 |
-| 5. Memory | D38.79, D38.81 |
+| 5. Memory | D11.105, D12.367 |
 | 6. Shaders on Adreno | **not cited yet**; staged as research-vulkan-link11-03 |
-| 7. Pacing, clocks and heat | D24.69 |
+| 7. Pacing, clocks and heat | D11.94 |
 | 8. Measuring on an Adreno | M10.15 |
 | 9. A short list for translated games on this phone | **not cited yet**; staged as research-vulkan-link12 |
 
@@ -185,7 +185,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The short version | **not cited yet**; staged as ZKD1 |
 | 1. Ray tracing | D15.23 |
 | 2. Mesh shading | **not cited yet**; staged as ZKD1 |
-| 3. Work graphs | M25.4 |
+| 3. Work graphs | **not cited yet**; staged as research-vulkan-link15 |
 | 4. Machine learning | **not cited yet**; staged as ZKD1 |
 | 5. Video | **not cited yet**; staged as ZKD1 |
 | 6. Vulkan SC (safety-critical) | **not cited yet**; staged as research-vulkan-link11-03 |
@@ -228,11 +228,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Specification and registry | **not cited yet**; staged as ZKD2 |
-| Presentation | D25.57, D25.58, D25.64 |
+| Presentation | D12.341, D12.342, D15.57 |
 | Drivers | D11.51 |
 | Translation layers | **not cited yet**; staged as research-vulkan-link11-03 |
 | Android, Adreno and Snapdragon | **not cited yet**; staged as research-vulkan-link11-03 |
-| Shaders, ML and tools | M25.4 |
+| Shaders, ML and tools | **not cited yet**; staged as research-vulkan-link15 |
 | Not confirmed (used only as leads) | **not cited yet**; staged as research-vulkan-link11-03 |
 
 ### sources.md

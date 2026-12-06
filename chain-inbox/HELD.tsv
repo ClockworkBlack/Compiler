@@ -36,6 +36,8 @@ MD9	2026-12-05	A repository workflow fact (the source pool's schedule and its PO
 NED1	2026-12-05	source not readable: the Banners-Turnip README readings at tags v26.2.0-20260611-r7 and v26.3.0-20260916 are not in the cited section (gamenative/sources, 'Drivers', which names the tags only) and no clone of Banners-Turnip is here; D12.26 already holds that Banners' A8xx driver is whitebelyash's stack
 NED2	2026-12-05	source not readable: the release notes are cited only through newreleases.io mirrors the report never quotes; the staged line itself doubts the September date (NED1); D12.35 holds the A830 sysmem tip
 NED3	2026-12-05	source not readable: StevenMXZ's v40 README (NDK r29, KGSL) is not quoted in the cited section, which names the README only, and cannot be read here; D12.29 holds tag v40
+QAD37	2026-12-06	unverifiable: its only source, the owner's chat on 4 Dec, is not stored; the same fact staged as RD39 is held for that reason (HELD.tsv)
+QAD38	2026-12-06	unverifiable: its only source, the owner's chat on 4 Dec, is not stored; the same fact staged as RD40 is held for that reason (HELD.tsv)
 QLD7	2026-12-05	a reading guide to the expert notes' files, not a fact: no figure, setting or behaviour to fold (an M line is the session's to add if wanted)
 RD39	2026-12-05	unverifiable and out of scope: the owner's dumpsys package output for the cooler's companion app is not stored, and the app is not needed to run the cooler or the games
 RD40	2026-12-05	unverifiable: the cooler's printed manual is known only from the owner's photos, which are not stored; S5.1's edit uses run E's notes instead (mode, charger, sheet)
@@ -142,7 +144,6 @@ SL4	2026-12-05	Overruled by KL6 (newer, same logs): the porch's encoder does fol
 UND1	2026-12-05	a search snippet of a Reddit post that was never opened (no date, device driver unknown); the phone's own probe (D8.27) already settles 12_0 on Turnip V30, so the lead adds nothing a line can rest on
 UND6	2026-12-05	out of scope: a third-party patch set (airidosas252's README, patch 0003, 32-wide subgroups) that no build for this phone carries; D12.15 holds that author's set and why it is not used; the README itself cannot be read here
 UNL1	2026-12-05	rests on held UND1, and overstates the probe: 'working tiled buffers and textures' is more than the 2 Dec probe showed, which created reserved resources but mapped no tile (grading of 4 Dec, error 6; GRD7)
-VCD10	2026-12-05	too thin to fold: only the titles of DXVK issues #5899 and #6022 were read (report only, expert/dxvk/11 section 9); no driver version, device or fault is named
 VCD12	2026-12-05	out of scope: DXVK's Direct3D 9 vendor masking; no game of this project runs on Direct3D 9. Verified: d121ec5d first in v2.7
 VCD4	2026-12-05	out of scope: DXVK's Direct3D 9 float emulation; no game of this project runs on Direct3D 9 (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin). Verified correct at dxvk@736e80bedeb4 src/d3d9/d3d9_options.cpp lines 90-104 and at v2.4.1
 VCD5	2026-12-05	out of scope: what Turnip's integrated device type does to DXVK's Direct3D 9 constant buffers; no game of this project runs on Direct3D 9
@@ -184,14 +185,11 @@ VYD28	2026-12-05	out of scope: FEX source internals for a private FEX build or f
 VYD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (FEX's x87 test folders and game-derived test blocks)
 VYD31	2026-12-05	restates VYD26 (CPUID still changing at the pin) and VYD11 (FIP emulation, held)
 VYD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how FEX keeps x86 flags in NZCV and pinned registers)
-VZD17	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (fault exactness at x86-instruction granularity; the gap it names needs 256-bit SVE, off under Wine)
 VZD18	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (deferred signals in FEX's Linux mode; report only)
 VZD19	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (signal 63 reserved in FEX's Linux mode; SA_RESETHAND support)
 VZD21	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the address-space split of FEX's Linux mode for 32-bit guests; report only)
 VZD22	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the 32-bit guest allocator of FEX's Linux mode)
-VZD23	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (an invariant of FEX's back-patching for FEX's own code)
 WBD16	2026-12-05	Out of scope: FEX's Linux mode for 32-bit guests only, which the staged line itself says is not the phone's path; GameNative's anti-cheat mode runs x86-64 Wine (D13.43, D13.51).
-WCD15	2026-12-05	A stale statement of expert/fex/09 section 6 (the service 'ran at FEX defaults', 0006 'Needed'), which the chain already overturns (D8.7 replaced by D8.15; D8.16, L8.9, C8.5); it belongs as a fix to that report and a STALE-FIXED row, not as a chain line.
 WDD27	2026-12-05	Out of scope: FEX's developer procedure for changing code generation (ninja targets), for a private FEX build that the project has not specified (no build line rests on it); the rule behind it is WAD19.
 WKD11	2026-12-05	out of scope: Meson's default driver list on an aarch64 Linux host (meson.build 274-282, read and true) bears on no package on the phone; the project builds no Turnip of its own (B12.5)
 WKD13	2026-12-05	out of scope: how code lands on Mesa's main (Marge, manual pre-merge jobs, nightlies) bears on no phone fact; WKD19 keeps the one part the project uses (Part-of names the MR)
@@ -257,7 +255,6 @@ WUD19	2026-12-05	out of scope: Mesa's AI-disclosure trailer rule; no Turnip patc
 WUD20	2026-12-05	out of scope and report only: who writes Turnip's KGSL code and review-trailer counts
 WUD3	2026-12-05	an inference the source does not carry: Mesa's runner pushes to /data/deqp, which itself needs root, and a shell binary could bring its own loader; whether dEQP can run a Turnip package on this unrooted phone is not shown
 WUO1	2026-12-05	decides nothing: present timing gives nothing on Android 16 (L12.23, WUL1), and VK_EXT_shader_subgroup_ballot is not shown to matter to DXVK or VKD3D-Proton; the probe's lanes (D12.56) already show V30's 128
-WVD8	2026-12-05	out of scope: the naming change is for drm/msm's fuse-less id; under KGSL the name was always 'Adreno (TM) 830' (D12.18, D12.72)
 WWD1	2026-12-05	out of scope: counts of Mesa fix trailers by hand classification, with no consequence for this phone beyond L12.8
 WWD10	2026-12-05	report only and [inferred]: a reading of Mesa's fix counts; L12.8 already makes every import a first test
 WWD2	2026-12-05	out of scope and report only: a classification of Mesa fix classes
@@ -278,4 +275,8 @@ YVD3	2026-12-05	out of scope: the Termux and Linux-container route (lfdevs), use
 YVD4	2026-12-05	out of scope: an lfdevs Termux/X11 present-wait patch, absent from every adrenotools Turnip
 YVD5	2026-12-05	out of scope: a Termux-X11 artefact report and PRoot benchmarks on a REDMI K80 Pro
 YVD6	2026-12-05	out of scope: Eden and Winlator forks, apps the project does not use
+ZED2	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+ZED3	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+ZED6	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+ZEL1	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
 ZLD2	2026-12-05	out of scope: Intel ANV's descriptor heaps on desktop; no effect on the phone (D12.54)

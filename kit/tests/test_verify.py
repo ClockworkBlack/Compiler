@@ -94,7 +94,7 @@ class EvidenceTest(unittest.TestCase):
         standing = verify._standing(verify.REPO)
         self.assertIn("D5.56", standing)            # live
         self.assertNotIn("C5.13", standing)         # replaced by C5.14
-        self.assertNotIn("C5.14", standing)         # partly replaced by C45.1: it carries its correction
+        self.assertNotIn("C5.14", standing)         # partly replaced by C5.29: it carries its correction
         self.assertNotIn("L7.22", standing)         # partly replaced: it carries its correction
         self.assertIsNone(verify._standing(Path("/nonexistent")))   # no chain: every contradicted line is named
 

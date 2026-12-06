@@ -147,7 +147,7 @@ class DoctorTest(unittest.TestCase):
         levels = {(c["item"], c["level"]) for c in rep["checks"]}
         self.assertIn(("android", "warn"), levels)
         self.assertIn(("phantom", "warn"), levels)
-        # Developer options' switch writes the persist flag; the global setting still reads null (chain O22.4)
+        # Developer options' switch writes the persist flag; the global setting still reads null (chain O17.12)
         flagged = [(k, "monitor=null\nmax=null\nflag=false\n") if k == "phantom" else (k, v) for k, v in table]
         rep2 = doctor.run(FakeAdb(flagged))
         self.assertIn(("phantom", "ok"), {(c["item"], c["level"]) for c in rep2["checks"]})

@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 12; not cited: 4.
-- Sections: 265; in the chain: 153; not cited yet: 112.
+- Sections: 266; in the chain: 154; not cited yet: 112.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 103 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
@@ -65,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
-| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | D34.1, D34.2 |
+| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | D1.30, D1.31 |
 | · 3.3 Why do the Magic V5 (83%) and S25 Edge (90%) beat the Fold 7 (67%) and S25 Ultra (62%)? | (the file as a whole) |
 | · 3.4 Thermal management | (the file as a whole) |
 | · 3.5 Test matrix to work through | (the file as a whole) |
@@ -353,10 +353,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Stale statements fixed: what newer work overturned, and where it was corrected
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** D13.263, D22.2
+- **Cited as a whole by:** D13.263
 
 | Section | Chain lines |
 |---|---|
+| Stale statements fixed on 6 December 2026: links 21–45 moved into links 1–20 | (the file as a whole) |
 | Stale statements fixed on 6 December 2026: the merge of the two lines of work | (the file as a whole) |
 | Stale statements fixed on 5 December 2026 (late): the fact-check of the merged tree | (the file as a whole) |
 | Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line | (the file as a whole) |
@@ -376,13 +377,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Stale statements fixed on 4 December 2026: the staged lines that touch L11.3 and D10.51 | (the file as a whole) |
 | Stale statements fixed on 5 December 2026: five chain lines read again at their sources | (the file as a whole) |
 | Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | (the file as a whole) |
-| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | D24.64, D24.65 |
+| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | D5.243, D10.142 |
 | Stale statements fixed on 3 December 2026: the kit's tests on Windows | (the file as a whole) |
-| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | D34.3, D34.4 |
-| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | M22.3 |
+| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | D5.250, D6.44 |
+| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | (the file as a whole) |
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
-| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | D22.29 |
-| Stale statements fixed on 3 December 2026 by the chain's source check | D34.5, D34.6, D34.7, D34.8, D34.9, D34.10, D34.11 |
+| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | D12.330 |
+| Stale statements fixed on 3 December 2026 by the chain's source check | D12.361, D12.362, D12.363, D13.275, D16.75, D17.63, D17.64 |
 | Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | (the file as a whole) |
 | Stale statements fixed on 5 December 2026 (night): the fold-in | (the file as a whole) |
 
@@ -405,7 +406,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The phone (from its own logs) | D1.1, D1.13, D5.38, D5.39, D5.42, D7.26, D10.1, D10.14, D10.18, D11.12, D16.1, D17.31, D18.5, D19.1 |
-| The GPU and its drivers | D28.54, D28.55, M28.2 |
+| The GPU and its drivers | D12.348, D12.349 |
 | Each game | D6.25 |
 | Fixes, and whether they work | D13.44, D16.2, D16.35, D17.36 |
 | Decisions already made (do not reopen without new evidence) | (the file as a whole) |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 255; in the chain: 155; not cited yet: 100.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 100 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 154; not cited yet: 101.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 101 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -21,25 +21,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D34.18 |
-| 2. Map | M34.1 |
-| · External code (.gitmodules and vendored) | (by its parent section) |
-| · The documentation, and what each file gives you | (by its parent section) |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| · External code (.gitmodules and vendored) | (the file as a whole) |
+| · The documentation, and what each file gives you | (the file as a whole) |
 | 3. The build | (inside it) |
-| · 3.1 Requirements (CMakeLists.txt) | D34.19 |
+| · 3.1 Requirements (CMakeLists.txt) | D13.279 |
 | · 3.2 Every option() and cache variable at the pin | (the file as a whole) |
 | · 3.3 Windows modules (ARM64EC and WOW64) | (the file as a whole) |
-| · 3.4 What is generated at build time | D34.20 |
+| · 3.4 What is generated at build time | D13.280 |
 | 4. Memory allocation rules | (the file as a whole) |
 | 5. The configuration system | (inside it) |
-| · 5.1 Declaring an option | D34.21 |
-| · 5.2 Layers and precedence | D34.22, D34.23 |
-| · 5.3 Where the files live | D34.24 |
-| · 5.4 How values are parsed | D34.25, D34.26 |
-| · 5.5 Every option at the pin | D34.27 |
-| 6. Host feature detection | D34.28, D34.29 |
+| · 5.1 Declaring an option | D13.281 |
+| · 5.2 Layers and precedence | D13.282 |
+| · 5.3 Where the files live | (the file as a whole) |
+| · 5.4 How values are parsed | D13.283, D13.284 |
+| · 5.5 Every option at the pin | (the file as a whole) |
+| 6. Host feature detection | D13.285, D13.286 |
 | 7. The core's public interface | (the file as a whole) |
-| 8. Releases and versions | D22.13, D34.30 |
+| 8. Releases and versions | D13.267, D13.287 |
 | Invariants | (the file as a whole) |
 | Pitfalls | (the file as a whole) |
 | How to change it | (the file as a whole) |
@@ -120,7 +120,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-fex-link13-04 |
 | 3. From IR to machine code | **not cited yet**; staged as VXD7, VXD8 |
 | 4. Registers: the static mapping, temporaries and the allocator's pool | D13.198, D13.199 |
-| 5. Calls out of generated code | D13.200, D13.201, D13.202, D13.203, D22.11 |
+| 5. Calls out of generated code | D13.200, D13.201, D13.202, D13.203 |
 | 6. The dispatcher, the block caches and block linking | D13.204, D13.205, D13.206 |
 | 7. Code buffers | D13.207, D13.208, D13.209 |
 | 8. The emitter (CodeEmitter/) | **not cited yet**; staged as VXD23, VXD24 |
@@ -157,7 +157,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to change it | (the file as a whole) |
 | How to check | (the file as a whole) |
 | In flux at the pin | (the file as a whole) |
-| Terms | M34.2 |
+| Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |
 
 ### 06-memory-model-tso-smc-signals.md
@@ -168,20 +168,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D13.236, D34.31 |
-| 2. Map | M34.2 |
-| 3. TSO: the options and what each controls | D13.237, D13.238, D13.239, D13.240, D13.241, D34.32, D34.33, D34.34, D34.35, D34.36 |
-| 4. TSO: the generated code | D13.242, D13.243, D34.37, D34.38 |
-| 5. Unaligned atomics: fault and back-patch | D13.244, D13.245, D13.246, D13.247, D34.39, D34.40, D34.41 |
-| 6. LOCK-prefixed instructions and other atomics | D13.248, D34.42 |
-| 7. Self-modifying code | D13.249, D13.250, D13.251, D34.43, D34.44, D34.45 |
-| 8. Faults and signals in generated code | D34.46 |
-| 9. Threads | D13.252, D34.47 |
+| 1. The model in one screen | D13.236 |
+| 2. Map | (the file as a whole) |
+| 3. TSO: the options and what each controls | D13.237, D13.238, D13.239, D13.240, D13.241 |
+| 4. TSO: the generated code | D13.242, D13.243 |
+| 5. Unaligned atomics: fault and back-patch | D13.244, D13.245, D13.246, D13.247 |
+| 6. LOCK-prefixed instructions and other atomics | D13.248 |
+| 7. Self-modifying code | D13.249, D13.250, D13.251 |
+| 8. Faults and signals in generated code | D13.288 |
+| 9. Threads | D13.252 |
 | 10. 32-bit guests: the address space | (the file as a whole) |
-| Invariants | D34.51 |
-| Pitfalls | D13.253, D13.254, D34.48, D34.49 |
+| Invariants | D13.289 |
+| Pitfalls | D13.253, D13.254 |
 | How to change it | (the file as a whole) |
-| How to check | D13.255, D34.50 |
+| How to check | D13.255 |
 | In flux at the pin | (the file as a whole) |
 | Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |
@@ -203,7 +203,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.3 Hits: relocation and patching | D13.66 |
 | · 4.4 Stores: what is not cached | D13.67 |
 | · 4.5 Memory, mapping and Wine | D13.68 |
-| 5. The AOT code cache and code maps | D13.69, D13.70, D13.71, D22.8 |
+| 5. The AOT code cache and code maps | D13.69, D13.70, D13.71, D13.266 |
 | 6. Lookup, linking and indirect branches | (the file as a whole) |
 | 7. Other costs the code makes visible | D13.72 |
 | 8. Profiling facilities | D13.73, D13.74 |
@@ -236,14 +236,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. Threads, fork, clone and exec | D13.103 |
 | 9. Signals and seccomp at the Linux level | D13.104, D13.105 |
 | 10. Thunks: forwarding a guest library to the host | D13.106, D13.107 |
-| 11. The vDSO and the gdb stub | D25.74, D25.75 |
+| 11. The vDSO and the gdb stub | D13.273, D13.274 |
 | 12. The helper tools | D13.108 |
 | Invariants | **not cited yet**; staged as WBD12 |
 | Pitfalls | D13.109 |
 | How to change it | **not cited yet**; staged as expert-fex-link13-08 |
 | How to check | D13.110 |
 | In flux at the pin | **not cited yet**; staged as WBD18 |
-| Terms | M34.3 |
+| Terms | **not cited yet**; staged as WCD31 |
 | Not covered | **not cited yet**; staged as expert-fex-link13-09 |
 
 ### 09-wine-arm64ec-and-wow64.md
@@ -254,23 +254,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D13.111, D13.112, D34.52, D34.53 |
-| 2. Map | M34.3 |
-| 3. ARM64EC: one process, two instruction sets | D13.113, D13.114, D34.54 |
+| 1. The model in one screen | D13.111, D13.112 |
+| 2. Map | (the file as a whole) |
+| 3. ARM64EC: one process, two instruction sets | D13.113, D13.114 |
 | 4. The translator interface: every export | D13.115, D13.116 |
-| 5. WOW64: running 32-bit threads | D13.117, D13.118, D34.55, D34.56 |
-| 6. Configuration under Wine | D13.119, D13.120, D13.121, D13.122, D13.123, D13.124, D13.125, D34.57, D34.58, D34.59, D34.60, D34.61, D34.62, D34.86 |
-| 7. TSO on Windows | D13.126, D13.127, D13.128, D13.129, D13.130, D13.131, D13.262, D34.63, D34.64, D34.65, D34.66, D34.67, D34.68, D34.69 |
-| 8. Exceptions, contexts, suspension | D13.132, D13.133, D13.134, D13.135, D34.70, D34.71, D34.72, D34.73 |
-| 9. Self-modifying code and image tracking | D13.136, D13.137, D13.138, D13.139, D22.15, D34.74, D34.75, D34.76 |
-| 10. Memory | D13.140, D13.141, D34.77 |
-| 11. CPU features, statistics and logging | D13.142, D13.143, D13.144, D13.145, D13.146, D34.78, D34.79, D34.80, D34.81 |
-| 12. The unix-side library and wine_builtin.bin | D13.147, D13.148, D34.82 |
-| 13. Build, install, and how a launcher picks FEX | D13.149, D34.83 |
-| Invariants | D13.150, D34.84 |
-| Pitfalls | D13.151, D13.152, D13.153, D34.85 |
+| 5. WOW64: running 32-bit threads | D13.117, D13.118 |
+| 6. Configuration under Wine | D13.119, D13.120, D13.121, D13.122, D13.123, D13.124, D13.125 |
+| 7. TSO on Windows | D13.17, D13.126, D13.127, D13.128, D13.129, D13.130, D13.131, D13.262 |
+| 8. Exceptions, contexts, suspension | D13.132, D13.133, D13.134, D13.135 |
+| 9. Self-modifying code and image tracking | D13.136, D13.137, D13.138, D13.139 |
+| 10. Memory | D13.140, D13.141 |
+| 11. CPU features, statistics and logging | D13.142, D13.143, D13.144, D13.145, D13.146 |
+| 12. The unix-side library and wine_builtin.bin | D13.147, D13.148 |
+| 13. Build, install, and how a launcher picks FEX | D13.149 |
+| Invariants | D13.150 |
+| Pitfalls | D13.151, D13.152, D13.153 |
 | How to change it | D13.154 |
-| How to check | D13.155, D34.87 |
+| How to check | D13.155 |
 | In flux at the pin | (the file as a whole) |
 | Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |
@@ -289,7 +289,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. What the assembly runs vary, and what they cannot catch | D13.159, D13.160 |
 | 5. Instruction-count CI | D13.161 |
 | 6. Whole-program and external suites | D13.162 |
-| 7. The runners: known failures, disabled tests, flakes | D23.44, D23.45 |
+| 7. The runners: known failures, disabled tests, flakes | D13.271, D13.272 |
 | 8. CI: workflows and hosts | D13.163, D13.164 |
 | 9. The debugging switches | D13.165, D13.166, D13.167, D13.168, D13.169, D13.170 |
 | 10. Locating a bug by layer | D13.171 |
@@ -301,7 +301,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to change it | **not cited yet**; staged as WDD27 |
 | How to check | **not cited yet**; staged as expert-fex-link13-10 |
 | In flux at the pin | **not cited yet**; staged as WCD26 |
-| Terms | M23.7 |
+| Terms | **not cited yet**; staged as VRD1 |
 | Not covered | **not cited yet**; staged as WDO1 |
 
 ### 11-bleeding-edge-2026.md
@@ -326,7 +326,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.9 CPU-specific work, Oryon included | **not cited yet**; staged as WED12, WED13, WED14 |
 | · 3.10 Debugging features in the core | **not cited yet**; staged as expert-fex-link13-11 |
 | · 3.11 Removals | **not cited yet**; staged as WED15, WED16 |
-| 4. The monthly releases | **not cited yet**; staged as WED17, WED18 |
+| 4. The monthly releases | D13.147 |
 | 5. From FEX-2611 to the pin | **not cited yet**; staged as WED19, WED20, WED21, WED22 |
 | 6. The launcher's own build of FEX-2611 | **not cited yet**; staged as WED23, WED24, WED25 |
 | 7. Open at the pin | **not cited yet**; staged as WED26, WED27, WED28, WED29 |
@@ -381,6 +381,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The files | **not cited yet**; staged as WGD7 |
-| By symptom on the phone | D22.8 |
+| By symptom on the phone | D13.266 |
 | Facts that hold across the folder | **not cited yet**; staged as WGD10, WGD11, WGD9 |
 | How these files were checked | **not cited yet**; staged as WGD12, WGD13 |

@@ -16,7 +16,23 @@ SKIP_FIX = {"D24.8", "D24.3", "L27.1", "D45.16"}          # staged-ID markers an
 corrects = json.load(open(S / 'twin-corrects.json')) if (S / 'twin-corrects.json').exists() else []
 def new(old):
     p = plan.get(old) or {}
+    if p.get('how') == 'same':                 # held as the standing line(s) it repeats
+        return p.get('to') or '?'
     return folded.get(p.get('to', ''), '?')
+MARKER = re.compile(r"\s*\((?:staged )?[A-Z]{1,3}[DLCOSB]\d+(?:[,;] ?[A-Z]{1,3}[DLCOSB]\d+)*(?:, folded 5 Dec)?\)\s*"
+                    r"|,\s*[A-Z]{1,3}[DLCOSB]\d+")      # a staged line's marker dropped on the way: trail only
+sys.path.insert(0, str(S))
+from rewrite import load_map, rewrite as _rw
+RMAP = load_map()                              # run after renumbered.py --write: each old ID of links 21-45 -> its new line
+def mt(t):
+    """A 'Now' cell as the chain reads after the step: staged MT/MW IDs and old IDs of links 21-45 written as new."""
+    t = re.sub(r"\bM[TW][DLCOSB]\d+\b", lambda m: folded.get(m.group(0), m.group(0)), t)
+    missing = set()
+    t = _rw(t, RMAP, missing)
+    if missing:
+        unmapped.update(missing)
+    return t
+unmapped = set()
 def page(cid):
     return f"chain/{ch.rows[cid].file}" if cid in ch.rows else "?"
 def q(t):
@@ -30,9 +46,13 @@ for old, v in lead.items():
     f = f"`chain/{cls[old]['file']}` ({old}, now {new(old)})"
     if old not in SKIP_FIX:
         for col, a, b in v.get('fix', []):
-            rows.append(f"| {f} | {q(a.strip(' ;,'))} | " + (f"{q(b)}: " if b else "Dropped: ") + f"{reason(v.get('lead_note', ''))} |")
+            if MARKER.fullmatch(a) and not b:
+                continue
+            rows.append(f"| {f} | {q(a.strip(' ;,'))} | " + (f"{q(mt(b))}: " if b else "Dropped: ") + f"{reason(mt(v.get('lead_note', '')))} |")
+    if v.get('stale'):
+        rows.append(f"| {f} | {q(v['stale'][0])} | {mt(v['stale'][1])} |")
     if v.get('label'):
-        rows.append(f"| {f}, its label | {q(v['label'][0])} | {q(v['label'][1])}: {reason(v.get('lead_note', ''))} |")
+        rows.append(f"| {f}, its label | {q(v['label'][0])} | {q(v['label'][1])}: {reason(mt(v.get('lead_note', '')))} |")
     if v.get('wrap'):
         wraps.append(f"{old} (now {new(old)}): {re.sub(r'[*]', '', v['wrap']).rstrip('.')}")
     for m in v.get('marks', []):
@@ -41,9 +61,9 @@ for old, v in lead.items():
     for e in v.get('edits', []):
         if e['column'] == 'source':
             continue
-        rows.append(f"| `{page(e['edit'])}` ({e['edit']}), {e['column']} | {q(e['old'])} | {q(e['new'])} |")
+        rows.append(f"| `{page(e['edit'])}` ({e['edit']}), {e['column']} | {q(e['old'])} | {q(mt(e['new']))} |")
 for e in corrects:
-    rows.append(f"| `{page(e['edit'])}` ({e['edit']}), {e['column']} | {q(e['old'])} | {q(e['new'])}: {e['why']} |")
+    rows.append(f"| `{page(e['edit'])}` ({e['edit']}), {e['column']} | {q(e['old'])} | {q(mt(e['new']))}: {e['why']} |")
 if wraps:
     rows.insert(0, "| Links 21–45, rows moved into links 1–20 in step 3 (their pages retired) | Each row as it stood | Each moved "
                    "marked by the standing line that overturns it, its cell quoted whole: " + "; ".join(wraps) + " |")
@@ -54,7 +74,7 @@ out = ["## Stale statements fixed on 6 December 2026: links 21–45 moved into l
        "`chain-inbox/RENUMBERED.tsv`.", "", "| File | Said | Now |", "|---|---|---|", *rows, ""]
 text = "\n".join(out)
 print(text)
-print(len(rows), "rows;", sum(1 for r in rows if '?' in r.split('|')[1]), "unresolved")
+print(len(rows), "rows;", sum(1 for r in rows if '?' in r.split('|')[1]), "unresolved;", "unmapped old IDs:", sorted(unmapped))
 if '--write' in sys.argv:
     p = R / 'research/STALE-FIXED.md'
     s = p.read_text(encoding='utf-8')
