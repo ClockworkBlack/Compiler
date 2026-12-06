@@ -8,6 +8,8 @@
 
 ## Releases
 
+- [**v0.2.2-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.2-beta) “Swap2-Native 0.2.2-beta” · 5 Dec 2026 · pre-release · 3 files
+  - Swap2-Native 0.2.2-beta A game file check for .nup games, a keep-alive service so a game in the background is not the first one Android closes, the thermal cap on Android, and another round of fixes from Banana Native, nxnative, peanuts-native, TOTKRecompAndroid and BOTWRecomp. Install over …
 - [**v0.2.1-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.1-beta) “Swap2-Native 0.2.1-beta” · 2 Dec 2026 · pre-release · 3 files
   - Swap2-Native 0.2.1-beta Mario Kart World runs again on Qualcomm's 891 drivers, a round of fixes taken from Banana Native, nxnative and peanuts-native, and game profiles that update without a new APK. Install over 0.2.0.2-beta. Games, packs, mods and saves are kept, and the games are not prepared …
 - [**v0.2.0.2-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.0.2-beta) “Swap2-Native 0.2.0.2-beta” · 25 Nov 2026 · pre-release · 3 files
@@ -26,8 +28,6 @@
   - Swap2-Native 0.1.8.8-beta Zelda: Ocarina of Time no longer runs in slow motion where the phone cannot hold 30 fps. Install over 0.1.8.7-beta (or any 0.1.5-beta and later). Games, packs, mods and saves are kept. The shaders do not change: if you already updated them for 0.1.8.7-beta, nothing is …
 - [**v0.1.8.7-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.8.7-beta) “Swap2-Native 0.1.8.7-beta” · 16 Nov 2026 · pre-release · 3 files
   - Swap2-Native 0.1.8.7-beta Zelda: Ocarina of Time runs faster where there is a lot of grass and foliage, and the app uses less memory in a few places. Install over 0.1.8.6-beta (or any 0.1.5-beta and later). Games, packs, mods and saves are kept. Zelda's shaders are updated once after installing. …
-- [**v0.1.8.6-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.8.6-beta) “Swap2-Native 0.1.8.6-beta” · 15 Nov 2026 · pre-release · 3 files
-  - Swap2-Native 0.1.8.6-beta A fix for memory the game gives back, from Banana Native 0.3.24. Nothing changes on the screen. Install over 0.1.8.5-beta (or any 0.1.5-beta and later). Games, packs, mods and saves are kept. Nothing is prepared again. Fixed · Memory map entries that piled up while a game …
 
 ## Issues and pull requests that match our questions
 
@@ -40,6 +40,6 @@ Reports, not facts: what users or developers say, unchecked.
 
 The latest commit that touched each file on its branch.
 
-- [`dm/games/0400486024DEC000/README.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md): 2 Dec 2026 “Swap2-Native 0.2.1-beta: ports from Banana Native, nxnative and peanuts-native, Mario Kart World on …” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md
-- [`docs/reference/memory.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md): 2 Dec 2026 “Swap2-Native 0.2.1-beta: ports from Banana Native, nxnative and peanuts-native, Mario Kart World on …” · quoted in research/objects/sources.md
-- [`docs/reference/nvn-objects.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md): 2 Dec 2026 “Swap2-Native 0.2.1-beta: ports from Banana Native, nxnative and peanuts-native, Mario Kart World on …” · quoted in research/objects/sources.md
+- [`dm/games/0400486024DEC000/README.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md): 5 Dec 2026 “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md
+- [`docs/reference/memory.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md): 5 Dec 2026 “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” · quoted in research/objects/sources.md
+- [`docs/reference/nvn-objects.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md): 5 Dec 2026 “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” · quoted in research/objects/sources.md

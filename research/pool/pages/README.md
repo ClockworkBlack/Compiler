@@ -6,30 +6,30 @@ Pages the research relies on, read on their tier's schedule. A change lists the 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-- **gn-gtav-legacy-fold7** “Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative” [report] · checked daily · opens, no change seen
+- **gn-gtav-legacy-fold7** “Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative” [report] · checked daily · opens, last change 5 Dec 2026
   - GameNative's compatibility reports for GTA V Legacy on the Galaxy Z Fold 7
   - *Why:* Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04).
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
 
-- **gn-fold7** “Will GameNative run on the Samsung Galaxy Z Fold7? 1,258 games tested” [report] · checked daily · opens, no change seen
+- **gn-fold7** “Will GameNative run on the Samsung Galaxy Z Fold7? 1,262 games tested” [report] · checked daily · opens, last change 5 Dec 2026
   - GameNative's compatibility reports for every game on the Galaxy Z Fold 7
   - https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
 
-- **gn-gtav-enhanced** “Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 164 devices” [report] · checked daily · opens, no change seen
+- **gn-gtav-enhanced** “Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices” [report] · checked daily · opens, last change 5 Dec 2026
   - GameNative's compatibility reports for GTA V Enhanced, all devices
   - *Why:* Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3.
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
 
-- **gn-gtav-legacy** “Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 168 devices” [report] · checked weekly · opens, no change seen
+- **gn-gtav-legacy** “Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 170 devices” [report] · checked weekly · opens, last change 5 Dec 2026
   - GameNative's compatibility reports for GTA V Legacy, all devices
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/
 
-- **fex-wiki-gtav-enhanced** “Grand Theft Auto V Enhanced - FEX-Emu Wiki” [doc] · checked weekly · opens, no change seen
+- **fex-wiki-gtav-enhanced** “Grand Theft Auto V Enhanced - FEX-Emu Wiki” [doc] · checked weekly · opens, last change 5 Dec 2026
   - The FEX wiki's page on GTA V Enhanced (rated Unplayable, last edited 18 May 2026)
   - *Why:* The blocker it describes was fixed in vkd3d-proton 3.1 (FPS 04). A new rating or note goes into kit/wine/ENHANCED.md.
   - https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced
 
-- **pcgw-gtav** “Grand Theft Auto V” [report] · checked monthly · opens, no change seen
+- **pcgw-gtav** “Grand Theft Auto V” [report] · checked monthly · opens, last change 5 Dec 2026
   - PCGamingWiki, GTA V Legacy (community wiki)
   - https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
 
@@ -50,7 +50,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - Which platforms each Switch 2 recompile and runner supports
   - https://nxnative.org/platforms/
 
-- **recompendium-recomps** “Recomps — Recompendium” [report] · checked monthly · opens, no change seen
+- **recompendium-recomps** “Recomps — Recompendium” [report] · checked monthly · opens, last change 5 Dec 2026
   - Community index of recompiled ports (report 05's day-one list)
   - https://recompendium.com/en/recomps/
 

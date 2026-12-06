@@ -31,13 +31,3 @@
 
 - [#4587](https://git.eden-emu.dev/eden-emu/eden/pulls/4587) pull request: **open** 18 Nov 2026 · “\[shader\_recompiler, vulkan\] Back oversized compute shared memory with a storage buffer” · cited in research/objects/sources.md
 - [#4736](https://git.eden-emu.dev/eden-emu/eden/pulls/4736) pull request: **open** 4 Dec 2026 · “\[video\_core\] preserve occlusion query publication order” · cited in research/objects/sources.md
-- [#4759](https://git.eden-emu.dev/eden-emu/eden/pulls/4759) pull request: **open** 30 Nov 2026 · “\[video\_core\] Fence counter reports left over at the end of a command list” · cited in research/objects/sources.md
-- [#4807](https://git.eden-emu.dev/eden-emu/eden/pulls/4807) pull request: **open** 3 Dec 2026 · “\[texture\_cache\] async ASTC-decode writes to an image already removed” · cited in research/objects/sources.md
-
-## Code the research quotes
-
-The latest commit that touched each file on its branch.
-
-- [`docs/user/Architectures.md` on master](https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Architectures.md): 12 Nov 2026 “\[docs\]: intel macs are not supported (#4691)” · quoted in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md
-- [`docs/user/Graphics.md` on master](https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Graphics.md): 13 Nov 2026 “\[docs\] miscellaneous typo fixes (#4681)” · quoted in research/adreno-830/notes/emulator-ecosystem.md
-- [`src/common/settings.h` on master](https://git.eden-emu.dev/eden-emu/eden/src/branch/master/src/common/settings.h): 16 Nov 2026 “\[network\] Remove old multiplayer JWT/auth/token code and fix a few bugs (#4731)” · quoted in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md

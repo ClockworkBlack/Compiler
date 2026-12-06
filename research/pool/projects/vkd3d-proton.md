@@ -10,6 +10,8 @@
 
 ## Releases
 
+- [**v3.2**](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2) “Version 3.2” · 4 Dec 2026 · 1 file
+  - This version marks some major changes to the backend and is light on features and performance changes. Descriptor heap now default This is now default across the board. The older descriptor buffer path is still well supported, and will be supported for the foreseeable future behind a …
 - [**v3.1**](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.1) “Version 3.1” · 28 Oct 2026 · 1 file
   - This release is mostly just tagged now to facilitate bumping the build version shortly after to 3.2. A ton of important changes will happen for 3.2, so this marks the last "stable" release before plunging into uncharted territory. Features · Add VK\_EXT\_descriptor\_heap support. This has been …
 - [**v3.0.1**](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.0.1) “Version 3.0.1” · 6 May 2026 · 1 file
@@ -28,8 +30,6 @@
   - Features · Implement Shader Model 6.8 min-spec · SV\_StartInstanceLocation · SV\_StartVertexLocation · WaveSize range · Implement Vulkan texturing catch-up features (esoteric comparison sampling functions) · Implement interop for OpenVR / OpenXR on Proton · Correctly support NULL index buffers with …
 - [**v2.12**](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v2.12) “Version 2.12” · 15 Mar 2024 · 1 file
   - Features · Implement support for NVIDIA Reflex through VK\_NV\_low\_latency2. Thanks to NVIDIA for contributing implementation · Implement D3D12 render pass API (tier 0) · Implement ID3D12DeviceRemovedExtendedDataSettings stubs. Fixes some games that rely on this existing · Implement …
-- [**v2.11.1**](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v2.11.1) “Version 2.11.1” · 15 Dec 2023 · 1 file
-  - This release is a minor bug-fix release before the holidays. · Implement COLOR -\> STENCIL fallback copy on NVIDIA · Implement SM 6.6 ResourceDescriptorHeap\[\] + UAV counters correctly on RADV · Fix bugged implementation of DXBC resinfo instruction, affecting Avatar: Frontiers of Pandora · Fix memory …
 
 ## Pull requests and issues the research follows
 
@@ -43,7 +43,6 @@
 
 - [#3472](https://github.com/HansKristian-Work/vkd3d-proton/pull/3472) “vkd3d: Go back to plain R32\_UINT texel buffer aliasing.” · 10 Nov 2026 · matches "sparse"
 - [#3470](https://github.com/HansKristian-Work/vkd3d-proton/pull/3470) “Implement edge case behavior for sparse feedback” · 9 Nov 2026 · matches "sparse"
-- [#3453](https://github.com/HansKristian-Work/vkd3d-proton/pull/3453) “vkd3d-common: Fall back to numeric Unreal Engine product versions.” · 5 Nov 2026 · matches "Turnip"
 
 ## Issues and pull requests that match our questions
 

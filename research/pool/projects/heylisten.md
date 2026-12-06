@@ -39,4 +39,4 @@
 
 The latest commit that touched each file on its branch.
 
-- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 4 Dec 2026 “feat(perf): HL\_SCHED\_DETACH and HOS\_FPS\_CLOTH\_60 on by default” · quoted in research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md
+- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 5 Dec 2026 “perf(vk): small render-target images wait longer in the pool (64 MB), the collection skips …” · quoted in research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md

@@ -44,5 +44,5 @@
 | Step | State | Commit |
 |---|---|---|
 | 1 | done: link 20 is link 45 (323 IDs in 46 files rewritten; the handoff records of 5–6 Dec keep their old IDs) | see git log |
-| 2 | done: both lineages merged; conflicts resolved by the sources, the kit by both sides' features and the tests (375 pass); the lines `chain verify` guards made true of the merged kit | see git log |
+| 2 | done: both lineages merged; conflicts resolved by the sources, the kit by both sides' features and the tests (375 pass); the lines `chain verify` guards made true of the merged kit; then the default branch's two runs of 5 Dec (the pool's data taken as it ran, the generated files rebuilt) | see git log |
 | 2b | next: the kit's lines (step 3's list above) | |

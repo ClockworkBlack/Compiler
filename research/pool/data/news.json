@@ -3,7 +3,8 @@
   "9to5google",
   "androidauthority",
   "fex-blog",
-  "gamingonlinux"
+  "gamingonlinux",
+  "phoronix"
  ],
  "items": {
   "9to5google|https://9to5google.com/?p=732316": {
@@ -68,6 +69,18 @@
    "title": "GE-Proton 11-15 out with DXVK v3.2 and numerous bug fixes for Windows games on SteamOS / Linux",
    "url": "https://www.gamingonlinux.com/2026/11/ge-proton-11-15-out-with-dxvk-v3-2-and-numerous-bug-fixes-for-windows-games-on-steamos-linux/"
   },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/": {
+   "date": "2026-12-05",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "Epic Games Launcher Preview for Linux adds in GE-Proton 11-14",
+   "url": "https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/"
+  },
   "gamingonlinux|https://www.gamingonlinux.com/2026/12/ge-proton-11-16-brings-upgrades-for-dxvk-vkd3d-proton-and-more-wayland-fixes/": {
    "date": "2026-12-01",
    "feed": "gamingonlinux",
@@ -79,6 +92,30 @@
    "site": "GamingOnLinux",
    "title": "GE-Proton 11-16 brings upgrades for DXVK, VKD3D-Proton and more Wayland fixes",
    "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-16-brings-upgrades-for-dxvk-vkd3d-proton-and-more-wayland-fixes/"
+  },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/": {
+   "date": "2026-12-04",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "VKD3D-Proton version 3.2 out now, should enable more new games to \"just work\"",
+   "url": "https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/"
+  },
+  "phoronix|https://www.phoronix.com/news/VKD3D-Proton-3.2": {
+   "date": "2026-12-04",
+   "feed": "phoronix",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "Phoronix",
+   "title": "VKD3D-Proton 3.2 Released With DXIL-SPIRV Overhaul So More Of The New Games \"Just Work\"",
+   "url": "https://www.phoronix.com/news/VKD3D-Proton-3.2"
   }
  }
 }

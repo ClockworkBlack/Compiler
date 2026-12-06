@@ -5,3 +5,7 @@
 [doc] GitHub · https://github.com/JonB-Dev/oot-recompiled · checked weekly · followed because in kit/watch/projects.json
 
 **Why it matters:** releases are published on the author's own page, not on GitHub (report 05): this entry only catches GitHub releases
+
+## Problems reading it
+
+- merged pull requests: HTTP 404

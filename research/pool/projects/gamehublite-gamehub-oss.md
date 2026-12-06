@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/gamehublite/gamehub-oss · checked monthly · followed because the research cites it 1 time
+[doc] GitHub · https://github.com/gamehublite/gamehub-oss · checked monthly · followed because the research cites it 2 times
 
 **Moved:** the forge now answers as **slickdaddyy/gamehub-oss**. Update the registry entry and the citations.
 

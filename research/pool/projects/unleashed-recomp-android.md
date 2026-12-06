@@ -30,9 +30,3 @@
 ## Pull requests and issues the research follows
 
 - [#160](https://github.com/SansNope/UnleashedRecomp-Android/pull/160) pull request: **closed** 26 Sep 2026 · “Ring crash follow-ups: ARM correctness fixes and better crash reports” · cited in research/04-native-arm64-builds-vs-avx-translation.md
-
-## Issues and pull requests that match our questions
-
-Reports, not facts: what users or developers say, unchecked.
-
-- [#98](https://github.com/SansNope/UnleashedRecomp-Android/issues/98) “Graphical artifacts and image tearing on Snapdragon 8 Elite (Adreno 8xx) / One UI” · closed 15 Jul 2026 · matches adreno-830

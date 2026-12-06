@@ -62,7 +62,6 @@
 - [#288](https://github.com/enjoyerofslop/droidplay-core/pull/288) “Android: a read-only storage buffer's chunk copy is bound again while the dirty tracker shows its pages unwritten, instead of being …” · 11 Nov 2026 · matches adreno-830
 - [#287](https://github.com/enjoyerofslop/droidplay-core/pull/287) “Ocarina of Time's row and note give its state for 0.8.0: lit with no kill on the Adreno 830 and 840, Xclipse and Mali, held at In-game, …” · 11 Nov 2026 · matches adreno-830
 - [#285](https://github.com/enjoyerofslop/droidplay-core/pull/285) “bench\_android.py calls a run "killed for memory" only for the low-memory killer's lines about the game” · 11 Nov 2026 · matches memory
-- [#284](https://github.com/enjoyerofslop/droidplay-core/pull/284) “bench\_android.py counts a death only when a second check confirms it, so a run no longer force-stops a live game on a device out of memory” · 11 Nov 2026 · matches memory
 
 ## Issues and pull requests that match our questions
 

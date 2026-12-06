@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**android-0.8.1**](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.1) “Hokkaido 0.8.1” · 4 Dec 2026 · 1 file
+  - Hokkaido 0.8.1 A fix update to 0.8.0: smoother Pokémon Pokopia shadows on the Hokkaido engine, frontends such as ES-DE start Banana Native games on Banana Native, community fixes for the driver picker and the window filter, and more emulation fixes from Lichii. Tested on a Samsung Galaxy S26 …
 - [**android-0.8.0**](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.0) “Hokkaido 0.8.0” · 28 Nov 2026 · 1 file
   - Hokkaido 0.8.0 Banana Native's new preview line with Fast Fusion, a smaller APK, new settings, and more than forty emulation fixes from Lichii, Fritchii and Eglantine. Tested on a Samsung Galaxy S26 (Exynos 2600, Xclipse 960, 12 GB) with the custom RADV driver, on Android 17. Updating: install the …
 - [**android-0.7.1**](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.7.1) “Hokkaido 0.7.1” · 19 Nov 2026 · 1 file
@@ -24,8 +26,6 @@
   - Hokkaido 0.6.3 Tested on a Samsung Galaxy S26 (Exynos 2600, Xclipse 960, 12 GB) and a Galaxy S24 (Exynos 2400, Xclipse 940, 8 GB), both on Android 17. Highlights · Less work per frame for the GPU threads (upstream): · A run of uploads goes to the GPU as one command with one pair of barriers, and …
 - [**android-0.6.2**](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.6.2) “Hokkaido 0.6.2” · 10 Nov 2026 · 1 file
   - Hokkaido 0.6.2 Tested on a Samsung Galaxy S26 (Exynos 2600, Xclipse 960, 12 GB) and a Galaxy S24 (Exynos 2400, Xclipse 940, 8 GB), both on Android 17. Highlights · Fire Emblem: Fortune's Weave is playable. · The game's DLSS is replaced again on its current update. The replacement had stopped …
-- [**android-0.6.1**](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.6.1) “Hokkaido 0.6.1” · 10 Nov 2026 · 1 file
-  - Hokkaido 0.6.1 The first release under the new name: Lichii for Android is now Hokkaido - Switch 2 Emulator for Android. Your games, saves and settings carry over (the app ID is unchanged). Tested on a Samsung Galaxy S26 (Exynos 2600, Xclipse 960, 12 GB) and a Galaxy S24 (Exynos 2400, Xclipse 940, …
 
 ## Pull requests and issues the research follows
 
@@ -46,4 +46,4 @@ Reports, not facts: what users or developers say, unchecked.
 
 The latest commit that touched each file on its branch.
 
-- [`README.md` on nx2](https://github.com/pavelgajdo/Hokkaido/blob/nx2/README.md): 28 Nov 2026 “docs: Hokkaido 0.8.0 release notes and README” · quoted in research/13-banana-native/design-patterns-and-engines/sources.md
+- [`README.md` on nx2](https://github.com/pavelgajdo/Hokkaido/blob/nx2/README.md): 4 Dec 2026 “docs: Hokkaido 0.8.1 release notes; README links to Banana Native's new address” · quoted in research/13-banana-native/design-patterns-and-engines/sources.md
