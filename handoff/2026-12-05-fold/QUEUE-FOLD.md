@@ -8,7 +8,7 @@
 |---|---|---|
 | 22 (pilot, D22.32–D22.75) | done | spot-checked by the lead; committed `5abf270` |
 | 23 routes | done (57 D) | was running: **treat as unchecked** |
-| 24 heat | partly written when committed: **unfinished** | not started |
+| 24 heat | done (70 D) | not started |
 | 25 phone | done (83 D; its folder finished after the commit, same size) | not started |
 | 26 Banana A | done (57 D) | was running: unchecked |
 | 30 Turnip A | done (95 D) | was running: unchecked (it had dates and hashes from the staging session that the reports lack) |
@@ -17,6 +17,14 @@
 | 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
 
 The link headers say every line "was checked again by a second reader": that is true only once that link's check is done. Slices whose note says "Folded into the chain on 6 Dec 2026" are folded (into a link above); the rest are not.
+
+## Found by link 24, to settle first (it touches STATE.md and link 20)
+Its folder recounted the stored run logs and found errors in standing lines. Its "What this link changes in earlier links" section gives the detail. Once its check confirms them, fix link 20, STATE.md (the Ocarina row and "The phone") and STALE-FIXED.md:
+- **D20.4:** the status-3 caps are wrong. The GPU range is 525–1,100 MHz and the CPU caps go down to 960 MHz.
+- **D20.5 and STATE:** run E's "from 0.47" is the rested read; the game's own start check read 0.60.
+- **Run E porch:** 78 status-0 lines, with the top CPU clocks on 64.
+- **Run E battery overlay:** it reads 15–24 °C.
+- **S5.1, S18.16 and STATE:** the cooler mounts on a magnetic sheet, not a "ring plate", and its mode names differ.
 
 ## How to continue
 1. For links 24, 25, 27, 28, 31, 34, 38, 43: compare each link with its slices (`plan.json` here lists the slices per link). Finish folding what is not folded, with `fold-brief.md`.
@@ -39,6 +47,8 @@ Tokens per agent:
 | Fold 26 | 225,248 |
 | Fold 23 | 246,981 |
 | Fold 25 | 266,593 |
+| Fold 24 | 262,388 |
+| Check 42, full (part 2) | 146,974 |
 | Check 42, part 1 | 90,696 |
 
 A fold of about 120 staged lines costs about 180–250 K tokens. A full check is expected to cost about 100–150 K tokens.
