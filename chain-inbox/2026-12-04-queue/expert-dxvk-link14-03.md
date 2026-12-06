@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dxvk-link14-03` · **Prefix:** `VG` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 17 of 21 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VGD1 is chain D38.33; VGD2 is chain D38.34; VGD3 is chain D38.35; VGD4 is chain D38.36; VGD5 is chain D38.37; VGD6 is chain D38.38; VGD7 is chain D38.39; VGD8 is chain D38.40; VGD9 is chain D38.41; VGD10 is chain D38.42; VGD11 is chain D38.43; VGD12 is chain D38.44; VGD13 is chain D38.45; VGD14 is chain D38.46; VGD15 is chain D38.47; VGD16 is chain D38.48; VGD17 is chain D38.49; VGD18 is chain D38.50; VGD19 is chain D38.51; VGD20 is chain D38.52; VGD21 is chain D38.53; VGL1 is chain L38.5; VGL2 is chain L38.6; VGL3 is chain L38.7; VGL4 is chain L38.8; VGO1 is chain O38.3; Terms (expert/dxvk/02), Not covered (expert/dxvk/02), sections 1, 2, 7.1, 7.2 and 7.4 staged nothing new and are cited from M38.2. Chain link 38 (`chain/38-q-dxvk-a.md`).
+
 These sections give the chain DXVK's memory side at the pin `736e80bedeb4` (v3.2 + 16), read against Turnip at the Mesa pin `d6cc2dc2e495`: why a one-heap phone gets no budget enforcement and no eviction, how big DXVK's chunks are on Turnip's 11,327 MiB heap, where mapped memory lands on a tiler, and what an out-of-memory failure looks like in the log. The most useful finding is that DXVK's info-level log already prints every memory heap, its budget and every memory type with its flags, so the one open question here (does the phone's Turnip offer a cached coherent type) is answered by the same run as O14.2. No correction to the chain: D14.6 and D14.14 hold, with the commits and numbers added below.
 
 ## Sections read

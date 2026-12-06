@@ -2,6 +2,8 @@
 
 > **Slice:** `research-link11` · **Prefix:** `WZ` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 4 data lines
 
+> **Folded into the chain on 6 Dec 2026:** WZD1 is chain D28.53, WZD2 D28.54, WZD3 D28.55; WZD4 is held by D12.66, D12.69 and D22.19 (its seven commits and the 15 Nov writing date were not found in the reports). WZL1 is L28.7 and WZO1 is O28.4. Chain link 28 (`chain/28-q-gpu-a.md`).
+
 Every claim in this summary is already a chain line, and those that could be checked here hold. The phone's 1 Dec log shows Qualcomm's driver without sparse aliasing (WZD1). Mesa dates the KGSL wait repair to 21 Nov by when it landed (WZD4). And Turnip treats both Adreno 830 revisions as one device with one feature set (WZD2). One thing is new: Turnip reports the kernel's chip id as its Vulkan device id (WZD3). So a Turnip without a layer in front of it would show the A830's revision, and the probe's 0x0001 is what revision 2's id would leave if a layer kept only its low 16 bits [inferred].
 
 ## Sections read

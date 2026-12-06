@@ -14,7 +14,8 @@
 | 30 Turnip A | done (95 D) | **mostly done**: a script checked every hash, date and code token. The checker fixed 14 rows, removed none and confirmed none of the dropped facts. D30.49–D30.88 were only partly read by hand, and logic rows were read but not re-derived: finish those |
 | 42 Dolphin A | done (102 D) | **done** except the duplicate search over links 1–22 (5 rows fixed, none removed) |
 | 34 Wine A | done (87 D, 54.9 KB). 8 staged lines were left in the inbox for lack of room: VUD9, VZD9, VZD18, VZD19, WCD33, WCD40, WCD45, WCD46 | not started |
-| 27, 28, 31, 38, 43 | folders were running; empty or partial when committed | not started |
+| 38 DXVK A | done (81 D, 54.6 KB). 17 staged lines left out for room, sections cited from M38.1, M38.3, M38.4: VFD9, ZCD7, ZCD11, ZCD20–22, ZED1, ZED4, ZED5, ZED7, ZED8, ZED13, ZED17, ZED19–21. Fold them into a later DXVK link if they matter | not started |
+| 27, 28, 31, 43 | folders were running; empty or partial when committed | not started |
 | 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
 
 The link headers say every line "was checked again by a second reader": that is true only once that link's check is done. Slices whose note says "Folded into the chain on 6 Dec 2026" are folded (into a link above); the rest are not.

@@ -2,6 +2,8 @@
 
 > **Slice:** `research-fps-link11` · **Prefix:** `YA` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 35 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YAD1–YAD5 are chain D28.1–D28.5; YAD6 is D28.6 and D28.7; YAD7 is D28.8 and YAD8 is held by D21.4 (and D28.8); YAD9–YAD35 are D28.9–D28.35 in order; YAL1–YAL3 are L28.1–L28.3; YAO1 is O28.1. The Summary and the note's other claim rows are cited from M28.1. Corrections: `prior-gtav-64` already reads corrected and `prior-gtav-61` does not hold the Android 17 wording the correction note names (chain 28, "What this link changes"). Chain link 28 (`chain/28-q-gpu-a.md`).
+
 The largest block is the frame-generation note's 51 claims: most are new to the chain, and the fact-check file corrects two of them (issue #626 was the Spirit Temple with non-default settings, not Kokiri at defaults; PR #2484's table is the formula's output, not a measurement). The key new finding for a 30 floor: Banana Native's `android` branch raised the frame step's drop-back fit from 0.85 to 0.95 after v0.3.54, so D7.33's 28.3 ms holds for the F7 builds (v0.3.54) but not for the next release; and an open PR reports Android 16/17 pacing daemons halving a frame-generated 30 → 60 to 15 → 30 when the ADPF target stays at 33.3 ms. The prior-GTA V ledger still marks two overturned rows (the phone on One UI 9, Android 17) as "current".
 
 ## Sections read

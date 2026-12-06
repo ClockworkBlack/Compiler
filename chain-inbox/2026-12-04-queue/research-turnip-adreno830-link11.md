@@ -2,6 +2,8 @@
 
 > **Slice:** `research-turnip-adreno830-link11` · **Prefix:** `YU` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 4 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YUD1 is chain D28.79 (the picker's sources only; GameNative's defaults are held by D16.13), YUD2 D28.80, YUD3 D28.81, YUD4 D28.82; YUL1 is L28.12. Chain link 28 (`chain/28-q-gpu-a.md`).
+
 None of the ten Mesa merge requests on the watch list was in Mesa main on 3 Dec 2026: at the pinned `d6cc2dc` no commit carries their Part-of trailers, Turnip offers none of pipeline binaries, descriptor heaps or device-generated commands, and it still forces direct (sysmem) rendering for any render pass with tessellation. The chain holds four of them (!44464, !45973, !46687, !39751); the other six are staged here. Also new: where Dolphin, Eden and Linux containers take a driver from, and two tracker issues, one of which ties a BotW shrine corruption on the A830 to Turnip's occlusion queries.
 
 ## Sections read

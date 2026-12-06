@@ -2,6 +2,8 @@
 
 > **Slice:** `research-vulkan-link14` · **Prefix:** `ZN` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 4 data lines
 
+> **Folded into the chain on 6 Dec 2026:** ZND1 is chain D38.78; ZND2 is chain D38.79; ZND3 is chain D38.80; ZND4 is chain D38.81; section 6 of vulkan/04 is also cited from M38.5; every section is cited from a data row. Chain link 38 (`chain/38-q-dxvk-a.md`).
+
 DXVK 3.1's incremental presentation is used only when the surface is not transformed, and on Turnip DXVK gets a memory budget and placed maps but no memory priority; both read in the pinned trees. The rest of these sections is already in link 14: present timing (D14.28, C14.6), the limiter options (D14.26, L14.13), tiler-mode secondary command buffers on every pass since 3.1 (D14.6), the 3.x tags (D14.21) and the probe's memory figures (D14.13, L14.9). The release notes in section 1 match the DXVK history in the pinned tree.
 
 ## Sections read

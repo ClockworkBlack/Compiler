@@ -2,6 +2,8 @@
 
 > **Slice:** `research-fps-link14` · **Prefix:** `YC` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 5 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YCD1 is chain D38.76; YCD2 is chain D38.77; YCD3 is held by D22.35 and D14.40; YCD4 is held by D14.28 (code line read: M38.5); YCD5 is held by D14.28; YCL1 is held by L14.11, C14.6 and C14.5 (M38.5); section 6 of fps/notes/prior-gtav is cited from M38.5. Chain link 38 (`chain/38-q-dxvk-a.md`).
+
 The chain already holds the corrected reading of these sections (no container field reaches DXVK, D17.16; the `dxgi` pair changes only what games are told, D14.13; ARM64X builds, D14.29, D2.34). New: why GameNative's own value never takes effect (DXVK splits `DXVK_CONFIG` on `;` only, read in source, and GameNative's fix PR #2170 is still open), DXVK 3.2's date, and that its present-timing pacing needs `VK_EXT_present_timing` with `presentId2`, which this phone's Android 16 driver does not offer. FPS 06 calls the `dxgi` pair "the DXVK memory budget"; in DXVK's own words it is the memory reported to the game, "not a hard cap".
 
 ## Sections read

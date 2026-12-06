@@ -2,6 +2,8 @@
 
 > **Slice:** `research-13-banana-native-link11` · **Prefix:** `XD` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 3 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XDD1 is chain D28.83, XDD2 D28.84 (the dynamic-vertex-input and 6 MB figures were not found in the report; the prewarm default is from report 12's L4 evidence), XDD3 D28.85; XDL1 is L28.13. The Orbitals correction was already made in the report (STALE-FIXED). Chain link 28 (`chain/28-q-gpu-a.md`).
+
 The design-patterns note credits the "Turnip over Qualcomm's drivers before 512.800" recommendation to the Orbitals note; at Banana Native v0.3.54 (41b24b42ee) Orbitals' profile has no `recommend` row and names no Qualcomm driver, and the rule is Fire Emblem Fortune's Weave's, keyed on the same `qcom_old` test the host uses in `vka_dev.c`. On the Fold 7 (0x80320027, minor 800) that test is false, so the phone gets no Turnip recommendation, keeps dynamic vertex input and keeps the pipeline prewarm on by default.
 
 ## Sections read

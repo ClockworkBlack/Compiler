@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dolphin-link11` · **Prefix:** `QK` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 23 of 26 data lines (22 src, 1 repo)
 
+> **Folded into the chain on 6 Dec 2026:** QKD1 is chain D28.36, QKD2 D28.37, QKD3 D28.38, QKD4 and QKD5 D28.39, QKD6 and QKD7 D28.40, QKD8 and QKD13 D28.41, QKD11 and QKD12 D28.42, QKD10 D28.43, QKD14 D28.44, QKD15 and QKD16 D28.45, QKD17 D28.46, QKD18 D28.47, QKD19 and QKD20 D28.48, QKD21 and QKD22 D28.49, QKD23 D28.50, QKD24 D28.51, QKD25 D28.52; QKD9 and QKD26 were left out as minor. QKL1–QKL3 are L28.4–L28.6; QKO1 is O28.2 and QKO2 is O28.3. PR numbers, the 7 Oct and 20 Apr dates and the 2 Apr merge date are not in the expert report and were not folded. Chain link 28 (`chain/28-q-gpu-a.md`).
+
 How Dolphin brings up Vulkan on the Fold 7 and which of its driver-bug rows match, re-read at the pinned tree (`44f6a703cbf2`). These lines belong to link 19, with links to 11 and 12 where a driver property decides. The most important new facts: Dolphin asks for at most Vulkan 1.2, so it needs none of DXVK's 1.4-era extensions; its unrestricted-depth path needs both `VK_EXT_depth_clamp_control` and `VK_EXT_depth_range_unrestricted`, and by the community extension lists for the Adreno 830 no driver offers both (Qualcomm lacks the first, Turnip the second); and a driver A/B in Dolphin keeps the specialised-shader cache files, so colours must be judged only after the game's caches are deleted. The chain already holds the Qualcomm rows and the colour work-around's gate (D19.2–D19.4, D19.13, D19.14).
 
 ## Sections read

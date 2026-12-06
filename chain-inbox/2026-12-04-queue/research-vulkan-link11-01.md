@@ -2,6 +2,8 @@
 
 > **Slice:** `research-vulkan-link11-01` · **Prefix:** `ZI` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 12 data lines
 
+> **Folded into the chain on 6 Dec 2026:** ZID1 is chain D28.56; ZID2 and ZID11 are D28.57; ZID3 and ZID6 are D28.58; ZID4 is D28.59; ZID5 is D28.60; ZID7 and ZID9 are D28.61; ZID8 is D28.62; ZID10 is D28.63; ZID12 is D28.64; ZIL1 is L28.8; ZIO1 is O28.5. Commit hashes of Turnip's extension commits were not folded (history not re-read). The sections staged as nothing new are cited from M28.3 and the others from M28.1–M28.4. Chain link 28 (`chain/28-q-gpu-a.md`).
+
 Even Turnip at Mesa main (d6cc2dc) does not meet Roadmap 2026 on the Adreno 830: it lacks four required extensions (pipeline binary, cooperative matrix, untyped pointers, indirect memory copy), so the 2026 milestone changes nothing for this phone with either driver. Most of these sections are spec history that the chain already holds (D11.26, D12.54) or that no app on the phone uses; what is new is a code-level read of Turnip's extension list and Samsung's own `VK_SEC_throttle_hint`, a per-submit heat hint that no driver seen on the phone offers.
 
 ## Sections read

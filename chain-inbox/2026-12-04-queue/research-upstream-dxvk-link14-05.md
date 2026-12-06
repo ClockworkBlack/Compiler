@@ -2,6 +2,8 @@
 
 > **Slice:** `research-upstream-dxvk-link14-05` · **Prefix:** `ZE` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 7 of 21 data lines
 
+> **Folded into the chain on 6 Dec 2026:** ZED1 is left out (M38.4); ZED2 is chain D38.66; ZED3 is chain D38.67; ZED4 is left out (M38.4); ZED5 is left out (M38.4); ZED6 is chain D38.68; ZED7 is left out (M38.4); ZED8 is left out (M38.4); ZED9 is chain D38.69; ZED10 is chain D38.70; ZED11 is chain D38.71; ZED12 is chain D38.72; ZED13 is left out (M38.4); ZED14 is held by D14.38 and B14.7; ZED15 is chain D38.73; ZED16 is chain D38.74; ZED17 is left out (M38.4); ZED18 is chain D38.75; ZED19 is left out (M38.4); ZED20 is left out (M38.4); ZED21 is left out (M38.4; D14.42 holds the CI run); ZEL1 is chain L38.10; ZEO1 is chain O38.5; section 5 of upstream-dxvk/13 staged nothing new (S14.3, S14.7, S14.8, D14.35) and is cited from M38.4. Chain link 38 (`chain/38-q-dxvk-a.md`).
+
 These sections cover DXVK's Direct3D 9 and 8 front ends (none of the phone's current games uses them, but GTA IV and older ports would), the HUD items, how app profiles are matched, and the build and packaging system. Read again in DXVK master (736e80b): profiles are POSIX extended regular expressions searched case-insensitively in the full executable path, and only the first match applies, so GTA V's `\\GTA5\.exe$` profile (D14.30) can never match Enhanced's `GTA5_Enhanced.exe`; the HUD's `samplers` item was removed by 5afe688 (13 Jun 2025), which D14.38 already holds. Nothing contradicts the chain.
 
 ## Sections read

@@ -2,6 +2,8 @@
 
 > **Slice:** `research-vulkan-link11-02` · **Prefix:** `ZJ` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 5 of 6 data lines
 
+> **Folded into the chain on 6 Dec 2026:** ZJD1 is held by D15.1; ZJD2 is chain D28.65, ZJD3 D28.66, ZJD5 D28.67, ZJD6 D28.68; ZJD4 is held by D12.7 and D12.8 (its two commit hashes were not re-read); ZJL1 is L28.9. Sections that staged nothing new are cited from M28.4 and M28.5. Chain link 28 (`chain/28-q-gpu-a.md`).
+
 DXVK's log will show the stock driver as "0.800.39", not 512.800.39: DXVK decodes Qualcomm's version with the standard Vulkan macros, which keep only 7 bits of the major number. Turnip at Mesa main lacks six of the twelve Qualcomm extensions the .39 driver lists, among them render-pass transform (pre-rotation) and tile properties. The rest of these sections are binding-model, shader-language and desktop-driver history that the chain already holds or that does not touch the phone.
 
 ## Sections read
