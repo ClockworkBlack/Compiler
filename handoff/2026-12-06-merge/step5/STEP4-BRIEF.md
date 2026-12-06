@@ -1,10 +1,10 @@
-# Step 4 of the model test: the lead's gold check (for a fresh Opus session)
+# Step 4 of the model test: the lead's gold check (for a fresh Opus session at high effort)
 
-The owner asked for this step to run in a fresh Opus session, started from the handoff, because this session's context is large and each request in it costs about six times a fresh one. The owner's rules are in [../context/decisions.md](../context/decisions.md) and `../PLAN.md`; `CLAUDE.md` loads the project's.
+The owner asked for this step to run in a fresh Opus session at high effort (`/model opus`, then `/effort high`), started from the handoff, because this session's context is large and each request in it costs about six times a fresh one. The owner's rules are in [../context/decisions.md](../context/decisions.md) and `../PLAN.md`; `CLAUDE.md` loads the project's.
 
 ## What was done
 
-Two agents, one on Opus and one on Sonnet (both at default effort), folded the same 40 staged lines with [BRIEF.md](BRIEF.md): `batch-S.tsv` lists them, in 36 real lines (12 with a `src` check, 8 `report`, 4 `repo`, 6 that carry a hold reason from an earlier session, 4 logic, 2 open items) and 4 planted lines, `ZPD1` to `ZPD4`, in `sample/planted-rows.md`: real staged rows with one figure, version, unit or label changed on purpose. Their outputs are in `out-SO/` (Opus) and `out-SS/` (Sonnet): `decisions.jsonl` and `notes.tsv`. The planted lines' key is `sample-key.json`: the real line each came from, the change made, and its original text.
+Two agents, one on Opus and one on Sonnet (both at medium effort, this environment's default: measured in the usage logs), folded the same 40 staged lines with [BRIEF.md](BRIEF.md): `batch-S.tsv` lists them, in 36 real lines (12 with a `src` check, 8 `report`, 4 `repo`, 6 that carry a hold reason from an earlier session, 4 logic, 2 open items) and 4 planted lines, `ZPD1` to `ZPD4`, in `sample/planted-rows.md`: real staged rows with one figure, version, unit or label changed on purpose. Their outputs are in `out-SO/` (Opus) and `out-SS/` (Sonnet): `decisions.jsonl` and `notes.tsv`. The planted lines' key is `sample-key.json`: the real line each came from, the change made, and its original text.
 
 ## What to do
 

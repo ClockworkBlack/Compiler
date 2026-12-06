@@ -4,7 +4,7 @@
 handoff/context/request.md (verbatim); the whole merge's request and the owner's decisions are in handoff/2026-12-06-merge/context/ in the repository.
 
 ## Decisions and constraints
-handoff/context/decisions.md. In short: interactive mode, not kept as the default; budget "use the estimate", set by hand to $42 for the model test because the tool parsed two of the plan's steps; the models are chosen by a test first (36 real lines and 4 planted, one Opus agent and one Sonnet agent, both at default effort, scored against the lead's gold); the owner chose that step 4, the lead's gold check, run in a fresh Opus session. Standing: zero errors; Opus folds, two full checks per link unless the test shows otherwise and the owner agrees; push only to ccr-5756739d-dxf694; no pull request; no history rewrites; the repository is public.
+handoff/context/decisions.md. In short: interactive mode, not kept as the default; budget "use the estimate", set by hand to $42 for the model test because the tool parsed two of the plan's steps; the models are chosen by a test first (36 real lines and 4 planted, one Opus agent and one Sonnet agent, both at medium effort, this environment's default (measured), scored against the lead's gold); the owner chose that step 4, the lead's gold check, run in a fresh Opus session at high effort (the two test agents ran at medium, measured). Standing: zero errors; Opus folds, two full checks per link unless the test shows otherwise and the owner agrees; push only to ccr-5756739d-dxf694; no pull request; no history rewrites; the repository is public.
 
 ## Done
 - Step 0: setup (handoff/checks has no file: nothing to check).
@@ -17,11 +17,11 @@ Their lines differ: 22 against 26 folds, 10 against 9 holds; the lead's check sa
 Nothing half-finished: both agents are done and everything is committed and pushed.
 
 ## Remaining steps
-- Step 4 (C, opus/default, about 18M tokens high, about $7, in a fresh session): the lead's gold check. Follow handoff/2026-12-06-merge/step5/STEP4-BRIEF.md exactly. Done when gold-S.jsonl, the score output and checks/step-4.txt exist and the owner has the table.
+- Step 4 (C, opus/high, about 18M tokens high, about $7, in a fresh session): the lead's gold check. Follow handoff/2026-12-06-merge/step5/STEP4-BRIEF.md exactly. Done when gold-S.jsonl, the score output and checks/step-4.txt exist and the owner has the table.
 - Step 5 (C, opus/default per the owner's decision after step 4; about 76 agents of about 36 lines, about $890 expected and $1,180 high at list price): fold the other 2,751 lines.
 
 ## Next action
-Start a fresh Claude Code session on branch ccr-5756739d-dxf694, switch it to Opus, and say: "Use the token-budget-runner skill. Resume the task in /home/user/Compiler/handoff/2026-12-06-merge/tbr-step5: run python3 /root/.claude/skills/token-budget-runner/scripts/tbr.py status and continue from what it prints. Then do step 4 as handoff/2026-12-06-merge/step5/STEP4-BRIEF.md says."
+Start a fresh Claude Code session on branch ccr-5756739d-dxf694, switch it to Opus at high effort (`/model opus`, then `/effort high`: the owner's decision of 6 Dec), and say: "Use the token-budget-runner skill. Resume the task in /home/user/Compiler/handoff/2026-12-06-merge/tbr-step5: run python3 /root/.claude/skills/token-budget-runner/scripts/tbr.py status and continue from what it prints. Then do step 4 as handoff/2026-12-06-merge/step5/STEP4-BRIEF.md says."
 
 ## Open questions
 - The routing for the 2,751 lines (the owner decides after the score).
