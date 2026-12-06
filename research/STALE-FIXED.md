@@ -2,6 +2,15 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 6 December 2026: step 5 of the merge, the fold of the rest
+
+Step 5 of [the merge plan](../handoff/2026-12-06-merge/PLAN.md) folds the staged lines still in `chain-inbox/` through `chain fold`; the lead reads each change to a standing line again at its sources first. Each line's trail is in `chain-inbox/FOLDED.tsv`.
+
+| File | Said | Now |
+|---|---|---|
+| `chain/10-phone-platform.2.md` (D10.120), its note on O10.9 | "is read: D10.120-D11.87" (the fold of 5 Dec wrote the staged range FKD1-FKD21 as its first and last chain IDs, which lie in two links, so the range named no lines between them) | "is read: D5.187–D5.191, D10.120–D10.129 and D11.82–D11.87": the 21 lines FKD1 to FKD21 became, by `chain-inbox/FOLDED.tsv` |
+| `chain/10-phone-platform.3.md` (O10.18), It decides | "whether D10.123 to D11.88 are the phone's own values" (the staged range FKD4 to FKD22 written as two chain IDs in two links) | "whether D5.187–D5.191, D10.123–D10.129 and D11.82–D11.88 are the phone's own values": the 19 lines FKD4 to FKD22 became, by `chain-inbox/FOLDED.tsv` |
+
 ## Stale statements fixed on 6 December 2026: links 21–45 moved into links 1–20
 
 Step 3 of [the merge plan](../handoff/2026-12-06-merge/PLAN.md) moved every row of links 21–45 into links 1–20 through `chain fold`; where a row was overtaken, slipped, or overturned a standing line, the lead read it again at its sources first. Each line's trail is in `chain-inbox/FOLDED.tsv`; each old ID's new one in `chain-inbox/RENUMBERED.tsv`.

@@ -28,8 +28,8 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `08-gta-v-on-the-phone.2.md` | 14,145 | 57,344 | 43,199 |  |
 | `09-next-data.md` | 39,941 | 57,344 | 17,403 |  |
 | `10-phone-platform.md` | 58,736 | 57,344 | -1,392 | **full** |
-| `10-phone-platform.2.md` | 56,923 | 57,344 | 421 | **full** |
-| `10-phone-platform.3.md` | 32,518 | 57,344 | 24,826 |  |
+| `10-phone-platform.2.md` | 56,963 | 57,344 | 381 | **full** |
+| `10-phone-platform.3.md` | 32,555 | 57,344 | 24,789 |  |
 | `11-gpu-and-qualcomm-driver.md` | 58,962 | 57,344 | -1,618 | **full** |
 | `11-gpu-and-qualcomm-driver.2.md` | 56,412 | 57,344 | 932 | **full** |
 | `11-gpu-and-qualcomm-driver.3.md` | 5,245 | 57,344 | 52,099 |  |
@@ -78,7 +78,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 7 | 306 | 231 · 53 · 22 | 2026-12-04-queue-labels (252), 2026-12-04-queue (51), 2026-12-05-expert-measurement-gaps (2) | 17,608 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
 | 8 | 59 | 44 · 13 · 2 | 2026-12-04-queue-labels (32), 2026-12-04-queue (26), pool (1) | 42,781 B | - | D8.1, D8.2, D8.5, D8.9, D8.10, D8.14, D8.15, D8.16 … |
 | 9 | 51 | 31 · 19 · 1 | 2026-12-04-queue-labels (32), 2026-12-04-queue (17), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | 1 | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8, O9.11 |
-| 10 | 258 | 215 · 25 · 18 | 2026-12-04-queue-labels (226), 2026-12-04-queue (20), 2026-12-04-gemini-research (5) | 23,855 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
+| 10 | 258 | 215 · 25 · 18 | 2026-12-04-queue-labels (226), 2026-12-04-queue (20), 2026-12-04-gemini-research (5) | 23,778 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
 | 11 | 310 | 245 · 46 · 19 | 2026-12-04-queue-labels (230), 2026-12-04-queue (72), 2026-12-05-fold7-reads (5) | 51,413 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
 | 12 | 373 | 340 · 26 · 7 | 2026-12-04-queue (186), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (83) | 50,506 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
 | 13 | 247 | 211 · 28 · 8 | 2026-12-04-queue (191), 2026-12-04-queue-labels (50), pool (6) | 30,432 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |

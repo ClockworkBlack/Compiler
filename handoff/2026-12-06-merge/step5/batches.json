@@ -1,0 +1,354 @@
+[
+ {
+  "batch": "L05a",
+  "link": 5,
+  "lines": 128,
+  "slices": 5,
+  "kinds": {
+   "D": 99,
+   "L": 18,
+   "O": 11
+  }
+ },
+ {
+  "batch": "L05b",
+  "link": 5,
+  "lines": 97,
+  "slices": 4,
+  "kinds": {
+   "D": 73,
+   "L": 17,
+   "O": 7
+  }
+ },
+ {
+  "batch": "L05c",
+  "link": 5,
+  "lines": 112,
+  "slices": 3,
+  "kinds": {
+   "D": 90,
+   "L": 11,
+   "O": 11
+  }
+ },
+ {
+  "batch": "L05d",
+  "link": 5,
+  "lines": 123,
+  "slices": 3,
+  "kinds": {
+   "D": 111,
+   "L": 6,
+   "O": 6
+  }
+ },
+ {
+  "batch": "L05e",
+  "link": 5,
+  "lines": 98,
+  "slices": 11,
+  "kinds": {
+   "D": 69,
+   "L": 24,
+   "O": 5
+  }
+ },
+ {
+  "batch": "L16a",
+  "link": 16,
+  "lines": 1,
+  "slices": 1,
+  "kinds": {
+   "D": 1
+  }
+ },
+ {
+  "batch": "L04a",
+  "link": 4,
+  "lines": 3,
+  "slices": 2,
+  "kinds": {
+   "D": 3
+  }
+ },
+ {
+  "batch": "L00a",
+  "link": 0,
+  "lines": 7,
+  "slices": 2,
+  "kinds": {
+   "D": 7
+  }
+ },
+ {
+  "batch": "L01a",
+  "link": 1,
+  "lines": 11,
+  "slices": 2,
+  "kinds": {
+   "D": 10,
+   "L": 1
+  }
+ },
+ {
+  "batch": "L15a",
+  "link": 15,
+  "lines": 15,
+  "slices": 4,
+  "kinds": {
+   "D": 14,
+   "L": 1
+  }
+ },
+ {
+  "batch": "L03a",
+  "link": 3,
+  "lines": 15,
+  "slices": 2,
+  "kinds": {
+   "D": 14,
+   "L": 1
+  }
+ },
+ {
+  "batch": "L17a",
+  "link": 17,
+  "lines": 28,
+  "slices": 4,
+  "kinds": {
+   "D": 23,
+   "L": 4,
+   "O": 1
+  }
+ },
+ {
+  "batch": "L08a",
+  "link": 8,
+  "lines": 30,
+  "slices": 3,
+  "kinds": {
+   "D": 22,
+   "L": 4,
+   "O": 4
+  }
+ },
+ {
+  "batch": "L02a",
+  "link": 2,
+  "lines": 46,
+  "slices": 3,
+  "kinds": {
+   "D": 41,
+   "L": 3,
+   "O": 2
+  }
+ },
+ {
+  "batch": "L06a",
+  "link": 6,
+  "lines": 87,
+  "slices": 4,
+  "kinds": {
+   "D": 75,
+   "L": 8,
+   "O": 4
+  }
+ },
+ {
+  "batch": "L07a",
+  "link": 7,
+  "lines": 121,
+  "slices": 7,
+  "kinds": {
+   "D": 103,
+   "L": 10,
+   "O": 8
+  }
+ },
+ {
+  "batch": "L10a",
+  "link": 10,
+  "lines": 125,
+  "slices": 16,
+  "kinds": {
+   "D": 105,
+   "L": 9,
+   "O": 11
+  }
+ },
+ {
+  "batch": "L12a",
+  "link": 12,
+  "lines": 133,
+  "slices": 9,
+  "kinds": {
+   "D": 117,
+   "L": 13,
+   "O": 3
+  }
+ },
+ {
+  "batch": "L12b",
+  "link": 12,
+  "lines": 73,
+  "slices": 10,
+  "kinds": {
+   "D": 70,
+   "L": 2,
+   "O": 1
+  }
+ },
+ {
+  "batch": "L18a",
+  "link": 18,
+  "lines": 117,
+  "slices": 8,
+  "kinds": {
+   "D": 106,
+   "L": 9,
+   "O": 2
+  }
+ },
+ {
+  "batch": "L18b",
+  "link": 18,
+  "lines": 111,
+  "slices": 11,
+  "kinds": {
+   "D": 90,
+   "L": 11,
+   "O": 10
+  }
+ },
+ {
+  "batch": "L11a",
+  "link": 11,
+  "lines": 97,
+  "slices": 4,
+  "kinds": {
+   "D": 81,
+   "L": 6,
+   "O": 10
+  }
+ },
+ {
+  "batch": "L11b",
+  "link": 11,
+  "lines": 136,
+  "slices": 10,
+  "kinds": {
+   "D": 112,
+   "L": 19,
+   "O": 5
+  }
+ },
+ {
+  "batch": "L11c",
+  "link": 11,
+  "lines": 14,
+  "slices": 4,
+  "kinds": {
+   "D": 11,
+   "L": 3
+  }
+ },
+ {
+  "batch": "L13a",
+  "link": 13,
+  "lines": 123,
+  "slices": 18,
+  "kinds": {
+   "D": 105,
+   "L": 13,
+   "O": 5
+  }
+ },
+ {
+  "batch": "L13b",
+  "link": 13,
+  "lines": 128,
+  "slices": 8,
+  "kinds": {
+   "D": 108,
+   "L": 12,
+   "O": 8
+  }
+ },
+ {
+  "batch": "L19a",
+  "link": 19,
+  "lines": 128,
+  "slices": 13,
+  "kinds": {
+   "D": 114,
+   "L": 11,
+   "O": 3
+  }
+ },
+ {
+  "batch": "L19b",
+  "link": 19,
+  "lines": 115,
+  "slices": 3,
+  "kinds": {
+   "D": 101,
+   "L": 9,
+   "O": 5
+  }
+ },
+ {
+  "batch": "L19c",
+  "link": 19,
+  "lines": 67,
+  "slices": 6,
+  "kinds": {
+   "D": 57,
+   "L": 8,
+   "O": 2
+  }
+ },
+ {
+  "batch": "L14a",
+  "link": 14,
+  "lines": 123,
+  "slices": 8,
+  "kinds": {
+   "D": 99,
+   "L": 15,
+   "O": 9
+  }
+ },
+ {
+  "batch": "L14b",
+  "link": 14,
+  "lines": 123,
+  "slices": 4,
+  "kinds": {
+   "D": 99,
+   "L": 16,
+   "O": 8
+  }
+ },
+ {
+  "batch": "L14c",
+  "link": 14,
+  "lines": 122,
+  "slices": 10,
+  "kinds": {
+   "D": 104,
+   "L": 12,
+   "O": 6
+  }
+ },
+ {
+  "batch": "L14d",
+  "link": 14,
+  "lines": 60,
+  "slices": 4,
+  "kinds": {
+   "D": 57,
+   "L": 3
+  }
+ }
+]
