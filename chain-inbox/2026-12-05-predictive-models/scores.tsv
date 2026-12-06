@@ -1,0 +1,59 @@
+id	kind	status	inside	miss_pct	winkler	brier
+KP1	desk	held				
+KP2	desk	held				
+KP3	desk	held				
+KP4	desk	held				
+KP5	desk	undecided				
+KP6	desk	undecided				
+KP7	desk	undecided				
+KP8	desk	partly				
+KP9	desk	partly				
+KP10	desk	failed				
+KP11	desk	failed				
+KP12	desk	failed				
+KP13	phone	held	1	0.0		
+KP14	phone	held	1	0.0		
+KP15	phone	held	1	0.0		
+KP16	phone	failed	0	11.7		
+KP17	phone	failed	0	8.0		
+KP18	phone	failed				
+KP19	phone	failed	0	8.7		
+KP20	phone	held				
+KP21	phone	held				
+KP22	phone	failed				
+KP23	phone	held				
+KP24	phone	partly	1	0.0		
+KP25	phone	partly				
+KP26	phone	held				
+KP27	hindcast	failed	0	1.3	27.7	
+KP28	forecast	open				
+KP29	hindcast	partly				
+KP30	hindcast	held				
+KP31	hindcast	partly				
+KP32	hindcast	failed				
+KP33	hindcast	failed				
+KP34	hindcast	failed	0	93.2		
+KP35	hindcast	failed	0	23.8		
+KP36	hindcast	failed	0	27.0		
+KP37	hindcast	partly	0	2.9		
+KP38	hindcast	partly	0	20.0		
+KP39	forecast	open				
+KP40	forecast	open				
+KP41	forecast	open				
+KP42	forecast	open				
+KP43	forecast	open				
+KP44	forecast	open				
+KP45	forecast	open				
+KP46	forecast	open				
+KP47	forecast	open				
+KP48	forecast	open				
+KP49	forecast	open				
+KP50	forecast	open				
+KP51	forecast	open				
+KP52	forecast	open				
+
+kind	n	held	partly	failed	undecided	open	share_held_of_decided	numeric_inside	mean_brier
+desk	12	4	2	3	3	0	0.56		
+phone	14	7	2	5	0	0	0.57	4 of 7	
+hindcast	11	1	4	6	0	0	0.27	0 of 6	
+forecast	15	0	0	0	0	15			

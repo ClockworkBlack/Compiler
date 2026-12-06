@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/decision.schema.json",
+ "title": "One line of chain-inbox/judge/decisions.jsonl",
+ "description": "A verdict on a staged line, or a golden miss.",
+ "type": "object",
+ "properties": {
+  "run": {
+   "type": "string"
+  },
+  "at": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "golden",
+    "staged"
+   ]
+  },
+  "id": {
+   "type": "string"
+  },
+  "verdict_of": {
+   "enum": [
+    "label",
+    "one_fact",
+    "faithful",
+    "chain"
+   ]
+  },
+  "verdict": {
+   "enum": [
+    "pass",
+    "fail",
+    "cannot tell"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "run",
+  "at",
+  "kind",
+  "id",
+  "verdict_of",
+  "verdict"
+ ],
+ "additionalProperties": true
+}

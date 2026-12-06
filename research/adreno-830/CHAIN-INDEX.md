@@ -2,16 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 39 ready to fold in, 179 need a label first, 54 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Files: 19; cited by the chain: 16; not cited: 3.
+- Sections: 426; in the chain: 305; not cited yet: 121.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 112 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the Adreno 830 report
 - `notes/horizon.md`: Adreno 830 horizon: what changed for the Fold 7 between September and December 2026, and what is expected by March 2027
-- `notes/performance-power-observability.md`: Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
 - `notes/verification/README.md`: Fact-check files
 
 ## Files
@@ -19,14 +18,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The Adreno 830 in the Fold 7: what it can use
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| 1. The short answer | **not cited yet** |
-| · Per app | **not cited yet** |
-| · The five things that matter most | **not cited yet** |
+| 1. The short answer | **not cited yet**; staged as research-adreno-830-link11, research-adreno-830-link15 |
+| · Per app | **not cited yet**; staged as research-adreno-830-link15 |
+| · The five things that matter most | **not cited yet**; staged as research-adreno-830-link11 |
 | 2. The chip | M11.1, D12.22, D12.41, D18.14 |
 | · Identity | D11.1, D11.2 |
 | · Clock steps and memory bus | D11.3, D11.6, D11.8 |
@@ -49,7 +48,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.4 NFL Street Reborn in Dolphin | M1.3, D19.2, D19.4, D19.5, D19.6, D19.8, D19.10, D19.11, D19.13, D19.15, D19.16, D19.17, D19.18, D19.19, D19.20, D19.21, D19.22, D19.27, D19.28, M19.1 |
 | · 4.5 Ship of Harkinian | D10.37, D19.43, D19.44, D19.48, M19.2 |
 | 5. Settings in one place, and what not to touch | (inside it) |
-| · 5.1 The settings | **not cited yet** |
+| · 5.1 The settings | **not cited yet**; staged as research-adreno-830-link17 |
 | · 5.2 Android's own levers, without root | M5.3, D7.28, D10.35, D10.36, D12.51, D18.29, D19.24 |
 | · 5.3 What not to touch | D5.45 |
 | 6. Measuring the GPU without root | M11.3 |
@@ -57,7 +56,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 6.2 Per run | D11.9, D11.11 |
 | · 6.3 Android's GPU service and Perfetto | D10.31, D10.32, D10.33, D10.34, M10.11, D11.42 |
 | · 6.4 What the kit could add | (by its parent section) |
-| 7. Android 17 / One UI 9, and which firmware carries which driver | D10.4, D10.41, M10.12, D11.14, D11.15, D11.29, D11.30, D11.31, M11.4, D12.5, D14.28 |
+| 7. Android 17 / One UI 9, and which firmware carries which driver | D10.4, D10.41, M10.12, D11.14, D11.15, D11.29, D11.30, D11.31, D11.77, M11.4, D12.5, D14.28 |
 | 8. What is coming, and what changed on 2–3 December | D11.34 |
 | · 8.1 Announced | (by its parent section) |
 | · 8.2 The calendar, to about March 2027 | D10.40, D16.45 |
@@ -70,38 +69,38 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 9.2 One short app run each, no measurement | D16.24, M16.10, D17.15 |
 | · 9.3 Measured, one per cool session | (by its parent section) |
 | 10. Corrections for the repository | (inside it) |
-| · 10.1 The DirectX 12 probe and GTA V Enhanced | **not cited yet** |
+| · 10.1 The DirectX 12 probe and GTA V Enhanced | D15.46, D15.47 |
 | · 10.2 GameNative, DXVK and Turnip | D14.21, D17.8 |
-| · 10.3 Dolphin and NFL Street | **not cited yet** |
-| · 10.4 Measuring | **not cited yet** |
+| · 10.3 Dolphin and NFL Street | **not cited yet**; staged as research-adreno-830-link19-01 |
+| · 10.4 Measuring | **not cited yet**; staged as XMD1 |
 | · 10.5 Platform and driver notes | D7.27 |
 | · 10.6 Reports 01–11 (dated note and corrections log only) | D4.39 |
-| 11. How this was checked | **not cited yet** |
+| 11. How this was checked | **not cited yet**; staged as research-adreno-830-link11 |
 | 12. Files in this folder | **not cited yet** |
 
 ### notes/README.md
 
 - **Title:** Working notes behind the Adreno 830 report
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
 | Files | **not cited yet** |
-| Grades | **not cited yet** |
-| Claim ids and cross-references | **not cited yet** |
-| How the sources were reached | **not cited yet** |
+| Grades | **not cited yet**; staged as research-adreno-830-link11 |
+| Claim ids and cross-references | **not cited yet**; staged as research-adreno-830-link11-01 |
+| How the sources were reached | **not cited yet**; staged as research-adreno-830-link12-01 |
 
 ### notes/custom-drivers.md
 
 - **Title:** Custom Vulkan drivers for the Adreno 830 (Galaxy Z Fold 7): state on 3 December 2026
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Q1. Upstream Mesa: how Adreno 830 support entered Turnip, what is on, who works on it | D12.7, D12.43 |
+| Summary | D12.150, D12.151, D12.152, D12.153 |
+| Q1. Upstream Mesa: how Adreno 830 support entered Turnip, what is on, who works on it | D12.7, D12.43, D12.369 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -121,11 +120,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5. How loading works on Android 16 / One UI 8.0 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q5. How loading works on Android 16 / One UI 8.0 | **not cited yet**; staged as XOD16 |
+| · Takeaway | **not cited yet**; staged as XOD16 |
+| · Cited Findings | **not cited yet**; staged as XOD16 |
+| · Inferences | **not cited yet**; staged as XOD16 |
+| · Gaps | **not cited yet**; staged as XOD16 |
 | Q6. The variables that tune Turnip | D12.37 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -133,46 +132,46 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Gaps | (by its parent section) |
 | Claims | D12.37 |
 | Driver table | M12.11 |
-| Variable table | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | **not cited yet** |
-| · Banana Native: Ocarina | **not cited yet** |
-| · Dolphin: NFL Street Reborn | **not cited yet** |
+| Variable table | D12.154, D12.155, D12.156, D12.157, D16.52 |
+| What the Fold 7 can use | (inside it) |
+| · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | D12.158 |
+| · Banana Native: Ocarina | D12.331, D12.332 |
+| · Dolphin: NFL Street Reborn | **not cited yet**; staged as XTD1, XTD2 |
 | · Ship of Harkinian | **not cited yet** |
-| · If a Winlator fork or Eden is ever used | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| · If a Winlator fork or Eden is ever used | **not cited yet**; staged as UQD1 |
+| Contradictions with the repository | D12.159 |
+| · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | (by its parent section) |
+| Dead ends | **not cited yet**; staged as XPD22 |
+| Open questions | **not cited yet**; staged as XPO1 |
 | Sources | **not cited yet** |
 
 ### notes/emulator-ecosystem.md
 
 - **Title:** What emulator and PC-on-Android communities know about the Adreno 830, and what of it a bare Fold 7 can use
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.62
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
+| Summary | (the file as a whole) |
+| Claims | (the file as a whole) |
 | Per-emulator table | D19.49, M19.4 |
-| What the Fold 7 can use | **not cited yet** |
+| What the Fold 7 can use | (the file as a whole) |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Switch emulators, and what carries over to Banana Native | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Switch emulators, and what carries over to Banana Native | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
 | Other emulators that show driver behaviour, and Ship of Harkinian | D19.33, D19.50 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -183,10 +182,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| Contradictions with the repository | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/horizon.md
 
@@ -196,153 +195,153 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Timeline, 4 September to 3 December 2026 | **not cited yet** |
-| Forward look, to about March 2027 | **not cited yet** |
-| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 4. Mesa and Turnip | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 5. Translation layers and the apps | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 6. The bleeding edge: driver families, extractions, extensions, profiling tools | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Summary | **not cited yet**; staged as UED18 |
+| Claims | **not cited yet**; staged as UED18, UED19, UED20, UED21 … |
+| Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
+| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
+| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
+| · Takeaway | **not cited yet**; staged as UED18 |
+| · Cited Findings | **not cited yet**; staged as UED18 |
+| · Inferences | **not cited yet**; staged as UEL2 |
+| · Gaps | **not cited yet**; staged as research-adreno-830-link11-01 |
+| 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Takeaway | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Cited Findings | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Inferences | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Gaps | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| 3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Takeaway | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Cited Findings | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Inferences | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Gaps | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| 4. Mesa and Turnip | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Takeaway | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Cited Findings | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Inferences | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Gaps | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| 5. Translation layers and the apps | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Takeaway | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Cited Findings | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Inferences | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Gaps | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| 6. The bleeding edge: driver families, extractions, extensions, profiling tools | **not cited yet**; staged as UED35, UFD12 |
+| · Takeaway | **not cited yet**; staged as UED35, UFD12 |
+| · Cited Findings | **not cited yet**; staged as UED35, UFD12 |
+| · Inferences | **not cited yet**; staged as UED35, UFD12 |
+| · Gaps | **not cited yet**; staged as UED35, UFD12 |
+| What the Fold 7 can use | **not cited yet**; staged as UED23, UFD13 |
+| Contradictions with the repository | **not cited yet**; staged as UED5 |
+| Dead ends | **not cited yet**; staged as research-adreno-830-link11-02 |
+| Open questions | **not cited yet**; staged as research-adreno-830-link11-02 |
 | Sources | **not cited yet** |
 
 ### notes/performance-power-observability.md
 
 - **Title:** Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
-- **Labels used:** [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Labels used:** [F7] [doc] [inferred]
+- **Cited as a whole by:** D20.74
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| DCVS and the power machinery that sets the clock | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Reading the GPU without root over adb | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| The kit: what it reads now and what it could add | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Claims | **not cited yet** |
-| Benchmark tables | **not cited yet** |
-| Power and efficiency table | **not cited yet** |
-| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | **not cited yet** |
-| Observability table | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| What the kit could add | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| Summary | (the file as a whole) |
+| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| DCVS and the power machinery that sets the clock | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Reading the GPU without root over adb | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| The kit: what it reads now and what it could add | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Benchmark tables | (the file as a whole) |
+| Power and efficiency table | (the file as a whole) |
+| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | D11.91 |
+| Observability table | (the file as a whole) |
+| What the Fold 7 can use | (the file as a whole) |
+| What the kit could add | (the file as a whole) |
+| Contradictions with the repository | D10.143, D11.92, D11.93 |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/platform-vendor-features.md
 
 - **Title:** Platform and vendor GPU features the Fold 7's Adreno 830 can use (Android 16, One UI 8.0)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.75
 
 | Section | Chain lines |
 |---|---|
-| Summary (most useful first) | **not cited yet** |
-| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Summary (most useful first) | (the file as a whole) |
+| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
 | Q4. Samsung, One UI 8.0 against 8.5: Game Booster, Game Booster+, GOS, Developer options, refresh rate | D5.45 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q5b. The Game Mode API and adb shell cmd game | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Q5b. The Game Mode API and adb shell cmd game | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
 | Q5d. The swapchain: present modes, pre-rotation, panel orientation, overlays, 10-bit and HDR | D19.25, D19.51 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help? | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Claims table | **not cited yet** |
-| Inventory table | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help? | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| Claims table | (the file as a whole) |
+| Inventory table | (the file as a whole) |
+| What the Fold 7 can use | (the file as a whole) |
+| Contradictions with the repository | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/silicon-architecture.md
 
@@ -352,71 +351,71 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims table | **not cited yet** |
+| Summary | **not cited yet**; staged as UHD4, UHD5 |
+| Claims table | **not cited yet**; staged as UHD10, UHD11, UHD12, UHD21 … |
 | Spec and measurement tables | (inside it) |
-| · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet** |
+| · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet**; staged as UHD13 |
 | · Table 2. GPU clock tables in Samsung's SM8750 tree ([sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi), 20 Sep 2026) | D11.3 |
 | · Table 3. The for-Galaxy table: each GPU step, its DRAM request and its peak rates | D11.6, D11.7 |
-| · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | **not cited yet** |
+| · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | D11.55, D11.56, D11.57 |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
-| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet** |
-| 1. Identity and naming | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 3. Command processor, AQE, GMU and power features | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 7. Peak rates at 1.2 GHz | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet**; staged as UHD14 |
+| 1. Identity and naming | **not cited yet**; staged as UHD15, UHD16, UHD17, XAD5 … |
+| · Takeaway | **not cited yet**; staged as research-adreno-830-link11-04 |
+| · Cited Findings | **not cited yet**; staged as UHD15, UHD16, UHD17 |
+| · Inferences | **not cited yet**; staged as XAD5 |
+| · Gaps | **not cited yet**; staged as XOD15 |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| 3. Command processor, AQE, GMU and power features | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Takeaway | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Cited Findings | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Inferences | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Gaps | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | D11.59 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Takeaway | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Cited Findings | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Inferences | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Gaps | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Takeaway | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Cited Findings | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Inferences | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Gaps | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| 7. Peak rates at 1.2 GHz | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Takeaway | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Cited Findings | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Inferences | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Gaps | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Takeaway | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Cited Findings | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Inferences | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Gaps | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Takeaway | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Cited Findings | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Inferences | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Gaps | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| What the Fold 7 can use | **not cited yet**; staged as XOD11 |
+| Contradictions with the repository | **not cited yet**; staged as UJD25, UJD26 |
+| Dead ends | **not cited yet**; staged as UKD1, UKD2, UKD3 |
+| Open questions | **not cited yet**; staged as XOO1 |
 | Sources | **not cited yet** |
 
 ### notes/stock-driver.md
 
 - **Title:** The Fold 7's own GPU driver: Qualcomm 512.800.39 on the Adreno 830, and what an update would change
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.80
 
 | Section | Chain lines |
 |---|---|
@@ -432,41 +431,41 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
 | Other tables | (inside it) |
-| · Stock driver builds on Adreno 830 phones, oldest first | **not cited yet** |
+| · Stock driver builds on Adreno 830 phones, oldest first | (the file as a whole) |
 | · Limits | D11.21, D11.22 |
-| · Memory | **not cited yet** |
-| · Formats (.64.8; .39 inferred the same, claim 17) | **not cited yet** |
+| · Memory | (the file as a whole) |
+| · Formats (.64.8; .39 inferred the same, claim 17) | (the file as a whole) |
 | · The VK_QCOM extensions | D11.20 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
-| · Driver defects reported in 2026 on Samsung's newer builds | **not cited yet** |
-| · The update path | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| · Driver defects reported in 2026 on Samsung's newer builds | (the file as a whole) |
+| · The update path | (the file as a whole) |
+| What the Fold 7 can use | (the file as a whole) |
+| Contradictions with the repository | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/translation-layers.md
 
 - **Title:** GameNative's graphics translation on the Adreno 830: DXVK, vkd3d-proton, Zink and the Vulkan wrapper
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
+| Summary | D15.48, D17.46 |
+| Claims | **not cited yet**; staged as UUD1, UUD10, UUD11, UUD12 … |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
-| WRAPPER_ variables | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| · GTA V Enhanced (DirectX 12) | **not cited yet** |
-| · GTA V Legacy (DirectX 11) | **not cited yet** |
-| · Leave alone, for both | **not cited yet** |
-| · Experiments, one per cool session | **not cited yet** |
-| · OpenGL games (not GTA V) | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD11, XOD8, XOD9 |
+| What the Fold 7 can use | (inside it) |
+| · GTA V Enhanced (DirectX 12) | D15.61, D17.59 |
+| · GTA V Legacy (DirectX 11) | D14.64 |
+| · Leave alone, for both | **not cited yet**; staged as research-adreno-830-link12 |
+| · Experiments, one per cool session | **not cited yet**; staged as research-adreno-830-link12 |
+| · OpenGL games (not GTA V) | **not cited yet**; staged as XOD12, XOD13 |
+| Contradictions with the repository | **not cited yet**; staged as ZMD1 |
+| Dead ends | **not cited yet**; staged as XOD8 |
+| Open questions | **not cited yet**; staged as XOD14 |
 | Sources | **not cited yet** |
 
 ### notes/verification/README.md
@@ -477,27 +476,27 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| What "checked" counts in each file | **not cited yet** |
-| What each check changed most | **not cited yet** |
-| How the checks were made | **not cited yet** |
+| What "checked" counts in each file | **not cited yet**; staged as research-adreno-830-link11-06 |
+| What each check changed most | **not cited yet**; staged as XPD2 |
+| How the checks were made | **not cited yet**; staged as research-adreno-830-link11-06 |
 
 ### notes/verification/custom-drivers.verify.md
 
 - **Title:** Verification: Custom Vulkan drivers for the Adreno 830
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D12.317
 
 | Section | Chain lines |
 |---|---|
 | Verdicts | D12.8, D12.10, D12.16, D12.19, D15.14, D15.15, D16.19 |
-| Cross-note questions | **not cited yet** |
-| · 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga | **not cited yet** |
-| · 2. UBWC 6 (this note) against UBWC 5.0 (silicon-architecture.md) | **not cited yet** |
-| · 3. Can the adb shell set debug.mesa. on a non-rooted Samsung, and can an app read it? | **not cited yet** |
-| Corrected statements for the final report | **not cited yet** |
+| Cross-note questions | (inside it) |
+| · 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga | D12.160, D12.161 |
+| · 2. UBWC 6 (this note) against UBWC 5.0 (silicon-architecture.md) | (the file as a whole) |
+| · 3. Can the adb shell set debug.mesa. on a non-rooted Samsung, and can an app read it? | D12.162, D12.163 |
+| Corrected statements for the final report | D12.164, D12.165, D12.166, D17.47 |
 | Further findings the researcher missed | M12.12, D15.20 |
-| · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71, D12.72, D12.73, D12.74, D12.75 |
-| Sources | **not cited yet** |
+| · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71, D12.72, D12.73, D12.74, D12.75, D12.368 |
+| Sources | (the file as a whole) |
 
 ### notes/verification/emulator-ecosystem.verify.md
 
@@ -519,7 +518,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 news and horizon
 - **Labels used:** none
-- **Cited as a whole by:** D4.37, D13.44
+- **Cited as a whole by:** D4.37, D11.77, D13.44
 
 | Section | Chain lines |
 |---|---|
@@ -541,7 +540,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Cross-note questions | D10.30 |
 | · 1. Can the adb shell read /sys/class/kgsl/kgsl-3d0/ and /sys/kernel/gpu/ on a non-rooted Samsung Snapdragon 8 Elite phone? | (by its parent section) |
 | · 2. Does dumpsys gpu --gpuwork show data on any Samsung phone, and does Qualcomm's driver register Perfetto gpu.counters or gpu.renderstages sources on Samsung firmware? | (by its parent section) |
-| Corrected statements for the final report | **not cited yet** |
+| Corrected statements for the final report | **not cited yet**; staged as XOD1, XOD4, XOD5, XOD7 |
 | Further findings the researcher missed | D11.48, D11.49, D11.50 |
 | Sources | **not cited yet** |
 
@@ -549,41 +548,42 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Qualcomm, Samsung and Android GPU features on the Fold 7
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.75
 
 | Section | Chain lines |
 |---|---|
 | Verdicts | D7.28, D19.24 |
-| Cross-note questions | **not cited yet** |
-| · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | **not cited yet** |
-| · 2. What would an update to One UI 9 really add for apps? | **not cited yet** |
-| · 3. What this changes in the stock-driver note | **not cited yet** |
+| Cross-note questions | (the file as a whole) |
+| · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | (the file as a whole) |
+| · 2. What would an update to One UI 9 really add for apps? | (the file as a whole) |
+| · 3. What this changes in the stock-driver note | (the file as a whole) |
 | Corrected statements for the final report | D7.27, D11.44 |
 | Further findings the researcher missed | D10.36, D11.2, D19.48, M19.9 |
-| Sources | **not cited yet** |
-| Method and limits | **not cited yet** |
+| Sources | (the file as a whole) |
+| Method and limits | (the file as a whole) |
 
 ### notes/verification/silicon-architecture.verify.md
 
 - **Title:** Verification: Adreno 830 silicon and microarchitecture
-- **Labels used:** [F7] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** D12.359
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.36, D11.52 |
+| Verdicts | D11.36, D11.52, D12.275 |
 | Cross-note questions | D15.17, M15.11 |
 | · 1. V30's wave size: does Turnip Gen8 V30 allow 128 on A8xx, and is wave128 a correctness risk? | (by its parent section) |
-| · 2. UBWC 5 against "up to 6" in custom-drivers.md | (by its parent section) |
-| Corrected statements for the final report | **not cited yet** |
+| Re-read 5 Dec 2026 | (the file as a whole) |
+| · 2. UBWC 5 against "up to 6" in custom-drivers.md | (the file as a whole) |
+| Corrected statements for the final report | (the file as a whole) |
 | Further findings the researcher missed | D11.46, D11.48, D12.20, D15.18, D17.15 |
-| Sources | **not cited yet** |
+| Sources | (the file as a whole) |
 
 ### notes/verification/stock-driver.verify.md
 
 - **Title:** Verification: The Fold 7's own Qualcomm GPU driver
 - **Labels used:** [8E] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.80, D15.53
 
 | Section | Chain lines |
 |---|---|
@@ -593,21 +593,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Q2. Are the six presentation extensions Qualcomm's or Android 17's loader's? | D11.28 |
 | Corrected statements for the final report | D11.25, D15.12 |
 | Further findings the researcher missed | D18.9 |
-| Sources | **not cited yet** |
-| Method and limits | **not cited yet** |
+| Sources | (the file as a whole) |
+| Method and limits | (the file as a whole) |
 
 ### notes/verification/translation-layers.verify.md
 
 - **Title:** Verification: DXVK, VKD3D-Proton and GameNative's wrapper on the Adreno 830
 - **Labels used:** [F7] [8E] [doc] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D15.53
 
 | Section | Chain lines |
 |---|---|
 | Verdicts | D15.4, D15.7, D15.10, D15.23 |
-| Cross-note questions | **not cited yet** |
-| · 1. "Turnip v27.0.0-R1": an A8xx driver, or the A6xx/A7xx build? | **not cited yet** |
-| · 2. DroidDeck's nodxr + VKD3D_FEATURE_LEVEL=12_1, and GTA V Enhanced at 12_0 | **not cited yet** |
-| Corrected statements for the final report | **not cited yet** |
+| Cross-note questions | (inside it) |
+| · 1. "Turnip v27.0.0-R1": an A8xx driver, or the A6xx/A7xx build? | D12.167 |
+| · 2. DroidDeck's nodxr + VKD3D_FEATURE_LEVEL=12_1, and GTA V Enhanced at 12_0 | D15.60, D17.58 |
+| Corrected statements for the final report | (the file as a whole) |
 | Further findings the researcher missed | D15.27, D17.12 |
-| Sources | **not cited yet** |
+| Sources | (the file as a whole) |

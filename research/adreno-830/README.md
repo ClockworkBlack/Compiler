@@ -7,7 +7,7 @@
 > Built from eight research notes and eight independent fact-checks ([notes/](notes/README.md)). Where a fact-check corrected a note, this report uses the correction. Nothing new was measured on the phone for it.
 
 **How to read the brackets.**
-- A bold label says where a number comes from (full table in section 11): **[F7]** the owner's phone, from its own logs or the DirectX 12 probe; **[F7, review unit]** or **[F7, another unit]** another Galaxy Z Fold 7; **[8E]** another Snapdragon 8 Elite / Adreno 830 device, which the text names; **[other]** different hardware, named; **[doc]** source code, release notes or official documentation; **[vendor]** a vendor about its own product; **[report]** a user report without a stated method; **[inferred]** reasoning from sourced facts; **[lead]** unverified.
+- A bold label says where a number comes from (full table in section 11): **[F7]** the owner's phone, from its own logs or the DirectX 12 probe, and nothing else; **[F7-other, review unit]** or **[F7-other, another unit]** another Galaxy Z Fold 7, never the owner's; **[8E]** another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the text names; **[other]** different hardware, named; **[doc]** source code, release notes or official documentation; **[vendor]** a vendor about its own product; **[report]** a user report without a stated method; **[inferred]** reasoning from sourced facts; **[lead]** unverified.
 - A plain link after a statement names the note or fact-check it rests on, for example [Translation check] (the fact-check of the translation-layers note). The original source follows it.
 - Fan-cooled handhelds (the AYN Odin 3 and others) are always named. Their numbers are a ceiling for the first minutes, not what the bare phone holds.
 
@@ -40,7 +40,7 @@
    - it lacks the KGSL fix for zero-timeout waits (Mesa MR 44838, 8 October 2026).
 
    Each can be tested without building anything (section 9, tests 8, 12 and 13). *Corrected 3 Dec 2026 (chain D17.44):* test 12 only by an untested route, since GameNative's `TU_DEBUG` pick-list has no `nocb` (section 9.3).
-4. **Check the F7 GameNative build's first log for "Found no drivers".** Its base, `c1dc119`, uses GameNative's 20261127 wrapper archives. On 1 December a fork found one of them failing to load the driver on a Samsung Galaxy Tab S12+ (Android 16, a Mali GPU) **[report]**. The archive an Adreno phone uses is a different file, and nobody has tested it ([Horizon check], "What the Fold 7 can use" item 2). If the line appears, keep GTA V in the official app.
+4. **Check the F7 GameNative build's first log for "Found no drivers".** Its base, `c1dc119`, uses GameNative's 20261127 wrapper archives. On 1 December a fork found one of them failing to load the driver on a Samsung Galaxy Tab S12+ (Android 16, a Mali GPU) **[report]**. The archive an Adreno phone uses is a different file, and nobody has tested it ([Horizon check], "What the Fold 7 can use" item 2). If the line appears, keep GTA V in the official app. *Corrected 5 Dec 2026 (chain D16.51):* the Adreno archive in `c1dc119` and the 1.4.2 prerelease carries the same `libandroid.so` dependency, and GameNative's own fix, #2562 (4 Dec, on master, in no tag yet), says game processes on Samsung and Xiaomi devices cannot load it: rebuild the F7 app on master, at or after `27468b6`, before its first game start.
 5. **Most GPU state is probably readable without root, but nobody has shown it on this chip.** *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* on this phone's firmware the adb shell cannot read the GPU clock (`gpuclk`): `f7 doctor` found it unreadable on 2 Dec **[F7]**; the other KGSL files were not reported one by one. Apps read the clock and its cap on this phone **[F7]**. A one-minute adb test settles what the shell can read (section 6). Two pitfalls: every reader shares one busy window, and a heat cap can hold the GPU while every cooling device reads 0.
 
 ## 2. The chip
@@ -50,7 +50,7 @@
 ### Identity
 
 - **Name and ID.** Qualcomm's kernel GPU driver (KGSL) names entry `gen8_0_1`, chip ID `0x44050001`, "Adreno830". Samsung's device tree gives chip ID `0x44050000` **[doc]** ([Silicon check] C01–C05). *Corrected 3 Dec 2026 ([Silicon check] finding 12; chain D11.46):* Samsung's shared SM8750 tree (Galaxy S25 and S25+, three releases, GPU files identical) gives both IDs. Chip revision 1 (version `0x10000`) gets `gen8_0_0`, "Adreno830", `0x44050000` (sun-gpu.dtsi). Revision 2 (`0x20000`) gets `gen8_0_1`, "Adreno830v2", `0x44050001` (sun-v2-gpu.dtsi lines 9–13), and its node 5 holds the 15 steps from 1,200 to 160 MHz **[doc]**.
-  - Which ID the Fold 7 itself reports is open. A plain Vulkan read of the device ID on the phone settles it. *Corrected 3 Dec 2026 (chain L11.26, D11.46, D11.47):* most likely `0x44050001`, revision 2 **[inferred]**: the phone's logged 1,200 and 160 MHz sit together only in revision 2's node 5 **[F7]**, and another owner's Fold 7 (an SM-F966U) is in FauxVkDB under GPU ID 5143-44050001 **[F7, another unit]**. Test 1's vkjson settles it (section 9).
+  - Which ID the Fold 7 itself reports is open. A plain Vulkan read of the device ID on the phone settles it. *Corrected 3 Dec 2026 (chain L11.26, D11.46, D11.47):* most likely `0x44050001`, revision 2 **[inferred]**: the phone's logged 1,200 and 160 MHz sit together only in revision 2's node 5 **[F7]**, and another owner's Fold 7 (an SM-F966U) is in FauxVkDB under GPU ID 5143-44050001 **[F7-other, another unit]**. Test 1's vkjson settles it (section 9).
   - "Adreno830v2" is not KGSL's name: KGSL master says "Adreno830", and its fallback format would give "Adreno6850v2" **[doc]** ([Silicon check], corrected statement 4). Phones do print such strings, though: a Galaxy S25 read `gpu_model` as "Adreno830v21200000000" **[report]**, and DroidDeck reports show "Adreno830v2" **[report]** ([Power check] 56–57; [Emulators check] 35). *Corrected 3 Dec 2026 ([Silicon check] finding 12: adreno.c lines 1024–1058, sun-v2-gpu.dtsi lines 9–13):* "Adreno830v2" is revision 2's `qcom,gpu-model` in Samsung's sun-v2-gpu.dtsi, and KGSL returns the device tree's model first (`adreno_get_gpu_model`) **[doc]**. Only Qualcomm's master entry and Samsung's revision-1 file say "Adreno830". So a phone that prints "Adreno830v2" runs a revision-2 set-up **[inferred]**.
 - **The part.** The Fold 7 carries the for-Galaxy Snapdragon 8 Elite. That it is the SM8750-AC comes from the press **[report]**. Samsung's 15-step table (node 5) serves both the `FC_AC` code and any chip that matched none of the earlier nodes, so it neither proves nor contradicts that **[doc]** ([Silicon check] C09).
 
@@ -104,7 +104,7 @@ MSAA 4x at the inner screen needs 15 tiles at 8 B/px **[inferred]**. The Dolphin
 
 - **Waves are 64 wide in current Mesa.** Mesa's own header says dual-wave dispatch "replaces THREAD128 (supports_double_threadsize) on newer devices", and upstream Turnip reports subgroup sizes 64 to 64 **[doc]** ([Silicon check], cross-note 1).
 - **V30 turns 128-wide waves on, on purpose.** Its source branch (whitebelyash/mesa-tu8) sets `supports_double_threadsize = True` for the A8xx, from a commit of 15 April 2026. That is the probe's "wave ops yes (lanes 64-128)" **[F7]**.
-- **That setting gives wrong results on an Adreno 830.** Banners-Turnip reports that with it on, all 660 subgroup and reconvergence compute tests it ran failed; with Mesa's value 629 passed, Qualcomm's driver passed all, and speed stayed within ±1.5 % in 10 scenes **[report]** ([Silicon check] statement 6; Banners-Turnip `a8xx_no_double_threadsize.py`).
+- **That setting gives wrong results on an Adreno 830.** Banners-Turnip reports, from an AYANEO Pocket FIT Elite (Snapdragon 8 Elite, Android 16), that with it on, all 660 subgroup and reconvergence compute tests of its sample failed (110 from each of six groups that had failed on its drivers and passed on Qualcomm's); with Mesa's value 629 passed, 20 failed (as on Mesa's own driver) and 11 were not supported, Qualcomm's driver passed all, and speed stayed within ±1.5 % in 10 scenes **[8E]** ([Silicon check] statement 6 and "Re-read 5 Dec 2026"; Banners-Turnip `a8xx_no_double_threadsize.py` and `docs/A8XX_DOUBLE_THREADSIZE.md`). *Device named 5 Dec 2026.*
 - **Nothing is lost by going back to 64.** VKD3D-Proton keeps shader model 6.6 when the minimum and maximum wave size are equal: "If minSize == maxSize, we are trivially guaranteed the desired wave size anyways" **[doc]** ([Silicon check] finding 2).
 - **Registers.** `reg_size_vec4` is 96 (the 840: 128). A shader using 16 vec4 registers per thread gets 12 waves per shader core, 24 registers 8 waves, 32 registers 6 **[inferred]** ([Silicon] Table 5). Fewer registers mean more waves to hide memory waits.
 - **Raw compute has no primary source.** The common 1,536-ALU figure would give 3.69 TFLOPS FP32 at 1.2 GHz, but the ALU count itself comes only from aggregator sites that could not be opened **[lead]** ([Silicon check] C29–C31, statement 12).
@@ -139,7 +139,7 @@ MSAA 4x at the inner screen needs 15 tiles at 8 B/px **[inferred]**. The Dolphin
 
 All from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):
 
-| Test | Fold 7 **[F7, review unit]** |
+| Test | Fold 7 **[F7-other, review unit]** |
 |---|---|
 | Wild Life Unlimited | 26,398 |
 | Wild Life Extreme | 6,126 (class average 6,722) |
@@ -197,7 +197,7 @@ What it has and lacks, from the same log **[F7]**:
 | Date | Device | Build | What broke |
 |---|---|---|---|
 | 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |
-| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |
+| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7-other, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |
 | 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |
 
 **How it changes.** Only with firmware. Samsung's "GameDriver" Play app covers only the S20 and Note 20 and was last updated 7 December 2020. Android's updatable-driver route needs the firmware to set `ro.gfx.driver.0` or `.1`. No phone driver release from Qualcomm was found **[doc]** ([Stock check] 71–72). Each driver build has its own pipeline-cache ID, so a new build empties Banana Native's cache **[8E]** **[inferred]** ([Stock check] finding 3). *Corrected 3 Dec 2026 ([Stock check] row stock-driver-73; chain D18.9, partly replaced by D3.21):* that is shown for six builds only: five of FauxVkDB's ten stock builds and Qualcomm's 891.14 each have their own ID **[8E]**; this phone's .39 ID was not seen. Banana Native v0.3.54 drops a cache file whose header names another pipeline-cache ID and starts empty **[doc]** (chain D3.21).
@@ -283,7 +283,7 @@ The 83x default also sets Proton 11.0-2 arm64ec-13, VKD3D 2.14.1 and DXVK 2.4.1-
 
 **Versions** ([Horizon check] 42 and findings 8–10; [Translation check] 51–52):
 - v1.4.1 (25 November) uses the 20261120 wrapper archives; v1.4.2-prerelease came on 2 December. *Corrected 3 Dec 2026 (GameNative v1.4.1 `14c5905`, `c1dc119` and `f674209`: `app/src/main/assets/graphics_driver_download.json` lines 100–129, read 3 Dec 2026):* in v1.4.1 only Wrapper-gamenative's archive (`wrapper-gamenative-20261120.tzst`) and `extra_libs-20261120.tzst` carry that date; **Wrapper**, the phone's driver, downloads the undated `wrapper.tzst`, as do Wrapper-v2, Wrapper-legacy and Wrapper-leegao. `c1dc119` and the prerelease name a `-20261127` archive for each of the five and keep `extra_libs-20261120.tzst` **[doc]**.
-- The F7 build's base `c1dc119` has #2520, GameNative's fix for custom drivers on Android 17, which this phone on Android 16 does not need (tested on an Odin 3 under Android 15; "unverified" on Android 17), and the 20261127 archives that came with it. It is the parent of #2548, so it lacks the experimental x86-64 mode, Proton 11.0-3, #2542 (Steam downloads to USB drives) and #2555.
+- The F7 build's base `c1dc119` has #2520, GameNative's fix for custom drivers on Android 17, which this phone on Android 16 does not need (tested on an Odin 3 under Android 15; "unverified" on Android 17), and the 20261127 archives that came with it (*corrected 5 Dec 2026, chain D16.51:* their `libandroid.so` dependency most likely stops custom drivers on Samsung phones). It is the parent of #2548, so it lacks the experimental x86-64 mode, Proton 11.0-3, #2542 (Steam downloads to USB drives) and #2555.
 - In v1.4.2-prerelease the experimental x86-64 switch turns ntsync off for the whole container **[inferred]** ([Horizon check], sweep row 3 Dec 02:51). Do not use it for GTA V: STATE keeps ntsync on. *Corrected 3 Dec 2026 (section 8.4; chain D17.24, D16.46, D13.50):* that holds for builds from before #2555, such as `645da3f`, where the tag pointed on 2 Dec, and GameNative's test APKs of 1–2 Dec; no release APK was built from them. The tag moved to `f674209` on 3 Dec, and both of the prerelease's APKs were built there (the standard one and the Quest headsets' `-legacy-xr` build): in it the switch keeps userspace ntsync on and turns esync and fsync off **[doc]**. Keep it off for GTA V all the same: it runs the game's programs as x86-64 Wine under FEX, at a cost nobody has measured (chain C17.4).
 - New containers get FEX 2611-gn-13 since 2 December; existing containers keep their FEX version.
 - If the Enhanced download (about 105 GB) goes to a USB drive, use internal storage with the F7 build, or a build with #2542.
@@ -614,7 +614,7 @@ adb pull /data/misc/perfetto-traces/gpu.perfetto-trace
 
 In order of value for effort ([Power] "What the kit could add"):
 1. `gpu_clock_stats`, `thermal_time` and `ifpc_count` at the start and end of every `f7 bench` run, with the share of work per step.
-2. Both caps in every sample: `max_pwrlevel`, `min_pwrlevel` and `thermal_pwrlevel` beside `max_gpuclk`.
+2. Both caps in every sample: `max_pwrlevel`, `min_pwrlevel` and `thermal_pwrlevel` beside `max_gpuclk`. *Done in part 4 Dec 2026:* `heat check`, `heat wait` and `bench` read `thermal_pwrlevel` and `max_pwrlevel` each sample (adb read both on the Fold 7 on 3 Dec, `gpuclk` refused; [chain-inbox](../../chain-inbox/2026-12-04-fold7-runs/data.md), RD4), and `f7 doctor` keeps both answers; `min_pwrlevel` is not read. Whether the level rises as the cap falls on this phone is staged as RO9.
 3. Busy from `gpubusy` once a second; treat "0 0" as "GPU asleep at the read", not idle.
 4. The GPU's own `temp` beside the battery temperature.
 5. A per-step memory-vote table in `heatlog.py`.
@@ -636,7 +636,7 @@ Android 16's loader adds 8 entries ahead of the driver's list; Android 17's adds
 
 **What it does not change:** no present-wait version 1, IMMEDIATE or FIFO_RELAXED still refused, pre-rotation unchanged (FALSE_PREROTATION logged and SUBOPTIMAL returned on every present while the transform differs), and nothing in GPU features, limits or formats. None of the owner's apps is shown to use the new extensions.
 
-**What the driver itself adds.** Against the 2025 builds, `VK_EXT_rasterization_order_attachment_access`, and newer compilers: E031.47.18.30 on this phone, .50 on One UI 8.5, .56 on One UI 9 **[8E]** ([Stock check] statements 14–17). *Corrected 3 Dec 2026 ([Stock] rows stock-driver-09 to -11, "measured-fold7, other units"; [Stock check] stock-driver-10 and -11):* .30 is this phone's own **[F7]** (log line 47). The One UI 8.5 and 9 builds were seen on other owners' Fold 7s **[F7, another unit]**: f61dec9117 on an SM-F966U (gen1recomp #1612), 0603ba43d2 on an SM-F966U (FauxVkDB report #2484, Android 17) and an SM-F966U1 (gen1recomp #3165). Of the compiler numbers, .56 is from FauxVkDB's page of that build and a developer's Fold 7 (orbis #23) **[F7, another unit]**, and .50 from FauxVkDB's page of f61dec9117 and an Adreno 830 phone whose model is not named (skia #4148) **[8E]**. Samsung's March and June 2026 builds are the same driver in every extension, feature, limit and format FauxVkDB compares.
+**What the driver itself adds.** Against the 2025 builds, `VK_EXT_rasterization_order_attachment_access`, and newer compilers: E031.47.18.30 on this phone **[F7]**, .50 on One UI 8.5 **[8E]**, .56 on One UI 9 **[F7-other, another unit]** ([Stock check] statements 14–17). *Corrected 3 Dec 2026 ([Stock] rows stock-driver-09 to -11, "measured-fold7-other, other units"; [Stock check] stock-driver-10 and -11):* .30 is this phone's own **[F7]** (log line 47). The One UI 8.5 and 9 builds were seen on other owners' Fold 7s **[F7-other, another unit]**: f61dec9117 on an SM-F966U (gen1recomp #1612), 0603ba43d2 on an SM-F966U (FauxVkDB report #2484, Android 17) and an SM-F966U1 (gen1recomp #3165). Of the compiler numbers, .56 is from FauxVkDB's page of that build and a developer's Fold 7 (orbis #23) **[F7-other, another unit]**, and .50 from FauxVkDB's page of f61dec9117 and an Adreno 830 phone whose model is not named (skia #4148) **[8E]**. Samsung's March and June 2026 builds are the same driver in every extension, feature, limit and format FauxVkDB compares.
 
 **Firmware and driver** ([Stock check] Q1; [Horizon check] finding 1):
 
@@ -851,7 +851,7 @@ adb logcat -d | grep -E "Found no drivers|libvulkan_wrapper.so|Falling back to S
 | Result | Means |
 |---|---|
 | no line | the 20261127 Adreno wrapper archive loads on this phone |
-| "Found no drivers", or "loader_icd_scan: Failed loading library … libvulkan_wrapper.so" | it fails here as on the Galaxy Tab S12+. Keep GTA V in the official app, which stays installed beside the F7 build; the F7 build would need the fork's fix (the unneeded `libandroid.so` dependency removed) **[inferred]** |
+| "Found no drivers", or "loader_icd_scan: Failed loading library … libvulkan_wrapper.so" | it fails here as on the Galaxy Tab S12+, as GameNative's #2562 expects on Samsung phones (chain D16.51). Keep GTA V in the official app, which stays installed beside the F7 build; rebuild the F7 build on master at or after `27468b6` (#2562), which drops the `libandroid.so` dependency |
 | "Driver not found: … - Falling back to System driver" | that run used the phone's own driver. Pick the driver again under **Graphics Driver Version** before trusting any result |
 
 Sources: [Horizon check], "What the Fold 7 can use" item 2; [Custom check] statement 4.
@@ -872,7 +872,14 @@ Sources: [Horizon check], "What the Fold 7 can use" item 2; [Custom check] state
 | still "lanes 64-128" | the variable does not reach V30 through GameNative; only a build of current Mesa (Banners-Turnip, R3) gives 64 **[inferred]** |
 | the probe closes at once | check the spelling, then remove the line |
 
-Whether V30's shader compiler follows the switch too was not checked; the probe shows only what Vulkan reports.
+Whether V30's shader compiler follows the switch too was not checked; the probe shows only what Vulkan reports. *Added 5 Dec 2026:* from version 2 the probe answers that itself. Its **wave check** ([the probe's README](../../kit/wine/tools/d3d12probe/README.md), "The wave check") runs a compute shader with `WaveActiveSum`, `WavePrefixSum`, `WaveActiveBallot` and `WaveReadLaneAt`, with the whole wave and in a branch two lanes in three take, checks every thread's results on the CPU and records the wave width each one actually ran at. It does this three times: once as the driver picks the width, as for a game, then at `WaveSize(64)` and at `WaveSize(128)`. It needs no step of its own: tests 7 and 8 and the driver probes of `kit/wine/ENHANCED.md` step 2, item 5, read it from the same runs (V30, V30 with the switch, System).
+
+| Wave check, driver's choice | Means |
+|---|---|
+| "all right, 64-lane waves" on V30 with the switch | the switch reaches the compiler too, and wave operations are right at 64 lanes |
+| "all right, 128-lane waves" on V30 | Banners' failures do not show in these four operations through VKD3D-Proton on this phone; it does not clear every wave operation a game uses **[inferred]** |
+| "N of 49152 threads WRONG" on V30, and "all right" with the switch or on System | the 128-wide setting gives wrong wave results on this phone too: keep the switch for Enhanced (S15.5), and that is a first [F7] reading of what Banners measured on an AYANEO Pocket FIT Elite |
+| wrong on every driver | look at the probe first (its first wrong value is in the report), not the drivers |
 
 **Test 9. Turnip outside GameNative: the property route and the device name** (10 minutes). Use an app that loads Turnip without setting `TU_DEBUG`: Dolphin, with a Turnip from current Mesa (R3 or faux123 v1.2.10) under **GPU Driver** and a game on Vulkan, or Banana Native after run A and the flicker A/B. Force-stop the app, then:
 
@@ -950,6 +957,8 @@ These are for the session that updates the repository; this report changed no ot
 Each row gives the line as read on 3 December, a short quote of what it says, and what it should say, with the fact-check that supports it.
 
 ### 10.1 The DirectX 12 probe and GTA V Enhanced
+
+*Corrected 5 Dec 2026 (chain-inbox GRD7, GRL5):* the probe creates a reserved buffer and texture and maps no tile; where a wording below says tiled resources "work", read "are created; binding them is untested".
 
 **`research/STATE.md`**
 
@@ -1128,8 +1137,9 @@ The probe's result file itself (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`)
 
 | Label | Meaning |
 |---|---|
-| **[F7]** | Measured on a Galaxy Z Fold 7 |
-| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device, which the text names |
+| **[F7]** | Measured on the owner's Galaxy Z Fold 7 (SM-F966U1) and nothing else |
+| **[F7-other]** | Measured on another Galaxy Z Fold 7 (a review unit, another owner's phone, a database or issue report), which the text names |
+| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the text names |
 | **[other]** | Measured on different hardware, which the text names |
 | **[doc]** | Read in a project's source, release notes, wiki or official platform documentation |
 | **[vendor]** | A vendor's statement about its own product |
@@ -1137,7 +1147,7 @@ The probe's result file itself (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`)
 | **[inferred]** | Reasoning from sourced facts, with the working shown |
 | **[lead]** | Unverified |
 
-This report adds **[F7, review unit]** and **[F7, another unit]** for Fold 7s that are not the owner's.
+This report adds **[F7-other, review unit]** and **[F7-other, another unit]** for Fold 7s that are not the owner's.
 
 ## 12. Files in this folder
 

@@ -68,7 +68,7 @@ projects:
     forge: github
     repo: utkarshdalal/GameNative
     tier: a
-    known: {release: v1.4.1, date: 2026-11-25, note: "The F7 patches apply to master c1dc119. PR #2520 (Android 17 crash fix) merged 27 Nov as 7a79381; PR #2552 (FEX 2611-gn-13 default) is on master, unreleased."}
+    known: {release: v1.4.2-prerelease, date: 2026-12-03, note: "The research holds v1.4.2-prerelease at f674209, after the tag moved on 3 Dec (chain D16.2, D16.46); the phone runs v1.4.1 (25 Nov). The F7 patches 0001-0006 apply to master c1dc119, 0001-0005 also to f674209. PR #2520 (Android 17 crash fix) merged 27 Nov as 7a79381; PR #2552 (FEX 2611-gn-13 default) is in the prerelease (chain D16.3). Known updated 5 Dec 2026."}
     learned:
       - "The GitHub Standard APK targets SDK 28, so the Samsung SDK declaration (kit patch 0002) matters only for the Play build (FPS 02, 04)."
       - "On a Fold 7 power control and the adaptive cap start switched off; Samsung phones get no pinning or per-cluster tuning (FPS 04)."
@@ -79,7 +79,7 @@ projects:
                Enhanced, vkd3d, D3D12, DirectX 12, thermal, headroom, adaptive, FPS limiter, frame cap, power control,
                Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO]
     why: >-
-      The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the
+      The kit's GameNative patches (0001-0006) apply to master c1dc119: rebase them and rebuild GameNative F7. Read the
       notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation
       Required (STATE open item 3, open item 4).
 
@@ -89,7 +89,7 @@ projects:
     repo: GameNative/proton-wine
     tier: a
     tags: true
-    known: {release: proton-11.0-2-20261120, date: 2026-11-20, note: "F7 Wine 7013/7014 is built on this tag. proton-11.0-3-20261130 (commit adeddb9) exists and is untried."}
+    known: {release: proton-11.0-3-20261201, date: 2026-12-01, note: "F7 Wine 7001-7014 is built on proton-11.0-2-20261120 (a23e5548d1). The 11.0-3 tags up to -20261201 are in the chain (D13.9, D13.10), untried on the phone. Known updated 5 Dec 2026."}
     learned:
       - "The Wine SSBS fix is already in (PR #89, re-enabled by #123 on 8 Nov 2026); no backport needed (report 11)."
     keywords: [arm64ec, services, QueryFullProcessImageName, drive letter, TSO, FEX, SHA-256, Rockstar, launcher,
@@ -104,7 +104,7 @@ projects:
     forge: github
     repo: FEX-Emu/FEX
     tier: b
-    known: {release: FEX-2611, note: "GameNative ships its own builds (2611-gn-7 in v1.4.1, 2611-gn-13 on master)."}
+    known: {release: FEX-2612, date: 2026-12-04, note: "FEX-2612 was tagged 4 Dec (chain D13.18). GameNative ships its own builds (2611-gn-7 in v1.4.1, 2611-gn-13 in v1.4.2-prerelease). Known updated 5 Dec 2026."}
     learned:
       - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
     keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model]

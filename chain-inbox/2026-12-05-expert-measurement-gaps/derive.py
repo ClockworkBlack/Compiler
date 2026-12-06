@@ -115,7 +115,7 @@ def main():
     out = []
     boots = {}
     for scene, R in data.items():
-        for col in ("fps", "gpu_ms_p50", "host_cpu_ms", "draws", "gpu_mhz_now"):
+        for col in ("fps", "gpu_ms_p50", "replay_cpu_ms", "draws", "gpu_mhz_now"):
             x = np.array([num(r, col) for r in R])
             x = x[~np.isnan(x)]
             b = pw_block(x)

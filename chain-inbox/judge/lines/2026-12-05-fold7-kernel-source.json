@@ -1,0 +1,936 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-05-fold7-kernel-source",
+ "lines": [
+  {
+   "id": "FKD1",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 22,
+   "data": "The package is `SM-F966U_NA_16_Opensource.zip` (Android 16; build target `q7q_usa_singlew`, chip name `sun`): 641,658,301 bytes, md5 `037291dc63e4de3ba76e1cd1a4441182`, which matches the md5 in archive.org's own item listing; its four files are dated 27 Aug 2025 (Kernel.tar.gz 618,099,534 bytes, Platform.tar.gz 38,571,210, two READMEs). The READMEs name no build number. It is the SM-F966U release, not SM-F966U1, and the file date is earlier than our firmware's (the month letter J of `AYJ3`, read as October 2025 [inferred])",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "641658301",
+     "unit": "bytes"
+    },
+    {
+     "value": "27",
+     "unit": ""
+    },
+    {
+     "value": "618099534",
+     "unit": "bytes"
+    },
+    {
+     "value": "38571210",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "archive.org item `samsung-opensource-13292` (uploader a third party, public 27 Aug 2025), file `SM-F966U_NA_16_Opensource.zip`; `README_Kernel.txt` lines 1–25; read 5 Dec 2026; a mirror, not matched against Samsung's own page (down for maintenance)",
+    "file": "README_Kernel.txt",
+    "heading": null,
+    "lines": "1–25"
+   },
+   "belongs": "link 10; adds to O10.9 (the Fold 7's own source: partly answered)",
+   "checked": "",
+   "digest": "088f500a7b81",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD2",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 23,
+   "data": "The kernel source is Linux 6.6.57 (`VERSION = 6`, `PATCHLEVEL = 6`, `SUBLEVEL = 57`), the version firmware pages give for One UI 8.0 (D10.9); the phone's kernel, read 3 Dec, is 6.6.57-android15-8 (RD4)",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "`Kernel.tar.gz` › `kernel_platform/msm-kernel/Makefile` lines 2–4; read at the mirror's copy",
+    "file": null,
+    "heading": null,
+    "lines": "2–4"
+   },
+   "belongs": "link 10; agrees with D10.9 (kernel 6.6.57-android15-8, from firmware pages)",
+   "checked": "",
+   "digest": "b96b94872f2c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD3",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 24,
+   "data": "The Fold 7's board files are `kernel_platform/msm-kernel/arch/arm64/boot/dts/samsung/foldable/q7q/q7q_usa_singlew_w00_r00.dts` to `_r08.dts` (nine files, 26,434 to 28,153 lines each), plus camera and audio trees under `vendor/qcom/opensource/*-devicetree/q7q/`",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "26434",
+     "unit": ""
+    },
+    {
+     "value": "28153",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`Kernel.tar.gz` file list; read at the mirror's copy",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 10; answers O10.9's board part (the S25 trees still lack it: D10.50)",
+   "checked": "",
+   "digest": "84373ae48409",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD4",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 25,
+   "data": "The `cpufreq_limit` node (`compatible = \"cpufreq_limit\"`, `limit,perf_first = 0`, `limit,prime_first = 6`) holds `limit,max_table` of 23 rows of three values in kHz: virtual frequency, prime-cluster cap, performance-cluster cap (the driver's own `vtable` output reads \"virt │ prime perf\"). The top row is 4,473.6 MHz prime and 3,532.8 MHz performance; the bottom row is 1,017.6 MHz prime and 748.8 MHz performance. The three tables (`max_table`, `min_table`, `ab_low_table`) are identical across r00–r08 (the node's handles differ)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "4473.6",
+     "unit": "MHz"
+    },
+    {
+     "value": "3532.8",
+     "unit": "MHz"
+    },
+    {
+     "value": "1017.6",
+     "unit": "MHz"
+    },
+    {
+     "value": "748.8",
+     "unit": "MHz"
+    }
+   ],
+   "source": {
+    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 875–886 and the same node in r00–r07; `drivers/cpufreq/cpufreq_limit.c` lines 45–49 and 728–744 (struct and `vtable_show`); full max table in [cpu-limiter-q7q.tsv](cpu-limiter-q7q.tsv)",
+    "file": "cpu-limiter-q7q.tsv",
+    "heading": null,
+    "lines": "875–886"
+   },
+   "belongs": "link 10 and 5; answers O10.9's CPU part; D10.51's S25 rows",
+   "checked": "",
+   "digest": "f146abb32e5f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD5",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 26,
+   "data": "Each of the seven cap pairs logged on the phone (performance / prime, MHz: 2,227 / 2,246; 1,996 / 1,958; 1,785 / 1,689; 1,555 / 1,689; 1,363 / 1,401; 1,152 / 1,401; 960 / 1,017) is a row of FKD4's table, rows 10 to 16. Row 3 holds 3,840 MHz prime, a step the phone logs",
+   "label": "[doc] (the rows); [F7] (the pairs, chain D10.51)",
+   "figures": [
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "2246",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    },
+    {
+     "value": "1555",
+     "unit": ""
+    },
+    {
+     "value": "1363",
+     "unit": ""
+    },
+    {
+     "value": "1401",
+     "unit": ""
+    },
+    {
+     "value": "1152",
+     "unit": ""
+    },
+    {
+     "value": "960",
+     "unit": ""
+    },
+    {
+     "value": "1017",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "3840",
+     "unit": "MHz"
+    }
+   ],
+   "source": {
+    "cell": "[cpu-limiter-q7q.tsv](cpu-limiter-q7q.tsv), rows 3 and 10–16",
+    "file": "cpu-limiter-q7q.tsv",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 (C5.13, L5.26); confirms the 5 Dec reading that limiter rows are the chip's own steps and that the phone's 3,840 MHz prime step is real (report 14, on the default branch)",
+   "checked": "",
+   "digest": "d78d471b06d6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD6",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 27,
+   "data": "`sun-v2-gpu.dtsi` names the part \"Adreno830v2\", chip ID `0x44050001`. `sun-v2-gpu-pwrlevels.dtsi` has six bins of 11, 13, 14, 14, 14 and 15 steps with tops of 900, 1,050, 1,100, 1,100, 1,150 and 1,200 MHz; only bin 5 (top 1,200 MHz, initial step 13) has 15 steps, 1,200, 1,100, 1,050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160 MHz. Bin 5 is chosen by SKU codes `FC_AC` or `FC_UNKNOWN`, the others by speed bin (0xbe, 0xdd, 0xe8, 0xf2) or other SKU codes",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "13",
+     "unit": ""
+    },
+    {
+     "value": "14",
+     "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": ""
+    },
+    {
+     "value": "1050",
+     "unit": ""
+    },
+    {
+     "value": "1100",
+     "unit": ""
+    },
+    {
+     "value": "1150",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "967",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": ""
+    },
+    {
+     "value": "734",
+     "unit": ""
+    },
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "607",
+     "unit": ""
+    },
+    {
+     "value": "525",
+     "unit": ""
+    },
+    {
+     "value": "443",
+     "unit": ""
+    },
+    {
+     "value": "389",
+     "unit": ""
+    },
+    {
+     "value": "342",
+     "unit": ""
+    },
+    {
+     "value": "222",
+     "unit": ""
+    },
+    {
+     "value": "160",
+     "unit": "MHz"
+    }
+   ],
+   "source": {
+    "cell": "`vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu.dtsi` lines 11–13; `sun-v2-gpu-pwrlevels.dtsi` lines 26–31 and 901–905 (bin 5)",
+    "file": null,
+    "heading": null,
+    "lines": "11–13"
+   },
+   "belongs": "link 11; answers O11.10's table question; D11.48",
+   "checked": "",
+   "digest": "856daa327d03",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD7",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 28,
+   "data": "The phone logs 15 steps from 1,200 to 160 MHz (the stored logs' GPU MHz lines, now and cap), the same list as bin 5; the other bins' lists differ in length and top",
+   "label": "[doc] (bin 5); [F7] (the logged steps)",
+   "figures": [
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "1200",
+     "unit": ""
+    },
+    {
+     "value": "160",
+     "unit": "MHz"
+    }
+   ],
+   "source": {
+    "cell": "FKD6; `research/12-fold7-heat-fix/logs/*.log`",
+    "file": "research/12-fold7-heat-fix/logs/*.log",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 11",
+   "checked": "",
+   "digest": "98b9fe9e1cb4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD8",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 29,
+   "data": "Six cooling maps in the Fold 7 board file target the GPU cooling device: `socd_gpu0` (battery at 10 % or less: zone `socd` reads 100 − charge %, trip 90; state 4), `vph_gpu0`, `vph_gpu1`, `vph_gpu2` (battery-current levels 0 to 2, states 1, 2, 3), `pm8550ve_d_gpu` (PMIC trip at 95 °C, states 5 to max) and `gpu_cdev` (zone `sys-therm-0`, trip `trip-config0` at 78 °C with 8 °C hysteresis, states 5 to max). State n is power level n, so in bin 5 states 1, 2, 3, 4 and 5 are 1,100, 1,050, 967, 900 and 832 MHz. The same `sys-therm-0` zone has a second trip at 80 °C that maps `cpu3_hot_cdev` to `cpu7_hot_cdev` at state 1 (their names say hot-plug), and a 90 °C trip named shutdown, of type hot, which the kernel only traces; its 78 °C trip also pauses cpu2–5 and cpu6–7 (`apc0_cdev`, `apc1_cdev`, state 1)",
+   "label": "[doc] (maps and trips); [inferred] (state to MHz in bin 5: the driver's `kgsl_cooling_set_cur_state` sets `thermal_pwrlevel = state`)",
+   "figures": [
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "90",
+     "unit": "°C"
+    },
+    {
+     "value": "95",
+     "unit": "°C"
+    },
+    {
+     "value": "78",
+     "unit": "°C"
+    },
+    {
+     "value": "8",
+     "unit": "°C"
+    },
+    {
+     "value": "1100",
+     "unit": ""
+    },
+    {
+     "value": "1050",
+     "unit": ""
+    },
+    {
+     "value": "967",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": "MHz"
+    },
+    {
+     "value": "80",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 3734–3780, 3821–3826, 3860–3882 (maps), 3528–3546 (trips), 2611–2614 and 2835–2858 (`socd` on `bcl-soc`); `drivers/thermal/qcom/bcl_soc.c` lines 89–107; `graphics-kernel/kgsl_pwrctrl.c` lines 1983–2008",
+    "file": "drivers/thermal/qcom/bcl_soc.c",
+    "heading": null,
+    "lines": "3734–3780, 3821–3826, 3860–3882"
+   },
+   "belongs": "link 11 (D11.48, D11.49); link 5 (L5.26)",
+   "checked": "",
+   "digest": "da355e85c1a1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD9",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 30,
+   "data": "The sensor behind `sys-therm-0` is `thermal-sensors = <0x02 0x44>`: the PMK8550 ADC's channel 0x44, labelled `pmk8550_xo_therm` (lines 3114–3124, 3177–3179); the board has six Samsung thermistors named `sec-wf`, `sec-lp`, `sec-ap`, `sec-pa`, `sec-cp` and `sec-cf`. None of them is the trip's sensor (they read channels 0x144–0x14b)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "3114",
+     "unit": ""
+    },
+    {
+     "value": "3124",
+     "unit": ""
+    },
+    {
+     "value": "3177",
+     "unit": ""
+    },
+    {
+     "value": "3179",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 3509–3513, 3114–3124, 3177–3179 and 478–560",
+    "file": null,
+    "heading": null,
+    "lines": "3509–3513, 3114–3124, 3177–3179"
+   },
+   "belongs": "link 10, link 5; opens FKO2",
+   "checked": "",
+   "digest": "5e3f35f510ee",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD10",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 31,
+   "data": "Samsung's limiter driver publishes, in `/sys/devices/system/cpu/cpufreq_limit/`, `cpufreq_table` (mode 0444), `cpufreq_max_limit` and `cpufreq_min_limit` (0644), `over_limit` (0644), `limit_stat` (0644), `vtable`, `info` (0444) and `ab_enabled` (0644). A write to `cpufreq_max_limit` runs `cflm_freq_decision(CFLM_USERSPACE, 0, freq)`, so the kernel has a user-space input that picks a table row; who writes it on the phone is not in the kernel source",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "`drivers/cpufreq/cpufreq_limit.c` lines 599–616, 753–805, 884–899 and 1095–1106 (a `cpufreq_limit` object on the CPU subsystem's root; line 753's \"/sys/power\" comment is stale)",
+    "file": "drivers/cpufreq/cpufreq_limit.c",
+    "heading": "/sys/power",
+    "lines": "599–616, 753–805, 884–899"
+   },
+   "belongs": "link 5 (L5.26: \"most likely set by a heat manager in user space\" now has the kernel side)",
+   "checked": "",
+   "digest": "474972426bd0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD11",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 32,
+   "data": "`KGSL`'s `thermal_pwrlevel` file shows the larger of the thermal cooling state and the PM QoS limit; writing it (mode read-write, root) sets a QoS request; `max_pwrlevel` is an independent cap, and the effective level is clamped to both",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "`graphics-kernel/kgsl_pwrctrl.c` lines 90–120, 339–390, 1983–2008 and 1204–1206",
+    "file": "graphics-kernel/kgsl_pwrctrl.c",
+    "heading": null,
+    "lines": "90–120, 339–390, 1983–2008"
+   },
+   "belongs": "link 11 (C11.5, O11.3)",
+   "checked": "",
+   "digest": "2e0f1ce01961",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD12",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 33,
+   "data": "`CONFIG_ZRAM_WRITEBACK=y` is set in `arch/arm64/configs/oem/sun_sec.config` (line 42)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "42",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "that file, line 42",
+    "file": null,
+    "heading": null,
+    "lines": "42"
+   },
+   "belongs": "link 10 (D10.16, D10.17: RAM Plus as compressed RAM or storage)",
+   "checked": "",
+   "digest": "65b1a18d5dce",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD13",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 34,
+   "data": "The source holds no ntsync driver: no file name with `ntsync` among the 207,186 entries of `Kernel.tar.gz`, no `ntsync` in `kernel_platform/msm-kernel/drivers/misc/Kconfig` or `kernel_platform/common/drivers/misc/Kconfig`, and no `NTSYNC` in `oem/sun_sec.config`",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "207186",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`Kernel.tar.gz` file list and those three files, searched whole",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 10 and 17 (userspace ntsync)",
+   "checked": "",
+   "digest": "e903cb93e8e0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD14",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 35,
+   "data": "Qualcomm's reference thermal HAL for this chip (soc IDs 618 \"Sun\" and 639 \"Sunp\") reports skin from `sys-therm-2` with light 48 °C, moderate 49, severe 50, critical 60, emergency 61 and shutdown 90, plus CPU, GPU (`gpuss-0` to `-7`) and NPU sensors at 95 °C severe (limit profile 0) or 105 °C (profile 1)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "639",
+     "unit": ""
+    },
+    {
+     "value": "48",
+     "unit": "°C"
+    },
+    {
+     "value": "49",
+     "unit": ""
+    },
+    {
+     "value": "50",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": ""
+    },
+    {
+     "value": "61",
+     "unit": ""
+    },
+    {
+     "value": "90",
+     "unit": ""
+    },
+    {
+     "value": "95",
+     "unit": "°C"
+    },
+    {
+     "value": "105",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "`vendor/qcom/opensource/thermal-hal/thermalConfig.cpp` lines 1392–1420, 1761–1786 and 2214–2215, 2270–2273",
+    "file": "vendor/qcom/opensource/thermal-hal/thermalConfig.cpp",
+    "heading": null,
+    "lines": "1392–1420, 1761–1786"
+   },
+   "belongs": "link 10 and 5",
+   "checked": "",
+   "digest": "e1d3ea651937",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD15",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 36,
+   "data": "The phone's HAL is not that one. Its three `dumpsys thermalservice` captures list sensors AP, BAT, CP, PA, SKIN, SUBBAT and USB (no CPU, GPU or NPU entries, no cooling devices) and skin thresholds 38, 40, 42, 45, 47, 60 and 90 °C. AP, CP and PA match three of the board's six Samsung thermistors (`sec-ap`, `sec-cp`, `sec-pa`). `Platform.tar.gz` holds no thermal code, and `thermal-engine` in the package is a header only (`thermal_client.h`, `Android.bp`, `NOTICE`), so Samsung's HAL and its heat manager are closed",
+   "label": "[F7] (the dumps); [doc] (the package's contents)",
+   "figures": [
+    {
+     "value": "38",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": ""
+    },
+    {
+     "value": "42",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": ""
+    },
+    {
+     "value": "60",
+     "unit": ""
+    },
+    {
+     "value": "90",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "`research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt` lines 11–35 (same in the two later dumps); `Platform.tar.gz` file list; `vendor/qcom/opensource/thermal-engine/`",
+    "file": "research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt",
+    "heading": null,
+    "lines": "11–35"
+   },
+   "belongs": "link 5 and 10; with RD1",
+   "checked": "",
+   "digest": "b2d06161c8fb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD16",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 37,
+   "data": "Every heat and QoS path that caps the GPU lands in one level (`max_pwrlevel` and the GMU's throttle do not): the cooling device sets `thermal_pwrlevel`; a write to `thermal_pwrlevel` or `max_gpuclk` (KGSL) or to `/sys/kernel/gpu/gpu_max_clock` sets a PM QoS request, and the QoS notifier turns any maximum-frequency request into `pmqos_max_pwrlevel`. Reading `thermal_pwrlevel` gives the larger of the two",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "`graphics-kernel/kgsl_pwrctrl.c` lines 339–353, 504–530, 1919–1962, 1983–2008 and 1254–1274",
+    "file": "graphics-kernel/kgsl_pwrctrl.c",
+    "heading": null,
+    "lines": "339–353, 504–530, 1919–1962, 1983–2008"
+   },
+   "belongs": "link 11 (D11.10)",
+   "checked": "",
+   "digest": "0c7f00e86a87",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD17",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 38,
+   "data": "`/sys/kernel/gpu/` holds `gpu_busy` (0444, \"N %\"), `gpu_clock` (0444), `gpu_freq_table` (0444), `gpu_tmu` (0444), `gpu_min_clock` and `gpu_max_clock` (0644) and `gpu_info` (0660). Whether the adb shell may read them is SELinux's call (as with `gpuclk`, which it may not: chain D10.30, L10.16)",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "`graphics-kernel/kgsl_pwrctrl.c` lines 1254–1274; `kgsl.c` lines 5136–5137 (`kernel_kobj, \"gpu\"`)",
+    "file": "graphics-kernel/kgsl_pwrctrl.c",
+    "heading": "gpu",
+    "lines": "1254–1274"
+   },
+   "belongs": "link 10 and 11; adds read-only targets to O10.1",
+   "checked": "",
+   "digest": "62fee0fad000",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD18",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 39,
+   "data": "Samsung's retail config sets `CONFIG_SAMSUNG_PRODUCT_SHIP=y`, which compiles out KGSL's \"Gpu Utilization\", \"Gpu Min Limit\" and \"Gpu Max Limit\" clock-rate trace events. The `gpu_frequency` trace event (Android's `power/gpu_frequency`) is not inside that guard and is written at every level change",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "`arch/arm64/configs/oem/sun_sec.config` line 103; `graphics-kernel/kgsl_pwrctrl.c` lines 26–28, 263–267 and 1290–1316; `kgsl_trace.h` lines 26–30",
+    "file": "graphics-kernel/kgsl_pwrctrl.c",
+    "heading": null,
+    "lines": "103"
+   },
+   "belongs": "link 10 (D10.32, D10.33, B10.4): Perfetto's GPU frequency should exist on this retail phone; its GPU limit and busy tracks will not",
+   "checked": "",
+   "digest": "58771ed688e9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD19",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 40,
+   "data": "Across all 976 five-second windows of the 3–4 Dec logs (warm-up, run A, run E), every CPU cap pair is a row of FKD4's table (17 rows used, 0 to 16; none outside it), and every GPU cap is a step of bin 5 (states 0 to 10 used)",
+   "label": "[F7] (the caps); [doc] (the tables)",
+   "figures": [
+    {
+     "value": "976",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`chain-inbox/2026-12-04-fold7-runs/timeline.tsv`, columns `cpu0_cap_mhz`, `cpu6_cap_mhz`, `gpu_mhz_cap`; [cpu-limiter-q7q.tsv](cpu-limiter-q7q.tsv)",
+    "file": "cpu-limiter-q7q.tsv",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5",
+   "checked": "",
+   "digest": "0bbb8171bc5f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD20",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 41,
+   "data": "The CPU row and the GPU cap move together. Run A (bare): CPU rows 0–2 come only with the GPU at 1,200 MHz; rows 11 and 12 (1,996 / 1,958 and 1,785 / 1,689) come with GPU states 5 to 8 (832 to 607 MHz) in 275 of their 286 windows, and those GPU states occur only at thermal status 3 (headroom 0.95–1.03). Run E (cooler): the GPU sat at state 4, 900 MHz, in 96 windows, 93 of them at status 0 (headroom 0.76–0.80; all 96: 0.76–0.90), 85 of them with CPU rows 8 or 9",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "12",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    },
+    {
+     "value": "832",
+     "unit": ""
+    },
+    {
+     "value": "607",
+     "unit": "MHz"
+    },
+    {
+     "value": "275",
+     "unit": ""
+    },
+    {
+     "value": "286",
+     "unit": ""
+    },
+    {
+     "value": "0.95",
+     "unit": ""
+    },
+    {
+     "value": "1.03",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": "MHz"
+    },
+    {
+     "value": "96",
+     "unit": ""
+    },
+    {
+     "value": "93",
+     "unit": ""
+    },
+    {
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "0.90",
+     "unit": ""
+    },
+    {
+     "value": "85",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "the same timeline, cross-tabulated on 5 Dec",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5; adds to the grading's \"caps follow demand\"",
+   "checked": "",
+   "digest": "d9d269d29287",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD21",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 42,
+   "data": "The GPU's own firmware has a thermal throttle that the kernel only configures. Revision 8.0.1 (`adreno_gpu_core_gen8_0_1`, the 830v2) carries the feature flag `ADRENO_GMU_THERMAL_MITIGATION` and `therm_profile_8_0_0`: `tj_limit = 900` (the field is deci-°C, so 90.0 °C at the junction), `tsens_en = 0xFF`, a sensor limit pair 1130 and 10, margins 30 and 20, three throttle levels of 50, 37 and 20 (the header says \"percent of original clock to throttle per level\") and a `throttle_hyst` of 250. The kernel sends this table to the GMU (the GPU's microcontroller) over HFI at start",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "90.0",
+     "unit": "°C"
+    },
+    {
+     "value": "1130",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "50",
+     "unit": ""
+    },
+    {
+     "value": "37",
+     "unit": ""
+    },
+    {
+     "value": "250",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`graphics-kernel/adreno-gpulist.h` lines 2902–2919 and 2963–2995; `adreno_gen8_hwsched_hfi.h` lines 54–82; `adreno_gen8_hwsched_hfi.c` lines 2218–2243",
+    "file": "graphics-kernel/adreno-gpulist.h",
+    "heading": null,
+    "lines": "2902–2919"
+   },
+   "belongs": "link 11 (D11.10, D11.49); link 5",
+   "checked": "",
+   "digest": "53b32b54030d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "FKD22",
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
+   "row": 43,
+   "data": "The same revision's `gmem_size` is 12 MiB (`12 * SZ_1M`), `uche_gmem_alignment` 64 MiB, `bus_width` 32, `num_ddr_channels` 4, with features AQE, LPAC, IFPC, ACD, CLX, BCL, L3 vote, hardware fence and preemption; the GMEM size is in the kernel's GPU list, not in the device tree",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "12",
+     "unit": "MiB"
+    },
+    {
+     "value": "64",
+     "unit": "MiB"
+    },
+    {
+     "value": "32",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "`graphics-kernel/adreno-gpulist.h` lines 2963–2980",
+    "file": "graphics-kernel/adreno-gpulist.h",
+    "heading": null,
+    "lines": "2963–2980"
+   },
+   "belongs": "link 11 (Gemini P1 K10 had the figure, from the wrong file)",
+   "checked": "",
+   "digest": "5807d4bb781a",
+   "status": "not graded",
+   "judged": null
+  }
+ ]
+}

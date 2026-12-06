@@ -1,0 +1,84 @@
+[
+ {
+  "staged": "MTD1",
+  "ours": "D22.19",
+  "theirs": "L15.21",
+  "kind": "D",
+  "link": 12,
+  "cells": {
+   "fact": "Two of main's Oct–Nov 2026 A8xx and KGSL fixes do carry a `Fixes:` trailer and were picked for release: `5b2db4b8e3e` (A8XX buffer descriptors, the 1 GiB fix) into 26.3.0 (D12.10), and the KGSL wait-any repair `baa85bd0782` (21 Nov, !46332, repairing `9dea49d1`) onto the 26.3 staging branch for 26.3.2 (D12.66). Refines D12.67: its 'only a VPC typo fix has a stable trailer' holds for the fixes in no 26.3 ref, not for these two.",
+   "label": "[doc]",
+   "source": "[expert/mesa/12](../expert/mesa/12-bleeding-edge-2026.md), section 4; [Custom check](../research/adreno-830/notes/verification/custom-drivers.verify.md), \"D12.66\"; Mesa `main`'s commit messages, checked against the pin on 4 Dec 2026 (the queue's slice `expert-mesa-link11-02`)"
+  },
+  "why": "Both trailers hold: `5b2db4b8e3e` 'has a `Fixes:` and was picked into 26.3.0' (expert/mesa/12:81, :203; 14:171), and `baa85bd0782`'s rests on the staged source check WJD13 (chain-inbox/STAGED.json:45398, 'checked 4 Dec against the pin'), now named in Source; but `baa85bd0782` is only picked onto staging/26.3, unreleased (custom-drivers.verify.md:220-221), so 'holds for the fixes not yet released' contradicted the line and now reads 'in no 26.3 ref' (verify.md:222, :225). D12.67's lead 'Qualified by D22.19: two released fixes carry trailers too' should then name the new line and drop 'released'.",
+  "nomark": true
+ },
+ {
+  "staged": "MTD2",
+  "ours": "D30.12",
+  "theirs": "D12.117",
+  "kind": "D",
+  "link": 12,
+  "cells": {
+   "fact": "Mesa's `a8xx_base` (`freedreno_devices.py`, d6cc2dc) also sets `max_texel_buffer_range_elements` to 2^29 - 1, the D3D12 value (2^27 before A8XX), raised by the same `652864e385f` 'tu/a8xx: Set real storage/texel buffer size limits' (10 Jun 2026), so V30 most likely still reports 2^27 texel elements [inferred]. Turnip's texel-buffer twin of the SSBO option, drirc `tu_enable_texel_buffer_emulation`, likewise exists only for generation 7 and earlier (report 08), and the SSBO option's reader asserts that generation (`assert(fd_dev_gen(&device->dev_id) <= 7)`, report 13). Refines D12.117: the texel-buffer limit and option, and the generation-7 assert.",
+   "label": "[doc]; [inferred] (V30)",
+   "source": "[expert/mesa/08](../expert/mesa/08-turnip-images-formats-blits.md), section 9; [expert/mesa/10](../expert/mesa/10-adreno-hardware-generations.md), section 4; [expert/mesa/13](../expert/mesa/13-recipes.md), section 4; [Custom note](../research/adreno-830/notes/custom-drivers.md), \"Q1\""
+  },
+  "why": "expert/mesa/10:69 (`max_texel_buffer_range_elements = (1 << 29) - 1` in `a8xx_base`), 08:189 ('`1 << 27` before A8XX'; the emulation 'exists only for generation 7 and earlier'), 13:79 (the `<= 7` assert), custom-drivers.md:55 and FOLDED.tsv:629 (`652864e385f` committed 10 Jun, after V30's base) support every part. D12.117 holds only the storage limit, although FOLDED.tsv:653 and :660 say it holds both.",
+  "nomark": false
+ },
+ {
+  "staged": "MTD3",
+  "ours": "D30.17",
+  "theirs": "D12.115",
+  "kind": "D",
+  "link": 12,
+  "cells": {
+   "fact": "Mesa Turnip's samplers use the hardware's fixed border-colour constants when the sampler's format is known or drirc sets `tu_enable_fast_border_color_for_undefined_formats`, which the defaults turn on for DXVK and vkd3d-proton because they 'never sample [D24S8] with border color'; `tu_use_tex_coord_round_nearest_even_mode` (on for both) gives D3D's coordinate rounding instead of Vulkan's truncation. Refines D12.115: why the two DXVK and vkd3d entries are set.",
+   "label": "[doc]",
+   "source": "[expert/mesa/08](../expert/mesa/08-turnip-images-formats-blits.md), section 10"
+  },
+  "why": "expert/mesa/08:197 and :202 (section 10) give both conditions, the quote 'never sample [D24S8] with border color' and the rounding option, as written.",
+  "nomark": false
+ },
+ {
+  "staged": "MTD4",
+  "ours": "D30.54",
+  "theirs": "D12.168",
+  "kind": "D",
+  "link": 12,
+  "cells": {
+   "fact": "Mesa's Adreno 830 entry at d6cc2dc (`freedreno_devices.py`) applies the templates `[a7xx_base, a7xx_gen3, a8xx_base, a8xx_gen1, a8xx_vpc_cache_lg]` in order, a later one overriding an earlier, and sets tiles of at most 16416 × 16384, 32 VSC pipes, 4096 fibers per SP and `reg_size_vec4` 96; a KGSL chip id with no exact entry, such as a revision-1 A830's 0x44050000 (D11.46), would still match the fuse-wildcard entry 0xffff44050000 and so get the same entry [inferred]. Refines D12.168: the entry's template list and other sizes, and how a revision-1 chip would match.",
+   "label": "[doc]; [inferred] (revision 1)",
+   "source": "[expert/mesa/10](../expert/mesa/10-adreno-hardware-generations.md), sections 3, 4 and 6"
+  },
+  "why": "expert/mesa/10:60 (the template list, applied in order, later overriding earlier), :125 (the sizes), :52 (a KGSL id with no exact entry 'can still match a fuse-wildcard entry such as `0xffff44050000`') and D11.46 (revision 1 is 0x44050000) support every part.",
+  "nomark": false
+ },
+ {
+  "staged": "MTL1",
+  "ours": "L30.5",
+  "theirs": "L15.5",
+  "kind": "L",
+  "link": 15,
+  "cells": {
+   "from": "D8.27, D15.2, D15.14, D12.250, L15.4, L15.5",
+   "therefore": "The DirectX 12 probe created tiled resources on the set-up recorded as Turnip Gen8 V30 (D8.27); VKD3D-Proton offers them only with sparse binding and residency (D15.2), which Turnip on KGSL offers only when `kgsl_is_virtual_bo_supported()` passes (D15.14, D12.250). So the Fold 7's own kernel most likely has virtual buffers, as far as the recorded set-up is right (L15.4); expert/mesa/08 keeps this a lead, as the probe's result names no driver [inferred]. Refines L15.5: the phone's own kernel most likely has the virtual buffers its tiled resources need."
+  },
+  "why": "D8.27 (tiled resources created), D15.2 (they need sparse binding and residency), D15.14 and D12.250 (on KGSL both come from `kgsl_is_virtual_bo_supported()`) and expert/mesa/08:190 (a [lead], as the probe names no driver) support the hedged inference. L15.3's 'Refined by ... L30.5' should then name the new line.",
+  "nomark": false
+ },
+ {
+  "staged": "MTL2",
+  "ours": "L30.11",
+  "theirs": "L12.32",
+  "kind": "L",
+  "link": 12,
+  "cells": {
+   "from": "D14.50, D14.57, D12.136, C14.4, L12.32",
+   "therefore": "In C14.4's version ladder the step from 2.4.1-gplasync to gplasync 2.7.1-1 is the first to require `maintenance5`, and 3.1.1 the first to require `maintenance6` and load-store-op-none (both required from 3.0: D14.50, D14.57); so a DXVK log line 'Skipping: Device does not support required feature … (extension: …)' at either step points at the Turnip build (D12.136), not at the DXVK version [inferred]. Refines L12.32: which ladder step first meets each hidden extension."
+  },
+  "why": "D14.50 (`maintenance5` required from 2.7, `maintenance6` from 3.0), D14.57 (load-store-op-none from 3.0), C14.4's ladder (2.4.1-gplasync, gplasync 2.7.1-1, 3.1.1, 3.2) and expert/dxvk/09:61-64, :249 (the 'Skipping:' line with '(extension: ...)') support each step; L12.32 names no step of the ladder (the fold's 'already in L12.32', FOLDED.tsv:508, misses this).",
+  "nomark": false
+ }
+]

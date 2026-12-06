@@ -182,7 +182,7 @@ Printing takes `nir_print_lock` and prints nested pass names with "(finished)", 
 - The condition string is C over `shader`, `options` and `info`, evaluated once per pass; `when('...')` is C that also sees the search variables (`a`, its def as a_def, `b` as a typed value) and runs per component. At most one of each per rule.
 - The replacement inherits the OR of the `fp_math_ctrl` bits of every instruction it matched (`state->fp_math_ctrl` in `nir_search.c`, `a879b9a5d59`), filtered by `nir_op_valid_fp_math_ctrl()`.
 
-**Order matters.** For one instruction the generated table lists its candidate rules, and the first whose condition holds and which matches wins (`nir_algebraic_instr()`). The generated unit tests check each rule alone and cannot see order, so a rule that is only correct because an earlier one catches a case first is untested (`d6767255ce2`, Nov 2026, rewrote some `bfe` rules for that reason) [log].
+**Order matters.** For one instruction the generated table lists its candidate rules, and the first whose condition holds and which matches wins (`nir_algebraic_instr()`). The generated unit tests check each rule alone and cannot see order, so a rule that is only correct because an earlier one catches a case first is untested (`d6767255ce2`, written Nov, landed 1 Dec 2026, rewrote some `bfe` rules for that reason) [log].
 
 **Rule tests.** With tests enabled, the generator also writes nir_opt_algebraic_pattern_test.cpp (split into 8 libraries in `meson.build`), which builds each rule's search and replacement and compares them with constant folding over chosen inputs. A rule the harness cannot model must say `TestStatus.UNSUPPORTED`, or the build fails ("Transform unsupported for unit testing but not marked"); `TestStatus.XFAIL` records a known failure.
 
@@ -286,7 +286,7 @@ Tests are gtest, built into one `nir_tests` executable (suite `compiler`, `nir`;
 ## Pitfalls
 
 - **P1.** A lowering that builds float math with the builder's default flags drops the instruction's NaN/Inf/signed-zero guarantees. Copy `alu->fp_math_ctrl` into `b->fp_math_ctrl` first (`15eadc12533`, `nir_lower_frexp.c`; `3a815a59693` for `atan2`) [log].
-- **P2.** A pass that adds instructions but preserves `nir_metadata_divergence` makes the next `nir_divergence_analysis()` a no-op. `36c632c5303` (Sep 2026) fixed this in `nir_opt_load_skip_helpers.c`; `0be2d71ad16` made `nir_opt_uniform_subgroup` copy the replaced value's divergence onto its replacement instead [log].
+- **P2.** A pass that adds instructions but preserves `nir_metadata_divergence` makes the next `nir_divergence_analysis()` a no-op. `36c632c5303` (written Sep, landed 17 Nov 2026) fixed this in `nir_opt_load_skip_helpers.c`; `0be2d71ad16` made `nir_opt_uniform_subgroup` copy the replaced value's divergence onto its replacement instead [log].
 - **P3.** Progress forgotten for a change that is not "the main one": `97afff90a1d` (`nir_to_lcssa.c`, Jul 2026) did not report progress for derefs it rewrote without a phi. `NIR_DEBUG=progress_validation` finds these [log].
 - **P4.** Reassociation ignored exactness inside the chain: `0c49738211f` (`nir_opt_reassociate.c`, Apr 2026) [log]. Any pass that rebuilds a chain of float ops must OR the flags of every instruction it consumes.
 - **P5.** Instruction equality for CSE compared only part of a multi-slot intrinsic index (`0281eb2e983`, `nir_instr_set.c`, May 2026), so two different loads could be merged [log]. When you add an index, check `nir_instr_set.c` and `nir_clone.c` and `nir_serialize.c`.

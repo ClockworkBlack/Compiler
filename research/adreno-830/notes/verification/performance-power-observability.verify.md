@@ -127,7 +127,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
   - The two tests the note left out: 4K Aztec High is 15.3 % behind (42 against 49.6 fps), and Steel Nomad Light Unlimited 16.5 % behind (1,959 against 2,345).
   - The gap is largest in three Aztec runs (High on-screen −36.4 %, High offscreen at 1440p −30.8 %, Normal offscreen at 1080p −23.1 %), not in the heaviest test, so it does not simply grow with test weight. On-screen runs use each phone's own screen resolution and stop at its 120 fps limit, so they are not like for like [inferred].
   - Notebookcheck puts the lower scores down to "the weaker cooling".
-  - Grade: inferred from measured-fold7 [F7 review unit, not the owner's phone].
+  - Grade: inferred from measured-fold7-other [F7-other: review unit, not the owner's phone].
 - **04:** Galaxy S25 Ultra 20-minute stability (Notebookcheck): Wild Life 54.9 %; Wild Life Extreme 52.3 % (26.9 fps average, 21.9–41.9); Solar Bay 49.7 % (19.8–39.8); Steel Nomad Light 50.6 % (10–19.8 fps). Grade measured-same-soc [8E].
 - **10:** Honkai Impact 3 at "very high" for 30 minutes held about 60 fps at 6.2 W on a Snapdragon 8 Elite in Geekerwan's launch tests (Notebookcheck, 23 Oct 2024).
   - Notebookcheck names no phone. Beebom says Geekerwan's launch tests ran on Qualcomm's reference device (QRD), so this is most likely the same standard 8 Elite (1.1 GHz) reference phone [inferred].
@@ -168,7 +168,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
   - AGI 3.3.2 (16 Dec 2024) "Added an option to bypass validation for unsupported devices". The latest release is 3.3.3 (20 Jan 2025).
   - GPU counters on Samsung Qualcomm phones still need the root-only `perfcounter` switch: "can't create /sys/class/kgsl/kgsl-3d0/perfcounter: Permission denied" on a Galaxy S20 FE, 12 Jul 2025.
   - Grade read-in-source-or-docs [doc], plus community-report [report].
-- **W1:** Notebookcheck's Fold 7 scored 5,575 in Wild Life Extreme Unlimited, where the five-phone "for Galaxy" average of 6,651 is 19 % higher. In Wild Life Extreme it scored 6,126, against an average of 6,722 (+10 %). Grade measured-fold7 [F7 review unit].
+- **W1:** Notebookcheck's Fold 7 scored 5,575 in Wild Life Extreme Unlimited, where the five-phone "for Galaxy" average of 6,651 is 19 % higher. In Wild Life Extreme it scored 6,126, against an average of 6,722 (+10 %). Grade measured-fold7-other [F7-other: review unit].
 - **Gap, Manhattan 3.1:** replace "not found" with: Galaxy S25 268 fps, Xiaomi 15 308 fps (GFXBench Manhattan ES 3.1 offscreen, Notebookcheck S25 review). Grade measured-same-soc [8E].
 - **Additions to confirmed claims:**
   - 22: the scaled busy time is capped at the sample's elapsed time.
@@ -198,7 +198,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
     - Magic V3: 4K 35 and 31 fps.
     - Magic7 Pro: Steel Nomad Light stability 68.4 %.
 
-    Grades measured-fold7 [F7 review unit] and measured-same-soc [8E].
+    Grades measured-fold7-other [F7-other: review unit] and measured-same-soc [8E].
 11. **The phones under comparison have different whole-phone power ceilings [inferred].** All figures are Notebookcheck's:
     - Xiaomi 15: load maximum 9.3 W; GFXBench 9.11–9.3 W.
     - Magic7 Pro: load maximum 11.68 W; GFXBench 11.1–11.7 W.
@@ -215,7 +215,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
     - Check the floor's state before reading "now == cap" as a heat hold [inferred].
 14. **Added 3 Dec 2026 (desk read O10.9; chain D11.48, D11.49 and D11.50): the busy burst, the GPU cooling maps and the floor in Samsung's own trees.** Read in the three mirrors of the silicon check's finding 12 (`f43746f`, `f51ca7b`, `aa4ef59`), under `vendor/qcom/opensource/graphics-kernel/` unless named otherwise.
     - Busy burst: kgsl_pwrscale.c (`b4d3fd1c` in all three) reads `qcom,disable-busy-time-burst` (lines 677–679); governor_msm_adreno_tz.c (`4f52ae0e` in all three) asks for the top step when that is unset and busy time exceeds `CEILING` (50,000 µs; lines 46 and 407–408). No GPU device-tree file sets it, and neither do the board trees `kernel_platform/msm-kernel/arch/arm64/boot/dts/samsung/pa/pa1q/pa1q_eur_openx_w00_r11.dts` (at `f43746f` and `f51ca7b`) and `pa/pa2q/pa2q_kor_singlex_w00_r10.dts` (at `aa4ef59`).
-    - GPU cooling maps, the same six in those board trees (the `msm_gpu` fixups: pa2q line 16838; pa1q lines 15616 and 15794). In pa2q: `socd_gpu0` state 4 at the SoC overcurrent trip (level 90; trip lines 2725–2729, map 3613–3615); `vph_gpu0`, `vph_gpu1` and `vph_gpu2` states 1, 2 and 3 at the PMIC's battery current-limit levels 0–2 (trips 1222–1260, maps 3629–3658); `pm8550ve_d_gpu` from state 5 up at that PMIC's 95 °C (1551–1555, 3700–3702); `gpu_cdev` from state 5 up at sys-therm-0's 78 °C with 8 °C hysteresis (3407–3411, 3758–3760). No other map points at the GPU.
+    - GPU cooling maps, the same six in those board trees (the `msm_gpu` fixups: pa2q line 16838; pa1q lines 15616 and 15794). In pa2q: `socd_gpu0` state 4 at the battery-charge trip (*corrected 5 Dec 2026:* not SoC overcurrent; the `socd` zone reads 100 − the battery's charge % in `bcl_soc.c`, so level 90 is 10 % left; trip lines 2725–2729, map 3613–3615); `vph_gpu0`, `vph_gpu1` and `vph_gpu2` states 1, 2 and 3 at the PMIC's battery current-limit levels 0–2 (trips 1222–1260, maps 3629–3658); `pm8550ve_d_gpu` from state 5 up at that PMIC's 95 °C (1551–1555, 3700–3702); `gpu_cdev` from state 5 up at sys-therm-0's 78 °C with 8 °C hysteresis (3407–3411, 3758–3760). No other map points at the GPU.
     - The floor: kgsl_pwrctrl.h line 28 `KGSL_CONSTRAINT_PWR_MAXLEVELS 2`. kgsl_pwrctrl.c (`cde2148e` in March, `14cab292` in September, these functions the same): `_adjust_pwrlevel` (lines 93–122: `KGSL_CONSTRAINT_PWR_MAX` returns `max_pwrlevel`, the slowest of the user cap, `thermal_pwrlevel` and `pmqos_max_pwrlevel`), `kgsl_pwrctrl_adjust_pwrlevel` (152–207: the constraint stays until its timestamp retires), `kgsl_pwrctrl_set_constraint` (302–337: expiry after `interval_timeout`) and `max_gpuclk_show` (532–542: the clock of the slower of `thermal_pwrlevel` and `pmqos_max_pwrlevel`, not the user cap). `gen8_hwsched_submit_drawobj` (adreno_gen8_hwsched_hfi.c 3365, `179e9a63` in all three) calls `adreno_drawobj_set_constraint` (3447), which arms the context's constraint at every flagged submission (adreno_ringbuffer.c 172–186). adreno.c line 911 sets `interval_timeout` to `CONFIG_QCOM_KGSL_IDLE_TIMEOUT`: Kconfig lines 45–47 default 80, and `config/sun_consolidate_gpuconf` line 5 sets 80 (the same blob in all three); no device tree sets an idle timeout. So report 12's L2-5 note "Samsung's kernel and idle timer remain unread" no longer holds.
 
 ## Sources

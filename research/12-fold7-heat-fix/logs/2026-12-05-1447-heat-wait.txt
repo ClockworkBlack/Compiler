@@ -1,0 +1,9 @@
+Logs: ~/.f7kit/logs/20261205-144748-heat-00a484
+cool after 0 min
+COOL, but fix this first:
+  [FIX]  Only 7171 MiB of memory is available: restart the phone or close other apps (aim for 8000 or more).
+  [NOTE] The GPU clock cap is not readable over adb on this firmware; the runner's own pace line shows it.
+  [OK]   Thermal status 0 (none).
+  [OK]   Skin 31.1 C, headroom 0.54 from Android's forecast.
+  [OK]   Battery 28.0 C.
+  [OK]   No CPU cluster is capped.

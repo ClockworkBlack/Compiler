@@ -18,7 +18,7 @@
 
 ### 3.2 Firmware status (December 2026)
 
-- **One UI 9.0 / Android 17 is stable on the Fold 7.** Korea got build F966NKSUCCZIH (534.56 MB, late September 2026). US carrier models got **F966USQUCCZIH** from about October 5, 2026, and global F966BXXUCCZIH followed. One UI 9.5 beta 1 began November 18, 2026 (per Wikipedia's One UI table); its availability for the Fold 7 is unverified.
+- **One UI 9.0 / Android 17 is stable on the Fold 7.** Korea got build F966NKSUCCZIH (534.56 MB for beta testers, late September 2026). US carrier models got **F966USQUCCZIH** from about October 5, 2026, and global F966BXXUCCZIH followed. One UI 9.5 beta 1 began November 18, 2026 (per Wikipedia's One UI table); its availability for the Fold 7 is unverified.
 - The research could not confirm the exact current **U1 (XAA)** build string. *Corrected 3 Dec 2026 ([report 13, firmware and Android](../13-fold7-firmware-and-android/01-firmware.md), sections 1.7 and 1.9):* Samsung's page gives it: US carrier models got One UI 9 from 2 Oct and the SM-F966U1 on 6 Oct 2026, as F966U1UEUCCZIH; the newest on 2 Dec is F966U1UESECZK2 (17 Nov). The owner's phone is on F966U1UES5AYJ3 (One UI 8.0, Android 16; `f7 doctor`, 2 Dec). Check Settings › About phone › Software information. Banana Native only needs Android 13+, and testers run it on Android 17 Samsung phones.
 - *Repository note:* the owner's phone has not installed this update and runs Android 16 (SDK 36); see the status box and STATE.md.
 

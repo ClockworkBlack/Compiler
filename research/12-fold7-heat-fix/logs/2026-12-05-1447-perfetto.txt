@@ -1,0 +1,2 @@
+5      1870     1072            /system/bin/gpuservice                     Perfetto v49.0 (N/A)
+android.gpu.memory                       /system/bin/gpuservice (5)   

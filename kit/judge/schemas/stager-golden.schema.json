@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/stager-golden.schema.json",
+ "title": "The stager's golden sections (kit/judge/golden/stager.json)",
+ "description": "The sections whose right staged lines are known; the stager must find their label and figure.",
+ "type": "object",
+ "properties": {
+  "note": {
+   "type": "string"
+  },
+  "sections": {
+   "type": "array",
+   "minItems": 10,
+   "items": {
+    "type": "object",
+    "properties": {
+     "ref": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "heading": {
+      "type": "string"
+     },
+     "line": {
+      "type": "integer"
+     },
+     "hide": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "expected": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "pattern": "^(\\[(F7|8E|other|doc|vendor|report|inferred|lead)\\b.*|-|—|–)$"
+        },
+        "figures": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "words": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "label",
+        "figures",
+        "words"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "made_from": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ref",
+     "file",
+     "heading",
+     "line",
+     "expected"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "note",
+  "sections"
+ ],
+ "additionalProperties": false
+}

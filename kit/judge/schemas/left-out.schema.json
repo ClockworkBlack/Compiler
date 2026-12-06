@@ -1,0 +1,108 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/left-out.schema.json",
+ "title": "What the stager left out (chain-inbox/judge/log/left-out/left-out.jsonl, one record a line)",
+ "description": "One record per section per answer of the stager: the facts it did not stage, with its reason; for a failed answer, the problem and the reply with personal details taken out.",
+ "type": "object",
+ "properties": {
+  "run": {
+   "type": "string"
+  },
+  "at": {
+   "type": "string"
+  },
+  "call": {
+   "type": "integer"
+  },
+  "kind": {
+   "type": "string"
+  },
+  "where": {
+   "type": "string"
+  },
+  "ref": {
+   "type": "string"
+  },
+  "file": {
+   "type": "string"
+  },
+  "heading": {
+   "type": "string"
+  },
+  "key": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "answered",
+    "no valid answer"
+   ]
+  },
+  "model": {
+   "type": "string"
+  },
+  "prompt_version": {
+   "type": "string"
+  },
+  "staged": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "reported": {
+   "type": "boolean"
+  },
+  "left_out": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "fact": {
+      "type": "string",
+      "minLength": 1
+     },
+     "why": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "fact",
+     "why"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "cut": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "problem": {
+   "type": "string"
+  },
+  "reply": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "run",
+  "at",
+  "call",
+  "kind",
+  "where",
+  "ref",
+  "file",
+  "heading",
+  "key",
+  "status",
+  "model",
+  "prompt_version",
+  "staged",
+  "reported",
+  "left_out",
+  "cut",
+  "problem",
+  "reply"
+ ],
+ "additionalProperties": false
+}

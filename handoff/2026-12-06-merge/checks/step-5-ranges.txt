@@ -1,0 +1,8 @@
+Step 5 (prep), the range fix in link 10, 2026-12-06T20:15Z
+chain check: 20 links; 2389 data, 708 logic, 217 conclusion, 149 setting, 121 build, 271 open item, 168 map. The chain holds.
+chain verify: 23 checks against the evidence: 20 pass, 0 fail, 3 skipped.
+tests (cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest):
+----------------------------------------------------------------------
+Ran 376 tests in 96.778s
+
+OK

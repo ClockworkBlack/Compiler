@@ -1,0 +1,683 @@
+[
+ {
+  "id": "D42.1",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's split into host-side and emulated code. It sits with D26.47 and L26.6, which also move (AGENTS.md bars agents from changes to emulated behaviour)."
+ },
+ {
+  "id": "D42.2",
+  "link": 19,
+  "verdict": "new",
+  "why": "D19.35 holds the libadrenotools commit Dolphin pins (8fae8ce); ours adds the submodule count and that the expert's pinned clone has none checked out (compare L12.1's 'Dolphin's copy unread'). No conflict."
+ },
+ {
+  "id": "D42.3",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's audio path. D26.41 (also moving) holds OpenSL ES as Android's default sound back end; ours gives the build-side reason (AAudio forced off in cubeb): place them together."
+ },
+ {
+  "id": "D42.4",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.26 (also moving) holds the CRC32 texture hash this flag serves."
+ },
+ {
+  "id": "D42.5",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's SDK levels (D16.30 is GameNative's). D25.53 (also moving, batch D) states the same compileSdk and targetSdk 37, ndkVersion 30.0.15729638 and minSdk 24, with the commit that set them: keep the values in one line. Ours adds jniLibs.useLegacyPackaging and that the app still installs on SDK 36."
+ },
+ {
+  "id": "D42.6",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.37",
+  "adds": "Dolphin's debug build type has its own application id, org.dolphinemu.dolphinemu.debug (label 'Dolphin Debug'), so it installs beside the release app, with its own external files folder and so its own user folder and settings unless both use the legacy shared folder [inferred]; the kit's push reaches the release app only.",
+  "why": "D19.37 states the push's target, Android/data/org.dolphinemu.dolphinemu/files, which ours restates; nothing contradicts it. D42.99 (this batch) repeats the debug application id; L25.5 (also moving) reasons from application ids too."
+ },
+ {
+  "id": "D42.7",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's AI rules (Mesa's are D12.182 in link 12, FEX's D13.154 in 13, DXVK's D14.34 in 14, so Dolphin's go to 19). D26.47 and D26.48 (also moving) hold AGENTS.md's merge (36982a2b, 10 Nov 2026) and Contributing.md's LLM rule from 2606. Consistent with ours: in the pinned clone 46db2fde 'Add AGENTS.md.' was authored 9 Nov and committed 10 Nov 2026, and 36982a2b is its merge (PR #15002) on 10 Nov. Keep the three together."
+ },
+ {
+  "id": "D42.8",
+  "link": 19,
+  "verdict": "new",
+  "why": "About the expert's pinned clone only, so no conflict: standing D19.53, D19.55, D19.56 and D19.62 to D19.66 were read at tag 2609b (3a5b374) in other checkouts, and the emulator check's clone holds tags 2609, 2609a and 2609b (research/adreno-830/notes/verification/emulator-ecosystem.verify.md line 156), the fetch ours asks for."
+ },
+ {
+  "id": "D42.9",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.7",
+  "adds": "2609a's tag date, 8 Oct 2026, and a second source for 2609b's date: GitHub's tags page, read on 3 Dec 2026.",
+  "why": "D19.7 holds 2609b's tag date (the evening of 7 Nov in the tagger's time, 01:16 UTC on 8 Nov) and D19.2 its title 'Second hotfix for 2609'; ours agrees with both."
+ },
+ {
+  "id": "D42.10",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.11",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.50 and D42.85 (this batch) read the same script: place the three together."
+ },
+ {
+  "id": "D42.12",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.13",
+  "link": 19,
+  "verdict": "new",
+  "why": "D19.66 holds only that Android runs dual core with a separate 'Video thread'. D26.5 (also moving) lists the run-time names 'CPU thread' and 'CPU-GPU thread'; ours adds the start name 'Emuthread - Starting' and the commit 6416b0a6."
+ },
+ {
+  "id": "D42.14",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds it. D26.6 (also moving) states the same boot-time copy in System::Initialize() (dual core, MMU): merge the two into one line; ours adds MAIN_PAUSE_ON_PANIC and the PerformanceMetrics commit f9c3f06f."
+ },
+ {
+  "id": "D42.15",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.17",
+  "adds": "The call behind the mechanism, read at master (the expert pin 44f6a703cbf2): Core::Init() calls VideoBackendBase::PopulateBackendInfo() 'in case a GameINI overrides the video backend setting' before it starts the emulation thread (Core.cpp).",
+  "why": "D19.17 states the mechanism (the backend re-activated after the game's settings load) from the Adreno 830 report; ours names the call. Consistent: Core.cpp lines 240-241 at the pin read 'Manually reactivate the video backend in case a GameINI overrides the video backend setting.'"
+ },
+ {
+  "id": "D42.16",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.8 (also moving) holds the interpreter-first boot; ours gives the whole boot order."
+ },
+ {
+  "id": "D42.17",
+  "link": 19,
+  "verdict": "new",
+  "why": "D23.33 (also moving) holds which layers BootManager::RestoreConfig() removes; ours, that it runs only after the hardware has shut down."
+ },
+ {
+  "id": "D42.18",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.19",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line names 0436c9f6; O42.2 (this batch) asks whether 2609b holds it."
+ },
+ {
+  "id": "D42.20",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.21",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.14 (also moving) lists a determinism change among the triggers of a full JIT clear; ours adds the log lines and when determinism is on."
+ },
+ {
+  "id": "D42.22",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.23",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.24",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.25",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's save-state versions. D22.18 (also moving, batch A) carries the same staged line QRD8 ('Save states: version 177 in 2603, 192 in 2609'), and M26.4 restates it: the two need one statement. Ours is the fuller (175 at 2512, 191 at 2606, how it was read, the hotfix inference)."
+ },
+ {
+  "id": "D42.26",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.27",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.28",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.29",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.47, D42.91 and D42.101 (this batch) state the same fact: one line can hold it."
+ },
+ {
+  "id": "D42.30",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.31",
+  "link": 19,
+  "verdict": "new",
+  "why": "D24.59 (also moving) says Dolphin logs this line when it relaxes timing; ours adds that it is DEBUG level, so a release APK never prints it (checked: CoreTiming.cpp line 485 at the pin is DEBUG_LOG_FMT). D24.59 needs that qualifier when both move. O19.2 and O19.3 already read Dolphin's speed percentage."
+ },
+ {
+  "id": "D42.32",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.33",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.34",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.35",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.36",
+  "link": 19,
+  "verdict": "new",
+  "why": "Its closest standing line (D13.101, score 0.27) is FEX's allocator: unrelated; chain find shows no standing line on Dolphin's entry-points map. D26.11 and D26.12 (also moving) hold LargeEntryPointsMap's default and that it is read only at JIT Init()."
+ },
+ {
+  "id": "D42.37",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.38",
+  "link": 19,
+  "verdict": "new",
+  "why": "M26.1 (also moving, a map row) names the same invariant: WriteDestroyBlock() overwrites only the first instruction."
+ },
+ {
+  "id": "D42.39",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.40",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.52 and O42.4 (this batch) carry the same commit 94070473."
+ },
+ {
+  "id": "D42.41",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.42",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.43",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.53 and O42.3 (this batch) rest on it."
+ },
+ {
+  "id": "D42.44",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.43 (also moving) cites it."
+ },
+ {
+  "id": "D42.45",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds it (D19.40 holds the untested adb write access it would need). D26.43 (also moving) states the same menu path and dump file and cites D42.44 and D42.45: merge the two; ours adds that the dump's run columns read '-' without DebugModeEnabled."
+ },
+ {
+  "id": "D42.46",
+  "link": 19,
+  "verdict": "new",
+  "why": "Its closest standing line (D13.74, score 0.27) is FEX's perf map: unrelated; no standing line holds Dolphin's. D26.44 (also moving) adds that the Android UI has no PerfMapDir switch."
+ },
+ {
+  "id": "D42.47",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.29, D42.91 and D42.101 (this batch) hold the same cap: one line can hold it. Outside the verdict, a slip to fix when it moves: the LINFO cap keeps notice and error lines as well as warnings and info (Log.h lines 81-84 and 91 at the pin: LNOTICE 1, LERROR 2, LWARNING 3, LINFO 4)."
+ },
+ {
+  "id": "D42.48",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.7 and D26.9 (also moving) list the CPU cores and Android's CPU Core menu."
+ },
+ {
+  "id": "D42.49",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.7 (also moving) holds the cores' numbers; ours the names a log shows."
+ },
+ {
+  "id": "D42.50",
+  "link": 19,
+  "verdict": "new",
+  "why": "A near-duplicate of D42.85 (this batch), which reads the same script line and is the fuller; D42.11 is the same script. Keep one statement of the sum."
+ },
+ {
+  "id": "D42.51",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds page-table fastmem. D26.18 (also moving) dates the same four commits (083f3a7e, b0e2a28e, 989a95a1, 4aaecbb1); ours adds the tags they reached (2603, 2606) and what 2603a and 2609b hold: merge the two."
+ },
+ {
+  "id": "D42.52",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.40, D42.73 and O42.4 (this batch) repeat parts of it."
+ },
+ {
+  "id": "D42.53",
+  "link": 19,
+  "verdict": "new",
+  "why": "Builds on D42.43; O42.3 (this batch) is its test."
+ },
+ {
+  "id": "D42.54",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.55",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.8 (also moving) holds the same fallback and its log line 'CPU core {} not available. Falling back to default.'; ours adds Init()'s steps."
+ },
+ {
+  "id": "D42.56",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.14 (also moving) holds the code-space trigger of a full clear, the same log line and BRK #0; ours adds the overflow path (m_write_failed, one retry)."
+ },
+ {
+  "id": "D42.57",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.58",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.59",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.60",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.61",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.62",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.63",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.64",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.65",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.66",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.67",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.15 (also moving) holds the four 64 MiB regions, 256 MiB in all; ours adds their layout and why far code is as large: merge the two."
+ },
+ {
+  "id": "D42.68",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.69",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.70",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.71",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.72",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.12 and D26.23 (also moving) hold Accurate CPU Cache's other effects (fastmem off; work moved to the interpreter); ours adds AlwaysSlowAccess and the fastmem back-patch."
+ },
+ {
+  "id": "D42.73",
+  "link": 19,
+  "verdict": "new",
+  "why": "Repeats D42.52's 4c9019d6 (this batch)."
+ },
+ {
+  "id": "D42.74",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.75",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.76",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.77",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65",
+  "adds": "What a bad entry does: a value in the winning layer that does not parse falls back to the setting's default, not to a lower layer (GetUncached()); a key in a section the map does not know (a typo such as [Video_Setting]) is dropped with only the CORE warning 'Unknown game INI option in section …' (GameConfigLoader.cpp), so a typo in the kit's GN7E69.ini fails silently except in the log.",
+  "why": "D19.65 states the layer order and that the first layer holding the key wins; ours qualifies what happens when that value or section is bad. No conflict."
+ },
+ {
+  "id": "D42.78",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65",
+  "adds": "That the saver writes an existing <ID>r<rev>.ini in place of <ID>.ini and never a three-character file, so UI edits land in GN7E69.ini while values written by hand into a user GN7.ini are still read; and the commit behind Android's dual-core default: ee68efee (27 Jul 2025, in 2509) changed the desktop default and left Android on.",
+  "why": "D19.65 states that a game's own settings save to <ID>.ini, D19.53 that a user GN7.ini is read, D19.66 that Core/CPUThread is true only on Android. D26.3 and D26.39 (also moving) hold ee68efee and the three-character file; all consistent."
+ },
+ {
+  "id": "D42.79",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65",
+  "adds": "How to see the layers on the phone: the NOTICE line 'Active title: …' under CORE (ConfigManager.cpp) when the game's INI layers are added, which confirms the game's INIs were found [inferred]; Config::GetLayerName()'s names for the layers (Base, Command Line, Global GameINI, Local GameINI, Movie, Netplay, Current Run); and the Android UI's overridden mark on a setting whose active layer is not Base.",
+  "why": "D19.65 holds the same seven layers in the same order; D23.32 (also moving) holds the LayerType order too. For the later pass: with D42.92's defaults (every log type off) the line prints only once the CORE type is switched on (checked at the pin: ConfigManager.cpp line 279 is NOTICE_LOG_FMT(CORE, ...); LogManager.cpp line 68 drops a line whose type is off, line 163 sets every type off by default)."
+ },
+ {
+  "id": "D42.80",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.55",
+  "adds": "That the whole Data/Sys/GameSettings/ folder changes weekly (81 non-merge commits in 2026; the newest at the pin, 7ef155db and 542cce7a of 13 and 14 Nov 2026, are not in tag 2609), so any game's shipped file must be read in the release installed.",
+  "why": "D19.55 shows it for GN7.ini (2603a against 2606 to 2609b), and ours says it agrees. D26.1 (also moving) counts the folder's 1,887 files."
+ },
+ {
+  "id": "D42.81",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.92 and D42.101 (this batch) restate the log defaults."
+ },
+ {
+  "id": "D42.82",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.83",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.84",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.85",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.50 (this batch) is a near-duplicate, and D42.11 reads the same script: keep one statement of the sum."
+ },
+ {
+  "id": "D42.86",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.87",
+  "link": 19,
+  "verdict": "new",
+  "why": "D25.49 (also moving) holds clang-format 19.1 from Tools/lint.sh."
+ },
+ {
+  "id": "D42.88",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.89",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.90",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.91",
+  "link": 19,
+  "verdict": "new",
+  "why": "D42.29 and D42.47 (this batch) state the same fact."
+ },
+ {
+  "id": "D42.92",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's log defaults, but they bear on two: the HOST_GPU lines D19.61 and O19.8 rely on are warning level (VulkanLoader.cpp lines 79 and 84, VulkanContext.cpp line 216 at the pin), so with these defaults (Verbosity notice, every type off: LogManager.cpp lines 30-31 and 245-247) they print only once Host GPU is switched on and the verbosity raised to Warning or above. D42.81 and D42.101 (this batch) restate the defaults."
+ },
+ {
+  "id": "D42.93",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.94",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.95",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.52",
+  "adds": "The desktop converter: dolphin-tool converts RVZ, ISO, GCZ and WIA images (scrub, block size, compression), verifies digests, prints headers and extracts files.",
+  "why": "D19.52 says to convert RVZ or GCZ to ISO in Dolphin before `f7 nfl prepare`; ours restates that requirement and names the command-line converter on the PC. No conflict."
+ },
+ {
+  "id": "D42.96",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.97",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "About Dolphin's own code (it has no thermal code) and how to read heat in a Dolphin session, so 19, not 5; link 5 holds heat as such, and C5.1, which this agrees with.",
+  "why": "No standing line says Dolphin has no thermal code. D28.48 (also moving) says nothing in Dolphin for Android adapts to heat or battery: keep them together."
+ },
+ {
+  "id": "D42.98",
+  "link": 19,
+  "verdict": "new",
+  "why": "L25.5 (also moving) rests on it."
+ },
+ {
+  "id": "D42.99",
+  "link": 19,
+  "verdict": "new",
+  "why": "Its first half explains S19.1's '2609-57' naming, which no standing line spells out; its second half repeats D42.6 (this batch)."
+ },
+ {
+  "id": "D42.100",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D42.101",
+  "link": 19,
+  "verdict": "new",
+  "why": "Each invariant restates a row of this batch: D42.47 (the cap), D42.92 (types off), D42.88 (the .dff check), D42.98 (versionCode)."
+ },
+ {
+  "id": "D42.102",
+  "link": 19,
+  "verdict": "new",
+  "why": "D26.35 and L26.2 (also moving) hold render_times.txt in User/Logs and the 'not render_time.txt' warning; ours adds where the mismatch comes from (strings.xml) and the other pitfalls."
+ },
+ {
+  "id": "L42.1",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws it, and none contradicts it. For the merge: link 42's section 'What this link changes in earlier links' goes further ('not on a reading of 2609b's source'), and that is wrong: the emulator check read D19.9's defaults, D19.10's condition and D19.13's mapping in 2609b's own source at tag 3a5b3743 (research/adreno-830/notes/verification/emulator-ecosystem.verify.md lines 18, 23, 30 and 156). Do not carry that bullet into link 19."
+ },
+ {
+  "id": "L42.2",
+  "link": 19,
+  "verdict": "new",
+  "why": "Its closest standing lines (C19.1 0.29, L19.1 0.26) ask for the update; chain find shows no standing line on the save-state cost. D22.18 (also moving) holds the two versions."
+ },
+ {
+  "id": "L42.3",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "L42.4",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws it. C19.1 asks for the update; ours adds the JIT fixes as one more reason and that the expert notes describe master, not the 2609 tree the phone gets. Consistent."
+ },
+ {
+  "id": "L42.5",
+  "link": 19,
+  "verdict": "new",
+  "why": "L26.5 (also moving) draws the same rule for a JIT-setting change or a save-state load; ours adds the code-space flush and the log line to watch."
+ },
+ {
+  "id": "L42.6",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "L42.7",
+  "link": 19,
+  "verdict": "new",
+  "why": "D19.40 names the untested adb write access for Android 17; on the phone's Android 16 it is untested too, as `f7 nfl push` has not run (B19.1)."
+ },
+ {
+  "id": "L42.8",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "Own row of link 42 (no staged link); its subject is Dolphin, so link 19. Its subject is Dolphin's page-table fastmem path on the phone's kernel.",
+  "why": "Already marked replaced by D26.19, which moves too (batch C): when both move, its mark must name D26.19's new ID. No standing line draws it; D10.58 holds the 4,096-byte pages."
+ },
+ {
+  "id": "L42.9",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws it; it fits O19.2's one change per session. Its first step needs the CORE log type switched on (D42.92: every type off by default; see D42.79)."
+ },
+ {
+  "id": "L42.10",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws it; O42.5 (this batch) is its test of O19.2's driver arm."
+ },
+ {
+  "id": "L42.11",
+  "link": 19,
+  "verdict": "new",
+  "why": "L25.5 (also moving) draws the related rule for an F7 release build from D42.98 (a full-history clone or a set version code to install over the official app, else side by side under another application id); ours is for a bisecting build (the debug variant installs beside it) and adds backing up the user data: place the two together."
+ },
+ {
+  "id": "O42.1",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "Own row of link 42 (no staged link); its subject is Dolphin, so link 19. Its subject is Dolphin's sound on the phone.",
+  "why": "No standing open item on Dolphin's sound. D26.41 and D24.60 (also moving) hold the defaults it starts from (OpenSL ES as the default back end, AudioBufferSize 80 ms, AudioLatency 20); ours adds that AudioLatency is not read by the OpenSL ES stream, which qualifies D26.41's list."
+ },
+ {
+  "id": "O42.2",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "Own row of link 42 (no staged link); its subject is Dolphin, so link 19. Its subject is which Dolphin fixes 2609b holds.",
+  "why": "No standing line answers it (none names 0436c9f6). O26.2 (also moving) asks the same of merges 97b33a25 and 47075151, and O42.4 of three JIT commits: one clone with tag 2609b answers all three, and the emulator check had one (tag 2609b 3a5b3743: research/adreno-830/notes/verification/emulator-ecosystem.verify.md line 156)."
+ },
+ {
+  "id": "O42.3",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "Own row of link 42 (no staged link); its subject is Dolphin, so link 19. Its subject is Dolphin's JIT on the phone.",
+  "why": "D42.43 and D42.53 (this batch) are its grounds; no standing item holds it."
+ },
+ {
+  "id": "O42.4",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "Own row of link 42 (no staged link); its subject is Dolphin, so link 19. Its subject is which Dolphin JIT commits 2609b holds.",
+  "why": "No standing line answers it. O26.2 (also moving) is the same read for two other merges (97b33a25, 47075151)."
+ },
+ {
+  "id": "O42.5",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "Own row of link 42 (no staged link); its subject is Dolphin, so link 19. Its subject is a Dolphin driver test for NFL Street.",
+  "why": "A narrower form of O19.2's driver arm (the game's emulated-CPU load taken away); no standing item holds it."
+ }
+]

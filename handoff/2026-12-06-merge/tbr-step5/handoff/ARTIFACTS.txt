@@ -1,0 +1,8 @@
+handoff/context/request.md
+/home/user/Compiler/handoff/2026-12-06-merge/step5/batch-S.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/sample/planted-rows.md
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SO/notes.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SS/notes.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/sample-key.json

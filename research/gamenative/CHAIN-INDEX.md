@@ -2,14 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 10; cited by the chain: 9; not cited: 1.
-- Sections: 76; in the chain: 40; not cited yet: 36.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 25 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `README.md`: GameNative on the Galaxy Z Fold 7: what the phone can use
+- Files: 10; cited by the chain: 10; not cited: 0.
+- Sections: 76; in the chain: 59; not cited yet: 17.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 0 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
 
@@ -42,8 +38,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. The defaults, one by one | M1.1, D16.14, M16.2, D17.1, D17.2, D17.3, M17.1 |
 | 3. The screen size depends on how the phone was held | D17.25 |
 | 4. Power and heat start switched off | D17.27 |
-| 5. Samsung-only rules that do not reach the Fold 7 | **not cited yet** |
-| 6. What was seen on the owner's phone | **not cited yet** |
+| 5. Samsung-only rules that do not reach the Fold 7 | D17.48 |
+| 6. What was seen on the owner's phone | **not cited yet**; staged as research-gamenative-link16 |
 
 ### 03-components-for-the-adreno-830.md
 
@@ -53,35 +49,35 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The answer first | **not cited yet** |
+| The answer first | D17.53 |
 | 1. GPU drivers | M12.16, D17.5 |
 | 2. Wine and Proton | D13.35, D13.42, M13.11 |
 | 3. FEX (the x86-64 to ARM translator) | D17.21 |
 | 4. DXVK (DirectX 8–11 to Vulkan) | D14.40, M14.13, D17.4 |
 | 5. VKD3D (DirectX 12 to Vulkan) | D15.35 |
 | 6. Box64 and WOWBox64 | D13.42 |
-| 7. Adding something the list does not have | **not cited yet** |
+| 7. Adding something the list does not have | D12.364 |
 | Added 3 Dec 2026 (chain link 17) | D17.39, D17.40, D17.41 |
 
 ### 04-features-and-settings.md
 
 - **Title:** 04. Every GameNative feature, and what it does on a Fold 7
-- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| The answer first | **not cited yet** |
+| The answer first | **not cited yet**; staged as YMD4 |
 | 1. Screen | D17.25 |
-| 2. Frame rate, heat and power | D17.26, D17.27, M17.2 |
-| 3. Caches that cut stutter | **not cited yet** |
-| 4. Sound | **not cited yet** |
-| 5. Stores, accounts and saves | **not cited yet** |
+| 2. Frame rate, heat and power | D17.26, D17.27, D17.54, M17.2 |
+| 3. Caches that cut stutter | D16.66, D16.67 |
+| 4. Sound | D17.51 |
+| 5. Stores, accounts and saves | D8.60, D16.61, D16.62 |
 | 6. Storage | D17.30 |
-| 7. Controls and other screens | **not cited yet** |
-| 8. Games that do not need Wine: the HTML5 runtime | **not cited yet** |
-| 9. What other Fold 7 owners got | D16.28 |
-| 10. Getting help | **not cited yet** |
+| 7. Controls and other screens | D16.68 |
+| 8. Games that do not need Wine: the HTML5 runtime | D16.76 |
+| 9. What other Fold 7 owners got | D16.28, D16.72 |
+| 10. Getting help | D16.69 |
 | Added 3 Dec 2026 (chain link 17) | D17.42, D17.43, D17.44 |
 
 ### 05-anti-cheat-mode.md
@@ -92,12 +88,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The answer first | **not cited yet** |
+| The answer first | D17.65 |
 | 1. How it works | D13.43, M13.12 |
 | 2. What it needs | D13.43, D17.24, M17.3 |
-| 3. What is about to change | **not cited yet** |
-| 4. What it does not do | **not cited yet** |
-| 5. If you try it | **not cited yet** |
+| 3. What is about to change | **not cited yet**; staged as research-gamenative-link16 |
+| 4. What it does not do | D13.276 |
+| 5. If you try it | D17.52 |
 
 ### 06-privacy-and-uploads.md
 
@@ -110,8 +106,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The answer first | M16.3 |
 | 1. Sent with every game session, always | D16.25 |
 | 2. Upload FEX code data (on by default) | D17.28 |
-| 3. Upload shader caches (on by default) | **not cited yet** |
-| 4. The two paid helpers | **not cited yet** |
+| 3. Upload shader caches (on by default) | D16.66 |
+| 4. The two paid helpers | D16.69 |
 | 5. Settings for the Fold 7 | M17.4 |
 | 6. A useful side effect: the run file | D10.46, M10.14, D16.26 |
 
@@ -123,13 +119,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The answer first | **not cited yet** |
-| 1. GameNative branches in flight | **not cited yet** |
-| 2. GameNative's roadmap | **not cited yet** |
-| 3. Upstream projects | **not cited yet** |
-| 4. Drivers for the Adreno 830 | **not cited yet** |
+| The answer first | **not cited yet**; staged as YMD5 |
+| 1. GameNative branches in flight | D16.70 |
+| 2. GameNative's roadmap | D16.71 |
+| 3. Upstream projects | D13.277, D13.278 |
+| 4. Drivers for the Adreno 830 | D12.333, D12.334 |
 | 5. Qualcomm's own plans | D11.34, M11.14 |
-| 6. Android 17 and One UI 9 | **not cited yet** |
+| 6. Android 17 and One UI 9 | **not cited yet**; staged as research-gamenative-link10 |
 
 ### 08-action-plan.md
 
@@ -150,16 +146,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** GameNative on the Galaxy Z Fold 7: what the phone can use
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| The short answer | **not cited yet** |
-| Reports | **not cited yet** |
-| How sure is this | **not cited yet** |
-| What this changes in the earlier reports | **not cited yet** |
-| Next steps | **not cited yet** |
+| The short answer | D16.72 |
+| Reports | **not cited yet**; staged as research-gamenative-link16-01 |
+| How sure is this | **not cited yet**; staged as research-gamenative-link16 |
+| What this changes in the earlier reports | **not cited yet**; staged as NBD1 |
+| Next steps | **not cited yet**; staged as research-gamenative-link16-01 |
 
 ### sources.md
 
@@ -169,12 +165,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Checked by running something | **not cited yet** |
+| Checked by running something | **not cited yet**; staged as research-gamenative-link16-01 |
 | Releases and builds | D16.2 |
 | GameNative pull requests cited | D16.26, M16.5 |
 | Source files read (GameNative, 645da3f) | **not cited yet** |
-| GameNative's other repositories and site | **not cited yet** |
-| Upstream components | **not cited yet** |
-| Drivers | **not cited yet** |
-| Qualcomm, the developer, the phone | **not cited yet** |
-| This repository | **not cited yet** |
+| GameNative's other repositories and site | **not cited yet**; staged as YMD8 |
+| Upstream components | **not cited yet**; staged as XLD5 |
+| Drivers | **not cited yet**; staged as KED5, NED1, NED2, NED3 |
+| Qualcomm, the developer, the phone | **not cited yet**; staged as YMD7 |
+| This repository | **not cited yet**; staged as research-gamenative-link13-01 |

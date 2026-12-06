@@ -1,0 +1,381 @@
+[
+ {
+  "link": 23,
+  "file": "23-q-routes.md",
+  "topic": "routes-and-floor",
+  "links": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8
+  ],
+  "slices": [
+   "research-fps-link7-01.md",
+   "research-upstream-dxvk-link4.md",
+   "research-fps-link8.md",
+   "expert-dolphin-link3.md",
+   "research-fps-link7-02.md",
+   "expert-link0.md",
+   "expert-dolphin-link1.md",
+   "expert-mesa-link2.md",
+   "expert-dolphin-link4.md",
+   "expert-fex-link3.md",
+   "research-gamenative-link8.md",
+   "expert-dxvk-link4.md",
+   "research-objects-link6.md",
+   "research-13-measurement-gaps-link7.md"
+  ],
+  "lines": 114
+ },
+ {
+  "link": 24,
+  "file": "24-q-heat.md",
+  "topic": "heat",
+  "links": [
+   5
+  ],
+  "slices": [
+   "chain-inbox-2026-12-04-fold7-runs-link5.md",
+   "research-13-measurement-gaps-link5.md",
+   "research-fps-link5-02.md",
+   "expert-dolphin-link5.md",
+   "research-link5.md",
+   "research-adreno-830-link5.md",
+   "research-vulkan-link5.md"
+  ],
+  "lines": 119
+ },
+ {
+  "link": 25,
+  "file": "25-q-phone.md",
+  "topic": "phone-and-gamenative",
+  "links": [
+   10,
+   15,
+   16
+  ],
+  "slices": [
+   "research-fps-link10.md",
+   "chain-inbox-2026-12-04-merged-branches-link16.md",
+   "research-memory-maps-link10.md",
+   "expert-dolphin-link16.md",
+   "research-vulkan-link10.md",
+   "research-13-fold7-firmware-and-android-link10.md",
+   "research-gamenative-link16.md",
+   "research-adreno-830-link15.md",
+   "expert-fex-link10.md",
+   "research-vulkan-link15.md"
+  ],
+  "lines": 130
+ },
+ {
+  "link": 26,
+  "file": "26-q-banana-a.md",
+  "topic": "banana-and-settings-a",
+  "links": [
+   18,
+   17
+  ],
+  "slices": [
+   "expert-dolphin-link17-01.md",
+   "expert-dolphin-link17-03.md",
+   "research-13-banana-native-link18.md"
+  ],
+  "lines": 85
+ },
+ {
+  "link": 27,
+  "file": "27-q-banana-b.md",
+  "topic": "banana-and-settings-b",
+  "links": [
+   18,
+   17
+  ],
+  "slices": [
+   "expert-dolphin-link17-02.md",
+   "research-fps-link18.md",
+   "research-memory-maps-link18.md",
+   "research-fps-link17.md"
+  ],
+  "lines": 87
+ },
+ {
+  "link": 28,
+  "file": "28-q-gpu-a.md",
+  "topic": "gpu-a",
+  "links": [
+   11
+  ],
+  "slices": [
+   "research-fps-link11.md",
+   "expert-dolphin-link11.md",
+   "research-vulkan-link11-01.md",
+   "research-13-measurement-gaps-link11.md",
+   "research-vulkan-link11-02.md",
+   "research-link11.md",
+   "research-turnip-adreno830-link11.md",
+   "research-13-banana-native-link11.md"
+  ],
+  "lines": 119
+ },
+ {
+  "link": 29,
+  "file": "29-q-gpu-b.md",
+  "topic": "gpu-b",
+  "links": [
+   11
+  ],
+  "slices": [
+   "expert-mesa-link11-02.md",
+   "expert-mesa-link11-01.md",
+   "research-adreno-830-link11.md",
+   "expert-dxvk-link11.md",
+   "expert-fex-link11.md",
+   "research-memory-maps-link11.md",
+   "research-upstream-dxvk-link11.md",
+   "research-vulkan-link11-03.md"
+  ],
+  "lines": 120
+ },
+ {
+  "link": 30,
+  "file": "30-q-turnip-a.md",
+  "topic": "turnip-a",
+  "links": [
+   12
+  ],
+  "slices": [
+   "expert-mesa-link12-09.md",
+   "expert-mesa-link12-08.md",
+   "expert-mesa-link12-14.md",
+   "expert-dxvk-link12.md",
+   "expert-mesa-link12-12.md"
+  ],
+  "lines": 123
+ },
+ {
+  "link": 31,
+  "file": "31-q-turnip-b.md",
+  "topic": "turnip-b",
+  "links": [
+   12
+  ],
+  "slices": [
+   "expert-mesa-link12-10.md",
+   "expert-mesa-link12-01.md",
+   "expert-mesa-link12-04.md",
+   "expert-link12.md",
+   "expert-dolphin-link12.md"
+  ],
+  "lines": 118
+ },
+ {
+  "link": 32,
+  "file": "32-q-turnip-c.md",
+  "topic": "turnip-c",
+  "links": [
+   12
+  ],
+  "slices": [
+   "expert-mesa-link12-07.md",
+   "expert-mesa-link12-05.md",
+   "expert-mesa-link12-06.md",
+   "expert-mesa-link12-03.md",
+   "research-vulkan-link12.md"
+  ],
+  "lines": 114
+ },
+ {
+  "link": 33,
+  "file": "33-q-turnip-d.md",
+  "topic": "turnip-d",
+  "links": [
+   12
+  ],
+  "slices": [
+   "research-adreno-830-link12.md",
+   "expert-mesa-link12-02.md",
+   "expert-mesa-link12-11.md",
+   "research-turnip-adreno830-link12.md",
+   "expert-mesa-link12-13.md"
+  ],
+  "lines": 119
+ },
+ {
+  "link": 34,
+  "file": "34-q-wine-a.md",
+  "topic": "wine-fex-a",
+  "links": [
+   13
+  ],
+  "slices": [
+   "expert-fex-link13-09.md",
+   "expert-fex-link13-06.md",
+   "expert-fex-link13-01.md",
+   "research-link13.md",
+   "research-gamenative-link13.md"
+  ],
+  "lines": 128
+ },
+ {
+  "link": 35,
+  "file": "35-q-wine-b.md",
+  "topic": "wine-fex-b",
+  "links": [
+   13
+  ],
+  "slices": [
+   "expert-fex-link13-04.md",
+   "expert-fex-link13-07.md",
+   "research-fps-link13.md",
+   "expert-fex-link13-02.md",
+   "research-13-wine-proton-link13.md"
+  ],
+  "lines": 124
+ },
+ {
+  "link": 36,
+  "file": "36-q-wine-c.md",
+  "topic": "wine-fex-c",
+  "links": [
+   13
+  ],
+  "slices": [
+   "expert-fex-link13-05.md",
+   "expert-fex-link13-10.md",
+   "expert-fex-link13-08.md",
+   "expert-link13.md",
+   "expert-dxvk-link13.md"
+  ],
+  "lines": 124
+ },
+ {
+  "link": 37,
+  "file": "37-q-wine-d.md",
+  "topic": "wine-fex-d",
+  "links": [
+   13
+  ],
+  "slices": [
+   "expert-fex-link13-03.md",
+   "expert-fex-link13-11.md",
+   "expert-fex-link13-12.md",
+   "expert-fex-link13-13.md",
+   "research-upstream-dxvk-link13.md"
+  ],
+  "lines": 122
+ },
+ {
+  "link": 38,
+  "file": "38-q-dxvk-a.md",
+  "topic": "dxvk-a",
+  "links": [
+   14
+  ],
+  "slices": [
+   "expert-dxvk-link14-02.md",
+   "expert-dxvk-link14-03.md",
+   "research-upstream-dxvk-link14-03.md",
+   "research-upstream-dxvk-link14-05.md",
+   "research-fps-link14.md",
+   "research-vulkan-link14.md"
+  ],
+  "lines": 123
+ },
+ {
+  "link": 39,
+  "file": "39-q-dxvk-b.md",
+  "topic": "dxvk-b",
+  "links": [
+   14
+  ],
+  "slices": [
+   "expert-dxvk-link14-09.md",
+   "expert-dxvk-link14-01.md",
+   "expert-dxvk-link14-08.md",
+   "research-upstream-dxvk-link14-04.md",
+   "expert-dxvk-link14-13.md"
+  ],
+  "lines": 120
+ },
+ {
+  "link": 40,
+  "file": "40-q-dxvk-c.md",
+  "topic": "dxvk-c",
+  "links": [
+   14
+  ],
+  "slices": [
+   "expert-dxvk-link14-10.md",
+   "research-upstream-dxvk-link14-02.md",
+   "expert-dxvk-link14-07.md",
+   "expert-dxvk-link14-06.md",
+   "expert-link14.md"
+  ],
+  "lines": 126
+ },
+ {
+  "link": 41,
+  "file": "41-q-dxvk-d.md",
+  "topic": "dxvk-d",
+  "links": [
+   14
+  ],
+  "slices": [
+   "expert-dxvk-link14-04.md",
+   "research-upstream-dxvk-link14-01.md",
+   "expert-dxvk-link14-11.md",
+   "expert-dxvk-link14-05.md",
+   "research-upstream-dxvk-link14-06.md"
+  ],
+  "lines": 129
+ },
+ {
+  "link": 42,
+  "file": "42-q-dolphin-a.md",
+  "topic": "dolphin-a",
+  "links": [
+   19
+  ],
+  "slices": [
+   "expert-dolphin-link19-03.md",
+   "expert-dolphin-link19-08.md",
+   "expert-dolphin-link19-01.md",
+   "expert-dolphin-link19-02.md"
+  ],
+  "lines": 119
+ },
+ {
+  "link": 43,
+  "file": "43-q-dolphin-b.md",
+  "topic": "dolphin-b",
+  "links": [
+   19
+  ],
+  "slices": [
+   "expert-dolphin-link19-05.md",
+   "expert-dolphin-link19-07.md",
+   "expert-dolphin-link19-10.md",
+   "research-adreno-830-link19.md"
+  ],
+  "lines": 111
+ },
+ {
+  "link": 44,
+  "file": "44-q-dolphin-c.md",
+  "topic": "dolphin-c",
+  "links": [
+   19
+  ],
+  "slices": [
+   "expert-dolphin-link19-06.md",
+   "expert-dolphin-link19-04.md",
+   "expert-dolphin-link19-09.md"
+  ],
+  "lines": 102
+ }
+]

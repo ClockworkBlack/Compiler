@@ -139,16 +139,48 @@ class DoctorTest(unittest.TestCase):
             ("pm list packages", "package:app.gamenative\npackage:org.dolphinemu.dolphinemu\npackage:com.example\n"),
             ("versionName", "    versionName=1.4.1\n"), ("df -h", "/dev/block/dm-48  921G 412G 509G  45% /data\n"),
         ]
+        table = [("@@limiter", "@@limiter\nmemory limiter: disabled\n@@override\nfalse\n@@siop\n0\n@@holders\n"
+                               "client pkg=com.sec.android.sdhms lock 0x41800000\n"),
+                 ("list-modes", "@@app.gamenative\nstandard performance battery\n@@org.dolphinemu.dolphinemu\nstandard\n")] + table
+        table = [t for t in table if t[0] == "phantom"] + [t for t in table if t[0] != "phantom"]   # its command holds getprop
         rep = doctor.run(FakeAdb(table))
         levels = {(c["item"], c["level"]) for c in rep["checks"]}
         self.assertIn(("android", "warn"), levels)
         self.assertIn(("phantom", "warn"), levels)
+        # Developer options' switch writes the persist flag; the global setting still reads null (chain O17.12)
+        flagged = [(k, "monitor=null\nmax=null\nflag=false\n") if k == "phantom" else (k, v) for k, v in table]
+        rep2 = doctor.run(FakeAdb(flagged))
+        self.assertIn(("phantom", "ok"), {(c["item"], c["level"]) for c in rep2["checks"]})
         self.assertIn(("display", "ok"), levels)
         self.assertEqual(rep["cpu_policies"][1]["cpus"], ["6", "7"])
         self.assertEqual(rep["qualcomm_driver"], "0800.64")
         self.assertFalse(rep["gpu_sysfs_readable"])
+        self.assertEqual(rep["gpu_mhz_files"], {})
+        self.assertEqual((rep["gpu_heat_level"], rep["gpu_user_level"]), (None, None))
+        self.assertIn(("gpu_levels", "info"), levels)
         self.assertIn("app.gamenative", rep["backends"])
+        # FPS 07, section 4, reads 2, 4, 5, 6 and 7
+        self.assertEqual(rep["game_modes"]["app.gamenative"], "standard performance battery")
+        self.assertEqual(rep["siop_level"], 0)
+        self.assertEqual(rep["frame_rate_override"], "false")
+        self.assertTrue(rep["sdhms_holds"])
         self.assertIn("WARN android", doctor.render(rep))
+        # 5 Dec 2026: gpuclk refused, clock_mhz and its neighbours read (logs/2026-12-05-1458-kgsl-reads.txt)
+        table2 = [(k, ("/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n0\n"
+                       "@@clock_mhz 222\n@@max_clock_mhz 1200\n@@temp 33600\n@@gpu_model Adreno830v2\n")
+                   if k == "kgsl" else v) for k, v in table]
+        rep2 = doctor.run(FakeAdb(table2))
+        self.assertFalse(rep2["gpu_sysfs_readable"])
+        self.assertEqual(rep2["gpu_mhz_files"]["clock_mhz"], "222")
+        self.assertIn(("gpu_sysfs", "ok"), {(c["item"], c["level"]) for c in rep2["checks"]})
+        self.assertEqual((rep2["gpu_heat_level"], rep2["gpu_user_level"]), (0, 0))     # the @@ lines are read apart
+        # as the Fold 7 answered on 3 Dec 2026: gpuclk refused, both cap levels readable; each answer is kept
+        kgsl = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n0\n"
+        rep = doctor.run(FakeAdb([(k, kgsl if k == "kgsl" else v) for k, v in table]))
+        self.assertFalse(rep["gpu_sysfs_readable"])
+        self.assertEqual((rep["gpu_heat_level"], rep["gpu_user_level"]), (0, 0))
+        self.assertIn("OK   gpu_levels: GPU cap levels readable over adb: thermal_pwrlevel 0, max_pwrlevel 0",
+                      doctor.render(rep))
 
 
 class CliTest(unittest.TestCase):

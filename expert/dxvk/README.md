@@ -32,7 +32,7 @@ The path of one D3D call: the front end ([06](06-d3d11-and-dxgi.md) for D3D10/11
 | Stutter the first time something is drawn | [04](04-pipelines-and-shaders.md) |
 | Uneven frame times or a cap that does not hold | [08](08-presentation-and-frame-pacing.md) |
 | A setting in `dxvk.conf` is ignored | [10](10-config-debugging-testing.md): removed options are dropped silently; the user config beats the built-in profile |
-| A D3D9 game takes an AMD path | [07](07-d3d9-and-d3d8.md): any GPU not from NVIDIA, AMD or Intel is reported as an AMD Radeon RX 6700 XT |
+| A D3D9 game takes an AMD path | [07](07-d3d9-and-d3d8.md): from DXVK 2.7, any GPU not from NVIDIA, AMD or Intel is reported as an AMD Radeon RX 6700 XT. GameNative's default, 2.4.1-gplasync, still passes Qualcomm's own vendor ID |
 | Out of memory | [03](03-memory-and-resources.md) |
 
 ## Facts that hold across the folder

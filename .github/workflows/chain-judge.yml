@@ -1,0 +1,234 @@
+name: Chain judge
+
+# A language model grades the lines staged in chain-inbox/ (kit/f7kit/judge.py; the owner's page is
+# chain-inbox/judge/REPORT.md). Every run grades the golden set first (kit/judge/golden/golden.json); if it scores
+# under 90 % on any of the four questions of the test split, the run writes no verdicts on staged lines.
+#
+# The model is reached through Copilot CLI with this workflow's own token (permissions: copilot-requests: write);
+# there is no other secret. GitHub Models, which the task first named, was retired on 30 July 2026. On a personal
+# repository the usage is billed in AI credits to the owner's Copilot plan; each run has its own budget
+# (minutes, calls, tokens, credits) and resumes where the last one stopped.
+#
+# The model is one setting: the repository variable JUDGE_MODEL (Settings › Secrets and variables › Actions ›
+# Variables). Empty means "auto", the service's own choice and the only one Copilot Free allows. JUDGE_SECOND_MODEL
+# (else second_model in kit/judge/config.json) has another model give the second reading of a pass; JUDGE_EFFORT sets
+# the reasoning effort (none to max; empty: the service's default). A dispatch can set each for one run (inputs
+# model, second_model, effort, variant), for trials; the mode "models" lists the models the service offers, with no
+# request made. A model with no billed requests yet is priced from its first five, so a trial does not raise a usage
+# alert for its price alone.
+# JUDGE_CREDITS sets the credits one run may spend (default 30): the stager may spend half, and the judge what the
+# stager left (kit/judge/run.py takes off what the run's stager spent, from runs.json), so a run spends at most
+# JUDGE_CREDITS; four runs a day. Each push that changes the judge's code also runs mode measure on its branch, within
+# the same cap. The stager's pace ramps from 2 slices a run (40 sections) up to 12 (240) while the judge passes its
+# slices, and halves after a failed one.
+#
+# Usage alerts (kit/f7kit/observe.py): every AI job (the golden set under a variant, the staged lines of one
+# chain-inbox folder, the stager's gate, one queue slice) gets a projection before it starts. A job that goes over it
+# is stopped at once and set aside, and every other job keeps going. At the end of the run the step "Usage alerts"
+# opens a GitHub issue for it (label usage-alert, assigned to the owner) and fails, so the run shows red and GitHub
+# itself notifies the owner. The job stays held until the issue is closed (or the dispatch input "release" names
+# it). Status, progress and errors of every job, and every event of every run: chain-inbox/judge/log/.
+#
+# It commits only chain-inbox/ (the judge's logs in judge/, rejected-data/, AUDIT.md and audit.json, STAGED.json,
+# PLAN.md and the staged folders) and the generated CHAIN-INDEX.md and CHAIN-QUEUE.json files, as Chain prep does;
+# never chain/, research/STATE.md or a report. The schedule and workflow_run start it only on the default branch
+# (claude/fold7-research); a push that changes its code starts mode measure on any branch.
+
+on:
+  schedule:
+    - cron: "47 5,11,17,23 * * *"  # four runs a day; 11:47 follows Chain prep's 11:17 UTC run
+  workflow_run:
+    workflows: ["Chain prep"]
+    types: [completed]
+    branches: [claude/fold7-research]   # not Chain prep's runs on other branches, which a push starts
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run (gate, then staged lines), golden (gate only), measure (every variant), stage (the stager, then run)"
+        default: run
+        type: choice
+        options: [run, golden, measure, stage, models]
+      credits:
+        description: "AI credits this run may spend"
+        default: "30"
+      commit:
+        description: "Commit the results to this branch"
+        type: boolean
+        default: true
+      release:
+        description: "Release held jobs by hand (their keys, comma-separated, or all); closing their usage-alert issues does the same"
+        default: ""
+      model:
+        description: "For this run only: the model (empty: the JUDGE_MODEL variable, else auto)"
+        default: ""
+      second_model:
+        description: "For this run only: the model of the second reading (empty: JUDGE_SECOND_MODEL, else the config's)"
+        default: ""
+      effort:
+        description: "For this run only: reasoning effort, none to max (empty: JUDGE_EFFORT, else the service's default)"
+        default: ""
+      variant:
+        description: "For this run only, golden or run mode: the variant, b5 or b15 (empty: the config's)"
+        default: ""
+  push:
+    paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/f7kit/linechecks.py", "kit/f7kit/observe.py",
+            "kit/judge/**", ".github/workflows/chain-judge.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chain-judge-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  judge:
+    # After Chain prep: only when it succeeded, and at most once a day (the schedule is the other daily start).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      copilot-requests: write
+      issues: write          # the usage alerts: an issue per job set aside over its projection
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      JUDGE_MODEL: ${{ inputs.model || vars.JUDGE_MODEL }}
+      JUDGE_SECOND_MODEL: ${{ inputs.second_model || vars.JUDGE_SECOND_MODEL }}
+      JUDGE_EFFORT: ${{ inputs.effort || vars.JUDGE_EFFORT }}
+      JUDGE_VARIANT: ${{ inputs.variant }}
+      JUDGE_RELEASE: ${{ inputs.release }}
+      JUDGE_FETCH: "1"
+      # push: the test run (every variant on the golden set); dispatch: as chosen; otherwise the daily run
+      MODE: ${{ github.event_name == 'push' && 'measure' || inputs.mode || 'run' }}
+      CREDITS: ${{ inputs.credits || vars.JUDGE_CREDITS || '30' }}
+      BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Copilot CLI
+        run: |
+          npm install -g @github/copilot --no-audit --no-fund
+          copilot --version || true
+          echo "::group::copilot --help"; copilot --help || true; echo "::endgroup::"
+      - name: At most every five hours
+        id: due
+        run: |
+          # The schedule (four a day) and Chain prep's workflow_run both start runs: one that finds a run of the
+          # same mode under five hours old stops, so two starts never overlap or double the spend.
+          if [ "$MODE" = "models" ]; then
+            echo "Listing the models only."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$MODE" = "run" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -f chain-inbox/judge/runs.json ] \
+             && python3 -c "import json,sys,datetime as d; r=json.load(open('chain-inbox/judge/runs.json'))['runs']; now=d.datetime.now(d.timezone.utc); sys.exit(0 if any(x['mode'] in ('run','stage') and (now-d.datetime.fromisoformat(x['at'].replace('Z','+00:00'))).total_seconds()<5*3600 for x in r) else 1)"; then
+            echo "A run started under five hours ago."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: List the models (mode models)
+        if: env.MODE == 'models'
+        # a model name the service does not have: the CLI refuses it before any request and names the ones it has
+        run: |
+          {
+            echo "## Models the judge's service offers ($(date -u +%F))"
+            echo '```'
+            copilot -p "Reply with OK." --model no-such-model-f7 --no-ask-user 2>&1 | tail -40 || true
+            echo '```'
+            echo "### Auto routing profiles (--auto-tier)"
+            echo '```'
+            copilot -p "Reply with OK." --model auto --auto-tier no-such-tier-f7 --no-ask-user 2>&1 | tail -40 || true
+            echo '```'
+            echo "### copilot help billing"
+            echo '```'
+            copilot help billing 2>&1 | head -80 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Offline tests of the judge
+        id: tests
+        if: steps.due.outputs.go == 'true'
+        working-directory: kit/tests
+        env:
+          GITHUB_TOKEN: ""   # offline: no test may reach GitHub or the AI service with the workflow's token
+          GH_TOKEN: ""
+        run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_judge test_observe -v
+      - name: Read the held jobs (open usage-alert issues)
+        id: holds
+        if: steps.due.outputs.go == 'true'
+        # sets JUDGE_HOLDS for the next steps; if the issues cannot be read, the holds in log/status.json stand
+        run: python3 kit/judge/run.py holds --env-file "$GITHUB_ENV"
+      - name: Stage the next queue slice (the stager)
+        id: stage
+        if: steps.due.outputs.go == 'true' && (env.MODE == 'stage' || env.MODE == 'run') && hashFiles('kit/f7kit/stager.py') != ''
+        continue-on-error: true
+        run: |
+          code=0
+          python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 400 || code=$?
+          # 3: a slice went over its projection and was set aside; the stager went on, and "Usage alerts" raises it
+          [ "$code" -eq 3 ] && exit 0
+          exit "$code"
+      - name: Judge
+        id: judge
+        if: steps.due.outputs.go == 'true' && steps.tests.outcome == 'success'
+        run: |
+          mode="$MODE"; [ "$mode" = "stage" ] && mode=run
+          code=0
+          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 400 || code=$?
+          # 3: a job went over its projection and was set aside; the others ran, and "Usage alerts" raises it
+          [ "$code" -eq 3 ] && exit 0
+          exit "$code"
+      - name: The audit with the judge's verdicts
+        id: audit
+        if: always() && steps.due.outputs.go == 'true'
+        run: |
+          python3 kit/f7.py chain prep
+          python3 kit/f7.py chain index --write
+          python3 kit/f7.py chain inbox --write || true
+          python3 kit/f7.py chain plan --write
+          cat chain-inbox/judge/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Usage alerts (GitHub issues)
+        id: alerts
+        # an issue per job set aside over its projection (or a comment on its open one); fails when this run had
+        # one, so the run shows red and GitHub notifies the owner
+        if: always() && steps.due.outputs.go == 'true'
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 kit/judge/run.py alert
+      - name: Record the steps in the log
+        if: always() && steps.due.outputs.go == 'true'
+        run: |
+          python3 kit/judge/run.py status --steps "tests=${{ steps.tests.outcome }},holds=${{ steps.holds.outcome }},stage=${{ steps.stage.outcome }},judge=${{ steps.judge.outcome }},audit=${{ steps.audit.outcome }},alerts=${{ steps.alerts.outcome }}"
+          cat chain-inbox/judge/log/STATUS.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Check every file against its schema
+        id: validate
+        if: always() && steps.due.outputs.go == 'true'
+        run: python3 kit/judge/run.py validate
+      - name: Keep the logs
+        if: always() && steps.due.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chain-judge-${{ github.run_id }}
+          path: chain-inbox/judge
+          if-no-files-found: ignore
+      - name: Commit the results
+        # never commits a file that breaks its schema (kit/judge/schemas/)
+        if: always() && steps.due.outputs.go == 'true' && steps.validate.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.commit)
+        run: |
+          # a new slice makes the indexes, STAGED.json and PLAN.md stale: they go in with it, as in Chain prep
+          git add chain-inbox '*CHAIN-INDEX.md' '*CHAIN-QUEUE.json'
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gate=$(python3 -c "import json; r=json.load(open('chain-inbox/judge/runs.json'))['runs'][-1]; print('gate passed' if r.get('gate') else 'gate failed')" 2>/dev/null || echo "no run record")
+          git commit -q -m "Chain judge: $MODE, $gate ($(date -u +%F))" -m "Written by .github/workflows/chain-judge.yml (kit/f7kit/judge.py). The owner's page: chain-inbox/judge/REPORT.md."
+          for attempt in 1 2 3 4; do
+            git push origin "HEAD:$BRANCH" && exit 0
+            sleep $((attempt * 10)); git pull --rebase -q origin "$BRANCH" || { git rebase --abort; exit 1; }
+          done
+          exit 1

@@ -170,7 +170,7 @@ These failures go through `vk_errorf()`, so a release build prints them only to 
 - no suspend count (`kgsl_device_get_suspend_count()` returns 0);
 - devcoredump is not used, see [11](11-debugging-and-testing.md#10-faults-hangs-and-device-loss).
 
-In return it has calibrated timestamps (`e4415d24616`, 6 Nov 2026) and Perfetto clock sync. Preemption is "always supported on kgsl".
+In return it has calibrated timestamps (`e4415d24616`, landed 11 Nov 2026) and Perfetto clock sync. Preemption is "always supported on kgsl".
 
 **Failure modes and their messages** (all in `tu_knl_kgsl.cc`):
 
@@ -255,9 +255,9 @@ Source: https://github.com/bylaws/libadrenotools (master, newest commit `8fae8ce
 
 History:
 
-- `2061a5ee618` (13 Aug 2026) added the A830v1 chip id;
-- `712e23c1b30` (13 Nov 2026) gave it the same name under both kernels;
-- `f6e1717e242` "Fix gen8 fibers_per_sp" and `791d6d0fafe` (23 Nov 2026) show the gen8 entries still changing.
+- `2061a5ee618` (landed 19 Aug 2026) added the A830v1 chip id;
+- `712e23c1b30` (landed 25 Nov 2026) gave it the same name under both kernels;
+- `f6e1717e242` "Fix gen8 fibers_per_sp" and `791d6d0fafe` (both landed 24 Nov 2026) show the gen8 entries still changing.
 
 **Turnip names itself "Turnip Adreno (TM) 830"** (the `Turnip` prefix in `tu_physical_device_init()`), reports `deviceID` = chip id and `driverID` `VK_DRIVER_ID_MESA_TURNIP`. The unfinished A8xx work (GMEM, LRZ, the split indirect draws) is in [10](10-adreno-hardware-generations.md) and [12](12-bleeding-edge-2026.md).
 

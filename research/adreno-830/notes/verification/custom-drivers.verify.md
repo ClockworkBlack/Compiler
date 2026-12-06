@@ -116,12 +116,14 @@ Settled cross-note questions: "Turnip v27.0.0-R1" is labelled "for a6xx/a7xx" by
 7. **Claim 73 and the variable table rows for `MESA_VK_VERSION_OVERRIDE` and `MESA_NO_ERROR`.**
    - `MESA_VK_VERSION_OVERRIDE` does nothing in Turnip: nothing calls its reader, and none of the five packages contains the name [doc].
    - `MESA_NO_ERROR` is OpenGL only, absent from all five Turnip libraries. GameNative sets it to 1 itself (`XServerScreen.kt` line 4583), which is why the probe lists it [doc].
-8. **Claim 06.** Mesa 26.3.1 (18 Nov 2026) has no A8xx-specific line. Its Turnip and Android-Vulkan lines are, all by Valentine Burley [doc]:
+8. **Claim 06.** Mesa 26.3.1 (18 Nov 2026) has no A8xx-specific line. Its Turnip and Android-Vulkan lines by Valentine Burley are [doc]:
    - "tu: Lower terminate to demote in fragment shaders";
    - "tu: Advertise VK_KHR_shader_maximal_reconvergence";
    - "tu: Disable LRZ for imported depth images";
    - Revert "tu: Reject VK_FORMAT_S8_UINT AHB import";
    - "vulkan/android: Force linear for depth AHBs when compression disabled".
+
+   It also has three Turnip autotune fixes by Dhruv Mark Collins, so the list above is not all its Turnip lines: "tu/autotune: Order dropping an RP history reference before its reaping", "tu/autotune: Remove latency tracking entries once their spikes are old", "tu/autotune: Take one RP history reference per RP decided" (Mesa's `docs/relnotes/26.3.1.rst`) [doc].
 9. **Claim 50 and the `ENHANCED.md` contradictions row.** GameNative's defaults by GPU name: Adreno 830–839 get Turnip Gen8 V30, 840–849 get Turnip Adreno Driver T26 (@Mr_Purple_666), 850–859 get Rutabaga-26.10.10. The checks run 85x first, then 84x–85x, then 83x–85x. The same in v1.4.1, v1.4.2-prerelease and master [doc].
 10. **Claim 76, "What the Fold 7 can use" item 3.**
     - T30 and Rutabaga are picked under **Graphics Driver Version** in the container, not in Driver Manager [doc].
@@ -216,6 +218,7 @@ Read on 3 December 2026 for chain link 12 (D12.15, D12.16, D12.21, D12.59–D12.
 7. **Mesa 26.3.2 and the calendar (D12.66).**
    - At about 17:00 UTC on 3 Dec, and again at 18:04 UTC (the mirror then carried main to `c8135a28`, 17:31 UTC): no `mesa-26.3.2` tag; branch 26.3 at `f367ac0`; `staging/26.3` at `a5ce9917` (16:38 UTC), 147 commits past `mesa-26.3.1` [doc].
    - Of the October and November A8xx and KGSL fixes staging holds only `9a9055f5`, "tu/kgsl: Fix single-queue timestamp waits in wait_any", picked from `baa85bd` (21 Nov, !46332), which repairs the 8 Oct change `9dea49d1`. Its other Turnip picks are for every GPU, among them heap budget across instances (`b435aa22`), descriptor sizes (`aeb93095`) and a query-pool wait (`5aa28548`) [doc].
+   - *Read again 5 Dec 2026 (`git ls-remote` on gitlab.freedesktop.org/mesa/mesa and its GitHub mirror, and `staging/26.3` fetched from freedesktop):* still no `mesa-26.3.2` tag and branch 26.3 still at `f367ac0`, but `staging/26.3` was rebuilt: head `64d51cb7` (4 Dec), 208 commits past `mesa-26.3.1`, every pick now Part-of !47078. The wait_any repair is now `35b851c` (its message: "cherry picked from commit baa85bd07822feb098bf94fdd3ce783e46b8c0d3"); the other picks above are now `414f1de` (heap budget), `ab82c1b` (descriptor sizes) and `78bf8bc` (query-pool wait). The 3 Dec IDs no longer name the staged commits. None of the fixes in the next bullet has joined [doc].
    - Not in any 26.3 ref: the draw splits (`14656cee`, `7638039f`; their backport !45525 unmerged), the LRZ fixes (!45918), the VPC rework and its typo fix (!46240, !46551), the private-memory fix (!46640), the KGSL calibrated timestamps, 32-bit flag and 256 GiB fallback (!46108, !46114, !45673), the register-read waits (!45937, !46105) and the "Turnip" name prefix (!46694) [doc].
    - `docs/release-calendar.csv` at main `895b9ed8`: 26.3.2 on 2 Dec 2026, still its first row; 26.3.3 on 16 Dec, then every two weeks to 26.3.8, the last 26.3, on 24 Feb 2027; 27.0.0-rc1 on 13 Jan, rc2 20 Jan, rc3 27 Jan, rc4 "or 27.0.0 final" on 3 Feb; `VERSION` reads 27.0.0-devel [doc].
 8. **No stable trailers on the A8xx fixes (D12.67).**

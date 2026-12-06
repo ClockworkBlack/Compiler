@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+import datetime
 import json
 import os
 import random
@@ -11,9 +13,10 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, chainindex, prep, classify, doctor, heat, heatlog, importer, ladder, library, log,
+from . import (__version__, bench, chain, chainindex, fold, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
+               library, log,
                manifest, maps,
-               nfl, routes, sources, stats, thermal, watch, winediag)
+               nfl, recall, routes, sources, stats, thermal, verify, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -237,17 +240,29 @@ def cmd_launch(args) -> int:
     return EXIT_OK
 
 
+def manifest_floor(m: Optional[Dict]) -> Optional[float]:
+    """The floor a manifest's `targets` block names, when it names one: `sustained_fps` (GTA V's 30). A block that
+    splits by scene (Ocarina's light 30, outdoor 20) names none: give --floor for the scene measured."""
+    t = (m or {}).get("targets") or {}
+    v = t.get("sustained_fps")
+    return float(v) if isinstance(v, (int, float)) and v > 0 else None
+
+
 def _bench_from_args(args, adb: Adb, label: str, out_dir: str, m: Optional[Dict] = None,
                      path: Optional[Dict] = None, arm_label: Optional[str] = None) -> Dict:
     pkg = args.package
     target = args.target
     refresh = args.refresh
+    floor = getattr(args, "floor", None)
     meta = {"manifest": m.get("id") if m else None, "variant": arm_label}
     if m and path:
         pkg = pkg or manifest.bench_package(m, path)
         fp = path.get("frame_pacing", {})
         target = target or fp.get("user_cap")
         refresh = refresh or fp.get("refresh_hz")
+        floor = floor or manifest_floor(m)
+    if floor:
+        meta["floor_fps"] = floor
     if not pkg:
         raise ManifestError("give --package or --manifest")
     b = bench.Bench(adb, pkg, out_dir, minutes=args.minutes, label=label, target_fps=target,
@@ -305,7 +320,7 @@ def _load_summaries(dirs: List[str]) -> List[Dict]:
 
 def cmd_compare(args) -> int:
     a, b = _load_summaries(args.a), _load_summaries(args.b)
-    for metric in ("median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct"):
+    for metric in stats.AB_METRICS:
         r = stats.compare(a, b, metric)
         print(f"{metric:20} A {r.get('a_median')}  B {r.get('b_median')}  diff {r.get('diff_pct')}%  -> {r['decision']}")
     log.get().record("compare", a=args.a, b=args.b)
@@ -379,7 +394,10 @@ def cmd_ab(args) -> int:
     lines = [f"# A/B {test['id']} on {m['id']}", "", test["question"], "",
              f"A = {test['a']['label']}, B = {test['b']['label']}; {args.runs} run(s) each, {args.minutes:g} min.", ""]
     results = {}
-    for metric in ("median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct"):
+    for arm in ("a", "b"):
+        verdicts = [(r.get("floor") or {}).get("result", "void") for r in runs[arm]]
+        lines.append(f"- Floor verdicts, {arm.upper()}: " + ", ".join(verdicts))
+    for metric in stats.AB_METRICS:
         r = stats.compare(runs["a"], runs["b"], metric)
         results[metric] = r
         lines.append(f"- {metric}: A {r.get('a_median')} vs B {r.get('b_median')} ({r.get('diff_pct')}%) -> {r['decision']}")
@@ -689,10 +707,19 @@ def cmd_chain(args) -> int:
         found = [i for t in terms for i in chain.ids_in(t.upper())]
         if not found:
             raise ManifestError(f"chain {args.action} needs a line ID such as C8.4 (find one with: chain find <words>)")
+        moved = chain.moved_lines(c.root or c.folder.parent) if any(i not in c.rows for i in found) else {}
+        out: List[str] = []
         for i in found:
-            if i not in c.rows:
+            if i in c.rows:
+                out += [i] if i not in out else []
+            elif moved.get(i, {}).get("new"):
+                # a line of a retired link: name the line it became and show that one
+                print(f"{i} is now {', '.join(moved[i]['new'])} (moved {moved[i]['date']}; {chain.RENUMBERED})",
+                      file=sys.stderr)
+                out += [n for n in moved[i]["new"] if n in c.rows and n not in out]
+            else:
                 raise ManifestError(f"{i} is not a line of the chain (find one with: chain find <words>)")
-        return found
+        return out
 
     def link_numbers() -> List[int]:
         numbers = [int(x) for x in terms if x.isdigit()]
@@ -709,9 +736,28 @@ def cmd_chain(args) -> int:
             raise ManifestError("chain link needs a link number, e.g. chain link 5")
         print("\n\n".join(chain.render_link(c, n, width) for n in numbers))
     elif args.action == "show":
-        print(chain.render_show(c, ids()))
+        staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        went = fold.folded_map(c.root or c.folder.parent) if staged else {}
+        for i in [i for i in staged if i in went and not any(s.id == i for s in c.staged())]:
+            print(f"{i} was folded into the chain as {went[i]} (chain-inbox/FOLDED.tsv)")
+            terms = [went[i] if t.upper() == i else t for t in terms]
+            staged.remove(i)
+        unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
+        if unknown:
+            raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
+        terms = [t for t in terms if not prep.STAGED_ID.match(t.upper())]
+        parts = ([chain.render_show(c, ids())] if terms or not staged else []) + \
+                ([chain.render_show_staged(c, staged)] if staged else [])
+        print("\n\n".join(parts))
     elif args.action == "read":
-        print("\n\n".join(chain.render_read(c, i, limit=args.lines) for i in ids()))
+        staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
+        if unknown:
+            raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
+        terms = [t for t in terms if not prep.STAGED_ID.match(t.upper())]
+        parts = ([chain.render_read(c, i, limit=args.lines) for i in ids()] if terms or not staged else []) + \
+                ([chain.render_read_staged(c, staged, limit=args.lines)] if staged else [])
+        print("\n\n".join(parts))
     elif args.action == "trace":
         print("\n\n".join(chain.render_trace(c, i, depth=args.depth, width=width, assumed=args.assumed)
                           for i in ids()))
@@ -727,14 +773,31 @@ def cmd_chain(args) -> int:
         print(chain.render_depth(c))
     elif args.action in ("find", "settings", "builds"):
         kinds = {"settings": "S", "builds": "B"}.get(args.action, args.kind)
-        rows = c.find(terms, kinds=kinds, link=args.link, label=args.label, standing=args.standing)
+        found = c.search(terms, kinds=kinds, link=args.link, label=args.label, standing=args.standing,
+                         exact=args.exact, inbox=not args.no_inbox and args.action == "find")
         if args.state:
-            rows = [r for r in rows if r.state_cell.lower().lstrip("* ").startswith(args.state.lower())]
+            found.rows = [r for r in found.rows if r.state_cell.lower().lstrip("* ").startswith(args.state.lower())]
         if args.json:
-            _print_json([r.as_dict() for r in rows])
+            rows = found.rows if args.limit <= 0 else found.rows[:args.limit]
+            _print_json({"every_word": found.every_word, "searched": found.notes(),
+                         "lines": [dict(r.as_dict(), score=round(found.scores.get(r.id, 0.0), 3)) for r in rows],
+                         "staged": [s.as_dict() for s in found.staged]})
         else:
-            print(chain.render_rows(rows, width))
-            print(f"\n{len(rows)} line(s). Read one in full with: chain show <ID>; its evidence with: chain trace <ID>")
+            print(chain.render_found(found, width, limit=args.limit))
+    elif args.action == "recall":
+        result = recall.run(c, k=args.k)
+        if args.json:
+            _print_json(result)
+        else:
+            print(recall.render(result))
+        return 0 if result["ranked"]["missed_required"] == 0 else 1
+    elif args.action == "verify":
+        results = verify.run(network=args.refs, only=[t.upper() for t in terms] or None)
+        if args.json:
+            _print_json({"checks": results})
+        else:
+            print(verify.render(results))
+        return 1 if any(r["status"] == "fail" for r in results) else 0
     elif args.action == "open":
         print(chain.render_open(c, width, needs=args.needs, by_impact=args.impact))
     elif args.action == "weak":
@@ -766,6 +829,62 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action == "fold":
+        root = c.root or c.folder.parent
+        files = [Path(t) for t in terms]
+        if not files:
+            raise ManifestError("chain fold FILE.jsonl ...: name the decision files (chain-inbox/README.md, the protocol)")
+        try:
+            res = fold.fold(root, files, args.date or datetime.date.today().isoformat(), write=args.write)
+        except (ValueError, KeyError) as e:
+            raise ManifestError(f"chain fold: {e}")
+        for p_ in res.problems:
+            print(f"problem: {p_}")
+        for sid, why in res.holds:
+            print(f"held back: {sid}: {why}")
+        print(("written: " if args.write else "would write (add --write): ") + res.summary())
+        if args.write:
+            print("Now: chain check (it names lines that still rest on a replaced line), chain index --write, "
+                  "chain prep, chain inbox --write, chain plan --write, the tests.")
+        return 1 if res.problems else 0
+    elif args.action == "page":
+        numbers = link_numbers()
+        if args.write and not numbers:
+            changed = c.sync_pages()
+            print("\n".join(f"rewrote the Pages table of chain/{n}" for n in changed) or "Every Pages table is current.")
+            return 0
+        if args.write:
+            if len(numbers) != 1:
+                raise ManifestError("chain page --write opens one link's next page: name one link (chain page 5 --write)")
+            try:
+                name = c.write_page(numbers[0])
+            except ValueError as e:
+                raise ManifestError(str(e))
+            print(f"wrote chain/{name} and its row in chain/{c.links[numbers[0]].file}'s Pages table\n"
+                  f"Now: chain check, chain index --write, chain plan --write.")
+            return 0
+        room = {r["file"]: r for r in c.room()}
+        for n in numbers or sorted(c.links):
+            link = c.links[n]
+            print(f"link {n}: {link.title.split(':', 1)[-1].strip()}")
+            for name in link.pages:
+                r = room[name]
+                room_left = (f"{r['free']:,} free" if r["free"] >= 0 else
+                             f"full, {-r['free']:,} of its {chain.LINK_RESERVE:,}-byte reserve used by marks and edits")
+                print(f"  page {r['page']}  chain/{name}  {r['bytes']:,} of {r['budget']:,} bytes, {room_left}  "
+                      f"{c.holds(name)}")
+            last = link.pages[-1]
+            if len(link.pages) > 1 and not c.page_rows(last):
+                print(f"  next lines go on page {room[last]['page']} (it has none yet)")
+            else:
+                print(f"  --write would open chain/{chain.next_page_name(last)}")
+    elif args.action == "plan":
+        root = c.root or c.folder.parent
+        only = int(terms[0]) if terms else 0
+        if args.write:
+            print(f"wrote {plan.write_plan(root, c)}")
+        else:
+            print(plan.render_plan(plan.plan(root, c), c, only), end="")
     elif args.action in ("prep", "audit"):
         root = c.root or c.folder.parent
         if args.action == "prep":
@@ -773,10 +892,19 @@ def cmd_chain(args) -> int:
                 print(f"wrote {name}")
         result = prep.write_audit(root, c)
         bad = [l for l in result["staged"] if not l["ok"]]
-        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail (chain-inbox/AUDIT.md)")
+        files = result.get("files", [])
+        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail; whole files: {len(files)} line(s) with "
+              f"a possible personal detail (chain-inbox/AUDIT.md)")
+        if result.get("checks"):
+            counts = {k: sum(1 for r in result["checks"] if r["status"] == k) for k in ("pass", "fail", "skip")}
+            print(f"evidence checks (chain verify, no network): {counts['pass']} pass, {counts['fail']} fail, "
+                  f"{counts['skip']} skipped" + "".join(f"\n  {r['id']} fails: {r['detail']}"
+                                                         for r in result["checks"] if r["status"] == "fail"))
         for l in bad:
             print(f"  {l['id']} {l['where']}: {'; '.join(l['problems'])}")
-        return 1 if bad and args.action == "audit" else 0
+        for f in files:
+            print(f"  {f['where']}: {f['what']}: {f['text']}")
+        return 1 if (bad or files) and args.action == "audit" else 0
     elif args.action == "queue":
         ix = chainindex.Index(c)
         if not terms:
@@ -794,6 +922,35 @@ def cmd_chain(args) -> int:
             labels = " ".join(f"{k}x{v}" for k, v in q["labels"].items()) or "no label"
             print(f"{q['file']}:{q['line']}  {q['section']}\n    {q['status']}; links {q['links'] or '-'}; "
                   f"{q['words']} words, {q['lines_with_figures']} lines with figures; {labels}")
+    elif args.action == "inbox":
+        ib = inbox.Inbox(chain=c)
+        if args.coverage:
+            ix = chainindex.Index(c)
+            left = [q for f, deep in chainindex.folders(ix.root) for q in ix.queue(f, deep)
+                    if q["status"] == chainindex.READY]
+            for q in left:
+                print(f"{q['file']}:{q['line']}  {q['section']}  (links {q['links'] or '-'})")
+            print(f"\n{len(left)} ready section(s) not staged yet.")
+            return EXIT_FAIL if left else EXIT_OK
+        if args.json:
+            print(ib.render_export(), end="")
+            return EXIT_OK
+        found = ib.problems(terms if args.check else ())
+        if args.check:
+            bad = 0
+            for name, problems in found.items():
+                for line in problems:
+                    print(f"{name}: {line}")
+                bad += len(problems)
+            print(f"{len(found)} slice file(s); " + (f"{bad} problem(s)." if bad else "every one is in form."))
+            return EXIT_FAIL if bad else EXIT_OK
+        if args.write and ib.write():
+            print(f"wrote {inbox.INBOX}/{inbox.STAGED_NAME}")
+        print(inbox.render_totals(ib, found))
+        if ib.stale():
+            print(f"\n{inbox.INBOX}/{inbox.STAGED_NAME} is out of date (run: chain inbox --write)")
+            return EXIT_FAIL
+        print(f"\n{inbox.INBOX}/{inbox.STAGED_NAME} is current.")
     elif args.action == "check":
         problems = c.check()
         for line in problems:
@@ -835,6 +992,16 @@ def cmd_heat(args) -> int:
             texts.append(text)
             reports.append({"file": path, "report": rep, "pace": parsed["pace"]})
             worst = max(worst, rep["verdict"], key=("no-data", "cool", "warm", "hot").index)
+        if getattr(args, "bench", None):           # FPS 07 gap 9: the floor half of the same session
+            spath = os.path.join(args.bench, "summary.json")
+            try:
+                with open(spath, encoding="utf-8") as fh:
+                    bsum = json.load(fh)
+            except (OSError, ValueError) as e:
+                raise ManifestError(f"--bench {args.bench}: no readable summary.json ({e})")
+            texts.append(heatlog.format_floor(bsum, os.path.basename(os.path.normpath(args.bench))))
+            for r in reports:
+                r["floor"] = bsum.get("floor")
         if args.json:
             _print_json(reports)
         else:
@@ -866,11 +1033,19 @@ def cmd_heat(args) -> int:
     else:
         reading = heat.read(adb)
         verdict = heat.judge(reading, args.headroom, args.battery_c)
+    sdir = getattr(s, "dir", None)
+    prev = heat.previous_gpu_stats(os.path.dirname(sdir) if sdir else log.default_root(), sdir)
+    shares = heat.step_shares(prev["gpu_stats"], reading.get("gpu_stats") or {}) if prev else None
     s.record("heat.check", reading=reading, ready=verdict["ready"])
+    if shares:
+        extra["step_shares"] = {"since": prev["t"], "per_cent": shares}
+        s.record("heat.step_shares", since=prev["t"], per_cent=shares)
     if args.json:
         _print_json(dict({"reading": reading, "verdict": verdict}, **extra))
     else:
         print(heat.render(reading, verdict), end="")
+        if shares:
+            print(heat.render_shares(shares, prev["t"]), end="")
     if verdict.get("empty"):                   # nothing came back: the connection, as heat wait reports it
         return EXIT_DEVICE
     return EXIT_OK if verdict["ready"] else EXIT_FAIL
@@ -992,8 +1167,12 @@ def build_parser() -> argparse.ArgumentParser:
     la.set_defaults(func=cmd_launch)
 
     def bench_opts(x):
-        x.add_argument("--minutes", type=float, default=10.0)
+        x.add_argument("--minutes", type=float, default=float(stats.FLOOR_MIN_MINUTES + 1),
+                       help="minutes to measure (default %(default)g: minute 1 is not judged, and a floor verdict needs 20 judged minutes; chain D7.14, L7.19)")
         x.add_argument("--target", type=float, help="target fps (default: the manifest's cap)")
+        x.add_argument("--floor", type=float,
+                       help="the fps the floor verdict judges (default: the manifest's targets.sustained_fps, else the "
+                            "target): e.g. --floor 20 for Ocarina outdoors at a 30 cap")
         x.add_argument("--refresh", type=float, help="display refresh rate (default 120)")
         x.add_argument("--layer", help="SurfaceFlinger layer name, if auto-detection picks the wrong one")
         x.add_argument("--sample-s", type=float, default=5.0,
@@ -1027,7 +1206,7 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--arm", choices=("a", "b"), default="a")
     rp.add_argument("--runs", type=int, default=2)
     rp.add_argument("--tolerance", type=float, default=5.0, help="largest allowed spread between runs, in percent")
-    rp.add_argument("--cool-to", type=float, default=34.0, help="wait until skin/battery is at or below this (C); 0 = no wait")
+    rp.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
     rp.add_argument("--cool-max-min", type=float, default=15.0)
     rp.add_argument("--no-launch", action="store_true", help="you start the game yourself")
     rp.add_argument("--label")
@@ -1047,9 +1226,10 @@ def build_parser() -> argparse.ArgumentParser:
     ab = sub.add_parser("ab", help="run a manifest's A/B test: alternating runs, then a decision")
     ab.add_argument("manifest")
     ab.add_argument("test")
-    ab.add_argument("--runs", type=int, default=3, help="runs per arm")
+    ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
+                    help="runs per arm (default %(default)s: fewer names no winner, report 13)")
     ab.add_argument("--shuffle", action="store_true", help="random order instead of ABAB")
-    ab.add_argument("--cool-to", type=float, default=34.0, help="wait until skin/battery is at or below this (C); 0 = no wait")
+    ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
     ab.add_argument("--cool-max-min", type=float, default=15.0)
     ab.add_argument("--force-stop", action="store_true", help="force-stop GameNative before each launch")
     ab.add_argument("--no-launch", action="store_true", help="you start the game yourself")
@@ -1122,10 +1302,12 @@ def build_parser() -> argparse.ArgumentParser:
     ht.add_argument("action", choices=["log", "check", "wait"])
     ht.add_argument("paths", nargs="*", help="log: Banana Native log files (the game's Share log)")
     ht.add_argument("--table", action="store_true", help="log: also print every pace line as a Markdown table row")
+    ht.add_argument("--bench", help="log: an 'f7 bench' run folder of the same session: prints its floor verdict and "
+                                    "late frames per minute beside the heat verdict (FPS report 07, gap 9)")
     ht.add_argument("--json", action="store_true", help="print the result as JSON")
     ht.add_argument("--out", help="log: also write the report to this file")
     ht.add_argument("--max-min", type=float, default=30.0, help="wait: give up after this many minutes")
-    ht.add_argument("--headroom", type=float, default=heatlog.START_OK_HEADROOM,
+    ht.add_argument("--headroom", type=float, default=heatlog.START_TEST_HEADROOM,
                     help="check, wait: the thermal headroom that counts as cool (default %(default)s; 1.0 is "
                          "where severe throttling starts and 0.1 is 3 degrees)")
     ht.add_argument("--battery-c", type=float, default=heat.BATTERY_OK_C,
@@ -1136,20 +1318,39 @@ def build_parser() -> argparse.ArgumentParser:
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
-                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue", "prep", "audit"],
+                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue",
+                             "inbox", "prep", "audit", "plan", "page", "recall", "verify", "fold"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
                          "rests on a line, and the pages outside the chain that restate it (what to redo when it "
-                         "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: lines that "
-                         "hold every word. open: the open items (--needs, --impact). settings, builds: what can be "
+                         "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: the lines that "
+                         "hold every word in any of its forms (stem, British or American spelling, parts, synonyms), "
+                         "best first, standing lines first, then the lines staged in chain-inbox/ (--exact: every word "
+                         "as written, in ID order). recall: how well find reaches the lines the exam needed "
+                         "(chain/exam/grading/recall.json). verify [CHECK...]: check lines against their evidence itself, not "
+                         "the reports (the phone's logs and thermal dumps, the probe's result, the kit's code, the "
+                         "patch folders; --refs: the build refs on GitHub too); exit status 1 on a failure. "
+                         "open: the open items (--needs, --impact). settings, builds: what can be "
                          "changed, what could be built. weak: conclusions with nothing measured on a Fold 7 under "
                          "them. gaps: what nothing tests, proves or uses yet. depth: where each link's data comes "
                          "from. check: is the structure sound. next [LINK]: the next free IDs. export: all of it "
                          "as JSON. index [FOLDER]: the CHAIN-INDEX.md of each research folder (every file "
-                         "and section against the chain lines that cite it; --write writes them again)")
-    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again")
-    ch.add_argument("--status", help="queue: only this status (ready, needs, nothing)")
+                         "and section against the chain lines that cite it; --write writes them again). queue [FOLDER]: "
+                         "the sections no chain line cites: ready, staged or needing a label. inbox: the lines "
+                         "staged in chain-inbox/ (--check [FILE]: their form; --write: chain-inbox/STAGED.json; "
+                         "--json; --coverage: ready sections not staged yet). prep: stage the pool, rewrite indexes, audit "
+                         "every staged line (audit: only the audit). plan [LINK]: what waits for each link, the room "
+                         "its pages have left, the chain lines it contests (--write: chain-inbox/PLAN.md). page [LINK]: each "
+                         "link's pages, their room and the lines they hold (page LINK --write: open the link's "
+                         "next page, with the first page's tables and no lines, and add it to the first page's "
+                         "Pages table)")
+    ch.add_argument("--date", help="fold: the date to record in chain-inbox/FOLDED.tsv (default today)")
+    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again; "
+                                                         "inbox, plan: write their file; page: open the next page")
+    ch.add_argument("--status", help="queue: only this status (ready, needs, staged, nothing)")
+    ch.add_argument("--check", action="store_true", help="inbox: check the form of the slice files named (or all)")
+    ch.add_argument("--coverage", action="store_true", help="inbox: list the ready sections no staged line cites")
     ch.add_argument("terms", nargs="*", help="line IDs (show, read, trace, uses), link numbers (link, next), a file "
                                              "and section (sources) or words to search for (find, settings, builds)")
     ch.add_argument("--kind", default="", help="find: only these kinds of line, e.g. D or CL (D data, L logic, "
@@ -1158,7 +1359,17 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("--label", default="", help="find: only data with this label, e.g. F7")
     ch.add_argument("--state", default="", help="find, settings, builds: only lines whose state or status starts "
                                                 "with this, e.g. untested, idea, open, holds")
-    ch.add_argument("--standing", action="store_true", help="find: leave out replaced and withdrawn lines")
+    ch.add_argument("--standing", action="store_true", help="find: leave out replaced and withdrawn lines (they "
+                                                            "are listed after the standing lines otherwise)")
+    ch.add_argument("--exact", action="store_true", help="find, settings, builds: every word as written, in ID "
+                                                         "order (the search until 5 Dec 2026)")
+    ch.add_argument("--limit", type=int, default=25, help="find, settings, builds: show at most this many lines "
+                                                          "(0: all; default %(default)s)")
+    ch.add_argument("--no-inbox", action="store_true", help="find: leave out the lines staged in chain-inbox/")
+    ch.add_argument("--k", type=int, default=10, help="recall: count a line as reached in the first K "
+                                                      "(default %(default)s)")
+    ch.add_argument("--refs", action="store_true", help="verify: also read the build refs on GitHub (git "
+                                                        "ls-remote and fetch; needs the network)")
     ch.add_argument("--depth", type=int, default=0, help="trace: stop after this many levels (default: to the data)")
     ch.add_argument("--assumed", action="store_true", help="trace: list only the data under the line that was "
                                                            "neither measured on this phone nor read in source code")
@@ -1173,7 +1384,8 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("--width", type=int, default=170, help="shorten a line's text to this many characters "
                                                            "(default %(default)s)")
     ch.add_argument("--dir", help="read another chain folder (default: the repository's chain/)")
-    ch.add_argument("--json", action="store_true", help="find, settings, builds: print the lines as JSON")
+    ch.add_argument("--json", action="store_true", help="find, settings, builds, recall, verify: print the result as "
+                                                        "JSON")
     ch.set_defaults(func=cmd_chain)
 
     mp = sub.add_parser("maps", help="memory maps: how close a Banana Native log came to the limit, or read the "

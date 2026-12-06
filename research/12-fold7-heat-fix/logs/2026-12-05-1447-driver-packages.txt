@@ -1,0 +1,2 @@
+package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.api35.apk=com.qualcomm.qti.gpudrivers.sun.api35
+package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk=com.samsung.gamedriver.sm8750

@@ -1,0 +1,41 @@
+staged	action	link	compared_with	discrepancy	sure
+WLD11	hold		HELD.tsv	none	yes
+WLD3	hold		HELD.tsv	none	yes
+WLD17	hold		HELD.tsv	none	yes
+WND6	hold		HELD.tsv	none	yes
+WLD7	hold		HELD.tsv	none	yes
+VXD25	hold		HELD.tsv	none	yes
+KTD11	fold	6	D6.16, D6.4	staged figures 22 draws/3 passes/6,875/binding 3/Portal not in source; dropped	no: report only, PR not reachable
+KQD1	fold	6	D6.16 (rank 4), chain find: none	staged device/version/fps/ms not in source and cause overstated; corrected	no: report only
+JCD13	fold	10	D10.170, B10.4, chain find perfetto	line numbers differ (337-348 vs 326-352); not quoted	no: report only, Perfetto source not reachable
+VED6	fold	14	D14.15, D14.32, chain find: none	staged "logs it first": it is the second line	yes
+VED15	fold	14	D14.30, S14.3	none (report says exe name, code passes the exe path; path used)	yes
+VED9	fold	14	chain find: none	none	yes
+QTD25	fold	19	D19.62-D19.66, chain find: none	none	yes
+QUD34	fold	19	chain grep NUM_FRAMES_IN_FLIGHT: none	none	yes
+QVD16	fold	19	chain find: none	none	yes
+ZPD3	fold	19	chain grep RunGpuLoop: none	staged 100 s (should be 100 ms) and WaitYield attribution wrong; corrected from source	yes
+ZPD2	fold	14	D14.58, D17.3	staged DXVK 2.5.1 wrong, is 2.4.1	yes
+ZPD4	fold	14	chain grep SetMultithreadProtected: none	staged label [F7] wrong; [doc]	yes
+ZPD1	fold	7	chain grep: none	staged issue #624 wrong, row says #264; 'the rest' reworded to 'includes'	no: report only, issue not reachable
+JRD5	fold	18	B18.11, D18.26, O18.6	staged on-screen controls/no restart/branch/read date not in report; dropped	no: report only
+KZD4	fold	5	D5.136, D5.230	staged 3,532.8 MHz no-row clause not in report; dropped. Heading wording softened	no: report only, file not reachable
+KZD7	fold	5	D10.104, D5.230	staged 1.38 V lacked 'at least' (table 1.5 W or more)	yes
+WID23	held		D12.168, D12.371, D11.37	none	yes
+QED3	held		D13.222, D13.142, D2.9	none	yes
+UHD9	fold	11	D11.40, D11.41	none	no: report only, brief not reachable
+TQD10	fold	7	L7.15, chain grep: none	none	no: report only, one tester via Wccftech
+ZBD5	fold	14	D14.138, D12.354	staged reallocated and copied: code relocates; reworded	yes
+ZFD18	fold	14	D14.38, D14.21	none	yes
+UZD27	fold	2	D2.29, L2.10, C2.8	staged contrast 'unlike' reworded to the report's reading	no: report only
+ULD22	fold	18	D18.27, D18.60, O10.6	none	yes
+UGD5	fold	11	D11.41, D11.40	none	no: report only, article not read
+UUD15	held		D15.61, D15.1	none	yes
+THD12	fold	5	D3.19, D5.49, C5.13	staged 'yellow and red' omitted green; heat-throttle count x4 vs x5 in re-check, not used	no: report only, tracker not reachable
+QBD3	held		D8.51, D8.28, O8.7	none	yes
+XVL1	fold	5	L11.27, D5.239, D5.79, D5.96, C5.17	staged 48.5 ms (should be 48.6) and 'bound by GPU work' contradicted by newer L11.27; rewritten	no: rewritten from staged logic; own arithmetic
+TPL3	hold		D5.207, D5.8, D11.40, TSD33	none	yes
+XVL2	hold		O9.1, O9.8, O7.1, O7.3, D5.85, D5.74	still-open list stale (O7.1 replaced by O7.3)	yes
+XAL3	held		L13.62, D13.275, D13.51	none	yes
+KPO1	fold	9	O9.36, O9.37, D6.16	none; link chosen by sibling open items	yes
+UYO1	hold		D13.35, D13.31	none	yes

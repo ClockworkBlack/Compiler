@@ -2,22 +2,17 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 0; not cited: 11.
-- Sections: 75; in the chain: 0; not cited yet: 75.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 9 ready to fold in, 56 need a label first, 10 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Files: 11; cited by the chain: 5; not cited: 6.
+- Sections: 75; in the chain: 33; not cited yet: 42.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 39 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `MERGE.md`: Merging report 13: how the chain works, what is already wired in, what is left
-- `README.md`: Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
-- `claims-ledger.md`: Report 13: claims ledger
 - `notes/README.md`: Working notes behind report 13
-- `notes/gap-cpu-heat-budget.md`: The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
 - `notes/gap-error-bars.md`: Error bars on derived numbers: how sure each calculated figure is
 - `notes/gap-gpu-clock-readers.md`: Other ways to read the GPU clock: Perfetto, thermal service, sysfs and vendor tools, without root
 - `notes/verification/README.md`: Fact-check files
-- `notes/verification/gap-cpu-heat-budget.verify.md`: Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
 - `notes/verification/gap-error-bars.verify.md`: Verification of gap-error-bars.md (error bars on derived numbers: how sure each calculated figure is)
 - `notes/verification/gap-gpu-clock-readers.verify.md`: Verification of gap-gpu-clock-readers.md (other ways to read the GPU clock without root: Perfetto, thermal service, sysfs, vendor tools)
 
@@ -31,43 +26,43 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The chain this repository uses | **not cited yet** |
-| 2. Already wired in by this branch | **not cited yet** |
-| 3. Not applied: edits to the older reports | **not cited yet** |
-| 4. The STATE.md lines, for a conflicted merge | **not cited yet** |
-| 5. Check before merging | **not cited yet** |
+| 1. The chain this repository uses | **not cited yet**; staged as research-13-measurement-gaps-link9 |
+| 2. Already wired in by this branch | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
+| 3. Not applied: edits to the older reports | D5.198 |
+| 4. The STATE.md lines, for a conflicted merge | **not cited yet**; staged as XGD17 |
+| 5. Check before merging | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### README.md
 
 - **Title:** Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** D11.89, D11.90, D20.65, D20.76
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | **not cited yet** |
-| 2. Error bars: what to change in how numbers are stated | **not cited yet** |
-| 3. The CPU side of the heat budget | **not cited yet** |
-| 4. Reading the GPU clock | **not cited yet** |
-| 5. What this changes | **not cited yet** |
-| 6. Limits | **not cited yet** |
-| 7. Files in this folder | **not cited yet** |
+| 1. Bottom line | D5.214, D10.140 |
+| 2. Error bars: what to change in how numbers are stated | D5.226, D5.227, D5.228, D5.229, D20.80 |
+| 3. The CPU side of the heat budget | D5.230, D10.141 |
+| 4. Reading the GPU clock | D10.171, D11.103 |
+| 5. What this changes | (the file as a whole) |
+| 6. Limits | (the file as a whole) |
+| 7. Files in this folder | (the file as a whole) |
 
 ### claims-ledger.md
 
 - **Title:** Report 13: claims ledger
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** D18.70, D20.43
 
 | Section | Chain lines |
 |---|---|
-| How to read it | **not cited yet** |
-| Summary | **not cited yet** |
-| Gap-fill round of 4 December 2026 | **not cited yet** |
-| · Error bars on derived numbers | **not cited yet** |
-| · The CPU side of the heat budget | **not cited yet** |
-| · Other ways to read the GPU clock | **not cited yet** |
-| Further findings from the fact-checkers | **not cited yet** |
+| How to read it | (the file as a whole) |
+| Summary | (the file as a whole) |
+| Gap-fill round of 4 December 2026 | (inside it) |
+| · Error bars on derived numbers | D5.225, D5.229, D7.65, D7.66, D20.80 |
+| · The CPU side of the heat budget | D5.230, D5.231, D5.232, D10.141, D18.103 |
+| · Other ways to read the GPU clock | D10.169, D10.170, D11.101, D11.102, D11.104 |
+| Further findings from the fact-checkers | (the file as a whole) |
 
 ### notes/README.md
 
@@ -78,30 +73,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Files | **not cited yet** |
-| Read with the fact-check | **not cited yet** |
+| Read with the fact-check | **not cited yet**; staged as KZD1, KZD2 |
 
 ### notes/gap-cpu-heat-budget.md
 
 - **Title:** The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.181, D10.102, D18.76, D20.65, D20.66
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| Measurement and working tables | **not cited yet** |
-| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | **not cited yet** |
-| · B. Device-tree model against the tuner's table (inferred) | **not cited yet** |
-| · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | **not cited yet** |
-| · D. Worked estimates (inferred; every input labelled) | **not cited yet** |
-| Levers | **not cited yet** |
-| Readings to take once, on a cool phone | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| Summary | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Verbatim quotes | (the file as a whole) |
+| Measurement and working tables | (the file as a whole) |
+| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | (the file as a whole) |
+| · B. Device-tree model against the tuner's table (inferred) | (the file as a whole) |
+| · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | (the file as a whole) |
+| · D. Worked estimates (inferred; every input labelled) | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Readings to take once, on a cool phone | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/gap-error-bars.md
 
@@ -111,17 +106,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| Working tables | **not cited yet** |
-| · A. The repository's derived numbers, with an honest interval (inferred) | **not cited yet** |
-| · B. How many frames, minutes and sessions (inferred) | **not cited yet** |
-| · C. Which unit to count | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Summary | **not cited yet**; staged as KZD51 |
+| Claims | **not cited yet**; staged as GD111, KZD37, KZD38, KZD39 … |
+| Verbatim quotes | **not cited yet**; staged as KZD37 |
+| Working tables | **not cited yet**; staged as JAD21, JBD3, JBD4, JBD5 … |
+| · A. The repository's derived numbers, with an honest interval (inferred) | **not cited yet**; staged as KYD1, KZD61, KZD62 |
+| · B. How many frames, minutes and sessions (inferred) | **not cited yet**; staged as JBD3, JBD4, JBD5, JBD6 |
+| · C. Which unit to count | **not cited yet**; staged as JAD21 |
+| Levers | **not cited yet**; staged as XGD3 |
+| Contradictions with the earlier reports | **not cited yet**; staged as JAD1, JAD4, JAD5 |
+| Dead ends | **not cited yet**; staged as JAO1 |
+| Open questions | **not cited yet**; staged as JAO1 |
 | Sources | **not cited yet** |
 
 ### notes/gap-gpu-clock-readers.md
@@ -132,21 +127,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| What each source can and cannot show | **not cited yet** |
-| Recipes | **not cited yet** |
-| · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | **not cited yet** |
-| · B. The 20-second smoke test (no config file) | **not cited yet** |
-| · C. SQL (in the Perfetto UI's query box, or trace_processor_shell) | **not cited yet** |
-| · D. Without a computer | **not cited yet** |
-| · E. Overhead and heat of tracing | **not cited yet** |
-| The five-minute probe | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Summary | **not cited yet**; staged as JCD1 |
+| Claims | **not cited yet**; staged as GD8, JCD1, JCD10, JCD11 … |
+| Verbatim quotes | **not cited yet**; staged as JCD1 |
+| What each source can and cannot show | **not cited yet**; staged as GD8 |
+| Recipes | **not cited yet**; staged as GMD1, HD49, JAD6, JAD7 … |
+| · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | **not cited yet**; staged as HD49, JAD6, JAD7, JAD8 |
+| · B. The 20-second smoke test (no config file) | **not cited yet**; staged as UGD17 |
+| · C. SQL (in the Perfetto UI's query box, or trace_processor_shell) | **not cited yet**; staged as GMD1, JBD10, JBD7 |
+| · D. Without a computer | **not cited yet**; staged as JBD8, JBD9 |
+| · E. Overhead and heat of tracing | **not cited yet**; staged as JAD9 |
+| The five-minute probe | **not cited yet**; staged as GD8 |
+| Levers | **not cited yet**; staged as JCD1 |
+| Contradictions with the earlier reports | **not cited yet**; staged as JCD5 |
+| Dead ends | **not cited yet**; staged as JCO4 |
+| Open questions | **not cited yet**; staged as JCD4 |
 | Sources | **not cited yet** |
 
 ### notes/verification/README.md
@@ -159,14 +154,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.101, D10.104
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | **not cited yet** |
-| 2. Statements as the final report should carry them | **not cited yet** |
-| 3. New findings | **not cited yet** |
-| 4. Pages to keep out of the report, and leads not opened | **not cited yet** |
+| 1. Verdicts | (the file as a whole) |
+| 2. Statements as the final report should carry them | (the file as a whole) |
+| 3. New findings | (the file as a whole) |
+| 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
 
 ### notes/verification/gap-error-bars.verify.md
 
@@ -176,10 +171,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | **not cited yet** |
-| 2. Statements as the final report should carry them | **not cited yet** |
-| 3. New findings | **not cited yet** |
-| 4. Pages to keep out of the report, and leads not opened | **not cited yet** |
+| 1. Verdicts | **not cited yet**; staged as GD3, JAD2, JAD20, JAD22 … |
+| 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
+| 3. New findings | **not cited yet**; staged as GD3, JAD21, JAD24, JAD25 … |
+| 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md
 
@@ -189,7 +184,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | **not cited yet** |
-| 2. Statements as the final report should carry them | **not cited yet** |
-| 3. New findings | **not cited yet** |
-| 4. Pages to keep out of the report, and leads not opened | **not cited yet** |
+| 1. Verdicts | **not cited yet**; staged as JCD25, JCD4, JCD7 |
+| 2. Statements as the final report should carry them | **not cited yet**; staged as HD52 |
+| 3. New findings | **not cited yet**; staged as HD50, JCD20, JCD21, JCD22 … |
+| 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as JCO4 |

@@ -49,7 +49,7 @@ How to read this section: **Source** is what the research read on 2 Dec 2026. Wh
 
 - **What:** a profile row per title ID and update version, plus a one-tap device recommendation.
 - **How:** `dm/games/<title>/README.md` per game. Per the README, a game with a recommendation for your phone shows it at the top of its ⋯ page, where one tap applies it [doc]. A fork commit, "Keep profile parsing independent of aspect recommendation" (26 Nov 2026), shows that profiles and aspect recommendations are parsed separately [doc]. The `>= 0x80320000` driver gate comes from report 13 [lead]. The owner's driver 512.800.39 reports 0x80320027, which passes that gate [inferred].
-- **What it buys:** the Orbitals note recommends Turnip "over Qualcomm's drivers before 512.800" [vendor]. The owner is on 512.800, so the system driver should be tried first.
+- **What it buys:** Fire Emblem Fortune's Weave's profile (`dm/games/04007EF01F8AE000/game.tsv`, its `recommend` driver row), not the Orbitals note, recommends an installed Turnip on Qualcomm's own driver 512.x below 512.800, repeating the host's `qcom_old` test (`dm/gfx/vk_android/vka.h`); Orbitals' profile has no `recommend` row (Banana Native v0.3.54, `41b24b42ee`) [doc]. The owner is on 512.800, so the system driver should be tried first.
 - **Prior art:** Proton's protonfixes / umu-protonfixes (per-game Python fixes keyed by game ID), Lutris installers (YAML per game), Dolphin's GameSettings INI per game ID.
 - **Shell or engine:** both. The *schema* lives in the shell ([04](04-contract-profiles-day-one.md)). Each engine keeps its own native settings file, and the shell writes or suggests values.
 

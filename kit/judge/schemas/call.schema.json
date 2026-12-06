@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/call.schema.json",
+ "title": "One line of chain-inbox/judge/calls.jsonl",
+ "description": "Every request: no prompt text, its hash; tokens and credits as reported; est_tokens a quarter of the characters sent and received where the service reports none; job: the AI job it was counted against (kit/f7kit/observe.py).",
+ "type": "object",
+ "properties": {
+  "run": {
+   "type": "string"
+  },
+  "call": {
+   "type": "integer"
+  },
+  "at": {
+   "type": "string"
+  },
+  "kind": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "credits": {
+   "type": "number"
+  },
+  "job": {
+   "type": "string"
+  },
+  "prompt_chars": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "reply_chars": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "est_tokens": {
+   "type": "integer",
+   "minimum": 0
+  }
+ },
+ "required": [
+  "run",
+  "call",
+  "at",
+  "kind",
+  "status",
+  "items"
+ ],
+ "additionalProperties": true
+}
