@@ -8,7 +8,8 @@
 |---|---|---|
 | 22 (pilot, D22.32–D22.75) | done | spot-checked by the lead; committed `5abf270` |
 | 23 routes | done (57 D) | was running: **treat as unchecked** |
-| 24 heat, 25 phone | partly written when committed: **unfinished** | not started |
+| 24 heat | partly written when committed: **unfinished** | not started |
+| 25 phone | done (83 D; its folder finished after the commit, same size) | not started |
 | 26 Banana A | done (57 D) | was running: unchecked |
 | 30 Turnip A | done (95 D) | was running: unchecked (it had dates and hashes from the staging session that the reports lack) |
 | 42 Dolphin A | done (102 D) | partly: three flagged items checked and fixed; full row check was running |
@@ -37,6 +38,7 @@ Tokens per agent:
 | Fold 30 | 210,910 |
 | Fold 26 | 225,248 |
 | Fold 23 | 246,981 |
+| Fold 25 | 266,593 |
 | Check 42, part 1 | 90,696 |
 
 A fold of about 120 staged lines costs about 180–250 K tokens. A full check is expected to cost about 100–150 K tokens.
