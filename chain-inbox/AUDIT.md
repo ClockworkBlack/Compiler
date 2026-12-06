@@ -1954,7 +1954,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | NHD2 | `chain-inbox/2026-12-04-queue-labels/research-vulkan-link11-04.md:22` | touches B10.6, D10.34, M10.15: compare before folding in |
 | NLD1 | `chain-inbox/2026-12-04-queue-labels/research-vulkan-link13-01.md:17` | touches D13.16: compare before folding in |
 | NMD1 | `chain-inbox/2026-12-04-queue-labels/research-vulkan-link14-01.md:17` | touches D11.26: compare before folding in |
-| ED19 | `chain-inbox/2026-12-05-fold7-reads/data.md:25` | no link named; touches D11.12: compare before folding in |
+| FRD19 | `chain-inbox/2026-12-05-fold7-reads/data.md:25` | no link named; touches D11.12: compare before folding in |
 
 ## The judge's verdicts (AI, beside the checks above)
 
@@ -2065,7 +2065,7 @@ Staged lines, by what the evidence says of them:
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
-ED15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
+FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 
 ## The queue (sections no chain line cites yet)
 

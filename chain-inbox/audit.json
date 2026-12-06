@@ -90630,7 +90630,7 @@
    "from": "The phone, a cooled run"
   },
   {
-   "id": "ED1",
+   "id": "FRD1",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:7",
@@ -90651,7 +90651,7 @@
    "from": ""
   },
   {
-   "id": "ED2",
+   "id": "FRD2",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:8",
@@ -90672,7 +90672,7 @@
    "from": ""
   },
   {
-   "id": "ED3",
+   "id": "FRD3",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:9",
@@ -90693,7 +90693,7 @@
    "from": ""
   },
   {
-   "id": "ED4",
+   "id": "FRD4",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:10",
@@ -90714,7 +90714,7 @@
    "from": ""
   },
   {
-   "id": "ED5",
+   "id": "FRD5",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:11",
@@ -90735,7 +90735,7 @@
    "from": ""
   },
   {
-   "id": "ED6",
+   "id": "FRD6",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:12",
@@ -90756,7 +90756,7 @@
    "from": ""
   },
   {
-   "id": "ED7",
+   "id": "FRD7",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:13",
@@ -90777,7 +90777,7 @@
    "from": ""
   },
   {
-   "id": "ED8",
+   "id": "FRD8",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:14",
@@ -90798,7 +90798,7 @@
    "from": ""
   },
   {
-   "id": "ED9",
+   "id": "FRD9",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:15",
@@ -90819,7 +90819,7 @@
    "from": ""
   },
   {
-   "id": "ED10",
+   "id": "FRD10",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:16",
@@ -90840,7 +90840,7 @@
    "from": ""
   },
   {
-   "id": "ED11",
+   "id": "FRD11",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:17",
@@ -90861,7 +90861,7 @@
    "from": ""
   },
   {
-   "id": "ED12",
+   "id": "FRD12",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:18",
@@ -90882,7 +90882,7 @@
    "from": ""
   },
   {
-   "id": "ED13",
+   "id": "FRD13",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:19",
@@ -90903,7 +90903,7 @@
    "from": ""
   },
   {
-   "id": "ED14",
+   "id": "FRD14",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:20",
@@ -90924,7 +90924,7 @@
    "from": ""
   },
   {
-   "id": "ED15",
+   "id": "FRD15",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:21",
@@ -90946,7 +90946,7 @@
    "from": ""
   },
   {
-   "id": "ED16",
+   "id": "FRD16",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:22",
@@ -90967,7 +90967,7 @@
    "from": ""
   },
   {
-   "id": "ED17",
+   "id": "FRD17",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:23",
@@ -90988,7 +90988,7 @@
    "from": ""
   },
   {
-   "id": "ED18",
+   "id": "FRD18",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:24",
@@ -90997,7 +90997,7 @@
    "notes": [
     "no link named"
    ],
-   "text": "`cmd gpu vkjson \\| grep -o … \\| head -4` wrote an empty file: the Vulkan version lines were not read (retried as ED24)",
+   "text": "`cmd gpu vkjson \\| grep -o … \\| head -4` wrote an empty file: the Vulkan version lines were not read (retried as FRD24)",
    "labels": [
     "[F7]"
    ],
@@ -91009,7 +91009,7 @@
    "from": ""
   },
   {
-   "id": "ED19",
+   "id": "FRD19",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:25",
@@ -91035,7 +91035,7 @@
    "from": ""
   },
   {
-   "id": "ED20",
+   "id": "FRD20",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:26",
@@ -91056,7 +91056,7 @@
    "from": ""
   },
   {
-   "id": "ED21",
+   "id": "FRD21",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:27",
@@ -91077,7 +91077,7 @@
    "from": ""
   },
   {
-   "id": "ED22",
+   "id": "FRD22",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:28",
@@ -91098,7 +91098,7 @@
    "from": ""
   },
   {
-   "id": "ED23",
+   "id": "FRD23",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:29",
@@ -91119,7 +91119,7 @@
    "from": ""
   },
   {
-   "id": "ED24",
+   "id": "FRD24",
    "kind": "D",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/data.md:30",
@@ -91140,7 +91140,7 @@
    "from": ""
   },
   {
-   "id": "EL1",
+   "id": "FRL1",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:7",
@@ -91166,7 +91166,7 @@
    "from": ""
   },
   {
-   "id": "EL2",
+   "id": "FRL2",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:8",
@@ -91188,7 +91188,7 @@
    "from": ""
   },
   {
-   "id": "EL3",
+   "id": "FRL3",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:9",
@@ -91211,7 +91211,7 @@
    "from": ""
   },
   {
-   "id": "EL4",
+   "id": "FRL4",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:10",
@@ -91233,7 +91233,7 @@
    "from": ""
   },
   {
-   "id": "EL5",
+   "id": "FRL5",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:11",
@@ -91256,7 +91256,7 @@
    "from": ""
   },
   {
-   "id": "EL7",
+   "id": "FRL7",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:12",
@@ -91279,7 +91279,7 @@
    "from": ""
   },
   {
-   "id": "EL8",
+   "id": "FRL8",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:13",
@@ -91300,7 +91300,7 @@
    "from": ""
   },
   {
-   "id": "EL9",
+   "id": "FRL9",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:14",
@@ -91323,7 +91323,7 @@
    "from": ""
   },
   {
-   "id": "EL6",
+   "id": "FRL6",
    "kind": "L",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:15",
@@ -91344,14 +91344,14 @@
    "from": ""
   },
   {
-   "id": "EO1",
+   "id": "FRO1",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The other KGSL files of ED10, read over adb",
+   "text": "The other KGSL files of FRD10, read over adb",
    "labels": [],
    "label": "",
    "source": "",
@@ -91361,7 +91361,7 @@
    "from": ""
   },
   {
-   "id": "EO2",
+   "id": "FRO2",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:22",
@@ -91378,7 +91378,7 @@
    "from": ""
   },
   {
-   "id": "EO3",
+   "id": "FRO3",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:23",
@@ -91395,7 +91395,7 @@
    "from": ""
   },
   {
-   "id": "EO4",
+   "id": "FRO4",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:24",
@@ -91412,7 +91412,7 @@
    "from": ""
   },
   {
-   "id": "EO5",
+   "id": "FRO5",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:25",
@@ -91429,7 +91429,7 @@
    "from": ""
   },
   {
-   "id": "EO6",
+   "id": "FRO6",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:26",
@@ -91446,7 +91446,7 @@
    "from": ""
   },
   {
-   "id": "EO7",
+   "id": "FRO7",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:27",
@@ -91463,7 +91463,7 @@
    "from": ""
   },
   {
-   "id": "EO8",
+   "id": "FRO8",
    "kind": "O",
    "folder": "2026-12-05-fold7-reads",
    "where": "chain-inbox/2026-12-05-fold7-reads/logic-and-open.md:28",

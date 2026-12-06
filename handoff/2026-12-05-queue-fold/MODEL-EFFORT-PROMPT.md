@@ -4,7 +4,7 @@ Paste this into a new session on branch `ccr-5756739d-dxf694`:
 
 ---
 
-Read `CLAUDE.md`, then `handoff/2026-12-05-fold/QUEUE-FOLD.md`, `fold-brief.md`, `verify-brief.md` and `plan.json` in the same folder.
+Read `CLAUDE.md`, then `handoff/2026-12-05-queue-fold/QUEUE-FOLD.md`, `fold-brief.md`, `verify-brief.md` and `plan.json` in the same folder.
 
 **Step 1: evaluate.** Decide, with evidence, which model (Haiku, Sonnet or Opus) and which effort level (low, medium, high) each kind of agent work in this repository should use. The kinds are:
 1. folding staged lines into a chain link;

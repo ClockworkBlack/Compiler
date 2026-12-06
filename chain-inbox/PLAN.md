@@ -76,7 +76,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `42-q-dolphin-a.md` | 49,130 | 57,344 | 8,214 |  |
 | `43-q-dolphin-b.md` | 934 | 57,344 | 56,410 |  |
 | `44-q-dolphin-c.md` | 934 | 57,344 | 56,410 |  |
-| `45-phone-runs-and-reads.md` | 16,753 | 57,344 | 40,591 |  |
+| `45-phone-runs-and-reads.md` | 16,758 | 57,344 | 40,586 |  |
 | `research/STATE.md` | 29,104 | 32,768 | 3,664 |  |
 | `research/STATE.fixes.md` | 7,254 | 57,344 | 50,090 |  |
 | `research/STATE.open-items.md` | 13,917 | 57,344 | 43,427 |  |
@@ -131,7 +131,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 42 | 0 | 0 · 0 · 0 | - | 8,214 B | - | - |
 | 43 | 0 | 0 · 0 · 0 | - | 56,410 B | - | - |
 | 44 | 0 | 0 · 0 · 0 | - | 56,410 B | - | - |
-| 45 | 0 | 0 · 0 · 0 | - | 40,591 B | - | - |
+| 45 | 0 | 0 · 0 · 0 | - | 40,586 B | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 

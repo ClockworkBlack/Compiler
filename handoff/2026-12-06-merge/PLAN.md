@@ -2,7 +2,7 @@
 
 **Why.** Two lines of work grew from the same base (`685056e`, 4 Dec) and were never merged:
 
-- **This branch** (`ccr-5756739d-dxf694`): links 20 (the phone's runs and reads of 3–5 Dec), 21 (the branches merged on 4 Dec), 22 (the queue's findings), the queue folds in links 23–44 (written by agents on 5–6 Dec, partly checked), the kit's floor-test work of 5 Dec, and the model evaluation of 6 Dec (`handoff/2026-12-05-fold/MODEL-EVAL.md`).
+- **This branch** (`ccr-5756739d-dxf694`): links 20 (the phone's runs and reads of 3–5 Dec), 21 (the branches merged on 4 Dec), 22 (the queue's findings), the queue folds in links 23–44 (written by agents on 5–6 Dec, partly checked), the kit's floor-test work of 5 Dec, and the model evaluation of 6 Dec (`handoff/2026-12-05-queue-fold/MODEL-EVAL.md`).
 - **`ccr-ecf8ad58-30ngeg`**, which holds every other branch except the default branch's two automated runs: 1,499 staged lines folded into links 1–20, continuing on pages (`12-turnip-and-driver-loading.2.md`); its own link 20, "Measuring"; the fold tool (`f7 chain fold`, `chain-inbox/FOLDING.md`); STATE.md split into topic pages; the exam re-sat; the audit of 5 Dec; 362 tests.
 - **The default branch** `claude/fold7-research` has two automated runs no other branch has: the source pool of 5 Dec and a chain-prep run.
 
