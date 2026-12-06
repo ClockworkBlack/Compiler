@@ -16,7 +16,7 @@
 | 34 Wine A | done (87 D, 54.9 KB). 8 staged lines were left in the inbox for lack of room: VUD9, VZD9, VZD18, VZD19, WCD33, WCD40, WCD45, WCD46 | not started |
 | 38 DXVK A | done (81 D, 54.6 KB). 17 staged lines left out for room, sections cited from M38.1, M38.3, M38.4: VFD9, ZCD7, ZCD11, ZCD20–22, ZED1, ZED4, ZED5, ZED7, ZED8, ZED13, ZED17, ZED19–21. Fold them into a later DXVK link if they matter | not started |
 | 28 GPU A | done (85 D, 55.1 KB); QKD9 and QKD26 left out as minor | not started |
-| 27 Banana B, 31 Turnip B, 43 Dolphin B | folders **stopped** at 99 %: partial. Compare each link with its slices' fold notes; a slice without the note is not folded; a slice with a note may be half done; check rows against notes before continuing | not started |
+| 27 Banana B, 31 Turnip B, 43 Dolphin B | folders **stopped** at 99 % before writing anything: the links are empty skeletons and no slice of theirs is marked folded. Fold them from scratch | not started |
 | 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
 
 The link headers say every line "was checked again by a second reader": that is true only once that link's check is done. Slices whose note says "Folded into the chain on 6 Dec 2026" are folded (into a link above); the rest are not.
