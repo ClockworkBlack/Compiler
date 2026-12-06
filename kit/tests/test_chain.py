@@ -3,6 +3,8 @@
 The first class reads the Markdown with its own few regular expressions; the second asks the kit's chain reader
 (f7kit.chain, the 'f7 chain' command). Two readers that must agree: a mistake in one shows up against the other.
 """
+import contextlib
+import io
 import os
 import re
 import sys
@@ -11,7 +13,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from f7kit import chain  # noqa: E402
+from f7kit import chain, cli  # noqa: E402
 
 CHAIN = Path(__file__).resolve().parents[2] / "chain"
 KINDS = "DLCSBOM"
@@ -229,6 +231,21 @@ class ChainReaderTest(unittest.TestCase):
         self.assertEqual(c.rows["C1.2"].mentions, ["O2.1"])
         self.assertEqual(c.links[2].question, "What next?")
         self.assertEqual(c.links[1].counts, {"D": 5, "L": 3, "C": 3, "M": 1})
+
+    def test_a_moved_line_is_found_under_its_new_id(self):
+        c = fixture(outside={chain.RENUMBERED: "old_id\tnew_id\tdate\twhere\twhy\n"
+                                              "D99.1\tD1.1, D1.3\t2026-12-06\tchain/01-one.md\tmoved in the merge\n"
+                                              "TTD1\tTTD9\t2026-12-06\tchain-inbox/t\ta staged ID renamed\n"})
+        moved = chain.moved_lines(c.root)
+        self.assertEqual(moved["D99.1"]["new"], ["D1.1", "D1.3"])
+        self.assertNotIn("TTD1", moved, "a renamed staged ID is no chain line")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = cli.main(["--no-log", "chain", "show", "--dir", str(c.folder), "D99.1"])
+        self.assertEqual(rc, 0)
+        self.assertIn("D99.1 is now D1.1, D1.3", err.getvalue())
+        self.assertIn("D1.1", out.getvalue())
+        self.assertIn("D1.3", out.getvalue())
 
     def test_trace_goes_down_to_the_data(self):
         c = fixture()

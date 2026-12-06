@@ -1,0 +1,1075 @@
+[
+ {
+  "id": "D24.1",
+  "link": 10,
+  "verdict": "same",
+  "other": "D10.57, D10.59",
+  "why": "D10.57 holds the 3 Dec doctor reads (gpuclk refused, max_pwrlevel and thermal_pwrlevel both 0, bundle not stored) and D10.59 GameNative's game modes `standard, custom`; the rest of ours is a pointer to D45.8 and D22.22"
+ },
+ {
+  "id": "D24.2",
+  "link": 10,
+  "verdict": "same",
+  "other": "D10.61, D10.62",
+  "why": "same file and date; D10.61 has MemTotal and MemAvailable, D10.62 SwapTotal, SwapFree, the 4.1 GiB in use and the zram0 line of 1,408,068 kB; ours adds only a GiB conversion and a pointer to D45.13"
+ },
+ {
+  "id": "D24.3",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.63",
+  "adds": "Run E's status-0 lines at headroom 0.76–0.80 number 147: besides the 126 at 832–967 MHz (900 on 93, 967 on 21, 832 on 12, as D5.63), 21 read 1,200, 1,100 or 1,050 MHz; status 0 never read above 0.80",
+  "why": "D5.63 gives the 900/967/832 counts and the band but not the 21 top-step lines inside the same band, so the band is not all cut; recounted in timeline.tsv (147 rows: 900 x93, 967 x21, 832 x12, 1200 x10, 1100 x8, 1050 x3; max status-0 headroom 0.80)"
+ },
+ {
+  "id": "D24.4",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.81, D5.64",
+  "adds": "the row totals (366 of run A's 492 rows, 360 of run E's 400 at `KGSL 100 % (0)`) and that the rows at 0 % are title and menu lines of 77 draws or fewer; run E's 360th row at 100 % is a 61-draw line (03:10:59, log line 1220), which D5.81's cut at 100 draws leaves out (359)",
+  "why": "D5.81 holds the 100 % floor in play (366 in run A, 359 in run E: lines of 100 draws or more) and 0 % at the title screen; D5.64 the 160 MHz title screen at floor 0 in all three sessions (245 of 250 lines). Recounted in chain-inbox/2026-12-04-fold7-runs/timeline.tsv: run E has 360 rows at 100 %, one of them at 61 draws (timeline.tsv:618); every other row reads 0 % at 77 draws or fewer"
+ },
+ {
+  "id": "D24.5",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.52, D18.53",
+  "adds": "the warm-up's split: on 4 threads, 3285 made, 1 already there, 0 dropped; and that the frame path waited 0 ms",
+  "why": "D18.52 has 3286 of 3476 keys in 4.7 s at the title screen on 3 Dec (warm-up log line 501) and 3.5 s at run A's start (run A log line 460); D18.53 has no `took … ms (prewarm)` line in either; neither has the 4 threads, the made/already there/dropped counts or the frame path's 0 ms wait"
+ },
+ {
+  "id": "D24.6",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.65",
+  "adds": "the charge's span in the file: 47 % at 02:39:28 to 53 % at 02:43:40 (charging-events.tsv:2, :10)",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/charging-events.tsv:2-7 (47-50 %, 02:39:28-02:41:58: 2.03-3.62 A); :8-10 (51-53 %, 02:42:29-02:43:40: 3.93-4.00 A at 33.6-34.1 °C); :6 (33.1 °C is the 02:41:48 row, at 2.03 A)",
+  "why": "Ours puts 3.9-4.0 A and battery 33.1-34.1 °C on the whole charge from 47 to 53 %; the file shows 3.9-4.0 A only from 02:42:29 (51-53 %), at 33.6-34.1 °C, as D5.65 says, and 2.0-3.6 A before. The 8 drops of 02:41:00-02:41:38 are D5.66. Side note: D5.88 says the charge ran 'from 28 to 50 %' (run E's notes, line 7), but charging-events.tsv:10-11 read 53 % at 02:43:40 and at the unplug"
+ },
+ {
+  "id": "D24.7",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.67, D5.68",
+  "why": "D5.67 and D5.68 hold the unplugged rest (screen off, open, on a stand, room 20.6 °C): battery 34.1 to 25.2 °C in 13.6 minutes and a rest draw of about 70-90 mA at 3.9 V, about 0.3 W, 117 mA in the first minute; D5.180 repeats the 13.6 minutes"
+ },
+ {
+  "id": "D24.8",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.69, D5.88",
+  "adds": "the memory at each rest read: 7,489 MiB available and 5,371 MiB in swap on 3 Dec at 21:18 (RR2, beside D5.70); 7,244 MiB available on 4 Dec at 03:01 (RR6, beside D5.69)",
+  "right": "neither",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/charging-events.tsv:10-11 (53 % at 02:43:40 and at the unplug, 02:43:47); chain-inbox/2026-12-04-fold7-runs/readings.tsv:7 (RR6 at 03:01, kit log 20261204-030145-heat; its note says '15 min' and 'the 50 % charge'); research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:7 ('Charged 28 % to 50 %')",
+  "why": "True statement: on 4 Dec at 03:01, about 17-18 minutes after the unplug at 02:43:47 from a charge that ended at 53 %, the phone read thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C, 7,244 MiB available. Ours' '15 minutes' copies RR6's note, but the timestamps give 17-18 (D5.69's 'about 17' is right); D5.88's charge 'from 28 to 50 %' copies run E's notes, but the charge log reads 53 % (ours is right). The 3 Dec read is D5.70 (skin 34.3, headroom 0.64, battery 31.7) with ours adding the memory"
+ },
+ {
+  "id": "D24.9",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.71",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:177 (run A, 01:41:18, headroom 0.7: its first 0.70), :185-187 (01:41:58-01:42:08, 0.7), :193 on (01:42:38, 0.7 steadily); :86-87 (01:33:43 0.78, 01:33:48 0.80)",
+  "why": "Ours says headroom came back to 0.70 only at 01:42, about 9 minutes after the start; the pace lines first read 0.70 at 01:41:18, about 8 minutes after the start at 01:33:35, as D5.71 says, and hold it from 01:42:38. Ours' 01:42 is run A's notes' time (notes line 15). The rest of ours (0.69 at 01:28, 0.78 at the first line, 0.71-0.74 after, the notes' 0.72-0.74) is in D5.71"
+ },
+ {
+  "id": "D24.10",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.72, D5.73, D5.180",
+  "adds": "the start check's details: `heat wait` READY after 2.5 minutes at skin 35.6 °C (with headroom 0.69 and battery 33.3 °C, as D5.180); other apps closed; no cooler; room 20.6-21.1 °C (D5.72 gives 20.6 at the end); build `3924821`; Automatic settings off",
+  "why": "D5.72 holds the build-4 run on the system driver, Draw distance Auto, Keep cave walls on, open on a stand, case off, unplugged; D5.73 the charge to 57 %, unplug and restart; D5.180 the start check's battery 33.3 °C and headroom 0.69; none has the 2.5 minutes, the skin, the apps closed, the room range, the build or Automatic settings"
+ },
+ {
+  "id": "D24.11",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.75, D5.76",
+  "why": "D5.75 has status 3 on 331 lines at headroom 0.94-1.03; D5.76 the GPU cap 525-1,100 MHz (607-734 on 287 lines) and CPU caps 960-2,918 / 1,017-3,283 MHz with the common pairs; ours' remark on D45.4's common values is a note on a retiring line"
+ },
+ {
+  "id": "D24.12",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.77, D5.78, D5.79, D5.80",
+  "why": "the house (about 1,055 draws, 126 lines, 21.9 fps, GPU 36.0 ms at a 660 MHz median cap, replay thread 33.0 ms) and the porch (about 3,250 draws, 191 lines, 12.2 fps, GPU 76.0 ms at 734 MHz, replay thread 40.8 ms) are in D5.77-D5.80; ours' 'host CPU' is the replay thread's own CPU time"
+ },
+ {
+  "id": "D24.13",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.82, D5.83, D5.101, D5.102, D5.196",
+  "adds": "that run E's 922 MiB came once, during loading (line 1244, about 209 s into the log, among the save load's long frames)",
+  "why": "D5.82 and D5.83 hold run A's 1,090 MiB, 5,190 MiB in swap and 3,610 to 6,878 MiB; D5.101 and D5.102 run E's 922 MiB (line 1244), 1,289 MiB in the `[mem]` lines, 5,167 MiB and 2,898 to 8,829 MiB; D5.196 (added 6 Dec) that line 1244 is the background-compiles line. Only 'once, during loading' is new (run E log lines 1214-1268: long frames at 207.9-210.7 s)"
+ },
+ {
+  "id": "D24.14",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.84",
+  "adds": "that the battery passed 35 °C during run A (36.4 °C at the end) though the run started under it (33.3 °C at the start check, D5.180)",
+  "why": "D5.84 holds the end-of-run dump: status 3, skin 42.0 now and 45.0 cached, AP 43.0 and 50.3, battery 36.4 and 32.7; the remark on 35 °C is not stated there"
+ },
+ {
+  "id": "D24.15",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.85, D5.159",
+  "why": "D5.159 has the seven 30-second skin reads 42.0 to 36.0 °C; D5.85 the headroom 0.90 to 0.70, the battery 36.4 to 33.1 °C and READY after 3.0 minutes, open, screen off, unplugged; the comparison with A2 is a pointer to D45.7"
+ },
+ {
+  "id": "D24.16",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.87, D5.91",
+  "why": "D5.87 has the cooler on its own magnetic sheet on the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the start check, the phone unplugged, open, on a stand; D5.91 'as run A'. 'Not a ring plate' corrects only O9.8's old plan"
+ },
+ {
+  "id": "D24.17",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.88",
+  "adds": "thermal status 0 and CPU caps 3,532 / 4,473 MHz at run E's first lines (run E log lines 47 and 244)",
+  "why": "D5.88 has headroom 0.60, battery 27 °C and 51 % at the first overlay line (03:07, line 244); the 0.47 of 03:01 is D5.69"
+ },
+ {
+  "id": "D24.18",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.89, D5.90",
+  "why": "same five re-seats (3:14, 3:15, 3:21, 3:24-3:25, 3:30) and the AC blowing toward the phone about 3:29-3:34, from run E's notes"
+ },
+ {
+  "id": "D24.19",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.91, D5.92, D5.93",
+  "why": "D5.91-D5.93 hold Link's house in run E at cap 30, about 1,025 draws, status 0 throughout at 0.73-0.80, GPU cap 1,200 then mostly 900, CPU caps 2.0-2.7 GHz, 28.8 fps median, 29-30 from 03:16, GPU 27.0 ms and replay thread 26.1 ms; 161 against 162 lines is a cut by draws. Ours' 'host CPU 26.1 ms' is the replay thread's own CPU (D5.93: the encoder thread ran a further 17.8 ms on a core), so D5.93's wording is the one to keep"
+ },
+ {
+  "id": "D24.20",
+  "link": 5,
+  "link_why": "the porch under the cooler is a run E heat line; its twins D5.94-D5.96 are in link 5",
+  "verdict": "same",
+  "other": "D5.94, D5.95, D5.96",
+  "why": "D5.94-D5.96 hold run E's porch at cap 20 (about 3,090 draws): status 2 03:25-03:32 at 0.83-0.94, then status 1, then status 0 for about 6.5 minutes at 0.68-0.74 with every cap at its top, 11.95 fps, GPU 48.6 ms, replay thread 42.9 ms. Ours' 187 lines and 86 at status 2 count draws of 2,950 or more from 03:25:24; timeline.tsv has 192 cap-20 rows (status 2: 89, status 1: 23, status 0: 80), so the counts differ by the cut only. Ours' 'host CPU 42.9 ms' is the replay thread's own CPU, not the host's whole work: D5.96 has the encoder thread at 61.1 ms a frame on a core, which set the porch's frame (L11.28); keep D5.96's wording"
+ },
+ {
+  "id": "D24.21",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.97",
+  "why": "D5.97 has the overlay's 15-24 °C (15 from 03:34, 24 while the cooler had slid), the notes' 21, 19, 24 and 17 °C, and the room of 20.6 °C"
+ },
+ {
+  "id": "D24.22",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D20.41",
+  "right": "ours",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-0214-thermalservice-after-run-a.txt:18 (cached SKIN 45.0, mStatus=3) against research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt:18 (cached SKIN 37.6, mStatus=0); lines 12-17 of both dumps are identical (AP 50.3 at :13); chain-inbox/2026-12-04-fold7-runs/readings.tsv:8 (RR7's note says the same)",
+  "why": "D20.41 says run E's stale cached block 'still held run A's AP 50.3 °C and skin 37.6 °C'; the cached AP 50.3 is run A's, but run A's cached skin was 45.0 °C at status 3, and 37.6 at status 0 appears only in run E's dump. Fix D20.41: 'held run A's AP 50.3 °C (its other cached values too) and a skin of 37.6 °C, not run A's 45.0'. The rest of ours is D5.98 (status 0, skin 31.7, AP 29.8, BAT 16.1, SUBBAT 25.6), D5.99 (glass dry) and D5.100 (READY at once, skin 29.9, headroom 0.50, battery 21.1)"
+ },
+ {
+  "id": "D24.23",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D20.40",
+  "adds": "the end points: 51 % at run E's start (log line 244, 03:07) and 24 % at 03:42-03:43 (RR7, RR8)",
+  "why": "D20.40 has run E's 27 % in 34 minutes and that the cooler had its own charger; D5.88 has 51 % at the start; the 24 % end is in no standing line (D5.108's 50 to 28 % is the overlay's range from minute 2.4 to 29.0)"
+ },
+ {
+  "id": "D24.24",
+  "link": 5,
+  "link_why": "a hot start's heat state; its twins D5.103 and D5.104 are in link 5",
+  "verdict": "same",
+  "other": "D5.103, D5.104",
+  "why": "D5.103 has the 2 Dec 16:24 session at status 2, headroom 0.89, battery 35 °C, the warm-start notice and the start 8 s later; D5.104 the close for memory in the background after about 85 s; 'a notice does not stop a start' restates D5.103"
+ },
+ {
+  "id": "D24.25",
+  "link": 5,
+  "verdict": "new",
+  "why": "no standing line names the cooler's app. The same fact was staged as RD39, which the other line held: 'unverifiable and out of scope: the owner's dumpsys package output for the cooler's companion app is not stored, and the app is not needed to run the cooler or the games' (chain-inbox/HELD.tsv:40); the later truth check should weigh that"
+ },
+ {
+  "id": "D24.26",
+  "link": 5,
+  "verdict": "new",
+  "why": "no standing line has the manual's modes, buttons or charger minimum (S5.1 and D5.87 give run E's mode, charger and sheet; D5.141 the marketing figures). The same fact was staged as RD40, which the other line held: 'unverifiable: the cooler's printed manual is known only from the owner's photos, which are not stored; S5.1's edit uses run E's notes instead' (chain-inbox/HELD.tsv:41); the later truth check should weigh that"
+ },
+ {
+  "id": "D24.27",
+  "link": 10,
+  "link_why": "wireless debugging and adb on the phone are link 10's (D10.63, D10.64); the log path is Banana Native's (D18.54, D18.55)",
+  "verdict": "same",
+  "other": "D10.63, D10.64, D18.54, D18.55",
+  "why": "D10.63 and D10.64 hold wireless debugging switching itself off and the phone listed twice, so the kit would not pick one; D18.54 and D18.55 the older logs' folder, pulled with adb, and Share log sending only the newest"
+ },
+ {
+  "id": "D24.28",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.5, L5.54",
+  "adds": "each heavy window's value (at 160 MHz: 304.8, 303.5, 303.4, 221.4, 210.1, 284.8, 288.6 ms; at 222 MHz: 346.3, 209.0, 210.7, 255.7 ms), the rule (GPU busy over 200 ms), the line span 1297-1590 and draws 2,409-3,134",
+  "why": "D5.5 gives 7 windows' ranges (285-305 ms at 160 MHz, 209-211 at 222) and L5.54 all 11's ranges (210-305 and 209-346 ms) and about 2,400 against 2,700-3,100 draws; neither lists the values or the rule"
+ },
+ {
+  "id": "D24.29",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.112, L5.54",
+  "adds": "the scaling's assumptions (each window ran between 160 and 222 MHz, and GPU time went with 1/clock) and that no source shows time following 1/clock over a 5.4-7.5 times clock step",
+  "why": "D5.112 and L5.54 give 28-64 ms (16-36 fps), 38-47 ms with the clock reading one window late, and that the log holds no check that GPU time follows the clock"
+ },
+ {
+  "id": "D24.30",
+  "link": 18,
+  "link_why": "the frame threads of Banana Native F7 are link 18's subject; its twin D18.70 is there",
+  "verdict": "adds",
+  "other": "D18.70",
+  "adds": "the sample lines (1402, 1445, 1465, 1519, 1547, 1575, 1591 of the 1 Dec 23:30 log), which caps each window had (1,996 / 1,958 MHz in four, 1,785 / 1,689 in three; the ledger says 1,996 / 1,958 throughout), the encoder's 60.4-62.9 ms in the last three, and that as a pipeline the slower thread bounds the scene",
+  "why": "D18.70 has the two threads' 43.0-48.1 and 48.2-62.9 ms a frame at caps of 1,785 / 1,689 to 1,996 / 1,958 MHz over seven samples of one heavy scene, as a pipeline"
+ },
+ {
+  "id": "D24.31",
+  "link": 7,
+  "verdict": "new"
+ },
+ {
+  "id": "D24.32",
+  "link": 20,
+  "link_why": "error bars and test power are link 20's; its twin D20.43 is there",
+  "verdict": "adds",
+  "other": "D20.43",
+  "adds": "0.057 for 3 runs against 4, 0.008 for 5 against 5, 0.0625 for 5 pairs, and that two passing runs of two bound the share of failing sessions only below 78 %",
+  "why": "D20.43 has 2 / C(n+m, n), 0.10 for 3 against 3, 0.029 for 4 against 4 and 0.031 for 6 pairs"
+ },
+ {
+  "id": "D24.33",
+  "link": 7,
+  "verdict": "new"
+ },
+ {
+  "id": "D24.34",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.9",
+  "adds": "the gauge's error: 7 % in 20 minutes is 3.6 W within 3.1-4.1 W (two whole-percent readings good to ±1 point), not 3.3-3.8; a 5-minute drop cannot tell 2 W from 6 W (±50 %), 30 minutes is good to ±9 %",
+  "why": "D5.9 (partly replaced by L5.36, still standing for the test) has the reviewer's 7 % of 17.1 Wh in 20 minutes, about 3.6 W, with no bounds; no standing line has 3.1-4.1 W or the ±50 % and ±9 %"
+ },
+ {
+  "id": "D24.35",
+  "link": 5,
+  "verdict": "adds",
+  "other": "L7.2, D5.10",
+  "adds": "the median retention's range 47-64 %, so a break-even of 47-64 fps for a 30 cap; report 12's outdoor 3.6-5.6 W at a 20 cap is 0.9-1.9 times a 3-4 W budget and 0.6-1.9 times FPS 02's 3-6 W, inside it about half the time; the two budgets are not reconciled",
+  "why": "L7.2 has the median 52 %, about 58 fps, and the extreme runs (66 at 45.4 %, 45 at 66.9 %); D5.10 (partly replaced) the outdoor 3.6-5.6 W; neither compares them with the budgets"
+ },
+ {
+  "id": "D24.36",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.18, D20.2",
+  "adds": "the constant's name and value (`DEGREES_BETWEEN_ZERO_AND_ONE = 30.0f`), the 30 one-second samples, Android's note that the reported temperature 'doesn't have to be the actual temperature', and so that headroom converts to differences of Samsung's value, not to skin degrees",
+  "why": "D5.18 has the 30-degree scale (1.0 severe, 0.1 is 3 °C) and that Samsung keeps it is assumed; D20.2 the one-second sampling and the forecast's rules; neither quotes the HAL's caveat or draws its consequence"
+ },
+ {
+  "id": "D24.37",
+  "link": 20,
+  "link_why": "the spread between units of one model is a measuring caveat; its twins D20.62 and L20.28 are in link 20",
+  "verdict": "same",
+  "other": "D20.62, L20.28",
+  "why": "D20.62 has the 2019 study (two Nexus 6P units 10 % apart in performance, 12 % in energy) and L20.28 that a comparison across phones cannot be read without that spread"
+ },
+ {
+  "id": "D24.38",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.136",
+  "adds": "the table's other six-core points (1.7 W at 0.75 GHz, 2.8 at 1.56, 4.8 at 2.4, 5.7 at 2.75, 7.2 at 2.92) and the per-core division (a performance core about 0.45 W and a prime core about 0.85 W near 2.0 GHz; about 1.0 W at 2.9 GHz and 4.5 W at 4.1 GHz)",
+  "why": "D5.136 has the same tuner's table (helloklf/scheduler, '8GEN4' / sun) with six cores 3.7 W at about 2.0 GHz and over 10 W at 3.32 GHz and the prime pair's 3.5 W and 10 W, method not stated"
+ },
+ {
+  "id": "D24.39",
+  "link": 10,
+  "verdict": "same",
+  "other": "D10.104",
+  "why": "D10.104 has the same file (`sun.dtsi`, LineageOS lineage-22.2) and the four values 1792 / 238 and 1894 / 588 with the 2.47 times; ours' 5.7 % is 1894 / 1792, arithmetic"
+ },
+ {
+  "id": "D24.40",
+  "link": 5,
+  "verdict": "new"
+ },
+ {
+  "id": "D24.41",
+  "link": 5,
+  "verdict": "new"
+ },
+ {
+  "id": "D24.42",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D10.101, D10.95, D20.65",
+  "adds": "`dumpsys batterystats --cpu`; that `--measured-energy` is not in the help text; the power-stats HAL's eight energy types, with `CPU_CLUSTER` but no GPU; and that `dumpsys performance_hint` ends with CPU and GPU headroom lines",
+  "why": "D10.101 has the per-thread `stat` reads (hidepid=2, readproc, no debuggable build), D20.65 (standing but for the parts D24.43 and D10.134 replace) `/proc/stat` and `dumpsys performance_hint` during play, D10.95 `--power-profile` and `--measured-energy`; none has the rest, all untried on the Fold 7"
+ },
+ {
+  "id": "D24.43",
+  "link": 7,
+  "link_why": "what `f7 bench` samples is link 7's (the brief puts `f7 bench` there); O7.3 there cites this line",
+  "verdict": "adds",
+  "other": "D11.89",
+  "adds": "the CPU side of each `f7 bench` sample: each policy's `scaling_cur_freq` and the GPU's `gpu_busy_percentage` (bench.py lines 69-70) and, since 5 Dec, each policy's `scaling_max_freq` and `cpuinfo_max_freq` and `getprop sys.siop.level` (lines 78-81); so FPS 02's 'never the ceilings' is out of date",
+  "why": "D11.89 states the GPU side as the merged kit reads (`gpuclk`, else `clock_mhz`, the levels, `max_clock_mhz` and the step table; `heat check`'s `max_gpuclk`), and D10.134 that `heat check` reads `scaling_max_freq` and `cpuinfo_max_freq` (kit/f7kit/bench.py:66-83, heat.py:54-59); no standing line states the bench sample's CPU reads but O7.3's how-to, which cites D24.43 itself. D20.65 ('Partly replaced by D24.43, D10.134') and O7.3 cite D24.43: both need the moved line's new ID"
+ },
+ {
+  "id": "D24.44",
+  "link": 5,
+  "verdict": "new",
+  "why": "No standing line holds FPS 02's ceiling-log recipe for GameNative (grep: `vendor.perfservice` nowhere in links 1-20); O9.27 and O9.28 read some of the same nodes for other questions, and D11.89 and D24.43 hold what `f7 bench` now samples"
+ },
+ {
+  "id": "D24.45",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D7.4, D5.54, D7.12",
+  "adds": "the S25 Edge's GPU cap in that DroidPlay Core test: 1,200 to 832-734 MHz within minutes and 660 MHz after about 9 minutes of another run, read as FPS 02's heat signature (steps over minutes), against SSRM's policy signature, a drop within about 15 s at status 0 that lifts when the app closes",
+  "why": "D7.4 holds the S25 Edge's 15-minute DroidPlay Core runs without the GPU cap; D5.54 holds FPS 07's signs (ceilings falling within seconds at status 0 and reopening on close: policy; steps with the status: heat) without the 15 s figure; D7.12 holds the 14 s SSRM example on a Tab S8 Ultra. No line holds 832-734 or 660 MHz for the S25 Edge"
+ },
+ {
+  "id": "D24.46",
+  "link": 5,
+  "verdict": "new",
+  "why": "No standing line holds Samsung's 0-35 °C range, the S26 Ultra case test or the advice to take a hot phone's case off (C5.10 and S5.1 say 'case off' without this source)"
+ },
+ {
+  "id": "D24.47",
+  "link": 5,
+  "verdict": "new",
+  "why": "No standing line holds the Fold 7 inner screen's 419 / 1,333 cd/m² or report 12's 0.9-1.5 W screen estimate"
+ },
+ {
+  "id": "D24.48",
+  "link": 5,
+  "verdict": "new",
+  "why": "No standing line holds the folded-against-open surface readings or the Vivo X Fold 3 Pro result; O9.8 (arm D) and STATE leave folded against open unmeasured"
+ },
+ {
+  "id": "D24.49",
+  "link": 5,
+  "link_why": "bypass charging (Pause USB PD) is link 5's D5.53",
+  "verdict": "adds",
+  "other": "D5.53, D7.40, D7.41",
+  "adds": "FPS 02's test for whether the pause works on this model: a flat battery percentage and a battery current near zero over 30 minutes on a 25 W PPS charger, over wireless debugging, since the charging status alone does not show it",
+  "why": "D5.53 holds the pause's conditions (PPS 25 W or more) and that the phone keeps saying 'charging' with the current near zero; D7.40 and D7.41 hold that adb refuses `current_now` and that `dumpsys battery` prints `current now`. The 30-minute flat-percent test is in no line"
+ },
+ {
+  "id": "D24.50",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D6.12, D5.21",
+  "adds": "FPS 03's need of 45-63 million GPU cycles a frame for dense Kokiri views (2,400-3,430 draws) against the 15-20 million a 30 fps frame allows at 443-607 MHz; and that only the 23:30 log is stored",
+  "why": "D6.12 holds 33.6-76.9 million a frame from log3 (busy ms times clock), close to ours' 34-77 million from the 23:30 log's eleven windows, and D5.21 the 23:30 scene's 46 million; neither states the 45-63 million need or the 15-20 million budget"
+ },
+ {
+  "id": "D24.51",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D7.4, D5.33",
+  "adds": "that no run of 20 minutes or more with thermal or clock data exists for Ocarina on any 8 Elite device (searched 2 Dec); a POCO F7 Ultra's 7 minutes in Link's house (28.5 fps, CPU zone 98.0 °C, blamed on paging); a 192 s S25 log; an AYN Thor's (Adreno 740) 36 min 46 s at 19.7 fps rendered, 59.0 with frame generation; runs A and E now the longest",
+  "why": "D7.4 and D5.33 hold the S25 Edge's 15-minute runs; no line holds the POCO F7 Ultra, S25 or Thor runs or the 'no 20-minute run' finding (grep: '98.0', '192 s', '36 min')"
+ },
+ {
+  "id": "D24.52",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D20.74, D20.42, L20.8",
+  "adds": "what `--timestats` keeps per layer (`totalFrames`, `averageFPS`, a `presentToPresent` histogram: 1 ms buckets to 34 ms, 2 ms to 50, 4 ms to 150, 50 ms to 1,000), that a run dumps it every 5 minutes and subtracts, and that nothing was found on it for One UI",
+  "why": "D20.74 already holds that `--timestats` fits only as a cross-check, being cumulative with no bucket edge on 37.5 ms; D20.42 and L20.8 hold it as a second frame source. The fields, bucket widths, the 5-minute dump and the One UI note are in no line"
+ },
+ {
+  "id": "D24.53",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D20.78, D20.42, D20.74",
+  "adds": "the `--latency` ring's 4.2 s at 30 fps, and that `dumpsys gfxinfo` sees only HWUI frames (O9.6 names it only as a candidate second source)",
+  "why": "D20.42 holds the 127-frame ring and FrameTimeline's missing SurfaceView support (also D20.74); D20.78 holds the 1.06 s at 120 presented fps against the 1 s poll, with frames lost only when a poll starts about 60 ms late, which ours' 'can miss' does not contradict"
+ },
+ {
+  "id": "D24.54",
+  "link": 5,
+  "verdict": "adds",
+  "other": "L5.21, D5.196, D18.32",
+  "adds": "the marks' place in the code (`PASS_FPS`, heatlog.py line 92), and that the runner's 200 limit holds separately for slow graphics and slow compute pipelines (`SLOW_COMPILE_LOG_LIMIT`, line 100), so a logged 200 is a minimum",
+  "why": "L5.21 holds that `[SLOW]` never changes the heat verdict; D5.196 the pass marks 29 fps for a 30 cap and 19.5 for a 20 cap; D18.32's 'Was' text 'the 1 Dec logs counted 258, 200 and 200 slow compiles (200 is the logging limit)'. Checked: kit/f7kit/heatlog.py:92 `PASS_FPS = {30: 29.0, 20: 19.5}`, :100 `SLOW_COMPILE_LOG_LIMIT = 200  # ... the first 200 slow graphics and 200 slow compute pipelines`"
+ },
+ {
+  "id": "D24.55",
+  "link": 7,
+  "verdict": "new",
+  "why": "No standing line holds GTA V's benchmark switches (`-benchmark -benchmarkFrameTimes`), `commandline.txt`, the Benchmarks folder, pass 4's 117 s or the Thor's 10 % gap between the file's figure and frames over time"
+ },
+ {
+  "id": "D24.56",
+  "link": 7,
+  "verdict": "new",
+  "why": "No standing line holds FPS 07's protocol additions (battery and room within 1 °C across a series, 60-90 % charge at the start with the Xiaomi 17T Pro's 5 fps, no screenshots or recording, the route played once first); D5.43 is the heat check's pass rule"
+ },
+ {
+  "id": "D24.57",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.110",
+  "adds": "the reading a minute earlier, 1,130 MiB in swap at line 1124, so the game's swapped memory grew 3.2 GiB across about 7 s in the background, with a focus change between; how much the trip caused is unknown",
+  "why": "D5.110 holds only the later reading, 4,421 MiB in swap at line 1487 of the 23:30 log"
+ },
+ {
+  "id": "D24.58",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's throttle (`CoreTimingManager::Throttle`; grep: 'CoreTiming' nowhere in links 1-20)"
+ },
+ {
+  "id": "D24.59",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds `MaxFallback`, `CorrectTimeDrift` or the VI skip (grep: none in links 1-20)"
+ },
+ {
+  "id": "D24.60",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's `[Core]` timing and audio defaults (grep: `MaxFallback`, `RushFramePresentation`, `AudioPreservePitch` none in links 1-20)"
+ },
+ {
+  "id": "D24.61",
+  "link": 19,
+  "link_why": "a Dolphin setting: link 19 (the stager also named 5)",
+  "verdict": "new",
+  "why": "No standing line holds `PrecisionFrameTiming` (grep: none in links 1-20)"
+ },
+ {
+  "id": "D24.62",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds `RushFramePresentation`, the pitch merge or the hardcore-mode reset (grep: none in links 1-20)"
+ },
+ {
+  "id": "D24.64",
+  "link": 5,
+  "link_why": "run A's settings and the 1 Dec sessions as its comparison: link 5 (the stager also named 6)",
+  "verdict": "adds",
+  "other": "D18.42, D5.72, D5.74",
+  "adds": "the 23:30 log's line 398 (`projection near 0.100 far 1000.0 (draw distance 0)`: the game's own distance, unlike the manifest's first record) and run A's log line 372 reading the same `(draw distance 0)`",
+  "why": "D18.42 holds the 08:05 session's settings (Recommended, cap 30, Draw distance 150, Fog Light); D5.72 and D5.74 hold run A at Draw distance Auto, 'not the 08:05 settings'. The 23:30 line 398 appears only in O9.2's how-to, which is answered, and run A's line 372 in no line"
+ },
+ {
+  "id": "D24.65",
+  "link": 10,
+  "link_why": "privacy of the repository's dates: link 10 holds the commit-date and redaction lines (D10.115, D10.116, D10.132)",
+  "verdict": "new",
+  "why": "No standing line counts the patch files' `Date:` lines (grep: '+0000', 'Date:' none in links 1-20). Side note for the later truth pass: research/STALE-FIXED.md:526 says 34; the four folders this row names hold 35 (6 + 12 + 15 + 2, all +0000), but banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch (committed 4 Dec, 214f813) holds a 36th, also +0000, so 'the patch files hold 35' leaves one out"
+ },
+ {
+  "id": "D24.66",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D11.40",
+  "adds": "the Fold 7 unit's peak scores: 5,575 in Wild Life Extreme Unlimited (offscreen; range 5,575-6,955, n = 5, average 6,651, +19 %) and 6,126 on screen against 6,722 (+10 %), and that report 12's W1 calls 5,575 on-screen",
+  "why": "D11.40 holds the same Notebookcheck unit's sustained shares (51.5 %, 57.8 %) and its 'weaker cooling'; no line holds 5,575 or 6,126 (grep)"
+ },
+ {
+  "id": "D24.67",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D10.128",
+  "adds": "that the S25+ source has neither `/sys/kernel/gpu/gpu_governor` nor `gpu_available_governor`, so the GPU governor cannot be read or set through that folder on this chip",
+  "why": "D10.128 lists the SM-F966U source's `/sys/kernel/gpu/` files (no governor node among them) but does not state the absence; grep: 'gpu_governor' nowhere in links 1-20"
+ },
+ {
+  "id": "D24.68",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D10.34, D10.68",
+  "adds": "that AGI needs a validated device, the 8 Elite is not on its list, and Samsung Qualcomm phones failed without root in 2022 (AGI issue 1113): no AGI route on the Fold 7 even with a debuggable app",
+  "why": "D10.34 holds AGI's debuggable-app need and the root-only counters on Samsung Qualcomm phones; D10.68 that its device list stops at Adreno 660; O11.20 already expects AGI's device check may fail. FrameTimeline's SurfaceView gap is D20.42 and D20.74"
+ },
+ {
+  "id": "D24.69",
+  "link": 11,
+  "link_why": "a Vulkan extension of Qualcomm's: link 11 (the stager also named 5)",
+  "verdict": "new",
+  "why": "No standing line holds the extension's arrival in the Vulkan headers (1.4.348, `eff4c00112`, 3 Apr 2026); D11.19 holds that .39 lacks it, D11.35 that it shows only on Adreno 840 drivers, L10.4 that One UI 9's driver lacks it"
+ },
+ {
+  "id": "L24.1",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.29, L5.37",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:2-85 (the 3 Dec warm-up, status 0, headroom 0.71-0.80: GPU cap 1,200 MHz on all 84 lines); :86-213 (run A from its start to the save load, status 0, 0.71-0.80: 1,200 on all 105); :619-785 (run E's house at status 0, 167 play lines with 100 draws or more, headroom 0.57-0.80: 900 on 92, 1,200 on 25); :788-892 (run E's porch at headroom 0.83-0.94, status 2 on 89 and 1 on 14: 1,200 on 84 of 103, the top CPU pair 3,532 / 4,473 on 69)",
+  "why": "Ours' first sentence is run E's house alone (D24.3, which adds to D5.63); its reading 'headroom, not the status, predicts the clocks' fails: at the same status 0 and headroom 0.71-0.80 the warm-up and run A kept the GPU cap at 1,200 MHz on every line, and run E's porch at higher headroom kept the caps at the top. The caps follow the scene's load as well as headroom (L5.29, L5.37); C5.14 already says no cap reads heat with the game open. That 'GPU cap 1,200' is a real gate of the start check stands (D5.43, D5.115, D11.89)"
+ },
+ {
+  "id": "L24.2",
+  "link": 5,
+  "link_why": "the porch's GPU need at full clock against what heat and a cooler can give: link 5 (the stager also named 7)",
+  "verdict": "same",
+  "other": "L20.7, L11.34, D20.39, C20.6",
+  "why": "L20.7 holds 76.0 ms at 734 MHz scaling to 46.5 ms at 1,200 against 48.5 measured; D20.39 the porch's 53.7-58.3 thousand ms-MHz (million cycles) a frame at 660-1,200 MHz; L11.34 that 20 at the porch needs the top step and 30 about 1,750 MHz, beyond it; C20.6 and L3.6 the draws and distance as the lever. Ours' 40 and 60 million budgets are the same arithmetic"
+ },
+ {
+  "id": "L24.3",
+  "link": 18,
+  "verdict": "adds",
+  "other": "L18.19",
+  "adds": "'nor a CPU source': the compiles took no CPU worth counting in runs A and E (and a pointer to D45.3 for the later starts)",
+  "why": "L18.19 holds that the warm-up is done on this install and its compiles were no heat source in runs A and E. For the later truth pass: run A's log holds 2 and run E's 1 'pipeline made in the background' line (run E line 1245, 68.1 ms, after 'background pipeline compiles: 1 at once (was 4): MemAvailable 922 MiB' at line 1244), which both lines' wording should allow for"
+ },
+ {
+  "id": "L24.4",
+  "link": 5,
+  "verdict": "adds",
+  "other": "L5.35, L5.41, C5.19, D5.100",
+  "adds": "that `f7 heat wait`'s READY at 0.50 within a minute of taking the cooler off (D5.100) measures the cooler's chill, not a rested phone, so the check is read after the cooler has been off a while; and the battery's full 15-24 °C range under the cooler (D5.97) beside the 16.1 °C at the end",
+  "why": "L5.35 holds the chilled battery (15-19 °C, up to 5.5 °C under the 20.6 °C room), the dry glass and the dew-point risk; L5.41 and C5.19 that the battery temperature is a poor gate with the cooler on and SKIN lags. No line says a check right after the cooler comes off reads its chill"
+ },
+ {
+  "id": "L24.5",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D20.40, L5.36",
+  "adds": "the bound of the gauge's two whole-percent readings, about ±0.3 W, and the comparison with D5.10's 3.6-5.6 W for outdoors at a 20 cap",
+  "why": "D20.40 holds run E's 27 % in 34 minutes as about 8 W on 17.1 Wh with the cooler on its own charger; L5.36 holds 8.5 W (8.1-8.9) and that neither run came near the 2.5 and 3.5 W targets, replacing D5.9 and D5.10 in part. Ours' ±0.3 W is the percent rounding alone, L5.36's ±10 % the gauge and capacity too: not a contradiction"
+ },
+ {
+  "id": "L24.6",
+  "link": 7,
+  "verdict": "contests",
+  "other": "C7.8",
+  "right": "ours",
+  "evidence": "research/13-measurement-gaps/README.md:42 ('\"Two passing runs\" as proof of a floor | FPS 07 section 1 | Two passes of two only bound the share of bad sessions below 78 %'); :43 (four per arm, A B B A, or six pairs)",
+  "why": "C7.8 still states 'A floor is proven by two passing 30-minute runs from a cool start on different occasions' (from FPS 07, section 5); report 13, the newer check, finds two passes of two bound the share of bad sessions only below 78 %, so they are no verdict on a floor, as ours says. The A/B half (four per arm or six pairs) agrees with C7.8, L20.39 and C20.12; no standing line holds the 78 % bound"
+ },
+ {
+  "id": "L24.7",
+  "link": 5,
+  "verdict": "same",
+  "other": "L5.54, D5.112, L11.34",
+  "why": "L5.54 and D5.112 hold that the 23:30 log's 11 heavy windows scale to 28-64 ms at 1,200 MHz (16-36 fps), a lead, and that the 4 Dec porch reading (48.5 ms; 48.6 in D5.96) lies inside the bound; L5.54 partly replaces L5.2 and refines D5.5; L11.34 that 20, not 30, is what the porch's GPU allows at the top step"
+ },
+ {
+  "id": "L24.8",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L11.31, L11.28",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:787-977 (run E's porch with every cap at its top, CPU 3,532 / 4,473 MHz and GPU 1,200, 143 lines, medians: encoder on a core 61.2 ms, replay 43.0, recording 84.1, 11.9 fps; status 0 alone, 65 lines: 61.1, 42.9, 83.9, 11.9)",
+  "why": "Ours says that at the top clocks the host CPU needs about 43 ms, under a 50 ms frame, so 'the CPU limit lifts with a cool start'. The 43 ms (D45.5's 'host CPU about 43 ms') is the replay thread alone; the encoder thread ran about 61 ms a frame at the top caps and the recording 84 ms, so 20 fps was out of reach with every cap at its top (L11.28: higher CPU caps did not shorten the 84 ms; L11.31: cooling cannot supply it). Ours' first sentence (encoder 48-63 ms at 1.8-2.0 GHz bounding the scene at 16-21 fps, from the 1 Dec log's lines 1402-1591) does not conflict"
+ },
+ {
+  "id": "L24.9",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.181",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:213-577 (run A, 2,500 draws or more, status 3 on 193 of 194 lines: encoder 58.1 ms a frame, caps 1,996 / 1,958 MHz on 111); :619-977 (run E, 192 lines: encoder 61.0 ms, caps 3,532 / 4,473 on 144); D5.181's source: run A and run E logs' pace-cost lines",
+  "why": "Ours prices a prime core at 5.7 % more capacity a clock (the reference tree's capacity-dmips-mhz, D24.39, D10.108) and puts `DM_VK_AFF_ALL=63`'s cost at 6-30 %. D5.181, measured on this phone, has a prime core doing about 1.5 times the encoder's work a MHz of a performance core (58.1 × 1,958 against 61.0 × 2,745), 'not report 13's +5.7 %', so under status-3 caps the affinity would slow the encoder by tens of percent, not 6 %. D5.181's thread placement and ratio are [inferred] from clocks read once in 5 s over two runs, but it is this phone's evidence against a device-tree figure. Ours' power half (about 0.4 W a busy thread) D5.181 also cites, as report 13's figure at the 2 GHz clamp"
+ },
+ {
+  "id": "L24.10",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws Dolphin's pacing on the phone (plain sleep throttle, no VI skip, relaxing after 100 ms) or the `Dolphin.ini` route to an A/B of `PrecisionFrameTiming` (grep: none in links 1-20)"
+ },
+ {
+  "id": "L24.11",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.37",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:619-785 (run E's house, status 0, 30 cap, 167 lines with 100 draws or more, headroom 0.57-0.80: GPU cap 900 on 92, CPU pairs 1,996-2,745 MHz, 2,400 / 2,438 on 51); :786-977 (run E's porch at status 0, 20 cap, 80 lines, headroom 0.68-0.77: GPU 1,200 on 77, CPU 3,532 / 4,473 on 65)",
+  "why": "Ours' premise 'the CPU caps do not depend on draw distance' conflicts with L5.37 (and C5.14): the caps follow the app's load against its frame target as well as heat, and at the same status 0 the heavier porch got higher caps than the house at the same or higher headroom; draw distance changes that load, so run A's caps cannot be taken as independent of its distance setting. The rest of ours (run A's and the manifest's first 1 Dec record's settings differ; only the 23:30 session shares run A's distance, and it started hot) rests on D24.64 and is in no standing line; C5.13, the test ours says run A answers, is replaced by C5.14"
+ },
+ {
+  "id": "L24.12",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D11.40",
+  "adds": "the comparison of the unit's peak gap to the 'for Galaxy' field (about 10 % on screen, 19 % offscreen, D24.66) with its far larger sustained loss, so most of the gap is cooling, not silicon [inferred]",
+  "why": "D11.40 holds the unit's sustained shares (51.5 %, 57.8 %), lowest of the 'for Galaxy' phones, and Notebookcheck's blame of 'the weaker cooling'; the peak-against-sustained reasoning is in no line. Link 5 kept (the stager's): the conclusion is about cooling"
+ },
+ {
+  "id": "L24.13",
+  "link": 5,
+  "verdict": "new",
+  "why": "No standing line draws the heat lever left without a queue clock hint (less work a second; sleep to the next present, not spin); D11.19, D11.35, L10.4 and D28.63's Turnip list hold only that neither driver has `VK_QCOM_queue_perf_hint`, and B18.9 is about present pacing, not heat"
+ },
+ {
+  "id": "O24.1",
+  "link": 9,
+  "link_why": "a run to make next (no stager's link given): link 9, where O9.14 holds it",
+  "verdict": "same",
+  "other": "O9.14",
+  "why": "O9.14 is the clean repeat: run A and run E again the same night from the same rested start, AC off, the cooler firmly mounted, house then porch; it expects the cooled house to hold 30 at status 0 and the porch about 12 fps in both arms, as ours does, and adds the stand times (12 and 15 min) and the start headroom (about 0.50)"
+ },
+ {
+  "id": "O24.2",
+  "link": 10,
+  "link_why": "adb reads of the phone's energy and headroom reports (no stager's link given): link 10, beside O10.15",
+  "verdict": "adds",
+  "other": "O10.15",
+  "adds": "the expectation: no GPU rail and a CPU-cluster line at most (the power-stats HAL has `CPU_CLUSTER` but no GPU type, D24.42), and CPU and GPU headroom lines in `dumpsys performance_hint`, present but unproven; and the one-line command with `grep -i headroom`",
+  "why": "O10.15's how-to already runs `dumpsys batterystats --measured-energy` and `dumpsys performance_hint` during play, expecting empty channels (no rails) and the runner's ADPF session; it does not expect headroom lines or name the GPU and CPU-cluster rails. O20.19 asks whether Perfetto reports measured energy; O9.22 the 3-4 Dec runs' energy"
+ },
+ {
+  "id": "O24.3",
+  "link": 18,
+  "link_why": "a change to Banana Native F7's pace line, a build change in banana/ (no stager's link given): link 18; it serves link 5's D24.29 and L24.7",
+  "verdict": "new",
+  "why": "No standing open item asks for each window's time per GPU step in the pace line; O11.21 (a Perfetto GPU-clock trace) and O11.9 (time per step from `gpu_clock_stats` deltas) reach the same quantity by other routes, and L5.54 holds the one-window lag it would settle"
+ },
+ {
+  "id": "O24.4",
+  "link": 19,
+  "link_why": "a Dolphin setting in NFL Street (no stager's link given): link 19",
+  "verdict": "new",
+  "why": "O19.2's three NFL Street A/Bs (2x against 3x, Vulkan against OpenGL, the GPU driver) and O19.3 do not include `PrecisionFrameTiming`"
+ },
+ {
+  "id": "O24.5",
+  "link": 5,
+  "link_why": "a desk read of the 3 Dec audit's heat and GTA V fix lists (no stager's link given); it decides L24.11 and D24.64, both bound for link 5; its GTA V half concerns link 8",
+  "verdict": "new",
+  "why": "No standing line asks which of audit/2026-12-03/03-heat-and-phone.md's and 05-gta-v-and-wine.md's fixes are still outside the chain (grep: neither file is cited in links 1-20); the audit's README lists its queue (item 19: 'the rest of each file's fix queue')"
+ },
+ {
+  "id": "D26.1",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65, D19.53, D19.55",
+  "adds": "the folder's size at the pin (1,887 per-game INI files) and that a game file's settings sections are host configuration, its patches and codes emulated behaviour",
+  "why": "D19.65 holds that Dolphin's own Sys/GameSettings files (GN7.ini) form the GlobalGame layer, D19.53 how a game's files are found by ID, D19.55 GN7.ini's lines by version; no line holds the count or the settings/patches split"
+ },
+ {
+  "id": "D26.2",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds how Data/Sys reaches the Android APK (grep: 'assets/Sys' none in links 1-20)"
+ },
+ {
+  "id": "D26.3",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.66",
+  "adds": "the source's reason ('the performance boost is really needed', `MainSettings.cpp`) and that the desktop default went to off in `ee68efee` (Jul 2025) while Android kept it on, so a desktop guide's 'dual core off' is not Android's default",
+  "why": "D19.66 holds that Core/CPUThread is true only on Android, so the emulated CPU and the 'Video thread' are separate threads"
+ },
+ {
+  "id": "D26.4",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the boot-time rewrite of `DSP/DSPThread` or the DSP HLE default (grep: 'DSPThread', 'DSPHLE' none in links 1-20)"
+ },
+ {
+  "id": "D26.5",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line lists Dolphin's run-time thread names; D19.66 names only the 'Video thread' and the CPU thread, O20.18 asks for the main thread's clock"
+ },
+ {
+  "id": "D26.6",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds that dual core and MMU are read once at boot (`System::Initialize()`)"
+ },
+ {
+  "id": "D26.7",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's CPU core numbers or Android's list (grep: 'JITARM64' none in links 1-20)"
+ },
+ {
+  "id": "D26.8",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the CPU core fallback message or the interpreter-first boot"
+ },
+ {
+  "id": "D26.9",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line or S line of link 19 holds the CPU Core menu path (grep: 'CPU Core', 'JIT Recompiler' none in links 1-20)"
+ },
+ {
+  "id": "D26.10",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds `JitBase::JIT_SETTINGS` or the cache clear on a change (grep: none in links 1-20)"
+ },
+ {
+  "id": "D26.11",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's JIT setting defaults (grep: 'Fastmem', 'FPRF', 'AccurateNaNs', 'AccurateCPUCache' none in links 1-20)"
+ },
+ {
+  "id": "D26.12",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds `AccurateCPUCache`'s side effects or which JIT settings need a restart (grep: none in links 1-20)"
+ },
+ {
+  "id": "D26.13",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's per-category JIT debug switches (grep: 'JitOff' none in links 1-20)"
+ },
+ {
+  "id": "D26.14",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds what a full JIT clear does on ARM64 or its triggers"
+ },
+ {
+  "id": "D26.15",
+  "link": 19,
+  "link_why": "Dolphin's JIT code space: link 19 (the stager also named 10)",
+  "verdict": "new",
+  "why": "No standing line holds JitArm64's four 64 MiB code regions (grep: 'NEAR_CODE', '256 MiB' only DXVK's chunks in D14.14)"
+ },
+ {
+  "id": "D26.16",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the fastmem arena's 14 GiB reservation or its Android shared-memory source (grep: 'fastmem', 'ashmem', '14 GiB' none in links 1-20)"
+ },
+ {
+  "id": "D26.17",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's SIGSEGV handler on Android; D10.28 holds only that tombstones are readable through `adb bugreport`"
+ },
+ {
+  "id": "D26.18",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds page-table fastmem's commits or the flexible-page-size build flag (grep: none in links 1-20)"
+ },
+ {
+  "id": "D26.19",
+  "link": 19,
+  "link_why": "how Dolphin treats this phone's page size: link 19 (the stager also named 10, where the page size itself is D10.58)",
+  "verdict": "adds",
+  "other": "D10.58",
+  "adds": "that Dolphin most likely classes the 4,096-byte pages `HostPageType::SmallPages` and skips the large-page combining path (read from `GetHostPageTypeForPageSize()`, not run)",
+  "why": "D10.58 holds `f7 doctor`'s page size of 4,096 bytes on the Fold 7 (3 Dec); D10.9 and D10.119 the 4 KB kernel. No line holds Dolphin's page classing (grep: 'SmallPages' none). Its Source cell cites D45.8, which moves too"
+ },
+ {
+  "id": "D26.21",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds what turning Fastmem off leaves reserved (grep: 'fastmem' none in links 1-20)"
+ },
+ {
+  "id": "D26.22",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds JitArm64's opcode tables or the interpreter fallback's cost"
+ },
+ {
+  "id": "D26.23",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds which CPU options move work to the interpreter (grep: 'FALLBACK_IF', 'Float Exceptions' none in links 1-20)"
+ },
+ {
+  "id": "D26.24",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.9, S19.4",
+  "adds": "what each Shader Compilation Mode does on a missing specialised pipeline (`VertexManagerBase::UpdatePipelineObject()`): Specialized compiles it on the video thread, Exclusive Ubershaders always uses the uber pipeline, Hybrid queues it and draws with the uber one meanwhile, Skip Drawing queues it and skips the draw",
+  "why": "D19.9 holds the four modes and their numbers (the kit's 2 is Hybrid; the default Specialized) and S19.4 the kit's Hybrid choice; neither says what a mode does on a miss"
+ },
+ {
+  "id": "D26.25",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds that only the two ubershader modes precompile uber pipelines at start, or the longer first start it implies for S19.4's Hybrid Ubershaders; D19.9, S19.4 and C19.2 hold the mode, not its start cost"
+ },
+ {
+  "id": "D26.26",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the texture hash or Texture Cache Accuracy's sample counts (grep: 'CRC32', 'Texture Cache Accuracy' none in links 1-20)"
+ },
+ {
+  "id": "D26.27",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's texture cache cleanup thresholds"
+ },
+ {
+  "id": "D26.28",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the texture path's defaults (grep: 'GPUTextureDecoding', 'ArbitraryMipmap' none in links 1-20)"
+ },
+ {
+  "id": "D26.29",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the NEON texture decoder's or the ARM64 vertex loader's merges, or that 2609b most likely lacks both (grep: '97b33a25', 'vertex loader' none in links 1-20); D19.2 holds what 2609b's hotfix does carry"
+ },
+ {
+  "id": "D26.30",
+  "link": 19,
+  "verdict": "adds",
+  "other": "S19.8, D19.53, D19.9",
+  "adds": "what the two switches do: Load Custom Textures scans `Load/Textures` for the game's IDs and watches the folder; Prefetch Custom Textures preloads every texture",
+  "why": "S19.8 holds that both are off by default and the kit turns both on; D19.53 how the folder is found by the game's ID; D19.9 custom textures off by default"
+ },
+ {
+  "id": "D26.31",
+  "link": 19,
+  "link_why": "Dolphin's custom-asset budget: link 19 (the stager also named 10, where MemTotal is D10.14)",
+  "verdict": "new",
+  "why": "No standing line holds `CustomAssetCache`'s budget rule (grep: 'CustomAsset' none in links 1-20); D10.14 holds the MemTotal of 15,103 MiB it is applied to; O19.9 asks for the pack's size and MemAvailable with Prefetch on and off"
+ },
+ {
+  "id": "D26.32",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the custom-asset worker threads"
+ },
+ {
+  "id": "D26.33",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's graphics mods (grep: 'GraphicMods', 'EnableMods' none in links 1-20)"
+ },
+ {
+  "id": "D26.34",
+  "link": 19,
+  "link_why": "Dolphin's own counters: link 19 (the stager also named 7)",
+  "verdict": "new",
+  "why": "No standing line holds what Dolphin's FPS and VPS count (grep: 'CountFrame', 'VPS' none in links 1-20)"
+ },
+ {
+  "id": "D26.35",
+  "link": 19,
+  "link_why": "Dolphin's own frame-time log: link 19 (the stager also named 7, the floor's tools)",
+  "verdict": "new",
+  "why": "No standing line holds Log Render Time to File or its files (grep: 'render_times' none in links 1-20)"
+ },
+ {
+  "id": "D26.37",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's statistics overlays or their menu (grep: 'ShowFPS', 'Show Frame Times' none in links 1-20)"
+ },
+ {
+  "id": "D26.38",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.66, D19.55, D19.64",
+  "adds": "the per-frame statistics overlay (`OverlayStats`, default false), which shows draw calls, primitives and EFB peeks and pokes, so the cost of GN7.ini's EFB access line can be counted",
+  "why": "D19.55 holds GN7.ini's EFB access line (2606 to 2609b); D19.66 and D19.64 what one peek costs with access on and when the peek cache misses; no line holds `OverlayStats`"
+ },
+ {
+  "id": "D26.39",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65, D19.53, D19.55",
+  "adds": "that Dolphin's own game defaults arrive as pull requests, each key with a `#` comment above it saying what it avoids",
+  "why": "D19.53 holds that the three-character file (GN7.ini) reaches every ID starting GN7, i.e. every region; D19.65 that the kit's GN7E69.ini is a user (LocalGame) file above GN7.ini (GlobalGame); D19.55 quotes the comments ('Avoids broken custom character portraits')"
+ },
+ {
+  "id": "D26.41",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's Android sound back end or `AudioLatency` (grep: 'OpenSL', 'AudioLatency' none in links 1-20). Its `AudioBufferSize` 80, `AudioFillGaps` true and `AudioPreservePitch` false repeat D24.60 of this batch, which moves to link 19 too: fold the two without doubling"
+ },
+ {
+  "id": "D26.42",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65",
+  "adds": "the consequence that a game INI beats `-C`, and Android's JNI layer names (`LAYER_BASE_OR_CURRENT` 0, `LAYER_BASE` 1, `LAYER_LOCAL_GAME` 2, `LAYER_ACTIVE` 3, `LAYER_CURRENT` 4)",
+  "why": "D19.65 holds the layer order with CommandLine below LocalGame and GlobalGame, from which 'a game INI beats -C' follows; the JNI names are in no line"
+ },
+ {
+  "id": "D26.43",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's JIT block profiling or `DebugModeEnabled` (grep: none in links 1-20); it cites D42.44 and D42.45, which move too"
+ },
+ {
+  "id": "D26.44",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's missing `PerfMapDir` switch or its unpackaged validation layer; D13.74 is FEX's perf maps, D10.69 RenderDoc and GFXReconstruct"
+ },
+ {
+  "id": "D26.45",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's twice-written defaults or `99d82829` (grep: 'Kotlin', 'RetroAchievements' none in links 1-20)"
+ },
+ {
+  "id": "D26.46",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds that Dolphin's Android strings are English only"
+ },
+ {
+  "id": "D26.47",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's `AGENTS.md`; D12.182 (Mesa), D13.154 (FEX) and D14.34 (DXVK) hold the other projects' rules"
+ },
+ {
+  "id": "D26.48",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's `Contributing.md` rule on LLMs (grep: 'Contributing.md' none in links 1-20)"
+ },
+ {
+  "id": "D26.49",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.7, D18.35",
+  "adds": "the wiki's statement that Prepare is incremental: later runs reuse existing shaders and rewrite code only when its key changes, in a few minutes, so an app or game update re-prepares in minutes, not D18.7's 20-45",
+  "why": "D18.7 holds the first Prepare's 20-45 minutes; D18.35 the two keys and that a differing code key on an app-made pack starts a code rewrite ('Ready · updating game code'); neither gives the re-prepare's time or that existing shaders are reused"
+ },
+ {
+  "id": "D26.50",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.37, D4.23, D18.38",
+  "adds": "the vendored translator's version and parts (Ryujinx 1.3.2: three MIT projects, used by `dm/gfx/tools/dmsh_xlate`), the GPL file's name (`InstEmitAmpereMesh.cs`, NVN2 task and mesh stage memory, after switch2mac's `nx2_lower`), and that the built translator is therefore a GPL-3.0-or-later combined work",
+  "why": "D18.37 holds 'a mesh-lowering translator file' among the GPL parts and Ryujinx's translator as MIT; D4.23 'a GPL mesh translator file ported from Eglantine'; D18.38 that every APK with libdmsh_xlate.so is GPL-3.0-or-later. 'After switch2mac's nx2_lower' and 'ported from Eglantine' agree: research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md:10 quotes NOTICE.md, 'ported from switch2mac's nx2_lower (from Eglantine)'"
+ },
+ {
+  "id": "D26.51",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds Mario Tennis Fever's 35,045 shaders or the nx2android fixes (grep: '35,045', 'nx2android' none in links 1-20); D18.7 holds the Prepare time it scales"
+ },
+ {
+  "id": "D26.52",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds LayerWatch's shader-request role or its timers (grep: 'LayerService', 'Building shaders' none in links 1-20); D20.5 and L20.1 hold only LayerWatch's headroom reads in the F7 build"
+ },
+ {
+  "id": "D26.53",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds Banana Native's issue-digest workflow (grep: 'issue_digest' none in links 1-20)"
+ },
+ {
+  "id": "D26.54",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds the 1 Dec commit on verified upstream archives or Hokkaido's `UPSTREAM.txt` model; D18.3 holds v0.3.54's date, D4.32 and D4.33 Hokkaido's engines and the study's next steps"
+ },
+ {
+  "id": "D26.55",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds what `DM_VK_RAM_SAVER` 1 and 2 do (grep: 'RAM_SAVER', 'PSO_SLOTS' none in links 1-20); S18.8 and C3.6 hold only the advice (RAM saver only if Android keeps killing the game, never Strong)"
+ },
+ {
+  "id": "D26.56",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds `DM_MEM_FILEBACK`'s defaults or mechanism (grep: 'FILEBACK' none in links 1-20); D6.34 mentions RAM saver's file-backed pools in another phone's log"
+ },
+ {
+  "id": "D26.57",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds `DM_VK_PLACED_PROBE` (grep: none in links 1-20); D18.15 and D3.9 hold that placed maps fail on, and are not listed by, this phone's driver"
+ },
+ {
+  "id": "L26.1",
+  "link": 19,
+  "verdict": "contests",
+  "other": "S19.8, C19.2",
+  "right": "neither",
+  "evidence": "kit/f7kit/nfl.py:49 and :61 (`ini_text(..., cache_hires: bool = True)`, `CacheHiresTextures = True`: the kit turns Prefetch on, report 03's plan, untested); expert/dolphin/05-videocommon.md:363 (`CacheHiresTextures` 'preloads every texture') and :365 (the ~half-of-memory budget is `CustomAssetCache`'s; the note does not say the preload goes into that cache); O19.9 (open: no pack size known)",
+  "why": "S19.8 and C19.2 set Prefetch Custom Textures on in NFL Street's first settings (the kit's GN7E69.ini); ours says it should not be on by default without a MemAvailable reading. Neither is shown: the pack's size and Prefetch's memory cost on this phone are unmeasured, and O19.9 (which already names L26.1 and S19.8 as what it decides) is the reading. True now: Prefetch is on in the kit's file as an untested plan; ours' memory risk is an inference that also assumes the preload fills the custom-asset cache's ~7,550 MiB budget, which the expert note does not state. Fold ours as a caution pending O19.9, and mark S19.8's 'on' provisional, not one over the other"
+ },
+ {
+  "id": "L26.2",
+  "link": 19,
+  "link_why": "Dolphin's own frame log as NFL Street's frame source: link 19 (the stager also named 7)",
+  "verdict": "new",
+  "why": "No standing line draws the `render_times.txt` route for NFL Street's floor test; O19.3's how-to uses `f7 bench` (grep: 'render_times' nowhere in links 1-20). It cites D42.102 (the menu's 'render_time.txt'), which moves too"
+ },
+ {
+  "id": "L26.3",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line lists Dolphin's threads on the Fold 7 or reads them per thread; L7.29 and O20.18 name only its CPU thread"
+ },
+ {
+  "id": "L26.4",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws the CPU-side difference between 2609b and a development build after 31 Oct; S19.1's '2609b or newer' rests only on the colour fix and GN7.ini's EFB line"
+ },
+ {
+  "id": "L26.5",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds which Dolphin settings need a restart for an A/B arm, or that a JIT clear's stutter falls outside a measured window"
+ },
+ {
+  "id": "L26.6",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line draws what Dolphin's AGENTS.md and Contributing.md leave this project to send; D19.37 holds the kit's GN7E69.ini, and STATE leaves every upstream report to the owner"
+ },
+ {
+  "id": "L26.7",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line computes the RAM saver's caps on this phone (15,103 / 4 = 3,776 MiB; / 6 = 2,517 MiB) or its effect on background compiles; C3.6, L3.18 and S18.8 hold only the advice (RAM saver only if Android keeps killing the game, never Strong), which ours does not contradict"
+ },
+ {
+  "id": "L26.8",
+  "link": 18,
+  "link_why": "a Banana Native setting (RAM saver) as the lever after a memory kill: link 18, where S18.8 holds the RAM saver advice and D26.56, its mechanism, moves (the stager named 5, heat)",
+  "verdict": "adds",
+  "other": "S18.8, C3.6",
+  "adds": "why RAM saver is the in-app lever after a memory kill: with it texture pools of 64 MiB or more are file-backed, so their clean pages leave memory without zram's compression cost, while each area load writes to flash",
+  "why": "S18.8 holds 'RAM saver (never Strong) only if Android keeps killing the game' and C3.6 that Strong is no longer advised; ours' 'the in-app lever to try first' after a session Android closed for memory (D5.12) agrees with that, and adds the file-backed mechanism and its flash cost"
+ },
+ {
+  "id": "O26.1",
+  "link": 19,
+  "verdict": "same",
+  "other": "O19.9",
+  "why": "O26.1 is already marked 'Replaced by O19.9'. O19.9 holds the same missing data, needs and expectation (no pack size known; a MemAvailable fall past 1 GiB a reason to leave Prefetch off) and decides L26.1 and S19.8; it corrects O26.1's how-to: `f7 heat log` reads only Banana Native logs, so MemAvailable comes from `dumpsys meminfo` or `f7 bench`'s samples"
+ },
+ {
+  "id": "O26.2",
+  "link": 19,
+  "link_why": "a Dolphin build question (no stager's link given): link 19",
+  "verdict": "new",
+  "why": "No standing line settles whether 2609b holds `97b33a25` and `47075151` (grep: neither hash in links 1-20)"
+ },
+ {
+  "id": "O26.3",
+  "link": 18,
+  "link_why": "Banana Native's readiness check and placed-map probe (no stager's link given): link 18, where D18.15 holds the phone's result",
+  "verdict": "answered",
+  "other": "D18.15, D11.19",
+  "why": "In part. The Qualcomm half is answered on this phone [F7]: its log reads 'placed maps: not advertised by the driver; a placed map does not work (vkMapMemory2 0, ...)' (research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:144; the same at research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:144), held in D18.15 and D11.19, so ours' expectation need not lean on other phones (D3.4). The Turnip V30 half (what V30 lists for placed maps, and whether it takes the two test maps) is in no standing line: keep it as the open item"
+ }
+]

@@ -103,6 +103,8 @@ SPINE_ROW = re.compile(r"^\| \[\d+\. ")
 # queue guesses no section into them, so they have no LINK_WORDS. Their numbers are never used again: the next new
 # link is 46.
 RETIRED_LINKS = frozenset(range(21, 46))
+# Where the lines of retired links (and renamed staged IDs) went: old ID, new ID(s), date, where, why.
+RENUMBERED = "chain-inbox/RENUMBERED.tsv"
 
 
 def unmarked(cell: str) -> str:
@@ -185,6 +187,25 @@ def counted_bytes(name: str, text: str) -> int:
 def split_cells(line: str) -> List[str]:
     """The cells of one table row; a pipe written as \\| stays inside its cell."""
     return [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+
+
+def moved_lines(root: Optional[Path]) -> Dict[str, Dict[str, object]]:
+    """Chain lines that live on under another ID, read from chain-inbox/RENUMBERED.tsv (the merge of 6 Dec 2026 moved
+    the lines of links 21-45 into links 1-20): old ID -> {"new": the line or lines it became, "date", "why"}. The
+    staged IDs the file also renames are left out."""
+    path = Path(root or REPO_DIR) / RENUMBERED
+    out: Dict[str, Dict[str, object]] = {}
+    if not path.is_file():
+        return out
+    lines = path.read_text(encoding="utf-8").splitlines()
+    head = lines[0].split("\t") if lines else []
+    for line in lines[1:]:
+        cells = dict(zip(head, line.split("\t")))
+        old = cells.get("old_id", "")
+        if ID.fullmatch(old):
+            out[old] = {"new": [x.strip() for x in cells.get("new_id", "").split(",") if x.strip()],
+                        "date": cells.get("date", ""), "why": cells.get("why", "")}
+    return out
 
 
 def ids_in(text: str) -> List[str]:

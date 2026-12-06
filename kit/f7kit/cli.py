@@ -707,10 +707,19 @@ def cmd_chain(args) -> int:
         found = [i for t in terms for i in chain.ids_in(t.upper())]
         if not found:
             raise ManifestError(f"chain {args.action} needs a line ID such as C8.4 (find one with: chain find <words>)")
+        moved = chain.moved_lines(c.root or c.folder.parent) if any(i not in c.rows for i in found) else {}
+        out: List[str] = []
         for i in found:
-            if i not in c.rows:
+            if i in c.rows:
+                out += [i] if i not in out else []
+            elif moved.get(i, {}).get("new"):
+                # a line of a retired link: name the line it became and show that one
+                print(f"{i} is now {', '.join(moved[i]['new'])} (moved {moved[i]['date']}; {chain.RENUMBERED})",
+                      file=sys.stderr)
+                out += [n for n in moved[i]["new"] if n in c.rows and n not in out]
+            else:
                 raise ManifestError(f"{i} is not a line of the chain (find one with: chain find <words>)")
-        return found
+        return out
 
     def link_numbers() -> List[int]:
         numbers = [int(x) for x in terms if x.isdigit()]
