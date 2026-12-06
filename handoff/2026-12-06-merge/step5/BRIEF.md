@@ -70,8 +70,8 @@ A TSV with these columns: staged ID, kind, slice file, line, and the link the li
 
 ## Output
 
-Write two files in the output folder your task names:
-- **`decisions.jsonl`**, in FOLDING.md's schema: one decision a line, folds first (data, then logic, conclusions and open items), then the helds and holds, then the edits.
+Write two files in the output folder your task names, which is in the repository (`handoff/2026-12-06-merge/step5/out-<batch>/`). **Write as you go:** append each decision and its notes row the moment you decide a line, never all at the end, so a stop loses nothing. Before you start, read both files if they exist: a line already decided there is done, so carry on from the next one. The files:
+- **`decisions.jsonl`**, in FOLDING.md's schema: one decision a line, in the order you decide them (the lead's script sorts them).
 - **`notes.tsv`**, one row a staged line, with the header `staged	action	link	compared_with	discrepancy	sure`:
   - **compared_with:** the chain lines you compared it with;
   - **discrepancy:** where the staged text and the source differ, or "none";
@@ -81,7 +81,7 @@ Then run `python3 kit/f7.py chain fold <output folder>/decisions.jsonl`, **witho
 
 ## Rules
 
-- Edit nothing in the repository: not the chain, the slices, STATE.md, reports or `banana/`.
+- Edit nothing in the repository but your output folder: not the chain, the slices, STATE.md, reports or `banana/`.
   - Write only in your output folder.
   - Never run `--write`, commit or push.
 - The repository is public. Put no personal details in a cell (account names, serials, signer hashes, dump paths, time zones) and no game material.

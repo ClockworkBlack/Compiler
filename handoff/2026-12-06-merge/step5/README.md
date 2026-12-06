@@ -10,7 +10,8 @@ The scripts were run from the session's scratch folder and name it. They are cop
 |---|---|
 | `BRIEF.md` | the agents' brief |
 | `batch-<B>.tsv`, `batches.json` | the batches: each staged line's ID, kind, slice file, line and the link it names; `P` is the pilot (links 1, 4, 9 and 15), and `L05a` … `L19c` are the rest, grouped by the link most of each slice's lines name, a slice never split |
-| `out-<B>/decisions.jsonl`, `out-<B>/notes.tsv` | each agent's decisions, in the schema of `chain-inbox/FOLDING.md`, and its notes: the chain lines compared, where the staged text and the source differ, and whether it is sure |
+| `out-<B>/decisions.jsonl`, `out-<B>/notes.tsv` | each agent's decisions, written as it goes, in the schema of `chain-inbox/FOLDING.md`, and its notes: the chain lines compared, where the staged text and the source differ, and whether it is sure |
+| `gate5.py` | the scripted gate, run on a batch before the lead reads it: the cells and labels, the fact's length, figures and hashes the fold adds that occur in neither its staged text nor its sources (or, for a hash, the clones), ranges across links, IDs of retired links, model names, e-mail addresses, UTC offsets, time-zone names, serials, staged-ID markers, and the marks' and edits' targets |
 | `review.py` | the lead's view of a batch: a word diff of each fold against its staged line, label and source changes, marks, edits, and the lines the agent was not sure of |
 | `lead-<B>.jsonl` | the lead's overrides, each read again at its sources: a decision replaced, a cell fixed, a label changed, marks dropped or set, an edit dropped or added |
 | `merge5.py` | writes `final-<B>.jsonl` (what `chain fold --write` ran) from the agent's decisions and the lead's overrides. A line that names a staged line not yet folded moves to `deferred-<B>.jsonl` and runs with a later batch. |

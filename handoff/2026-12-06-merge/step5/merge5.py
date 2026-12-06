@@ -12,7 +12,7 @@ or held in this file are moved to deferred-<B>.jsonl, to run after the batch tha
 Writes final-<B>.jsonl; prints what it changed."""
 import csv, json, re, sys
 from pathlib import Path
-R = Path('/home/user/Compiler'); S = Path('/tmp/claude-0/s/333219825567/scratchpad/step5')
+R = Path('/home/user/Compiler'); S = R / 'handoff/2026-12-06-merge/step5'   # the batch's records are kept in the repository
 B = sys.argv[1]
 decs = [json.loads(l) for l in open(S / f'out-{B}' / 'decisions.jsonl', encoding='utf-8') if l.strip()]
 extra = [Path(x) for x in sys.argv[2:]]                     # deferred files of earlier batches to run with this one
