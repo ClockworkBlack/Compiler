@@ -4,16 +4,16 @@ This folder is the project's reasoning in a form that can be followed step by st
 
 ## How to read it
 
-- Twenty-two links: 1–9 the reasoning as it ran; 10–19 the research tracks of 2–3 December, one layer each (the phone, GPU, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative, Banana Native, Dolphin and the ports); 20 the phone's runs and reads of 3–5 Dec; 21 the branches merged on 4 Dec; 22 the queue's findings. Each link names at its top the links it rests on and leads to.
-- Every line has an ID: **D** data, **L** logic, **C** conclusion, **O** open item; many links also have **S** settings (where each is in the app, and its state: in use, untested, unknown, ruled out, not available), **B** builds (idea, specified, built, run, proven, rejected) and **M** pointers to the detail. `D5.3` is the third data line of link 5. Logic, conclusions, settings and builds name the IDs they follow from, so any of them can be traced back to its evidence.
-- Data carries the research labels: [F7] measured on a Fold 7 (the line says whose when it is not the owner's), [8E] another Snapdragon 8 Elite device, [other] different hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]. A dash marks a line that records missing data.
+- Forty-four links: 1–9 the reasoning as it ran; 10–19 the research tracks of 2–3 December, one layer each (the phone, GPU, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative, Banana Native, Dolphin and the ports); 20 the phone's runs and reads of 3–5 Dec; 21 the branches merged on 4 Dec; 22 the queue's findings; 23–44 the rest of the queue, by layer. Each link names at its top the links it rests on and leads to.
+- Every line has an ID: **D** data, **L** logic, **C** conclusion, **O** open item; many links also have **S** settings (where, and its state), **B** builds and **M** pointers to the detail. `D5.3` is the third data line of link 5. Logic, conclusions, settings and builds name the IDs they follow from, so any of them can be traced back to its evidence.
+- Data carries the research labels: [F7] a Fold 7 (whose, when not the owner's), [8E] another 8 Elite device, [other], [doc], [vendor], [report], [inferred], [lead]; a dash marks missing data.
 - **Later links overrule earlier ones, and the phone's own logs overrule everything.** An overturned line stays, marked "Replaced by", "Withdrawn" or "Answered by"; each of links 1–8 ends with what later links changed.
-- Every data line's Source cell gives the report and section it was read from. Every link was checked line by line at its sources on 3 December (links 1–4 against reports 01–08 and 11, links 5–8 against the phone's stored log and the device results, links 10–19 against the research tracks' sources); the desk reads, the exam's fixes and the later cross-checks were each read at their sources before they went in. Reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 or a later research track checked, and report 13's raw 01 only as [lead].
-- Each open item says what it needs and, before it runs, what we expect and why, so a result can surprise us.
+- Every data line's Source cell gives the report and section it was read from. Every link was checked line by line at its sources on 3 December; the desk reads, the exam's fixes and the later cross-checks were each read at their sources before they went in. Reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 or a later research track checked, and report 13's raw 01 only as [lead].
+- Each open item says what it needs and what we expect, so a result can surprise us.
 
 ## Asking it
 
-`python3 kit/f7.py chain` reads the chain as a graph: `find WORDS`, `link N`, `show ID`, `read ID` (only the cited report section), `trace ID` (a line and everything it rests on, down to the data; `--assumed`), `uses ID` (everything that rests on a line, and the pages that restate it: what to redo when it changes), `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`. `index`: each research folder's `CHAIN-INDEX.md`.
+`python3 kit/f7.py chain` reads the chain as a graph: `find WORDS`, `link N`, `show ID`, `read ID`, `trace ID`, `uses ID`, `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`. `index`: each research folder's `CHAIN-INDEX.md`.
 
 ## The spine
 
@@ -41,6 +41,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 | [20. The phone's runs and reads](20-phone-runs-and-reads.md) | What did the phone show on 3–5 Dec? | 0.70 is 36 °C; bare runs hit severe in 3 min (D20.1, D20.4); cooled, the porch ran 12 fps (D20.5) | Start at 0.55; run C; GPU clock over adb (C20.1–C20.3) |
 | [21. Merged branches](21-merged-branches-4-dec.md) | What did the 4 Dec branches find? | Show CD key timed out (D21.1); route C hung (D21.2) | Tap again with logcat; GPU acceleration off (C21.1–C21.4) |
 | [22. The queue's findings](22-queue-findings-4-dec.md) | What does the 4 Dec staging change? | The 2 GHz CPU pair follows the skin (D22.1); a Turnip A/B changes more (L22.5) | Cool start; Automatic settings off; pin the name (C22.1–C22.3) |
+| 23–44. The queue, folded | What do the rest add? | Each was read again at its source | [23](23-q-routes.md) [24](24-q-heat.md) [25](25-q-phone.md) [26](26-q-banana-a.md) [27](27-q-banana-b.md) [28](28-q-gpu-a.md) [29](29-q-gpu-b.md) [30](30-q-turnip-a.md) [31](31-q-turnip-b.md) [32](32-q-turnip-c.md) [33](33-q-turnip-d.md) [34](34-q-wine-a.md) [35](35-q-wine-b.md) [36](36-q-wine-c.md) [37](37-q-wine-d.md) [38](38-q-dxvk-a.md) [39](39-q-dxvk-b.md) [40](40-q-dxvk-c.md) [41](41-q-dxvk-d.md) [42](42-q-dolphin-a.md) [43](43-q-dolphin-b.md) [44](44-q-dolphin-c.md) |
 
 ## Tracing one question
 

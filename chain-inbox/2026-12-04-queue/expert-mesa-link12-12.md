@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-mesa-link12-12` · **Prefix:** `WV` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 13 data lines
 
+> **Folded into the chain on 6 Dec 2026:** WVD1 is chain D30.74 (labelled [lead]: headlines only); WVD2 is D30.75; WVD3 and WVD4 are D30.13 and D30.14; WVD5 to WVD12 are D30.76 to D30.83; WVD13 is held by D22.29; WVL1 is L30.7 and WVL2 is L30.8; WVO1 is O30.8. Sections that staged nothing new are cited from M30.1 and M30.5.
+
 The recipes are written for Mesa authors, but their exemplar commits date fixes that separate V30 (Mesa main of 25 Apr 2026) from current Turnip. The most important finding: a DirectX 12 game on Turnip needs a 2 GiB storage-buffer range, which upstream gives the A830 only since 10 Jun 2026 (WSD32), and the SSBO-emulation fallback that hides the smaller limit (games such as DOOM Eternal draw "All enemies ... invisible" without it) never acts on an A8xx and did not exist before 10 Jun either (WVD3, WVD4), so V30 most likely has neither. The 12 file's own rule, that dates are landing dates, confirms the author-date corrections of the slices `expert-mesa-link12-09` and `-10`.
 
 ## Sections read

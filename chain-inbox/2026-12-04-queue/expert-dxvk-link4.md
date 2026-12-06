@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dxvk-link4` · **Prefix:** `VA` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 3 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VAD1, VAD2 and VAD3 are chain D23.43; VAL1 is L23.14. VAD1's quotation beyond "plainly marked as such" and VAD2's remark on the BSD notice are not in the note and were left out.
+
 Link 4's licence line (D4.23) names GameNative, Dolphin, Wine, FEX and Banana Native but not DXVK, which any DXVK package this project builds (B14.5) would carry. DXVK is zlib/libpng: a changed DXVK may be shipped if it is plainly marked as changed, and the third-party code in its tree keeps its own licences, none of them copyleft.
 
 ## Sections read

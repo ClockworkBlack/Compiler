@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dolphin-link1` · **Prefix:** `QG` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 7 of 8 data lines (src)
 
+> **Folded into the chain on 6 Dec 2026:** QGD1 and QGD2 are chain D23.37, QGD3 is D23.38, QGD4 and QGD5 are D23.39 (QGD5's main part is held by D19.18), QGD7 is D23.40; QGL1 is L23.12. QGD6 and QGD8 were not folded: section 8.3 does not say them (M23.6).
+
 How Dolphin's background shader compiler orders and delivers its work, re-read at the pinned Dolphin tree (`44f6a703cbf2`). It belongs to link 19, not link 1: it bears on NFL Street's stutter in Dolphin, not on the choice of route. The fact that matters on the phone: the background compiler runs one worker by default (`ShaderCompilerThreads` 1, not automatic), and a finished compile is picked up only at the next frame end, so with Hybrid Ubershaders a new effect is drawn by the ubershader for at least one more frame; and Compile Shaders Before Starting uses one thread on every Android device (D19.18).
 
 ## Sections read

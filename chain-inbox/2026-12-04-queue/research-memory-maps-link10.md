@@ -2,6 +2,8 @@
 
 > **Slice:** `research-memory-maps-link10` · **Prefix:** `YP` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 16 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YPD1 is chain D25.36, YPD2 D25.37, YPD3 D25.38, YPD4 D25.39 (the 25-hour wording kept as upstream's; 185,000 frames read as about 2.7 hours at 19 fps), YPD6 D25.40, YPD8 D25.41, YPD9 D25.42, YPD10 D25.43, YPD11 D25.44, YPD12 D25.45, YPD13 D25.46, YPD14 D25.47, YPD15 D25.48, YPL1 L25.3; YPD5 is held by D21.5, YPD7 by D21.4 (its reasons are D25.41 to D25.43 and D25.45), YPO1 by O21.3, YPD16 and section 4 of 04 are cited from M25.3, section 2 of 04 from M25.2.
+
 The chain holds the map crash only as "65,530 by default" (D7.23, D3.11). The memory-map track adds why: the limit is the kernel's default, only `init` may change it, and neither an app nor the adb shell may read it, so on the Fold 7 it is inferred, not read; and Banana Native's "N of 65530" counts lines, at least 631 of which on this phone are not maps, which is why every published crash sits 30 to 746 lines above 65,530. One figure is inconsistent: the arena's "25-hour session" ran 185,000 frames, about 2.5 hours at the walk's 19 fps.
 
 ## Sections read

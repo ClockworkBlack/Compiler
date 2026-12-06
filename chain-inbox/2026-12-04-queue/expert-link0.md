@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-link0` · **Prefix:** `QC` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 5 of 8 data lines (repo)
 
+> **Folded into the chain on 6 Dec 2026:** QCD1 and QCD2 are chain D23.54, QCD3, QCD4 and QCD6 are D23.55, QCD5 is D23.56, QCD7 and QCD8 are D23.57; QCL1 is L23.17.
+
 These two sections set how far the expert notes under `expert/` can be trusted when their lines enter the chain; they belong to no game link, so the chain's own method section (`chain/README.md`, "Keeping it true") is where they fold in. The finding that matters for folding: the anchor checker proves only that a name exists at the pin, and it checks a code-span word only when it looks like code (four or more characters with an underscore, an inner capital, or six or more capitals), so a short or single-word symbol is never checked. An expert line's `[src]` therefore still needs a re-read before it is trusted as a chain fact.
 
 ## Sections read

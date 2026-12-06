@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dolphin-link3` · **Prefix:** `QH` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 7 of 8 data lines (src)
 
+> **Folded into the chain on 6 Dec 2026:** QHD1 and QHD2 are chain D23.32, QHD3 and QHD4 are D23.33, QHD5 is D23.34, QHD6 is D23.35, QHD7 and QHD8 are D23.36; QHL1 is L23.10, QHL2 is L23.11; QHO1 is O23.2. The note's `[src]` lines were taken as read in the expert note, labelled [doc], not re-read at the pin.
+
 How Dolphin decides which value of a setting wins, re-read at the pinned tree (`44f6a703cbf2`). It belongs to link 19 (the kit's GN7E69.ini and Dolphin's settings), not link 3. What matters on the phone: a game INI's value beats the global one while the game runs, and Android writes a global setting with `LAYER_BASE_OR_CURRENT`, so changing in the global menu a key that the game's INI also sets lands in the run-only layer and is not saved; that is the mechanism under D19.17's backend override and under O19.1.
 
 ## Sections read

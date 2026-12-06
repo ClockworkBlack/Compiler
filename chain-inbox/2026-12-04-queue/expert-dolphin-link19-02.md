@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dolphin-link19-02` · **Prefix:** `QR` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 17 data lines (src)
 
+> **Folded into the chain on 6 Dec 2026:** QRD1–QRD17 are chain rows: QRD1 is D42.18, QRD2 is D42.19, QRD3 is D42.20, QRD4 is D42.21, QRD5 is D42.22, QRD6 is D42.23, QRD7 is D42.24, QRD8 is D42.25, QRD9 is D42.26, QRD10 is D42.27, QRD11 is D42.28, QRD12 is D42.29, QRD13 is D42.30, QRD14 is D42.31, QRD15 is D42.32, QRD16 is D42.33, QRD17 is D42.34; QRL1 is L42.2, QRL2 L42.3; QRO1 is O42.2. Sections 10.1, 10.2, 12, "How to change it", "In flux at the pin", "Terms" and "Not covered" of note 02, and section 2 of note 03, staged nothing new and are cited from M42.2 and M42.3.
+
 The second half of Dolphin's core model and the JIT's overview, re-read at the pinned tree (`44f6a703cbf2`). The finding that matters on the Fold 7: Dolphin refuses any save state whose `STATE_VERSION` differs from its own, with no migration, and the version was 177 at the 2603 tag and 192 at 2609 (read at each tag), so the owner's NFL Street save states from the installed 2603a will not load in 2609b; only in-game memory-card saves cross the update (S19.1). Also: a game stopped while it is still booting hung Dolphin until `0436c9f6` (3 Nov 2026), which is after 2609b; and the boot log's "CPU Thread separate = Yes/No" line shows whether dual core was on.
 
 ## Sections read

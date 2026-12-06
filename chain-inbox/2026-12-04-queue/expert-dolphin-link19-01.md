@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dolphin-link19-01` · **Prefix:** `QQ` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 12 of 18 data lines (src)
 
+> **Folded into the chain on 6 Dec 2026:** QQD2–QQD18 are chain D42 rows: QQD2 is D42.1, QQD3 is D42.2, QQD4 is D42.3, QQD5 is D42.4, QQD6 is D42.5, QQD7 is D42.6, QQD8 is D42.7, QQD9 is D42.8, QQD10 is D42.9, QQD11 is D42.10, QQD12 is D42.11, QQD13 is D42.12, QQD14 is D42.13, QQD15 is D42.14, QQD16 is D42.15, QQD17 is D42.16, QQD18 is D42.17; QQL1 is L42.1; QQO1 is O42.1. QQD1 (one CMake, C++23, YYMM names) staged nothing new and is cited from M42.1; sections 2, 8, "How to change it", "In flux at the pin", "Terms" and "Not covered" of note 01 are cited from M42.1, and sections 2, 10.1, 10.2, 12 and the closing sections of note 02 from M42.2.
+
 Dolphin's tree, build and rules, and the first half of its core model, re-read at the pinned tree (`44f6a703cbf2`, `2609-336`). Little here bears on the Fold 7 directly; what does: Dolphin's Android audio never uses AAudio (the cubeb build forces it off because Dolphin targets Android 7.0, so sound goes through OpenSL ES), a debug APK is a separate app with its own user folder and settings, and the pinned clone holds no 2609a or 2609b tag because hotfixes are tagged on release-prep branches, so "read at 2609b" needs a fetch of that tag. The thread that boots a game becomes Dolphin's CPU thread (since `6416b0a6`, 25 Oct 2025), so the thread names on the phone are "CPU thread" and "Video thread".
 
 ## Sections read

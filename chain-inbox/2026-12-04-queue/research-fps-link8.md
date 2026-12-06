@@ -2,6 +2,8 @@
 
 > **Slice:** `research-fps-link8` · **Prefix:** `XY` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 9 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XYD1 and XYD2 are chain D23.16, XYD3 is D23.17, XYD4 is D23.18, XYD5 is D23.19, XYD6 is D23.20, XYD7 is D23.21, XYD8 is D23.22, XYD9 is D23.23; XYL1 is L23.6, XYL2 is L23.7; XYO1 is O23.3. XYD9 is labelled [other], not [F7]: the Fold 7 row is other owners' phones. Section 3.6 staged nothing new and is cited from M23.4.
+
 The Enhanced note's first-test protocol is older than the chain's plan for the first start (D8.24) and its floor test (D7.15, C7.6): its stage-3 pass ("no 5-minute block under 29 fps") is a 5-minute mean of rounded once-a-second readings, which hides late frames, and its fallback for a DirectX 12 error box (VKD3D 2.14.1 and 3.0.1-0) differs from ENHANCED.md's (delete `VKD3D_SHADER_MODEL=6_0`). New to the chain: the Rockstar launcher's helper processes cost about 5–6 GB on two AYN Thors, and whether they still start under GameNative's stand-in is unmeasured.
 
 ## Sections read

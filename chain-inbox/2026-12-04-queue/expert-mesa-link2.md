@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-mesa-link2` · **Prefix:** `WH` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 6 of 8 data lines
 
+> **Folded into the chain on 6 Dec 2026:** WHD1 is chain D23.46, WHD2 is D23.47, WHD3 and WHD4 are D23.48, WHD5 and WHD6 are D23.49, WHD7 and WHD8 are D23.50; WHL1 is L23.16. The queue's link guess 2 is wrong: the lines concern link 12.
+
 The queue's guess of link 2 (recompiled ports) is wrong for both sections: they describe how Mesa's shader IR tracks analysis results and how Turnip lowers shader IO and links stages, so they belong to link 12 (Turnip), where the chain holds nothing on NIR yet. What matters for the phone is narrow: NIR's pass checkers (`NIR_DEBUG=progress_validation`, `invalidate_metadata` and the rest) exist only in debug builds, so a release Turnip such as GameNative's V30 cannot be asked to self-check a miscompile on the phone; and Turnip lowers UBO and SSBO access to a (descriptor index, 32-bit offset) pair and links all present stages through `nir_opt_varyings_bulk`. No contradiction with the chain.
 
 ## Sections read

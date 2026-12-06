@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-mesa-link12-14` · **Prefix:** `WX` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 18 data lines
 
+> **Folded into the chain on 6 Dec 2026:** WXD1 to WXD14 are chain D30.57 to D30.70; WXD15 is held by D30.60 and the README row is cited from M30.4; WXD16 to WXD18 are D30.71 to D30.73; WXL1 is L30.9 and WXL2 is L30.10; WXO1 is O30.4 and WXO2 is O30.5. The two corrections found are used in D30.79 (landing dates) and cited from M30.4. Sections that staged nothing new are cited from M30.4.
+
 These sections describe the Android path from GameNative to Turnip: a HAL module loaded by libadrenotools, an Android-only build with no swapchain of its own, logcat tags, a compiled-in drirc, and a build-time extension filter. The most important finding: Mesa's `android-strict` filter (on by default) hides `VK_KHR_maintenance5`, `maintenance6` and `load_store_op_none` from any package built for an SDK level below 35, and DXVK requires all three (D14.3), so a Turnip zip's build level decides whether DXVK games can start on it at all (WXD4, WXL1). The probe's 11,327 MB heap is Mesa's 75 % heuristic, read at the source (WXD17), and the README and file 15 repeat author dates as landing dates (corrections below).
 
 ## Sections read

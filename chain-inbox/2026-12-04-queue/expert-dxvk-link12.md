@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dxvk-link12` · **Prefix:** `VC` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 12 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VCD1 to VCD12 are chain D30.84 to D30.95; VCL1 to VCL3 are L30.11 to L30.13; VCO1 is O30.6 and VCO2 is O30.7. VCD9 is folded without its commit date (21 Oct 2026), which the report does not give; VCD10 gains the issue's driver, Adreno 840 and close date from the report's table. Sections that staged nothing new are cited from M30.6.
+
 These sections tie DXVK's behaviour to what Turnip offers, checked in DXVK (pin `736e80be`, and tag v2.4.1 for GameNative's default) and Mesa (pin `d6cc2dc2`). The finding that matters most for driver loading: DXVK has required `maintenance5` since 2.7 and `maintenance6` since 3.0, and Mesa's Android-strict build lets both through only from Android API level 35, so a Turnip built strict for an older level stops every DXVK from 3.0 on, while GameNative's 2.4.1-gplasync would still start. One symptom in the folder's index, a Direct3D 9 game taking an AMD path, holds only from DXVK 2.7.
 
 ## Sections read

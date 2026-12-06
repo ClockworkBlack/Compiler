@@ -2,6 +2,8 @@
 
 > **Slice:** `chain-inbox-2026-12-04-merged-branches-link16` · **Prefix:** `QB` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 13 of 15 data lines (repo)
 
+> **Folded into the chain on 6 Dec 2026:** Nothing new: every line is held by link 21 or 20 (QBD1 and QBD2 by D21.1, QBD3 D21.2, QBD4 D21.3, QBD5 and QBD6 D21.4, QBD7 D21.5, QBD8 D21.6, QBD9 D21.7, QBD10 D21.8, QBD11 D21.9, QBD12 and QBD13 D21.10 with L21.5, QBD14 D21.11, QBD15 D21.12 and D21.13; QBL1 to QBL3 by L21.1 to L21.3; QBO1 to QBO4 by O21.1 to O21.4). The section is cited from M25.1.
+
 The merged-branches page's thirteen facts, each re-read in the repository file it names. The most important: GameNative F7 patch 0004 has now run on the phone and got no answer from Steam (`CancellationException`), so D16.34 and B8.2's "never run" are stale; and report 13's claim that the kit's "adb cannot read the GPU clock" came only from a test fixture is contradicted by the 3 Dec doctor reading of `gpuclk` Permission denied on the phone (QAD4 of the runs slice), while it is right that the cap files were never written down until then. Every line here also changes STATE.md, which the folding session must update.
 
 ## Sections read

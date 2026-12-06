@@ -2,6 +2,8 @@
 
 > **Slice:** `research-13-measurement-gaps-link7` · **Prefix:** `XH` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 3 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XHD1 is chain D23.13, XHD2 is D23.14, XHD3 is D23.15; XHL1 is L23.18. XHD3's clause on Qualcomm's device tree (XGD13) is not in this source and was left out.
+
 The bottom line's second point is wrong on the record: it says adb's read of the GPU clock was never tried and that the kit's "not readable" line comes from a test fixture, but `f7 doctor` read the driver files on the phone on 2 Dec (D11.12, gpuclk unreadable) and again on 3 Dec (RD4 in the fold7-runs inbox: `gpuclk` Permission denied, `max_pwrlevel` and `thermal_pwrlevel` readable), and the kit prints that line from the real read. Its other points are staged in this study's link 5 and link 11 slices (XG, XJ); new here are the compile thread's share of the budget and the lead on the prime core's speed per clock.
 
 ## Sections read

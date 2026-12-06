@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-mesa-link12-09` · **Prefix:** `WS` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 27 of 33 data lines
 
+> **Folded into the chain on 6 Dec 2026:** WSD1 to WSD28 are chain D30.27 to D30.53 in order, except WSD5 is D30.23, WSD32 is D30.12 and WSD10 and WSD33 are D30.35 and D30.56; WSD30 is D30.54 and WSD31 is D30.55; WSD29 is held by D17.15 (section 1 of expert/mesa/10 is cited from M30.1); WSL1 to WSL4 are L30.1 to L30.4; WSO1 is O30.2 and WSO2 is O30.3. Sections that staged nothing new are cited from M30.1 and M30.3. Not found in the report and kept only as the staging session's reads of Mesa: the landing dates and hashes in D30.41 (WSD16) and the date of `cd6564aba7d` in D30.38.
+
 These sections give the chain its first source-level facts about Turnip's shader compiler (ir3) and the device table on the Adreno 830: upstream Mesa never runs 128-wide waves on any A8xx (Turnip forces the single wave size, subgroup 64), and a drirc switch that clamps 128-wide subgroups exists because one game banded on them, but only from 27 May 2026, after V30's base. The most important correction: the report dates commits by author date, and several ir3 fixes it places in early or mid November landed on Mesa main only on 25 Nov or 2 Dec 2026, so a Banners-AIO of 24 Nov lacks them (WSD7, WSD8). The A830's 22 magic registers do not include the register the UBWC flag hint patches, which is the source mechanism behind D12.41.
 
 ## Sections read

@@ -2,6 +2,8 @@
 
 > **Slice:** `research-13-fold7-firmware-and-android-link10` · **Prefix:** `XF` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 9 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XFD1 is chain D25.27, XFD2 D25.28 (relabelled [report]: another owner's dump), XFD3 D25.29, XFD4 D25.30, XFD5 D25.31, XFD6 D25.32 (D16.33 already carries the phone's find as D22.22), XFD7 D25.33, XFD8 D25.34, XFD9 D25.35, XFL1 L25.9, XFL2 L25.8; sections 2.3, 3.1, 3.5 and 5.2 staged nothing new and are cited from M25.4.
+
 The firmware study's chapters are mostly held in link 10 already (vendor API, kernel hardening, seccomp, ANGLE, the build list); what is new is the Odin file layout, the support end date and One UI 9's rollout dates, what of One UI updates outside firmware, and the Galaxy Performance SDK's API. Its section 4.5 names the SDK's native library, `libperfsdk.performance.samsung.so`, which D16.33 says no public source names; the phone's own doctor run of 3 Dec (RD4, fold7-runs inbox) found that library present, so D16.33's "in no public source" is the older line.
 
 ## Sections read

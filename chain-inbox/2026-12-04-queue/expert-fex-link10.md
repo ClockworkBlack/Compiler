@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-fex-link10` · **Prefix:** `VS` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VSD1 is chain D25.74, VSD2 D25.75, VSL1 L25.6, VSO1 O25.2; both claims were re-read in the pinned FEX tree (efe2bb7).
+
 This section belongs to link 13 (Wine and FEX): it is FEX's Linux user-mode emulation, which on the phone runs only in GameNative's anti-cheat mode (x86-64 Wine under FEX's Linux mode, D13.51), not under the ARM64EC Proton that GTA V uses. It adds that a guest `clock_gettime` reaches the host vDSO without a system call only when FEX's guest library `libVDSO-guest.so` is installed, and that FEX's gdb stub accepts breakpoints without setting them.
 
 ## Sections read

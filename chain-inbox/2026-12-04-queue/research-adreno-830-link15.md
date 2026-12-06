@@ -2,6 +2,8 @@
 
 > **Slice:** `research-adreno-830-link15` · **Prefix:** `XR` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 4 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XRD1 is chain D25.72, XRD2 D25.73, XRD3 D25.71, XRD4 D25.70 (its list of menu levels is not folded: the report gives only 12_1 as default and 12_2 as pickable), XRL1 L25.7; "Per app" staged nothing new and is cited from M25.4.
+
 Link 15 already holds the substance of all three sections: Turnip Gen8 V30 behind the Wrapper, Feature Level 12_0, VKD3D-Proton 3.1, the stock driver stopping at 11_1, and the DroidDeck Hitman case with `nodxr`. What it lacks is the exact failure a forced 12_2 produces in VKD3D-Proton's log, which lets a first-start log say at once whether the level setting caused a crash, and the 3.0 Turnip render-pass fix as one more reason to keep 3.1. No section contradicts the chain; the VKD3D-Proton source lines were read only by the fact-check (no VKD3D-Proton tree is pinned here).
 
 ## Sections read

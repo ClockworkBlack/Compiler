@@ -2,6 +2,8 @@
 
 > **Slice:** `research-13-banana-native-link18` · **Prefix:** `XE` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 11 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XED1 is chain D26.49, XED2 is chain D26.50, XED3 is chain D26.51, XED4 is chain D26.51, XED5 is chain D26.52, XED6 is chain D26.53, XED8 is chain D26.54, XED9 is chain D26.55, XED10 is chain D26.56, XED11 is chain D26.57; XEL1 is L26.7, XEL2 is L26.8, XEO1 is O26.3; XED7 is held by D10.23 and B18.10 (cited from M26.5); sections P7 and "Caveats" staged nothing new and are cited from M26.5. XED5 holds: `layer_watch.py` is absent from the v0.3.54 tree and the watcher is `LayerWatch.java`.
+
 Read against Banana Native v0.3.54 (41b24b42ee), the design-patterns note's leads mostly hold, and the source adds what the chain lacks: the RAM saver's exact limits (a quarter of MemTotal, a sixth with Strong, never under the working set or 512 MiB), the file-backed memory pools that let the kernel drop clean shader pages instead of compressing them into zram, and the shader-request watcher (`LayerWatch.java`) with its timings. P4's "layer_watch.py" does not exist at v0.3.54 or at the android branch head (f0789b3, 28 Nov): the watcher is the Java class, which starts the packer's own process; no report contradicts its source beyond that name.
 
 ## Sections read

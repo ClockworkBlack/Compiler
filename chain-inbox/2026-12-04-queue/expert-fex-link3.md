@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-fex-link3` · **Prefix:** `VR` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines
 
+> **Folded into the chain on 6 Dec 2026:** VRD1 is chain D23.44, VRD2 and VRD3 are D23.45; VRL1 is L23.15; VRO1 is O23.5. VRD1's list of ARMv8.4 features (asimddp, flagm, ilrcpc, uscat) is not in the note and was left out; "Terms" is cited from M23.7. The queue's link guess 3 is wrong: the lines concern link 13.
+
 These two sections belong to link 13 (Wine and FEX), not link 3 (Ocarina's runner), as the index guessed. They add how FEX's own test runners treat known failures and which CPU class a Snapdragon 8 Elite gets in FEX's test lists. Nothing here touches a game on the phone directly: FEX's tests prove nothing about this phone's CPU beyond the ARMv8.4 class.
 
 ## Sections read

@@ -2,6 +2,8 @@
 
 > **Slice:** `research-objects-link6` · **Prefix:** `YS` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YSO1 is chain O23.6, YSO2 is O23.7, YSO3 is O23.8, YSO4 is O23.9. The correction about the build the owner runs is already in D6.25 and D18.15.
+
 The section lists six questions; the chain holds two (the flicker A/B, O9.3, and the unfold, O18.6 with D18.27), and one is partly answered: the owner runs Banana Native F7 builds and the official v0.3.54, not an `android` build. Four are not in the chain as open items and are staged here: whether the pack is code-only, whether the phone's `0x80320027` driver has the push-descriptor fault, whether the lightmap layer is read as 0 on this driver family, and a side-by-side with console footage.
 
 ## Sections read

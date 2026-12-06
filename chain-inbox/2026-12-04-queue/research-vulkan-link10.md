@@ -2,6 +2,8 @@
 
 > **Slice:** `research-vulkan-link10` · **Prefix:** `ZH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 9 of 11 data lines
 
+> **Folded into the chain on 6 Dec 2026:** ZHD1 is chain D25.57, ZHD2 and ZHD4 D25.58, ZHD3 D25.60, ZHD5 D25.59, ZHD6 D25.61 and D25.62, ZHD7 D25.63, ZHD8 D25.65, ZHD9 D25.66, ZHD10 D25.67, ZHD11 D25.64, ZHL1 L25.4, ZHO1 O25.3. Every commit and line number was re-read in the pinned Mesa and DXVK trees.
+
 The chain already holds the verdict (C14.6, C11.9): DXVK's present timing does not reach this phone on Android 16 with VSync off. Read again in the pinned trees, DXVK 3.2 attaches timing only in FIFO modes and prints a "Timing:" line in its swap-chain log, and Turnip offers `VK_EXT_present_timing` only when it has calibrated timestamps; both give a run-time check the chain lacks. Mesa's history confirms the report's dates: six drivers enabled present timing for 26.1, and X11 followed in 26.2.
 
 ## Sections read

@@ -2,6 +2,8 @@
 
 > **Slice:** `research-gamenative-link16` · **Prefix:** `YM` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 8 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YMD1 is chain D25.76, YMD2 D25.77, YMD3 D25.78, YMD4 D25.79, YMD5 D25.80, YMD6 D25.81, YMD7 D25.82, YMD8 D25.83, YML1 L25.10, YMO1 O25.1; the sections that staged nothing new (02 section 6, 05 section 3, the README's "How sure is this") are cited from M25.4.
+
 Most of these sections are already in links 16 and 17, with the 3 Dec corrections (the moved tag, #2555, DXVK's 1.3 gate). New are the app's features the chain has not written down: the shared shader cache that a first launch downloads per game and per DXVK/VKD3D version, the FEX code cache that was about 8 fps slower on another phone, external-display play, the paid helpers, four unmerged branches and the roadmap. Nothing here contradicts the chain.
 
 ## Sections read

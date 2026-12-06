@@ -2,6 +2,8 @@
 
 > **Slice:** `research-vulkan-link15` · **Prefix:** `ZO` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 3 data lines
 
+> **Folded into the chain on 6 Dec 2026:** ZOD1 is chain D25.69, ZOD2 and ZOD3 D25.68; the work-graphs section and the claims ledger's "Shaders, ML and tools" staged nothing new and are cited from M25.4.
+
 For GTA V Enhanced the relevant translator is vkd3d-proton's `dxil-spirv` (Shader Model 6), which no chain line names yet; its 3.1 Shader Model 6.9 work so far "only lights up on NVIDIA", so it changes nothing on the phone. The descriptor-heap API the report describes is in the Vulkan header exactly as named, but no driver on the phone offers it (D12.54). DXVK 3.0 itself warned that its new compiler is not expected to raise performance, which belongs with the DXVK A/B order.
 
 ## Sections read

@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-mesa-link12-08` · **Prefix:** `WR` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 21 of 24 data lines
 
+> **Folded into the chain on 6 Dec 2026:** WRD1 to WRD11 are chain D30.1 to D30.11; WRD12 is D30.13; WRD13 to WRD24 are D30.15 to D30.26; WRL1 is held by D22.20 (its open question is O30.1); WRL2 is L30.5, WRL3 is L30.6, WRL4 is L30.4; WRO1 is O30.1. Sections that staged nothing new are cited from M30.2 and M30.3.
+
 These sections cover Turnip's images, formats, copies and samplers and the first part of the ir3 shader compiler, at Mesa's pin `d6cc2dc2e495` (3 Dec 2026). The finding that matters most: before `9a247643ebd` (merged 13 May 2026), an application that enabled `customBorderColorWithoutFormat` cost sampled D24S8 depth images their UBWC compression, "a major performance loss" in the commit's words; DXVK at its pin enables that feature whenever the driver offers it, and V30's base (Mesa main of 25 Apr 2026) is before the fix, so V30 may run DXVK's sampled D24S8 depth uncompressed where V38 and later do not. Also: on the A8XX the texel-buffer and storage-buffer ranges meet D3D12's, so Turnip's vkd3d range emulation never applies on the phone; and the phone's DirectX 12 probe, run on V30, implies that Turnip's KGSL sparse probe passes on its kernel.
 
 ## Sections read

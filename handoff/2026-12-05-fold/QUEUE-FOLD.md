@@ -1,0 +1,44 @@
+# The queue fold of 6 Dec: where it stopped
+
+**Stopped at 99 % usage while agents were still writing.** Everything below was committed as it stood, so some of it is unfinished and unchecked.
+
+## Status, link by link (links 23–44, `chain/NN-q-*.md`)
+
+| Link | Folded | Second check |
+|---|---|---|
+| 22 (pilot, D22.32–D22.75) | done | spot-checked by the lead; committed `5abf270` |
+| 23 routes | done (57 D) | was running: **treat as unchecked** |
+| 24 heat, 25 phone | partly written when committed: **unfinished** | not started |
+| 26 Banana A | done (57 D) | was running: unchecked |
+| 30 Turnip A | done (95 D) | was running: unchecked (it had dates and hashes from the staging session that the reports lack) |
+| 42 Dolphin A | done (102 D) | partly: three flagged items checked and fixed; full row check was running |
+| 27, 28, 31, 34, 38, 43 | folders were running; empty or partial when committed | not started |
+| 29, 32, 33, 35–37, 39–41, 44 | not started (empty skeletons) | not started |
+
+The link headers say every line "was checked again by a second reader": that is true only once that link's check is done. Slices whose note says "Folded into the chain on 6 Dec 2026" are folded (into a link above); the rest are not.
+
+## How to continue
+1. For links 24, 25, 27, 28, 31, 34, 38, 43: compare each link with its slices (`plan.json` here lists the slices per link). Finish folding what is not folded, with `fold-brief.md`.
+2. Run `verify-brief.md` on every link 23–44 (and 22's pilot lines if wanted). Checkers must check every row; extra flagged items come on top.
+3. Topics in order, parts of a topic one after another (no two agents on the same topic at once, to avoid duplicates); different topics in parallel.
+4. After each verified link: `python3 kit/f7.py chain check`, `chain index --write`, `chain inbox --write`, the tests, a spot-check, commit, push.
+5. At the end: fold each link's "What this link changes in earlier links" into the earlier links (marking lines replaced, never renumbering), update STATE.md where a fact changes, and STALE-FIXED.md.
+
+## Upstream clones
+The folders used read-only clones of Dolphin (`44f6a703`), DXVK (`736e80be`), FEX (`efe2bb7c6`) and Mesa (`d6cc2dc2e4`) in the old session's scratchpad. A new session must clone them again at those commits, outside the repository.
+
+## Measured cost (Sonnet, default effort)
+Tokens per agent:
+
+| Agent | Tokens |
+|---|---|
+| Pilot (63 staged lines) | 237,527 |
+| Fold 42 | 177,442 |
+| Fold 30 | 210,910 |
+| Fold 26 | 225,248 |
+| Fold 23 | 246,981 |
+| Check 42, part 1 | 90,696 |
+
+A fold of about 120 staged lines costs about 180–250 K tokens. A full check is expected to cost about 100–150 K tokens.
+
+See [MODEL-EFFORT-PROMPT.md](MODEL-EFFORT-PROMPT.md) for choosing the model and effort.

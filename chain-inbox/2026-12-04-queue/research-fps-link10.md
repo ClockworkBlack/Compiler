@@ -2,6 +2,8 @@
 
 > **Slice:** `research-fps-link10` · **Prefix:** `XZ` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 27 data lines
 
+> **Folded into the chain on 6 Dec 2026:** XZD1 is chain D25.1, XZD2 D25.2, XZD3 D25.3, XZD4 D25.4, XZD5 D25.5, XZD6 D25.6, XZD7 D25.7, XZD8 D25.8, XZD10 D25.10, XZD11 D25.11, XZD12 D25.12, XZD13 D25.13, XZD14 D25.14, XZD15 D25.15, XZD16 D25.17, XZD17 D25.24 (corrected: the doctor reads the persist flag since 5 Dec, commit d646c78), XZD18 D25.18, XZD19 D25.19, XZD21 D25.20, XZD22 D25.21, XZD23 D25.22, XZD24 D25.23, XZD25 D25.25, XZD26 D25.26, XZD27 D25.16, XZL1 L25.1, XZL2 L25.2 (with D25.9); XZD9 is held by D22.53 and D14.14, XZD20 by D3.21, L3.25 and D11.14, XZO1 by O22.4 (all cited from M25.2).
+
 Most of these sections' phone facts are already chain lines (firmware D10.1, D10.4; memory D7.23, D7.11, D10.15; Android 17 D7.29; charging D5.53, D5.35; day-one reads D7.27, D10.35, D7.37). New here: other devices' memory failures beyond the kill on 12 GB (paging, page faults, cache thrash), Samsung's Auto Blocker and background rules, and one finding that bears on a chain line: the kit's `doctor` reads only the global setting for the phantom-process limit, not the `persist.` flag that Developer options › Disable child process restrictions writes, so D17.31's "the switch is off" may be the doctor's misreading.
 
 ## Sections read

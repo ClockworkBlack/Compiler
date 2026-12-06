@@ -2,6 +2,8 @@
 
 > **Slice:** `expert-dolphin-link19-08` · **Prefix:** `QX` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 17 of 26 data lines
 
+> **Folded into the chain on 6 Dec 2026:** QXD1–QXD26 are chain rows: QXD1 is D42.77, QXD2 is D42.78, QXD3 is D42.79, QXD4 is D42.80, QXD5 is D42.81, QXD6 is D42.82, QXD7 is D42.83, QXD8 is D42.84, QXD9 is D42.85, QXD10 is D42.86, QXD11 is D42.87, QXD12 is D42.88, QXD13 is D42.89, QXD14 is D42.90, QXD15 is D42.91, QXD16 is D42.92, QXD17 is D42.93, QXD18 is D42.94, QXD19 is D42.95, QXD20 is D42.96, QXD21 is D42.97, QXD22 is D42.98, QXD23 is D42.99, QXD24 is D42.100, QXD25 is D42.101, QXD26 is D42.102; QXL1–QXL3 are L42.9–L42.11; QXO1 is O42.5. Section 2 of note 09 staged nothing new and is cited from M42.4; the "How to check", "Pitfalls" and "In flux at the pin" sections of note 08 are cited from the rows and from M42.4.
+
 These sections give the chain the tools to diagnose NFL Street in Dolphin on the phone without root: which log types to switch on (all are off by default), the logcat filter, a layer-by-layer method to separate app, storage, input, driver, shader stutter, CPU and heat, the FIFO log (.dff) that replays a scene's GPU work without the game's CPU code, and how Dolphin numbers its Android builds. The most important findings: Android's version code is twice the first-parent commit count, so a build from a shallow clone cannot install over an official one, and the expert note's own correction stands that `Tools/run-unit-tests-android.sh` reports a sum of exit statuses, not a count of failing tests. Several debugging fixes (`d02fc5f4` log formatting cost, `a95137ad` FIFO bounds) are master-only, not in 2609b.
 
 ## Sections read

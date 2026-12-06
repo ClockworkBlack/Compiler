@@ -2,6 +2,8 @@
 
 > **Slice:** `research-gamenative-link8` · **Prefix:** `YH` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 4 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YHD1 is chain D23.51, YHD2 and YHD4 are D23.52, YHD3 is D23.53; YHL1 is L23.19.
+
 GameNative's store support as of 1.4.2: what needs Valve's Steam client running, how Rockstar titles start for Steam and Epic copies, and how saves survive. The one fact that matters for the GTA V work is a guard: saves kept only inside a container go with it, and GameNative's local cloud-save backup (1.4.1) is the way to keep them before a container is deleted or the app is switched (D16.9).
 
 ## Sections read

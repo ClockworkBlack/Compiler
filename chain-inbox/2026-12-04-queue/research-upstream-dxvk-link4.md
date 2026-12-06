@@ -2,6 +2,8 @@
 
 > **Slice:** `research-upstream-dxvk-link4` · **Prefix:** `YX` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 10 data lines
 
+> **Folded into the chain on 6 Dec 2026:** YXD1 is chain D23.24, YXD2 is D23.25, YXD3 is D23.26, YXD4 is D23.27, YXD5 is D23.28, YXD6 and YXD7 are D23.29, YXD8 is D23.30, YXD9 is D23.31; YXD10 is held by D17.3 and D14.22; YXL1 is L23.9; YXO1 is O23.1. YXD6's second sentence (the interpolation property) is held by D22.37. The line numbers cited in the staged lines were not folded.
+
 These four sections of DXVK 07 belong to link 14 (DXVK), not link 4: they hold the step-by-step pipeline-library path, the options that change it, the state cache's history and why only forks do async. The finding that matters most for the phone, read in DXVK master (736e80b): of the 8 compiler workers Wine's 8 processors give, only 2 ever build the optimised pipelines and 3 are reserved for urgent shader work, and a missing optimised pipeline is compiled on the command-stream thread whenever the fast link is refused, as on Qualcomm's driver every time.
 
 ## Sections read
