@@ -367,21 +367,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's descriptors, shader cache and pipeline paths, and where a draw still stalls
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 24 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 14 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-05.md
 
 - **Title:** expert/dxvk, link 14: DXVK's compile workers on a tiler, its pipeline checks, and dxbc-spirv's options and shader math on Turnip
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 15 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-06.md
 
 - **Title:** expert/dxvk, link 14: dxbc-spirv's robustness and tessellation rules, its tools, and the Direct3D 11 front end's device, binding and state objects
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 9 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-07.md
 

@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1094,
+  "data": 1064,
   "logic": 131,
   "open": 147,
-  "checked_src": 567,
+  "checked_src": 549,
   "checked_repo": 70,
   "contradictions": 5
  },
@@ -14942,277 +14942,9 @@
      "contradicts": []
     },
     {
-     "id": "VHD16",
-     "kind": "D",
-     "line": 50,
-     "text": "When the bound pipeline changes between a fast-linked base pipeline (Independent layout) and its optimised pipeline (Merged layout), DXVK's `updateGraphicsPipelineState()` re-dirties every graphics descriptor and the spec-data block.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 110
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 5",
-     "belongs_to": "link 14; with GPL (Turnip) each swap to an optimised pipeline costs one full descriptor rewrite on dxvk-cs, on the legacy path a full set allocation (VHD4)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD17",
-     "kind": "D",
-     "line": 51,
-     "text": "DXVK's graphics pipeline state vector (`DxvkGraphicsPipelineStateInfo`) is compared and FNV-1a-hashed over every byte, including 20 spec-constant words, 32 vertex attributes and 32 bindings; instances live in a lock-free variant table (linear scan below 4 slots, then a 32-way hash trie), so the CS thread's look-ups never block on a compiling worker.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 6",
-     "belongs_to": "link 14; a new byte in the state is a new pipeline variant",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD18",
-     "kind": "D",
-     "line": 52,
-     "text": "`dxvk.enableGraphicsPipelineLibrary` (Tristate, default Auto): False turns GPL off; True keeps GPL but builds no optimised pipelines in the background, so draws stay on fast-linked pipelines (a state GPL refuses is still compiled on the CS thread); `dxvk.conf` warns that either change 'will likely result in increased stutter or degraded performance'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 6",
-     "belongs_to": "link 14; refines S14.6's enableGraphicsPipelineLibrary switch with what each value does",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD19",
-     "kind": "D",
-     "line": 53,
-     "text": "`dxvk.trackPipelineLifetime` (default Auto) destroys libraries and unused base pipelines only in 32-bit processes with GPL (`mustTrackPipelineLifetime()`); since cc418519 (first in 3.0) two threads asking for the same optimised pipeline compile it once, and several optimised variants of one pipeline may compile at once.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 6",
-     "belongs_to": "link 14; GTA V is 64-bit, so its pipelines are kept for the session (no lifetime tracking)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD21",
-     "kind": "D",
-     "line": 54,
-     "text": "Even with GPL, DXVK compiles a full pipeline on the CS thread at the first draw when the base pipeline cannot be fast-linked: wireframe or conservative rasterisation, a non-default line mode, depth clip off without EDS3's depth-clip enable, a vertex input the layout lacks, a geometry-shader topology fix-up, a mismatched tessellation patch count, a pixel shader reading what the last pre-raster stage does not write, dual-source blending, flat shading with flat inputs, some sample-rate-shading and alpha-to-coverage cases without EDS3, or a written render target with a swizzle (format emulation).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 7",
-     "belongs_to": "link 14; refines D14.11 and L14.5: GPL on Turnip removes most, not all, first-draw stutter",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.11",
-      "L14.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD22",
-     "kind": "D",
-     "line": 55,
-     "text": "DXVK deliberately does not queue pre-rasterisation libraries for a vertex shader combined with a geometry or tessellation shader ('it should be compiled on demand anyway', `dxvk_pipemanager.cpp`), so they compile on the CS thread at the first draw that uses them; a shader bound before its worker job ran is compiled on the calling thread, which bind-time `requestCompileShader()` raises to High priority to shorten.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 7",
-     "belongs_to": "link 14; a Direct3D 11 game's tessellated or GS draws keep first-use stutter on Turnip too",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD23",
-     "kind": "D",
-     "line": 56,
-     "text": "Without GPL (Qualcomm's stock driver, D14.8), DXVK compiles every new shader-and-state combination monolithically on the CS thread and builds compute pipelines at their first dispatch; workers still convert shaders to IR in the background. DXVK_HUD's 'Compiling shaders...' counts library, high-priority and optimised-pipeline jobs (`PipeTasksDone` against `PipeTasksTotal`), so it can show while no draw waits.",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 7",
-     "belongs_to": "link 14; refines D14.36 ('compiler lights up during a compile hitch'): on Turnip it also lights during background optimisation",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.36"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD24",
-     "kind": "D",
-     "line": 57,
-     "text": "DXVK's state carries up to 20 spec constants (`MaxNumSpecConstants`, `dxvk_limits.h`); GPL libraries read them from a spec-data buffer, optimised pipelines get real spec constants; compute shaders with spec constants never get a library and are compiled per spec-constant state at their first dispatch (`canCreatePipelineLibraryForShader()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 175
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 8",
-     "belongs_to": "link 14; D3D11 uses spec constant 0 for the sample count, so MSAA changes produce new optimised variants",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD25",
-     "kind": "D",
-     "line": 58,
-     "text": "DXVK rewrites a shader's IR per pipeline when stages do not match (`LowerIoPass`: undefined inputs read 0, flat shading, GS input topology, dual-source outputs, render-target swizzles, patch constants, sample-rate shading); each fix-up driven by `DxvkShaderLinkage` is part of the optimised pipeline key, so such a state difference gets its own SPIR-V.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 188
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 9",
-     "belongs_to": "link 14; background for VHD21: the fix-ups are why those states cannot use a plain fast link",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD26",
-     "kind": "D",
-     "line": 59,
-     "text": "A DXVK compute pipeline without spec constants takes its library's handle at first use and is lock-free afterwards ('always pre-compiled'); without GPL, or with spec constants, it is compiled per state under a mutex on the CS thread.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 207
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 10",
-     "belongs_to": "link 14; with Qualcomm's driver every compute shader's first dispatch is a CS-thread compile (VHD23)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VHL1",
      "kind": "L",
-     "line": 65,
+     "line": 55,
      "text": "On the phone DXVK 3.x's IR cache fills more slowly than one run suggests: a session Android ends by killing GameNative loses up to the last 31 converted shaders, and a switch of driver or DXVK version starts the cache over. L14.6's 'judge each change on its second run' holds for the driver's pipeline cache; for 3.x's IR cache the second run after a clean exit is the safe one.",
      "from_chain": [
       "D14.19",
@@ -15231,7 +14963,7 @@
     {
      "id": "VHL2",
      "kind": "L",
-     "line": 66,
+     "line": 56,
      "text": "Upstream Turnip gives DXVK usable GPL (both properties), so with it a new state costs a fast link on dxvk-cs and the optimised pipeline follows on a worker; Qualcomm's stock driver has no GPL, so every new state and every compute shader's first dispatch compiles on dxvk-cs. Even on Turnip, GTA V's tessellated or geometry-shader draws and the fast-link exceptions still compile on dxvk-cs at first use.",
      "from_chain": [
       "D14.8",
@@ -15252,7 +14984,7 @@
     {
      "id": "VHL3",
      "kind": "L",
-     "line": 67,
+     "line": 57,
      "text": "`dxvk.enableGraphicsPipelineLibrary = True` on Turnip would stop all background optimised compiles (less worker heat, VHD18) at the price of slower fast-linked pipelines; it is the one DXVK switch that trades compile heat for GPU time, and nothing measures either side on the Adreno 830.",
      "from_chain": [
       "C14.8",
@@ -15269,7 +15001,7 @@
     {
      "id": "VHO1",
      "kind": "O",
-     "line": 73,
+     "line": 63,
      "text": "How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended.",
      "how": "List the file in the container's `drive_c/users/…/AppData/Local/dxvk` after each kind of exit, on a 3.x arm of O14.6.",
      "needs": "phone, a 3.x DXVK arm",
@@ -15278,7 +15010,7 @@
     {
      "id": "VHO2",
      "kind": "O",
-     "line": 74,
+     "line": 64,
      "text": "Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL.",
      "how": "The info-level log's 'Graphics pipeline libraries supported' line (O14.2), then DXVK_HUD's `compiler` item over a first pass of one area (O14.5).",
      "needs": "phone, game running",
@@ -15627,231 +15359,9 @@
    ],
    "lines": [
     {
-     "id": "VID1",
-     "kind": "D",
-     "line": 36,
-     "text": "DXVK's compile workers (`dxvk_pipemanager.cpp`, pin 736e80bedeb4) are named `dxvk-shader-h`, `-n` and `-l`; with 8 cores only the 2 low-priority-capable workers build optimised pipelines, while bound shaders jump to High priority. `stopWorkers()` runs from the `DxvkDevice` destructor and drops pending jobs ('exiting early is more important'); the 32-bit cap of 8 workers came in 660d3822 (first in 3.0).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 211
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 11",
-     "belongs_to": "link 14; refines D14.18: on the phone at most 2 threads build GTA V's optimised pipelines, so a scene with many new states keeps fast-linked pipelines longer",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VID3",
-     "kind": "D",
-     "line": 37,
-     "text": "DXVK's only pipeline cache is the driver's own: a GPU driver update, a driver switch, or anything that clears the app's cache directory makes every pipeline a cold compile; DXVK 3.x's IR cache survives those and is emptied only by a DXVK version change.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 224
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 12",
-     "belongs_to": "link 14; adds to L14.6 and D14.19: after a GameNative driver change only shader translation is saved, never pipeline compiles",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.19",
-      "L14.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VID4",
-     "kind": "D",
-     "line": 38,
-     "text": "DXVK's shader cache is keyed on `DXVK_VERSION`, which `meson.build` takes from `git describe --dirty=+`; every DXVK build from a different commit, including a dxbc-spirv bump, starts with an empty cache, and `DXVK_SHADER_DUMP_PATH` silently turns the cache off. `dxvk.numCompilerThreads` only sizes the worker pool, so without GPL it cannot speed up the compiles that stall draws.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 246
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), \"Pitfalls\"",
-     "belongs_to": "link 14; refines D14.19 ('another DXVK version') and D14.33 (do not raise numCompilerThreads): a WCP build with another commit is another version",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.19",
-      "D14.33"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VID5",
-     "kind": "D",
-     "line": 39,
-     "text": "DXVK's fragment-output pipeline library throws 'Failed to create vertex input pipeline library' on failure, the same text as the vertex-input library (both `throw` sites in `dxvk_graphics.cpp`, pin 736e80bedeb4); a log with that message may be either library.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 246
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), \"Pitfalls\"",
-     "belongs_to": "link 14; a copied error text in upstream DXVK, unreported; read the stack, not the message",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VID6",
-     "kind": "D",
-     "line": 40,
-     "text": "DXVK's pipeline and cache log lines (pin 736e80bedeb4): 'Graphics pipeline libraries supported' or 'not supported'; 'DXVK: Using N compiler threads'; 'Found cache file:' or 'Created cache file:' and 'Cache: N shaders (… MB)' at info level; 'Shader cache hit:' and 'Shader cache miss:' at debug level; 'DxvkGraphicsPipeline: Failed to compile pipeline:' with the state. DXVK_HUD's `pipelines` item shows graphics pipelines, graphics shaders and compute shaders; 'Compiling shaders...' shows a percentage after 300 ms.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 273
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), \"How to check\"",
-     "belongs_to": "link 14; adds the cache lines to D14.32's list: the second run's 'Cache: N shaders' tells whether 3.x's IR cache survived (VHO1 of `expert-dxvk-link14-04`)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VID7",
-     "kind": "D",
-     "line": 41,
-     "text": "At the pin DXVK is three dxbc-spirv bumps past 3.2 (3ae9055e, 39c40ec7, 5621b786, last week of November 2026); `1b2d99b1` (rasteriser discard for monolithic pipelines, 25 Nov) is in 3.2; `dxvk_pipelayout.cpp` has had no commit since 30 June 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 290
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), \"In flux at the pin\"",
-     "belongs_to": "link 14; a build of DXVK master after 3.2 has another version string, so another empty shader cache (VID4)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VID8",
-     "kind": "D",
-     "line": 42,
-     "text": "dxbc-spirv is a separate project by DXVK's maintainer, used as a meson subproject and pinned in DXVK at ffb2ce3d (29 Nov 2026); it replaced DXVK's `src/dxbc` (Direct3D 10 and 11, switched in September 2025) and `src/dxso` (Direct3D 9, switched in May 2026); both are first released in 3.0. Parsing, conversion and legalisation run once per shader; only I/O fix-ups and SPIR-V emission run per pipeline.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), section 1",
-     "belongs_to": "link 14; refines D14.20 (3.0 replaced the DXBC compiler): Direct3D 9 games changed compiler in 3.0 too",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.20"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VID9",
-     "kind": "D",
-     "line": 43,
-     "text": "DXVK 3.0 removed the options `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d11.invariantPosition`, `d3d11.floatControls` (34a37f3c), `d3d9.strictConstantCopies`, `d3d9.strictPow` and `d3d9.invariantPosition` (0b600963); a `dxvk.conf` or DXVK_CONFIG that sets them is ignored for those keys with no warning, though they still show under 'Effective configuration'. `d3d11.forceVolatileTgsmAccess` became `d3d11.forceComputeLdsBarriers` (default false).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), section 3",
-     "belongs_to": "link 14; adds to S14.6: a DXVK_CONFIG copied from a 2.x guide may hold keys 3.x ignores while the log still lists them",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VID10",
      "kind": "D",
-     "line": 44,
+     "line": 36,
      "text": "`d3d9.useFP16` defaults to False since 94c313b5 (first in 3.0: 'Games are dumb and require mediump to actually be highp in too many places'), so DXVK 3.x runs Direct3D 9 shaders in 32-bit float unless it is set.",
      "label": "[doc]",
      "labels": [
@@ -15875,63 +15385,9 @@
      "contradicts": []
     },
     {
-     "id": "VID12",
-     "kind": "D",
-     "line": 45,
-     "text": "DXVK lowers a Direct3D 11 immediate constant buffer to a uniform buffer at register 14 only with `LowerConstantArrays` and when it is over 64 bytes (`MaxEmbeddedIcbSize`, `d3d11_shader.cpp`); the flag is off for Mesa drivers, Turnip included, because 'Mesa drivers generally optimize large constant arrays to a buffer'. Integer division is always lowered (`lowerUdiv` true); raw and structured buffers stay storage buffers when `minStorageBufferOffsetAlignment` is at most 4.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), section 6",
-     "belongs_to": "link 14; refines D14.4 (constant arrays lowered by DXVK on Qualcomm's driver) with the 64-byte threshold",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VID13",
-     "kind": "D",
-     "line": 46,
-     "text": "dxbc-spirv's DXBC front end declares f32 as round-to-nearest-even with denormal flush and f16 and f64 as round-to-nearest-even with denormals preserved; instructions are `Precise` unless the shader allows refactoring, which adds `NoSz` instead; saturate flushes NaN to zero as Direct3D requires.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Floating point, denormals, NaN",
-       "found_at_line": 147
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Floating point, denormals, NaN\"",
-     "belongs_to": "link 14; what DXVK 3.x asks of the driver's float math for every Direct3D 11 shader (VID11 decides whether it is stated)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VID14",
      "kind": "D",
-     "line": 47,
+     "line": 37,
      "text": "`d3d9.floatEmulation` (DXVK, pin 736e80bedeb4): Auto is Strict on drivers DXVK trusts with 'mulz' (RADV, NVK, AMD open source from 2.0.316, Nvidia from 565.57.1) and the fast Enabled path elsewhere, Turnip and Qualcomm's driver included; `False` maps to `D3D9FloatEmulation::Disabled`, which no code tests, so it behaves like Strict although `dxvk.conf` says it will 'Disable float emulation completely'.",
      "label": "[doc]",
      "labels": [
@@ -15957,87 +15413,9 @@
      "contradicts": []
     },
     {
-     "id": "VID15",
-     "kind": "D",
-     "line": 48,
-     "text": "dxbc-spirv always rewrites unsigned division and modulo: a zero divisor gives −1, computed in a helper with control flow because 'some drivers will optimize any trivial checks for the divisor being zero' (`ir_pass_arithmetic.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Integer division",
-       "found_at_line": 156
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Integer division\"",
-     "belongs_to": "link 14; Direct3D's division-by-zero result on either Adreno driver without trusting the driver",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VID16",
-     "kind": "D",
-     "line": 49,
-     "text": "With `lowerConvertFtoI` (set on every driver except RADV, so on both Adreno drivers) dxbc-spirv clamps float-to-int conversions to the target range, as Direct3D requires and SPIR-V leaves undefined; `lowerF32toF16` replaces packed f32-to-f16 conversion with a helper for correct round-to-zero.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Float-to-int and f32-to-f16",
-       "found_at_line": 160
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Float-to-int and f32-to-f16\"",
-     "belongs_to": "link 14; part of the per-shader cost DXVK 3.x adds on mobile drivers for correctness",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VID17",
-     "kind": "D",
-     "line": 50,
-     "text": "dxbc-spirv turns `min16float` and `min10float` into f16, and min-precision integers into 16-bit, only when DXVK sets `Supports16BitArithmetic` (from `shaderFloat16`); otherwise they run as 32-bit. Direct3D 9 clears it unless `d3d9.useFP16`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Min-precision",
-       "found_at_line": 164
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Min-precision\"",
-     "belongs_to": "link 14; on Turnip (`shaderFloat16` true, VID11) a Direct3D 11 game's min-precision math runs in real f16, with f16 denormals preserved on the A830",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VIL1",
      "kind": "L",
-     "line": 56,
+     "line": 43,
      "text": "On upstream Turnip DXVK's remaining first-draw compiles reduce to the non-EDS3 cases (wireframe, conservative rasterisation, dual-source blending, interface mismatches, format-emulation swizzles) and the unqueued geometry or tessellation libraries; a library rebuild skips SPIR-V through module identifiers. On Qualcomm's stock driver none of this applies: no GPL, no EDS3.",
      "from_chain": [
       "D14.8",
@@ -16055,7 +15433,7 @@
     {
      "id": "VIL2",
      "kind": "L",
-     "line": 57,
+     "line": 44,
      "text": "DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK.",
      "from_chain": [],
      "from_staged": [
@@ -16072,7 +15450,7 @@
     {
      "id": "VIL3",
      "kind": "L",
-     "line": 58,
+     "line": 45,
      "text": "Moving GTA V's DXVK_CONFIG from 2.4.1-gplasync to a 3.x arm needs one check: keys that 3.0 removed are ignored without warning yet still listed under 'Effective configuration', so the log line alone does not prove an option acts.",
      "from_chain": [
       "D14.32",
@@ -16089,7 +15467,7 @@
     {
      "id": "VIL4",
      "kind": "L",
-     "line": 59,
+     "line": 46,
      "text": "Every DXVK build from a new commit (a WCP of master, a gplasync release) starts with an empty IR cache and, after a driver change, empty driver pipelines; so each arm of the DXVK A/B (D14.25) and each driver switch pays a full first-run compile, and only runs after it compare.",
      "from_chain": [
       "D14.25",
@@ -16107,7 +15485,7 @@
     {
      "id": "VIO1",
      "kind": "O",
-     "line": 65,
+     "line": 52,
      "text": "Whether Turnip V30 and Qualcomm's .39 keep DXVK's pipelines across runs (their disk caches and module identifiers), and how long GTA V's first pass of an area compiles on each; no DXVK pipeline compile time has been measured on the phone.",
      "how": "Two runs of the same pass on one driver: DXVK_HUD `compiler,pipelines` and the late-frame verdict on the first and second pass; repeat on the other driver.",
      "needs": "phone, game running",
@@ -16116,7 +15494,7 @@
     {
      "id": "VIO2",
      "kind": "O",
-     "line": 66,
+     "line": 53,
      "text": "Qualcomm's 512.800.39 float-control properties (denormal independence, RTE and flush for f32, f16 denormals) and `shaderFloat16`.",
      "how": "A Vulkan Hardware Capability Viewer report on the phone's own driver, or its Banana Native log lines if it prints them.",
      "needs": "phone, an app",
@@ -16460,63 +15838,9 @@
    ],
    "lines": [
     {
-     "id": "VJD1",
-     "kind": "D",
-     "line": 36,
-     "text": "dxbc-spirv (pinned in DXVK at ffb2ce3d) bound-checks indexable temporaries by default (`CleanupScratchPass`, `enableBoundChecking`): each array gets one extra element that stays zero and indices are clamped, so out-of-bounds reads return 0; whole-array zero-initialisation is a separate SPIR-V option off by default, which DXVK turns on per game with `dxvk.zeroShaderScratchMemory` (undocumented in `dxvk.conf`). `Undef` is emitted as a null constant, not `OpUndef`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Uninitialised values and out-of-bounds scratch",
-       "found_at_line": 173
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Uninitialised values and out-of-bounds scratch\"",
-     "belongs_to": "link 14; a game with garbage in one effect on DXVK 3.x has one documented lever, `dxvk.zeroShaderScratchMemory` (S14.6 family)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD2",
-     "kind": "D",
-     "line": 37,
-     "text": "DXVK clamps Direct3D 11 tessellation factors to min(the driver's `maxTessellationGenerationLevel`, 64, `d3d11.maxTessFactor`) through hull-shader push data (`d3d11_context.cpp`; `d3d11.maxTessFactor` default 0, meaning no extra limit). Turnip at the Mesa pin reports `maxTessellationGenerationLevel` 64.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Tessellation and geometry",
-       "found_at_line": 184
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Tessellation and geometry\"",
-     "belongs_to": "link 14; `d3d11.maxTessFactor` is a GPU-load lever for a tessellating Direct3D 11 game such as GTA V Legacy at high settings; untested",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VJD3",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "DXVK reports Direct3D 11 rasteriser-ordered views (`ROVsSupported`) only with `fragmentShaderPixelInterlock` (`d3d11_features.cpp`); Turnip at the Mesa pin does not expose `VK_EXT_fragment_shader_interlock`, so DXVK on Turnip reports neither ROVs nor feature level 12_1.",
      "label": "[doc]",
      "labels": [
@@ -16542,37 +15866,9 @@
      "contradicts": []
     },
     {
-     "id": "VJD4",
-     "kind": "D",
-     "line": 39,
-     "text": "`DXVK_SHADER_DUMP_PATH=<dir>` makes DXVK write each Direct3D 11 shader as `<name>.dxbc` (Direct3D 9: `.sm3_dxbc`) and an unlinked `<name>.spv`, and turns the shader cache off; dxbc-spirv's stand-alone `dxbc_compiler` uses default options, not DXVK's (no device flags, no binding-model pass, no linkage, float_controls2 off), so a bug may not reproduce in it. Its `test_spirv_lowering` exits 0 whatever it finds, and its reference files are not in the repository.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 205
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), section 9",
-     "belongs_to": "link 14; a dumped game shader is game material and stays out of the repository (CLAUDE.md); any repro is the owner's to file (D14.34)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.34"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VJD5",
      "kind": "D",
-     "line": 40,
+     "line": 37,
      "text": "dxbc-spirv's `ArithmeticPass::Options::lowerUdiv` is declared (default false, `ir_pass_arithmetic.h`) but read nowhere in the passes, so unsigned division is always lowered whatever a caller sets (DXVK sets it true anyway).",
      "label": "[doc]",
      "labels": [
@@ -16596,117 +15892,9 @@
      "contradicts": []
     },
     {
-     "id": "VJD6",
-     "kind": "D",
-     "line": 41,
-     "text": "dxbc-spirv fixes the report dates after DXVK 3.0: swapped UAV sync scope flags in the DXBC enum (0981a3ed, 14 Nov 2026), wrong sparse feedback on raw structured loads (4dbcde4c, 20 Oct 2026), and four Shader Model 1–3 encoding bugs in October 2026 (26f0221b, 1005c5f0, 8654bc60, 2db5c793); the report advises retesting Direct3D 9 games that broke between 3.0 and 3.2 at the pin.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 236
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"Pitfalls\"",
-     "belongs_to": "link 14; a 3.0 or 3.1 arm may show shader faults that 3.2 or later fixed; release membership not re-read (the dxbc-spirv clone is shallow)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VJD7",
-     "kind": "D",
-     "line": 42,
-     "text": "When dxbc-spirv fails to convert a shader, DXVK throws 'Failed to convert shader: <name>' (`d3d11_shader.cpp`, `d3d9_shader.cpp`); on a compile worker nothing catches it until `thread::threadProc()` (`src/util/thread.cpp`), whose `catch (...)` swallows it, so that worker thread ends with no further log line and the shader stays unconverted for the next caller.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 258
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), \"How to check\"",
-     "belongs_to": "link 14; on the phone each such failure silently removes one of the 8 compile workers (D14.18) for the rest of the session",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD8",
-     "kind": "D",
-     "line": 43,
-     "text": "DXVK's `D3D11InternalCreateDevice()` creates the Vulkan device before it chooses the feature level; with no list from the game it tries 11_0, 10_1, 10_0, 9_3, 9_2, 9_1, so such a game never gets 11_1 or 12_x. `d3d11.maxFeatureLevel` ('12_1' … '9_1') caps the level, read straight from the config in `D3D11Device::GetMaxFeatureLevel()`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 60
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 3",
-     "belongs_to": "link 14; adds to L14.18: a Direct3D 11 game's level is the first of its own list the device reaches",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "L14.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD9",
-     "kind": "D",
-     "line": 44,
-     "text": "DXVK's Direct3D 11 feature data (pin 736e80bedeb4, `d3d11_features.cpp`) always reports `TileBasedDeferredRenderer` FALSE and `UnifiedMemoryArchitecture` FALSE, also on Turnip; `DriverConcurrentCreates` TRUE; `DriverCommandLists` from `d3d11.exposeDriverCommandLists` (default true); GPU virtual address bits 32 per resource and 40 per process.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 60
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 3",
-     "belongs_to": "link 14; a game cannot see through DXVK that the Adreno 830 is a tiler with unified memory, so it never takes a tiler-aware path of its own",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VJL1",
      "kind": "L",
-     "line": 50,
+     "line": 43,
      "text": "Through DXVK the Fold 7 looks to a Direct3D 11 game like a non-tiler with separate memory (both flags FALSE) at feature level at most 12_0 on Turnip, never 12_1; so GTA V Legacy picks its desktop paths, and every tiler saving must come from DXVK's own tiler mode (2.6 on) or the driver, not the game.",
      "from_chain": [
       "D14.5",
@@ -16725,7 +15913,7 @@
     {
      "id": "VJL2",
      "kind": "L",
-     "line": 51,
+     "line": 44,
      "text": "GameNative's 2.4.1-gplasync lacks three dxvk-cs savings that later DXVK versions bring to a Direct3D 11 game: lazy binding (2.6), state-object freeing (3.0), and the tiler flush rules (2.6–3.0). A CPU-bound GTA V may gain from a newer arm for reasons other than the async model.",
      "from_chain": [
       "D14.22"
@@ -16743,7 +15931,7 @@
     {
      "id": "VJL3",
      "kind": "L",
-     "line": 52,
+     "line": 45,
      "text": "Two Direct3D 11 options trade picture for GPU work without touching the game's settings: `d3d11.samplerAnisotropy` (lower anisotropy on linear samplers) and `d3d11.maxTessFactor` (lower tessellation). Both are untested and fit the 'one change per session' rule only after a baseline; neither caps frames.",
      "from_chain": [
       "C14.8",
@@ -16761,7 +15949,7 @@
     {
      "id": "VJO1",
      "kind": "O",
-     "line": 58,
+     "line": 51,
      "text": "Whether GTA V Legacy records on Direct3D 11 deferred contexts and how often it creates samplers and state objects.",
      "how": "A DXVK_HUD with `cs,submissions,drawcalls` during play, or an apitrace on a PC (the owner's copy); nothing in the repository reads it.",
      "needs": "phone, game running; or a PC",
@@ -16770,7 +15958,7 @@
     {
      "id": "VJO2",
      "kind": "O",
-     "line": 59,
+     "line": 52,
      "text": "Whether `d3d11.samplerAnisotropy` or `d3d11.maxTessFactor` changes GTA V Legacy's late-frame verdict on the phone.",
      "how": "One arm each after a baseline, from cool starts, through DXVK_CONFIG; f7 bench's verdict per arm and the 'Effective configuration' line.",
      "needs": "phone, game running, a baseline",

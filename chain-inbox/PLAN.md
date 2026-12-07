@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,770 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,740 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -52,9 +52,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `13-wine-proton-fex.3.md` | 57,206 | 57,344 | 138 | **full** |
 | `13-wine-proton-fex.4.md` | 56,348 | 57,344 | 996 | **full** |
 | `13-wine-proton-fex.5.md` | 18,342 | 57,344 | 39,002 |  |
-| `14-dxvk.md` | 60,024 | 57,344 | -2,680 | **full** |
-| `14-dxvk.2.md` | 56,639 | 57,344 | 705 | **full** |
-| `14-dxvk.3.md` | 49,655 | 57,344 | 7,689 |  |
+| `14-dxvk.md` | 60,204 | 57,344 | -2,860 | **full** |
+| `14-dxvk.2.md` | 56,859 | 57,344 | 485 | **full** |
+| `14-dxvk.3.md` | 56,141 | 57,344 | 1,203 | **full** |
+| `14-dxvk.4.md` | 10,885 | 57,344 | 46,459 |  |
 | `15-vkd3d-proton.md` | 58,269 | 57,344 | -925 | **full** |
 | `15-vkd3d-proton.2.md` | 16,761 | 57,344 | 40,583 |  |
 | `16-gamenative-app.md` | 57,801 | 57,344 | -457 | **full** |
@@ -93,7 +94,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 11 | 53 | 20 · 11 · 22 | 2026-12-04-queue-labels (32), 2026-12-04-queue (12), 2026-12-05-fold7-reads (5) | 52,325 B | - | D11.6, D11.7, D11.10, D11.12, D11.18, D11.28, D11.29, D11.32 … |
 | 12 | 225 | 213 · 7 · 5 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (94), 2026-12-04-queue-labels (25) | 52,773 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.11, D12.12, D12.15, D12.16 … |
 | 13 | 120 | 103 · 7 · 10 | 2026-12-04-queue (97), pool (12), 2026-12-04-queue-labels (11) | 38,458 B | 1 | D13.15, D13.16, D13.17, D13.18, D13.23, D13.29, D13.35, D13.42 … |
-| 14 | 420 | 347 · 51 · 22 | 2026-12-04-queue (389), 2026-12-04-queue-labels (22), pool (8) | 5,714 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
+| 14 | 390 | 317 · 51 · 22 | 2026-12-04-queue (359), 2026-12-04-queue-labels (22), pool (8) | 45,287 B | 3 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 43 | 33 · 7 · 3 | 2026-12-04-queue-labels (22), 2026-12-04-queue (20), pool (1) | 39,658 B | - | D15.1, D15.3, D15.5, D15.8, D15.18, D15.22, D15.26, D15.34 … |
 | 16 | 45 | 41 · 4 · 0 | 2026-12-04-queue-labels (32), 2026-12-04-queue (9), pool (4) | 38,688 B | - | D16.1, D16.2, D16.10, D16.12, D16.16, D16.20, D16.22, D16.23 … |
 | 17 | 61 | 55 · 5 · 1 | 2026-12-04-queue-labels (33), 2026-12-04-queue (27), pool (1) | 42,463 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.16, D17.17 … |
@@ -134,18 +135,18 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
 | C14.4 | live | JHL1, JMD1, JML1, JMO1, QED6, QEO2 … (27) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
-| D14.19 | live | UUD11, VHD11, VHD12, VHD7, VHL1, VID3 … (13) | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |
-| D14.4 | live | VHD9, VID12, VMD22, VMD27, VMD30, VND1 … (12) | DXVK tells Turnip (Vulkan driver ID 18) from Qualcomm's own driver (ID 8). Of the two, only Qualcomm's driver gets VK_EXT_multi_draw switched off ('broken on so |
 | D14.7 | live | JGD2, VHD2, VHD4, VMD30, VND10, VND23 … (12) | On both Adreno drivers DXVK binds resources with legacy descriptor sets ('Binding model: Legacy'). Descriptor heaps are kept only on RADV, NVK, llvmpipe, ANV an |
-| D14.32 | live | JMD1, UUL2, VED6, VID6, VIL3, VLD8 … (12) | The log lines that answer this link, in today's code: 'Found config env:' and 'Effective configuration:' (what DXVK_CONFIG delivered); the device block ('Driver |
-| S14.6 | live | JGD1, VHD18, VHD5, VID9, VIL3, VJD1 … (12) | One-subsystem switches: dxvk.enableGraphicsPipelineLibrary, enableDescriptorHeap/Buffer, d3d11.relaxedBarriers, reproducibleCommandStream, DXVK_SHADER_CACHE=0,  |
+| D14.4 | live | VHD9, VMD22, VMD27, VMD30, VND1, VNL4 … (11) | DXVK tells Turnip (Vulkan driver ID 18) from Qualcomm's own driver (ID 8). Of the two, only Qualcomm's driver gets VK_EXT_multi_draw switched off ('broken on so |
+| D14.19 | live | UUD11, VHD11, VHD12, VHD7, VHL1, VND19 … (11) | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |
+| D14.32 | live | JMD1, UUL2, VED6, VIL3, VLD8, VMD20 … (11) | The log lines that answer this link, in today's code: 'Found config env:' and 'Effective configuration:' (what DXVK_CONFIG delivered); the device block ('Driver |
 | D14.6 | live | VFD24, VOD10, VOD11, XQD1, ZAD16, ZAD18 … (10) | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
-| D14.34 | live | QFD1, VED17, VJD4, VND30, VOD18, VOD3 … (10) | Upstream DXVK supports no Android or mobile driver but takes general fixes (tiler mode, Adreno MSAA rules, ARM64EC and ARM64X builds, a fix found on Android). I |
 | D18.28 | live | TAD25, TDD15, TQD24, TSD23, TSO3, UHD1 … (10) | Three untested routes to hold the panel at 30 Hz, one per cool session: DM_VK_FRAME_RATE_COMPAT=1 (a vote touch boost spares) or DM_VK_FRAME_RATE_TOUCH=0 (touch |
 | D7.23 | partly replaced | KCD14, KCD18, THO1, TSD6, UBD5, YAL3 … (9) | **Partly replaced by D10.166.** Was: "The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blo |
 | D14.22 | live | VCD12, VJL2, VKL1, VKL3, VOD7, YXD10 … (9) | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | D14.30 | live | JGD8, JGD9, VED15, VED20, VEL2, VND12 … (9) | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
+| D14.34 | live | QFD1, VED17, VND30, VOD18, VOD3, VOD8 … (9) | Upstream DXVK supports no Android or mobile driver but takes general fixes (tiler mode, Adreno MSAA rules, ARM64EC and ARM64X builds, a fix found on Android). I |
 | S14.1 | live | VBO1, VED21, VEL1, VKO1, VLO2, VMO1 … (9) | DXVK_LOG_LEVEL=info, for one run |
+| S14.6 | live | JGD1, VHD5, VIL3, VJL3, VND15, VND21 … (9) | One-subsystem switches: dxvk.enableGraphicsPipelineLibrary, enableDescriptorHeap/Buffer, d3d11.relaxedBarriers, reproducibleCommandStream, DXVK_SHADER_CACHE=0,  |
 | B14.7 | live | VED17, VMD10, VMD2, VND22, VND30, VND9 … (9) | Report the four upstream slips of D14.38 to DXVK, written and filed by the owner. |
 | D18.27 | live | KBD20, KDD12, TAD25, TDD15, TQD17, TQD24 … (9) | The panel's refresh rate on 1 Dec (the 23:30 session, thermal status 4) moved between about 30 and 120 Hz: the cover panel fell to about 30 Hz after each 30 fps |
 | D3.11 | partly replaced | KBD13, KBD9, KCD14, KDD8, KRD16, TSD3 … (8) | **Partly replaced by D18.107, D10.166.** Was: "Memory: the game reserves a 9 GiB pool (6.20 GiB startup heap) and holds about 9–10 GB on a 12 GB phone. Android' |
@@ -155,8 +156,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.15 | live | VBO1, VED6, VEL1, VKD18, VNL1, ZAD4 … (8) | The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the p |
 | D14.21 | live | UUD12, VOD13, VOD6, ZAD2, ZDL1, ZFD15 … (8) | Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timel |
 | D14.26 | live | VLD18, VLD9, VLL1, VLL2, VMD3, VMD5 … (8) | **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate |
-| L14.6 | live | VHD14, VHL1, VHO1, VID3, VIL4, VIO1 … (8) | Caches carry compiles to the next run only within one DXVK version and one driver (2.4.1-gplasync's state cache, 3.x's shader cache, the driver's own), so every |
-| L14.18 | partly replaced | VJD3, VJD8, VJL1, VMD29, VND6, ZBD7 … (8) | **Partly replaced by L15.23.** Was: "Direct3D 11 feature levels under DXVK: Qualcomm's stock driver, with no sparse aliasing, stays below 12_0 (at most 11_1); T |
 | C14.3 | live | JHL1, VHL2, VIL1, VIL2, VOL1, VOL2 … (8) | Turnip, GameNative's default V30, stays the driver for DXVK, for pipeline libraries and a live memory budget; Qualcomm's driver is the Direct3D 11 fallback for  |
 | O19.2 | live | QKL1, QOL1, QTL1, QUD15, QUL2, QUL3 … (8) | NFL Street's three A/Bs, one change per cool session: 2x against 3x, Vulkan against OpenGL, then GPU Driver Default against a current Turnip (S19.3). |
 | D12.46 | live | KBD16, KCD21, TXD12, WLD17, WMD12, WMD2 … (7) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
@@ -164,6 +163,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.1 | live | QFD6, QFD8, QFL1, VED2, VHD15, VMD25 … (7) | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
 | D14.13 | live | VMD28, VND24, VNL1, VOD12, VOL4, ZDD18 … (7) | **The two options lower only the adapter description, not the budget (D14.63).** DXGI reports the largest device-local heap as video memory and, when there is n |
 | D14.38 | live | VHD11, VID14, VMD2, VND22, YZD10, ZED14 … (7) | Four slips in upstream DXVK, found by the track and unreported: Earth Defense Force 5's profile sets dxgi.tearFree, which nothing has read since 2.3; the README |
+| L14.6 | live | VHD14, VHL1, VHO1, VIL4, VIO1, VOD9 … (7) | Caches carry compiles to the next run only within one DXVK version and one driver (2.4.1-gplasync's state cache, 3.x's shader cache, the driver's own), so every |
+| L14.18 | partly replaced | VJD3, VJL1, VMD29, VND6, ZBD7, ZDD4 … (7) | **Partly replaced by L15.23.** Was: "Direct3D 11 feature levels under DXVK: Qualcomm's stock driver, with no sparse aliasing, stays below 12_0 (at most 11_1); T |
 | S14.2 | live | VHD5, VMD15, VML5, VQL1, ZAD14, ZAD21 … (7) | DXVK_HUD=devinfo,fps,frametimes,cs,gpuload,compiler,memory |
 | S14.3 | live | VED15, VMD6, VMD7, VML2, VND11, VND13 … (7) | DXVK_CONFIG=dxgi.maxFrameRate=30 |
 | B14.5 | live | VDL1, VDO1, VED22, VED3, VED4, VOD19 … (7) | Package an ARM64EC or ARM64X build of upstream DXVK (ARM64X: package-release.sh --build-arm64x) as a GameNative .wcp in CI, for an A/B against the x86-64 build  |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 76; not cited yet: 204.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 204 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 98; not cited yet: 182.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 182 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -133,19 +133,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-04 |
 | 3. What a shader is at the pin | **not cited yet**; staged as VHD10, VHD8, VHD9 |
 | 4. The shader cache (dxvk_shader_cache.cpp) | **not cited yet**; staged as VHD11, VHD12, VHD13, VHD14 |
-| 5. Pipeline layouts and the binding model (dxvk_pipelayout.) | **not cited yet**; staged as VHD15, VHD16 |
-| 6. Graphics pipelines: state, instances, libraries | **not cited yet**; staged as VHD17, VHD18, VHD19 |
-| 7. When a draw stalls | **not cited yet**; staged as VHD20, VHD21, VHD22, VHD23 |
-| 8. Specialisation constants | **not cited yet**; staged as VHD24 |
-| 9. Stage interface matching and the fix-ups | **not cited yet**; staged as VHD25 |
-| 10. Compute pipelines (dxvk_compute.cpp) | **not cited yet**; staged as VHD26 |
-| 11. Compiler workers (dxvk_pipemanager.cpp) | **not cited yet**; staged as VID1 |
-| 12. On a tile-based mobile driver | D14.184, D14.185 |
+| 5. Pipeline layouts and the binding model (dxvk_pipelayout.) | D14.228 |
+| 6. Graphics pipelines: state, instances, libraries | D14.229, D14.230, D14.231 |
+| 7. When a draw stalls | D14.232, D14.233, D14.234 |
+| 8. Specialisation constants | D14.235 |
+| 9. Stage interface matching and the fix-ups | D14.236 |
+| 10. Compute pipelines (dxvk_compute.cpp) | D14.237 |
+| 11. Compiler workers (dxvk_pipemanager.cpp) | D14.238 |
+| 12. On a tile-based mobile driver | D14.184, D14.185, D14.239 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-05 |
-| Pitfalls | **not cited yet**; staged as VID4, VID5 |
+| Pitfalls | D14.240, D14.241 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-05 |
-| How to check | **not cited yet**; staged as VID6 |
-| In flux at the pin | **not cited yet**; staged as VID7 |
+| How to check | D14.242 |
+| In flux at the pin | D14.243 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-05 |
 | Not covered | **not cited yet**; staged as VIO1 |
 
@@ -157,29 +157,29 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as VID8 |
+| 1. The model in one screen | D14.244 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-05 |
-| 3. What it replaced, and what changed for users | **not cited yet**; staged as VID10, VID9 |
+| 3. What it replaced, and what changed for users | D14.245 |
 | 4. The IR (subprojects/dxbc-spirv/ir/ir.h, subprojects/dxbc-spirv/ir/ir.md) | **not cited yet**; staged as expert-dxvk-link14-05 |
 | 5. The passes, in the order legalizeIr() runs them | **not cited yet**; staged as VHD8 |
-| 6. The options DXVK passes, and why | D14.186, D14.187 |
-| 7. Hard semantics, as the code handles them | **not cited yet**; staged as VID12, VID13, VID14, VID15 … |
-| · Floating point, denormals, NaN | **not cited yet**; staged as VID13, VID14 |
-| · Integer division | **not cited yet**; staged as VID15 |
-| · Float-to-int and f32-to-f16 | **not cited yet**; staged as VID16 |
-| · Min-precision | **not cited yet**; staged as VID17 |
+| 6. The options DXVK passes, and why | D14.186, D14.187, D14.246 |
+| 7. Hard semantics, as the code handles them | (inside it) |
+| · Floating point, denormals, NaN | D14.247 |
+| · Integer division | D14.248 |
+| · Float-to-int and f32-to-f16 | D14.249 |
+| · Min-precision | D14.250 |
 | · Derivatives and control flow | **not cited yet**; staged as expert-dxvk-link14-05 |
-| · Uninitialised values and out-of-bounds scratch | **not cited yet**; staged as VJD1 |
+| · Uninitialised values and out-of-bounds scratch | D14.251 |
 | · Raw and structured buffers | **not cited yet**; staged as VID12 |
-| · Tessellation and geometry | **not cited yet**; staged as VJD2 |
+| · Tessellation and geometry | D14.252 |
 | · Compute synchronisation and ROVs | **not cited yet**; staged as VJD3 |
 | · Direct3D 9 | **not cited yet**; staged as expert-dxvk-link14-06 |
 | 8. Analyses: dominance and divergence | **not cited yet**; staged as expert-dxvk-link14-06 |
-| 9. Tests and tools, and reproducing a shader bug outside a game | **not cited yet**; staged as VJD4 |
+| 9. Tests and tools, and reproducing a shader bug outside a game | D14.253 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-06 |
-| Pitfalls | **not cited yet**; staged as VJD5, VJD6 |
+| Pitfalls | D14.254 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-06 |
-| How to check | **not cited yet**; staged as VJD7 |
+| How to check | D14.255 |
 | In flux at the pin | **not cited yet**; staged as VID7 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-06 |
 | Not covered | **not cited yet**; staged as VIO2 |
@@ -194,7 +194,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as VFD1 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-06 |
-| 3. Device creation, identity and feature reporting | D14.195, D14.196, D14.197 |
+| 3. Device creation, identity and feature reporting | D14.195, D14.196, D14.197, D14.256, D14.257 |
 | 4. The context: state, redundancy filtering, lazy binding, draw batching | D14.198, D14.199 |
 | 5. Immediate and deferred contexts, command lists | D14.200, D14.201 |
 | 6. State objects and their caches | D14.202, D14.203, D14.204 |
