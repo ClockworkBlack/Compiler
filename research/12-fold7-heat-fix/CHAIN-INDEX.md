@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 58; not cited: 8.
-- Sections: 175; in the chain: 115; not cited yet: 60.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 52 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Files: 66; cited by the chain: 60; not cited: 6.
+- Sections: 175; in the chain: 122; not cited yet: 53.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 45 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -12,8 +12,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `HANDOFF.md`: Handoff: report 12, fixing heat on the Fold 7
 - `banana-f7/picks-line-pr710.tsv`: Table (tab-separated), 7 lines; first: # PR #710 (merged 30 Nov 2026, two days after v0.3.54; closes #683): the GPU clock floor i
 - `evidence/README.md`: Evidence
-- `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
-- `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - `logs/2026-12-05-1447-mainline.txt`: Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
 - `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
@@ -67,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | D18.156, D18.187, D18.188 |
 | 5. The one-off warm-up | D6.45, D18.152, D18.153, D18.160, D18.161, D18.162 |
-| 6. Do not use these for cooling | **not cited yet**; staged as TGD2, TGD3, TGD4, TGD5 … |
+| 6. Do not use these for cooling | D18.209, D18.210, D18.211 |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
 | 8. Reading the result | D5.295, D7.91, D18.150 |
 
@@ -131,7 +129,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. What the phone can shed | D5.9 |
 | 2. What the chip can produce | D5.311 |
 | 3. What the game needs | D5.312, D5.313, D5.314 |
-| 4. The estimate | (the file as a whole) |
+| 4. The estimate | D5.352, D5.353, D5.354 |
 | 5. How fast the phone heats and cools | D5.315, D5.316, D5.317, D5.318 |
 | 6. Readings that replace the estimate | D18.193, D18.194 |
 
@@ -215,7 +213,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · (a) At start: a notice, never a block | D18.151 |
 | · (b) In play: 30 to 20 fps through the frame step | D18.198, D18.199, D18.200 |
 | · (c) Background compiles | D18.165, D18.166 |
-| · (d) GPU clock floor | **not cited yet**; staged as TAD23, TGD11 |
+| · (d) GPU clock floor | D18.212, D18.213, D18.214 |
 | · The sampler | D5.330, D5.331 |
 | 3. Files and functions | **not cited yet** |
 | 4. Switches | **not cited yet**; staged as TAD23, TCD18 |
@@ -391,7 +389,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | D18.167 |
+| Found by the re-check | D5.335, D5.336, D18.167, D18.206, D18.207 |
 | Open questions | D18.168 |
 
 ### evidence/W5-chip-power-and-the-thermal-budget.md
@@ -403,7 +401,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | (the file as a whole) |
-| Found by the re-check | (the file as a whole) |
+| Found by the re-check | D5.337 |
 | Open questions | (the file as a whole) |
 
 ### evidence/W6-charging-and-battery-heat.md
@@ -415,8 +413,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | (the file as a whole) |
-| Found by the re-check | (the file as a whole) |
-| Open questions | (the file as a whole) |
+| Found by the re-check | D5.338, D5.339, D5.340 |
+| Open questions | D5.341, D5.342, D5.343 |
 
 ### evidence/W7-coolers-fans-cases.md
 
@@ -427,8 +425,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet**; staged as TED10, TED6, TED7, TED8 … |
-| Open questions | **not cited yet**; staged as QAD27, TED11, TED12, TED13 |
+| Found by the re-check | D5.344, D5.345 |
+| Open questions | D5.346, D5.347, D5.348 |
 
 ### evidence/W8-what-the-emulation-community-does-about-heat.md
 
@@ -439,8 +437,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet**; staged as GD31, TED14, TED15, TED16 … |
-| Open questions | **not cited yet**; staged as QAD9, TED18 |
+| Found by the re-check | D5.349, D18.208 |
+| Open questions | D5.350 |
 
 ### logs/2026-12-01-233021-fold7-oot-banana-f7.log
 
@@ -681,7 +679,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | W4: Android thermal and performance APIs | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W5: Chip power and the thermal budget | **not cited yet**; staged as TFD5 |
 | W6: Charging and battery heat | **not cited yet**; staged as TED1 |
-| W7: Coolers, fans, cases | **not cited yet**; staged as TED19 |
+| W7: Coolers, fans, cases | D5.351 |
 | W8: What the emulation community does about heat | D5.288, D5.289, D5.290, D5.291, D5.292, D5.293, D18.185 |
 | W10: Folded against unfolded, and display power | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W11: Hidden heat sources and cooling down | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |

@@ -279,23 +279,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [inferred] [lead]
+- **Labels used:** [F7] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 13 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 10 data, 4 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 5 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link7.md
 
 - **Title:** research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred]
+- **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 12 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 7 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link10.md
 
@@ -379,7 +379,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
 - **Labels used:** [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 60 data, 4 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 55 data, 4 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 

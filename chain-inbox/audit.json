@@ -33152,38 +33152,10 @@
    "from": ""
   },
   {
-   "id": "TDD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23, D18.30: compare before folding in"
-   ],
-   "text": "In the 3D scene of the stored 1 Dec log (the owner's Fold 7 at thermal status 4) all eleven five-second lines read `ADPF present period against 33.3 ms` while the game ran 2.8 to 4.6 fps, a present every 217 to 357 ms: 6.5 to 10.7 times the target the hint session was given (log lines 1297–1590). v0.3.54 reports the wall time between two presents as the frame's work unless Keep GPU clock up or `DM_VK_ADPF_SPAN` is set (`dm/gfx/vk_android/vka_perf.c`, `vka_perf_frame`, lines 123–166, public mirror Kaoz625/BananaNative, tag `v0.3.54`). So on a phone already at its heat limit the app kept telling Android that its frames overran their target six to eleven times over, which asks for more clock, not less.",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis](../../research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md), \"Found by the re-check\"",
-   "belongs_to": "link 18 (and link 5); the phone's side of TAD16 (staged: the switch table's words); adds to D18.30 and D18.23; whether One UI acts on the reports is TAO1's question (staged)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.23",
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33209,65 +33181,10 @@
    "from": ""
   },
   {
-   "id": "TDD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.36, D5.51: compare before folding in"
-   ],
-   "text": "The Galaxy A54 owner's three runs behind D5.51's cooler line (Galaxy A54 5G, SM-A546E, Exynos 1380, One UI 7 on Android 15; one game at Low and 60 FPS, the phone on a laptop's USB port; `sodrooome/debloat-samsung-and-genshin`, branch `main` as read on 4 Dec 2026, `README.md`, sections 7.1 and 7.2). Run 1, clip-on cooler on, cool start, 6 min: highest skin 44.6 °C, highest thermal status 3, no time at status 4, lowest big-core limit 1,440 MHz, no frame-rate data. Run 2, no cooler, 7 min from a hot start (the owner calls it \"not a fully correct comparison\"): 46.7 °C, 172 s at status 4, 960 MHz, 43.9 fps on average. Run 3, no cooler, cool start, background apps stopped, 8 min: 46.2 °C, 186 s at status 4, 533 MHz, 46.8 fps. So that phone reaches status 4 at a skin of 46.2 °C or less, under this phone's 47.0 °C critical line (QAD1, staged).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis](../../research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; the figures and the caveats behind D5.51's \"held status 3, not 4\": one run each, the two uncooled runs not like for like, no frame rate with the cooler; D10.36's downscale report is from the same page",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D10.36",
-    "D5.51"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TDD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10, D5.9: compare before folding in"
-   ],
-   "text": "Digital Trends' table (review of 17 Jul 2025) also gives the Galaxy S25 Ultra's side of the 20-minute stress test from which D5.9 takes the Fold 7's 3.6 W: the S25 Ultra used 13 % of its battery, about 7.6 W by report 12's arithmetic, for Solar Bay loop scores of 10,500 to 12,119, against the Fold 7's 7 % for 7,883 to 8,008. That is about 2.1 times the power for 1.3 to 1.5 times the score, the only two-point power comparison found for this GPU; each figure is one battery-gauge reading. Quotes in evidence W5's notes, not opened again.",
-   "labels": [
-    "[F7-other]",
-    "[8E]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget](../../research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; adds the second point to D5.9; fits D5.10's steep rise of power with clock; staged again as UGD4",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.10",
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33294,7 +33211,7 @@
    "id": "TDL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33322,7 +33239,7 @@
    "id": "TDL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33346,7 +33263,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33373,7 +33290,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33390,7 +33307,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33407,7 +33324,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33425,62 +33342,10 @@
    "from": "phone, F7 build 4, two starts"
   },
   {
-   "id": "TED1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.35, D5.53: compare before folding in"
-   ],
-   "text": "In Samsung's battery driver for the Galaxy S25+ (same chip; GitHub mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q` at commit `72b1dfe`, `kernel_platform/msm-kernel/drivers/battery/common/`), the charging pause starts only from a PPS charger (`sb_pass_through.c` line 135), with the battery status CHARGING (line 138) and the level above its minimum (line 147). At or above the charge limit `sb_full_soc.c` sets the status to NOT_CHARGING (line 511) and votes \"charging off\", or \"buck off\" when the HIGHSOC event is set (lines 512–514), which `sec_charging_common.h` (line 340) describes as converter and charging both off: the phone then runs from its battery while plugged in. What sets HIGHSOC was not read. Not the Fold 7's own source.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; adds to D5.53 (why the pause cannot be combined with the charge limit, and that a fixed charger without PPS cannot start it) and D5.35",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.35",
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.35: compare before folding in"
-   ],
-   "text": "At the charge limit the same driver's \"charging off\" mode keeps the phone's own switching converter feeding it, as the mode names in `sec_charging_common.h` lines 340–344 say (re-read at the mirror named in TED1); that this is the switching charger and not the 2:1 direct charger, so that the converter's loss stays inside the phone, is the re-check's inference. No source measures heat in this state against an unplugged phone.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; adds to D5.35 (the 80 % limit is unmeasured): a reason it may not equal unplugged; beside XZD6 (staged)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.35"
-   ],
-   "from": ""
-  },
-  {
    "id": "TED3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33506,116 +33371,10 @@
    "from": ""
   },
   {
-   "id": "TED4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.35, L5.18, O10.9: compare before folding in"
-   ],
-   "text": "The Galaxy S25+ board file (`pa2q_kor_singlex_w00_r10.dts` in the mirror named in TED1, under `arch/arm64/boot/dts/samsung/pa/pa2q/`) sets 25 W charging with the screen on to 3.4 A (1.7 A input) once Samsung's \"LRP\" temperature reaches 38.0 °C and to 2.2 A (1.1 A input) at 40.0 °C, each clearing 1.0 °C lower (line 266, laid out by `sec_battery_dt.c` lines 186–197; screen off: 38.8 and 41.0 °C). From a battery temperature of 42.0 °C the charge voltage target drops to 4.20 V, and at 50.0 °C charging stops (lines 94, 95 and 241; `sec_battery_thermal.c` from line 1679). The Fold 7's own table is in no public source.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Open questions\"",
-   "belongs_to": "link 5; adds to D5.35 and L5.18 (charging already slows at a 38 °C estimate, the start check's own line); the Fold 7's table waits on O10.9; overlaps TBD14 (the S25+ table: 3.4 A at 38.0 °C, 2.2 A at 40.0 °C, 4.20 V from 42.0 °C, stop at 50.0 °C)",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.35",
-    "L5.18",
-    "O10.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, D5.53: compare before folding in"
-   ],
-   "text": "Samsung's battery driver (the mirror named in TED1, `sec_battery.h` lines 144–145) keeps a `misc_event` word with one bit for the charge limit (`BATT_MISC_EVENT_FULL_CAPACITY`, 0x01000000) and one for the charging pause (`BATT_MISC_EVENT_PASS_THROUGH`, 0x02000000). Whether `adb shell dumpsys battery` prints that word on One UI 8 is not known.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Open questions\"",
-   "belongs_to": "link 5; a way to prove which charging state run G is in (D5.31), beside D5.53's \"keeps saying charging\"",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31",
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, O9.8: compare before folding in"
-   ],
-   "text": "LTT Labs (29 Oct 2026) moved an iPhone Duo, a thin foldable, to another desk during a stress test: \"Even that little movement and airflow allowed it to dissipate more heat and restore some performance.\" Not a Fold 7, and no figure is given.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; backs the desk-fan arm of run E in D5.31 and O9.8; no desk-fan run exists on this phone",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "D5.31",
-    "O9.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "In PhoneArena's stress test (26 Jan 2025) a Galaxy S25 Ultra, the Fold 7's chip with a vapour chamber, fell from about 6,200 points to \"around 3,000 points, half the initial score\" (about 48 %), while a OnePlus 13 held nearly 4,500.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; adds to D5.8 (another lab's S25 Ultra kept 54.9 % and 50.6 %): on this chip Samsung's policy, not only the Fold 7's thin body, halves the score; overlaps TBD4 (PhoneArena's S25 Ultra 6,200 to about 3,000, OnePlus 13 nearly 4,500); staged again as TBD4",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TED8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33643,7 +33402,7 @@
    "id": "TED9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33665,112 +33424,10 @@
    "from": ""
   },
   {
-   "id": "TED10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "Samsung's support pages on Pause USB PD charging when gaming: from One UI 6.0 the phone shows whether it supports the pause \"without prior connection to the charger\" (Gaming Hub › More › Game Booster), and the pause ends when the screen goes off or on \"switching to another screen\".",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; adds to D5.53: whether the Fold 7 has the pause can be seen in its menu with no charger, and a trip out of the game ends it",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "Samsung documents (UK support page, 25 Aug 2026) that magnetic cases and stickers can make a Galaxy Z Flip \"behave as if it were folded\"; it says this for the Z Flip only, not for a Fold.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Open questions\"",
-   "belongs_to": "link 5; a risk for S5.1's magnetic cooler; see TED12",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "Run E's log (4 Dec, the owner's Fold 7, the Black Shark cooler on its magnetic sheet on the camera-side back for about 31 minutes) has one swapchain line, `swapchain 2184x1968` at line 183, and none after it in 14,564 lines; on 1 Dec an unfold wrote new swapchain lines at once. So the game stayed on the inner screen for the whole session: the magnet did not make the phone act as folded at that spot [inferred].",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Open questions\"",
-   "belongs_to": "link 5; answers the fold-sensor question for run E's spot (S5.1); a spot nearer the hinge is untried",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "SamMobile (26 Jul 2025) gives the Fold 7's body as 8.66 mm thick and 14 mm at the camera assembly, a camera bump of about 5.3 mm [inferred]; the question's \"roughly 56 mm\" magnetic ring has no source in the file.",
-   "labels": [
-    "[report]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Open questions\"",
-   "belongs_to": "link 5; adds to S5.1: a cooler plate that rides on the camera bar loses contact with the glass (in run E the cooler slid and was re-seated five times, QAD29)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TED14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33793,37 +33450,10 @@
    "from": ""
   },
   {
-   "id": "TED15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.10, D5.49: compare before folding in"
-   ],
-   "text": "One Galaxy S25 owner's readings over adb (same chip; a comment of 31 Oct 2026 on DroidDeck issue 64): after the game's load was cut (720p, HDR off) and a clock was pinned, \"the GPU ceiling sat at 443-734 MHz\" in the session, up from 222 MHz, and the frame rate went from 8 to 88 fps. The three changes were not separated.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 5; adds to D5.49 and D11.10 (that phone's 222 MHz ceiling at status 2): the one same-chip sign that less load raises Samsung's ceiling; fits the staged runs' caps following headroom (QAD9)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.10",
-    "D5.49"
-   ],
-   "from": ""
-  },
-  {
    "id": "TED16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33848,113 +33478,10 @@
    "from": ""
   },
   {
-   "id": "TED17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.24, D5.13: compare before folding in"
-   ],
-   "text": "Upstream never ran pull request 710 (the GPU clock floor off by default) on Qualcomm's own driver: its text says \"Not run: ... Qualcomm's drivers: nothing changes there.\" Issue 683 (26 Nov 2026) reports Ocarina's Kokiri Forest \"GPU-bound at 17.4 fps\" on a REDMAGIC Astra (Adreno 830, Turnip V39), where the automatic floor stayed at 100 % on every frame \"with the same fps and GPU time as the fixed floor\".",
-   "labels": [
-    "[8E]",
-    "[doc]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 18 and link 5; adds to D5.13 and D18.24 (its 832 against 342–443 MHz was another game); fits QAD23 (staged: the F7 floor read 100 % in every play window)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.24",
-    "D5.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.25: compare before folding in"
-   ],
-   "text": "DroidPlay Core (`enjoyerofslop/droidplay-core`, main branch, `dm/android/plat_android.c` lines 262–265, read 4 Dec 2026) maps Android's thermal status to its own heat state: none 0; light and moderate 1; severe 2, \"where the frame step's thermal cap holds 30 fps\"; critical and above 3. From state 2 it also closes its performance hint session (lines 231–238).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Open questions\"",
-   "belongs_to": "link 5 and link 18; beside D5.25 (Banana Native's own 30 fps heat cap is iOS-only): a sibling runner caps at Android status 3; answers the section's doubt from the code",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "The Galaxy S25 Ultra chilled to 13 °C at the start and 15 °C at the end of a Wild Life run, with charging runs started at 10–12 °C, is a creator's test hosted on the cooler maker's own site (KryoZon, 19 Aug 2026; a 30 W liquid-loop cooler at its maximum), and the same maker's \"15–35 °C reduction\" is its own unpublished bench test.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W7: Coolers, fans, cases\"",
-   "belongs_to": "link 5; the footing of XCD2 (staged: \"10–13 °C\") and of S5.1's dew-point caution: a seller's page, and the 10–12 °C are the charging runs",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TEL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Run G's \"at the charge limit\" arm is not the charging pause and not unplugged play: the limit and the pause exclude each other, at the limit the phone is fed through its own converter or, with the HIGHSOC event, from the battery, and nobody has measured that state's heat. So each arm of run G needs its battery current and status written down, and unplugged stays the only state known to add no heat.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.18, D5.31)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31",
-    "D5.35",
-    "D5.53",
-    "L5.18"
-   ],
-   "from": "TED1, TED2, D5.53, D5.35"
-  },
-  {
    "id": "TEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33975,31 +33502,10 @@
    "from": "TED14, D7.1, D7.33"
   },
   {
-   "id": "TEL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The cooler's magnet at the spot used in run E did not disturb the fold state, so that spot is safe to keep; Samsung's warning is for the Z Flip, and a placement nearer the hinge would need the same check (one swapchain line for the whole log).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (S5.1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": "TED11, TED12"
-  },
-  {
    "id": "TEL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34023,7 +33529,7 @@
    "id": "TEO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34044,7 +33550,7 @@
    "id": "TEO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34093,65 +33599,10 @@
    "from": ""
   },
   {
-   "id": "TGD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23, D18.24, D5.13: compare before folding in"
-   ],
-   "text": "`DM_VK_GPU_FLOOR_KGSL=0` (restart, default 1) does not switch the GPU clock floor off in Banana Native v0.3.54. It drops the KGSL power constraint, and the runner falls back to its ADPF floor: the app's performance-hint session reports each frame's span and GPU time against the game's shortest period, so that the system raises the clocks (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`: `docs/env_switches.tsv`, line 559; `dm/gfx/vk_android/vka_dev.c`, lines 1388–1392). That floor has no level (`DM_VK_GPU_FLOOR` above 0 turns it on, 0 or `DM_VK_GPU_FLOOR_ADPF=0` off), and by the same source comment it did not raise the GPU clock on an Adreno 840 phone with Turnip on 5 Nov 2026 (282–646 MHz, mean 380). Untried on the owner's phone.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
-   "belongs_to": "link 18, also link 5; adds to D5.13 and D18.24 a second kind of floor the runner has on this phone; its reports are of the kind Keep GPU clock up turns on (D18.23)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.23",
-    "D18.24",
-    "D5.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TGD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.28: compare before folding in"
-   ],
-   "text": "Two v0.3.54 switches turn sleeps back into busy waits, and both protections are on by default: `DM_SPIN=0` makes the rewriter's spin gate return at once, \"so guest poll loops spin with no sleep\", and `DM_YIELD_BACKOFF=0` turns off the back-off that puts a thread to sleep after a run of yields (default `250:2000`: a sleep of at most 250 µs, starting after 2,000 µs of yields) (`docs/env_switches.tsv`, lines 424 and 813, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
-   "belongs_to": "link 18, also link 5; a setting fact beside D5.28's cool profile: neither line belongs in Extra environment; no chain line names them",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TGD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34177,7 +33628,7 @@
    "id": "TGD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34198,7 +33649,7 @@
    "id": "TGD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34225,7 +33676,7 @@
    "id": "TGD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34248,39 +33699,10 @@
    "from": ""
   },
   {
-   "id": "TGD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10, L5.4: compare before folding in"
-   ],
-   "text": "How report 12 priced the GPU, per its evidence note W5-3: no per-step power table for the Adreno 830 is published, so the GPU watts were scaled down from one top-step figure (a Galaxy S25 Ultra's 15.9 W as a whole phone in a GPU benchmark, Notebookcheck) with the exponent of the CPU's power curve, about 2.45; the CPU watts come from one tuner's table (3.7 W at 1,996,800 kHz and 7.2 W at 2,918,400 kHz for six threads, whole device). The note's re-check reproduced the arithmetic and narrowed one case: by the one two-point curve for this GPU (a reviewer's Fold 7 at about 3.6 W and a Galaxy S25 Ultra at 7.6 W in the same 20-minute stress test) the 20-cap outdoor case sits \"nearer 3.6-4.5 W\", and that it \"does not fit folded\" is \"not established\".",
-   "labels": [
-    "[F7-other]",
-    "[8E]",
-    "[report]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
-   "belongs_to": "link 5; adds to D5.10 and L5.4: by the report's own re-check the low end of 3.6–5.6 W is the likelier one; the tuner's table is staged at its source as TBD17",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.10",
-    "L5.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TGD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34305,69 +33727,10 @@
    "from": ""
   },
   {
-   "id": "TGD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.33, D5.38, D7.20: compare before folding in"
-   ],
-   "text": "The runner maintainers' Honor test phone (Adreno 840) reports thermal status 3 (severe) \"from the skin sensor at about 44 C\", where the phone \"is not hot to touch while the SoC has room\": a source comment in Banana Native v0.3.54 (`android/app/src/main/java/dev/nxnative/android/LayerGuard.java`, line 109; public mirror `Kaoz625/BananaNative`, tag `v0.3.54`). The owner's Fold 7 reports severe at 45.0 °C (D5.38), 1 °C higher. The comment names no GPU clock.",
-   "labels": [
-    "[F7]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
-   "belongs_to": "link 5; adds to D5.33 and D7.20: that phone's \"status 3 within 5 minutes\" in Hyrule Field was read against a severe line about as strict as this phone's",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.33",
-    "D5.38",
-    "D7.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TGD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.7",
-    "touches B18.7, D18.23, D5.27: compare before folding in"
-   ],
-   "text": "Part (d) of report 12's unbuilt heat governor is one line at the top of `floor_top()` in `vka_dev.c`: `if (vka_thermal_floor_off()) return 0;`. The patch is the stored `research/12-fold7-heat-fix/banana-f7/0005-…a-thermal-governor.patch`, not the F7 builds' own patch 0005, which makes the floor follow the frame. Its switch `DM_VK_THERMAL_FLOOR` (live, default 1 = light, 0 = never) names the thermal status from which the GPU clock floor is 0 \"whatever `DM_VK_GPU_FLOOR` and Keep GPU clock up say\"; the pace line then reads `GPU clock floor … 0 %`, and the ADPF reports \"go against the present period again\". The patch is written on top of upstream's pull request 710 (without it only its `vka_dev.c` hunks fail), where this phone's floor is already 0 by default, so there the part acts only when the player turned Keep GPU clock up on or typed `DM_VK_GPU_FLOOR`. The design's own risk list says it then takes away that setting's cure for a game stuck at 20 fps (1 start of 6 on an AYN Odin 3) for as long as the phone reads status 1 or more. Read in the stored patch (its header and its `vka_dev.c` and switch-table hunks) and the design's section 7.",
-   "labels": [
-    "[8E]",
-    "[doc]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(d) GPU clock floor\"",
-   "belongs_to": "link 18, also link 5; adds to B18.7 and D5.27 (the governor's host part, not taken) and to the steps staged as TAD23: the switch, and its clash with Keep GPU clock up (D18.23)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "B18.7",
-    "D18.23",
-    "D5.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TGD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34397,7 +33760,7 @@
    "id": "TGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34421,7 +33784,7 @@
    "id": "TGL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36406,78 +35769,10 @@
    "from": ""
   },
   {
-   "id": "KZD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O9.8: compare before folding in"
-   ],
-   "text": "Searches of 4 Dec 2026 (the note and its re-check, four more searches) found no CPU power measurement on any Galaxy Z Fold 7 in any game, no per-core power curve for the 8 Elite for Galaxy or its 4.47 GHz prime step, and no measurement of one Snapdragon 8 Elite core held at a fixed middle clock.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Summary\"",
-   "belongs_to": "link 5; every CPU watt figure for the phone (XGD12, KZD28) is an estimate; O9.8",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "O9.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The tuner's file for the standard Snapdragon 8 Elite (helloklf/scheduler, master, `scene9/9.0/ep/sun/8GEN4`, opened 4 Dec 2026) lists the prime cores (CPU 6–7) under no heading and with no thread count: 1.4 W at 1,017.6 MHz, 1.7 at 1,209.6, 1.9 at 1,401.6, 2.3 at 1,689.6, 2.7 at 1,958.4, 3.2 at 2,246.4, 3.5 at 2,438.4, 3.85 at 2,649.6, 4.2 at 2,841.6, 4.8 at 3,072, 5.6 at 3,283.2, 6.5 at 3,513.6, 8.3 at 3,801.6 and 10 W at 4,089.6 MHz; no rows for its 4,204.8 and 4,320 MHz steps, nor for the performance cores' 3,532.8 MHz top step.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5 (and 10); the raw rows behind XGD12's prime-core figure; if the rows are one thread, every prime figure doubles; overlaps TBD17 (the tuner's prime-core table states no thread count: 1.4 W at 1,017.6 MHz, 3.5 W at 2,438.4, 10 W at 4,089.6)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Energy for the same work, divided out of the tuner's table (base 1.0 W): a performance core 0.225 nJ a cycle at 2.0 GHz and 0.45 or more at 3.32 GHz (2.0 times); a prime core 0.43 at 1.96 GHz and 1.10 at 4.09 GHz (2.6 times its own 1.96 GHz figure, 4.9 times a performance core at 2.0 GHz).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5; why boost clocks cost heat (with XGD12); standard chip, unknown phone",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36495,52 +35790,10 @@
    "from": ""
   },
   {
-   "id": "KZD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "For the device-tree coefficients (XGD13) to give the tuner-derived watts per core, a performance core would need 0.97 V at 2.0 GHz and 1.38 V at 3.32 GHz, a prime core 0.86 V at 1.96 GHz and 1.37 V at 4.09 GHz; at 0.7 V the model gives 0.23 W and 0.56 W at the two lower points against the table's 0.45 and 0.85 W. The chip's voltage table was not found, so the table's per-core increments most likely include memory, shared logic, leakage and regulator loss.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"B. Device-tree model against the tuner's table (inferred)\"",
-   "belongs_to": "link 5; use the table for phone heat, the coefficients only for the prime-to-performance ratio (XGL4)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Snapdragon 8 Elite Gen 5 draws about 19 W at full CPU load against 17 W for the Snapdragon 8 Elite (Geekerwan's figures as Notebookcheck reports them, 25 Sep 2025); no low- or middle-clock comparison of the two chips was found.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5; beside GD71 (the 8 Elite's multi-core watts)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36561,7 +35814,7 @@
    "id": "KZD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36582,7 +35835,7 @@
    "id": "KZD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36607,7 +35860,7 @@
    "id": "KZD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36634,7 +35887,7 @@
    "id": "KZD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36655,7 +35908,7 @@
    "id": "KZD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36680,7 +35933,7 @@
    "id": "KZD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36708,7 +35961,7 @@
    "id": "KZD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36729,7 +35982,7 @@
    "id": "KZD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36754,7 +36007,7 @@
    "id": "KZD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36775,7 +36028,7 @@
    "id": "KZD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36800,7 +36053,7 @@
    "id": "KZD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36827,7 +36080,7 @@
    "id": "KZD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36848,7 +36101,7 @@
    "id": "KZD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36869,7 +36122,7 @@
    "id": "KZD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36890,7 +36143,7 @@
    "id": "KZD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36911,7 +36164,7 @@
    "id": "KZD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36932,7 +36185,7 @@
    "id": "KZD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36958,7 +36211,7 @@
    "id": "KZD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36985,7 +36238,7 @@
    "id": "KZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37010,7 +36263,7 @@
    "id": "KZD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37037,7 +36290,7 @@
    "id": "KZD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37065,7 +36318,7 @@
    "id": "KZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37091,7 +36344,7 @@
    "id": "KZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37112,7 +36365,7 @@
    "id": "KZD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37133,7 +36386,7 @@
    "id": "KZD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37154,7 +36407,7 @@
    "id": "KZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37179,7 +36432,7 @@
    "id": "KZD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37205,7 +36458,7 @@
    "id": "KZD37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37231,7 +36484,7 @@
    "id": "KZD38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37258,7 +36511,7 @@
    "id": "KZD39",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37279,7 +36532,7 @@
    "id": "KZD40",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37304,7 +36557,7 @@
    "id": "KZD41",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37325,7 +36578,7 @@
    "id": "KZD42",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37351,7 +36604,7 @@
    "id": "KZD43",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37377,7 +36630,7 @@
    "id": "KZD44",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37403,7 +36656,7 @@
    "id": "KZD45",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37428,7 +36681,7 @@
    "id": "KZD46",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37453,7 +36706,7 @@
    "id": "KZD49",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37474,7 +36727,7 @@
    "id": "KZD50",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37499,7 +36752,7 @@
    "id": "KZD51",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:72",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37524,7 +36777,7 @@
    "id": "KZD52",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:73",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37549,7 +36802,7 @@
    "id": "KZD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:74",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37574,7 +36827,7 @@
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:75",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37599,7 +36852,7 @@
    "id": "KZD55",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37620,7 +36873,7 @@
    "id": "KZD56",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:82",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:77",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37646,7 +36899,7 @@
    "id": "KZD57",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:83",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37667,7 +36920,7 @@
    "id": "KZD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:84",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:79",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37692,7 +36945,7 @@
    "id": "KZD59",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:85",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:80",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37718,7 +36971,7 @@
    "id": "KZD60",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:86",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:81",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37743,7 +36996,7 @@
    "id": "KZD61",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:87",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:82",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37764,7 +37017,7 @@
    "id": "KZD62",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:88",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:83",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37790,7 +37043,7 @@
    "id": "KZL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:94",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:89",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37812,7 +37065,7 @@
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:95",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:90",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37835,7 +37088,7 @@
    "id": "KZL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:96",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:91",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37858,7 +37111,7 @@
    "id": "KZL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:97",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:92",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37883,7 +37136,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:103",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:98",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37900,7 +37153,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:104",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:99",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37917,7 +37170,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:105",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:100",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37934,7 +37187,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:106",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:101",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -75109,7 +74362,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 52,
+   "staged": 45,
    "nothing to fold in": 8
   },
   "research/13-banana-native": {

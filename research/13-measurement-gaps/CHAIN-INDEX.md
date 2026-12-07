@@ -81,12 +81,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | (the file as a whole) |
-| Claims | (the file as a whole) |
+| Summary | D5.355 |
+| Claims | D5.356, D5.357, D5.358, D5.360 |
 | Verbatim quotes | (the file as a whole) |
-| Measurement and working tables | (the file as a whole) |
+| Measurement and working tables | (inside it) |
 | · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | (the file as a whole) |
-| · B. Device-tree model against the tuner's table (inferred) | (the file as a whole) |
+| · B. Device-tree model against the tuner's table (inferred) | D5.359 |
 | · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | (the file as a whole) |
 | · D. Worked estimates (inferred; every input labelled) | (the file as a whole) |
 | Levers | (the file as a whole) |
