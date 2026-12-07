@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [F7-other] [8E] [doc] [vendor] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 13 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 11 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 

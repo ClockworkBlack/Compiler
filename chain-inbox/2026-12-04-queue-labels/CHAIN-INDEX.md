@@ -363,9 +363,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link11-01.md
 
 - **Title:** research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root
-- **Labels used:** [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 0 data, 1 logic, 6 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 6 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link13.md
 
@@ -440,16 +440,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [other] [doc] [vendor] [inferred]
+- **Labels used:** [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
 - **Title:** research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
-- **Labels used:** [doc] [vendor] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 6 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 5 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-adreno-830-link11-01.md
 
@@ -461,16 +461,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-02.md
 
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 10 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 4 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 27 data, 2 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 6 data, 0 logic, 5 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 

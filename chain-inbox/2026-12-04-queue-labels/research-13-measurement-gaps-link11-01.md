@@ -27,7 +27,6 @@ Qualcomm's reference SELinux policy for this chip (read in LineageOS's mirror) g
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| JCL1 | Qualcomm's reference policy would refuse a targetSdk-35 app both `gpuclk` and `max_gpuclk`, and the shell `thermal_pwrlevel`; on the owner's phone the app read both (D11.12) and the shell read `thermal_pwrlevel` and `max_pwrlevel` (staged RD4). So Samsung's policy is wider than the reference for apps and for the shell, and no "expected refused" drawn from the reference holds for this phone until it is read there [inferred]. | JCD1, JCD2, JCD4, D11.12, D10.30 | link 11 (C11.5) |
 
 ## Open items
 

@@ -22452,36 +22452,10 @@
    "from": "XLD7, D13.35, D13.49"
   },
   {
-   "id": "XOD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.41: compare before folding in"
-   ],
-   "text": "GFXBench Aztec Ruins Normal offscreen 1080p (Notebookcheck's meter, screen 150 cd/m²): Galaxy S25 Ultra 237 fps at 15.9 W (12.7–16.6), 67.1 mJ a frame; Honor Magic7 Pro (1,100 MHz) 257 fps at 11.4 W (11.1–11.7), 44.4 mJ; Galaxy Z Fold 7 review unit 196 fps, power not published.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Power and efficiency table\"",
-   "belongs_to": "link 11; adds two phones and the Fold 7's fps to D11.41",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.41"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22506,7 +22480,7 @@
    "id": "XOD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22528,35 +22502,10 @@
    "from": ""
   },
   {
-   "id": "XOD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.46: compare before folding in"
-   ],
-   "text": "Read from a Galaxy S25 in Termux (same chip): `/sys/class/kgsl/kgsl-3d0/gpu_model` \"Adreno830v21200000000\", `gpufaults` \"0 0 0 0 0 0 0 0\", `ft_policy` \"0xC2\". In the S25+ source, KGSL's `temp` is the highest of zones gpuss-0…7, `ifpc_count` is read-only, Samsung's `/sys/kernel/gpu/gpu_info` is mode 0660, and devfreq's `mod_percent` scales busy time 10–1000 %.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Observability table\"",
-   "belongs_to": "link 11; the \"v2\" model string fits revision 2 (D11.46); the values to expect if the Fold 7's shell can read them",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.46"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22581,7 +22530,7 @@
    "id": "XOD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22606,7 +22555,7 @@
    "id": "XOD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22627,7 +22576,7 @@
    "id": "XOD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22653,7 +22602,7 @@
    "id": "XOD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22674,7 +22623,7 @@
    "id": "XOD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22695,7 +22644,7 @@
    "id": "XOD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22722,7 +22671,7 @@
    "id": "XOD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22747,7 +22696,7 @@
    "id": "XOD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22772,7 +22721,7 @@
    "id": "XOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22794,7 +22743,7 @@
    "id": "XOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22815,7 +22764,7 @@
    "id": "XOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22836,7 +22785,7 @@
    "id": "XOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:57",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22853,7 +22802,7 @@
    "id": "XOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:58",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30601,34 +30550,10 @@
    "from": "phone, cool starts, a working battery-power read (staged GD76)"
   },
   {
-   "id": "JCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's reference policy would refuse a targetSdk-35 app both `gpuclk` and `max_gpuclk`, and the shell `thermal_pwrlevel`; on the owner's phone the app read both (D11.12) and the shell read `thermal_pwrlevel` and `max_pwrlevel` (staged RD4). So Samsung's policy is wider than the reference for apps and for the shell, and no \"expected refused\" drawn from the reference holds for this phone until it is read there [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (C11.5)",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "C11.5",
-    "D10.30",
-    "D11.12"
-   ],
-   "from": "JCD1, JCD2, JCD4, D11.12, D10.30"
-  },
-  {
    "id": "JCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30649,7 +30574,7 @@
    "id": "JCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30671,7 +30596,7 @@
    "id": "JCO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30688,7 +30613,7 @@
    "id": "JCO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30705,7 +30630,7 @@
    "id": "JCO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30722,7 +30647,7 @@
    "id": "JCO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31552,61 +31477,10 @@
    "from": ""
   },
   {
-   "id": "ULD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S11.4: compare before folding in"
-   ],
-   "text": "Qualcomm's SGSR 2 (temporal) on a Snapdragon 8 Gen 3 at top GPU clock, 630×1400 to 1260×2800 (2.0×): 1.801 ms (2-pass compute), 0.905 ms (2-pass fragment), 2.015 ms (3-pass compute); at 1.5×: 1.998, 1.107 and 2.397 ms (`sgsr/v2/README.md`, SnapdragonGameStudios/snapdragon-gsr, ref `main`, opened 4 Dec 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Summary (most useful first)\"",
-   "belongs_to": "link 11; beside S11.4 (SGSR 1's 0.29–0.48 ms); SGSR 2 needs depth and motion vectors, so only a runner can use it; staged again as UGD27",
-   "links": [
-    11
-   ],
-   "touches": [
-    "S11.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ULD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44, S11.3: compare before folding in"
-   ],
-   "text": "Qualcomm's 8 Elite brief, Rev A (Qualcomm's own PDF copy, © 2024), carries \"Certain optional features available subject to Carrier and OEM selection for an additional fee\", naming no feature; Rev D (docs.qualcomm.com) lists the same game features but has no such sentence.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Summary (most useful first)\"",
-   "belongs_to": "link 11; adds to S11.3 and D11.44; quoted in the platform fact-check, row pv-54 (corrected)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44",
-    "S11.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31631,7 +31505,7 @@
    "id": "ULD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31656,7 +31530,7 @@
    "id": "ULD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31678,31 +31552,10 @@
    "from": ""
   },
   {
-   "id": "ULL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In Notebookcheck's one lab, the Fold 7 review unit's short runs sit at a standard 8 Elite's level, not at the S25 Ultra's: Wild Life Extreme 6,126 is 5.6 % above the Honor Magic7 Pro's 5,800 and 10.5 % below the S25 Ultra's 6,845; Steel Nomad Light 2,255 is 0.7 % below the Magic7 Pro's 2,272 and 14.9 % below the S25 Ultra's 2,651. One run each, different dates.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (D11.40)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.40"
-   ],
-   "from": "ULD7, ULD8, ULD9, XMD1"
-  },
-  {
    "id": "ULL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31723,36 +31576,10 @@
    "from": "ULD1, ULD2, D12.54, O15.3"
   },
   {
-   "id": "UMD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44, S11.3: compare before folding in"
-   ],
-   "text": "Qualcomm's own pages give two versions of its frame generation for the Snapdragon 8 Elite: the product page (Markdown copy generated 20 Nov 2026) says \"Adreno Frame Motion Engine 2.0 doubles the frame rate of games, with little impact to power\"; the product briefs (Rev A and Rev D) say \"Adreno Frame Motion Engine 2.1\".",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Contradictions with the repository\"",
-   "belongs_to": "link 11; beside D11.44 (AFME 2.1, from the brief) and S11.3: write \"AFME 2.x\"; no API either way; read in `research/fps/notes/cross-framegen-upscaling.md` row 40 and confirmed in the platform fact-check, row pv-55",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44",
-    "S11.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "UMD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31778,7 +31605,7 @@
    "id": "UMD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31803,7 +31630,7 @@
    "id": "UMD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31828,7 +31655,7 @@
    "id": "UMD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31853,7 +31680,7 @@
    "id": "UMD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31880,7 +31707,7 @@
    "id": "UMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31901,7 +31728,7 @@
    "id": "UMO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31924,7 +31751,7 @@
    "id": "UMO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32645,86 +32472,10 @@
    "from": "UED18, UED19, UED20, D11.35, D11.37"
   },
   {
-   "id": "UFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.9: compare before folding in"
-   ],
-   "text": "Galaxy S25+ kernel source (same SM8750; GoRhanHee mirror, main, fetched 4 Dec 2026), `governor_msm_adreno_tz.c` lines 32–46 and 387–393: the clock governor makes no decision until its bin holds at least 5 ms of time (`FLOOR 5000`, \"to capture up to 3 re-draws per frame for 60fps content\") and 1 ms of busy time (`MIN_BUSY 1000`); until then the samples, taken every 10 ms, keep adding up.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.9 (the 10 ms poll and the 50 ms burst)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.48: compare before folding in"
-   ],
-   "text": "Same source, `kgsl_pwrscale.c` lines 588–610: KGSL has context-aware clock scaling (`qcom,enable-ca-jump`, `qcom,ca-target-pwrlevel`, `qcom,ca-busy-penalty`), but neither GPU device-tree file of the S25+ (`sun-gpu.dtsi`, `sun-v2-gpu-pwrlevels.dtsi`, fetched 4 Dec 2026) sets any of them, so it is off on that phone; the Fold 7's tree is unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.48 (the burst setting read the same way)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.48"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UFD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.6, D11.9: compare before folding in"
-   ],
-   "text": "Same source, `governor_gpubw_mon.c` lines 13–20 and 118–137, and the A830 v2 entry in `adreno-gpulist.h` (`.fast_bus_hint = true`): the memory-bus governor (a second devfreq device, `kgsl-busmon`) asks for more bandwidth at once when the GPU sits at its lowest allowed clock and waits on memory over 80 % of the time (\"fast\"), or over 95 % (\"super fast\"); otherwise it asks for more only when the GPU is over 75 % busy (`CAP`) and its memory cycles pass the step's up mark or it waits on memory over 10 % of the time.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.6 and D11.9 (the bus governor moves only inside each step's range)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.6",
-    "D11.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32747,35 +32498,10 @@
    "from": ""
   },
   {
-   "id": "UFD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.49: compare before folding in"
-   ],
-   "text": "Same source, `adreno_gen8_gmu.c` lines 928–940 and 2721: with battery current limiting on (the A830 entry has `ADRENO_BCL` and `.bcl_data = 1`), the GPU's microcontroller is set to throttle the GPU in three steps, 25 %, 58 % and 75 %; the current levels that trigger each step are not in this source.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.49 (three battery current-limit levels also point at the GPU's cooling device): a second throttle path that `max_gpuclk` does not show [inferred]",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.49"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32797,36 +32523,10 @@
    "from": ""
   },
   {
-   "id": "UFD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.11, O11.2: compare before folding in"
-   ],
-   "text": "Same source, `kgsl_pwrscale.c` lines 116–121 and `kgsl_pwrctrl.c` lines 2754–2782: `gpu_clock_stats` sums only busy microseconds per step; the time spent at each step (`time_in_pwrlevel`) leaves the driver only through the kernel function `kgsl_gpu_stat` (EXPORT_SYMBOL, which reports idle time per step as that time minus the busy time), and no sysfs node of KGSL shows it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Reading the GPU without root over adb\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.11 and O11.2: residency per step needs devfreq's `trans_stat` (staged as a lead) or a Perfetto trace",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.11",
-    "O11.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32851,7 +32551,7 @@
    "id": "UFD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32873,31 +32573,10 @@
    "from": ""
   },
   {
-   "id": "UFD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's figures for the Adreno 840 against the 830 (\"23% faster\", \"20% more efficient\") and for the 830 against the 750 (\"40% faster\") were seen only in search snippets; no page was opened, and no measured pair at equal power exists in the note.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Power and efficiency: watts, per-step energy, and the Adreno 750 and 840\", under Gaps",
-   "belongs_to": "link 11; needs Qualcomm's product briefs for the 8 Elite and 8 Elite Gen 5 read at the source",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UFL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32920,7 +32599,7 @@
    "id": "UFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32941,7 +32620,7 @@
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32955,283 +32634,10 @@
    "from": "desk"
   },
   {
-   "id": "UGD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.45: compare before folding in"
-   ],
-   "text": "Notebookcheck's Galaxy S25 Ultra (8 Elite for Galaxy, review of 28 Feb 2025): Steel Nomad Light 2,651 points (Unlimited 2,397), GFXBench Aztec Ruins High offscreen 1440p 107 fps and 4K 52 fps; the review says its GPU \"can run at up to 1,200 MHz\". Against Notebookcheck's 12 GB Fold 7 (2,255) that is 15 % less for the Fold 7 in Steel Nomad Light. Quotes read in the verification file, row perf-power-obs-04.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds peak figures to D11.45 (its stress result) and XOD3 (staged: its 237 fps Aztec Normal)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.45"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Notebookcheck's Oppo Find N5 (a thin foldable with the standard Snapdragon 8 Elite; Fold 7 review of 21 Aug 2025): Wild Life Unlimited 25,231, Wild Life Extreme 6,089, Wild Life Extreme Unlimited 5,955, Steel Nomad Light 1,987 (Unlimited 2,007), Aztec Normal offscreen 221 fps, High offscreen 87 fps. Its Steel Nomad Light is 12 % under the Fold 7 review unit's 2,255 (1,987 / 2,255 = 0.88). Verification file, row perf-power-obs-07 and further finding 10.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; beside TBD5 and TSD33 (staged: its stress results)",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UGD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.41: compare before folding in"
-   ],
-   "text": "Notebookcheck (25 Sep 2025) on the Snapdragon 8 Elite Gen 5 (Adreno 840): \"At around 12 watts\" in 3DMark Steel Nomad Light, \"1 to 3 watts less\" than Apple's and MediaTek's chips; the lab is not named and no Adreno 830 watt figure for the same test is given. Not re-checked by the verification file.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; beside D11.41: no 830-against-840 GPU watt pair exists",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.41"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.48, D11.9: compare before folding in"
-   ],
-   "text": "Galaxy S25+ kernel source (GoRhanHee/android_kernel_samsung_sm8750_pa2q, main, read 4 Dec 2026): `kgsl_pwrscale.c` reads `qcom,ca-target-pwrlevel`, `qcom,enable-ca-jump` and `qcom,ca-busy-penalty` (lines 588–610), but neither `sun-gpu.dtsi` nor `sun-v2-gpu-pwrlevels.dtsi` sets any `ca-` property, so context-aware DCVS is off for this GPU in Samsung's tree (Samsung's overlays not read).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D11.9 and D11.48 (the busy burst is the only override of TrustZone's choice); staged again as UFD4",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.48",
-    "D11.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.6, D11.9: compare before folding in"
-   ],
-   "text": "Same tree, `governor_gpubw_mon.c` (lines 13–20 and 131–134): the GPU memory-bus governor uses MIN_BUSY 1000, LONG_FLOOR 50000 µs, HIST 5, TARGET 80, CAP 75, WAIT_THRESHOLD 10 and BW_STEP 50; a plain fast (up) memory hint needs the GPU over 75 % busy and either cycles above the level's up threshold or memory waits over 10 % of RAM time.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D11.9 (gpubw_mon every 50 ms) and D11.6 (moves only inside each step's range)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.6",
-    "D11.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.6: compare before folding in"
-   ],
-   "text": "Same tree: both Adreno 830 entries in `adreno-gpulist.h` set `.fast_bus_hint = true`, and `governor_gpubw_mon.c` (lines 118–124) then raises the memory vote with the GPU at its lowest allowed clock (`min_pwrlevel`) when memory waits exceed 80 % of RAM time (fast hint) or 95 % (super-fast hint).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D11.6: at a low GPU step the memory vote can still rise inside the step's range when the GPU starves for memory",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.36, D11.46: compare before folding in"
-   ],
-   "text": "Same tree, `adreno-gpulist.h`, entry `gen8_0_1` (Adreno830v2): features APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX and GMU_THERMAL_MITIGATION; GMEM 12 MiB, bus width 32, 4 DDR channels, `acv_perfmode_ddr_freq` 2,736 MHz, `preempt_level` 1, `therm_profile_8_0_0`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds the full list to D11.46 (\"share features, AQE included\") and D11.36",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.36",
-    "D11.46"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.10: compare before folding in"
-   ],
-   "text": "Same tree, `adreno-gpulist.h` (lines 2902–2919): the GMU thermal profile `therm_profile_8_0_0`, used by both Adreno 830 entries and sent to the GMU by `gen8_hfi_send_thermal_feature_ctrl`, sets `tj_limit` 900, `tskin_limit` 0, sensor limits 1130 (upper) and 10 (lower) with margins 30 and 20, hysteresis 250 and three throttle levels 50, 37 and 20; the units are defined in none of the files read (`adreno_hfi.h`, `adreno_gen8_hfi.h` included).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; a GPU-side thermal throttle beside D11.10's two paths (UGO2); overlaps UFD8 (the GMU thermal profile `therm_profile_8_0_0` and its values)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.3, D11.6: compare before folding in"
-   ],
-   "text": "Same tree, `sun-v2-gpu-pwrlevels.dtsi`: the standard Snapdragon 8 Elite's bin (`FC_AA`, `FC_AB`) tops at 1,100 MHz (TURBO_L3) and votes the top DDR level, fixed, already at 967 MHz, where the Fold 7's 1,200 MHz bin votes 4,224 MHz (up to 4,761) at 967 MHz.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D11.3 and D11.6",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.3",
-    "D11.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Same tree, `kgsl_pwrctrl.c`: Samsung's `/sys/kernel/gpu/gpu_info` prints GPU fault counters `GHG_Q` (hangs), `GPF_Q` (page faults), `GTO_Q` (timeouts), `PFT_Q` (preemption faults), `CXT_Q` (context-wait timeouts) and `GHE_Q` (HFI errors) (lines 1151–1156), with file mode 0660 (line 1263).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds to XOD6 (staged: the 0660 mode): a GPU hang count exists, most likely closed to the shell",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UGD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.42, O11.3: compare before folding in"
-   ],
-   "text": "Android 16's GpuWork (LineageOS `android_frameworks_native`, lineage-23.0, read 4 Dec 2026): the per-app table behind `dumpsys gpu --gpuwork` is cleared after each statsd pull (`GpuWork.cpp` line 433) and, by an hourly check (`kMapClearerWaitDurationSeconds = 60 * 60`, `GpuWork.h` line 111), whenever it is over 75 % full (line 481); at start the service first sleeps 30 s (\"Workaround b/347947040\", lines 121–122). So totals can fall between two dumps.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D11.42 and O11.3 (a minute after a restart): take deltas, treat a fall as a reset",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.42",
-    "O11.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33254,255 +32660,10 @@
    "from": ""
   },
   {
-   "id": "UGD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40: compare before folding in"
-   ],
-   "text": "Notebookcheck's 12 GB Fold 7 review unit (21 Aug 2025, room 22 °C, One UI 8.0; not the owner's phone), peak scores not yet held: Wild Life Unlimited 26,398, Steel Nomad Light 2,255 (lowest of four \"for Galaxy\" phones, average 2,550: −11.6 %), Aztec Ruins Normal on-screen 112 fps, High on-screen 67 fps, High offscreen 1440p 71 fps. Verification file, rows perf-power-obs-01 and 02.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Benchmark tables\"",
-   "belongs_to": "link 11; adds to D11.40, XMD1 and XOD5 (staged: Wild Life Extreme, 4K and the gaps)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40: compare before folding in"
-   ],
-   "text": "Notebookcheck's Honor Magic V3 (Snapdragon 8 Gen 3, Adreno 750, a foldable; Fold 7 review of 21 Aug 2025): Wild Life Extreme 4,626, Wild Life Unlimited 18,997, Steel Nomad Light 1,633 (a second entry 1,549), Aztec Normal offscreen 173 fps; stress Wild Life 59.2 % (loops 50.9–85.9 fps), Steel Nomad Light 71.7 % (8.38–11.7). The Fold 7 review unit is ahead by 32, 39, 38 and 13 % at peak and by 31 % (66.8 against 50.9 fps) and 23 % (10.3 against 8.38) at the floor. Verification file, row perf-power-obs-08, recomputed there.",
-   "labels": [
-    "[F7-other]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Benchmark tables\"",
-   "belongs_to": "link 11; the previous Adreno generation in a foldable, beside D11.40; overlaps UFD2 (the Honor Magic V3's scores and its lowest stress loops)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44, L11.24: compare before folding in"
-   ],
-   "text": "Snapdragon Game Super Resolution (SnapdragonGameStudios/snapdragon-gsr, main, README read 4 Dec 2026): \"a group of upscalers tailored to the Adreno GPU\", licensed BSD 3-clause; releases 1.0.0 (29 Jun 2023), 1.1.0 (29 Jan 2024) and 2.0.0 (21 Oct 2024).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Takeaway\"",
-   "belongs_to": "link 11; adds the licence to D11.44 (\"only SGSR has a public release\") and L11.24",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44",
-    "L11.24"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S11.4: compare before folding in"
-   ],
-   "text": "Qualcomm's SGSR 1 timings (sgsr/v1/README.md, main, read 4 Dec 2026), input 1,240 × 576 at maximum GPU clock: edge threshold 4, Snapdragon 888 0.4756 ms, 8 Gen 1 0.3563 ms, 8 Gen 2 0.2952 ms (threshold 8 within 0.002 ms of these); bilinear (LERP) mode 0.2476, 0.1963 and 0.1558 ms; outputs 2,340 × 1,080, 2,340 × 1,080 and 2,400 × 1,600; \"SGSR performance scales lineally with the configured scaling ouput region\"; Qualcomm suggests threshold 8/255 for phones.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Inferences\"",
-   "belongs_to": "link 11 (and link 18); adds to S11.4 (Banana Native's sgsr1): no Adreno 830 figure exists",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [
-    "S11.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's SGSR 2 timings (sgsr/v2/README.md, read 4 Dec 2026), Snapdragon 8 Gen 3 at maximum GPU clock, output 1,260 × 2,800: 2-pass compute 1.801, 1.910 and 1.998 ms at 2.0×, 1.7× and 1.5×; 2-pass fragment (the recommended variant) 0.905, 1.024 and 1.107 ms; 3-pass compute 2.015, 2.199 and 2.397 ms. The 2-pass variants take colour, depth and velocity.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Inferences\"",
-   "belongs_to": "link 11; adds the variants to TXD8 (staged: about 0.9–1.1 ms)",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UGD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S11.4: compare before folding in"
-   ],
-   "text": "Eden's graphics guide (eden-emulator/mirror, master, `docs/user/Graphics.md`, read 4 Dec 2026) lists an \"SGSR\" filter (\"similar to FSR, but for Adreno devices\") and \"SGSR Edge\" (\"improved edge detection\").",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Takeaway\"",
-   "belongs_to": "link 11; with S11.4: a second emulator ships SGSR 1",
-   "links": [
-    11
-   ],
-   "touches": [
-    "S11.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44: compare before folding in"
-   ],
-   "text": "The sentence \"Certain optional features available subject to Carrier and OEM selection for an additional fee.\" is in Qualcomm's older 8 Elite brief, Rev A (SM8750-AB, 4.32 GHz), and names no feature; Rev D (SM8750-AB and -AC, up to 4.47 GHz) does not have it. Verification file, row pv-54.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it\", under Takeaway",
-   "belongs_to": "link 11; corrects the note's \"fee-based\" AFME; D11.44's \"no public API\" stands, as the note's finding",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44: compare before folding in"
-   ],
-   "text": "Qualcomm's 8 Elite product page says \"Adreno Frame Motion Engine 2.0 doubles the frame rate of games, with little impact to power\" and \"Snapdragon Game Super Resolution 2.0 provides higher quality and lower latency (1 m/s) upscaling\", while both product briefs say AFME 2.1. Verification file, row pv-55 and further finding 6.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.44: write \"AFME 2.x\"; quote neither figure as a specification",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android Authority (18 Nov 2024, read as an archive copy): \"anecdotal evidence suggests that Samsung's solution [Frame Booster] only offers a modest improvement\"; no device or figure.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it\", under Cited Findings",
-   "belongs_to": "link 11; adds to YAD32 (staged: the undocumented per-game frame booster)",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UGD33",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.13: compare before folding in"
-   ],
-   "text": "The same brief's API line reads \"OpenGL ES 3.2, OpenCL 3.0 FP, Vulkan 1.3\" (the note's reading; the verification file quotes only \"Vulkan 1.3\").",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only\", under Cited Findings",
-   "belongs_to": "link 11; beside D11.13 (Vulkan 1.3.284 on this phone) and UED21 (staged: Mesa's OpenCL 3.1)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33523,7 +32684,7 @@
    "id": "UGD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33550,7 +32711,7 @@
    "id": "UGD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33575,7 +32736,7 @@
    "id": "UGD37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33600,7 +32761,7 @@
    "id": "UGD38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33618,56 +32779,10 @@
    "from": ""
   },
   {
-   "id": "UGL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "SGSR 1 on the inner screen (2,184 × 1,968, 4.30 megapixels, 1.12 times the 8 Gen 2's 2,400 × 1,600 output) costs about 0.33 ms at top clock and on the cover screen (2.72 megapixels) about 0.21 ms, about 1 % of a 33.3 ms frame, if the Adreno 830 at 1,200 MHz is no slower than the 8 Gen 2's GPU; at the 160 MHz of a hot session, if the cost scales with clock (7.5 times), about 2.5 ms. Either way not where Ocarina's time goes [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (L11.24)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D5.3",
-    "L11.24",
-    "S11.4"
-   ],
-   "from": "UGD26, D5.3, S11.4"
-  },
-  {
-   "id": "UGL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At the same 967 MHz step a standard 8 Elite phone (AYN Odin 3, OnePlus 13) holds memory at its top while the Fold 7's part asks 4,224 MHz, so a clock-for-clock comparison with those devices also compares memory votes [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (D11.45)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.45",
-    "D11.6"
-   ],
-   "from": "UGD13, D11.6"
-  },
-  {
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33688,7 +32803,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33705,7 +32820,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33722,7 +32837,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33739,7 +32854,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:54",
    "ok": true,
    "problems": [],
    "notes": [],

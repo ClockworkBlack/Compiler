@@ -248,17 +248,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | D11.148, D11.149, D11.150, D11.151 |
 | · Inferences | D11.146 |
 | · Gaps | (the file as a whole) |
-| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | D11.147, D11.152, D11.153 |
+| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | D11.147, D11.152, D11.153, D11.160 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| DCVS and the power machinery that sets the clock | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
-| Reading the GPU without root over adb | D10.249, D10.253 |
+| DCVS and the power machinery that sets the clock | D11.154, D11.155, D11.156 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| Reading the GPU without root over adb | D10.249, D10.253, D11.159 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -268,11 +268,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Claims | D5.385, D10.250, D10.251, D10.252, D10.253, D11.113, D11.114 |
-| Benchmark tables | D5.386 |
-| Power and efficiency table | D5.465, D5.466 |
+| Claims | D5.385, D10.250, D10.251, D10.252, D10.253, D11.113, D11.114, D11.157, D11.158, D11.161, D11.162, D11.163, D11.164, D11.165, D11.166, D11.167 |
+| Benchmark tables | D5.386, D11.168 |
+| Power and efficiency table | D5.465, D5.466, D11.169 |
 | Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | D11.91 |
-| Observability table | (the file as a whole) |
+| Observability table | D11.170, D11.171, D11.172, D11.173 |
 | What the Fold 7 can use | D10.254 |
 | What the kit could add | (the file as a whole) |
 | Contradictions with the repository | D10.143, D11.92, D11.93 |
@@ -289,17 +289,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary (most useful first) | D10.257 |
-| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
+| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | (inside it) |
+| · Takeaway | D11.174, D11.178 |
 | · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
+| · Inferences | D11.175, D11.176, D11.177 |
 | · Gaps | (the file as a whole) |
-| Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
-| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | D10.260 |
+| Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | D11.179, D11.180, D11.181 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | D10.260, D11.182 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -531,7 +531,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 performance, power and observability
 - **Labels used:** [F7] [8E] [doc] [report] [inferred] [lead]
-- **Cited as a whole by:** D5.385, D5.386, D11.113
+- **Cited as a whole by:** D5.385, D5.386, D11.113, D11.154, D11.155, D11.156, D11.157, D11.158, D11.159, D11.161, D11.163, D11.164, D11.165, D11.166, D11.167, D11.168, D11.169, D11.170, D11.171, D11.172, D11.173
 
 | Section | Chain lines |
 |---|---|
@@ -547,7 +547,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Qualcomm, Samsung and Android GPU features on the Fold 7
 - **Labels used:** none
-- **Cited as a whole by:** D18.75, D18.170, D18.171
+- **Cited as a whole by:** D11.174, D11.175, D11.176, D11.177, D11.179, D11.180, D18.75, D18.170, D18.171
 
 | Section | Chain lines |
 |---|---|

@@ -21,7 +21,7 @@ cap file, the cap's level from thermal_pwrlevel (0 is the top clock), which adb 
 In Samsung's Galaxy S25+ kernel source both files show the stricter of the two heat caps, the clock and its level
 (chain D11.10); that the level rises as the cap falls is not yet seen on this phone, so where adb reads a clock
 cap the cap is judged and the level is not. max_pwrlevel, the user cap, is read beside it and noted, never waited for.
-freq_table_mhz, gpu_clock_stats and temp give the GPU's time per step, for a run's share of each step between two
+freq_table_mhz, gpu_clock_stats and temp give the GPU's busy time per step (KGSL counts only busy microseconds there), for a run's share of each step between two
 checks.
 """
 
@@ -352,7 +352,7 @@ def render(r: Dict, v: Dict) -> str:
 
 
 def gpu_stats(text: str) -> Dict:
-    """The GPU's step table, its time per step since boot and its temperature, from the @@GPUSTATS section.
+    """The GPU's step table, its busy time per step since boot and its temperature, from the @@GPUSTATS section.
 
     Read on the Fold 7 on 5 Dec 2026 (research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt): three lines,
     the 15 steps in MHz from the top, 15 counters in the same order (most likely microseconds: their sum matched the
@@ -371,7 +371,7 @@ def gpu_stats(text: str) -> Dict:
 
 
 def step_shares(before: Dict, after: Dict) -> Optional[Dict[int, float]]:
-    """A run's GPU time per step, in per cent, from two gpu_stats() readings taken before and after it: the
+    """A run's GPU busy time per step, in per cent, from two gpu_stats() readings taken before and after it: the
     difference of the counters. None when either reading lacks them, the tables differ or nothing moved (a
     restart between the two resets the counters)."""
     if not before.get("time_per_step") or not after.get("time_per_step") \
@@ -385,7 +385,7 @@ def step_shares(before: Dict, after: Dict) -> Optional[Dict[int, float]]:
 
 def previous_gpu_stats(root: str, exclude_dir: Optional[str] = None) -> Optional[Dict]:
     """The newest earlier `heat check` (or `heat wait`) in the session logs under root that recorded the GPU's
-    time per step: {"t": when, "gpu_stats": {...}}, or None. exclude_dir is the running session's own folder."""
+    busy time per step: {"t": when, "gpu_stats": {...}}, or None. exclude_dir is the running session's own folder."""
     import json as _json
     import os as _os
     if not root or not _os.path.isdir(root):
@@ -418,9 +418,9 @@ def previous_gpu_stats(root: str, exclude_dir: Optional[str] = None) -> Optional
 
 
 def render_shares(shares: Dict[int, float], since: Optional[str] = None) -> str:
-    """One line of a run's GPU time per step, the steps that held 0.5 % or more, top clock first."""
+    """One line of a run's GPU busy time per step, the steps that held 0.5 % or more, top clock first."""
     parts = [f"{mhz} MHz {pct:g} %" for mhz, pct in sorted(shares.items(), reverse=True) if pct >= 0.5]
-    head = f"GPU time per step since the check at {since}" if since else "GPU time per step since the last check"
+    head = f"GPU busy time per step since the check at {since}" if since else "GPU busy time per step since the last check"
     return f"  {head}: " + (", ".join(parts) or "none") + "\n"
 
 

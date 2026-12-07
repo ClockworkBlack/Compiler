@@ -1265,7 +1265,7 @@ class PhoneReviewFixesTest(unittest.TestCase):
                     with redirect_stdout(buf), redirect_stderr(err):
                         cli.main(["--log-dir", logs, "heat", "check"])
                     outs.append(buf.getvalue())
-            self.assertNotIn("GPU time per step", outs[0])          # no earlier check to compare with
+            self.assertNotIn("GPU busy time per step", outs[0])          # no earlier check to compare with
             self.assertIn("734 MHz 66.7 %, 160 MHz 33.3 %", outs[1])
 
     def test_heat_check_starts_test_sessions_at_0_55_by_default(self):
