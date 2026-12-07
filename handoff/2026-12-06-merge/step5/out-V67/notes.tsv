@@ -1,0 +1,2 @@
+staged	action	link	compared_with	discrepancy	sure
+KRO1	fold	18	D6.58, D18.333, D18.334, D18.57, O14.5	the staged log string differs from objects/04 section 3 (`not made in 150 ms (DM_VK_CS_WAIT_MS)`); its Adreno 840 basis (KRD7) is held	yes
