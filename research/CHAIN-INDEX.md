@@ -57,10 +57,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Adreno 830 driver: state of the art | (inside it) |
 | · 2.1 Upstream Mesa (Turnip) | D12.310 |
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
-| · 2.3 Qualcomm's proprietary driver | D1.26 |
+| · 2.3 Qualcomm's proprietary driver | D1.26, D12.388 |
 | · 2.4 Wrappers and architectures | D11.116 |
 | · 2.5 OEM differences (Samsung) | D4.60, D12.390, D16.86 |
-| · 2.6 Recommended driver order for the Fold 7 | D12.388 |
+| · 2.6 Recommended driver order for the Fold 7 | (the file as a whole) |
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
@@ -176,10 +176,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Option-by-option evaluation | (inside it) |
 | · 4a. Windows ARM64 / ARM64EC builds in ARM64EC Wine (deepest analysis) | D2.22, M2.1 |
 | · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | D2.57, D3.35 |
-| · 4c. Installing existing native APKs | D2.60, D2.61, D2.62, D2.63 |
+| · 4c. Installing existing native APKs | D2.60, D2.61, D2.62, D2.63, D2.64 |
 | · 4d. Linux ARM64 builds in Termux:X11 + Turnip | D2.25 |
 | · 4e. Baseline: the Windows x64 build in GameNative (FEX/Box64) | D2.30 |
-| · 4f. Anything newer or better | D2.64, D2.65, D2.66 |
+| · 4f. Anything newer or better | D2.65, D2.66 |
 | · 4g. Summary comparison | **not cited yet**; staged as research-link2 |
 | 5. Graphics compatibility across paths | D2.31 |
 | 6. The tool: architecture, components and roadmap | (inside it) |

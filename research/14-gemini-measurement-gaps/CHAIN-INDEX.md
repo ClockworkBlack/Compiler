@@ -66,10 +66,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | C4. Showing that one thread is clock-limited, without root | (the file as a whole) |
 | C5. Per-core power figures | (the file as a whole) |
 | C6. Dolphin and GTA V | (the file as a whole) |
-| T1. Perfetto config and SQL | (the file as a whole) |
+| T1. Perfetto config and SQL | D10.238 |
 | T2. vulkan.gpuinfo.org and the Adreno 830 | (the file as a whole) |
 | T3. Display timing tools | (the file as a whole) |
-| L1. Explicit broadcasts and certificate pinning | (the file as a whole) |
+| L1. Explicit broadcasts and certificate pinning | D4.67 |
 | L2. GPLv3 Corresponding Source | D18.260 |
 | L3. Banana Native's archives | D18.172, D18.259 |
 | Sources read for this check | (the file as a whole) |

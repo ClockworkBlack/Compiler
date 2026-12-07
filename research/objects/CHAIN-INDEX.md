@@ -22,7 +22,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67, D18.320 |
 | · 1.2 Occlusion counting must stay on | D6.86, D6.87, D18.340 |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90, D10.299 |
-| · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104, D11.262, D12.467 |
+| · 1.4 Mesh draws through compute | D6.59, D6.68, D6.69, D6.104, D11.262, D12.467 |
 | · 1.5 Lighting work out of order (fixed) | D6.91, D6.92, D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
 | · 2.1 Shaders built while you play | D6.80, D18.331, D18.332 |
@@ -53,7 +53,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.4 Keep the shader library current | D18.343, D18.344 |
 | · 4.5 Smaller texture, terrain and HUD reports | D6.84, D6.85 |
 | 5. The game's own behaviour | D6.78, D6.79, D18.330 |
-| 6. Fixed problems (history) | D6.59, D6.99 |
+| 6. Fixed problems (history) | D6.99 |
 | Sources | **not cited yet** |
 
 ### 02-gold-flash.md

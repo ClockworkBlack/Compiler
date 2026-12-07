@@ -42,7 +42,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The phone's own heat table and platform | D10.137 |
+| The phone's own heat table and platform | (the file as a whole) |
 | The clocks against headroom, at thermal status 0 | D5.199, D5.215, D5.216, D5.259 |
 | Warm-up, charging and rest | D5.217 |
 | Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | D5.221 |
@@ -77,4 +77,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	span_ms_p50	recording_ms	replay_c
 - **Labels used:** none
-- **Cited as a whole by:** D5.61, D5.62, D5.63, D5.64, D5.71, D5.73, D5.74, D5.75, D5.76, D5.77, D5.78, D5.79, D5.80, D5.81, D5.91, D5.92, D5.93, D5.94, D5.95, D5.96, D5.105, D5.106, D5.119, D5.123, D5.129, D5.158, D5.161, D5.165, D5.166, D5.179, D5.182, D5.185, D5.215, D5.216, D5.219, D7.47, D11.74, D11.75, D11.76, D11.81, D20.24, D20.35, D20.36, D20.37, D20.38, D20.39, D20.73
+- **Cited as a whole by:** D5.61, D5.62, D5.63, D5.64, D5.71, D5.73, D5.74, D5.75, D5.76, D5.77, D5.78, D5.79, D5.80, D5.81, D5.91, D5.92, D5.93, D5.94, D5.95, D5.96, D5.105, D5.106, D5.119, D5.123, D5.129, D5.158, D5.161, D5.165, D5.166, D5.179, D5.182, D5.185, D5.199, D5.215, D5.216, D5.219, D6.40, D7.47, D11.74, D11.75, D11.76, D11.81, D20.24, D20.35, D20.36, D20.37, D20.38, D20.39, D20.73

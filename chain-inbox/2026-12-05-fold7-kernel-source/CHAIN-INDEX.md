@@ -29,4 +29,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 24 lines; first: row	virtual_mhz	max_prime_mhz	max_perf_mhz	pair_in_D10_51
 - **Labels used:** none
-- **Cited as a whole by:** D5.187, D5.190, D10.123
+- **Cited as a whole by:** D5.187, D5.190, D5.191, D10.123

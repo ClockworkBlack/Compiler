@@ -25047,14 +25047,14 @@
   "expert": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 19,
+   "staged": 18,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 35,
-   "nothing to fold in": 8
+   "staged": 34,
+   "nothing to fold in": 5
   },
   "research/13-banana-native": {
    "ready": 0,
@@ -25095,14 +25095,14 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 51,
+   "staged": 49,
    "nothing to fold in": 7
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 114,
-   "nothing to fold in": 15
+   "staged": 93,
+   "nothing to fold in": 11
   },
   "research/gamenative": {
    "ready": 0,
@@ -25137,7 +25137,7 @@
   "research/vulkan": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 51,
+   "staged": 52,
    "nothing to fold in": 2
   },
   "expert/dolphin": {

@@ -38,7 +38,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Bottom line | D5.214, D10.140 |
 | 2. Error bars: what to change in how numbers are stated | D5.226, D5.227, D5.228, D5.229, D20.80 |
 | 3. The CPU side of the heat budget | D5.230, D10.141 |
-| 4. Reading the GPU clock | D10.171, D11.103 |
+| 4. Reading the GPU clock | D10.171 |
 | 5. What this changes | (the file as a whole) |
 | 6. Limits | (the file as a whole) |
 | 7. Files in this folder | (the file as a whole) |
@@ -79,7 +79,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.355 |
-| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102, D10.207, D10.208, D10.209, D10.210, D10.211, D10.212, D10.213, D10.214, D10.215, D10.216, D13.354, D19.374 |
+| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D5.478, D7.102, D10.207, D10.208, D10.209, D10.210, D10.211, D10.212, D10.213, D10.214, D10.215, D10.216, D13.354, D19.374 |
 | Verbatim quotes | D5.368 |
 | Measurement and working tables | (inside it) |
 | · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369, D5.487 |
@@ -102,7 +102,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as KZD51 |
-| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D7.116, D20.83, D20.84, D20.85, D20.86, D20.88, D20.90, D20.91, D20.92 |
+| Claims | D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D7.116, D20.83, D20.84, D20.85, D20.86, D20.88, D20.90, D20.91, D20.92 |
 | Verbatim quotes | **not cited yet**; staged as KZD37 |
 | Working tables | (inside it) |
 | · A. The repository's derived numbers, with an honest interval (inferred) | D5.377, D5.378 |
@@ -149,7 +149,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
 - **Labels used:** none
-- **Cited as a whole by:** D10.101, D10.104, D10.206
+- **Cited as a whole by:** D5.214, D5.478, D10.101, D10.104, D10.206
 
 | Section | Chain lines |
 |---|---|
@@ -166,7 +166,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | D5.272, D7.111, D7.113, D20.87, D20.90 |
+| 1. Verdicts | D5.271, D5.272, D7.111, D7.113, D20.87, D20.90 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
 | 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D5.486, D7.112, D7.114, D7.115, D11.138 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 14; not cited: 0.
-- Sections: 111; in the chain: 58; not cited yet: 53.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 51 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 57; not cited yet: 54.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 52 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -39,7 +39,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Synchronization, queues and memory | D11.98, D12.354 |
 | 3. Shaders, pipelines and debugging | D12.471 |
 | 4. Presentation and frame pacing | **not cited yet**; staged as research-vulkan-link11-01 |
-| 5. Mobile and tile-based GPUs | D12.355 |
+| 5. Mobile and tile-based GPUs | D11.94, D12.355 |
 | 6. Ray tracing and very large geometry | **not cited yet**; staged as research-vulkan-link11-01 |
 | 7. Machine learning and new number types | **not cited yet**; staged as research-vulkan-link11-01 |
 | 8. Video | **not cited yet**; staged as research-vulkan-link11-01 |
@@ -177,7 +177,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | D11.272 |
+| The short version | **not cited yet**; staged as ZKD1 |
 | 1. Ray tracing | D15.23 |
 | 2. Mesh shading | **not cited yet**; staged as ZKD1 |
 | 3. Work graphs | **not cited yet**; staged as research-vulkan-link15 |

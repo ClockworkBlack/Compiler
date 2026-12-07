@@ -17,7 +17,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1.1 The update package | D10.151, D10.152 |
+| 1.1 The update package | D10.151, D10.152, D10.197 |
 | 1.2 Partitions and slots | D10.8, D10.43, D10.156 |
 | 1.3 Firmware outside Android | D11.36 |
 | 1.4 Boot chain and security | D10.3, D10.5, D10.7, M10.3 |
@@ -25,7 +25,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1.6 How updates arrive | D10.47 |
 | 1.7 Every SM-F966U1 build, and the binary in each | D10.4, M10.2, D11.15 |
 | 1.8 Reading a build string | D10.2 |
-| 1.9 Support window and the One UI 9 timeline | D10.153, D10.154 |
+| 1.9 Support window and the One UI 9 timeline | D10.153, D10.154, D10.199 |
 | 1.10 Reading every version without root | D10.13 |
 | 1.11 Samsung's open source | D10.45, D10.49 |
 | 1.12 What the public repository may hold | D2.24 |
@@ -39,14 +39,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 2.1 Hardware | D10.24, D13.30, D15.33 |
-| 2.2 The Linux kernel | D10.9, D10.16, D10.17, D10.152, M10.4, D13.28, D13.29, M13.13 |
+| 2.2 The Linux kernel | D10.9, D10.16, D10.17, D10.152, D10.196, M10.4, D13.28, D13.29, M13.13 |
 | 2.3 Treble: the vendor interface | (the file as a whole) |
 | 2.4 Native user space | D10.37, M10.5, D12.49, D12.50, D19.47 |
 | 2.5 ART and the framework | D10.39 |
 | 2.6 The foldable parts | D10.25, D10.26, D16.30 |
 | 2.7 One UI's layers | D10.155 |
 | 2.8 The app sandbox, and what it means for emulators and translators | D13.30, D13.31, D16.29, M16.12 |
-| 2.9 Stack map | D10.196, D10.197 |
+| 2.9 Stack map | D10.197 |
 
 ### 03-how-it-is-programmed.md
 
@@ -105,7 +105,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 07 Verification ledger
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** D10.114, M10.10
+- **Cited as a whole by:** D10.114, D10.199, M10.10
 
 | Section | Chain lines |
 |---|---|

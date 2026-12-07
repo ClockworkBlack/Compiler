@@ -100,7 +100,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.6 Timed tasks, defragmentation and eviction | D14.134, D14.135 |
 | 4. DxvkResourceAllocation: the storage | D14.136 |
 | 5. Buffers | D14.137 |
-| 6. Images | D14.138, D14.139 |
+| 6. Images | D11.269, D14.138, D14.139 |
 | 7. Lifetime: who keeps what alive | (inside it) |
 | · 7.1 One counter per resource | **not cited yet**; staged as expert-dxvk-link14-03 |
 | · 7.2 What a command list holds | **not cited yet**; staged as expert-dxvk-link14-03 |
@@ -293,7 +293,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · In the device (getPerfHints, determineShaderOptions) | D14.318 |
 | · Elsewhere | D14.176, D14.177, D14.178 |
 | · Qualcomm and Turnip, in one list | D14.179, D14.180 |
-| 7. Device filtering and selection | D14.319 |
+| 7. Device filtering and selection | D11.268, D14.319 |
 | 8. Tile-based GPUs: every place the core adapts | D14.64, D14.320, D14.321 |
 | 9. Feature levels | D14.322 |
 | 10. The owner's phone | D12.377 |
@@ -319,7 +319,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Syntax and value types | D14.329 |
 | 5. Built-in application profiles | D14.330, D14.331 |
 | 6. Every environment variable DXVK reads | D14.63, D14.332 |
-| 7. The option reference | D14.333, D14.334, D14.335 |
+| 7. The option reference | D11.270, D14.333, D14.334, D14.335 |
 | 8. Logs | D14.336, D14.337, D14.338, D14.339 |
 | 9. Debug modes and tools | **not cited yet**; staged as VND28, VND29 |
 | 10. Debugging method under DXVK's rules | D14.425 |

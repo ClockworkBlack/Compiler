@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 60; not cited: 6.
-- Sections: 175; in the chain: 132; not cited yet: 43.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 35 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 175; in the chain: 136; not cited yet: 39.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 34 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -30,7 +30,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. How to read the runner's heat lines | (the file as a whole) |
 | 3. Every five-second summary | (the file as a whole) |
 | 4. Timeline | D5.262, D5.263, D18.149 |
-| 5. Why 3 to 5 fps | D7.99, D7.100 |
+| 5. Why 3 to 5 fps | D7.100 |
 | 6. What was making heat during the session | D5.264 |
 | 7. Headroom in degrees | (the file as a whole) |
 | 8. The day's sessions side by side | D11.4 |
@@ -60,14 +60,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Where the text lines go | D4.31 |
+| 1. Where the text lines go | D4.31, D18.150 |
 | 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | D18.156, D18.187, D18.188 |
 | 5. The one-off warm-up | D6.45, D18.152, D18.153, D18.160, D18.161, D18.162, D18.359, D18.360, D18.361 |
 | 6. Do not use these for cooling | D18.209, D18.210, D18.211, D18.218, D18.219, D18.382, D18.383, D18.384 |
 | 7. Experiments for later, one at a time, on a cool phone | D18.362, D18.363 |
-| 8. Reading the result | D5.295, D7.91, D18.150 |
+| 8. Reading the result | D5.295, D7.91 |
 
 ### 04-build-changes.md
 
@@ -115,7 +115,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Posture | D5.306, D5.307 |
 | 4. Case | (the file as a whole) |
 | 5. Coolers and fans | D5.51 |
-| 6. Charging | D5.308, D5.309, D5.310, D5.323, D5.324, D5.476, D5.477 |
+| 6. Charging | D5.308, D5.309, D5.310, D5.323, D5.324, D5.476 |
 | 7. In order of worth | (the file as a whole) |
 
 ### 07-power-budget.md
@@ -127,9 +127,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. What the phone can shed | D5.9 |
-| 2. What the chip can produce | D5.311, D5.478 |
+| 2. What the chip can produce | D5.311, D5.352, D5.478 |
 | 3. What the game needs | D5.312, D5.313, D5.314 |
-| 4. The estimate | D5.352, D5.353, D5.354, D5.479, D5.480 |
+| 4. The estimate | D5.353, D5.354, D5.479, D5.480 |
 | 5. How fast the phone heats and cools | D5.315, D5.316, D5.317, D5.318 |
 | 6. Readings that replace the estimate | D18.193, D18.194 |
 
@@ -234,11 +234,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence L1: The session log of 1 December 2026
 - **Labels used:** none
-- **Cited as a whole by:** D6.10
+- **Cited as a whole by:** D5.470, D6.10
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | (the file as a whole) |
+| Sources and re-check notes | D7.99 |
 | Found by the re-check | (the file as a whole) |
 | Open questions | (the file as a whole) |
 
@@ -250,7 +250,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | D11.50 |
+| Sources and re-check notes | D7.94, D11.50 |
 | Found by the re-check | (the file as a whole) |
 | Open questions | (the file as a whole) |
 
@@ -270,7 +270,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence L4: Where the runner uses the CPU, and the cool profile
 - **Labels used:** none
-- **Cited as a whole by:** D5.481, D11.78, D18.72, D18.76
+- **Cited as a whole by:** D5.295, D5.481, D11.78, D18.72, D18.76
 
 | Section | Chain lines |
 |---|---|
@@ -286,7 +286,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | D3.19 |
+| Sources and re-check notes | D3.19, D7.98 |
 | Found by the re-check | (the file as a whole) |
 | Open questions | (the file as a whole) |
 
@@ -294,13 +294,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence L6: What this repository already said and measured
 - **Labels used:** [F7]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.470
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | **not cited yet** |
+| Sources and re-check notes | (the file as a whole) |
 | Found by the re-check | D7.92, D7.93 |
-| Open questions | **not cited yet**; staged as HAD12 |
+| Open questions | (the file as a whole) |
 
 ### evidence/README.md
 
@@ -312,7 +312,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W1: The Fold 7 as hardware
 - **Labels used:** none
-- **Cited as a whole by:** D5.140
+- **Cited as a whole by:** D5.113, D5.114, D5.140, D5.475
 
 | Section | Chain lines |
 |---|---|
@@ -324,7 +324,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W10: Folded against unfolded, and display power
 - **Labels used:** none
-- **Cited as a whole by:** D5.315, D5.316
+- **Cited as a whole by:** D5.315, D5.316, D5.471, D5.475
 
 | Section | Chain lines |
 |---|---|
@@ -336,7 +336,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W11: Hidden heat sources and cooling down
 - **Labels used:** none
-- **Cited as a whole by:** D10.55, D10.56
+- **Cited as a whole by:** D10.55, D10.56, D10.179
 
 | Section | Chain lines |
 |---|---|
@@ -360,12 +360,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W2: Samsung's settings on One UI 8
 - **Labels used:** [F7] [other]
-- **Cited as a whole by:** D5.332, D10.188, D10.189
+- **Cited as a whole by:** D5.332, D5.473, D5.474, D10.177, D10.188, D10.189
 
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | (the file as a whole) |
-| Found by the re-check | D5.334, D10.180 |
+| Found by the re-check | D5.334, D10.178, D10.180 |
 | Open questions | (the file as a whole) |
 
 ### evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md
@@ -384,11 +384,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W4: Android thermal and performance APIs
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D7.162
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | **not cited yet** |
+| Sources and re-check notes | (the file as a whole) |
 | Found by the re-check | D5.335, D5.336, D10.191, D18.167, D18.206, D18.207 |
 | Open questions | D18.168 |
 
@@ -396,7 +396,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W5: Chip power and the thermal budget
 - **Labels used:** [F7] [inferred] [lead]
-- **Cited as a whole by:** D5.136, D5.317, D5.466, D11.122
+- **Cited as a whole by:** D5.136, D5.317, D5.352, D5.466, D5.478, D5.480, D11.122, D11.194
 
 | Section | Chain lines |
 |---|---|
@@ -408,7 +408,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W6: Charging and battery heat
 - **Labels used:** none
-- **Cited as a whole by:** D5.279, D5.323, D5.324
+- **Cited as a whole by:** D5.279, D5.323, D5.324, D5.345
 
 | Section | Chain lines |
 |---|---|
@@ -432,19 +432,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W8: What the emulation community does about heat
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.350, D7.162
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | **not cited yet** |
+| Sources and re-check notes | (the file as a whole) |
 | Found by the re-check | D5.349, D7.98, D18.208, D18.388 |
-| Open questions | D5.350 |
+| Open questions | (the file as a whole) |
 
 ### logs/2026-12-01-233021-fold7-oot-banana-f7.log
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D11.13, D11.18, D11.19, D11.80, D11.112, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D18.174, D18.175, D18.176, D18.266, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D5.271, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D10.191, D11.13, D11.18, D11.19, D11.80, D11.112, D11.257, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D18.174, D18.175, D18.176, D18.266, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 
@@ -462,7 +462,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.61, D18.52, D18.53, D18.72, D18.102, D18.148, D18.375
+- **Cited as a whole by:** D5.61, D7.85, D18.52, D18.53, D18.72, D18.102, D18.148, D18.375
 
 ### logs/2026-12-03-meminfo.txt
 
@@ -480,7 +480,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D18.375, D18.400, D20.53, D20.67
+- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.118, D5.181, D5.186, D5.243, D7.85, D7.86, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D18.375, D18.400, D20.53, D20.67
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
@@ -492,7 +492,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.88, D5.95, D5.96, D5.97, D5.101, D5.102, D5.108, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D18.375, D18.400, D20.45, D20.52, D20.53, D20.56, D20.73
+- **Cited as a whole by:** D5.88, D5.95, D5.96, D5.97, D5.101, D5.102, D5.108, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D5.347, D6.35, D6.37, D7.47, D7.53, D7.85, D7.86, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D18.375, D18.400, D20.45, D20.52, D20.53, D20.56, D20.73
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
@@ -522,7 +522,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Set-up | (the file as a whole) |
-| Times (local) | D5.176 |
+| Times (local) | D5.176, D5.347 |
 | Read from the log | (the file as a whole) |
 | After | (the file as a whole) |
 | Also stored | (the file as a whole) |
@@ -567,7 +567,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 1 lines; first: crw-rw-rw- 1 root root 10, 122 1970-01-08 06:43 /dev/gunyah
 - **Labels used:** none
-- **Cited as a whole by:** D10.172
+- **Cited as a whole by:** D10.172, D10.197
 
 ### logs/2026-12-05-1447-heat-check.txt
 

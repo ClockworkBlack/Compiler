@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 365; not cited yet: 129.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 114 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 390; not cited yet: 104.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 93 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -48,30 +48,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FPS research 02: The Fold 7 as a heat and power problem, and what Samsung's software does to a sideloaded game
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.204
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet**; staged as XUL2 |
+| Bottom line | (the file as a whole) |
 | 1. What the hardware can sustain | (inside it) |
 | · 1.1 Cooling hardware | D5.8 |
 | · 1.2 Every published stress run on a bare Fold 7 | D1.11 |
-| · 1.3 What the owner's phone allowed on 1 December | **not cited yet**; staged as XUD5 |
+| · 1.3 What the owner's phone allowed on 1 December | (the file as a whole) |
 | · 1.4 The time course | D5.207, D5.208 |
 | · 1.5 The temperature ceiling | D5.209 |
 | · 1.6 CPU: the data conflict | D5.206, D7.55 |
 | · 1.7 The watt budget | D5.210, D5.211, D5.212 |
 | 2. The headroom rule | D7.56 |
 | 3. Heat or policy: Samsung's clock clamp | (inside it) |
-| · 3.1 What was measured, and what did not lift it | D4.4 |
+| · 3.1 What was measured, and what did not lift it | D4.4, D5.205 |
 | · 3.2 Telling policy from heat on the owner's phone | D5.233, D5.234, D7.67 |
 | 4. Software switches | D5.47, D17.45 |
 | 5. Coolers | D5.51 |
 | 6. Charging | D5.244, D5.245, D5.246, D5.247, D20.82 |
 | 7. Passive measures and posture | D5.235, D5.236, D5.237 |
-| What changes against the earlier reports | **not cited yet**; staged as research-fps-link5-02 |
+| What changes against the earlier reports | (the file as a whole) |
 | Open questions and what would settle them | D5.238 |
-| Sources | **not cited yet** |
+| Sources | (the file as a whole) |
 
 ### 03-ocarina-of-time-in-banana-native.md
 
@@ -183,7 +183,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FPS research 07: Proving a 30 fps floor: definition, tools, protocol and the order of experiments
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** D6.40, D20.70, D20.74
+- **Cited as a whole by:** D20.70, D20.74
 
 | Section | Chain lines |
 |---|---|
@@ -362,7 +362,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.204
 
 | Section | Chain lines |
 |---|---|
@@ -371,38 +371,38 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Verbatim quotes | D5.387, D5.488 |
 | Measurement tables | (inside it) |
 | · Cooler against no cooler (3DMark stress tests) | D5.431 |
-| · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet**; staged as TED19, TML2 |
+| · Temperatures with a strong cooler (maker-published, creator-run) | (the file as a whole) |
 | · Charging against not charging | D5.458 |
-| · Fold 7 surface temperatures at maximum load (Notebookcheck, room 22 °C) | **not cited yet**; staged as TBD2, TML2 |
+| · Fold 7 surface temperatures at maximum load (Notebookcheck, room 22 °C) | (the file as a whole) |
 | Estimate (inferred; working shown) | D5.432 |
-| Levers | **not cited yet**; staged as TML2 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TMD8, TML2 |
-| Dead ends | **not cited yet**; staged as TBD13, TML2 |
-| Open questions | **not cited yet**; staged as TBL4, TML2 |
-| Sources | **not cited yet**; staged as TML2 |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/device-fold7-thermal-envelope.md
 
 - **Title:** Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.302
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as TMD20 |
-| Claims | D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399, D7.125, D7.126, D7.127, D10.280 |
-| Verbatim quotes | **not cited yet**; staged as research-fps-link5-03 |
+| Summary | (the file as a whole) |
+| Claims | D5.384, D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399, D7.125, D7.126, D7.127, D10.280 |
+| Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
-| · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet**; staged as TMD21 |
+| · GPU stress tests on a Galaxy Z Fold 7 | (the file as a whole) |
 | · CPU throttling tests | D5.433, D5.434 |
 | · Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck) | D5.459, D5.460 |
 | · Temperature ceilings under 3DMark stress | D5.435 |
 | Working for the derived figures (all inferred) | D5.436 |
-| Levers | **not cited yet**; staged as TED8 |
-| Contradictions with the earlier reports | **not cited yet**; staged as HD34 |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D7.178, D7.179 |
-| Open questions | **not cited yet**; staged as RD1 |
-| Sources | **not cited yet** |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/device-samsung-software-levers.md
 
@@ -475,23 +475,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GameNative: current state and every performance-relevant feature and setting (GTA V track)
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D1.44
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as research-fps-link16-01 |
+| Summary | (the file as a whole) |
 | Claims | D7.148, D16.97, D16.98, D17.95, D17.96, D17.97, D17.98 |
 | Verbatim quotes (25 words or fewer) | D12.461, D17.91, D17.92, D17.93, D17.94 |
 | Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
-| · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12 |
+| · FEXCore presets (FEXCorePresetManager.java, master) | (the file as a whole) |
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | D17.99, D17.100 |
 | Levers | D17.80, D17.101 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TZD3 |
+| Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D8.76 |
-| Open questions | **not cited yet**; staged as XYD9 |
-| Sources | **not cited yet** |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/gtav-measurements.md
 
@@ -552,7 +552,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D13.3, D13.9 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
 | Measurement tables | D17.71 |
-| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | D8.78 |
+| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | D1.45, D8.78 |
 | · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (by its parent section) |
 | · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (by its parent section) |
 | · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | D13.367 |
@@ -572,7 +572,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | (the file as a whole) |
+| Claims | D11.262 |
 | Verbatim quotes that pin a number or a setting | (the file as a whole) |
 | Measurement tables | (the file as a whole) |
 | · A. Stock driver builds seen on Adreno 830 phones (FauxVkDB, read 2 Dec 2026) | (the file as a whole) |
@@ -589,23 +589,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Banana Native and sibling runners: state on 2 December 2026, and every frame-rate setting
 - **Labels used:** [F7] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.255
 
 | Section | Chain lines |
 |---|---|
 | Summary | D18.288 |
-| Claims | D4.31 |
-| Short verbatim quotes | D3.70, D3.71 |
+| Claims | D3.71, D3.72, D4.31 |
+| Short verbatim quotes | D3.70 |
 | Measurement tables | (inside it) |
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | D6.62 |
 | · B. Lever effects | D18.289 |
 | · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
 | Every frame-rate or pacing setting (exact names) | D3.62, D3.63, D18.290, D18.291 |
 | Levers | D3.69, D6.63, D18.296, D18.297, D18.298 |
-| Contradictions with the earlier reports | **not cited yet**; staged as XSD1 |
+| Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D18.292, D18.293 |
 | Open questions | D18.130 |
-| Sources | **not cited yet** |
+| Sources | (the file as a whole) |
 
 ### notes/ocarina-measurements.md
 
@@ -670,7 +670,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as research-fps-link8-01 |
 | Ledger | (inside it) |
 | · 1. Position on holding 30 fps, targets and edition choice | **not cited yet**; staged as research-fps-link7-04 |
-| · 2. Where the time goes | D1.45, D5.419, D13.370 |
+| · 2. Where the time goes | D5.419, D13.370 |
 | · 3. Measurements and database figures | D7.147, D13.371 |
 | · 4. Container, Wine and launcher settings | **not cited yet**; staged as TSD12 |
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
@@ -762,7 +762,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-pacing-measurement.md
 - **Labels used:** none
-- **Cited as a whole by:** D14.368, D17.88, D18.29, D18.284, D18.285
+- **Cited as a whole by:** D7.128, D7.131, D14.368, D17.88, D18.29, D18.284, D18.285
 
 | Section | Chain lines |
 |---|---|
@@ -785,7 +785,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
 - **Labels used:** none
-- **Cited as a whole by:** D5.384, D5.388, D5.391, D5.392, D5.393, D5.394, D5.395, D5.436, D5.459
+- **Cited as a whole by:** D5.384, D5.388, D5.391, D5.392, D5.393, D5.394, D5.395, D5.436, D5.459, D5.475
 
 | Section | Chain lines |
 |---|---|
@@ -822,14 +822,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-power-budget.md (Fold 7 sustained power budget; watts of frame-capped games)
 - **Labels used:** none
-- **Cited as a whole by:** D5.404, D5.437, D5.438, D5.439, D5.448, D5.451, D5.452, D5.462, D5.491, D7.21
+- **Cited as a whole by:** D5.404, D5.437, D5.438, D5.439, D5.441, D5.448, D5.451, D5.452, D5.462, D5.491, D7.21
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | D5.403 |
+| 1. Verdicts | (the file as a whole) |
 | 2. Statements as the final report should carry them | (the file as a whole) |
 | 3. New findings | (the file as a whole) |
-| 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
+| 4. Pages to keep out of the report, and leads not opened | D5.403 |
 
 ### notes/verification/gtav-gamenative-state.verify.md
 
@@ -839,7 +839,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | D17.105 |
+| Verdict table | D7.148, D17.105 |
 | New findings (not in the researcher's notes) | D16.33 |
 | Not done / limits | (the file as a whole) |
 
@@ -854,7 +854,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How the sources were read | (the file as a whole) |
 | Claims | (the file as a whole) |
 | Statements as the final report should carry them | (the file as a whole) |
-| New findings | (the file as a whole) |
+| New findings | D7.134 |
 | Not found | (the file as a whole) |
 
 ### notes/verification/gtav-settings.verify.md
@@ -885,13 +885,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 drivers on the Fold 7 and the mesh-shader problem
 - **Labels used:** none
-- **Cited as a whole by:** D3.20
+- **Cited as a whole by:** D3.20, D11.262
 
 | Section | Chain lines |
 |---|---|
 | Verdicts | (the file as a whole) |
 | Corrected statements for the final report | (the file as a whole) |
-| New findings (not in the notes, or stronger than the notes) | (the file as a whole) |
+| New findings (not in the notes, or stronger than the notes) | D7.99 |
 | Method and limits | (the file as a whole) |
 
 ### notes/verification/ocarina-banana-state.verify.md
@@ -902,7 +902,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | D18.289 |
+| Verdict table | D3.72, D18.289 |
 | Corrections to carry into the report | (the file as a whole) |
 | New findings (missed by the researcher) | (the file as a whole) |
 | Pages that failed | (the file as a whole) |

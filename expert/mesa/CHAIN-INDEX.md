@@ -422,7 +422,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-14 |
 | 3. Building for Android with the NDK | D12.134, D12.135 |
 | 4. The Android allow list: why a package can hide KHR extensions | D12.381, D12.382, D14.440 |
-| 5. The KGSL back end, from the Android side | D12.383, D12.384, D12.385 |
+| 5. The KGSL back end, from the Android side | D12.383, D12.384, D12.385, D12.398 |
 | 6. Window-system integration and buffers on Android | D12.137, D12.138 |
 | 7. libadrenotools: how a package is loaded without root [web] | D12.139 |
 | 8. Options, logs and caches on a phone | D12.140, D12.141 |

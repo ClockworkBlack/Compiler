@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 368; not cited yet: 58.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 51 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 426; in the chain: 370; not cited yet: 56.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 49 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -156,7 +156,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431, D14.441, D16.78, D19.377, D19.378 |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | D19.379 |
-| Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
+| Dolphin on the Adreno 830 (NFL Street Reborn) | D1.5, D14.44, D19.31 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -195,7 +195,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UED18 |
-| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111, D11.141, D11.142, D11.143, D11.144, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D12.441, D12.442, D12.443, D16.79, D16.80, D16.81 |
+| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.141, D11.142, D11.143, D11.144, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D12.441, D12.442, D12.443, D16.79, D16.80, D16.81 |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
 | Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1 |
 | 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
@@ -238,7 +238,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** D20.74
+- **Cited as a whole by:** D5.478, D20.74
 
 | Section | Chain lines |
 |---|---|
@@ -258,7 +258,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Reading the GPU without root over adb | D10.249, D10.253, D11.159, D16.82 |
+| Reading the GPU without root over adb | D10.249, D10.253, D11.103, D11.159, D16.82 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -289,17 +289,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary (most useful first) | D10.257 |
-| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | (inside it) |
-| · Takeaway | D11.174, D11.178 |
+| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | D11.174, D11.175, D11.176, D11.177, D11.178 |
+| · Takeaway | (by its parent section) |
 | · Cited Findings | D17.68 |
-| · Inferences | D11.175, D11.176, D11.177 |
-| · Gaps | (the file as a whole) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | D11.179, D11.180, D11.181 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | D10.260, D11.182, D11.183, D19.253 |
+| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | D10.260, D11.182, D11.183 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -359,12 +359,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | D11.55, D11.56, D11.57 |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
 | · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | D11.205, D11.206 |
-| 1. Identity and naming | (inside it) |
-| · Takeaway | **not cited yet**; staged as research-adreno-830-link11-04 |
-| · Cited Findings | D10.262, D11.207, D11.208 |
-| · Inferences | **not cited yet**; staged as XAD5 |
-| · Gaps | D11.232 |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58, D11.192, D11.210, D12.446, D12.447, D12.448 |
+| 1. Identity and naming | D11.207, D11.208 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | D10.262 |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58, D11.192, D11.210, D11.232, D12.446, D12.447, D12.448 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -419,7 +419,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D18.17, D19.4 |
-| Claims | D19.14 |
+| Claims | D11.245, D19.14 |
 | · Verbatim words that pin the numbers | D15.8, D15.9 |
 | Feature matrix | D11.23, M11.6 |
 | · Identity | (by its parent section) |
@@ -434,14 +434,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Limits | D11.21, D11.22 |
 | · Memory | (by its parent section) |
 | · Formats (.64.8; .39 inferred the same, claim 17) | D11.240, D11.241 |
-| · The VK_QCOM extensions | D11.20 |
+| · The VK_QCOM extensions | D11.20, D19.253 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
 | · Driver defects reported in 2026 on Samsung's newer builds | D11.242, D11.243, D11.244 |
 | · The update path | (by its parent section) |
 | What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | (the file as a whole) |
 | Dead ends | (the file as a whole) |
-| Open questions | D11.245, D11.246 |
+| Open questions | D11.246 |
 | Sources | (the file as a whole) |
 
 ### notes/translation-layers.md
@@ -483,7 +483,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Custom Vulkan drivers for the Adreno 830
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** D12.317
+- **Cited as a whole by:** D11.272, D12.317
 
 | Section | Chain lines |
 |---|---|
@@ -539,15 +539,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Cross-note questions | D10.30 |
 | · 1. Can the adb shell read /sys/class/kgsl/kgsl-3d0/ and /sys/kernel/gpu/ on a non-rooted Samsung Snapdragon 8 Elite phone? | (by its parent section) |
 | · 2. Does dumpsys gpu --gpuwork show data on any Samsung phone, and does Qualcomm's driver register Perfetto gpu.counters or gpu.renderstages sources on Samsung firmware? | (by its parent section) |
-| Corrected statements for the final report | D5.465, D10.255, D10.256, D11.249, D11.250, D11.251 |
-| Further findings the researcher missed | D11.48, D11.49, D11.50 |
+| Corrected statements for the final report | D5.465, D10.255, D10.256, D11.249, D11.250 |
+| Further findings the researcher missed | D11.48, D11.49, D11.50, D11.251 |
 | Sources | (the file as a whole) |
 
 ### notes/verification/platform-vendor-features.verify.md
 
 - **Title:** Verification: Qualcomm, Samsung and Android GPU features on the Fold 7
 - **Labels used:** none
-- **Cited as a whole by:** D11.174, D11.175, D11.176, D11.177, D11.179, D11.180, D18.75, D18.170, D18.171
+- **Cited as a whole by:** D11.119, D11.174, D11.175, D11.176, D11.177, D11.179, D11.180, D18.75, D18.170, D18.171
 
 | Section | Chain lines |
 |---|---|
@@ -565,7 +565,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 silicon and microarchitecture
 - **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** D12.359
+- **Cited as a whole by:** D11.224, D11.228, D12.359
 
 | Section | Chain lines |
 |---|---|
@@ -582,16 +582,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: The Fold 7's own Qualcomm GPU driver
 - **Labels used:** [8E] [inferred]
-- **Cited as a whole by:** D11.80, D15.53
+- **Cited as a whole by:** D11.80, D11.236, D11.239, D11.242, D11.243, D11.244, D15.53
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.27, D12.458, D12.459, D15.2, D15.11, D15.12, M15.1 |
+| Verdicts | D11.27, D11.246, D12.458, D12.459, D15.2, D15.11, D15.12, M15.1 |
 | Cross-note questions | M11.7 |
 | · Q1. Which Samsung firmware carries which driver build (Fold 7 and S25 family)? | D3.19, D11.16 |
 | · Q2. Are the six presentation extensions Qualcomm's or Android 17's loader's? | D11.28 |
-| Corrected statements for the final report | D11.25, D15.12 |
-| Further findings the researcher missed | D18.9 |
+| Corrected statements for the final report | D11.25, D11.237, D15.12 |
+| Further findings the researcher missed | D11.238, D18.9 |
 | Sources | (the file as a whole) |
 | Method and limits | (the file as a whole) |
 

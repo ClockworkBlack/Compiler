@@ -60,7 +60,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | In short | **not cited yet**; staged as research-turnip-adreno830-link12 |
-| 1. The builds that matter | D4.39, D12.24, D12.26, D12.29, D12.30, D12.31, D12.32, D12.52, M12.4, D17.41 |
+| 1. The builds that matter | D4.39, D12.24, D12.26, D12.28, D12.29, D12.30, D12.31, D12.32, D12.52, M12.4, D17.41 |
 | · Banners-Turnip's five drivers (2 Dec 2026) | D12.25, D12.27 |
 | 2. What each app offers or ships | D12.357, D18.144 |
 | 3. What each driver offers on an A830 | D11.27, M11.11, D12.44, D12.45 |
@@ -117,7 +117,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Probe each driver first (2 minutes each, no game needed) | **not cited yet**; staged as YVD13 |
 | 2. The game A/B | M12.7 |
 | 3. What would change the default | **not cited yet**; staged as research-turnip-adreno830-link12 |
-| 4. Smaller checks worth one run each | D12.174 |
+| 4. Smaller checks worth one run each | D12.42, D12.174 |
 
 ### 07-watch-list.md
 

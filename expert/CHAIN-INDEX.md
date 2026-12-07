@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 3; not cited: 4.
-- Sections: 41; in the chain: 20; not cited yet: 21.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 0 need a label first, 19 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 41; in the chain: 21; not cited yet: 20.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 0 need a label first, 18 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -74,9 +74,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Who reads these files | **not cited yet**; staged as expert-nolink |
-| 2. Rules of evidence | D4.49, D4.50, D4.51 |
+| 2. Rules of evidence | D4.49, D4.50 |
 | 3. The shape of a file | **not cited yet**; staged as QCD1 |
-| 4. Anchors, and the checker | **not cited yet**; staged as QCD5 |
+| 4. Anchors, and the checker | D4.51 |
 | 5. Writing for an AI reader | D12.309 |
 | 6. Never in these files | D4.52 |
 | 7. Dolphin: one extra rule | **not cited yet**; staged as QMD6 |
