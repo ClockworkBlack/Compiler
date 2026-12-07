@@ -153,3 +153,7 @@ Things to avoid:
 - merge_verdicts.py now reads verdicts with QUOTE_NONE; keep it so.
 - Never git add .claude/; no personal details or model names in repository files; never copy batch-W*.tsv rows into the chain.
 Open questions (the owner's): whether to schedule the resume at the reset; merge to the default branch; a history rewrite; sending the two GameNative reports.
+
+## Before any work (resume 17)
+
+Restore the setup from handoff/HANDOFF.md's Resume prompt: the setup line, the calibration figures, `standards --set stop_at_plan_pct=97 --project` (the owner's word of 7 Dec) and `budget 72%`. Run `bash expert/tools/fetch_sources.sh --pinned` in the background (the upstream trees, about 5 minutes). Take a plan reading (`handover.py preflight --probe`): start no agent at 95 % weekly or more; the weekly limit resets 13 Dec 11:00 UTC. Then HANDOFF.md's Next action.
