@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D13.222	ok	expert/fex/05 section 6; src: fex Source/Windows/Common/CPUFeatures.cpp:99-101 at the pin; same comment at FEX-2611 :81-83; chain show D2.9, D13.285	none	none

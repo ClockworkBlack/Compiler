@@ -1,0 +1,3 @@
+id	verdict	sources_read	finding	fix
+D14.53	ok	research/fps/notes/gtav-translation-stack.md:L110 (the line under the AYN Thor table); research/fps/notes/gtav-settings.md:L57 (gtav-settings-02); research/fps/notes/verification/gtav-translation-stack.verify.md:L13, L28 (translation-stack-07, corrections 1 and 3); chain D7.5	none	none
+D14.54	ok	research/fps/notes/gtav-translation-stack.md:L73, L100, L107; verification/gtav-translation-stack.verify.md:L45 (item 5, custom FEX build); research/upstream-dxvk/20-dxvk-on-the-fold-7.md section 8 (dxvk-cs 39% to 33.5%); gtav-settings.md:L56 (GameNative 1.3.0); chain D14.17	none	none

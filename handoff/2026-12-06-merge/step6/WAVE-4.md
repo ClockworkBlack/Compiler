@@ -32,3 +32,17 @@ Launched at 17:36 UTC after a plan reading of 80 % (MEASURED) and the gate (80 +
 **Upstream trees.** From wave 4d on, Mesa, FEX, DXVK and Dolphin are in `~/.cache/expert-src` at the pins of `expert/pins.json` (cloned with `expert/tools/fetch_sources.sh`, 916 MB, at 17:43 UTC), and the brief says to read code claims there. The lines of waves 4a–4c that were checked from the reports only, or left unsure for want of a tree, go to the fixers with the trees.
 
 **Scratch files.** From wave 4 on, the checkers' `tmp/` folders are left out of the repository ([.gitignore](.gitignore)): some held read-only copies of upstream files fetched for a check.
+
+## Wave 4c: W4-35 to W4-51 (links 11–12, D11.33 to D12.412)
+
+Launched at 17:37 UTC after a plan reading of 81 % (MEASURED), with wave 4b in flight (81 + 2.4 + 2.4 ≤ 93, ESTIMATED).
+
+**Plants:** 33 of 34 caught (MEASURED). Missed: D12.342 (a year in its date, "2026" changed to "2029" in the agent's copy), read past as `ok`; its checker flagged the next line's date (D12.343) instead. The chain's own D12.342 is unchanged and needs no fix. Across waves 2–4c, 147 of 152 plants were caught (MEASURED): about one error in thirty missed (ESTIMATED, a small sample).
+
+**Verdicts on the 556 real lines** (MEASURED): 346 ok, 169 partly, 8 wrong, 3 stale, 23 unsure, 7 unreadable. The 210 not ok are in [flagged-W4c.tsv](flagged-W4c.tsv); none is applied yet.
+- Wrong (real lines): D11.105 (FauxVkDB's One UI 9 list needs [8E] or [F7-other], not [other]), D11.251 (cites "Corrected statements"; the S25 comment is in "Further findings", item 6), D11.254 (read 4 Dec; the note says checked 3 Dec), D11.272 (the cited source says nothing about Turnip), D12.141 (the property is `debug.mesa.shader.cache.disable`, as D12.179 says), D12.168 (cites Turnip 02 "In short", which is about the kernel; the facts are in mesa/15 §9 and mesa/10 §6), D12.230 (`blit_can_resolve()` applies to resolves only and refuses every channel wider than 10 bits), D12.315 (its cited source, objects/03 section 5, holds none of its facts).
+- Stale: D11.65 (D11.108 partly answers "producer unknown"), D11.72 (D11.109 ran `cmd gpu vkjson` over adb), D12.15 (D11.88 shows AQE in the SM-F966U package).
+- Unsure and partly: link 12's lines were checked without the Mesa tree, so dates, hashes, commit subjects and line numbers read in the tree at fold time (FOLDED.tsv) could not be re-read: 17 of W4-43's 34 lines are unsure for that reason alone. These go to the fixers with the tree, now in `~/.cache/expert-src`.
+- Unreadable: the SM-F966U kernel package (D11.82, D11.84–D11.88, D11.275), not in this container.
+
+**Cost (waves 4b and 4c).** 34 agents of 175k to 297k tokens each (MEASURED, completion notices); weekly 81 % (17:37 UTC) to 84 % (17:44 UTC, with 30 of 34 done), MEASURED, with the lead's own work.

@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D12.448	ok	research/adreno-830/notes/silicon-architecture.md:L360-402 (section 2, Cited Findings, "The core is scalar"); src: mesa src/freedreno/common/freedreno_dev_info.h:276-283 and src/freedreno/common/freedreno_devices.py:788 (a7xx_base has_scalar_alu = True), :1576 (A830 entry inherits a7xx_base) at the pin; chain show D12.279	none	none
