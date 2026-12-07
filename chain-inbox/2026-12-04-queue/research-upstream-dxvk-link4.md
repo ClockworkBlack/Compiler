@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 4 (belongs to link 14): DXVK's pipeline-library path, its lifetime options, the state cache and async
 
-> **Slice:** `research-upstream-dxvk-link4` · **Prefix:** `YX` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 8 of 10)
+> **Slice:** `research-upstream-dxvk-link4` · **Prefix:** `YX` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 8 of 10)
 
 > **Folded into the chain on 6 Dec 2026:** YXD1 is chain D14.80, YXD2 is D14.81, YXD3 is D14.82, YXD4 is D14.83, YXD5 is D14.84, YXD6 and YXD7 are D14.85, YXD8 is D14.86, YXD9 is D14.87; YXD10 is held by D17.3 and D14.22; YXL1 is L14.31; YXO1 is O14.15. YXD6's second sentence (the interpolation property) is held by D14.66. The line numbers cited in the staged lines were not folded.
 
@@ -20,7 +20,6 @@ These four sections of DXVK 07 belong to link 14 (DXVK), not link 4: they hold t
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | YXD7 | `VK_EXT_shader_module_identifier` lets DXVK's optimised compile name shaders by identifier so their SPIR-V need not stay in memory (most use to 32-bit games); with libraries NVIDIA may need a larger driver shader cache (2.0 notes). | [doc] | report | [upstream-dxvk/07](../../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 5 | link 14; D11.51 lists which A830 builds lack related extensions |
-| YXD10 | GameNative's default DXVK on an 8 Elite is 2.4.1-gplasync, read in GameNative's source (FPS notes, translation-stack-18). | [doc] | repo | [upstream-dxvk/07](../../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 7 | link 14; already D17.3, D14.22; restated, not new (checked against `research/fps/notes/gtav-translation-stack.md`) |
 
 ## Logic
 

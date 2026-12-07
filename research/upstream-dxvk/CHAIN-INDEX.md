@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 25; not cited: 10.
-- Sections: 228; in the chain: 154; not cited yet: 74.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 70 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 166; not cited yet: 62.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -114,15 +114,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | (the file as a whole) |
-| 1. The allocator's building blocks | (the file as a whole) |
-| 2. Picking memory types | (the file as a whole) |
+| 1. The allocator's building blocks | D14.402, D14.403 |
+| 2. Picking memory types | D14.404 |
 | 3. Renaming, relocation and stable addresses | (the file as a whole) |
 | 4. Budget, defragmentation and eviction | D14.14 |
-| 5. Images: layouts, views and usage | D11.269 |
-| 6. Sparse (tiled) resources | (the file as a whole) |
-| 7. Staging and uploads | (the file as a whole) |
+| 5. Images: layouts, views and usage | D11.269, D14.405 |
+| 6. Sparse (tiled) resources | D14.406, D14.407 |
+| 7. Staging and uploads | D14.408 |
 | 8. Shared resources and interop | D14.194 |
-| 9. Reading the HUD's memory items | (the file as a whole) |
+| 9. Reading the HUD's memory items | D14.409 |
 
 ### 06-shader-compilation-dxbc-spirv.md
 
@@ -133,18 +133,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | **not cited yet**; staged as ZBD11 |
-| 1. A short history of DXVK's shader compilers | **not cited yet**; staged as ZBD11 |
-| 2. dxbc-spirv in one page | **not cited yet**; staged as ZBD12 |
+| 1. A short history of DXVK's shader compilers | D14.410 |
+| 2. dxbc-spirv in one page | D14.411 |
 | 2.1 The legalisation pipeline, in order | **not cited yet**; staged as ZBD13 |
 | 3. How DXVK drives it | (inside it) |
-| · 3.1 Creating a shader (D3D11 example) | **not cited yet**; staged as ZBD14, ZBD15 |
+| · 3.1 Creating a shader (D3D11 example) | D14.412 |
 | · 3.2 Converting on a worker: DxvkIrShader::convertIr() | **not cited yet**; staged as ZBD16 |
 | · 3.3 Per-pipeline code: getCode(bindings, linkage) | **not cited yet**; staged as ZBD17 |
-| · 3.4 Device-level compile options | D11.270 |
-| · 3.5 D3D11 slot mapping | **not cited yet**; staged as ZBD20 |
+| · 3.4 Device-level compile options | D11.270, D14.413 |
+| · 3.5 D3D11 slot mapping | D14.414 |
 | 4. The IR shader cache (3.0+) | D14.19 |
-| 5. Dumping and inspecting shaders | **not cited yet**; staged as ZBD21 |
-| 6. Correctness rules worth knowing | **not cited yet**; staged as ZBD22, ZBD23 |
+| 5. Dumping and inspecting shaders | D14.415 |
+| 6. Correctness rules worth knowing | D14.416, D14.417, D14.418 |
 | 7. Built-in shaders | **not cited yet**; staged as ZBD24 |
 | 8. Performance notes | **not cited yet**; staged as research-upstream-dxvk-link14-03 |
 
@@ -174,19 +174,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZCD5 |
+| The short version | D14.419 |
 | 1. What D3D asks for | D14.149 |
-| 2. Set layout | **not cited yet**; staged as ZCD7 |
+| 2. Set layout | D14.420 |
 | 3. The three models | (inside it) |
 | · 3.1 Legacy descriptor sets | D14.150 |
 | · 3.2 Descriptor buffers (2.7, deprecated by 3.0) | D14.151 |
 | · 3.3 Descriptor heaps (3.0) | **not cited yet**; staged as ZCD10, ZCD11 |
-| · 3.4 Choosing, and overriding | **not cited yet**; staged as ZCD12 |
+| · 3.4 Choosing, and overriding | D14.421 |
 | 4. Push data | D14.152 |
 | 5. Samplers | D14.153 |
-| 6. Null descriptors and robustness | **not cited yet**; staged as ZCD15 |
+| 6. Null descriptors and robustness | D14.422 |
 | 7. Descriptor work off the CS thread | **not cited yet**; staged as ZAD6 |
-| 8. What the models mean for a phone | **not cited yet**; staged as ZCD16 |
+| 8. What the models mean for a phone | D14.423 |
 
 ### 09-presentation-pacing-latency-hdr.md
 
@@ -205,7 +205,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Present timing (3.2) | D14.28 |
 | 6. Reflex and latency markers | **not cited yet**; staged as ZCD20 |
 | 7. HDR | **not cited yet**; staged as ZCD21, ZCD22 |
-| 8. Fullscreen behaviour | **not cited yet**; staged as ZDD1 |
+| 8. Fullscreen behaviour | D14.424 |
 | 9. VR | **not cited yet**; staged as ZAD11 |
 | 10. Practical checklist for pacing problems | **not cited yet**; staged as ZDD2 |
 

@@ -1081,21 +1081,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 2): DXVK's allocator, memory types, images, sparse pages, staging, and the dxbc-spirv shader compiler
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-03.md
 
 - **Title:** research/upstream-dxvk, link 14 (part 3): pipeline objects and refused fast links, the binding models, push data and samplers, and the present blit, Reflex and HDR
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 10 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-04.md
 
 - **Title:** research/upstream-dxvk, link 14 (part 4): fullscreen and pacing checks, Direct3D 11's feature levels, contexts and map paths, and DXGI's adapters, IDs, memory and options
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-05.md
 
@@ -1116,7 +1116,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 4 (belongs to link 14): DXVK's pipeline-library path, its lifetime options, the state cache and async
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link10.md
 

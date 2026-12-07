@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 14 (part 4): fullscreen and pacing checks, Direct3D 11's feature levels, contexts and map paths, and DXGI's adapters, IDs, memory and options
 
-> **Slice:** `research-upstream-dxvk-link14-04` · **Prefix:** `ZD` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 3 data lines (as staged: 8 of 22)
+> **Slice:** `research-upstream-dxvk-link14-04` · **Prefix:** `ZD` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 8 of 22)
 
 These sections give the Direct3D 11 and DXGI behaviour beneath D14.10, D14.13, D14.15 and L14.18. Read again in DXVK master (736e80b), `GetMaxFeatureLevel()` confirms the ladder the chain uses (11_0 needs four core features, 11_1 logic ops and vertex stores, 12_0 tiled resources tier 2 and extra typed-UAV formats, 12_1 conservative rasterization and ROVs), and DXGI's memory figures are shown to be edited only when a heap is an exact multiple of 4 GiB, so the probe's 11,327 MB is the heap as Turnip reports it. One tiler-specific rule is new to the chain: DXVK ignores a game's explicit `Flush` while a tiler render pass is still unresolved.
 
@@ -33,7 +33,6 @@ These sections give the Direct3D 11 and DXGI behaviour beneath D14.10, D14.13, D
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| ZDD1 | Under Wine DXVK has no exclusive fullscreen: "fullscreen" is a borderless window and mode changes are emulated (hence its automatic limiter and present timing); since 2.4.1 a game leaves fullscreen on focus loss; `DXVK_FORCE_WINDOWED=1` forces Direct3D 9 swap chains windowed; on Windows DXVK disables exclusive fullscreen since 2.5.2 (`dxvk.allowFse = True` since 2.5.3). | [doc] | report | [upstream-dxvk/09](../../research/upstream-dxvk/09-presentation-pacing-latency-hdr.md), section 8 | link 14; on the phone GTA V's "fullscreen" is a Wine window in GameNative's X server, not a display mode change |
 | ZDD7 | DXVK's Direct3D 11 contexts: `ExecuteCommandList` appends a deferred list's chunks to the immediate stream (cheap with `RestoreContextState = FALSE`); `D3D11_FEATURE_THREADING` reports driver command lists and concurrent creates for every vendor (`d3d11.exposeDriverCommandLists`, on); `d3d11.enableContextLock` forces locking for race debugging; `d3d11.reproducibleCommandStream` flushes only on explicit flushes. | [doc] | report | [upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 2 | link 14; adds to D14.33 |
 | ZDD16 | DXVK master (736e80b) `d3d11_context_imm.cpp`: in tiler mode, a game's explicit `Flush` is ignored while a render pass is still unresolved (`m_hasPendingUnresolvedPass`) or when `ignoreExplicitFlush` is set, so a submission does not split a tiled MSAA pass. | [doc] | src | [upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 9 | link 14; adds to D14.6 (the tiler path's fewer splits): a 2.6+ behaviour absent from 2.4.1-gplasync |
 

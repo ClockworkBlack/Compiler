@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 904,
-  "logic": 98,
+  "data": 882,
+  "logic": 96,
   "open": 147,
-  "checked_src": 451,
-  "checked_repo": 67,
+  "checked_src": 440,
+  "checked_repo": 66,
   "contradictions": 5
  },
  "slices": [
@@ -42655,92 +42655,9 @@
    ],
    "lines": [
     {
-     "id": "ZBD1",
-     "kind": "D",
-     "line": 36,
-     "text": "DXVK master (736e80b) allocator levels: `VkDeviceMemory` chunks of 4 to 256 MiB; 64 KiB pages (`PageBits` = 16) with up to 4,096 per chunk (`ChunkPageBits` = 12), best-fit; sub-page pool slots from 256 B (`MinSize` = page ÷ 256) to 32 KiB; per-context lock-free allocation caches for 256 B to 128 KiB in 10 classes; dedicated allocations for some images, imports and descriptor heaps. Host-visible chunks are smaller (maximum ÷4 on 64-bit), and the maximum halves until at least 7 chunks fit in a heap.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 14
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 1",
-     "belongs_to": "link 14; refines D14.14's chunk range; on the phone's 11–15 GB single heap the 7-chunk rule never shrinks chunks",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD2",
-     "kind": "D",
-     "line": 37,
-     "text": "Since 2.4.1 DXVK sizes the next chunk by how much the game has already allocated (replacing `dxvk.maxChunkSize`); where a memory type allows device address and transfer usage it makes one `VkBuffer` per chunk and hands out 256-byte-aligned sub-ranges (\"global buffers\").",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 14
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 1",
-     "belongs_to": "link 14; GameNative's 2.4.1-gplasync already has dynamic chunk sizing",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD3",
-     "kind": "D",
-     "line": 38,
-     "text": "DXVK sorts memory types into device-local, host-visible VRAM (device-local, host-visible, coherent), host-coherent system memory (write-combined) and host-cached system memory; in tiler mode both the coherent and the host-visible-VRAM roles are redirected to host-cached memory (`preferCachedMemory`, `dxvk_memory.cpp`). `d3d11.cachedDynamicResources` and `d3d9.cachedWriteOnlyBuffers` force cached memory per game.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 30
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 2",
-     "belongs_to": "link 14; refines D14.6 and L14.16 (GTA V's profile option is subsumed by tiler mode from 3.0)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.6",
-      "L14.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZBD4",
      "kind": "D",
-     "line": 39,
+     "line": 36,
      "text": "DXVK implements Direct3D 11 `MAP_WRITE_DISCARD` and Direct3D 9 `D3DLOCK_DISCARD` by renaming: `DxvkBuffer::allocateStorage()` makes new backing storage and `invalidateBuffer()` swaps it in, the old one living until the GPU passes it. Defragmentation relocates resources by GPU copies recorded on the CS thread; persistently mapped, interop-addressed or descriptor-heap resources are pinned (`enableStableAddress()`, `lockResourceGpuAddress()`).",
      "label": "[doc]",
      "labels": [
@@ -42766,176 +42683,9 @@
      "contradicts": []
     },
     {
-     "id": "ZBD6",
-     "kind": "D",
-     "line": 40,
-     "text": "DXVK 2.6 added implicit resolves: sampling an MSAA image through a non-multisampled view resolves sample 0 into a hidden image on demand; `dxvk.enableImplicitResolves = False` turns it off.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 68
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 5",
-     "belongs_to": "link 14; one more 2.6+ behaviour the default 2.4.1-gplasync lacks",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD7",
-     "kind": "D",
-     "line": 41,
-     "text": "DXVK maps Direct3D 11.2 tiled resources onto Vulkan sparse residency with 64 KiB pages (`SparseMemoryPageSize` = 1 << 16, `dxvk_sparse.h`), each page its own allocation; binds run on the sparse queue and serialise. Tier 1 needs sparse binding, buffer and 2D-image residency, aliasing and the standard 2D block shape; tier 2 adds residency-strict behaviour, min-LOD and min/max filtering; tier 3 adds 3D. 2.6.1 removed 2.6's sparse-buffer initialisation after driver hangs.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 6",
-     "belongs_to": "link 14 and link 15; refines D14.10 and L14.18 (aliasing is a tier-1 requirement, so the stock driver gets no Direct3D 11 tiled resources at all)",
-     "links": [
-      14,
-      15
-     ],
-     "chain_ids": [
-      "D14.10",
-      "L14.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD8",
-     "kind": "D",
-     "line": 42,
-     "text": "DXVK master (736e80b): the Direct3D 11 context keeps a 256 KiB staging buffer for small uploads (`StagingBufferSize`, `d3d11_context.h`) and uses the allocator for larger ones; since 2.6 resource initialisation goes to the transfer queue whenever it can. The 2.5 throttle limit is 12 MiB per submission in 32-bit processes (48 MiB in 64-bit, D14.41); Shadow Warrior 2 is the named game that lost CPU speed. Since 3.0 Direct3D 9 uploads several buffer types on demand, which may help GTA IV without resizable BAR.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 79
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 7",
-     "belongs_to": "link 14; adds to D14.41",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.41"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD10",
-     "kind": "D",
-     "line": 43,
-     "text": "`DXVK_HUD=memory` shows each heap's allocated (chunks from the driver) against used (given to resources) memory, a gap meaning fragmentation or cache; `DXVK_HUD=allocations` draws each chunk's page use; for Direct3D 9 `memory` also shows the `GetAvailableTextureMem` counter.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 91
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 9",
-     "belongs_to": "link 14; refines S14.2 (how to read its memory item when testing L14.10's growth)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "L14.10",
-      "S14.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD11",
-     "kind": "D",
-     "line": 44,
-     "text": "DXVK's shader compilers: `src/dxbc` (one-pass DXBC → SPIR-V) removed by fcc91dc8 on 19 Sep 2025; `src/dxso` (Direct3D 9, from D9VK, DXVK 1.5) removed by aeb0f217 on 29 May 2026; dxbc-spirv (SSA IR, SPIR-V 1.6), started 29 Jun 2025, serves both since 3.0 (25 Jun 2026). The new SPIR-V saves about 1 GiB in Overwatch and God of War by the 3.0 notes.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 13
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 1",
-     "belongs_to": "link 14; refines D14.20 with the removal commits",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.20"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD12",
-     "kind": "D",
-     "line": 45,
-     "text": "dxbc-spirv (pinned ffb2ce3, 29 Nov 2026) has DXBC and SM1–3 front ends, an IR of about 218 opcodes with D3D9 \"legacy\" ops (`FMulLegacy`, `FMadLegacy`, `FDotLegacy`, `FPowLegacy`, `FLog2Legacy`) and fixed-function built-ins (alpha test, fog, clip planes, point sprites, texture stages), a compact IR serialisation (what DXVK's disk cache stores), and a back end that targets only SPIR-V 1.6 with the Vulkan memory model (optionally `SPV_KHR_float_controls2`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 2",
-     "belongs_to": "link 14; a driver without SPIR-V 1.6 cannot run DXVK 3.x shaders (both Adreno drivers are Vulkan 1.3, which includes it)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZBD13",
      "kind": "D",
-     "line": 46,
+     "line": 37,
      "text": "dxbc-spirv's `legalizeIr()` runs, in order: structured control flow and SSA construction; min-precision lowering (to 16-bit if the device has 16-bit arithmetic, else 32-bit); scalarisation; scratch (indexable-temp) cleanup, \"because drivers often have trouble with them\"; type and resource-type propagation; arithmetic lowering; an optimisation loop (constant folding, CSE, CFG cleanup) with derivative hoisting; late lowering; and a final sync pass (ROV locks, optional extra barriers).",
      "label": "[doc]",
      "labels": [
@@ -42961,37 +42711,9 @@
      "contradicts": []
     },
     {
-     "id": "ZBD14",
-     "kind": "D",
-     "line": 47,
-     "text": "DXVK master (736e80b) `d3d11_shader.cpp`: with `LowerConstantArrays` set and an immediate constant buffer over 64 bytes (`MaxEmbeddedIcbSize` = 64), DXVK makes a uniform buffer for it and the shader reads it from slot 14 instead of an embedded constant array. A shader's name is its stage and a hash of the DXBC container's own 16-byte checksum (for example `vs.<32 hex digits>`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 69
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 3.1",
-     "belongs_to": "link 14; refines D14.4 (the 64-byte threshold and the slot)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZBD15",
      "kind": "D",
-     "line": 48,
+     "line": 38,
      "text": "In DXVK 3.x shader creation on the game's thread only hashes, deduplicates and checks the disk cache; on a miss a converter holding a copy of the bytecode is wrapped in a `DxvkIrShader` and handed to the pipeline manager; Direct3D 9 does the same through the `sm3` front end, with `fastFloatEmulation`, `isSWVP` and `forceDynamicTextureType` options.",
      "label": "[doc]",
      "labels": [
@@ -43019,7 +42741,7 @@
     {
      "id": "ZBD16",
      "kind": "D",
-     "line": 49,
+     "line": 39,
      "text": "`DxvkIrShader::convertIr()` runs on the first consumer (normally a `dxvk-shader-*` worker): optional dump, front-end conversion (or a pass-through geometry shader for stream output without one), DXVK's built-in lowering, optional stream-output and `d3d11.disableMsaa` passes, `legalizeIr()`, DXVK's own `DxvkIrLowerBindingModelPass` (bindings, metadata, pipeline layout, a spec-data buffer binding), then serialisation; the bytecode copy is then freed.",
      "label": "[doc]",
      "labels": [
@@ -43045,7 +42767,7 @@
     {
      "id": "ZBD17",
      "kind": "D",
-     "line": 50,
+     "line": 40,
      "text": "DXVK 3.x emits final SPIR-V per pipeline in `getCode(bindings, linkage)`: it deserialises the IR and runs a `LowerIoPass` that fixes inter-stage I/O, swizzles render-target outputs, matches the geometry-shader input to the topology and, on the library path, lowers specialization constants to a uniform buffer.",
      "label": "[doc]",
      "labels": [
@@ -43069,91 +42791,9 @@
      "contradicts": []
     },
     {
-     "id": "ZBD18",
-     "kind": "D",
-     "line": 51,
-     "text": "DXVK master (736e80b) `DxvkDevice::determineShaderOptions()`: `LowerFtoI` and `LowerF32toF16` for every driver except RADV; `LowerConstantArrays` for every driver except RADV, NVK, Turnip, Honeykrisp, llvmpipe and Intel's Mesa ANV; `Supports16BitArithmetic` when `shaderFloat16`; `SupportsSubDwordPushData` with 8- and 16-bit push-constant storage; `LowerInBoundsCbvToBda` only on AMD drivers; `LowerItoF` on NVIDIA below 580; `LowerSinCos` on Intel only.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 3.4",
-     "belongs_to": "link 14; refines D14.4: on Qualcomm's driver DXVK lowers constant arrays and float conversions, on Turnip only float conversions",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD20",
-     "kind": "D",
-     "line": 52,
-     "text": "DXVK flattens Direct3D 11's per-stage slots into binding indices: 16 constant buffers (14 API slots, the ICB, class instances), 16 samplers and 128 SRVs per stage, 64 UAVs shared by graphics stages and 64 for compute, UAV counters at UAV index + 64; the total, 1,024, equals `MaxNumResourceSlots` (`dxvk_limits.h`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "3.5",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 3.5",
-     "belongs_to": "link 14; the binding counts legacy descriptor sets must hold on both Adreno drivers (D14.7)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZBD21",
-     "kind": "D",
-     "line": 53,
-     "text": "`DXVK_SHADER_DUMP_PATH=<dir>` writes each shader's bytecode (`.dxbc`, `.sm3_dxbc`) and SPIR-V (`.spv`) and turns the IR cache off; dxbc-spirv's tools (`dxbc_disasm`, `dxbc_compiler --spv`, `--ir-asm`) read them. DXVK has no shader replacement on master; `DXVK_SHADER_READ_PATH` was removed by bf06654a (30 Jul 2018).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 141
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 5",
-     "belongs_to": "link 14; a dump run also disables the cache, so it is never a speed run; dumped game shaders are game material and stay off the repository",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZBD22",
      "kind": "D",
-     "line": 54,
+     "line": 41,
      "text": "DXVK master (736e80b) `d3d9_options.cpp`: `d3d9.floatEmulation` Auto picks Strict only on drivers with native \"mulz\" (RADV, NVK, AMDVLK 2.0.316+, NVIDIA 565.57.1+), otherwise the fast emulation; `d3d9.useFP16` defaults to False, and on Auto is used only without mulz. Turnip and Qualcomm's driver are not on the list.",
      "label": "[doc]",
      "labels": [
@@ -43177,35 +42817,9 @@
      "contradicts": []
     },
     {
-     "id": "ZBD23",
-     "kind": "D",
-     "line": 55,
-     "text": "DXVK correctness changes: since 2.7 every Direct3D 11 shader zero-initialises locals and groupshared memory (`d3d11.zeroWorkgroupMemory` gone); 2.4.1 changed `mad` code generation to stop flicker between shaders drawing the same geometry and changed dot products to match native drivers; I/O and constant-buffer indexing are bound-checked (2.3.1); `d3d11.forceComputeLdsBarriers`/`forceComputeUavBarriers` add barriers for a few games; ROVs use `VK_EXT_fragment_shader_interlock`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 147
-      }
-     ],
-     "source_text": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 6",
-     "belongs_to": "link 14; GameNative's 2.4.1-gplasync has the `mad` and dot fixes but not 2.7's zero-initialisation",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZBD24",
      "kind": "D",
-     "line": 56,
+     "line": 42,
      "text": "DXVK 3.x builds its helper shaders (copies, blits, clears, resolves, format conversions) at run time with dxbc-spirv's IR builder (`dxvk_shader_builtin.cpp`); GLSL remains for compute mip generation (RADV), the presentation blitter and cursor, the HUD, and Direct3D 9's fixed-function ubershaders and video converters.",
      "label": "[doc]",
      "labels": [
@@ -43229,45 +42843,9 @@
      "contradicts": []
     },
     {
-     "id": "ZBL1",
-     "kind": "L",
-     "line": 62,
-     "text": "The same DXVK version emits different shader code on the phone's two drivers: on Qualcomm's driver every immediate constant buffer over 64 bytes becomes a uniform-buffer read from slot 14, on Turnip it stays a constant array for Mesa to place. A shader fault or speed gap that appears on only one driver may come from this DXVK choice, not from the driver alone; DXVK has no option to change it.",
-     "from_chain": [
-      "D14.4"
-     ],
-     "from_staged": [
-      "ZBD14",
-      "ZBD18"
-     ],
-     "belongs_to": "link 14; adds to L14.3 and C14.3 (a reason a driver A/B is not a pure driver comparison)",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "ZBL2",
-     "kind": "L",
-     "line": 63,
-     "text": "GameNative's 2.4.1-gplasync differs from 3.x in shader behaviour the chain did not list: no zero-initialised shader memory (2.7), no implicit resolves (2.6), no dxbc-spirv scratch cleanup; a picture fault that appears on 2.4.1-gplasync and goes away on 3.1.1 may be any of these, not the async model.",
-     "from_chain": [
-      "D14.22",
-      "L14.15"
-     ],
-     "from_staged": [
-      "ZBD6",
-      "ZBD13",
-      "ZBD23"
-     ],
-     "belongs_to": "link 14; refines L14.15 (what a version step changes besides async)",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "ZBO1",
      "kind": "O",
-     "line": 69,
+     "line": 53,
      "text": "Whether the phone's two drivers list `VK_KHR_unified_image_layouts`, and their `minStorageBufferOffsetAlignment`.",
      "how": "Read both in a Vulkan capability report of each driver (O14.1's report), or in FauxVkDB's A830 lists.",
      "needs": "phone, adb; or reading",
@@ -43647,95 +43225,9 @@
    ],
    "lines": [
     {
-     "id": "ZCD5",
-     "kind": "D",
-     "line": 38,
-     "text": "DXVK chooses one of three binding models per device and logs it as \"Binding model: Descriptor heap\", \"Descriptor buffer\" or \"Legacy\"; samplers have been bindless in every model since 2.7, from one global table, with 16-bit sampler indices passed in push data.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/08-descriptors-and-binding-model.md",
-       "section": "",
-       "heading": "The short version",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), \"The short version\"",
-     "belongs_to": "link 14; already D14.7 and D14.32 for the model and its log line",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.32",
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZCD7",
-     "kind": "D",
-     "line": 39,
-     "text": "DXVK's set layout: fast-linked graphics pipelines use 2 independent sets (set 0 fragment resources, set 1 vertex and pre-raster resources) so libraries compile separately; optimised pipelines use 2 sets (views, then uniform buffers, which change more often); compute uses 1; the heap path a virtual set 15. Samplers are in none of them.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/08-descriptors-and-binding-model.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), section 2",
-     "belongs_to": "link 14; the legacy-set layout both Adreno drivers bind with (D14.7)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZCD10",
-     "kind": "D",
-     "line": 40,
-     "text": "DXVK master (736e80b) `dxvk_device_info.cpp`: descriptor heaps are kept only on RADV, NVK, llvmpipe and Intel's Mesa ANV, and on NVIDIA from 595.84; the comment: \"Keep this disabled on Turnip for now to give the driver as much information about resources used as possible; CPU overhead should not matter there.\" `dxvk.enableDescriptorHeap` overrides.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/08-descriptors-and-binding-model.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 47
-      }
-     ],
-     "source_text": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), section 3.3",
-     "belongs_to": "link 14; confirms D14.7 and C14.2 in today's code",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.2",
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZCD11",
      "kind": "D",
-     "line": 41,
+     "line": 38,
      "text": "DXVK's heap model hands out descriptor ranges as linear allocators, recycled when neither CPU nor GPU references them; the resource heap is bound at index 1 in a dedicated, never-relocated allocation. 3.1 worked around an out-of-memory crash with heaps on NVIDIA (`dxvk.enableNvCudaInterop` for troubleshooting); 3.2 turned heaps off on AMD's Windows driver at a \"considerable\" CPU-bound cost on RDNA3/4. CUDA interop (DLSS) still needs legacy view and sampler handles.",
      "label": "[doc]",
      "labels": [
@@ -43759,97 +43251,9 @@
      "contradicts": []
     },
     {
-     "id": "ZCD12",
-     "kind": "D",
-     "line": 42,
-     "text": "Forcing a binding model outside DXVK's allow-lists (`dxvk.enableDescriptorHeap`, `dxvk.enableDescriptorBuffer`, both default Auto, `dxvk_options.cpp` lines 10–11) is a debugging tool: the lists exist because of measured regressions and hangs; the buffer option is ignored when heaps are active.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/08-descriptors-and-binding-model.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 56
-      }
-     ],
-     "source_text": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), section 3.4",
-     "belongs_to": "link 14; agrees with S14.6 and B14.9",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "B14.9",
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZCD15",
-     "kind": "D",
-     "line": 43,
-     "text": "DXVK needs `VK_EXT_robustness2` with `nullDescriptor` and `robustBufferAccess2` so an unbound slot is a null descriptor; it keeps only two dummies, a zero buffer for unbound transform-feedback slots and a default sampler (`dxvk_unbound.*`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/08-descriptors-and-binding-model.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 83
-      }
-     ],
-     "source_text": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), section 6",
-     "belongs_to": "link 14; already D14.2 and L14.2 (the phone's log shows null descriptors)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.2",
-      "L14.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZCD16",
-     "kind": "D",
-     "line": 44,
-     "text": "DXVK 08 on phones: Turnip and Qualcomm's driver run the legacy model by DXVK's choice; DXVK's comment argues tile-based drivers gain more from knowing exactly what is bound than from saved CPU time; the track adds that under FEX CPU time is dearer than on a PC, and that whether any 2026 Turnip exposes `VK_EXT_descriptor_heap` was not checked.",
-     "label": "[lead]",
-     "labels": [
-      "[doc]",
-      "[inferred]",
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/08-descriptors-and-binding-model.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 91
-      }
-     ],
-     "source_text": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), section 8",
-     "belongs_to": "link 14; the lead is answered by D12.54 (no A830 driver lists heaps; Turnip's !45146 was open on 3 Dec)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D12.54"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZCD20",
      "kind": "D",
-     "line": 45,
+     "line": 39,
      "text": "DXVK 2.6 added NVIDIA Reflex for Direct3D 11 through `VK_NV_low_latency2` (not in most Unreal Engine 4 Direct3D 11 games); 3.2 moved it into the presenter and fixed games locked at 10 fps (NVIDIA 620.70.06+ recommended); `dxvk.enableNvLowLatency2` (default Auto, off on 32-bit); the built-in non-Reflex latency tracker was removed by 3902edbe (17 Nov 2025).",
      "label": "[doc]",
      "labels": [
@@ -43875,7 +43279,7 @@
     {
      "id": "ZCD21",
      "kind": "D",
-     "line": 46,
+     "line": 40,
      "text": "DXVK's HDR (`DXVK_HDR=1` or `dxgi.enableHDR = True`) exposes the HDR10 colour space as the output's current one; it is forced off for an executable whose name contains `-Win64-Shipping` (or with `dxgi.enableUe4Workarounds`) when no d3d12 module is loaded and NVAPI is off, because Unreal Engine 4's linked AMD AGS crashes.",
      "label": "[doc]",
      "labels": [
@@ -43901,7 +43305,7 @@
     {
      "id": "ZCD22",
      "kind": "D",
-     "line": 47,
+     "line": 41,
      "text": "DXVK reads HDR capabilities from the display's EDID with its bundled `libdisplay-info` fork (updated in 3.2) and maps `SetHDRMetaData` to `VK_EXT_hdr_metadata`; on Linux HDR depends on the compositor's support.",
      "label": "[doc]",
      "labels": [
@@ -44292,35 +43696,9 @@
    ],
    "lines": [
     {
-     "id": "ZDD1",
-     "kind": "D",
-     "line": 36,
-     "text": "Under Wine DXVK has no exclusive fullscreen: \"fullscreen\" is a borderless window and mode changes are emulated (hence its automatic limiter and present timing); since 2.4.1 a game leaves fullscreen on focus loss; `DXVK_FORCE_WINDOWED=1` forces Direct3D 9 swap chains windowed; on Windows DXVK disables exclusive fullscreen since 2.5.2 (`dxvk.allowFse = True` since 2.5.3).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/09-presentation-pacing-latency-hdr.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 121
-      }
-     ],
-     "source_text": "[upstream-dxvk/09](../../research/upstream-dxvk/09-presentation-pacing-latency-hdr.md), section 8",
-     "belongs_to": "link 14; on the phone GTA V's \"fullscreen\" is a Wine window in GameNative's X server, not a display mode change",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZDD7",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "DXVK's Direct3D 11 contexts: `ExecuteCommandList` appends a deferred list's chunks to the immediate stream (cheap with `RestoreContextState = FALSE`); `D3D11_FEATURE_THREADING` reports driver command lists and concurrent creates for every vendor (`d3d11.exposeDriverCommandLists`, on); `d3d11.enableContextLock` forces locking for race debugging; `d3d11.reproducibleCommandStream` flushes only on explicit flushes.",
      "label": "[doc]",
      "labels": [
@@ -44348,7 +43726,7 @@
     {
      "id": "ZDD16",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "DXVK master (736e80b) `d3d11_context_imm.cpp`: in tiler mode, a game's explicit `Flush` is ignored while a render pass is still unresolved (`m_hasPendingUnresolvedPass`) or when `ignoreExplicitFlush` is set, so a submission does not split a tiled MSAA pass.",
      "label": "[doc]",
      "labels": [
@@ -44376,7 +43754,7 @@
     {
      "id": "ZDL1",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "From DXVK 2.6 on, a GTA V frame on either Adreno driver keeps a tiled MSAA pass in one submission even when the game calls `Flush` mid-pass; on the default 2.4.1-gplasync such a `Flush` splits the pass. This is one concrete way tiler mode can change GPU work per frame between C14.4's 2.4.1-gplasync and 2.7.1-1 arms, beside the async model.",
      "from_chain": [
       "D14.21",
@@ -45654,35 +45032,6 @@
      ],
      "chain_ids": [
       "D11.51"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YXD10",
-     "kind": "D",
-     "line": 23,
-     "text": "GameNative's default DXVK on an 8 Elite is 2.4.1-gplasync, read in GameNative's source (FPS notes, translation-stack-18).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/07-pipelines-gpl-and-stutter.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 80
-      }
-     ],
-     "source_text": "[upstream-dxvk/07](../../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 7",
-     "belongs_to": "link 14; already D17.3, D14.22; restated, not new (checked against `research/fps/notes/gtav-translation-stack.md`)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.22",
-      "D17.3"
      ],
      "contradicts": []
     }
