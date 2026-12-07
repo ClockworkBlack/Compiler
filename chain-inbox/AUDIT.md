@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 2353; pass: 2353; fail: 0.
-- Lines that touch an existing chain line (compare them first): 827.
+- Staged lines: 2316; pass: 2316; fail: 0.
+- Lines that touch an existing chain line (compare them first): 798.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -524,11 +524,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | ULD17 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39` | touches D18.30: compare before folding in |
 | ULD18 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:40` | touches D18.28: compare before folding in |
 | ULD19 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:41` | touches L19.7: compare before folding in |
-| UMD2 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:25` | touches D11.36, D11.9: compare before folding in |
-| UMD3 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:26` | touches D11.35: compare before folding in |
-| UMD4 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:27` | touches D11.36: compare before folding in |
-| UMD5 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:28` | touches D11.29: compare before folding in |
-| UMD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:29` | touches D11.31, D12.47: compare before folding in |
+| UMD5 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:25` | touches D11.29: compare before folding in |
+| UMD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:26` | touches D11.31, D12.47: compare before folding in |
 | UED1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:34` | touches D19.15: compare before folding in |
 | UED2 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:35` | touches D19.6: compare before folding in |
 | UED3 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:36` | touches C3.1: compare before folding in |
@@ -556,38 +553,14 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | UFD11 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:36` | touches D16.1: compare before folding in |
 | UFD12 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:37` | touches D12.47: compare before folding in |
 | UGD18 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34` | touches D4.1: compare before folding in |
-| UGD35 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:36` | touches D11.20, L19.7: compare before folding in |
-| UGD36 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:37` | touches D18.30: compare before folding in |
-| UGD37 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:38` | touches B11.6: compare before folding in |
+| UGD36 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35` | touches D18.30: compare before folding in |
 | UHD1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:34` | touches D18.28: compare before folding in |
-| UHD4 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:35` | touches D11.52, D12.61: compare before folding in |
-| UHD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:37` | touches L11.20: compare before folding in |
-| UHD7 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:38` | touches D11.37, L11.20: compare before folding in |
-| UHD8 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:39` | names lines that no longer stand: B11.5; touches B11.5, D11.27: compare before folding in |
-| UHD9 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40` | touches D11.40, D11.41: compare before folding in |
-| UHD10 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:41` | touches D11.2: compare before folding in |
-| UHD11 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:42` | touches D11.35: compare before folding in |
-| UHD12 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:43` | touches D12.61: compare before folding in |
-| UHD13 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:44` | touches D11.35: compare before folding in |
-| UHD14 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:45` | touches D11.7: compare before folding in |
-| UHD15 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:46` | touches D11.1: compare before folding in |
-| UHD16 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:47` | touches D11.2: compare before folding in |
-| UHD18 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48` | touches D11.1, D11.35: compare before folding in |
-| UHD19 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49` | touches C12.5, D12.9: compare before folding in |
-| UHD20 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50` | touches D11.38, D12.9: compare before folding in |
-| UHD21 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:51` | touches D11.24: compare before folding in |
-| UHD25 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:55` | touches D11.10, D11.46: compare before folding in |
-| UHD26 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:56` | touches D11.35: compare before folding in |
-| UHD27 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:57` | touches D11.36: compare before folding in |
-| UHD28 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:58` | touches D11.36: compare before folding in |
-| UHD29 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:59` | touches D11.36: compare before folding in |
-| UHD30 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:60` | names lines that no longer stand: B12.6; touches B12.6, D12.15: compare before folding in |
-| UHD31 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:61` | touches D11.36, L11.23: compare before folding in |
-| UHD32 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:62` | touches D12.3: compare before folding in |
-| UHD33 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:63` | touches D11.50, O10.9: compare before folding in |
-| UHD35 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:65` | touches D11.37: compare before folding in |
-| UHD36 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:66` | touches D11.39: compare before folding in |
-| UHD37 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:67` | touches D11.7: compare before folding in |
+| UHD12 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:35` | touches D12.61: compare before folding in |
+| UHD19 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:36` | touches C12.5, D12.9: compare before folding in |
+| UHD20 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:37` | touches D11.38, D12.9: compare before folding in |
+| UHD30 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40` | names lines that no longer stand: B12.6; touches B12.6, D12.15: compare before folding in |
+| UHD31 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:41` | touches D11.36, L11.23: compare before folding in |
+| UHD37 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:42` | touches D11.7: compare before folding in |
 | UJD1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:34` | touches D11.39: compare before folding in |
 | UJD2 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:35` | touches D11.37, L11.20: compare before folding in |
 | UJD3 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:36` | touches D11.6, D11.8: compare before folding in |
@@ -647,9 +620,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | UPD2 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:25` | touches D19.2, S19.1: compare before folding in |
 | UPD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:26` | touches O19.6: compare before folding in |
 | UPD7 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:27` | touches D18.29, D19.56: compare before folding in |
-| UQD3 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:24` | touches D11.44, D18.37, L11.24: compare before folding in |
-| UQD4 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:25` | touches S11.4: compare before folding in |
-| UQD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:27` | touches D1.14: compare before folding in |
+| UQD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:24` | touches D1.14: compare before folding in |
 | TSD3 | `chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:36` | touches D3.11: compare before folding in |
 | TSD4 | `chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:37` | touches D7.11: compare before folding in |
 | TSD6 | `chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:39` | touches D7.23: compare before folding in |
@@ -967,7 +938,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/13-wine-proton | 0 | 0 | 10 | 3 |
 | research/14-expert-measurement-gaps | 0 | 0 | 0 | 0 |
 | research/14-gemini-measurement-gaps | 0 | 0 | 21 | 1 |
-| research/adreno-830 | 0 | 0 | 93 | 8 |
+| research/adreno-830 | 0 | 0 | 74 | 8 |
 | research/fps | 0 | 0 | 139 | 15 |
 | research/gamenative | 0 | 0 | 15 | 2 |
 | research/memory-maps | 0 | 0 | 5 | 3 |
@@ -1004,4 +975,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1224 | 253 |
+| all | 0 | 2 | 1205 | 253 |

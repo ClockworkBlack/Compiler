@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 325; not cited yet: 101.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 93 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 426; in the chain: 344; not cited yet: 82.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 74 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -299,7 +299,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | D10.260, D11.182 |
+| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | D10.260, D11.182, D11.183, D19.253 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -309,7 +309,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D18.234 |
+| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D11.184, D18.234 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -350,50 +350,50 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as UHD4, UHD5 |
-| Claims table | **not cited yet**; staged as UHD10, UHD11, UHD12, UHD21 … |
+| Summary | D11.196, D11.197 |
+| Claims table | D11.198, D11.199, D11.200, D11.201, D11.202, D11.203, D11.209 |
 | Spec and measurement tables | (inside it) |
-| · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet**; staged as UHD13 |
+| · Table 1. The 830 against its neighbours (from the drivers unless marked) | D11.204 |
 | · Table 2. GPU clock tables in Samsung's SM8750 tree ([sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi), 20 Sep 2026) | D11.3 |
 | · Table 3. The for-Galaxy table: each GPU step, its DRAM request and its peak rates | D11.6, D11.7 |
 | · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | D11.55, D11.56, D11.57 |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
-| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet**; staged as UHD14 |
+| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | D11.205, D11.206 |
 | 1. Identity and naming | (inside it) |
 | · Takeaway | **not cited yet**; staged as research-adreno-830-link11-04 |
-| · Cited Findings | D10.262 |
+| · Cited Findings | D10.262, D11.207, D11.208 |
 | · Inferences | **not cited yet**; staged as XAD5 |
 | · Gaps | **not cited yet**; staged as XOD15 |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58 |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58, D11.192, D11.210 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 3. Command processor, AQE, GMU and power features | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
-| · Takeaway | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
-| · Cited Findings | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
-| · Inferences | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
-| · Gaps | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
-| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | D11.59 |
+| 3. Command processor, AQE, GMU and power features | D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.193, D11.194 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
-| · Takeaway | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
-| · Cited Findings | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
-| · Inferences | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
-| · Gaps | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | D11.59, D11.191, D11.211 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| 5. Memory system: UBWC, system cache, DRAM, addresses | D11.195 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
 | · Takeaway | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
 | · Cited Findings | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
 | · Inferences | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
 | · Gaps | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
-| 7. Peak rates at 1.2 GHz | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
-| · Takeaway | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
-| · Cited Findings | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
-| · Inferences | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
-| · Gaps | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| 7. Peak rates at 1.2 GHz | D11.197 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
 | · Takeaway | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
 | · Cited Findings | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
@@ -551,7 +551,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D18.234, D19.24 |
+| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D19.24 |
 | Cross-note questions | (the file as a whole) |
 | · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | (the file as a whole) |
 | · 2. What would an update to One UI 9 really add for apps? | (the file as a whole) |
@@ -569,7 +569,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.36, D11.52, D12.275 |
+| Verdicts | D11.36, D11.52, D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.191, D11.192, D11.195, D11.196, D11.198, D11.209, D12.275 |
 | Cross-note questions | D15.17, M15.11 |
 | · 1. V30's wave size: does Turnip Gen8 V30 allow 128 on A8xx, and is wave128 a correctness risk? | (by its parent section) |
 | Re-read 5 Dec 2026 | (the file as a whole) |

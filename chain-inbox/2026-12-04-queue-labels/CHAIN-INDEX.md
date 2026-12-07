@@ -449,7 +449,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 5 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 2 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-adreno-830-link11-01.md
 
@@ -470,14 +470,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 6 data, 0 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 3 data, 0 logic, 5 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
-- **Labels used:** [8E] [doc] [vendor] [report] [inferred]
+- **Labels used:** [doc] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 34 data, 7 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 9 data, 4 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -538,9 +538,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link3.md
 
 - **Title:** research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
-- **Labels used:** [doc] [vendor] [report]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5-01.md
 
