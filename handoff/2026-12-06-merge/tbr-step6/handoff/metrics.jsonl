@@ -7,3 +7,4 @@
 {"est_expected_tokens": null, "est_expected_weighted": null, "est_high": 1.5, "est_uncorrected_tokens": null, "est_uncorrected_weighted": null, "event": "gate", "spent_given": 6.0, "step": "3", "ts": "2026-12-07T15:21:07+00:00", "turns": null, "unit": "tokens"}
 {"event": "log", "requests": 2447, "session": "32acd76e-5f5b-5992-9c04-ca808826ede0", "spent_tokens": 401337191, "spent_usd": 135.2351, "spent_weighted": 33808786, "status": "done", "step": "2", "ts": "2026-12-07T15:22:06+00:00"}
 {"event": "log", "requests": 3532, "session": "32acd76e-5f5b-5992-9c04-ca808826ede0", "spent_tokens": 585466411, "spent_usd": 196.4603, "spent_weighted": 49115069, "status": "done", "step": "3", "ts": "2026-12-07T15:45:41+00:00"}
+{"event": "log", "requests": 796, "session": "e3593ced-8ec1-5baa-834d-7faf9a044c4d", "spent_tokens": 136386043, "spent_usd": 45.1871, "spent_weighted": 11296765, "status": "done", "step": "4", "ts": "2026-12-07T15:58:47+00:00"}
