@@ -25,3 +25,4 @@ XOD11	held	17	QFD11, D17.10, D12.138	none	yes
 YRD5	fold	18	D18.99, D18.87, D18.136, D10.135, D18.72	'1,896 MiB reserved' is the 224 maps' size, not the whole ---p row	yes
 YFD4	held	6	D6.33, D6.1	the staged [F7] overstates: the 36-42 ms is an estimate (D6.33)	yes
 YFD12	held	5	D5.242, D7.23	none	yes
+ZFD11	fold	14	D14.1	the staged 'Vulkan-1.4-class' clause: the report now reads Vulkan 1.3 plus required features; the corrected form folded	yes
