@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 198; not cited yet: 69.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 60 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 199; not cited yet: 68.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 59 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -29,10 +29,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Verdict per game | **not cited yet**; staged as research-link19 |
 | · Comparison of approaches | **not cited yet**; staged as research-link16-01 |
 | Details | (inside it) |
-| · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39 |
+| · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39, D8.67 |
 | · 2. Can a closed-source x86-64 Windows game be "recompiled" into an ARM64 APK? | D1.33, D1.34, D1.35, D1.36 |
 | · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59 |
-| · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | **not cited yet**; staged as TRD19 |
+| · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | D7.190 |
 | · 5. "Massively downgrading": what you can and can't cut | D1.32 |
 | · 6. Galaxy Z Fold 7 specifics (verified) | **not cited yet**; staged as HD18, KBD1, KBD2, KBD3 … |
 | · 7. Alternatives that are usually better | D1.20, M1.4 |

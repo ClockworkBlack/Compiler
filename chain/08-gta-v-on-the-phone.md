@@ -12,13 +12,13 @@ Every line was checked on 3 December 2026 against those files, the patches' code
 
 | Page | Holds |
 |---|---|
-| [2](08-gta-v-on-the-phone.2.md) | D8.49–D8.65 · L8.20–L8.23 · O8.4–O8.9 |
+| [2](08-gta-v-on-the-phone.2.md) | D8.49–D8.72 · L8.20–L8.24 · O8.4–O8.9 |
 
 ## Data
 
 | ID | Fact | Label | Source |
 |---|---|---|---|
-| D8.1 | GameNative starts the game with its own stand-in for Rockstar's launcher. Rockstar answers its ownership check with 200 and still refuses the title's access token (`NotAllowed/TitleAccessToken`), the same on every start, on 30 Nov and 1 Dec | [F7] (the owner's phone) | gamenative README, "What is established"; upstream report, issue B |
+| D8.1 | GameNative starts the game with its own stand-in for Rockstar's launcher. Rockstar answers its ownership check with 200 and still refuses the title's access token (`NotAllowed/TitleAccessToken`), the same on every start, on 30 Nov and 1 Dec Refined by D8.66. | [F7] (the owner's phone) | gamenative README, "What is established"; upstream report, issue B |
 | D8.2 | A container variable, `STEAMHOST_LAUNCH_PARAMS`, replaces the stand-in's launch parameters, because GameNative applies the container's variables after its own. With `-nobattleye`, `PlayGTAV.exe` installed Rockstar's real launcher (1.0.110.3150); with `-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye` it started it, spelled `c:\program files\...` | [F7] (the owner's phone); [doc] (`XServerScreen.kt` at v1.4.1 and `c1dc119`) | gamenative README, "How: one container variable", "Device result, 1 December 2026", "That value, same day" |
 | D8.3 | Rockstar's service program crashed at start. The first installer run placed the launcher and its service, then waited on the service; the second ran `RockstarService.exe uninstall`, which exited with 0xC0000005 within a second, and `service_log.txt` was never created. After a container reset and FEX's Denuvo preset, made together (12:20), `install` and `start` exited 0 and the service ran; which of the two cured it was not separated | [F7] (the owner's phone) | gamenative README, "What stops it", "Second device run (12:20)"; upstream report, "the order of the device runs" |
 | D8.4 | With DXVK's files the launcher's window aborted on `d3d10_1.dll.D3D10CreateDevice1`, called from Wine's own `d2d1.dll`. With `WINEDLLOVERRIDES=dxgi,d3d9,d3d10,d3d10_1,d3d10core,d3d11=b` for the whole container it opened, and that setting also takes DXVK and vkd3d-proton from the game. GameNative gives `SocialClubHelper.exe` those libraries through an `AppDefaults` entry and has none for `Launcher.exe` | [F7] (the owner's phone); [doc] (`WineUtils.java`) | gamenative README, "Second device run (12:20)", "Third device run (12:31)"; upstream report, issue A, item 3 |

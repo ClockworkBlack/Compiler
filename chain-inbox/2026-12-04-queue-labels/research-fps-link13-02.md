@@ -31,7 +31,6 @@ The most useful new fact, re-read in the controlled test's own `PERFORMANCE.md`:
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| TVL1 | On the owner's route Rockstar's real launcher and Social Club run beside the game (D8.2), so the overlay's GPU helper may take GPU time from GTA V as it did on the Thor, where software rendering was worth 5.5 % in pass 4 (55.4 against 52.5) and 20.5 % overall (48.7 against 40.4) with TSO on. Record in the first Legacy run whether Social Club renders on the GPU, and treat its share as a candidate cause of a low floor [inferred] | TVD1, D8.2, D1.9 | link 8 (C8.4) |
 
 ## Open items
 

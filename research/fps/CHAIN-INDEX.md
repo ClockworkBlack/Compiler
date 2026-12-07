@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 325; not cited yet: 169.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 154 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 330; not cited yet: 164.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 149 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -314,7 +314,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD3 |
-| Claims | **not cited yet**; staged as TSD10, TSD11, TSD12, TSD13 … |
+| Claims | D8.68 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD17, TSD18 |
 | Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
@@ -433,9 +433,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | D8.53, D15.55 |
 | Claims | D13.42, D15.28, D15.31, M15.9 |
-| Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TUD1, TUD2 |
+| Verbatim quotes (25 words or fewer) | D8.71, D8.72 |
 | Measurement tables | (inside it) |
-| · A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled) | **not cited yet**; staged as TYD2, TYD3 |
+| · A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled) | D8.69, D8.70 |
 | · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | **not cited yet**; staged as TUD3, TUD4, TUD5 |
 | · C. ARM64EC against x64 wrapper builds (GameNative PR #2343, 4 Nov 2026) | D15.35 |
 | Decision table | **not cited yet**; staged as YBD11 |
@@ -465,7 +465,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
 | Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.491 |
 | Rule for the first five minutes of a capped run (inferred) | D5.451, D5.452 |
-| Levers | D5.461, D5.462 |
+| Levers | D5.461, D5.462, D7.186 |
 | Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D5.403, D5.404 |
 | Open questions | (the file as a whole) |
@@ -508,7 +508,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134, D7.161 |
 | · B. Runs with stated settings | (the file as a whole) |
 | · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | (the file as a whole) |
-| · D. Ratios | D5.463 |
+| · D. Ratios | D5.463, D7.187, D7.188, D7.189 |
 | Levers | (the file as a whole) |
 | Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D1.43, D7.149 |
@@ -649,7 +649,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · F. Refresh rate and frame pacing | **not cited yet**; staged as research-fps-link7-02 |
 | · G. Coolers, charging and test conditions | **not cited yet**; staged as research-fps-link5-05 |
 | · H. Memory on 12 GB and 16 GB | **not cited yet**; staged as TRD23 |
-| · I. Measurement method and pass rules (the kit) | **not cited yet**; staged as TPD6, TPD7, TPD8 |
+| · I. Measurement method and pass rules (the kit) | D7.192, D7.193, D7.194 |
 | · J. On-device evidence so far | **not cited yet**; staged as research-fps-link8-01 |
 | Inconsistencies between reports | **not cited yet**; staged as research-fps-link5-05 |
 | Claims never sourced | **not cited yet**; staged as research-fps-link5-05 |
@@ -686,7 +686,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Inconsistencies between reports | D1.46 |
 | Claims never sourced | **not cited yet**; staged as TPD9 |
 | Open questions and planned experiments | **not cited yet**; staged as research-fps-link16-01 |
-| What a new study should check first | **not cited yet**; staged as TRD21 |
+| What a new study should check first | D7.190 |
 
 ### notes/prior-ocarina.md
 
@@ -712,7 +712,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 12. Measurement plans and experiment designs in the reports | **not cited yet**; staged as research-fps-link18-02 |
 | · 13. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet**; staged as HD34, TXD14, TXD15, TXD16 … |
 | Inconsistencies between reports | **not cited yet**; staged as research-fps-link7-02 |
-| Claims never sourced | D3.72 |
+| Claims never sourced | D3.72, D7.191 |
 | Open questions and planned experiments | **not cited yet**; staged as research-fps-link7-04 |
 | What a new study should check first | **not cited yet**; staged as research-fps-link18-02 |
 

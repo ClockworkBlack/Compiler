@@ -178,7 +178,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
 - **Labels used:** [F7] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 9 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 8 data, 1 logic, 4 open items (not in the chain yet)
 
 ### expert-dolphin-link1.md
 
@@ -526,9 +526,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-fex-link13-11.md
 
 - **Title:** expert/fex, link 13: FEX in 2026, release by release, and what a FEX-2611 build lacks
-- **Labels used:** [other] [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 28 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 27 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-fex-link13-12.md
 
@@ -1011,7 +1011,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 10 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 9 data, 3 logic, 4 open items (not in the chain yet)
 
 ### research-memory-maps-link3.md
 

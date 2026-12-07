@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1717,
-  "logic": 209,
+  "data": 1693,
+  "logic": 204,
   "open": 147,
-  "checked_src": 842,
-  "checked_repo": 162,
+  "checked_src": 840,
+  "checked_repo": 155,
   "contradictions": 5
  },
  "slices": [
@@ -278,38 +278,9 @@
    ],
    "lines": [
     {
-     "id": "QBD2",
-     "kind": "D",
-     "line": 19,
-     "text": "In JavaSteam, a `CancellationException` from `SteamApps.getLegacyGameKey` is a job that Steam did not answer within 10 s, or one pending when the connection dropped (`AsyncJobSingle.setFailed` cancels it on timeout, and a disconnect cancels every pending job); a refusal from Steam would read `Fail`. So 0004's first run says nothing about the key",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/gamenative/README.md` (JavaSteam is not in the pinned trees)",
-     "belongs_to": "link 8: refines D8.46 and B8.2's expected *Steam answered Fail*; the dialog has no message for a timeout",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "B8.2",
-      "D8.46"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QBD4",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "GameNative F7 APK `GameNative-F7-c0115b2` was built on 3 Dec (workflow run 47146998748): patches 0001–0004 and 0006 on GameNative `c1dc119`, not 0005; package `app.gamenative.f7`, target SDK 36, 168 MB, on `refs/builds/gamenative-f7`; not signed and not run on the phone",
      "label": "[doc]",
      "labels": [
@@ -335,7 +306,7 @@
     {
      "id": "QBD5",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "The per-process memory-map limit on the Fold 7 is 65,530 by inference, not read: Banana Native's log shows `/proc/sys/vm/max_map_count could not be read (open, errno 13): 65530, the kernel's default, assumed`",
      "label": "[inferred]",
      "labels": [
@@ -362,7 +333,7 @@
     {
      "id": "QBD7",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %)",
      "label": "[F7]",
      "labels": [
@@ -388,7 +359,7 @@
     {
      "id": "QBD9",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "Kit: `f7 maps log` reads a Banana Native log's map counts without the lines that are not maps; `f7 maps limit --probe f7-maplimit` (`kit/tools/maplimit/maplimit.c`) measures the real limit without root; the probe has not run on the phone",
      "label": "[doc]",
      "labels": [
@@ -414,7 +385,7 @@
     {
      "id": "QBD10",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "Samsung's firmware server lists build `F966U1UESECZK2` (Android 17) for the SM-F966U1 (USC and XAA), read 3 Dec",
      "label": "[vendor]",
      "labels": [
@@ -443,7 +414,7 @@
     {
      "id": "QBD11",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) re-reads every cited project, pull request, page and feed and commits what changed; its daily run stays off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
      "label": "[doc]",
      "labels": [
@@ -469,7 +440,7 @@
     {
      "id": "QBD12",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "Report 13 (4 Dec) says whether adb can read the GPU clock or its cap \"has never been tested\" and that the kit's \"not readable\" line comes from a test fixture (`kit/tests/test_tools.py` line 138 holds that fixture). The 3 Dec doctor run on the phone did read `gpuclk` Permission denied and `max_pwrlevel` / `thermal_pwrlevel` readable (QAD4, from the owner's bundle, not stored)",
      "label": "[doc]",
      "labels": [
@@ -497,7 +468,7 @@
     {
      "id": "QBD13",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Report 13: Perfetto's `power/gpu_frequency` event is opened to adb on Android 16 retail builds and Qualcomm's driver (Galaxy S25+ kernel source, not the Fold 7's) emits it at every clock change; whether it exists on the Fold 7's kernel, and whether the phone reports measured energy, are unread",
      "label": "[doc]",
      "labels": [
@@ -524,42 +495,9 @@
      "contradicts": []
     },
     {
-     "id": "QBL1",
-     "kind": "L",
-     "line": 33,
-     "text": "Show CD key cannot yet tell whether Steam holds a Legacy key: the request timed out rather than failed. Until a logged rerun gets `Fail` or a key, D8.10 (`steam-cdkey`'s `Fail`) is the only answer from Steam",
-     "from_chain": [
-      "D8.10"
-     ],
-     "from_staged": [
-      "QBD1",
-      "QBD2"
-     ],
-     "belongs_to": "link 8: B8.2's proof is still open",
-     "links": [
-      8
-     ]
-    },
-    {
-     "id": "QBL2",
-     "kind": "L",
-     "line": 34,
-     "text": "Route C moves the GTA V Legacy blocker from the client version to Valve's web helper on this Wine: the update is not the fault",
-     "from_chain": [
-      "C8.6"
-     ],
-     "from_staged": [
-      "QBD3"
-     ],
-     "belongs_to": "link 8",
-     "links": [
-      8
-     ]
-    },
-    {
      "id": "QBL3",
      "kind": "L",
-     "line": 35,
+     "line": 32,
      "text": "The GPU clock over adb is refused but the KGSL power levels are not; with Perfetto's event untested, a GameNative or Dolphin run still has no logged GPU clock",
      "from_chain": [
       "C11.5"
@@ -577,7 +515,7 @@
     {
      "id": "QBO1",
      "kind": "O",
-     "line": 41,
+     "line": 38,
      "text": "Why Steam did not answer Show CD key",
      "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
      "needs": "phone, adb",
@@ -586,7 +524,7 @@
     {
      "id": "QBO2",
      "kind": "O",
-     "line": 42,
+     "line": 39,
      "text": "Whether Valve's updated client gets past its web helper",
      "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
      "needs": "phone",
@@ -595,7 +533,7 @@
     {
      "id": "QBO3",
      "kind": "O",
-     "line": 43,
+     "line": 40,
      "text": "The Fold 7's real memory-map limit",
      "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
      "needs": "phone, adb",
@@ -604,7 +542,7 @@
     {
      "id": "QBO4",
      "kind": "O",
-     "line": 44,
+     "line": 41,
      "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
      "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
      "needs": "phone, adb",
@@ -30533,36 +30471,9 @@
      "contradicts": []
     },
     {
-     "id": "WED27",
-     "kind": "D",
-     "line": 59,
-     "text": "FEX issue #6118 (10 Nov 2026), \"[gta v]: [scripthockvdotnet]\": ScriptHookVDotNet crashes on CLR start under Proton 11 ARM64EC, reported on a Snapdragon 7+ Gen 2 with a FEX-2610 build.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 445
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 7",
-     "belongs_to": "link 13 (link 8); a GTA V mod path, not the plain game; .NET JITs under ARM64EC also fail in #6014",
-     "links": [
-      8,
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WED28",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "Open FEX issues on SMC under Wine at the pin: #6197 (execute access violation at a called block's entry with several threads in executable pages, `libwow64fex`, 2 Dec), #6185 (DIRT 5 crash: `NtReadFile` into a page write-protected for SMC tracking), #6107 (Dark Souls II stutter from invalidation on `VirtualProtect` of unchanged code, ARM64EC), #6023 (the SMC write trap visible through `NtQueryVirtualMemory`), #6022 (stepping through a rewritten RWX buffer costs a fault and recompile per step).",
      "label": "[doc]",
      "labels": [
@@ -30590,7 +30501,7 @@
     {
      "id": "WED29",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "Other open FEX issues on ARM64EC: #6015 (AION 2: misaligned x86 calls pass stack arguments one slot early), #6041 (Planet Zoo 2: recursive access violation in ntdll exception dispatch), #6098 (PGA TOUR 2K25: access violation or hang at course load, FEX-2607), #5946 (Wine leaks non-canonical pointers to x86-64 processes), #6164 (x64 hardware execute breakpoints disabled).",
      "label": "[doc]",
      "labels": [
@@ -30616,7 +30527,7 @@
     {
      "id": "WED30",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "FEX's Windows modules (`Source/Windows`) had 116 commits dated 2026, mostly by Ryan Houdek (51) and Jacek Caban (19, WOW64 and ARM64EC against Wine's interfaces); the disk cache is mostly Pierre-Loup A. Griffais's (27 of 35 commits to `DiskCache.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -30642,7 +30553,7 @@
     {
      "id": "WEL1",
      "kind": "L",
-     "line": 68,
+     "line": 67,
      "text": "Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred].",
      "from_chain": [
       "C13.5",
@@ -30662,7 +30573,7 @@
     {
      "id": "WEL2",
      "kind": "L",
-     "line": 69,
+     "line": 68,
      "text": "On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred].",
      "from_chain": [
       "D13.17"
@@ -30679,7 +30590,7 @@
     {
      "id": "WEL3",
      "kind": "L",
-     "line": 70,
+     "line": 69,
      "text": "The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred].",
      "from_chain": [
       "D8.15"
@@ -30698,7 +30609,7 @@
     {
      "id": "WEO1",
      "kind": "O",
-     "line": 76,
+     "line": 75,
      "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
      "how": "Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1",
      "needs": "desk; phone for the file",
@@ -30707,7 +30618,7 @@
     {
      "id": "WEO2",
      "kind": "O",
-     "line": 77,
+     "line": 76,
      "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
      "how": "Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log",
      "needs": "desk; phone for the probe",
@@ -50818,37 +50729,9 @@
      "contradicts": []
     },
     {
-     "id": "YRD12",
-     "kind": "D",
-     "line": 32,
-     "text": "Counting the maps costs Banana Native 16 ms at 6,000 maps and 63 to 99 ms at 27,000 to 32,000 (the `read in … ms` part of each line); its `vk-maps` thread was among the busiest threads of two long frames, 54 of 318 ms at frame 377 and 136 of 383 ms at frame 1662. It does not cause the long frames but competes with them when the phone is hot [inferred].",
-     "label": "[inferred]",
-     "labels": [
-      "[F7]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/memory-maps/04-what-to-watch-and-measure.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 1",
-     "belongs_to": "link 18 and link 7",
-     "links": [
-      7,
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YRL1",
      "kind": "L",
-     "line": 38,
+     "line": 37,
      "text": "Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
      "from_chain": [
       "D7.23"
@@ -50867,7 +50750,7 @@
     {
      "id": "YRL2",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "On the Fold 7 with the arena, the driver's blocks and kgsl maps follow image views as well as pipelines (0.63 to 0.68 blocks a pipeline in prewarm, 1.13 to 1.19 after an area load), which fits the Odin 3's block jumps at area changes (YOD1). A single \"0.63 to 1.19 blocks a pipeline\" (FPS 06, 3.4) mixes the two phases.",
      "from_chain": [],
      "from_staged": [
@@ -50884,7 +50767,7 @@
     {
      "id": "YRL3",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
      "from_chain": [],
      "from_staged": [
@@ -50900,7 +50783,7 @@
     {
      "id": "YRO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
      "how": "One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran",
      "needs": "The phone, a cool start",
@@ -50909,7 +50792,7 @@
     {
      "id": "YRO2",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
      "how": "At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
      "needs": "The phone; a log with `DM_VK_MAPS_HIST` tables",
@@ -50918,7 +50801,7 @@
     {
      "id": "YRO3",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "What prewarm costs in maps on the Fold 7",
      "how": "One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
      "needs": "The phone",
@@ -50927,7 +50810,7 @@
     {
      "id": "YRO4",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
      "how": "Upstream only: the replay never destroys pipelines",
      "needs": "Banana Native upstream",
@@ -60305,38 +60188,9 @@
    ],
    "lines": [
     {
-     "id": "NUD2",
-     "kind": "D",
-     "line": 17,
-     "text": "Rockstar's answer to the stand-in's title validation for app 271590, the same on every launch on the owner's phone: HTTP 200 with `\"authCode\":null`, `\"canLinkAccount\":false` and `\"validatingExternalAndLoggedInUser\":true`, after the log line that the account is linked to Steam and matches the current Steam account. Only the issue draft quotes the body; the logcat is not stored in the repository",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "kit/gamenative/upstream-report-gta5-activation.md",
-       "section": "",
-       "heading": "Issue B",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue B\"",
-     "belongs_to": "link 8; adds to D1.21, D8.1",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D1.21",
-      "D8.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "NUD3",
      "kind": "D",
-     "line": 18,
+     "line": 17,
      "text": "In GameNative v1.4.1 (`RockstarOAuthActivity.kt`, read at the tag on raw.githubusercontent.com, utkarshdalal/GameNative) a sign-in opened with the activate-title flag (`RockstarConstants.ACTIVATE_TITLE_EXTRA`) resumes the saved session and calls Rockstar's `validateExternalAndLoggedInUser`, \"where Rockstar mirrors the title's ownership onto the account\"; the activity only logs the answer (`title validation -> status`, first 600 characters) and acts on nothing in it",
      "label": "[doc]",
      "labels": [
@@ -60364,7 +60218,7 @@
     {
      "id": "NUD4",
      "kind": "D",
-     "line": 19,
+     "line": 18,
      "text": "The draft says the sign-in window reopens on every launch because GameNative's stand-in leaves a `needs-title-activation` marker each time. No source in the file: the marker was not found in `RockstarOAuthActivity.kt`, `RockstarRuntime.kt` or `RockstarHelperDeployment.kt` at v1.4.1; needs the stand-in's own code (the helper archive) read",
      "label": "[lead]",
      "labels": [
@@ -60390,7 +60244,7 @@
     {
      "id": "NUL1",
      "kind": "L",
-     "line": 25,
+     "line": 24,
      "text": "GameNative 1.4.1 tells the user nothing when Rockstar refuses the title: the validation answer is only logged, and the game's own *Activation Required* screen is the only sign. Issue B's first request (say what the message means) is about that gap, not a fault in sign-in",
      "from_chain": [
       "D8.1"
@@ -83677,35 +83531,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD15",
-     "kind": "D",
-     "line": 50,
-     "text": "GTA V Enhanced's recommended RAM is 16 GB dual-channel (Rockstar's requirements page, last updated 10 Dec 2025): seen only in a search summary; the page was not opened.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 8; adds to YFD13 (staged: Steam's 8 GB minimum); needs the page itself",
-     "links": [
-      8
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TSD16",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "A FAST '26 paper reports F2FS fragmentation on 10,000 phones \"even at low utilization\": seen only in a search summary (the PDF timed out); no measurement of storage-caused hitching on a near-full UFS 4.0 phone was found.",
      "label": "[lead]",
      "labels": [
@@ -83731,7 +83559,7 @@
     {
      "id": "TSD17",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "Android 17's limiter can be inspected and lifted from adb: `am memory-limiter status`, `am memory-limiter ignore` with an app's uid (or none or all), and `am memory-limiter manual` with a pid and a limit; \"These commands have no effect on a device which does not impose memory limits\".",
      "label": "[doc]",
      "labels": [
@@ -83759,7 +83587,7 @@
     {
      "id": "TSD18",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "A press article (Gizchina, 22 Aug 2026): \"Samsung has not confirmed when it will use Google's new memory limits across all Galaxy devices\"; nothing found showed One UI 9 enforcing them.",
      "label": "[report]",
      "labels": [
@@ -83787,7 +83615,7 @@
     {
      "id": "TSD19",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "GSMArena's Fold 7 review: \"The displays can go down to 24Hz to preserve power when the system deems necessary\" and \"The standard caps the refresh rate to 60Hz\" (Motion smoothness Standard); no Fold 7 mode list for One UI 9 was found.",
      "label": "[report]",
      "labels": [
@@ -83817,7 +83645,7 @@
     {
      "id": "TSD20",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile 7 Sep 2026); the Fold 7 is not named.",
      "label": "[report]",
      "labels": [
@@ -83845,7 +83673,7 @@
     {
      "id": "TSD21",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "Android's adaptive refresh rate (Android 15 and later) moves \"using discrete VSync steps\" at divisors of the panel's tearing-effect rate, needs the maker's Composer3 `vrrConfig`, and a display configuration is either multi-refresh or adaptive, not both; `Display.hasArrSupport()` is API 36. Whether the Fold 7 reports it was not found.",
      "label": "[doc]",
      "labels": [
@@ -83873,7 +83701,7 @@
     {
      "id": "TSD23",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "Banana Native v0.3.54 (`docs/env_switches.tsv`): `DM_VK_FRAME_RATE_HOLD` (Android, live, default 5000 ms) gives the window the highest frame rate the game used in that time, up at once and down only after the lower rate has held that long, because 60/30 switches sent an LTPO panel to 30 Hz and back with a hitch each; `0` follows every change, and `DM_VK_FRAME_RATE=0` stops the vote.",
      "label": "[doc]",
      "labels": [
@@ -83902,7 +83730,7 @@
     {
      "id": "TSD29",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "A reviewer fitting a controller found \"the Fold 7 is so thin that there was a gap between the phone and the back of the controller\" (Android Central).",
      "label": "[report]",
      "labels": [
@@ -83930,7 +83758,7 @@
     {
      "id": "TSD45",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "SammyGuru's account of the Fold 7's third One UI 8.5 beta (firmware ZZD3, 13 Apr 2026) lists \"improved thermal management during gaming to reduce overheating\"; Samsung's notes were not read and no measurement of the effect was found.",
      "label": "[report]",
      "labels": [
@@ -83958,7 +83786,7 @@
     {
      "id": "TSD46",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "On a Galaxy Tab S8 Ultra (One UI 8) `dumpsys performance_hint` reports `Hint Session Support: false`, so ADPF hint sessions do nothing on that Samsung firmware; it was not read on any 8 Elite phone.",
      "label": "[other]",
      "labels": [
@@ -83986,7 +83814,7 @@
     {
      "id": "TSD47",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -84014,7 +83842,7 @@
     {
      "id": "TSD53",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
      "label": "[report]",
      "labels": [
@@ -84043,7 +83871,7 @@
     {
      "id": "TSD54",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
      "label": "[report]",
      "labels": [
@@ -84071,7 +83899,7 @@
     {
      "id": "TSD58",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
      "label": "[other]",
      "labels": [
@@ -84100,7 +83928,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 70,
+     "line": 69,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -84118,7 +83946,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 76,
+     "line": 75,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -84127,7 +83955,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 77,
+     "line": 76,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -84136,7 +83964,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 78,
+     "line": 77,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -84790,37 +84618,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD29",
-     "kind": "D",
-     "line": 41,
-     "text": "Google (Android Developers Blog, 19 Aug 2026): per-app memory limits came in Android 17 \"starting with Pixel devices\", and \"over the coming year, an increasing number of manufacturers\" will apply them to devices from 4 GB to 16 GB and more; nothing read says One UI 9 turns them on.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-samsung-software-levers.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"Verdicts\"",
-     "belongs_to": "link 7; adds to D7.29 and TSD18 (staged)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD33",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
      "label": "[doc]",
      "labels": [
@@ -84849,7 +84649,7 @@
     {
      "id": "TTO1",
      "kind": "O",
-     "line": 53,
+     "line": 52,
      "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
      "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
      "needs": "phone, adb",
@@ -84858,7 +84658,7 @@
     {
      "id": "TTO2",
      "kind": "O",
-     "line": 54,
+     "line": 53,
      "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
      "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
      "needs": "phone, adb",
@@ -85127,67 +84927,9 @@
      "contradicts": []
     },
     {
-     "id": "TYD2",
-     "kind": "D",
-     "line": 27,
-     "text": "GameNative's \"Will it run\" telemetry for GTA V Enhanced (180 days to 1 Dec 2026, read 2 Dec): Samsung Galaxy Z Fold7, 67 sessions, 57 % \"playable\" (over 60 s at 15 fps or better), median 108 fps, rated Works; all Adreno 830 devices 1,401 sessions, 55 %, median 54; Galaxy S25 Ultra 193, 56 %, 59; AYN Odin 3 412, 58 %, 57. The median counts launcher, menu, loading and frame-generated frames.",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)\"",
-     "belongs_to": "link 8; the Enhanced twin of D1.8 (Legacy's figures); beside D8.48 (GameNative's own PR calls Enhanced \"wired but never run\"); overlaps XYD9 (the Fold 7 row: 67 sessions, 57 % playable, median 108)",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D1.8",
-      "D8.48"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TYD3",
-     "kind": "D",
-     "line": 28,
-     "text": "The same telemetry across GPUs: all devices 7,300 sessions, 52 % playable; Adreno 840 56 %, 750 54 %, 740 54 %, 650 45 %; Mali-G57 63 % and Adreno 619 93 %, far below the game's minimum; a Retroid Pocket 6, where the one written report says the game stops at a launcher message, shows 53 % and 44 fps.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)\"",
-     "belongs_to": "link 8; adds to D8.48 (discussion #2253's Retroid Pocket 6 stop)",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D8.48"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TYD4",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Banana Native has no thermal frame-rate cap on Android: `DM_THERMAL_CAP` (on by default) holds the frame step at 30 fps only while iOS reports a serious or critical thermal state; the Mac reports none, and Android has no such path (v0.3.54 `docs/env_switches.tsv` line 460; `docs/reference/frame-rate.md`, \"A thermally serious iPhone holds 30 fps\").",
      "label": "[doc]",
      "labels": [
@@ -85213,7 +84955,7 @@
     {
      "id": "TYD5",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "More draw-distance steps on the maintainers' Adreno 840 phone (system driver, 20 s standing windows; game note v0.3.54 line 81): Hyrule Field Auto 2,345 draws / 27.5 ms, 300 2,186 / 24.5 (the floating castle and far mountains gone), 50 692 / 14.9; Castle Town market Auto 3,018 / 33.4 ms, 25 1,386 / 19.7, and at 125 \"hardly any difference\". Turnip was not run.",
      "label": "[other]",
      "labels": [
@@ -85237,24 +84979,6 @@
       "D3.8"
      ],
      "contradicts": []
-    },
-    {
-     "id": "TYL1",
-     "kind": "L",
-     "line": 36,
-     "text": "GameNative's playable share sits near 55 % on every GPU generation, including GPUs far below GTA V Enhanced's minimum and a device that stops at a launcher message, so it counts \"something drew frames for a minute\", not gameplay; the Fold 7's 67 Enhanced sessions at a 108 fps median do not show that Enhanced starts on a Fold 7, and D8.48 stands.",
-     "from_chain": [
-      "D1.8",
-      "D8.48"
-     ],
-     "from_staged": [
-      "TYD2",
-      "TYD3"
-     ],
-     "belongs_to": "link 8 (C8.4)",
-     "links": [
-      8
-     ]
     }
    ]
   },
@@ -85862,61 +85586,9 @@
    ],
    "lines": [
     {
-     "id": "TUD1",
-     "kind": "D",
-     "line": 36,
-     "text": "Valve's Proton Hotfix of 7 Mar 2025 was deployed \"for The Finals, as well as GTA V Enhanced's offline mode\", as GamingOnLinux quotes Valve's Pierre-Loup Griffais: story mode of Enhanced has run on x86 Linux and the Steam Deck since its launch week.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "Verbatim quotes (25 words or fewer)",
-       "found_at_line": 64
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Verbatim quotes (25 words or fewer)\"",
-     "belongs_to": "link 8; adds the date to YDD2 (staged): the x86 path of the game itself works",
-     "links": [
-      8
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TUD2",
-     "kind": "D",
-     "line": 37,
-     "text": "PCGamingWiki's page on GTA V Enhanced (20 Nov 2026) lists \"Stutters above 140 FPS\" as a known issue on PC.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "Verbatim quotes (25 words or fewer)",
-       "found_at_line": 64
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Verbatim quotes (25 words or fewer)\"",
-     "belongs_to": "link 8; far above any phone's rate, so no bearing on a 30 cap",
-     "links": [
-      8
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TUD3",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "vkd3d-proton issue #3510 (21 Nov 2026): on a Linux desktop (Radeon RX 9070 XT, Ryzen 7 7800X3D, Bazzite, Proton experimental-11.0-20261112, vkd3d-proton 3.2.0, Mesa 26.2.7, `SteamDeck=1`) GTA V Enhanced ran about nine hours of story play, then lost the GPU (VK_ERROR_DEVICE_LOST) 1–5 minutes into one mission, 4–5 times, only with the game's frame generation on; with it off the mission completed. Open, no maintainer answer.",
      "label": "[other]",
      "labels": [
@@ -85944,7 +85616,7 @@
     {
      "id": "TUD4",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "gamegpu's Windows test of GTA V Enhanced (4 Mar 2025; Core i9-13900K, 32 GB, Windows 11, Max Ray Tracing, 1920x1080): 7 GB of video memory and 11 GB of system RAM in all (13 GB with an 8 GB card); \"The game can load up to 16 streams\"; \"Uses up to 12 threads as efficiently as possible\". No figures with ray tracing off.",
      "label": "[other]",
      "labels": [
@@ -85972,7 +85644,7 @@
     {
      "id": "TUD5",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "A user-submitted Windows run of GTA V Enhanced on HowManyFPS (2 Aug 2026; Core i7-8700, RTX 3050 6 GB, Windows 11, 1920x1080 custom preset, DLSS Quality plus FSR 3 frame generation, 5 min 38 s): 132 fps average and 95 fps 1 % low with generated frames counted, CPU 90 % on average, GPU 95 %, 5.1 of 6 GB video memory, 56 % of 32 GB RAM.",
      "label": "[other]",
      "labels": [
@@ -86000,7 +85672,7 @@
     {
      "id": "TUD6",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "— A search snippet links FSR and VSync settings to start-up crashes of GTA V Enhanced on a Steam Deck (ProtonDB); the report page was not opened, so device, settings and count are missing.",
      "label": "[lead]",
      "labels": [
@@ -86028,7 +85700,7 @@
     {
      "id": "TUD7",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "GameNative v1.4.1's settings text says In-Game Power Control is \"enabled on tested devices: AYN Odin 3, Retroid Pocket 6/Nova\", but its `DeviceGate.kt` lists only Retroid Pocket 6 and Retroid Pocket Nova as tested (an Odin 3 model constant is defined and not listed), and its comment says the list \"decides the defaults a fresh profile starts with, never whether a feature is available\" (`strings.xml` line 1258 and `DeviceGate.kt`, raw files at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -86056,7 +85728,7 @@
     {
      "id": "TUD8",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "GameNative v1.4.1 shows a launch tip: \"Use the Turnip Gen8 V25/V30 or MrPurple T26 driver if you are on an 8 Elite device.\" (`strings.xml`, `game_launch_tip_18`, raw file at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -86084,7 +85756,7 @@
     {
      "id": "TUD9",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "GameNative v1.4.1's FPS limiter with LSFG frame generation \"Caps the base rate. On-screen rate is the cap times the LSFG multiplier.\" (`strings.xml` line 463, raw file at tag v1.4.1, read 4 Dec 2026): a 30 cap at 2x shows 60.",
      "label": "[doc]",
      "labels": [
@@ -86114,7 +85786,7 @@
     {
      "id": "TUD10",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "GameNative v1.4.1 describes its LSFG frame generation as \"Only known to work on Adreno 6xx and above\" (`strings.xml`, `lsfg_description`, raw file at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -86142,7 +85814,7 @@
     {
      "id": "TUD11",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "Android Authority (19 Aug 2026, read in an Internet Archive copy of 16 Nov 2026) says GameNative's CPU and GPU clock controls \"work on Samsung Galaxy devices as well as AYN and Retroid handhelds\"; its author saw the feature only on a Retroid Pocket G2 and does not say what a Galaxy phone can set.",
      "label": "[report]",
      "labels": [
@@ -86170,7 +85842,7 @@
     {
      "id": "TUD12",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "GameNative v1.4.1's FEXCore presets set `FEX_X87REDUCEDPRECISION=1` in Intermediate (the default), Performance, Extreme and Denuvo, and `0` in Stability and Compatibility (`FEXCorePresetManager.java` lines 23–78, raw file at tag v1.4.1, read 4 Dec 2026); FEX's own default is false (`Config.json.in` at the pin `efe2bb7`).",
      "label": "[doc]",
      "labels": [
@@ -86199,7 +85871,7 @@
     {
      "id": "TUD13",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "GameNative v1.4.1's Extreme preset is Performance plus `FEX_SMALLTSCSCALE=1` and `FEX_VOLATILEMETADATA=1`, and Denuvo is Extreme plus `FEX_SMCCHECKS=full` and `FEX_HIDEHYPERVISORBIT=1` (`FEXCorePresetManager.java` lines 55–78, tag v1.4.1); in FEX at the pin `efe2bb7` `SmallTSCScale` and `VolatileMetadata` already default to true and `HideHypervisorBit` to false (`FEXCore/Source/Interface/Config/Config.json.in`).",
      "label": "[doc]",
      "labels": [
@@ -86228,7 +85900,7 @@
     {
      "id": "TUD21",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "On the AYN Thor (GameNative 1.3.0, GTA V Legacy benchmark, a FEX build with exception counters) FEX read zero fast traps and zero continues per second and 35 SMC queries per second: GTA V has no exception storm for FEX patches to fix (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -86256,7 +85928,7 @@
     {
      "id": "TUD23",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "In GameNative discussion #2173 (17 Oct 2026, Xiaomi 17T Pro, Steam copy of Legacy) the user's \"Activation Required\" screen was a matter of which Rockstar account was linked: \"the Rockstar account has to be the one linked to the Steam copy\"; the first start after installing the app also needed one more launch.",
      "label": "[report]",
      "labels": [
@@ -86285,7 +85957,7 @@
     {
      "id": "TUD25",
      "kind": "D",
-     "line": 51,
+     "line": 49,
      "text": "Native C++ `.asi` plugins (the Script Hook V kind an autodrive route needs) load in GTA V Legacy under Proton 11.0-1 ARM64EC with FEXCore, while ScriptHookVDotNet crashes (FEX issue #6118, 10 Nov 2026; Winlator Ludashi on a Snapdragon 7+ Gen 2, FEXCore 2610, Turnip 27.0.0-R2, DXVK 3.1.1-1-gplasync-arm64ec).",
      "label": "[other]",
      "labels": [
@@ -86311,7 +85983,7 @@
     {
      "id": "TUD27",
      "kind": "D",
-     "line": 52,
+     "line": 50,
      "text": "faux123's Turnip release notes (November 2026) say that from the release after v1.2.9, on Adreno 8xx, \"large buffers over 1 GiB no longer wrap to almost nothing\" when created through vkd3d-proton, named for Unreal Engine 5.5+ games in GameNative; GTA V is not named.",
      "label": "[doc]",
      "labels": [
@@ -86340,7 +86012,7 @@
     {
      "id": "TUD28",
      "kind": "D",
-     "line": 53,
+     "line": 51,
      "text": "On the AYN Thor (GTA V Legacy benchmark, TSO on, GPU at its top clock, core pin and helpers parked) switching Social Club's overlay renderer to software (libcef patch 4) gave 55.4 fps in pass 4 with 65 frames over 50 ms, against 52.5 fps and 401 with the overlay on the GPU: the overlay's GPU helper had competed with the game for the GPU (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -86368,7 +86040,7 @@
     {
      "id": "TUD29",
      "kind": "D",
-     "line": 54,
+     "line": 52,
      "text": "ntsync-android's `NTSYNC_SPIN_TAIL_US` (default 0, capped at 2000) spins the last microseconds before a wait's deadline instead of parking; on an idle Snapdragon 8 Elite (Android 15, 1 ms frame budget) it cut the overshoot from p50 106 us to 1.1 us and p99 132 us to 1.4 us; the README calls it a quiet-device optimisation that burns its tail in CPU each frame (GameNative/ntsync-android, branch master, `README.md`, raw file read 4 Dec 2026).",
      "label": "[8E]",
      "labels": [
@@ -86396,7 +86068,7 @@
     {
      "id": "TUD30",
      "kind": "D",
-     "line": 55,
+     "line": 53,
      "text": "The note gives the cost of `WINE_SLEEP0_THROTTLE=100,50`: a throttled thread may wake up to about 110 us later, and code that relies on a fast Sleep(0) turns coarser.",
      "label": "[doc]",
      "labels": [
@@ -86424,7 +86096,7 @@
     {
      "id": "TUD31",
      "kind": "D",
-     "line": 56,
+     "line": 54,
      "text": "GameNative's proton-wine release page for proton-11.0-3-20261130, read on 2 Dec 2026, says \"Built from commit: `c1c93ec`\", while report 11 and the README's corrections log give `adeddb9`; the feed dates that release late on 30 Nov, so the earlier value may come from an earlier run of the same tag.",
      "label": "[doc]",
      "labels": [
@@ -86452,7 +86124,7 @@
     {
      "id": "TUL1",
      "kind": "L",
-     "line": 62,
+     "line": 60,
      "text": "GameNative's Extreme preset runs as Performance: its two extra variables set what FEX already does by default, so an Extreme-against-Performance A/B measures nothing, and Denuvo differs from Performance only by full SMC checks and the hidden hypervisor bit.",
      "from_chain": [
       "D17.21"
@@ -86468,7 +86140,7 @@
     {
      "id": "TUL2",
      "kind": "L",
-     "line": 63,
+     "line": 61,
      "text": "Only Stability and Compatibility give full 80-bit x87, and both also turn vector TSO on, FEX's \"HUGE\" cost; so a GTA V picture or physics fault suspected of x87 precision is tested with a custom preset copied from Intermediate with `FEX_X87REDUCEDPRECISION=0`, not by switching presets, which changes TSO too. GTA V is x86-64 code whose floating point is mostly SSE, so the default's 64-bit x87 most likely touches little [inferred].",
      "from_chain": [
       "D13.57",
@@ -86825,23 +86497,6 @@
       "D17.21"
      ],
      "contradicts": []
-    },
-    {
-     "id": "TVL1",
-     "kind": "L",
-     "line": 34,
-     "text": "On the owner's route Rockstar's real launcher and Social Club run beside the game (D8.2), so the overlay's GPU helper may take GPU time from GTA V as it did on the Thor, where software rendering was worth 5.5 % in pass 4 (55.4 against 52.5) and 20.5 % overall (48.7 against 40.4) with TSO on. Record in the first Legacy run whether Social Club renders on the GPU, and treat its share as a candidate cause of a low floor [inferred]",
-     "from_chain": [
-      "D1.9",
-      "D8.2"
-     ],
-     "from_staged": [
-      "TVD1"
-     ],
-     "belongs_to": "link 8 (C8.4)",
-     "links": [
-      8
-     ]
     }
    ]
   },
@@ -90610,96 +90265,9 @@
      "contradicts": []
     },
     {
-     "id": "TPD6",
-     "kind": "D",
-     "line": 34,
-     "text": "The kit's `f7 bench` reads the game layer's present times with `dumpsys SurfaceFlinger --latency` once a second (`poll_s` 1.0), counts an \"overrun\" when the layer's 128-frame history has moved past the last poll, and samples temperatures, clocks, GPU busy and battery power every 5 s (`sample_s` 5.0), where reports 03, 06 and 08 asked for once a second (`kit/f7kit/bench.py`, read 4 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "I. Measurement method and pass rules (the kit)",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"I. Measurement method and pass rules (the kit)\"",
-     "belongs_to": "link 7; adds to D7.14 and O9.6 (gap 8); with XVD11 (the 127-frame ring)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.14",
-      "O9.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD7",
-     "kind": "D",
-     "line": 35,
-     "text": "The kit's frame statistics: median fps is 1000 / the median interval; its \"1% low\" is 1000 / the 99th-percentile interval and \"0.1% low\" 1000 / the 99.9th, not the mean of the slowest frames; intervals over 1 s are counted as gaps and left out of these figures (`kit/f7kit/stats.py`, `frame_stats`, `GAP_MS` 1000, read 4 Dec 2026). GameNative's HUD or GTA V's benchmark may define a 1% low otherwise",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "I. Measurement method and pass rules (the kit)",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"I. Measurement method and pass rules (the kit)\"",
-     "belongs_to": "link 7; adds to D7.9 and D7.14 (the old verdict's 1% low is a percentile)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.14",
-      "D7.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD8",
-     "kind": "D",
-     "line": 36,
-     "text": "The kit's thermal fail: `bench.py` sets `gpu_fail` when the mean GPU clock over minutes 19–21 is under half the mean of the first 60 s, and `stats.verdict()` only adds the sentence \"thermal fail: GPU clock at minute 20 under half of minute 1\"; it never turns a pass into a fail, needs a run of 19 minutes or more and a readable GPU clock, and has no CPU or skin counterpart (read 4 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "I. Measurement method and pass rules (the kit)",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"I. Measurement method and pass rules (the kit)\"",
-     "belongs_to": "link 7; adds to O9.6 (gap 3) and D7.9",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.9",
-      "O9.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TPD9",
      "kind": "D",
-     "line": 37,
+     "line": 34,
      "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy) the Social Club overlay's web renderer alone took 59 % of a fast core during a benchmark; the project's launcher therefore parks the Rockstar launcher and the Social Club helpers on the slow cores at low priority while the game runs (`GTA_SC_MASK`, default `07`). Read in tarikbc/gtav-android, `README.md` on `main`, opened 4 Dec 2026",
      "label": "[other]",
      "labels": [
@@ -90729,7 +90297,7 @@
     {
      "id": "TPL1",
      "kind": "L",
-     "line": 43,
+     "line": 40,
      "text": "On this phone the kit's thermal fail can never fire: adb is refused the GPU clock (C11.5), so `gpu_fail` stays empty, and even with a clock it would only add a sentence. A heat rule for a GameNative run has to come from the CPU caps, the skin reading or the app's own log, as FPS 07's gap 3 proposes",
      "from_chain": [
       "C11.5",
@@ -90746,7 +90314,7 @@
     {
      "id": "TPO1",
      "kind": "O",
-     "line": 49,
+     "line": 46,
      "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
      "how": "Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it",
      "needs": "the video, or the phone and the owner's charger",
@@ -92095,93 +91663,9 @@
    ],
    "lines": [
     {
-     "id": "TRD7",
-     "kind": "D",
-     "line": 36,
-     "text": "A Galaxy S20 Ultra (a panel without LTPO) drew 472 mW at 60 Hz against 656 mW at 120 Hz on a black screen, 184 mW apart (SamMobile relaying AnandTech, 2020). No such reading exists for the Fold 7's LTPO panel.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "D. Display share (measured and derived)",
-       "found_at_line": 167
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-     "belongs_to": "link 7; adds to D7.17 (the refresh grid: a 60 Hz mode saves at most about 0.2 W); staged again as TND21",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.17"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD10",
-     "kind": "D",
-     "line": 37,
-     "text": "An emulator overlay doubled the watts: in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, liquid cooling, 24 GB) in Resident Evil Requiem at 80-90 fps in GameHub, the overlay showed a 48.3 W peak; Wccftech's update (4 Apr 2026) gives 24.1 W, half the overlay figure, not a second measurement. Read in the verification's quote (power-budget-32).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 219
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-     "belongs_to": "link 7; adds to D7.37 (no watt figure counts until checked); overlaps TND18 (the 48.3 W overlay peak that was 24.1 W)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.37"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD11",
-     "kind": "D",
-     "line": 38,
-     "text": "The kit's README now steers runs whose heat and watts matter to wireless debugging with the cable out, and explains `frame window overruns`: the PC polled slower than the game layer's 128-frame history; keep wireless debugging on a strong 5 GHz link near the router (kit/README.md, the line on the connection and the troubleshooting table).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 219
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-     "belongs_to": "link 7; adds to S7.1",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "S7.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD12",
      "kind": "D",
-     "line": 39,
+     "line": 36,
      "text": "GameNative's adaptive cap on master (AdaptiveFpsCap.kt, raw file read 4 Dec 2026): rungs are the cap, round(3/4) and round(1/2), never under 20, so 45 gives 45, 34, 23, 36 gives 36, 27 and 30 gives 30, 23. It steps up as well as down: after 60 cycles in a row within 1 fps of the cap while the clock tuner reports spare headroom, it probes one rung up and opens all clocks; it watches 15 cycles, and after 3 grace cycles one cycle more than 3 fps under the new cap steps back down and starts a backoff of 300, 600, then 1,200 cycles (`CYCLES_PER_MINUTE` 60: 5, 10, 20 min), during which no probe starts; a clean watch commits the rung. The downward step waits while a tuner holds the clocks back.",
      "label": "[doc]",
      "labels": [
@@ -92208,92 +91692,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD13",
-     "kind": "D",
-     "line": 40,
-     "text": "AYN Thor (Snapdragon 8 Gen 2, fan) after new thermal paste (11 Oct 2026), one run on 13 Oct, GTA V benchmark at 1280x720: pass 4 52.4 against 55.4 fps, overall 45.7 against 48.7, inside the run spread; CPU 85.7 °C average and 88 °C peak against 88.1 and 90 before; the CPU clocks already ran at their maximum, so a fan-cooled handheld shows no thermal penalty in this test (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "D. Ratios",
-       "found_at_line": 166
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-     "belongs_to": "link 7; adds to D7.25 and D1.9",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D1.9",
-      "D7.25"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD14",
-     "kind": "D",
-     "line": 41,
-     "text": "On the Xiaomi 17T Pro (Dimensity 9500, cooling not stated), scripted driving at 38-40 fps held the big cores at 1.8-2.7 GHz of 3.5 / 4.2 GHz (0.43-0.64 of the prime core's top clock) with the CPU at 82-90 °C (GameNative discussion #2173, 17 Oct 2026, quoted in the verification).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "D. Ratios",
-       "found_at_line": 166
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-     "belongs_to": "link 7; adds to D7.25 (the clocks behind its 0.7-0.8 ratio)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.25"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD16",
-     "kind": "D",
-     "line": 42,
-     "text": "A REDMAGIC 11 Pro (Snapdragon 8 Elite Gen 5, liquid cooling and fan) in Red Dead Redemption 2 at 720p low: its top \"Diablo\" power profile lifted the low 40s to the low 50s fps (about +25 %) at a shown 40 W (45 W peak), by the same GameHub overlay that doubled the watts in TRD10, so most likely about 20 W [inferred] (ETA Prime, 5 Apr 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "D. Ratios",
-       "found_at_line": 166
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-     "belongs_to": "link 7; adds to TRD10",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TRD20",
      "kind": "D",
-     "line": 43,
+     "line": 37,
      "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
      "label": "[doc]",
      "labels": [
@@ -92319,66 +91720,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD21",
-     "kind": "D",
-     "line": 44,
-     "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "",
-       "heading": "What a new study should check first",
-       "found_at_line": 319
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), \"What a new study should check first\"",
-     "belongs_to": "link 7; adds to D7.13 (the Fold 7's Enhanced rows)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD23",
-     "kind": "D",
-     "line": 45,
-     "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "",
-       "heading": "Claims never sourced",
-       "found_at_line": 295
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), \"Claims never sourced\"",
-     "belongs_to": "link 7; adds to D7.11 (memory kills on 12 GB) and D3.11; overlaps YAD1 (Castle Town about 14.5 fps on a POCO F7 Ultra on 891.14)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D3.11",
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD24",
      "kind": "D",
-     "line": 46,
+     "line": 38,
      "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
      "label": "[doc]",
      "labels": [
@@ -92406,7 +91750,7 @@
     {
      "id": "TRL1",
      "kind": "L",
-     "line": 52,
+     "line": 44,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -92422,28 +91766,9 @@
      ]
     },
     {
-     "id": "TRL2",
-     "kind": "L",
-     "line": 53,
-     "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
-     "from_chain": [
-      "D5.9"
-     ],
-     "from_staged": [
-      "TRD3",
-      "TRD4",
-      "TRD6",
-      "TRD7"
-     ],
-     "belongs_to": "link 7 (S7.1)",
-     "links": [
-      7
-     ]
-    },
-    {
      "id": "TRO1",
      "kind": "O",
-     "line": 59,
+     "line": 50,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -92452,7 +91777,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 60,
+     "line": 51,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -92461,7 +91786,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 61,
+     "line": 52,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -98345,38 +97670,9 @@
    ],
    "lines": [
     {
-     "id": "KMD1",
-     "kind": "D",
-     "line": 19,
-     "text": "Report 01: both GTA V editions need a Rockstar Games account, the Rockstar Games Launcher and periodic online entitlement checks, even when bought on Steam or Epic. Not re-read at Rockstar's pages.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-     "belongs_to": "link 8; adds to D8.9 and D8.10 (activation is the blocker), and means play needs the network after activation too",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D8.10",
-      "D8.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KMD4",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "The original NFL Street games, by report 01: NFL Street (13 Jan 2004; PS2, Xbox, GameCube), NFL Street 2 (Dec 2004; PS2, Xbox, GameCube; PSP *Unleashed* Mar 2005) and NFL Street 3 (Nov 2006; PS2 and PSP only). So NFL Street 3 has no GameCube version for Dolphin.",
      "label": "[report]",
      "labels": [
@@ -98404,7 +97700,7 @@
     {
      "id": "KMD5",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, built-in benchmark, all Low, 1280x720), setting GameNative's Power Control GPU power level to 8/8 (the top clock), with TSO left off by mistake (D1.9), lifted the overall rate from 38.6 to 47.0 fps (+22 %, \"the single biggest gain measured\") and pass 4 from 42.1 to 48.6 fps (median frame 23.9 to 19.2 ms); runs of one set-up differ by up to 10 %; with TSO on, the top clock, a pin and parking together gave 40.4 overall (run 18) (tarikbc/gtav-android README on main and its TESTING and PERFORMANCE pages, read 5 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -100876,37 +100172,9 @@
      "contradicts": []
     },
     {
-     "id": "KRD17",
-     "kind": "D",
-     "line": 36,
-     "text": "Saria's farewell adds a 650–770 MB burst of memory; a 12 GB AYN Odin 2 (Adreno 740, Turnip, RAM saver on) was killed at 852 and 919 s; images the GPU drew stay resident (0.7–1.2 GB) and Android killed the game at 12–20 % pressure, before Banana's heavy-pressure mark (#438, PR #700)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 313
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.3",
-     "belongs_to": "link 7; adds to D7.11",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KRL1",
      "kind": "L",
-     "line": 42,
+     "line": 41,
      "text": "A cold cache costs this game more than pop-in: on an Odin 3 stock v0.3.51 ran 3.2–13.5 ms a frame slower than warm for the rest of the run (41.2–51.2 against 37.7–38.0 ms), and still 0.4–2.3 ms slower with the 200 ms waits (38.4–40.0 ms). A test run on a cache that is not warm measures the warm-up, as C18.3 says, and its frame times run slower too",
      "from_chain": [
       "C18.3"
@@ -100923,7 +100191,7 @@
     {
      "id": "KRO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "How long this phone's Qualcomm driver takes for Ocarina's first effect compute compiles, and whether an effect stays missing after the 150 ms wait; expected 1–4.5 s each, as on the Odin 3 and the Adreno 840 phone",
      "how": "In a warm-cache session, fire a Deku Seed shot once and read the log's `compute pipeline … not made in 150 ms` and `long compile` lines",
      "needs": "The phone",
@@ -102213,38 +101481,9 @@
    ],
    "lines": [
     {
-     "id": "KYD1",
-     "kind": "D",
-     "line": 17,
-     "text": "On the Banana Native maintainers' Adreno 840 phone (system driver), Draw distance's Long step (300 game units) saved 11 % of GPU time in Hyrule Field against Auto, where 100 saved 41 % (27.5 → 16.3 ms); per the profile, from upstream's Ocarina game note, which was not reachable to re-read.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/03-settings-profile.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 120
-      }
-     ],
-     "source_text": "[objects/03-settings-profile](../../research/objects/03-settings-profile.md), section 7",
-     "belongs_to": "link 7; adds to D3.8: a mild distance cut buys little in open areas, so the 20 cap outdoors stays (C7.1)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C7.1",
-      "D3.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KYD2",
      "kind": "D",
-     "line": 18,
+     "line": 17,
      "text": "Building Ocarina's full shader library is a one-off job that takes about 720 MB of storage; the profile gives \"player logs\" as the source and names none. Needs the log or the game note's figure.",
      "label": "[lead]",
      "labels": [

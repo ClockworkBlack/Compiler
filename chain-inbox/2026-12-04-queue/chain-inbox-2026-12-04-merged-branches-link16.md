@@ -1,6 +1,6 @@
 # chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
 
-> **Slice:** `chain-inbox-2026-12-04-merged-branches-link16` · **Prefix:** `QB` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 9 data lines (as staged: 13 of 15) (repo)
+> **Slice:** `chain-inbox-2026-12-04-merged-branches-link16` · **Prefix:** `QB` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 8 data lines (as staged: 13 of 15) (repo)
 
 > **Folded into the chain on 6 Dec 2026:** Nothing new: every line is held by link 21 or 20 (QBD1 and QBD2 by D16.53, D8.50, QBD3 D8.51, QBD4 D16.59, QBD5 and QBD6 D10.135, QBD7 D18.99, QBD8 D18.86, D18.87, QBD9 D20.75, QBD10 D10.136, QBD11 D4.44, QBD12 and QBD13 D11.90 with L10.37, QBD14 D5.198, QBD15 D20.76 and D7.54; QBL1 to QBL3 by L8.20, O8.7, C8.6, L18.26; QBO1 to QBO4 by O8.6, O8.8, O10.16, O20.22). The section is cited from M25.1.
 
@@ -16,7 +16,6 @@ The merged-branches page's thirteen facts, each re-read in the repository file i
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| QBD2 | In JavaSteam, a `CancellationException` from `SteamApps.getLegacyGameKey` is a job that Steam did not answer within 10 s, or one pending when the connection dropped (`AsyncJobSingle.setFailed` cancels it on timeout, and a disconnect cancels every pending job); a refusal from Steam would read `Fail`. So 0004's first run says nothing about the key | [doc] | report | [chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), "Data"; `kit/gamenative/README.md` (JavaSteam is not in the pinned trees) | link 8: refines D8.46 and B8.2's expected *Steam answered Fail*; the dialog has no message for a timeout |
 | QBD4 | GameNative F7 APK `GameNative-F7-c0115b2` was built on 3 Dec (workflow run 47146998748): patches 0001–0004 and 0006 on GameNative `c1dc119`, not 0005; package `app.gamenative.f7`, target SDK 36, 168 MB, on `refs/builds/gamenative-f7`; not signed and not run on the phone | [doc] | repo | [chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), "Data"; `kit/gamenative/README.md`, "Build" | link 16: a new B line state; STATE's "GameNative F7 patches" names only the 2 Dec APK |
 | QBD5 | The per-process memory-map limit on the Fold 7 is 65,530 by inference, not read: Banana Native's log shows `/proc/sys/vm/max_map_count could not be read (open, errno 13): 65530, the kernel's default, assumed` | [inferred] | repo | [chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), "Data"; `research/memory-maps/02-the-fold-7-limit.md`, section 1 | link 10, link 18: every "of 65530" in a Banana Native log is the app's assumption |
 | QBD7 | Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %) | [F7] | repo | [chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), "Data"; `research/memory-maps/03-the-fold-7-map-budget.md` (table row at log line 1488) | link 18: #776 in build 3 has phone evidence |
@@ -30,8 +29,6 @@ The merged-branches page's thirteen facts, each re-read in the repository file i
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| QBL1 | Show CD key cannot yet tell whether Steam holds a Legacy key: the request timed out rather than failed. Until a logged rerun gets `Fail` or a key, D8.10 (`steam-cdkey`'s `Fail`) is the only answer from Steam | QBD1, QBD2, D8.10 | link 8: B8.2's proof is still open |
-| QBL2 | Route C moves the GTA V Legacy blocker from the client version to Valve's web helper on this Wine: the update is not the fault | QBD3, C8.6 | link 8 |
 | QBL3 | The GPU clock over adb is refused but the KGSL power levels are not; with Perfetto's event untested, a GameNative or Dolphin run still has no logged GPU clock | QBD12, QBD13, QAD4, C11.5 | link 11: C11.5 needs rewording, not withdrawal |
 
 ## Open items

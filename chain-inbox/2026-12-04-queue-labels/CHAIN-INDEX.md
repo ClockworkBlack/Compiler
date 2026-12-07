@@ -202,9 +202,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### kit-gamenative-link8.md
 
 - **Title:** kit/gamenative, link 8: the "Activation Required" issue draft (issue B)
-- **Labels used:** [F7] [doc] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### kit-wine-link13.md
 
@@ -561,21 +561,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 29 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 28 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
 - **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 9 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 8 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link11-01.md
 
 - **Title:** research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
-- **Labels used:** [F7-other] [8E] [other] [doc] [report]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link12.md
 
@@ -587,16 +587,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13-01.md
 
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 19 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13-02.md
 
 - **Title:** research/fps, link 13: the translation stack's dead ends and the earlier GTA V ledger (time, measurements, settings, FEX, A/B list, raw leads, inconsistencies)
-- **Labels used:** [doc] [report] [inferred] [lead]
+- **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link16-01.md
 
@@ -652,7 +652,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
@@ -664,9 +664,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link7-04.md
 
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
-- **Labels used:** [8E] [other] [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 11 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 3 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
@@ -804,9 +804,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link8.md
 
 - **Title:** research, link 8: report 01's game status and GTA V crowd figures, and report 02's tuning without root
-- **Labels used:** [other] [vendor] [report]
+- **Labels used:** [other] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link10-01.md
 
@@ -869,7 +869,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 9 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link3-02.md
 
@@ -895,9 +895,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link7.md
 
 - **Title:** research/objects, link 7: the settings profile's trade-offs
-- **Labels used:** [other] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-pool-link10.md
 

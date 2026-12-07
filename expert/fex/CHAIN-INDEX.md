@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 13; not cited: 0.
-- Sections: 255; in the chain: 158; not cited yet: 97.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 97 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 159; not cited yet: 96.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 96 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -325,7 +325,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The monthly releases | D13.147 |
 | 5. From FEX-2611 to the pin | **not cited yet**; staged as WED19, WED20, WED21, WED22 |
 | 6. The launcher's own build of FEX-2611 | **not cited yet**; staged as WED23, WED24, WED25 |
-| 7. Open at the pin | **not cited yet**; staged as WED26, WED27, WED28, WED29 |
+| 7. Open at the pin | D13.296 |
 | 8. Who works on what | **not cited yet**; staged as WED30 |
 | 9. What to watch on the phone's path | D13.262 |
 | Invariants | **not cited yet**; staged as WFD3 |

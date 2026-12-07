@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 6; not cited: 1.
-- Sections: 93; in the chain: 54; not cited yet: 39.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 34 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 56; not cited yet: 37.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 32 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -53,7 +53,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Textures late, black or stale, and long sessions | (inside it) |
 | · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54, D6.99 |
 | · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | **not cited yet**; staged as KRD13, KRD14, KRD15 |
-| · 4.3 Long sessions: memory maps and low-memory kills | **not cited yet**; staged as KRD16, KRD17 |
+| · 4.3 Long sessions: memory maps and low-memory kills | D7.195 |
 | · 4.4 Keep the shader library current | **not cited yet**; staged as KPD22, KPD23 |
 | · 4.5 Smaller texture, terrain and HUD reports | D6.84, D6.85 |
 | 5. The game's own behaviour | D6.78, D6.79 |
@@ -97,7 +97,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Leave these alone | D18.17 |
 | 5. Driver: System first, Turnip only as a test | D12.315 |
 | 6. First run and warm-up | M18.6 |
-| 7. Trade-offs | **not cited yet**; staged as KYD1, KYD2 |
+| 7. Trade-offs | D7.196 |
 | 8. Fold 7 specifics | D5.494 |
 | 9. Open questions | D6.104 |
 | Sources | **not cited yet** |

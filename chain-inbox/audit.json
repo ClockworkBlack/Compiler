@@ -2634,36 +2634,10 @@
    "from": "phone"
   },
   {
-   "id": "QBD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B8.2, D8.46: compare before folding in"
-   ],
-   "text": "In JavaSteam, a `CancellationException` from `SteamApps.getLegacyGameKey` is a job that Steam did not answer within 10 s, or one pending when the connection dropped (`AsyncJobSingle.setFailed` cancels it on timeout, and a disconnect cancels every pending job); a refusal from Steam would read `Fail`. So 0004's first run says nothing about the key",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/gamenative/README.md` (JavaSteam is not in the pinned trees)",
-   "belongs_to": "link 8: refines D8.46 and B8.2's expected *Steam answered Fail*; the dialog has no message for a timeout",
-   "links": [
-    8
-   ],
-   "touches": [
-    "B8.2",
-    "D8.46"
-   ],
-   "from": ""
-  },
-  {
    "id": "QBD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2684,7 +2658,7 @@
    "id": "QBD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:21",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2706,7 +2680,7 @@
    "id": "QBD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:22",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2727,7 +2701,7 @@
    "id": "QBD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:23",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2748,7 +2722,7 @@
    "id": "QBD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:24",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2774,7 +2748,7 @@
    "id": "QBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:25",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2795,7 +2769,7 @@
    "id": "QBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:26",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2820,7 +2794,7 @@
    "id": "QBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:27",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2843,53 +2817,10 @@
    "from": ""
   },
   {
-   "id": "QBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Show CD key cannot yet tell whether Steam holds a Legacy key: the request timed out rather than failed. Until a logged rerun gets `Fail` or a key, D8.10 (`steam-cdkey`'s `Fail`) is the only answer from Steam",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 8: B8.2's proof is still open",
-   "links": [
-    8
-   ],
-   "touches": [
-    "B8.2",
-    "D8.10"
-   ],
-   "from": "QBD1, QBD2, D8.10"
-  },
-  {
-   "id": "QBL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Route C moves the GTA V Legacy blocker from the client version to Valve's web helper on this Wine: the update is not the fault",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 8",
-   "links": [
-    8
-   ],
-   "touches": [
-    "C8.6"
-   ],
-   "from": "QBD3, C8.6"
-  },
-  {
    "id": "QBL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2910,7 +2841,7 @@
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:41",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2931,7 +2862,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:42",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2952,7 +2883,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:43",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2973,7 +2904,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:44",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18033,32 +17964,10 @@
    "from": ""
   },
   {
-   "id": "WED27",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX issue #6118 (10 Nov 2026), \"[gta v]: [scripthockvdotnet]\": ScriptHookVDotNet crashes on CLR start under Proton 11 ARM64EC, reported on a Snapdragon 7+ Gen 2 with a FEX-2610 build.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 7",
-   "belongs_to": "link 13 (link 8); a GTA V mod path, not the plain game; .NET JITs under ARM64EC also fail in #6014",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WED28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18084,7 +17993,7 @@
    "id": "WED29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18105,7 +18014,7 @@
    "id": "WED30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18126,7 +18035,7 @@
    "id": "WEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18149,7 +18058,7 @@
    "id": "WEL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18170,7 +18079,7 @@
    "id": "WEL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18193,7 +18102,7 @@
    "id": "WEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:76",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18210,7 +18119,7 @@
    "id": "WEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:77",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25494,33 +25403,10 @@
    "from": ""
   },
   {
-   "id": "YRD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Counting the maps costs Banana Native 16 ms at 6,000 maps and 63 to 99 ms at 27,000 to 32,000 (the `read in … ms` part of each line); its `vk-maps` thread was among the busiest threads of two long frames, 54 of 318 ms at frame 377 and 136 of 383 ms at frame 1662. It does not cause the long frames but competes with them when the phone is hot [inferred].",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 1",
-   "belongs_to": "link 18 and link 7",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YRL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25542,7 +25428,7 @@
    "id": "YRL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25562,7 +25448,7 @@
    "id": "YRL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25581,7 +25467,7 @@
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25604,7 +25490,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:47",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25621,7 +25507,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25638,7 +25524,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29604,37 +29490,10 @@
    "from": "the phone or the component archive; a pc"
   },
   {
-   "id": "NUD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.21, D8.1: compare before folding in"
-   ],
-   "text": "Rockstar's answer to the stand-in's title validation for app 271590, the same on every launch on the owner's phone: HTTP 200 with `\"authCode\":null`, `\"canLinkAccount\":false` and `\"validatingExternalAndLoggedInUser\":true`, after the log line that the account is linked to Steam and matches the current Steam account. Only the issue draft quotes the body; the logcat is not stored in the repository",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue B\"",
-   "belongs_to": "link 8; adds to D1.21, D8.1",
-   "links": [
-    1,
-    8
-   ],
-   "touches": [
-    "D1.21",
-    "D8.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "NUD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -29660,7 +29519,7 @@
    "id": "NUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:18",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29681,7 +29540,7 @@
    "id": "NUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41697,31 +41556,10 @@
    "from": ""
   },
   {
-   "id": "TSD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GTA V Enhanced's recommended RAM is 16 GB dual-channel (Rockstar's requirements page, last updated 10 Dec 2025): seen only in a search summary; the page was not opened.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 8; adds to YFD13 (staged: Steam's 8 GB minimum); needs the page itself",
-   "links": [
-    8
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TSD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41742,7 +41580,7 @@
    "id": "TSD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41768,7 +41606,7 @@
    "id": "TSD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41794,7 +41632,7 @@
    "id": "TSD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41822,7 +41660,7 @@
    "id": "TSD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41848,7 +41686,7 @@
    "id": "TSD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41873,7 +41711,7 @@
    "id": "TSD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41899,7 +41737,7 @@
    "id": "TSD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41925,7 +41763,7 @@
    "id": "TSD45",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41950,7 +41788,7 @@
    "id": "TSD46",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41975,7 +41813,7 @@
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42000,7 +41838,7 @@
    "id": "TSD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42026,7 +41864,7 @@
    "id": "TSD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42052,7 +41890,7 @@
    "id": "TSD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42081,7 +41919,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42104,7 +41942,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42127,7 +41965,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42148,7 +41986,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42343,35 +42181,10 @@
    "from": ""
   },
   {
-   "id": "TTD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Google (Android Developers Blog, 19 Aug 2026): per-app memory limits came in Android 17 \"starting with Pixel devices\", and \"over the coming year, an increasing number of manufacturers\" will apply them to devices from 4 GB to 16 GB and more; nothing read says One UI 9 turns them on.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"Verdicts\"",
-   "belongs_to": "link 7; adds to D7.29 and TSD18 (staged)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42398,7 +42211,7 @@
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42421,7 +42234,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42462,63 +42275,10 @@
    "from": ""
   },
   {
-   "id": "TYD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.8, D8.48: compare before folding in"
-   ],
-   "text": "GameNative's \"Will it run\" telemetry for GTA V Enhanced (180 days to 1 Dec 2026, read 2 Dec): Samsung Galaxy Z Fold7, 67 sessions, 57 % \"playable\" (over 60 s at 15 fps or better), median 108 fps, rated Works; all Adreno 830 devices 1,401 sessions, 55 %, median 54; Galaxy S25 Ultra 193, 56 %, 59; AYN Odin 3 412, 58 %, 57. The median counts launcher, menu, loading and frame-generated frames.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)\"",
-   "belongs_to": "link 8; the Enhanced twin of D1.8 (Legacy's figures); beside D8.48 (GameNative's own PR calls Enhanced \"wired but never run\"); overlaps XYD9 (the Fold 7 row: 67 sessions, 57 % playable, median 108)",
-   "links": [
-    1,
-    8
-   ],
-   "touches": [
-    "D1.8",
-    "D8.48"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TYD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.48: compare before folding in"
-   ],
-   "text": "The same telemetry across GPUs: all devices 7,300 sessions, 52 % playable; Adreno 840 56 %, 750 54 %, 740 54 %, 650 45 %; Mali-G57 63 % and Adreno 619 93 %, far below the game's minimum; a Retroid Pocket 6, where the one written report says the game stops at a launcher message, shows 53 % and 44 fps.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)\"",
-   "belongs_to": "link 8; adds to D8.48 (discussion #2253's Retroid Pocket 6 stop)",
-   "links": [
-    8
-   ],
-   "touches": [
-    "D8.48"
-   ],
-   "from": ""
-  },
-  {
    "id": "TYD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42539,7 +42299,7 @@
    "id": "TYD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42562,76 +42322,10 @@
    "from": ""
   },
   {
-   "id": "TYL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's playable share sits near 55 % on every GPU generation, including GPUs far below GTA V Enhanced's minimum and a device that stops at a launcher message, so it counts \"something drew frames for a minute\", not gameplay; the Fold 7's 67 Enhanced sessions at a 108 fps median do not show that Enhanced starts on a Fold 7, and D8.48 stands.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 8 (C8.4)",
-   "links": [
-    1,
-    8
-   ],
-   "touches": [
-    "C8.4",
-    "D1.8",
-    "D8.48"
-   ],
-   "from": "TYD2, TYD3, D8.48, D1.8"
-  },
-  {
-   "id": "TUD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Valve's Proton Hotfix of 7 Mar 2025 was deployed \"for The Finals, as well as GTA V Enhanced's offline mode\", as GamingOnLinux quotes Valve's Pierre-Loup Griffais: story mode of Enhanced has run on x86 Linux and the Steam Deck since its launch week.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 8; adds the date to YDD2 (staged): the x86 path of the game itself works",
-   "links": [
-    8
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TUD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "PCGamingWiki's page on GTA V Enhanced (20 Nov 2026) lists \"Stutters above 140 FPS\" as a known issue on PC.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 8; far above any phone's rate, so no bearing on a 30 cap",
-   "links": [
-    8
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TUD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42657,7 +42351,7 @@
    "id": "TUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42682,7 +42376,7 @@
    "id": "TUD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42707,7 +42401,7 @@
    "id": "TUD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42733,7 +42427,7 @@
    "id": "TUD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42758,7 +42452,7 @@
    "id": "TUD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42784,7 +42478,7 @@
    "id": "TUD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42813,7 +42507,7 @@
    "id": "TUD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42839,7 +42533,7 @@
    "id": "TUD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42864,7 +42558,7 @@
    "id": "TUD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42891,7 +42585,7 @@
    "id": "TUD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42919,7 +42613,7 @@
    "id": "TUD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42945,7 +42639,7 @@
    "id": "TUD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42972,7 +42666,7 @@
    "id": "TUD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42993,7 +42687,7 @@
    "id": "TUD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43019,7 +42713,7 @@
    "id": "TUD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43045,7 +42739,7 @@
    "id": "TUD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43071,7 +42765,7 @@
    "id": "TUD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43096,7 +42790,7 @@
    "id": "TUD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43121,7 +42815,7 @@
    "id": "TUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -43144,7 +42838,7 @@
    "id": "TUL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -43288,30 +42982,6 @@
     "D17.21"
    ],
    "from": ""
-  },
-  {
-   "id": "TVL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the owner's route Rockstar's real launcher and Social Club run beside the game (D8.2), so the overlay's GPU helper may take GPU time from GTA V as it did on the Thor, where software rendering was worth 5.5 % in pass 4 (55.4 against 52.5) and 20.5 % overall (48.7 against 40.4) with TSO on. Record in the first Legacy run whether Social Club renders on the GPU, and treat its share as a candidate cause of a low floor [inferred]",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 8 (C8.4)",
-   "links": [
-    1,
-    8
-   ],
-   "touches": [
-    "C8.4",
-    "D1.9",
-    "D8.2"
-   ],
-   "from": "TVD1, D8.2, D1.9"
   },
   {
    "id": "TZD1",
@@ -44968,90 +44638,10 @@
    "from": ""
   },
   {
-   "id": "TPD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.14, O9.6: compare before folding in"
-   ],
-   "text": "The kit's `f7 bench` reads the game layer's present times with `dumpsys SurfaceFlinger --latency` once a second (`poll_s` 1.0), counts an \"overrun\" when the layer's 128-frame history has moved past the last poll, and samples temperatures, clocks, GPU busy and battery power every 5 s (`sample_s` 5.0), where reports 03, 06 and 08 asked for once a second (`kit/f7kit/bench.py`, read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"I. Measurement method and pass rules (the kit)\"",
-   "belongs_to": "link 7; adds to D7.14 and O9.6 (gap 8); with XVD11 (the 127-frame ring)",
-   "links": [
-    7,
-    9
-   ],
-   "touches": [
-    "D7.14",
-    "O9.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.14, D7.9: compare before folding in"
-   ],
-   "text": "The kit's frame statistics: median fps is 1000 / the median interval; its \"1% low\" is 1000 / the 99th-percentile interval and \"0.1% low\" 1000 / the 99.9th, not the mean of the slowest frames; intervals over 1 s are counted as gaps and left out of these figures (`kit/f7kit/stats.py`, `frame_stats`, `GAP_MS` 1000, read 4 Dec 2026). GameNative's HUD or GTA V's benchmark may define a 1% low otherwise",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"I. Measurement method and pass rules (the kit)\"",
-   "belongs_to": "link 7; adds to D7.9 and D7.14 (the old verdict's 1% low is a percentile)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.14",
-    "D7.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.9, O9.6: compare before folding in"
-   ],
-   "text": "The kit's thermal fail: `bench.py` sets `gpu_fail` when the mean GPU clock over minutes 19–21 is under half the mean of the first 60 s, and `stats.verdict()` only adds the sentence \"thermal fail: GPU clock at minute 20 under half of minute 1\"; it never turns a pass into a fail, needs a run of 19 minutes or more and a readable GPU clock, and has no CPU or skin counterpart (read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"I. Measurement method and pass rules (the kit)\"",
-   "belongs_to": "link 7; adds to O9.6 (gap 3) and D7.9",
-   "links": [
-    7,
-    9
-   ],
-   "touches": [
-    "D7.9",
-    "O9.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "TPD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45081,7 +44671,7 @@
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45105,7 +44695,7 @@
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45551,85 +45141,10 @@
    "from": "phone, a camera with a 240 fps mode"
   },
   {
-   "id": "TRD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.17: compare before folding in"
-   ],
-   "text": "A Galaxy S20 Ultra (a panel without LTPO) drew 472 mW at 60 Hz against 656 mW at 120 Hz on a black screen, 184 mW apart (SamMobile relaying AnandTech, 2020). No such reading exists for the Fold 7's LTPO panel.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-   "belongs_to": "link 7; adds to D7.17 (the refresh grid: a 60 Hz mode saves at most about 0.2 W); staged again as TND21",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.37: compare before folding in"
-   ],
-   "text": "An emulator overlay doubled the watts: in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, liquid cooling, 24 GB) in Resident Evil Requiem at 80-90 fps in GameHub, the overlay showed a 48.3 W peak; Wccftech's update (4 Apr 2026) gives 24.1 W, half the overlay figure, not a second measurement. Read in the verification's quote (power-budget-32).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-   "belongs_to": "link 7; adds to D7.37 (no watt figure counts until checked); overlaps TND18 (the 48.3 W overlay peak that was 24.1 W)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S7.1: compare before folding in"
-   ],
-   "text": "The kit's README now steers runs whose heat and watts matter to wireless debugging with the cable out, and explains `frame window overruns`: the PC polled slower than the game layer's 128-frame history; keep wireless debugging on a strong 5 GHz link near the router (kit/README.md, the line on the connection and the troubleshooting table).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-   "belongs_to": "link 7; adds to S7.1",
-   "links": [
-    7
-   ],
-   "touches": [
-    "S7.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45653,83 +45168,10 @@
    "from": ""
   },
   {
-   "id": "TRD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.9, D7.25: compare before folding in"
-   ],
-   "text": "AYN Thor (Snapdragon 8 Gen 2, fan) after new thermal paste (11 Oct 2026), one run on 13 Oct, GTA V benchmark at 1280x720: pass 4 52.4 against 55.4 fps, overall 45.7 against 48.7, inside the run spread; CPU 85.7 °C average and 88 °C peak against 88.1 and 90 before; the CPU clocks already ran at their maximum, so a fan-cooled handheld shows no thermal penalty in this test (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-   "belongs_to": "link 7; adds to D7.25 and D1.9",
-   "links": [
-    1,
-    7
-   ],
-   "touches": [
-    "D1.9",
-    "D7.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.25: compare before folding in"
-   ],
-   "text": "On the Xiaomi 17T Pro (Dimensity 9500, cooling not stated), scripted driving at 38-40 fps held the big cores at 1.8-2.7 GHz of 3.5 / 4.2 GHz (0.43-0.64 of the prime core's top clock) with the CPU at 82-90 °C (GameNative discussion #2173, 17 Oct 2026, quoted in the verification).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-   "belongs_to": "link 7; adds to D7.25 (the clocks behind its 0.7-0.8 ratio)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A REDMAGIC 11 Pro (Snapdragon 8 Elite Gen 5, liquid cooling and fan) in Red Dead Redemption 2 at 720p low: its top \"Diablo\" power profile lifted the low 40s to the low 50s fps (about +25 %) at a shown 40 W (45 W peak), by the same GameHub overlay that doubled the watts in TRD10, so most likely about 20 W [inferred] (ETA Prime, 5 Apr 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-   "belongs_to": "link 7; adds to TRD10",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TRD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45751,62 +45193,10 @@
    "from": ""
   },
   {
-   "id": "TRD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), \"What a new study should check first\"",
-   "belongs_to": "link 7; adds to D7.13 (the Fold 7's Enhanced rows)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11, D7.11: compare before folding in"
-   ],
-   "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), \"Claims never sourced\"",
-   "belongs_to": "link 7; adds to D7.11 (memory kills on 12 GB) and D3.11; overlaps YAD1 (Castle Town about 14.5 fps on a POCO F7 Ultra on 891.14)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D3.11",
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45832,7 +45222,7 @@
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45852,33 +45242,10 @@
    "from": "TRD1, TRD2, D5.9, D5.10"
   },
   {
-   "id": "TRL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (S7.1)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.9",
-    "S7.1"
-   ],
-   "from": "TRD3, TRD4, TRD6, TRD7, D5.9"
-  },
-  {
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45899,7 +45266,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45920,7 +45287,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48673,36 +48040,10 @@
    "from": ""
   },
   {
-   "id": "KMD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.10, D8.9: compare before folding in"
-   ],
-   "text": "Report 01: both GTA V editions need a Rockstar Games account, the Rockstar Games Launcher and periodic online entitlement checks, even when bought on Steam or Epic. Not re-read at Rockstar's pages.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-   "belongs_to": "link 8; adds to D8.9 and D8.10 (activation is the blocker), and means play needs the network after activation too",
-   "links": [
-    8
-   ],
-   "touches": [
-    "D8.10",
-    "D8.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "KMD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48728,7 +48069,7 @@
    "id": "KMD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49827,35 +49168,10 @@
    "from": ""
   },
   {
-   "id": "KRD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.11: compare before folding in"
-   ],
-   "text": "Saria's farewell adds a 650–770 MB burst of memory; a 12 GB AYN Odin 2 (Adreno 740, Turnip, RAM saver on) was killed at 852 and 919 s; images the GPU drew stay resident (0.7–1.2 GB) and Android killed the game at 12–20 % pressure, before Banana's heavy-pressure mark (#438, PR #700)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.3",
-   "belongs_to": "link 7; adds to D7.11",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49876,7 +49192,7 @@
    "id": "KRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50478,37 +49794,10 @@
    "from": "The phone"
   },
   {
-   "id": "KYD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link7.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.1, D3.8: compare before folding in"
-   ],
-   "text": "On the Banana Native maintainers' Adreno 840 phone (system driver), Draw distance's Long step (300 game units) saved 11 % of GPU time in Hyrule Field against Auto, where 100 saved 41 % (27.5 → 16.3 ms); per the profile, from upstream's Ocarina game note, which was not reachable to re-read.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/03-settings-profile](../../research/objects/03-settings-profile.md), section 7",
-   "belongs_to": "link 7; adds to D3.8: a mild distance cut buys little in open areas, so the 20 cap outdoors stays (C7.1)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "D3.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "KYD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link7.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link7.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -61511,7 +60800,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 60,
+   "staged": 59,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -61595,7 +60884,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 154,
+   "staged": 149,
    "nothing to fold in": 15
   },
   "research/gamenative": {
@@ -61613,7 +60902,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 34,
+   "staged": 32,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {
@@ -61649,7 +60938,7 @@
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 97,
+   "staged": 96,
    "nothing to fold in": 0
   },
   "expert/mesa": {
