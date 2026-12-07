@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 585,
-  "logic": 49,
+  "data": 569,
+  "logic": 48,
   "open": 147,
-  "checked_src": 312,
+  "checked_src": 299,
   "checked_repo": 26,
   "contradictions": 5
  },
@@ -640,65 +640,9 @@
    ],
    "lines": [
     {
-     "id": "QKD5",
-     "kind": "D",
-     "line": 25,
-     "text": "Dolphin's VMA allocator uses `VMA_ALLOCATOR_CREATE_EXTERNALLY_SYNCHRONIZED_BIT` and 64 MiB large-heap blocks (`preferredLargeHeapBlockSize = 64 << 20`, `CreateAllocator()`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.2",
-     "belongs_to": "link 19: memory grows in 64 MiB steps, relevant to the phone's memory pressure (L7.8)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "L7.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QKD7",
-     "kind": "D",
-     "line": 26,
-     "text": "`BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY` (Qualcomm, Android) makes `VKStagingTexture` blit a single-sample readback into a linear image with `vkCmdBlitImage` before the buffer copy (`Source/Core/VideoBackends/Vulkan/VKTexture.cpp`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "4.2",
-       "heading": "",
-       "found_at_line": 172
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 4.2",
-     "belongs_to": "link 19: EFB access (GN7.ini turns it on, D19.55) takes this extra blit on the system driver",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.55"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QKD9",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "Dolphin's driver-bug commits older than this clone's history show at the boundary commit `b191c0f7`; every listed Fold 7 row except `BUG_BROKEN_TEV_COLOR_ZERO` predates 2025",
      "label": "[doc]",
      "labels": [
@@ -724,7 +668,7 @@
     {
      "id": "QKD12",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "`DriverDetails::Init()` applies a row when `m_versionstart <= m_version` (or −1) and `m_versionend > m_version` (or −1): start inclusive, end exclusive; for Vulkan the raw `driverVersion` is cast to double (`VulkanContext::InitDriverDetails()`), so ranges are in the driver's encoding (`0x802bc000` for Qualcomm)",
      "label": "[doc]",
      "labels": [
@@ -752,7 +696,7 @@
     {
      "id": "QKD16",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "`f708ac2b` (merge `370585aa`, 7 Oct 2026, PR #14835) made Vulkan the default on Linux and kept OpenGL first on Android in `GetAvailableBackends()`; GLX was removed in `fc470915` (20 Apr 2026)",
      "label": "[doc]",
      "labels": [
@@ -781,7 +725,7 @@
     {
      "id": "QKD22",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "Dolphin maps RADV (`VK_DRIVER_ID_MESA_RADV`) to `VENDOR_MESA` and `DRIVER_R600`, so an AMD-official row does not hit RADV; vendor and driver fields, not the OS field, separate open from vendor drivers",
      "label": "[doc]",
      "labels": [
@@ -809,7 +753,7 @@
     {
      "id": "QKD26",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "The ordering Dolphin relies on: `PopulateBackendInfo()` resets `bSupportsUnrestrictedDepthRange`, `VulkanContext::Create()` sets it while selecting extensions, and `PopulateBackendInfoFeatures()` must not touch it (`VideoBackend::Initialize()` in `VKMain.cpp`)",
      "label": "[doc]",
      "labels": [
@@ -1925,37 +1869,9 @@
      "contradicts": []
     },
     {
-     "id": "QOD3",
-     "kind": "D",
-     "line": 35,
-     "text": "Dolphin opens a custom driver on Android arm64 only when `DriverLibName` is set and `SupportsCustomDriver()` (`android_get_device_api_level() >= 28`) is true, through `adrenotools_open_libvulkan()`; if that fails it logs \"Loading driver {} failed.\" and then \"Loading system driver\" (both warnings, log type Host GPU) and falls back to the system library without telling the user (`VulkanLoader.cpp`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 57
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1",
-     "belongs_to": "link 19: in the Turnip arm (S19.3) the log must show \"Successfully loaded driver\", or the session ran on Qualcomm's driver",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "S19.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QOD4",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "`GFX [Settings] DriverLibName` defaults to empty (`GraphicsSettings.cpp`); the folders are `GPUDrivers/Extracted`, `Tmp` and `FileRedirect` in the app's files folder, the hook folder is the APK's native library folder (`DirectoryInitialization.kt`, `FileUtil.cpp`); the unused `GPU_DRIVERS` macro spells \"GpuDrivers\"",
      "label": "[doc]",
      "labels": [
@@ -1981,7 +1897,7 @@
     {
      "id": "QOD5",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "`847ac88a` (27 Nov 2026, \"Android: Allow custom drivers regardless of GPU vendor\", merged in `6b78bcf3` on 2 Dec, pull request 15071) removed the KGSL and Mali device checks: on master any arm64 device on API 28 or later is offered the GPU Driver item",
      "label": "[doc]",
      "labels": [
@@ -2009,7 +1925,7 @@
     {
      "id": "QOD6",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Dolphin's libadrenotools is a submodule not in the pinned checkout; its search and hook behaviour is unread there",
      "label": "[lead]",
      "labels": [
@@ -2035,89 +1951,9 @@
      "contradicts": []
     },
     {
-     "id": "QOD7",
-     "kind": "D",
-     "line": 39,
-     "text": "GFX defaults: `BackendMultithreading` true (read when the back end starts), `CommandBufferExecuteInterval` 100, `ShaderCompilerThreads` 1, `ShaderPrecompilerThreads` −1, `WaitForShadersBeforeStarting` false, `ShaderCache` true (`GraphicsSettings.cpp`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 357
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14",
-     "belongs_to": "link 19: one async compile worker by default",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD8",
-     "kind": "D",
-     "line": 40,
-     "text": "`ShaderCompilerThreads` −1 gives clamp(cores − 3, 1, 4), so 4 on the Fold 7's 8 cores [inferred]; `ShaderPrecompilerThreads` matters only with Compile Shaders Before Starting on, and its automatic value is 1 on Android because `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` is set for every Android driver on Vulkan and OpenGL (`VideoConfig.cpp`, `DriverDetails.cpp`). Neither key is in the Android settings model",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 357
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14",
-     "belongs_to": "link 19: more compile workers need an INI edit, not a menu item",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD9",
-     "kind": "D",
-     "line": 41,
-     "text": "Host GPU log lines to read: \"Using Vulkan 1.x, supported: …\", \"Loading driver: …\", \"Successfully loaded driver: …\"; Video: \"Enabling extension: …\", \"Pipeline cache failed validation: …\". `EnableValidationLayer` defaults to false, and Dolphin ships no validation layer on Android; which vendor and driver Dolphin classed the phone's driver as is not logged by `InitDriverDetails()`",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 419
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), \"How to check\"",
-     "belongs_to": "link 19: whether Dolphin classes the Fold 7's Turnip as Mesa (D19.13) cannot be read from its log directly",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QOD10",
      "kind": "D",
-     "line": 42,
+     "line": 38,
      "text": "Dolphin for Android is one process with one native library (`libmain.so`); the emulation runs on a thread named \"NativeEmulation\" that outlives the activity",
      "label": "[doc]",
      "labels": [
@@ -2143,7 +1979,7 @@
     {
      "id": "QOD11",
      "kind": "D",
-     "line": 43,
+     "line": 39,
      "text": "`EmulationActivity` declares no `android:configChanges` (only `SettingsActivity` declares `orientation|screenSize`, `AndroidManifest.xml`), so a fold, unfold or rotation recreates the game screen: the surface goes, the core is paused, and on the new surface it is resumed; the game is not rebooted unless the process died",
      "label": "[doc]",
      "labels": [
@@ -2169,7 +2005,7 @@
     {
      "id": "QOD12",
      "kind": "D",
-     "line": 44,
+     "line": 40,
      "text": "Dolphin has no foldable code: no `WindowLayoutInfo`, posture or hinge handling, no picture-in-picture; `android.max_aspect` is 2.1 and `resizeableActivity` is not set",
      "label": "[doc]",
      "labels": [
@@ -2195,7 +2031,7 @@
     {
      "id": "QOD13",
      "kind": "D",
-     "line": 45,
+     "line": 41,
      "text": "Screen Orientation During Emulation (`[Android] EmulationOrientation`) defaults to landscape (`IntSetting.kt`); Expand to Cutout Area (`[Interface] ExpandToCutoutArea`) defaults to false (`BooleanSetting.kt`)",
      "label": "[doc]",
      "labels": [
@@ -2223,7 +2059,7 @@
     {
      "id": "QOD14",
      "kind": "D",
-     "line": 46,
+     "line": 42,
      "text": "Sending Dolphin to the background always pauses emulation, even in RetroAchievements hardcore mode (`c3be0495`, Jul 2025)",
      "label": "[doc]",
      "labels": [
@@ -2249,7 +2085,7 @@
     {
      "id": "QOD15",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "Since `82c86221` (29 Oct 2025, \"Android: Save settings instantly after edits\") every settings item that reports a change saves at once (`SettingsActivityPresenter.onSettingChanged()` → `saveSettings()`); the settings screen also saves when it closes (`onStop(finishing)`)",
      "label": "[doc]",
      "labels": [
@@ -2275,7 +2111,7 @@
     {
      "id": "QOD16",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "The GPU Driver dialog does not go through that path: `installDriver()` and `useSystemDriver()` in `SettingsFragmentPresenter.kt` call `libNameSetting.setString()` and never `onSettingChanged()`, so `DriverLibName` reaches GFX.ini only when the settings screen closes (Back), or when another item is changed afterwards",
      "label": "[doc]",
      "labels": [
@@ -2303,7 +2139,7 @@
     {
      "id": "QOD17",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "A Kotlin setting's read returns the Kotlin default when no layer holds the key (`NativeConfig.cpp` `Get()`), so a Kotlin default that differs from C++ shows one value while the core uses another; `MAIN_CPU_THREAD`'s Kotlin default is true, matching C++ on Android",
      "label": "[doc]",
      "labels": [
@@ -2329,7 +2165,7 @@
     {
      "id": "QOD18",
      "kind": "D",
-     "line": 50,
+     "line": 46,
      "text": "Settings that exist in C++ but not in the Android UI at the pin, settable only by editing the INI: `PrecisionFrameTiming` (\"not yet exposed in the UI on Android\"), `RushFramePresentation`, `SmoothEarlyPresentation`, `CorrectTimeDrift`, `ShaderCompilerThreads`, `ShaderPrecompilerThreads`, `CommandBufferExecuteInterval`, `VertexLoaderType`, `LoadGameIntoMemory`",
      "label": "[doc]",
      "labels": [
@@ -2357,7 +2193,7 @@
     {
      "id": "QOD28",
      "kind": "D",
-     "line": 51,
+     "line": 47,
      "text": "Patch and code sections (`[OnFrame]`, `[ActionReplay]`, `[Gecko]` and their `_Enabled` forms) are read by other code and change emulated behaviour",
      "label": "[doc]",
      "labels": [
@@ -2383,7 +2219,7 @@
     {
      "id": "QOL2",
      "kind": "L",
-     "line": 57,
+     "line": 53,
      "text": "A fold or unfold during an NFL Street session pauses and resumes the game on a new surface and swap chain; a timed floor run must stay on one screen, and a run that folds is void",
      "from_chain": [],
      "from_staged": [
@@ -2399,7 +2235,7 @@
     {
      "id": "QOO1",
      "kind": "O",
-     "line": 63,
+     "line": 59,
      "text": "Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save)",
      "how": "`git show 2609b:Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/settings/ui/SettingsFragmentPresenter.kt`, `installDriver`",
      "needs": "a PC",
@@ -5416,61 +5252,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD20",
-     "kind": "D",
-     "line": 41,
-     "text": "A Dolphin EFB peek that misses its tile runs `PopulateEFBCache()`: downsample to 1× with a utility draw when the internal resolution is not 1×, copy to a readback staging texture and `Flush()` it, which waits for the GPU; tile size `Hacks/EFBAccessTileSize` (64; 0 makes one tile of the whole EFB).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 348
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 12",
-     "belongs_to": "link 19; refines QTD23 (staged in `expert-dolphin-link19-04`): at 2x or 3x each miss adds a downsample draw",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QUD21",
-     "kind": "D",
-     "line": 42,
-     "text": "Dolphin's `Hacks/EFBAccessDeferInvalidation` defaults to false (`GraphicsSettings.cpp`), so every flushed draw invalidates the EFB peek cache at once and the next peek after any draw misses (the note's reading of `InvalidatePeekCache()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 348
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 12",
-     "belongs_to": "link 19; adds to QTL1 (staged in `expert-dolphin-link19-04`): a candidate setting if NFL Street's peeks stall",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QUD22",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Dolphin's EFB depth format is D32F, or D24_S8 when `BUG_BROKEN_D32F_CLEAR` matches (Qualcomm's Vulkan driver); the EFB size is the native size times the scale, capped in one step at `MaxTextureSize / EFB_WIDTH` (`CalculateTargetSize()`).",
      "label": "[doc]",
      "labels": [
@@ -5498,7 +5282,7 @@
     {
      "id": "QUD23",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Dolphin's GFX `Settings/InternalResolution` defaults to 1 and `Settings/MaxInternalResolution` to 12 (`GraphicsSettings.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -5524,65 +5308,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD24",
-     "kind": "D",
-     "line": 45,
-     "text": "Dolphin presents at emulated scan-out: `Video_OutputXFB()` on the CPU thread pushes `Presenter::ViSwap()` with a target host time; with `ImmediateXFBEnable` it presents at the copy itself, and GFX `Hacks/CapImmediateXFB` (default false) limits that to one per field.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 373
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 14",
-     "belongs_to": "link 19; adds to L19.16 (each game runs at its own rate)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "L19.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD25",
-     "kind": "D",
-     "line": 46,
-     "text": "Dolphin's `Presenter::Present()` sleeps under `m_swap_mutex` until the presentation time (`CoreTiming::SleepUntil()`), then calls `PresentBackbuffer()`; with `SmoothEarlyPresentation` off (default) it presents at the intended time, or at once with `ImmediateXFBEnable` or `RushFramePresentation`. The pacing commits `c2a1dce2`, `16260040` and `cc331feb` are in release 2512.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 373
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 14",
-     "belongs_to": "link 19; adds to L19.16",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "L19.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QUD26",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "Dolphin's video frame dumps need `HAVE_FFMPEG`; the Android `build.gradle.kts` passes no FFmpeg option and `Externals/FFmpeg-bin` holds Windows binaries, so whether the Android build has video dumps was not read.",
      "label": "[doc]",
      "labels": [
@@ -5608,7 +5336,7 @@
     {
      "id": "QUD27",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "VideoCommon commits after tag 2609 that the notes list: `4fb368cf` (vertex-manager contract), `8c1f30bb`, `f5438ce0` (save-state FIFO bounds check), `6103e4f5`, `9c60ba93` and `f22dd867` (`VertexLoaderARM64` optimisations) and `63557b8a` (FPS arithmetic, 13 Nov 2026); none is an ancestor of tag 2609.",
      "label": "[doc]",
      "labels": [
@@ -5636,7 +5364,7 @@
     {
      "id": "QUD28",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "Dolphin destroys pipelines only after the GPU is idle (`CheckForConfigChanges()` and `AbstractGfx::OnConfigChanged()` call `WaitForGPUIdle()`), and caches and pipeline maps change only on the video thread; workers only create shaders and pipelines.",
      "label": "[doc]",
      "labels": [
@@ -5662,7 +5390,7 @@
     {
      "id": "QUD29",
      "kind": "D",
-     "line": 50,
+     "line": 46,
      "text": "Fixes in VideoCommon with their first release: `ec36fce7` (queries put back around the draw after a Mali driver broke) in 2509; `21ac489d` (`FinishedRendering()` after `BeginUtilityDrawing()`, wrong Vulkan layout) and `700abd68` (AsyncRequests passthrough set once) in 2512; `f5438ce0` (save-state FIFO offsets checked) not in 2609.",
      "label": "[doc]",
      "labels": [
@@ -5686,35 +5414,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD30",
-     "kind": "D",
-     "line": 51,
-     "text": "Quirks in Dolphin's VideoCommon at the pin, none known to be hit: `ShaderCache::Reload()` closes the UID cache file and never reopens it, so pipelines first seen after a host-config change are not recorded that session; in `Synchronous` mode a UID still queued from the UID cache is compiled again on the video thread.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 435
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), \"Pitfalls\"",
-     "belongs_to": "link 19; new: an in-game MSAA change also stops the pipeline list growing until restart",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QUD31",
      "kind": "D",
-     "line": 52,
+     "line": 47,
      "text": "iwubcode's texture-cache and resource series in Dolphin (Aug–Nov 2026) says more is coming ('a future enhancement', 'Materials in the future'); with `4fb368cf` and the Oct 2026 arm64 vertex-loader paths it is the moving part of VideoCommon at the pin.",
      "label": "[doc]",
      "labels": [
@@ -5740,7 +5442,7 @@
     {
      "id": "QUD32",
      "kind": "D",
-     "line": 53,
+     "line": 48,
      "text": "Not read in the VideoCommon note: the shader generators, TEV and texture decoders, `TextureCacheBase.cpp` beyond the functions named, the graphics-mod JSON format and `FrameDumpFFMpeg.cpp`; nothing was measured on a Fold 7.",
      "label": "[doc]",
      "labels": [
@@ -5768,7 +5470,7 @@
     {
      "id": "QUD33",
      "kind": "D",
-     "line": 54,
+     "line": 49,
      "text": "Dolphin's Vulkan back end uses one instance (API at most 1.2), one device, one graphics and one present queue and one VMA allocator; only the video thread records commands, and the optional 'VK submission thread' only submits and presents.",
      "label": "[doc]",
      "labels": [
@@ -5792,64 +5494,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD34",
-     "kind": "D",
-     "line": 55,
-     "text": "Dolphin's Vulkan back end has `NUM_COMMAND_BUFFERS` = 8 and `NUM_FRAMES_IN_FLIGHT` = 2 (`Source/Core/VideoBackends/Vulkan/Constants.h`), so presenting frame N waits until the GPU has finished frame N−1 and the CPU records at most one frame ahead (the note's reading of `SubmitCommandBuffer()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 1",
-     "belongs_to": "link 19; new: Dolphin's own latency bound on the phone",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QUD35",
-     "kind": "D",
-     "line": 56,
-     "text": "Dolphin matches its driver-bug table once per device (`DriverDetails::Init()`): on Android, Qualcomm's own driver matches up to seven Vulkan entries and Turnip, classed as Mesa, matches one; every pipeline goes through one `VkPipelineCache` saved per shader host config and dropped when the vendor, device or cache UUID differs.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 1",
-     "belongs_to": "link 19; refines D19.13 and D19.14 with the counts",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.13",
-      "D19.14"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QUD36",
      "kind": "D",
-     "line": 57,
+     "line": 50,
      "text": "Dolphin's Android JNI `Source/Android/jni/GpuDriver.cpp` reports the system driver's ID and version (split with `VK_API_VERSION_MAJOR`, `_MINOR`, `_PATCH`) and whether custom drivers can load (`supportsCustomDriverLoading`).",
      "label": "[doc]",
      "labels": [
@@ -5877,7 +5524,7 @@
     {
      "id": "QUD37",
      "kind": "D",
-     "line": 58,
+     "line": 51,
      "text": "Dolphin's Vulkan `PopulateBackendInfo()` assumes, among others, background compiling, shader binaries, copy to VRAM, reversed depth range, dynamic vertex loader and HDR output true, and dual-source blend, geometry shaders, bounding box, depth clamp, BC formats, logic op and large points false until the device says otherwise; `bSupportsPipelineCacheData` is false ('Handled via pipeline caches').",
      "label": "[doc]",
      "labels": [
@@ -5901,35 +5548,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD38",
-     "kind": "D",
-     "line": 59,
-     "text": "Dolphin's Vulkan back end enables large points only when the device has `largePoints` and a point-size range from at most 1 to at least 16, with the comment 'Some devices don't support point sizes >1 (e.g. Adreno)' (`VulkanContext.cpp`); otherwise EFB pokes are drawn as triangles.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 125
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.3",
-     "belongs_to": "link 19; new: an Adreno-specific path; the Adreno 830's point-size range is unread",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QUD39",
      "kind": "D",
-     "line": 60,
+     "line": 52,
      "text": "Three Dolphin driver bugs remove Vulkan features at device read: `BUG_PRIMITIVE_RESTART`, `BUG_BROKEN_REVERSED_DEPTH_RANGE` and `BUG_BROKEN_DYNAMIC_SAMPLER_INDEXING`; the settings UI's probe (`VideoBackend::InitBackendInfo()`) never calls `InitDriverDetails()`, so its bug-gated flags reflect whatever table the process last matched (the note's inference).",
      "label": "[doc]",
      "labels": [
@@ -5955,27 +5576,9 @@
      "contradicts": []
     },
     {
-     "id": "QUL2",
-     "kind": "L",
-     "line": 66,
-     "text": "A driver A/B in Dolphin changes the capability flags, the bug entries and the shader host config together, so each arm also starts from separate shader-cache files; the Turnip arm's first session is a warm-up too.",
-     "from_chain": [
-      "C19.3"
-     ],
-     "from_staged": [
-      "QUD2",
-      "QUD35",
-      "QUD39"
-     ],
-     "belongs_to": "link 19; adds to O19.2",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QUO1",
      "kind": "O",
-     "line": 72,
+     "line": 63,
      "text": "How often NFL Street peeks the EFB per frame in Dolphin",
      "how": "Settings › Graphics Settings › Statistics, overlay stats (`Settings/OverlayStats`), which count EFB peeks and pokes per frame",
      "needs": "Dolphin 2609b and the game on the phone",
@@ -5984,7 +5587,7 @@
     {
      "id": "QUO2",
      "kind": "O",
-     "line": 73,
+     "line": 64,
      "text": "The Adreno 830's `pointSizeRange` and `largePoints` on Qualcomm's 512.800.39 and on Turnip",
      "how": "`vulkaninfo` on the phone, or the driver's Vulkan profile (O11-style read)",
      "needs": "adb and a Vulkan info tool",
@@ -6361,63 +5964,9 @@
      "contradicts": []
     },
     {
-     "id": "QVD2",
-     "kind": "D",
-     "line": 36,
-     "text": "Dolphin's `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` has a Vulkan entry for `OS_ANDROID` with every vendor and driver and no version range (`DriverDetails.cpp`), so on Android the automatic precompile thread count is 1 on any driver, Turnip included (`GetShaderPreCompilerThreads()`, `VideoConfig.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "4.1",
-       "heading": "",
-       "found_at_line": 148
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 4.1",
-     "belongs_to": "link 19; confirms D19.18 and extends it to Turnip",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QVD3",
-     "kind": "D",
-     "line": 37,
-     "text": "Dolphin's Vulkan back end keeps `NUM_COMMAND_BUFFERS` = 8 slots, each with an init buffer for uploads and layout changes and a draw buffer, a fence and an acquire semaphore; uploads go into the init buffer, submitted ahead of the slot's draws, so a texture upload between two draws does not end the render pass.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 199
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 5",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QVD4",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "Dolphin's Vulkan descriptor pools are per frame in flight (2), with `DESCRIPTOR_SETS_PER_POOL` = 1024 sets each (`CommandBufferManager.h`); on frame advance one pool is reset, or several are replaced by one sized to the high-water mark.",
      "label": "[doc]",
      "labels": [
@@ -6443,7 +5992,7 @@
     {
      "id": "QVD5",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "With threaded submission, Dolphin pushes each command buffer to the 'VK submission thread', a single-producer `WorkQueueThreadSP` (`ec940e6a`, in release 2509) that only the video thread may push to; a submit that must wait for completion first waits for that thread to go idle.",
      "label": "[doc]",
      "labels": [
@@ -6469,7 +6018,7 @@
     {
      "id": "QVD6",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Dolphin's Vulkan submits that wait for the GPU: a readback whose copy is still in the current buffer (`VKStagingTexture::Flush()`), every bounding-box read (`VKBoundingBox::Read()`), a full perf-query buffer or forced results, and surface, swap-chain, VSync, stereo, HDR and sampler changes; presents and VideoCommon's kicks do not wait.",
      "label": "[doc]",
      "labels": [
@@ -6495,7 +6044,7 @@
     {
      "id": "QVD7",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Every Dolphin Vulkan `ExecuteCommandBuffer()` ends the open render pass first and invalidates the cached state after, so the next draw rebinds everything; a full stream ring also forces a submit with a 'waiting for space' warning.",
      "label": "[doc]",
      "labels": [
@@ -6521,7 +6070,7 @@
     {
      "id": "QVD8",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "Dolphin's Vulkan pipelines have only viewport and scissor as dynamic state and no push constants; blend, depth and rasterisation state are baked into each pipeline, keyed by VideoCommon's pipeline UID (`VKPipeline::Create()`, `ObjectCache::CreatePipelineLayouts()`).",
      "label": "[doc]",
      "labels": [
@@ -6547,7 +6096,7 @@
     {
      "id": "QVD9",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Every Dolphin Vulkan render pass has one subpass, store op STORE for colour and depth and stencil DONT_CARE; each framebuffer has a load, a discard and a clear pass (`ObjectCache::GetRenderPass()`).",
      "label": "[doc]",
      "labels": [
@@ -6573,7 +6122,7 @@
     {
      "id": "QVD10",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Dolphin's Vulkan back end ends the EFB render pass at every submit, framebuffer bind, back-buffer bind, present, sampling of a texture not yet in SHADER_READ_ONLY ('Transitioning image in render pass'), `FinishedRendering()`, texture copy or resolve, compute bind, out-of-area clear, bounding-box read or write and perf-query readback. On a tiler such as the Adreno 830 each break and restart costs a full tile store and a full load (the note's inference).",
      "label": "[inferred]",
      "labels": [
@@ -6601,7 +6150,7 @@
     {
      "id": "QVD11",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "A Dolphin EFB copy on Vulkan ends the EFB pass, samples the EFB, draws into a discard pass and restarts the EFB with a load pass; `e599ae37` (18 Oct 2025, in release 2512) added a barrier when an attachment written since its last layout change starts another pass.",
      "label": "[doc]",
      "labels": [
@@ -6627,7 +6176,7 @@
     {
      "id": "QVD12",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "Dolphin's Vulkan stream buffers are host-preferred rings (`VMA_MEMORY_USAGE_AUTO_PREFER_HOST`, 'Host visible VRAM is slower in practice', `VKStreamBuffer.cpp`); the texture upload ring is 32 MiB (`TEXTURE_UPLOAD_BUFFER_SIZE`), and uploads above `STAGING_TEXTURE_UPLOAD_THRESHOLD` = 4 MiB get a temporary staging buffer, a limit kept for HD texture packs (`Constants.h`).",
      "label": "[doc]",
      "labels": [
@@ -6655,7 +6204,7 @@
     {
      "id": "QVD13",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "Dolphin's Vulkan textures are allocated with `VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE` and `VMA_ALLOCATION_CREATE_WITHIN_BUDGET_BIT`, priority 1.0 for render targets; on Qualcomm's Android driver readbacks add a blit through a linear image.",
      "label": "[doc]",
      "labels": [
@@ -6683,7 +6232,7 @@
     {
      "id": "QVD14",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "`~VKPipeline` calls `vkDestroyPipeline()` at once rather than deferring it; Dolphin relies on VideoCommon waiting for GPU idle before any shader reload. DXT1/3/5 map to BC1/2/3 and BPTC to BC7, and the swap chain maps sRGB formats to UNORM.",
      "label": "[doc]",
      "labels": [
@@ -6709,7 +6258,7 @@
     {
      "id": "QVD15",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "Dolphin's Vulkan shaders target SPIR-V 1.3 when the device has subgroup basic, arithmetic, ballot and shuffle in the fragment stage, else 1.0 (`ShaderCompiler.cpp`); a failed compile is dumped to the Dump folder and raises a panic.",
      "label": "[doc]",
      "labels": [
@@ -6735,7 +6284,7 @@
     {
      "id": "QVD16",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "On Android, every surface change reaches Dolphin as a new window (`SurfaceChanged` → `Presenter::ChangeSurface()`; `ResizeSurface()` has no Android caller), and `SurfaceDestroyed` pauses emulation first; at the next `BindBackbuffer()` Dolphin submits, waits and recreates surface and swap chain, panicking 'Recreated surface does not support presenting.' if the queue cannot present.",
      "label": "[doc]",
      "labels": [
@@ -6761,7 +6310,7 @@
     {
      "id": "QVD17",
      "kind": "D",
-     "line": 51,
+     "line": 49,
      "text": "Dolphin's Vulkan swap chain prefers RGB10_A2 (A2B10G10R10) before RGBA8 even with HDR off, uses `minImageCount + 1` images, and picks FIFO with VSync on, else IMMEDIATE ('lowest latency') then MAILBOX (`VKSwapChain.cpp`); `Hardware/VSync` defaults to false.",
      "label": "[doc]",
      "labels": [
@@ -6789,7 +6338,7 @@
     {
      "id": "QVD18",
      "kind": "D",
-     "line": 52,
+     "line": 50,
      "text": "Dolphin ignores `VK_SUBOPTIMAL_KHR` only from the present on Android ('Android 10+ requires prerotation', `CommandBufferManager.cpp`); when `AcquireNextImage()` returns it, `VKGfx::BindBackbuffer()` submits and waits for the GPU, logs 'Resizing swap chain due to suboptimal/out-of-date' at Info level under VIDEO, and resizes the swap chain before acquiring again (`VKGfx.cpp`); the same branch is in tags 2603 and 2609.",
      "label": "[doc]",
      "labels": [
@@ -6817,7 +6366,7 @@
     {
      "id": "QVD19",
      "kind": "D",
-     "line": 53,
+     "line": 51,
      "text": "Dolphin's swap chain asks for the IDENTITY transform whenever the surface supports it, else `currentTransform`, and never pre-rotates.",
      "label": "[doc]",
      "labels": [
@@ -6845,7 +6394,7 @@
     {
      "id": "QVD20",
      "kind": "D",
-     "line": 54,
+     "line": 52,
      "text": "Dolphin's Vulkan caches in the user folder's Cache/Shaders are `Vulkan-Pipeline-<bits>.cache` (the `VkPipelineCache`, shared by all games), `Vulkan-uber-vs/ps-<bits>.cache` and `Vulkan-gs-<bits>.cache` (SPIR-V, shared) and `Vulkan-specialized-vs/ps-<game ID>-<bits>.cache` (SPIR-V, per game), with `<bits>` the shader host config in hex.",
      "label": "[doc]",
      "labels": [
@@ -6871,7 +6420,7 @@
     {
      "id": "QVD21",
      "kind": "D",
-     "line": 55,
+     "line": 53,
      "text": "Every Dolphin update empties all its shader caches (the `LinearDiskCache` header holds the build's revision string); a driver or device change deletes only the `VkPipelineCache` file (vendor, device and `pipelineCacheUUID` checked in `ValidatePipelineCache()`), keeping the SPIR-V. Qualcomm's driver and Turnip differ at least in `backend_reversed_depth_range`, so they keep separate files.",
      "label": "[doc]",
      "labels": [
@@ -6897,7 +6446,7 @@
     {
      "id": "QVD22",
      "kind": "D",
-     "line": 56,
+     "line": 54,
      "text": "Dolphin's GFX `Settings/BackendMultithreading` defaults to true (the submission thread; read at back-end start; Android: Graphics Settings › Advanced › Misc › Backend Multithreading); `ShaderCompilerThreads` −1 means clamp(cores − 3, 1, 4) and the precompiler's automatic count is max(cores − 2, 1) (`GraphicsSettings.cpp`, `VideoConfig.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -6923,7 +6472,7 @@
     {
      "id": "QVD23",
      "kind": "D",
-     "line": 57,
+     "line": 55,
      "text": "Dolphin's Vulkan bounding-box read ends the pass, copies to a readback buffer and waits for the GPU on every call; perf queries are precise only with `occlusionQueryPrecise` (else 'Perf queries will be inaccurate.'). Both are off by default (`Hacks/BBoxEnable`, `GameSpecific/PerfQueriesEnable`).",
      "label": "[doc]",
      "labels": [
@@ -6949,7 +6498,7 @@
     {
      "id": "QVD24",
      "kind": "D",
-     "line": 58,
+     "line": 56,
      "text": "Dolphin's Android custom-driver commits after release 2609: `a8fc326a` ('Allow custom drivers on Mali devices', 28 Oct 2026) and `847ac88a` ('Allow custom drivers regardless of GPU vendor', 27 Nov 2026); neither is an ancestor of tag 2609, and for an Adreno, which already had the option, they change nothing.",
      "label": "[doc]",
      "labels": [
@@ -6977,7 +6526,7 @@
     {
      "id": "QVD25",
      "kind": "D",
-     "line": 59,
+     "line": 57,
      "text": "Dolphin's `003c61b7` ('Vulkan: Fetch driverVersion', committed 30 Sep 2026) and `4ba37f1d` ('Work around Adreno TEV zero input miscompilation', committed 4 Oct 2026) are not ancestors of tag 2609; the notes call `4ba37f1d` the only Vulkan entry with a version range that can match on Android, and it depends on `003c61b7`.",
      "label": "[doc]",
      "labels": [
@@ -7006,7 +6555,7 @@
     {
      "id": "QVD26",
      "kind": "D",
-     "line": 60,
+     "line": 58,
      "text": "Dolphin's Vulkan present semaphores are sized once from the first swap chain and never resized on re-creation, so a later swap chain with more images would index past the end (the note's inference); the bug table is matched in `VulkanContext::Create()` before device creation reads it.",
      "label": "[inferred]",
      "labels": [
@@ -7032,7 +6581,7 @@
     {
      "id": "QVD27",
      "kind": "D",
-     "line": 61,
+     "line": 59,
      "text": "Latent quirks in Dolphin's Vulkan back end at the pin, none known to be hit: `BindBackbuffer()` ignores its clear colour and clears to opaque black; `UploadUtilityUniforms()` does not retry the reserve after submitting; `bSupportsSettingObjectNames` is reset by `PopulateBackendInfo()`, so object names are probably never set; `ReloadPipelineCache()` does not destroy the old `VkPipelineCache` handle.",
      "label": "[inferred]",
      "labels": [
@@ -7058,7 +6607,7 @@
     {
      "id": "QVD28",
      "kind": "D",
-     "line": 62,
+     "line": 60,
      "text": "Dolphin's own advice for a swap-chain fix: test rotation, folding, leaving and returning to the app, and toggling VSync, with the validation layer on before and after; for a new submit trigger prefer `VKGfx::Flush()` (no wait) over `WaitForGPUIdle()`.",
      "label": "[doc]",
      "labels": [
@@ -7084,7 +6633,7 @@
     {
      "id": "QVD29",
      "kind": "D",
-     "line": 63,
+     "line": 61,
      "text": "Not covered by the Vulkan note: libadrenotools itself (a submodule not checked out at the pin), the other back ends, `VKPerfQuery.cpp` beyond flush and readback; nothing was measured on a Fold 7.",
      "label": "[doc]",
      "labels": [
@@ -7112,7 +6661,7 @@
     {
      "id": "QVD30",
      "kind": "D",
-     "line": 64,
+     "line": 62,
      "text": "Dolphin for Android's Gradle project has two modules, `:app` and `:benchmark` (baseline profiles, run on a Gradle-managed `pixel6Api31` with `useConnectedDevices = false`); no generated baseline profile is checked in (no baseline-prof.txt in the tree).",
      "label": "[doc]",
      "labels": [
@@ -7138,7 +6687,7 @@
     {
      "id": "QVD33",
      "kind": "D",
-     "line": 65,
+     "line": 63,
      "text": "Dolphin for Android's native CMake step copies `Data/Sys` into the app's assets (without Sys/Themes), so a Gradle build without it ships stale or no Sys data; lint does not fail the build (`abortOnError = false`).",
      "label": "[doc]",
      "labels": [
@@ -7164,7 +6713,7 @@
     {
      "id": "QVL1",
      "kind": "L",
-     "line": 71,
+     "line": 69,
      "text": "On the cover screen a landscape game needs a 90° or 270° turn (D19.51) and Dolphin asks for IDENTITY; if the phone's driver then returns `VK_SUBOPTIMAL_KHR` from the acquire, Dolphin waits for the GPU and resizes its swap chain on every frame, a far larger cost than the 1–3 ms compositor pass of D19.22. C19.4 (play on the inner screen, held the way that needs no turn) avoids both.",
      "from_chain": [
       "C19.4",
@@ -7184,7 +6733,7 @@
     {
      "id": "QVO1",
      "kind": "O",
-     "line": 77,
+     "line": 75,
      "text": "Whether Qualcomm's 512.800.39 (and Turnip) return `VK_SUBOPTIMAL_KHR` from `vkAcquireNextImageKHR` when Dolphin's IDENTITY swap chain is shown on a rotated surface",
      "how": "Turn on Dolphin's Video log at Info level, play a minute on the cover screen in landscape, and count 'Resizing swap chain due to suboptimal/out-of-date' lines in logcat",
      "needs": "adb, Dolphin 2609b, a game",
@@ -7193,7 +6742,7 @@
     {
      "id": "QVO2",
      "kind": "O",
-     "line": 78,
+     "line": 76,
      "text": "Whether `ShaderCompilerThreads = -1` (up to 4 workers on the 8 Elite) shortens NFL Street's compile stutter without heat cost",
      "how": "One cool session each with 1 and −1, Hybrid Ubershaders, with Show Frame Times on",
      "needs": "Dolphin 2609b on the phone",

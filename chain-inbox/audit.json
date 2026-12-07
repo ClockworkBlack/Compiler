@@ -2835,61 +2835,10 @@
    "from": ""
   },
   {
-   "id": "QKD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.8: compare before folding in"
-   ],
-   "text": "Dolphin's VMA allocator uses `VMA_ALLOCATOR_CREATE_EXTERNALLY_SYNCHRONIZED_BIT` and 64 MiB large-heap blocks (`preferredLargeHeapBlockSize = 64 << 20`, `CreateAllocator()`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.2",
-   "belongs_to": "link 19: memory grows in 64 MiB steps, relevant to the phone's memory pressure (L7.8)",
-   "links": [
-    7,
-    19
-   ],
-   "touches": [
-    "L7.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QKD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.55: compare before folding in"
-   ],
-   "text": "`BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY` (Qualcomm, Android) makes `VKStagingTexture` blit a single-sample readback into a linear image with `vkCmdBlitImage` before the buffer copy (`Source/Core/VideoBackends/Vulkan/VKTexture.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 4.2",
-   "belongs_to": "link 19: EFB access (GN7.ini turns it on, D19.55) takes this extra blit on the system driver",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.55"
-   ],
-   "from": ""
-  },
-  {
    "id": "QKD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:27",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2910,7 +2859,7 @@
    "id": "QKD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:28",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2935,7 +2884,7 @@
    "id": "QKD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:29",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2961,7 +2910,7 @@
    "id": "QKD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:30",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2986,7 +2935,7 @@
    "id": "QKD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:31",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3285,35 +3234,10 @@
    "from": ""
   },
   {
-   "id": "QOD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S19.3: compare before folding in"
-   ],
-   "text": "Dolphin opens a custom driver on Android arm64 only when `DriverLibName` is set and `SupportsCustomDriver()` (`android_get_device_api_level() >= 28`) is true, through `adrenotools_open_libvulkan()`; if that fails it logs \"Loading driver {} failed.\" and then \"Loading system driver\" (both warnings, log type Host GPU) and falls back to the system library without telling the user (`VulkanLoader.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1",
-   "belongs_to": "link 19: in the Turnip arm (S19.3) the log must show \"Successfully loaded driver\", or the session ran on Qualcomm's driver",
-   "links": [
-    19
-   ],
-   "touches": [
-    "S19.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "QOD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3334,7 +3258,7 @@
    "id": "QOD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3359,7 +3283,7 @@
    "id": "QOD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3381,77 +3305,10 @@
    "from": ""
   },
   {
-   "id": "QOD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GFX defaults: `BackendMultithreading` true (read when the back end starts), `CommandBufferExecuteInterval` 100, `ShaderCompilerThreads` 1, `ShaderPrecompilerThreads` −1, `WaitForShadersBeforeStarting` false, `ShaderCache` true (`GraphicsSettings.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14",
-   "belongs_to": "link 19: one async compile worker by default",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`ShaderCompilerThreads` −1 gives clamp(cores − 3, 1, 4), so 4 on the Fold 7's 8 cores [inferred]; `ShaderPrecompilerThreads` matters only with Compile Shaders Before Starting on, and its automatic value is 1 on Android because `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` is set for every Android driver on Vulkan and OpenGL (`VideoConfig.cpp`, `DriverDetails.cpp`). Neither key is in the Android settings model",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14",
-   "belongs_to": "link 19: more compile workers need an INI edit, not a menu item",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13: compare before folding in"
-   ],
-   "text": "Host GPU log lines to read: \"Using Vulkan 1.x, supported: …\", \"Loading driver: …\", \"Successfully loaded driver: …\"; Video: \"Enabling extension: …\", \"Pipeline cache failed validation: …\". `EnableValidationLayer` defaults to false, and Dolphin ships no validation layer on Android; which vendor and driver Dolphin classed the phone's driver as is not logged by `InitDriverDetails()`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), \"How to check\"",
-   "belongs_to": "link 19: whether Dolphin classes the Fold 7's Turnip as Mesa (D19.13) cannot be read from its log directly",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "QOD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3472,7 +3329,7 @@
    "id": "QOD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3493,7 +3350,7 @@
    "id": "QOD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3514,7 +3371,7 @@
    "id": "QOD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3539,7 +3396,7 @@
    "id": "QOD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3560,7 +3417,7 @@
    "id": "QOD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3581,7 +3438,7 @@
    "id": "QOD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3606,7 +3463,7 @@
    "id": "QOD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3627,7 +3484,7 @@
    "id": "QOD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3652,7 +3509,7 @@
    "id": "QOD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3673,7 +3530,7 @@
    "id": "QOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3693,7 +3550,7 @@
    "id": "QOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4636,52 +4493,10 @@
    "from": ""
   },
   {
-   "id": "QUD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Dolphin EFB peek that misses its tile runs `PopulateEFBCache()`: downsample to 1× with a utility draw when the internal resolution is not 1×, copy to a readback staging texture and `Flush()` it, which waits for the GPU; tile size `Hacks/EFBAccessTileSize` (64; 0 makes one tile of the whole EFB).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 12",
-   "belongs_to": "link 19; refines QTD23 (staged in `expert-dolphin-link19-04`): at 2x or 3x each miss adds a downsample draw",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QUD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `Hacks/EFBAccessDeferInvalidation` defaults to false (`GraphicsSettings.cpp`), so every flushed draw invalidates the EFB peek cache at once and the next peek after any draw misses (the note's reading of `InvalidatePeekCache()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 12",
-   "belongs_to": "link 19; adds to QTL1 (staged in `expert-dolphin-link19-04`): a candidate setting if NFL Street's peeks stall",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QUD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4706,7 +4521,7 @@
    "id": "QUD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4728,60 +4543,10 @@
    "from": ""
   },
   {
-   "id": "QUD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L19.16: compare before folding in"
-   ],
-   "text": "Dolphin presents at emulated scan-out: `Video_OutputXFB()` on the CPU thread pushes `Presenter::ViSwap()` with a target host time; with `ImmediateXFBEnable` it presents at the copy itself, and GFX `Hacks/CapImmediateXFB` (default false) limits that to one per field.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 14",
-   "belongs_to": "link 19; adds to L19.16 (each game runs at its own rate)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QUD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L19.16: compare before folding in"
-   ],
-   "text": "Dolphin's `Presenter::Present()` sleeps under `m_swap_mutex` until the presentation time (`CoreTiming::SleepUntil()`), then calls `PresentBackbuffer()`; with `SmoothEarlyPresentation` off (default) it presents at the intended time, or at once with `ImmediateXFBEnable` or `RushFramePresentation`. The pacing commits `c2a1dce2`, `16260040` and `cc331feb` are in release 2512.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 14",
-   "belongs_to": "link 19; adds to L19.16",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "QUD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4802,7 +4567,7 @@
    "id": "QUD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4827,7 +4592,7 @@
    "id": "QUD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4848,7 +4613,7 @@
    "id": "QUD29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4866,31 +4631,10 @@
    "from": ""
   },
   {
-   "id": "QUD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Quirks in Dolphin's VideoCommon at the pin, none known to be hit: `ShaderCache::Reload()` closes the UID cache file and never reopens it, so pipelines first seen after a host-config change are not recorded that session; in `Synchronous` mode a UID still queued from the UID cache is compiled again on the video thread.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), \"Pitfalls\"",
-   "belongs_to": "link 19; new: an in-game MSAA change also stops the pipeline list growing until restart",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QUD31",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4911,7 +4655,7 @@
    "id": "QUD32",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4936,7 +4680,7 @@
    "id": "QUD33",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4954,57 +4698,10 @@
    "from": ""
   },
   {
-   "id": "QUD34",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's Vulkan back end has `NUM_COMMAND_BUFFERS` = 8 and `NUM_FRAMES_IN_FLIGHT` = 2 (`Source/Core/VideoBackends/Vulkan/Constants.h`), so presenting frame N waits until the GPU has finished frame N−1 and the CPU records at most one frame ahead (the note's reading of `SubmitCommandBuffer()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 1",
-   "belongs_to": "link 19; new: Dolphin's own latency bound on the phone",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QUD35",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13, D19.14: compare before folding in"
-   ],
-   "text": "Dolphin matches its driver-bug table once per device (`DriverDetails::Init()`): on Android, Qualcomm's own driver matches up to seven Vulkan entries and Turnip, classed as Mesa, matches one; every pipeline goes through one `VkPipelineCache` saved per shader host config and dropped when the vendor, device or cache UUID differs.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 1",
-   "belongs_to": "link 19; refines D19.13 and D19.14 with the counts",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.13",
-    "D19.14"
-   ],
-   "from": ""
-  },
-  {
    "id": "QUD36",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5029,7 +4726,7 @@
    "id": "QUD37",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5047,31 +4744,10 @@
    "from": ""
   },
   {
-   "id": "QUD38",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's Vulkan back end enables large points only when the device has `largePoints` and a point-size range from at most 1 to at least 16, with the comment 'Some devices don't support point sizes >1 (e.g. Adreno)' (`VulkanContext.cpp`); otherwise EFB pokes are drawn as triangles.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.3",
-   "belongs_to": "link 19; new: an Adreno-specific path; the Adreno 830's point-size range is unread",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QUD39",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5093,32 +4769,10 @@
    "from": ""
   },
   {
-   "id": "QUL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A driver A/B in Dolphin changes the capability flags, the bug entries and the shader host config together, so each arm also starts from separate shader-cache files; the Turnip arm's first session is a warm-up too.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to O19.2",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.3",
-    "O19.2"
-   ],
-   "from": "QUD2, QUD35, QUD39, C19.3"
-  },
-  {
    "id": "QUO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:72",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5135,7 +4789,7 @@
    "id": "QUO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:73",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5174,56 +4828,10 @@
    "from": ""
   },
   {
-   "id": "QVD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.18: compare before folding in"
-   ],
-   "text": "Dolphin's `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` has a Vulkan entry for `OS_ANDROID` with every vendor and driver and no version range (`DriverDetails.cpp`), so on Android the automatic precompile thread count is 1 on any driver, Turnip included (`GetShaderPreCompilerThreads()`, `VideoConfig.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 4.1",
-   "belongs_to": "link 19; confirms D19.18 and extends it to Turnip",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QVD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's Vulkan back end keeps `NUM_COMMAND_BUFFERS` = 8 slots, each with an init buffer for uploads and layout changes and a draw buffer, a fence and an acquire semaphore; uploads go into the init buffer, submitted ahead of the slot's draws, so a texture upload between two draws does not end the render pass.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 5",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QVD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5244,7 +4852,7 @@
    "id": "QVD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5265,7 +4873,7 @@
    "id": "QVD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5286,7 +4894,7 @@
    "id": "QVD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5307,7 +4915,7 @@
    "id": "QVD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5328,7 +4936,7 @@
    "id": "QVD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5349,7 +4957,7 @@
    "id": "QVD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5374,7 +4982,7 @@
    "id": "QVD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5395,7 +5003,7 @@
    "id": "QVD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5420,7 +5028,7 @@
    "id": "QVD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5445,7 +5053,7 @@
    "id": "QVD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5466,7 +5074,7 @@
    "id": "QVD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5487,7 +5095,7 @@
    "id": "QVD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5508,7 +5116,7 @@
    "id": "QVD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5533,7 +5141,7 @@
    "id": "QVD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5558,7 +5166,7 @@
    "id": "QVD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5583,7 +5191,7 @@
    "id": "QVD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5604,7 +5212,7 @@
    "id": "QVD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5625,7 +5233,7 @@
    "id": "QVD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5646,7 +5254,7 @@
    "id": "QVD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5667,7 +5275,7 @@
    "id": "QVD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5692,7 +5300,7 @@
    "id": "QVD25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5718,7 +5326,7 @@
    "id": "QVD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5739,7 +5347,7 @@
    "id": "QVD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5760,7 +5368,7 @@
    "id": "QVD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5781,7 +5389,7 @@
    "id": "QVD29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5806,7 +5414,7 @@
    "id": "QVD30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5827,7 +5435,7 @@
    "id": "QVD33",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5848,7 +5456,7 @@
    "id": "QVL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5872,7 +5480,7 @@
    "id": "QVO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:77",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5889,7 +5497,7 @@
    "id": "QVO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:78",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:76",
    "ok": true,
    "problems": [],
    "notes": [],

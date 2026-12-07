@@ -192,7 +192,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 11): Dolphin's Vulkan start-up, its driver-bug table and the 2026 driver work
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link12.md
 
@@ -220,7 +220,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 19 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 15 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link17-03.md
 
@@ -260,16 +260,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link19-05.md
 
 - **Title:** expert/dolphin, link 19: VideoCommon's config latching, batching, shader caches, copies and presentation; the Vulkan back end's shape
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 26 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-dolphin-link19-06.md
 
 - **Title:** expert/dolphin, link 19: Dolphin's Vulkan back end at work (submission, passes on a tiler, caches, the Android swap chain) and the Android Gradle project
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 31 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 29 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-dolphin-link19-07.md
 

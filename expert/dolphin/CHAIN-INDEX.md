@@ -164,11 +164,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 11. Framebuffer copies as data paths | D19.302, D19.303, D19.304, D19.305 |
 | 12. CPU access to the frame (EFB peeks and pokes) | (the file as a whole) |
 | 13. Custom textures, assets and graphics mods | D19.116, D19.117, D19.118, D19.119 |
-| 14. Presentation | (the file as a whole) |
+| 14. Presentation | D19.306, D19.307 |
 | 15. Performance metrics and statistics | D19.120, D19.121, D19.122, D19.123 |
 | 16. History, January 2025 to the pin | (the file as a whole) |
 | Invariants | (the file as a whole) |
-| Pitfalls | (the file as a whole) |
+| Pitfalls | D19.308 |
 | How to change it | (the file as a whole) |
 | How to check | (the file as a whole) |
 | In flux at the pin | (the file as a whole) |
@@ -183,19 +183,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | (the file as a whole) |
+| 1. The model in one screen | D19.309, D19.310 |
 | 2. Map | (the file as a whole) |
 | 3. Start-up: library, instance, device, capabilities | (inside it) |
 | · 3.1 Loading the library, and a user-supplied driver on Android | D19.67 |
 | · 3.2 Instance and device | D19.133, D19.134, D19.135, D19.136 |
-| · 3.3 The capability struct | (the file as a whole) |
+| · 3.3 The capability struct | D19.311 |
 | · 3.4 Identifying the driver | D19.58 |
 | 4. Driver workarounds (DriverDetails) | (inside it) |
 | · 4.1 How matching works | (the file as a whole) |
 | · 4.2 Every Vulkan entry that can match on the Fold 7 | D19.137 |
 | · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | D19.59 |
 | · 4.4 Adding an entry | D19.139 |
-| 5. Command buffers and submission | (the file as a whole) |
+| 5. Command buffers and submission | D19.315 |
 | 6. When the back end submits, and why | (the file as a whole) |
 | 7. State tracking and binding | (the file as a whole) |
 | 8. Render passes, and what a tiled GPU pays | (the file as a whole) |
@@ -204,13 +204,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 11. Shaders: GLSL to SPIR-V | (the file as a whole) |
 | 12. Swap chain and presentation on Android | (the file as a whole) |
 | 13. On-disk caches | (the file as a whole) |
-| 14. Multithreading options and their defaults | (the file as a whole) |
+| 14. Multithreading options and their defaults | D19.312, D19.313 |
 | 15. Bounding box and perf queries | (the file as a whole) |
 | 16. History, January 2025 to the pin | (the file as a whole) |
 | Invariants | (the file as a whole) |
 | Pitfalls | (the file as a whole) |
 | How to change it | (the file as a whole) |
-| How to check | (the file as a whole) |
+| How to check | D19.314 |
 | In flux at the pin | (the file as a whole) |
 | Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |
