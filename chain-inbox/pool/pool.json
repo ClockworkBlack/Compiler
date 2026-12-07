@@ -3085,6 +3085,467 @@
     14
    ],
    "chain_cites_url": false
+  },
+  {
+   "id": "PD231",
+   "event": "commit:banana-native:2380edc70105",
+   "date": "2026-12-07",
+   "section": "commit",
+   "data": "Banana Native commit 2380edc70105 “Merge pull request 'vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL' (#846) from …” (7 Dec 2026)  · matches \"GPU clock\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/2380edc7010525cbabc52a4418def2d8dd95e92d",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/2380edc7010525cbabc52a4418def2d8dd95e92d"
+   ],
+   "links": [
+    11
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD232",
+   "event": "item:banana-native:#845:merged:2026-12-07",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Banana Native #845 “Docs: Ocarina of Time follow-up to #701: Turnip R3 against Banners-AIO, driver lines name the AYN …”: open → merged (7 Dec 2026) . Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD233",
+   "event": "item:banana-native:#846:merged:2026-12-07",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Banana Native #846 “vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL”: open → merged (7 Dec 2026) . Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD234",
+   "event": "match:banana-native:#523",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #523 “vk\\_android: look ahead across RenderControl conditions in mesh compute emulation” (open, 6 Dec 2026)  · matches \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/523",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/523"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD235",
+   "event": "match:banana-native:#864",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #864 “Log changed Game settings as \\[adv\\] lines” (open, 7 Dec 2026)  · matches \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/864",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/864"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD236",
+   "event": "match:banana-native:#869",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #869 “Write back a profile's GPU-drawn thumbnail target” (open, 7 Dec 2026)  · matches qualcomm-driver, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/869",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/869"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD237",
+   "event": "match:banana-native:#870",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #870 “Keep large memory pools placed by parts on low-RAM devices (Xenoblade Chronicles 3 - NS2)” (open, 7 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/870",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/870"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD238",
+   "event": "match:banana-native:#872",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #872 “Flip a forward-Z game's depth before the FSR 3.1 passes” (open, 7 Dec 2026)  · matches qualcomm-driver, frame-generation https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/872",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/872"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD239",
+   "event": "match:banana-native:#875",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #875 “Frame generation: keep the display at the generated rate, and present times on the refresh grid” (open, 7 Dec 2026)  · matches \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/875",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/875"
+   ],
+   "links": [
+    18
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD240",
+   "event": "match:banana-native:#877",
+   "date": "2026-12-07",
+   "section": "issue",
+   "data": "Banana Native #877 “vk\\_android: NDSR stand-ins take an RGBA8 output and the network's rectangles” (open, 7 Dec 2026)  · matches adreno-830, \"Adreno 830\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/877",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/877"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD241",
+   "event": "merged:banana-native:#781",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #781 “Decode Scimitar v27 LZO1X in Android Prepare” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/781",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/781"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD242",
+   "event": "merged:banana-native:#782",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #782 “Reuse completed Android shader scans during fallback” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/782",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/782"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD243",
+   "event": "merged:banana-native:#783",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #783 “Use the measured Android shader translation defaults” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/783",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/783"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD244",
+   "event": "merged:banana-native:#785",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Banana Native merged #785 “Prepare All-Stars subprograms and capture guest Vulkan shaders on Android” (1 Dec 2026)  · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/785",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/785"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD245",
+   "event": "merged:banana-native:#786",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #786 “Generate provisional Android profiles from a dump” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/786",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/786"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD246",
+   "event": "merged:banana-native:#826",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #826 “hle\\_fpslock: VMODE\\_I32, a frame interval with a 60 fps mode byte” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/826",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/826"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD247",
+   "event": "merged:banana-native:#844",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #844 “Test runs: the stall watchdog counts no stall while a library applet (the controller join screen) waits for the player” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/844",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/844"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD248",
+   "event": "merged:banana-native:#847",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #847 “NVN submit: copy runs of records whole and expand compact records in place” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/847",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/847"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD249",
+   "event": "merged:banana-native:#852",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #852 “Find a texture cache prune's texture IDs in one registry pass” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/852",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/852"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD250",
+   "event": "merged:banana-native:#862",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #862 “nxlaunch: read all start arguments first and refuse a missing or unreadable one” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/862",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/862"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD251",
+   "event": "merged:banana-native:#863",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "Banana Native merged #863 “Keep player values out of the launcher's \\[adv\\], env, build and arg log lines” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/863",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/863"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD252",
+   "event": "merged:banana-native:#867",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Banana Native merged #867 “Show the Shaders dialog's choices” (7 Dec 2026)  · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/867",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/867"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD253",
+   "event": "merged:gamenative:#2371",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2371 “download: survive a mainland-China network (CDN fallback, pre-flight probe, host cooldown)” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2371",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2371"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD254",
+   "event": "merged:gamenative:#2505",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2505 “Bump version to 1.4.1” (25 Nov 2026)  https://github.com/utkarshdalal/GameNative/pull/2505",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2505"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD255",
+   "event": "merged:gamenative:#2507",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2507 “Point README download links at v1.4.1” (25 Nov 2026)  https://github.com/utkarshdalal/GameNative/pull/2507",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2507"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD256",
+   "event": "merged:gamenative:#2510",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2510 “Optimize: Potato is done when Performance is done” (26 Nov 2026)  · matches \"FPS limiter\" https://github.com/utkarshdalal/GameNative/pull/2510",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2510"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD257",
+   "event": "merged:gamenative:#2512",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2512 “HTML5: Electron apps whose main serves the page over https” (26 Nov 2026)  https://github.com/utkarshdalal/GameNative/pull/2512",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2512"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD258",
+   "event": "merged:gamenative:#2582",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2582 “bumped version code again for google play” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2582",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2582"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD259",
+   "event": "merged:gamenative:#2583",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2583 “Point README download links at v1.4.2” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2583",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2583"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD260",
+   "event": "merged:gamenative:#2584",
+   "date": "2026-12-07",
+   "section": "merged",
+   "data": "GameNative merged #2584 “XR builds check for updates and get the XR APK” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2584",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/pull/2584"
+   ],
+   "links": [
+    16
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD261",
+   "event": "news:gamingonlinux|https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/",
+   "date": "2026-12-07",
+   "section": "news",
+   "data": "GamingOnLinux: “GE-Proton 11-17 brings plenty more Wayland fixes” (7 Dec 2026)  · translation https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/",
+   "label": "[lead]",
+   "urls": [
+    "https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD262",
+   "event": "page:gn-fold7:be85be2571b36342",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Will GameNative run on the Samsung Galaxy Z Fold7? 1,252 games tested changed (45 lines added, 45 removed)  https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD263",
+   "event": "page:gn-gtav-enhanced:cc250f12dd4680c7",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices changed (30 lines added, 30 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD264",
+   "event": "page:gn-gtav-legacy-fold7:ad250c64517b8cc0",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative changed (6 lines added, 6 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD265",
+   "event": "release:gamenative:v1.4.2",
+   "date": "2026-12-07",
+   "section": "look",
+   "data": "GameNative released v1.4.2 (7 Dec 2026) · newer than the research knows (v1.4.1, 25 Nov 2026)  https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2"
+   ],
+   "links": [],
+   "chain_cites_url": true
   }
  ]
 }
