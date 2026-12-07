@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+B10.11	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.1	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.5	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.7	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.10	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.12	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.13	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.14	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+C10.15	wrong	handoff/2026-12-06-merge/step6 n/a; ls chain-inbox: folder is 2026-12-04-gemini-research-2; f7_sitting.sh header lines 12-36 (GET_POLICY default 1)	the row writes "chain-inbox/2028-12-04-gemini-research-2/f7_sitting.sh"; the folder is 2026-12-04-gemini-research-2 (O10.14 links it so)	Replace "2028-12-04-gemini-research-2" with "2026-12-04-gemini-research-2"
+C10.16	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.3	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.4	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.5	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.11	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.13	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.16	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.19	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.20	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.24	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.25	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.26	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.27	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.28	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.29	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.30	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.31	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.32	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.33	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.34	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.35	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.36	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.37	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none
+L10.38	wrong	git show cd6fcd53 (L10.38 as moved from L22.2: "MemAvailable (8,000 MiB or more)"); chain C5.29 now says 8,000 MiB	the Was-quote says "read MemAvailable (8,500 MiB or more)"; the replaced line and C5.29 say 8,000 MiB	In the Was: quote replace "8,500 MiB or more" with "8,000 MiB or more"
+L10.39	ok	chain show of every From/Rests-on ID and their cited reports/logs; kit code where named	none	none

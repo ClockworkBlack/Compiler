@@ -3,3 +3,15 @@ C7.6	ok	kit/f7kit/stats.py:80-176 (wilson, late_events, late_pct_95, FLOOR_MIN_M
 C7.7	ok	kit/wine/ENHANCED.md step 5 and stop rules; research/adreno-830/README.md:359 (4.1 table, corrected 3 Dec); chain D7.32, D17.26, D17.33, D8.24, L7.15, O7.3	none	none
 C7.8	ok	research/fps/07-proving-a-30-fps-floor.md section 5 (Length, Repeats rows); chain L20.39, C20.3, L7.41	none	none
 L7.2	wrong	research/fps/02-fold-7-heat-power-and-samsung-limits.md:11 (58 fps uncapped is the result, not the share); chain D5.8 (median 51.75 %, about 52 %), D5.228	Row says "At the median 58% a 30 cap needs about 58 fps". The median retention is 52 % (D5.8); 30/0.58 would be about 52 fps, and the row's own 77 and 38 fps only fit 52 %.	Replace "At the median 58%" with "At the median 52%"
+L7.6	ok	research/fps/07-proving-a-30-fps-floor.md section 1; chain D7.9, D7.15, D7.16, D7.33, D7.14	none	none
+L7.7	ok	research/fps/05-...md:14, 130, 138; research/fps/03-...md:78 (34.148 ms p50, 1.4-3.3 ms spare); chain D7.2, D7.10, D7.33	none	none
+L7.8	ok	research/fps/06-memory-and-platform-stability.md (via chain D7.11, D7.72, D18.127, D10.55, D10.56, D5.12, D5.55)	none	none
+L7.11	ok	chain D7.14, D7.35, D7.34, D7.51, D7.53, L7.35	none	none
+L7.19	ok	research/fps/07-...md section 5 (Length, Repeats rows); chain D7.5, D7.36, D7.51, L20.39	none	none
+L7.20	ok	chain D7.6 (23.7 vs 2.8 per 1,000 is about 8.5x), D7.27, D7.32, D16.27, D7.5, L7.2, L7.28	none	none
+L7.21	ok	src: dxvk v2.5 src/dxgi/dxgi_swapchain.cpp:995-1025 (UpdateTargetFrameRate); chain D14.27, D14.62, D14.28, D14.298, D16.15, D17.17, D7.8, D7.28	none	none
+L7.22	ok	chain D5.42, D11.5, D7.12, D5.16, L5.19, L5.37, L5.53, L11.44, D11.12, D16.26	none	none
+L7.24	ok	chain D7.5, D7.22, L14.7, D11.12, L11.44	none	none
+L7.25	ok	chain D7.29, D16.5, C10.1, C5.5, D5.1, L18.26	none	none
+L7.27	ok	chain D7.30, D7.31, D7.36, D11.12, D16.26, L7.34	none	none
+L7.28	wrong	research/fps/07-proving-a-30-fps-floor.md:49 (40 cap row: 'share of frames at 25.0 +- 4.2 ms'); chain D7.36 (1000/target +- half a refresh)	Row says the 40 arm's share 'at 22.0 +- 4.2 ms'. A 40 cap is 25.0 ms per frame (1000/40), so the on-pace band is 25.0 +- 4.2 ms.	Replace "its share at 22.0 ± 4.2 ms" with "its share at 25.0 ± 4.2 ms"

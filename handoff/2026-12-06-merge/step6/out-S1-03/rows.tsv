@@ -1,0 +1,10 @@
+id	verdict	sources_read	finding	fix
+L5.26	ok	chain D5.48/49/19, D11.10; git ffb36b84 original	none	none
+L5.27	ok	research/fps/02-fold-7-heat-power-and-samsung-limits.md:207,218; D5.51, L5.36, L5.31, L11.28	none	none
+L5.28	ok	git show ffb36b84:chain/05-heat.md:102 (Was quote identical); L5.53 marks it	none	none
+L5.29	ok	timeline.tsv run-e status 2 rows (89 lines, hr 0.83-0.94, GPU 1200 on 73, CPU top pair 59); D5.62, D5.63	none	none
+L5.30	ok	D5.74, D5.85, D5.71; readings.tsv	none	none
+L5.31	ok	run-e-notes.md:19,22-25; D5.77-93	none	none
+L5.32	ok	charging-events.tsv 02:42-02:57; readings.tsv RR6; arithmetic 36-29.1=6.9, 31.5-29.1=2.4	none	none
+L5.33	wrong	run-a log:2827; run-e log:1244; readings.tsv RR3 (4706 MiB), D5.60	"under 4,004 MiB" matches no source; the only post-restart swap reading is 4,706 MiB (RR3, D5.60)	replace "4,004 MiB" with "4,706 MiB"
+L5.34	ok	D5.81, D5.92, D5.64	none	none
