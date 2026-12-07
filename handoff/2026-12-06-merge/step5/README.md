@@ -17,3 +17,5 @@ The scripts were run from the session's scratch folder and name it. They are cop
 | `merge5.py` | writes `final-<B>.jsonl` (what `chain fold --write` ran) from the agent's decisions and the lead's overrides. A line that names a staged line not yet folded moves to `deferred-<B>.jsonl` and runs with a later batch. |
 | `dupcheck.py` | the lead's duplicate check: for each fold, the standing lines that share at least 60 % of its distinctive figures (run against the chain as it stands, after the batches before it are folded) |
 | [`TRANCHE-1.md`](TRANCHE-1.md) | tranche 1 (T01–T14, 7 Dec): its result, the lead's changes, what waits, its budget |
+| [`CALIBRATION.md`](CALIBRATION.md) | what one plan point costs, 7 Dec: 18.1 usd, a lower bound |
+| [`TRANCHE-2.md`](TRANCHE-2.md), `batch-V01.tsv` … `batch-V69.tsv`, `batches-V.json` | tranche 2's plan and its 69 batches (2,325 lines) |
