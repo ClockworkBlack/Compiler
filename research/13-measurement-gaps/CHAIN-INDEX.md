@@ -81,16 +81,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.355 |
-| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367 |
+| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102 |
 | Verbatim quotes | D5.368 |
 | Measurement and working tables | (inside it) |
 | · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369 |
 | · B. Device-tree model against the tuner's table (inferred) | D5.359 |
 | · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | D5.364 |
 | · D. Worked estimates (inferred; every input labelled) | (the file as a whole) |
-| Levers | (the file as a whole) |
+| Levers | D7.101 |
 | Readings to take once, on a cool phone | (the file as a whole) |
-| Contradictions with the earlier reports | D5.370 |
+| Contradictions with the earlier reports | D5.370, D7.103 |
 | Dead ends | (the file as a whole) |
 | Open questions | (the file as a whole) |
 | Sources | (the file as a whole) |
@@ -104,7 +104,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as KZD51 |
-| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376 |
+| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D20.83, D20.84, D20.85, D20.86 |
 | Verbatim quotes | **not cited yet**; staged as KZD37 |
 | Working tables | (inside it) |
 | · A. The repository's derived numbers, with an honest interval (inferred) | D5.377, D5.378 |

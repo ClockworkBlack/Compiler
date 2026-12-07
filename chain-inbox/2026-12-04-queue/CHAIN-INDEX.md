@@ -878,28 +878,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: the start-cool routine, the reviewers' throttling data and the watt budget
 - **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 0 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-02.md
 
 - **Title:** research/fps, link 5: telling heat from policy, posture, and the tools and open questions of a floor run
 - **Labels used:** [F7] [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 0 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-01.md
 
 - **Title:** research/fps, link 7: what to expect, the experiments, and the adaptive caps
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 0 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 0 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-02.md
 
 - **Title:** research/fps, link 7: counting, memory, the floor's definition and order, and the earlier ledgers
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 1 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link8.md
 
@@ -976,7 +976,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 13: the Thor's GTA V container, round 4 and the source check
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 0 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link16.md
 
@@ -990,7 +990,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 5: the audit's stale fixes of 3 Dec (night), read against the logs and run A
 - **Labels used:** [F7] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link10.md
 
@@ -1184,6 +1184,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-vulkan-link5.md
 
 - **Title:** research/vulkan, link 5: pacing, clocks and heat in the playbook
-- **Labels used:** [F7] [doc] [report]
+- **Labels used:** [F7]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)

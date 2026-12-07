@@ -1,6 +1,6 @@
 # research/vulkan, link 5: pacing, clocks and heat in the playbook
 
-> **Slice:** `research-vulkan-link5` · **Prefix:** `ZG` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 2 of 2)
+> **Slice:** `research-vulkan-link5` · **Prefix:** `ZG` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 2 of 2)
 
 > **Folded into the chain on 6 Dec 2026:** ZGD1 is chain D11.94, re-read in the pinned Mesa tree on 6 Dec (`d6cc2dc`; the header's `VK_HEADER_VERSION` there is 368); ZGD2 (Turnip lists no `VK_QCOM_queue_perf_hint`, also re-read there) is held by D12.355, so it was not kept as a row of its own. ZGL1 is L5.78.
 
@@ -16,7 +16,6 @@ The playbook's heat section adds no new measurement: the missing per-queue clock
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| ZGD2 | No file under `src/freedreno` in Mesa main (d6cc2dc) mentions `queue_perf_hint`: Turnip does not offer the extension, so swapping the stock driver for Turnip does not add a per-queue clock hint either. | [doc] | src | [vulkan/09-performance-playbook](../../research/vulkan/09-performance-playbook.md), section 7 | link 5 and link 12; adds to D11.19 and D11.35 (Adreno 840 only, [report]): on the Fold 7 clock control stays with Android's performance hints and Samsung's settings, whichever driver runs |
 
 ## Logic
 

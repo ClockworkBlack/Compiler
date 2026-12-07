@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 60; not cited: 6.
-- Sections: 175; in the chain: 122; not cited yet: 53.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 45 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 175; in the chain: 123; not cited yet: 52.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 44 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -30,7 +30,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. How to read the runner's heat lines | (the file as a whole) |
 | 3. Every five-second summary | (the file as a whole) |
 | 4. Timeline | D5.262, D5.263, D18.149 |
-| 5. Why 3 to 5 fps | (the file as a whole) |
+| 5. Why 3 to 5 fps | D7.99, D7.100 |
 | 6. What was making heat during the session | D5.264 |
 | 7. Headroom in degrees | (the file as a whole) |
 | 8. The day's sessions side by side | D11.4 |
@@ -221,7 +221,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Tests | **not cited yet**; staged as TAD23 |
 | 7. Risks | (inside it) |
 | · (a) Start notice | D18.201 |
-| · (b) Cap | **not cited yet**; staged as TAD23, TDD1, TDD2 |
+| · (b) Cap | D7.95, D7.96, D7.97 |
 | · (c) Compiles | D18.202, D18.203 |
 | · (d) Floor | **not cited yet**; staged as QAD23 |
 | · General | **not cited yet**; staged as TDD4, TDD5 |
@@ -275,7 +275,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | D18.146 |
-| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D18.154, D18.155 |
+| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D7.94, D18.154, D18.155 |
 | Open questions | D5.260, D18.180, D18.181 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
@@ -437,7 +437,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | D5.349, D18.208 |
+| Found by the re-check | D5.349, D7.98, D18.208 |
 | Open questions | D5.350 |
 
 ### logs/2026-12-01-233021-fold7-oot-banana-f7.log

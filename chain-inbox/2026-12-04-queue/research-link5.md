@@ -23,7 +23,6 @@ This section is the record of the 3 Dec audit's corrections. Most rows only say 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| WYL2 | The 1,996 / 1,958 pair was read at status 0 near headroom 0.8 (D5.42) and at status 4, headroom 1.04–1.05 (WYD1). Run A got 3,532 / 4,473 at status 0 below 0.73 (QAD8). So the pair follows the skin's warmth across thermal statuses, as D5.49 says the caps follow temperature. | WYD1, D5.42, D5.49, QAD8 | link 5; supports QAL2 against C5.13 |
 
 ## Open items
 

@@ -25474,112 +25474,10 @@
    "from": "Cool starts, build 4"
   },
   {
-   "id": "XUL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The start check's restart step does not do what C5.12 says: a fresh restart left 4,706 MiB in compressed swap (RD7, staged), and a heat check that passes at idle can fail at the title screen (RD17, staged). So the start check is read at the title screen, as FPS 01 section 1.1 says, and \"8 GB available\" is the memory test, not the restart.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: contradicts C5.12 (\"it empties the swap\"; the chain line is older)",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "C5.12",
-    "C5.7",
-    "D10.15"
-   ],
-   "from": "XUD2, C5.12, C5.7, D10.15"
-  },
-  {
-   "id": "XUL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13"
-   ],
-   "text": "The CPU pair FPS 02 and C5.13 read as Samsung's fixed ceiling at status 0 moved with temperature: 2,227 MHz at status 2 on 1 Dec (XUD5), and on 3–4 Dec the top clocks 3,532 / 4,473 MHz at headroom 0.73 and under, all at status 0 (RD8, staged). Samsung's CPU cut follows the skin inside status 0, from about headroom 0.75 (about 37.5 °C); a truly cool start gives back CPU clock too, not only GPU clock.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: contradicts C5.13 and L5.25 (the chain lines are older); refines L5.26",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "L5.25",
-    "L5.26"
-   ],
-   "from": "XUD5, XUD11, C5.13, L5.25, L5.26"
-  },
-  {
-   "id": "XVL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Ocarina's village view is bound by GPU work, not by heat alone: about 56 million cycles a frame hot (76.0 ms at a 734 MHz cap, RD22) and about 58 million with every cap at its top at status 0 (48.5 ms at 1,200 MHz, RD32), against 40 million for 30 fps and 60 million for 20 fps at 1,200 MHz. So a cooler cannot bring that view to 30, and 20 needs the full clock; the distance settings (D7.3) are the lever there.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7: C7.1 (20 before open areas); link 5: C5.4",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "C5.4",
-    "C7.1",
-    "D5.21",
-    "D7.3",
-    "L7.16"
-   ],
-   "from": "XVD8, D5.21, D7.3, L7.16"
-  },
-  {
-   "id": "XVL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O7.1, O9.1"
-   ],
-   "text": "Of these sections' open questions, the phone's own runs of 3–4 Dec answer four: the thresholds (RD1), what adb may read (RD4: no `gpuclk`; RD6: `dumpsys battery` but no `current_now`), the cool-down from status 3 to READY (3.0 min open, screen off, RD26) and how soon a cool start heats (status 3 about 3 minutes after the save loaded, RD19). Still open: the refresh mode under each app hot and cold, GameNative's ceilings (O7.1), and minutes 20–30 at a cap on the bare phone outdoors.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: O9.1, O9.8 (both answered in part; the staged runs are newer)",
-   "links": [
-    5,
-    7,
-    9
-   ],
-   "touches": [
-    "O7.1",
-    "O9.1",
-    "O9.8"
-   ],
-   "from": "XVD2, XVD7, O9.1, O9.8, O7.1"
-  },
-  {
    "id": "XVL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25624,38 +25522,10 @@
    "from": "XWD5, D5.6, C5.4, C7.1"
   },
   {
-   "id": "XWL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FPS 03's table, cool-start columns, against the 3–4 Dec runs at Draw distance Auto with Keep cave walls on: \"Interiors, bare, cool start: 30\" fails (21.9 fps at status 3); \"If a cooler holds the clock: 30\" holds for Link's house (29–30); \"Kokiri village, if a cooler holds the clock: 20\" fails at these settings (the porch facing the village ran 11.8–12.3 fps with every cap at its top, RD32), and \"how soon a cool phone reaches status 2 or 3 is not measured\" is answered (RD19). Not like for like with the AYN Odin 3's village 20.0, which had Keep cave walls off and its own view.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7: refines C7.1 (20 before open areas needs less work a frame, not only cooling); link 5: C5.4",
-   "links": [
-    5,
-    6,
-    7
-   ],
-   "touches": [
-    "C5.4",
-    "C7.1",
-    "D6.8",
-    "D7.2",
-    "L5.2",
-    "L7.16"
-   ],
-   "from": "XWD5, D6.8, D7.2, L5.2, L7.16"
-  },
-  {
    "id": "XWL5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25674,87 +25544,10 @@
    "from": "XWD2, D6.23, C6.4"
   },
   {
-   "id": "XXD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13",
-    "touches C5.13: compare before folding in"
-   ],
-   "text": "`f7 heat log` (kit/f7kit/heatlog.py) judges heat with `HEADROOM_PASS = 0.90` (commented \"where the moderate step begins on a Galaxy S25 Ultra's thresholds\", line 39) and `CAP_FREE = 0.85` (a GPU cap under 85 % of 1,200, so under 1,020 MHz, counts as cut, lines 40 and 550–551). Its comment on the CPU pair (lines 49–51) already records that the pair is \"not a fixed ceiling\": on 3 Dec the caps rose to 3,532 / 4,473 at headroom 0.75 and under.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/07-proving-a-30-fps-floor](../../research/fps/07-proving-a-30-fps-floor.md), section 1",
-   "belongs_to": "link 5: the kit is newer than C5.13 here; the 0.90 line now matches the Fold 7's own table (RD1, staged)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XXL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Report 12's pass test cannot be passed as written in a 30-minute Ocarina session on this phone: its GPU rule (1,020 MHz or more in play) fails from headroom about 0.76 at thermal status 0 (900–967 MHz, RD9), and its memory rule (MemAvailable above about 2 GiB) failed in both runs (RD24, RD37). Run E's Link's house failed both while holding 29–30 fps at status 0 (RD31). Since FPS 07 makes this test half of every Ocarina verdict, a floor can never be proven until the GPU and memory rules are re-set from this phone's runs, or read as warnings beside the late-frame test.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: contradicts D5.30's GPU and memory marks as pass rules (the chain line is older); link 7: C7.8",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "C7.8",
-    "D5.30",
-    "D7.15"
-   ],
-   "from": "XXD4, D5.30, D7.15, C7.8"
-  },
-  {
-   "id": "XXL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13, O7.1"
-   ],
-   "text": "FPS 07's experiment 2 (\"does One UI hold the app's clocks down at any temperature?\") is answered for Banana Native: at thermal status 0 and headroom 0.73 or less the app got the top clocks, 3,532 / 4,473 MHz and 1,200 MHz (RD8, RD32), so cold rates are the hardware's and the heat rows apply. Experiment 6 (a cooler) has a first answer: Link's house from 21.9 fps at status 3 to 29–30 at status 0, the village view unmoved at about 12 (RD21, RD31, RD32), single runs with confounds (RD30). GameNative's side (O7.1) is still open.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7: L7.22; link 5: contradicts C5.13 (as XUL2 in this queue)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "C5.13",
-    "D7.12",
-    "L7.22",
-    "O7.1"
-   ],
-   "from": "XXD4, D7.12, L7.22, C5.13"
-  },
-  {
    "id": "XXL5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25805,37 +25598,10 @@
    "from": ""
   },
   {
-   "id": "XAL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-link13.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.1"
-   ],
-   "text": "Two heat marks coexist on the phone: Banana Native F7's 0.85 (compiled into patches 0014 and 0015) and GameNative F7's 0.80 (D16.32, C5.3); once the Fold 7's thresholds are read, Banana's mark needs a rebuild to move, GameNative's needs a patch edit.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5",
-   "links": [
-    5,
-    9,
-    16
-   ],
-   "touches": [
-    "C5.3",
-    "D16.32",
-    "O9.1"
-   ],
-   "from": "XAD3, XAD4, C5.3, D16.32, O9.1"
-  },
-  {
    "id": "XAL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-link13.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-link13.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25903,31 +25669,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "WYL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-link5.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13"
-   ],
-   "text": "The 1,996 / 1,958 pair was read at status 0 near headroom 0.8 (D5.42) and at status 4, headroom 1.04–1.05 (WYD1). Run A got 3,532 / 4,473 at status 0 below 0.73 (QAD8). So the pair follows the skin's warmth across thermal statuses, as D5.49 says the caps follow temperature.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5; supports QAL2 against C5.13",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.42",
-    "D5.49"
-   ],
-   "from": "WYD1, D5.42, D5.49, QAD8"
   },
   {
    "id": "YPD5",
@@ -30378,34 +30119,6 @@
    "from": ""
   },
   {
-   "id": "ZGD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link5.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.19, D11.35: compare before folding in"
-   ],
-   "text": "No file under `src/freedreno` in Mesa main (d6cc2dc) mentions `queue_perf_hint`: Turnip does not offer the extension, so swapping the stock driver for Turnip does not add a per-queue clock hint either.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/09-performance-playbook](../../research/vulkan/09-performance-playbook.md), section 7",
-   "belongs_to": "link 5 and link 12; adds to D11.19 and D11.35 (Adreno 840 only, [report]): on the Fold 7 clock control stays with Android's performance hints and Samsung's settings, whichever driver runs",
-   "links": [
-    5,
-    11,
-    12
-   ],
-   "touches": [
-    "D11.19",
-    "D11.35"
-   ],
-   "from": ""
-  },
-  {
    "id": "JMD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -31363,40 +31076,10 @@
    "from": ""
   },
   {
-   "id": "TKD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.46, D18.47, D5.13, D7.2: compare before folding in"
-   ],
-   "text": "Banana Native issue 683 (26 Nov 2026), the report behind pull request 710, also measured Ocarina of Time on its REDMAGIC Astra (Adreno 830, Turnip Gen8 V39): in Kokiri Forest the game was \"GPU-bound at 17.4 fps\", and `DM_VK_GPU_FLOOR_AUTO=1` kept the clock floor at 100 % on every frame, \"with the same fps and GPU time as the fixed floor\". Read in evidence L2's source notes (line 100, re-checked there as exact) and evidence L5's re-check of row L5-2; the issue page was not opened for this slice.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 7, also link 18; a second same-chip device under 20 fps in Kokiri Forest, this one on Turnip (beside D7.2's Odin 3 on Qualcomm's driver); an automatic floor saves nothing in a GPU-bound view (D18.46, D18.47); adds to D5.13 and staged YFD15, which hold the issue's Xenoblade X reading; the same Ocarina reading is staged a second time in this batch as TED17 (from evidence W8): keep one",
-   "links": [
-    5,
-    7,
-    18
-   ],
-   "touches": [
-    "D18.46",
-    "D18.47",
-    "D5.13",
-    "D7.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TKD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31422,7 +31105,7 @@
    "id": "TKD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31451,7 +31134,7 @@
    "id": "TKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31478,7 +31161,7 @@
    "id": "TKL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31500,7 +31183,7 @@
    "id": "TKL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31523,7 +31206,7 @@
    "id": "TKL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31542,7 +31225,7 @@
    "id": "TKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32697,33 +32380,10 @@
    "from": "TCD9, TCD15, TCD10, XWL5, D6.23, C6.4"
   },
   {
-   "id": "TCL6",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Where the phone cannot reach 20 fps, the 20 cap costs game speed as well as frames: 12 fps is 0.6 speed (TCD10), as staged XXL4 inferred, because the step never holds more than 3 vsyncs (D7.33). So Ocarina's village view at Draw distance Auto does not play at real speed at any cap on this phone, cooled or not (QAD22, QAD31), and a floor verdict for an open area should read the `game time` line beside the late frames. The banana-f7 README's \"must stay at 1.000\" holds only where 20 fps is reached [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.1, C7.2)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "C7.2",
-    "D7.33"
-   ],
-   "from": "TCD10, XXL4, D7.33, QAD22, QAD31, C7.1"
-  },
-  {
    "id": "TCL7",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32750,7 +32410,7 @@
    "id": "TCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32767,7 +32427,7 @@
    "id": "TCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32781,37 +32441,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TDD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.33: compare before folding in"
-   ],
-   "text": "At a 30 fps cap Banana Native's frame step kept Ocarina at normal speed while the picture ran at only 21 to 22 fps. Run A (the owner's Fold 7, 4 Dec 2026, bare, F7 build 4, thermal status 3), Link's house at about 1,054 draws a frame: seven `frame step: game time` lines in a row read 0.978 to 1.000 of real time, each over 1,800 presents that took 80.4 to 84.3 s; nearly every frame counted late, and the step paid back 1,223 to 1,441 vsyncs between one line and the next. Run E's house (the same day, with the cooler, status 0): twelve lines at 1.000 to 1.004. The lowest readings at the 30 cap cover the stretches that fell furthest under 20 fps: 0.899 (five-second lines down to 12.2 fps, around the save load) and 0.974 (down to 15.5 fps) in run A, 0.950 (down to 10.1 fps) in run E. Read in the stored logs (run A lines 2962–13470, run E lines 1915–10383). The line is v0.3.54's own, written at every 1,800th present from the second on (`dm/gfx/nvn/hle_nvn.c` lines 2478–2483, public mirror Kaoz625/BananaNative, tag `v0.3.54`), so the stored 1 Dec log, which ends near frame 1,910, has none.",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(b) Cap\"",
-   "belongs_to": "link 7 (and link 18); the first phone reading of D7.33's rule that the step keeps real time down to 20 fps; the frame rates themselves are staged as QAD21 and QAD30; overlaps TCD10 (the game-time lines at the 30 cap in Link's house)",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32838,7 +32471,7 @@
    "id": "TDD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32867,7 +32500,7 @@
    "id": "TDD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32896,7 +32529,7 @@
    "id": "TDD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32923,7 +32556,7 @@
    "id": "TDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32952,7 +32585,7 @@
    "id": "TDD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32979,7 +32612,7 @@
    "id": "TDD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33004,7 +32637,7 @@
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33031,7 +32664,7 @@
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33057,65 +32690,10 @@
    "from": ""
   },
   {
-   "id": "TDL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.2"
-   ],
-   "text": "The runner's `frame step: game time` line is a reading of game speed, and it turns XXL4's and UCL1's inference into a measurement. Under 20 fps Ocarina slows whatever the cap, by the frame rate over 20 (about 12 presents a second is 0.6 speed, TDD6); between 20 and 30 fps at a 30 cap it keeps full speed (TDD1). The village view at Draw distance Auto ran at 0.6 speed at thermal status 3 and at status 0 with the GPU cap at 1,200 MHz alike, so more cooling cannot give \"20 outdoors\" there; only less work a frame can (QAO2). A floor test outdoors can read this line, 1.000 being the pass; `f7 heat log` does not count it (D7.35).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.1, O9.2)",
-   "links": [
-    7,
-    9
-   ],
-   "touches": [
-    "C7.1",
-    "D7.33",
-    "D7.35",
-    "O9.2"
-   ],
-   "from": "TDD1, TDD6, XXL4, UCL1, QAD22, QAD31, D7.33, D7.35"
-  },
-  {
-   "id": "TDL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.7"
-   ],
-   "text": "Run A does not reopen the rejected heat governor. Its cap (on at status 3 or headroom 1.0, off after 30 s below, TAD23) would have come on 2 min 55 s into play and stayed on to the end, as the phone held status 3 for the remaining 27 min (QAD19, QAD20). In Link's house it would have traded an uneven 21 to 22 fps at full game speed (QAD21, TDD1) for an even 20; in the village view, already at the 20 cap and running 12 fps at 0.6 speed (TDD6), it would have changed nothing. Build 4's Automatic settings already hold 20 fps from status 2 (D6.23). Run A's house also shows that \"at status 3 every gameplay window was already below 20 fps\", the reason patch 0014's description gives for leaving the step out, is not general, as D5.27 notes for the morning session of 1 Dec [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.13); link 18 (B18.7)",
-   "links": [
-    5,
-    6,
-    18
-   ],
-   "touches": [
-    "B18.7",
-    "D5.27",
-    "D6.23",
-    "L5.13"
-   ],
-   "from": "TAD23, QAD19, QAD20, QAD21, TDD1, TDD6, D6.23, D5.27"
-  },
-  {
    "id": "TDL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33139,7 +32717,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33166,7 +32744,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33183,7 +32761,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33200,7 +32778,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33300,36 +32878,10 @@
    "from": ""
   },
   {
-   "id": "TED14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.1: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54 (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `android/app/src/main/java/dev/nxnative/android/Prefs.java`) has two cap lists: `FPS_CAPS = {0, 60, 30, 20, 15}` (line 471; 0 is the game's own rate, and \"40 and 45 are no longer offered\") for games the host does not limit, and `PACE_CAPS = {0, 45, 40, 30, 20}` (line 178; 0 is 60) for limited games. Ocarina is a limited game (`dm/games/0400486024DEC000/game.tsv` line 53, `fps_limit 60`), so its menus (`GameSettings.java` line 998, `SidePanel.java` line 668) list 60, 45, 40, 30 and 20, and a saved 15 reads as 20 (`paceOf`, line 214).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 7 and link 18; confirms D7.1's menu (60 / 45 / 40 / 30 / 20) and corrects the section: a 15 fps cap exists in the app but not for Ocarina",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TED16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33354,34 +32906,10 @@
    "from": ""
   },
   {
-   "id": "TEL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "For Ocarina the lowest cap a player can set is 20; 15 exists only for games the host does not limit. The 20 fps hold of build 4's Automatic settings and a hand-set 20 cap are therefore the floor of what the app offers this game.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.1); link 18",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "C7.1",
-    "D7.1",
-    "D7.33"
-   ],
-   "from": "TED14, D7.1, D7.33"
-  },
-  {
    "id": "TEL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33405,7 +32933,7 @@
    "id": "TEO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33426,7 +32954,7 @@
    "id": "TEO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33447,38 +32975,10 @@
    "from": "a computer"
   },
   {
-   "id": "TGD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.17, D5.21: compare before folding in"
-   ],
-   "text": "The origin of report 12's \"another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest\" is one test in upstream's game note for Ocarina (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `dm/games/0400486024DEC000/README.md`, line 354): an AYN Odin 3 on the app-loaded Qualcomm driver 891.14, a warmed Kokiri Forest view, four alternating 112-frame samples with full, lower, full and lower vegetation. They gave 30.29, 33.36, 30.30 and 33.39 fps at median GPU times of 31.23, 28.77, 31.23 and 28.76 ms, with a 960x540 scene, 1280x720 output through SGSR 1 and frame generation off. So lower vegetation saved 2.46 ms of GPU time a frame (7.9 %) and gave about 3.1 fps. The line states no GPU clock.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 5",
-   "belongs_to": "link 7, also link 18; adds to D18.17, which holds this test's 30.3 fps at 31.2 ms but not its lower-vegetation half, and to D5.21: a second same-chip GPU time for a Kokiri view, and the first figure on this chip for what the vegetation setting saves",
-   "links": [
-    5,
-    7,
-    18
-   ],
-   "touches": [
-    "D18.17",
-    "D5.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "TGD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33504,7 +33004,7 @@
    "id": "TGD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33525,7 +33025,7 @@
    "id": "TGD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33552,7 +33052,7 @@
    "id": "TGD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33578,7 +33078,7 @@
    "id": "TGD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33606,7 +33106,7 @@
    "id": "TGD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33636,7 +33136,7 @@
    "id": "TGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33660,7 +33160,7 @@
    "id": "TGL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35470,35 +34970,10 @@
    "from": "phone, adb, two cool starts"
   },
   {
-   "id": "JFD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.3: compare before folding in"
-   ],
-   "text": "Estimate: capping from the first minute cuts the frame-bound CPU time to about 60 % of an uncapped 50 fps (30 against 50), about 0.4–0.7 W at the 2.0 GHz clamp on the Fold 7, and more with free clocks, because the governor then also lowers the clock and the energy per cycle falls by up to half (tuner's standard-8 Elite table, XGD12).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Levers\"",
-   "belongs_to": "link 7 (and 13); a CPU watt figure for C7.3's cap from the first minute",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "JFD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:17",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35519,7 +34994,7 @@
    "id": "JFD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35544,7 +35019,7 @@
    "id": "JFD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35573,7 +35048,7 @@
    "id": "JFL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36019,37 +35494,10 @@
    "from": ""
   },
   {
-   "id": "KZD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O7.1",
-    "touches D7.5, O7.1: compare before folding in"
-   ],
-   "text": "GTA V Legacy at a 30 cap, estimated from an AYN Thor profile (D7.5) and the tuner's per-core watts: CPU 1.0–1.7 W with clocks near 2 GHz, 1.6–3.3 W with free clocks; GPU 0.3–1.4 W; base 0.9–1.2 W; total 2.2–4.3 W or 2.8–5.9 W; the CPU 28–59 % or 38–73 %, the largest part the game controls. An order of magnitude: an Oryon core at 2 GHz is taken to equal a Thor core at clocks nobody recorded.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 7; beside D7.5; whether Samsung clamps GameNative's CPU is O7.1",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.5",
-    "O7.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36075,7 +35523,7 @@
    "id": "KZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36093,281 +35541,10 @@
    "from": ""
   },
   {
-   "id": "KZD36",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.42: compare before folding in"
-   ],
-   "text": "Under a ceiling near 2 GHz the CPU clock is already low, so capping at 30 cuts CPU power in step with busy time (to about 60 % against an uncapped 50 fps), not to the third a square law gives (FPS gap-power-budget claim 34's reading).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 7; the cap's CPU saving is smaller than claimed where Samsung holds the ceiling (D5.42)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.42"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD40",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.37: compare before folding in"
-   ],
-   "text": "The Linux power-supply ABI: `current_now` is \"an instant, single IBAT current reading ... not averaged/smoothed\", in microamps, negative while discharging; `current_avg` is averaged over a fixed period; `voltage_now` is likewise instant, in microvolts.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; behind D7.37 (the kit's watts from one instant reading per sample)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD41",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "One common fuel gauge's step (Maxim MAX17042 driver, torvalds/linux master, opened 4 Dec 2026, lines 59 and 63): current 1.5625 µV divided by the sense resistor (`MAX17042_CURRENT_LSB 1562500ll`), voltage 625/8 µV; with a 10 mΩ resistor about 156 µA. Not known to be the Fold 7's gauge.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; rounding is not what limits the kit's watts (KZD42)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD42",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.52: compare before folding in"
-   ],
-   "text": "The kit's mean watts are limited by sampling, not rounding: `f7 bench` takes one instant reading every 5 s by default (`sample_s` 5.0 in `kit/f7kit/bench.py`), so minutes 2–5 give 48 samples and a standard error of 0.07, 0.14 or 0.22 W for a sample spread of 0.5, 1.0 or 1.5 W; 240 one-second samples give 0.03, 0.06 or 0.10 W, if samples are independent and the gauge refreshes each second (neither known). At a spread of 1 W a mean between 3.3 and 3.9 W cannot be told from 3.6 W.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; FPS 07's \"at or below 3.6 W\" check (D5.52); the spread on the Fold 7 is unmeasured",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.52"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD43",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.14, D7.15: compare before folding in"
-   ],
-   "text": "The kit's late line at a 30 cap (37.5 ms) sits 4.2 ms from both neighbouring refresh slots on a 120 Hz panel (33.3 and 41.7 ms), so a frame is misfiled only if its timestamp is off by more than 4.2 ms: the uncertainty of a late share is sampling, not timing.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.14 and D7.15",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.14",
-    "D7.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD44",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.11: compare before folding in"
-   ],
-   "text": "UL Solutions (3DMark) says its scores' precision \"is usually better than 3%\" on a consistently performing system, advises waiting 15 minutes between runs on phones, unplugged, and repeating at least three times.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; beside D1.11's stress runs",
-   "links": [
-    1,
-    7
-   ],
-   "touches": [
-    "D1.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD49",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Exact binomial ranks for a median's interval: with 5 readings none reaches 95 % (lowest to highest covers 93.75 %); 6 readings, lowest to highest (96.9 %); 10, the 2nd to the 9th (97.9 %); 17, the 5th to the 13th (95.1 %). Hoefler and Belli (SC '15) say \"n > 5 measurements are needed\" and that such intervals assume independent, identically distributed readings.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; two-window medians in report 12 (12.2 and 17.9 fps) have no interval",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD50",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.30: compare before folding in"
-   ],
-   "text": "At a 30 cap a one-minute 1 % low rests on the 18 frames beyond the 99th percentile; with independent frames its 95 % rank interval is the 98.5th to 99.6th percentile in one minute, 98.8th to 99.2nd in five.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; beside D7.30; overlaps JBD4 (a 1 % low at a 30 cap rests on 18 frames a minute; five minutes narrow its rank interval to the 98.8th to 99.2nd percentile)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.30"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD51",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.30: compare before folding in"
-   ],
-   "text": "Under a 30 cap on a 120 Hz panel the kit's 1 % low (`low1_fps` = 1000 / the 99th-percentile interval, `kit/f7kit/stats.py`) can only read 30, 24 or 20 fps, so `repeatability()`, which asks `median_fps` and `low1_fps` (`REPEAT_METRICS`) to agree within 5 %, reads a spread of 0 % or 20 % and more on it.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.30 (`f7 repeat` passes on median and 1 % low); the kit's code re-read",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.30"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD52",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.28: compare before folding in"
-   ],
-   "text": "If each run's 1 % low reads 24 instead of 30 with a chance of 10 %, 20 % or 50 %, the kit's `compare()` on `low1_fps` with three runs per arm names a winner between two identical setups in 5 %, 19 % or 50 % of trials (verification note, 4 Dec 2026), while `median_fps` stays at 30.0 in both arms and gives none.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; with XGD4; supports L7.28 (judge cap A/Bs on late frames)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "L7.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD53",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15: compare before folding in"
-   ],
-   "text": "With 1,800 independent frames a minute, the Wilson 95 % upper limit is 0.95 % at 9 late frames and 1.02 % at 10, so a minute shows \"at most 1 % late\" at 95 % only with 9 or fewer late frames.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; beside D7.15 and XGD6; staged again as JBD3",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36392,7 +35569,7 @@
    "id": "KZD55",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36413,7 +35590,7 @@
    "id": "KZD56",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36439,7 +35616,7 @@
    "id": "KZD57",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36460,7 +35637,7 @@
    "id": "KZD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36485,7 +35662,7 @@
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36508,7 +35685,7 @@
    "id": "KZL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36533,7 +35710,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36550,7 +35727,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36567,7 +35744,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36584,7 +35761,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -71125,7 +70302,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 45,
+   "staged": 44,
    "nothing to fold in": 8
   },
   "research/13-banana-native": {

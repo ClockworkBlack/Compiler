@@ -23,7 +23,6 @@ Most of these three sections is already in the chain; what is new is the Thor's 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XAL2 | Two heat marks coexist on the phone: Banana Native F7's 0.85 (compiled into patches 0014 and 0015) and GameNative F7's 0.80 (D16.32, C5.3); once the Fold 7's thresholds are read, Banana's mark needs a rebuild to move, GameNative's needs a patch edit. | XAD3, XAD4, C5.3, D16.32, O9.1 | link 5 |
 | XAL3 | An x86-64 Proton in a Bionic container on the Fold 7 means Box64 for all of Wine, the route on which Rockstar's launcher failed on the Thor; the only x86-64 Wine under FEX is the anti-cheat switch. | XAD6, D1.10, D13.51 | link 13 |
 
 ## Open items

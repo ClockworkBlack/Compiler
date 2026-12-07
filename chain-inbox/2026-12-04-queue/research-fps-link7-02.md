@@ -1,6 +1,6 @@
 # research/fps, link 7: counting, memory, the floor's definition and order, and the earlier ledgers
 
-> **Slice:** `research-fps-link7-02` · **Prefix:** `XX` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 3 of 6)
+> **Slice:** `research-fps-link7-02` · **Prefix:** `XX` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 6)
 
 > **Folded into the chain on 6 Dec 2026:** XXD1 is chain D3.27, XXD2 is D7.62, XXD3 is D7.63, XXD4 is D5.193, XXD5 is D7.64; XXL1 is L7.38 (with D5.213, the figures from RD24 and RD37), XXL4 is L7.39. XXD6 and XXL5 are held by D5.72, D5.74, D18.42, L7.36 and O9.40; XXL2 by D5.30, L20.37, D5.195, D5.76, D5.82; XXL3 by L5.65 and L5.80 (M23.5). Sections that staged nothing new are cited from M23.2 and M23.3.
 
@@ -28,14 +28,11 @@ The most important finding: report 12's pass test, which FPS 07 makes half of ev
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XXD4 | `f7 heat log` (kit/f7kit/heatlog.py) judges heat with `HEADROOM_PASS = 0.90` (commented "where the moderate step begins on a Galaxy S25 Ultra's thresholds", line 39) and `CAP_FREE = 0.85` (a GPU cap under 85 % of 1,200, so under 1,020 MHz, counts as cut, lines 40 and 550–551). Its comment on the CPU pair (lines 49–51) already records that the pair is "not a fixed ceiling": on 3 Dec the caps rose to 3,532 / 4,473 at headroom 0.75 and under. | [doc] | repo | [fps/07-proving-a-30-fps-floor](../../research/fps/07-proving-a-30-fps-floor.md), section 1 | link 5: the kit is newer than C5.13 here; the 0.90 line now matches the Fold 7's own table (RD1, staged) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XXL2 | Report 12's pass test cannot be passed as written in a 30-minute Ocarina session on this phone: its GPU rule (1,020 MHz or more in play) fails from headroom about 0.76 at thermal status 0 (900–967 MHz, RD9), and its memory rule (MemAvailable above about 2 GiB) failed in both runs (RD24, RD37). Run E's Link's house failed both while holding 29–30 fps at status 0 (RD31). Since FPS 07 makes this test half of every Ocarina verdict, a floor can never be proven until the GPU and memory rules are re-set from this phone's runs, or read as warnings beside the late-frame test. | XXD4, D5.30, D7.15, C7.8 | link 5: contradicts D5.30's GPU and memory marks as pass rules (the chain line is older); link 7: C7.8 |
-| XXL3 | FPS 07's experiment 2 ("does One UI hold the app's clocks down at any temperature?") is answered for Banana Native: at thermal status 0 and headroom 0.73 or less the app got the top clocks, 3,532 / 4,473 MHz and 1,200 MHz (RD8, RD32), so cold rates are the hardware's and the heat rows apply. Experiment 6 (a cooler) has a first answer: Link's house from 21.9 fps at status 3 to 29–30 at status 0, the village view unmoved at about 12 (RD21, RD31, RD32), single runs with confounds (RD30). GameNative's side (O7.1) is still open. | XXD4, D7.12, L7.22, C5.13 | link 7: L7.22; link 5: contradicts C5.13 (as XUL2 in this queue) |
 | XXL5 | The village figures of 3–4 Dec are for Draw distance Auto. Draw distance 150 is Medium, which FPS 03 finds works in Hyrule Field but barely changes the market, so whether 150 brings the village to 20 at the top clocks is unmeasured; the staged run C (RO1: Draw distance Short, Fog at the cut Light, Shadow range Medium) is the next read, and a run A at the plan's own settings is not needed for that question. | XXD6, D6.8, L7.16 | link 5: O9.2 (answered for Auto only); link 7: L7.16 |
 
 ## Open items

@@ -31,8 +31,6 @@ Link 5 already holds the core of these sections: the four hot sessions of 1 Dece
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XUL1 | The start check's restart step does not do what C5.12 says: a fresh restart left 4,706 MiB in compressed swap (RD7, staged), and a heat check that passes at idle can fail at the title screen (RD17, staged). So the start check is read at the title screen, as FPS 01 section 1.1 says, and "8 GB available" is the memory test, not the restart. | XUD2, C5.12, C5.7, D10.15 | link 5: contradicts C5.12 ("it empties the swap"; the chain line is older) |
-| XUL2 | The CPU pair FPS 02 and C5.13 read as Samsung's fixed ceiling at status 0 moved with temperature: 2,227 MHz at status 2 on 1 Dec (XUD5), and on 3–4 Dec the top clocks 3,532 / 4,473 MHz at headroom 0.73 and under, all at status 0 (RD8, staged). Samsung's CPU cut follows the skin inside status 0, from about headroom 0.75 (about 37.5 °C); a truly cool start gives back CPU clock too, not only GPU clock. | XUD5, XUD11, C5.13, L5.25, L5.26 | link 5: contradicts C5.13 and L5.25 (the chain lines are older); refines L5.26 |
 
 ## Open items
 
