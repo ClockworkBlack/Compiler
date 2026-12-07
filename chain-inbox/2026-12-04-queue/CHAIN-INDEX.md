@@ -178,7 +178,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
 - **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 5 data, 1 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 4 open items (not in the chain yet)
 
 ### expert-dolphin-link1.md
 
@@ -323,9 +323,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dxvk-link11.md
 
 - **Title:** expert/dxvk, link 11: how DXVK negotiates with a driver, and what it does differently on Qualcomm's own driver
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link12.md
 
@@ -409,14 +409,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 30 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 29 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-11.md
 
 - **Title:** expert/dxvk, link 14: DXVK's testing gaps, and its releases from 2.5 to the pin, read against the phone
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 20 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-12.md
 
@@ -584,14 +584,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 27 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 24 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link11-02.md
 
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 28 data, 5 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 27 data, 5 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 
@@ -729,9 +729,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link11.md
 
 - **Title:** research/13-measurement-gaps, link 11: reading the GPU clock and its cap without root
-- **Labels used:** [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5.md
 
@@ -1004,14 +1004,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 11: why the driver's maps never merge, and what each new thing costs
 - **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link18.md
 
 - **Title:** research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 7 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 7 data, 2 logic, 4 open items (not in the chain yet)
 
 ### research-memory-maps-link3.md
 

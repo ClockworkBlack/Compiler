@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 60; not cited: 6.
-- Sections: 175; in the chain: 126; not cited yet: 49.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 41 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 175; in the chain: 127; not cited yet: 48.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 40 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -348,7 +348,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W12: Firmware and driver state of the SM-F966U1
 - **Labels used:** [F7] [8E]
-- **Cited as a whole by:** D10.54, D10.198
+- **Cited as a whole by:** D10.54, D10.198, D11.124
 
 | Section | Chain lines |
 |---|---|
@@ -396,7 +396,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W5: Chip power and the thermal budget
 - **Labels used:** [F7] [inferred] [lead]
-- **Cited as a whole by:** D5.136, D5.317, D5.466
+- **Cited as a whole by:** D5.136, D5.317, D5.466, D11.122
 
 | Section | Chain lines |
 |---|---|
@@ -677,7 +677,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | W2: Samsung's settings on One UI 8 | **not cited yet**; staged as TFD1 |
 | W3: Samsung's heat manager and what adb can change | **not cited yet**; staged as GD31 |
 | W4: Android thermal and performance APIs | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
-| W5: Chip power and the thermal budget | **not cited yet**; staged as TFD5 |
+| W5: Chip power and the thermal budget | D11.122, D11.123 |
 | W6: Charging and battery heat | **not cited yet**; staged as TED1 |
 | W7: Coolers, fans, cases | D5.351 |
 | W8: What the emulation community does about heat | D3.38, D3.39, D3.40, D3.41, D3.42, D5.288, D5.289, D5.290, D5.291, D5.292, D5.293, D18.185 |

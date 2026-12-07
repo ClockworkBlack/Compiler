@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 10; not cited: 3.
-- Sections: 280; in the chain: 51; not cited yet: 229.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 229 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 56; not cited yet: 224.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 224 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -284,22 +284,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as VMD22 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-09 |
-| 3. Negotiation: how a device's answer becomes DXVK's choice | **not cited yet**; staged as VBD1, VBD2, VBD3, VBD4 |
+| 3. Negotiation: how a device's answer becomes DXVK's choice | D14.172, D14.173, D14.174, D14.175 |
 | 4. Hard requirements at the pin | **not cited yet**; staged as VMD23, VMD24, VMD25, VMD26 |
 | · The profile file disagrees with the code | **not cited yet**; staged as VMD23, VMD24, VMD25, VMD26 |
 | 5. Optional features: what each one switches | **not cited yet**; staged as VMD27, VMD28, VMD29 |
 | · Extensions | **not cited yet**; staged as VMD27, VMD28 |
 | · Core features that are optional | **not cited yet**; staged as VMD29 |
-| 6. Driver workarounds | **not cited yet**; staged as VBD5, VBD6, VBD7, VBD8 … |
+| 6. Driver workarounds | (inside it) |
 | · In the policy (disableUnusedFeatures) | **not cited yet**; staged as VMD30 |
 | · In the device (getPerfHints, determineShaderOptions) | **not cited yet**; staged as VND1 |
-| · Elsewhere | **not cited yet**; staged as VBD5, VBD6 |
-| · Qualcomm and Turnip, in one list | **not cited yet**; staged as VBD7, VBD8 |
+| · Elsewhere | D14.176, D14.177, D14.178 |
+| · Qualcomm and Turnip, in one list | D14.179, D14.180 |
 | 7. Device filtering and selection | **not cited yet**; staged as VND2 |
 | 8. Tile-based GPUs: every place the core adapts | D14.64 |
 | 9. Feature levels | **not cited yet**; staged as VND6 |
 | 10. The owner's phone | **not cited yet**; staged as VND7 |
-| Invariants | **not cited yet**; staged as VBD9 |
+| Invariants | D14.181 |
 | Pitfalls | **not cited yet**; staged as VND8, VND9 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-10 |
 | How to check | **not cited yet**; staged as expert-dxvk-link14-10 |
@@ -353,7 +353,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · v3.2 (tag 1011dd97, 26 Nov 2026) | **not cited yet**; staged as VOD12, VOD13 |
 | 4. The architecture story, and what to unlearn | **not cited yet**; staged as VOD14 |
 | 5. After 3.2, up to the pin | **not cited yet**; staged as VOD15 |
-| 6. Open pull requests and issues [web] | **not cited yet**; staged as VOD16, VOD17, VOD18 |
+| 6. Open pull requests and issues [web] | **not cited yet**; staged as VOD16, VOD18 |
 | 7. Who works on what | **not cited yet**; staged as VOD19, VOD20 |
 | 8. The shader compiler's own history | D14.67 |
 | 9. Watch list for the phone's path | D14.47, D14.48, D14.49, D14.93 |

@@ -2697,82 +2697,10 @@
    "from": ""
   },
   {
-   "id": "QBD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C11.5: compare before folding in"
-   ],
-   "text": "Report 13 (4 Dec) says whether adb can read the GPU clock or its cap \"has never been tested\" and that the kit's \"not readable\" line comes from a test fixture (`kit/tests/test_tools.py` line 138 holds that fixture). The 3 Dec doctor run on the phone did read `gpuclk` Permission denied and `max_pwrlevel` / `thermal_pwrlevel` readable (QAD4, from the owner's bundle, not stored)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/13-measurement-gaps/README.md`, section 1 item 2; `kit/f7kit/doctor.py` line 48",
-   "belongs_to": "link 11: report 13 is wrong on the clock, right that the cap files were unwritten until 3 Dec; C11.5 should say the clock is refused and the power levels are readable",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QBD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O11.2, O11.3: compare before folding in"
-   ],
-   "text": "Report 13: Perfetto's `power/gpu_frequency` event is opened to adb on Android 16 retail builds and Qualcomm's driver (Galaxy S25+ kernel source, not the Fold 7's) emits it at every clock change; whether it exists on the Fold 7's kernel, and whether the phone reports measured energy, are unread",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/13-measurement-gaps/README.md`, section 1 item 1",
-   "belongs_to": "link 11: O11.2, O11.3; the only app-independent GPU clock for GameNative and Dolphin",
-   "links": [
-    11
-   ],
-   "touches": [
-    "O11.2",
-    "O11.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QBL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The GPU clock over adb is refused but the KGSL power levels are not; with Perfetto's event untested, a GameNative or Dolphin run still has no logged GPU clock",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11: C11.5 needs rewording, not withdrawal",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.5"
-   ],
-   "from": "QBD12, QBD13, QAD4, C11.5"
-  },
-  {
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2793,7 +2721,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:36",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2814,7 +2742,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:37",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2835,7 +2763,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:38",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8926,292 +8854,10 @@
    "from": ""
   },
   {
-   "id": "VBD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.1: compare before folding in"
-   ],
-   "text": "DXVK (pin `736e80be`) builds a device's capabilities in a fixed order: properties (stopping at once if `apiVersion` is below `VK_API_VERSION_1_3`), extensions, features through `vkGetPhysicalDeviceFeatures2` (core blocks for 1.1, 1.2 and 1.3; none for 1.4), properties, queues, memory, then its policy (`disableUnusedFeatures`), then enables every remaining supported feature.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 3",
-   "belongs_to": "link 11, link 14; adds to D14.1: Vulkan 1.4 features are never asked for",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.1, D14.32: compare before folding in"
-   ],
-   "text": "DXVK refuses a device with one of these messages: 'Device does not have a graphics queue', 'Device does not support required feature '<name>' (extension: <ext>)', or 'Device does not support 256 of push data' (without a descriptor heap, `maxPushConstantsSize` under `MaxTotalPushDataSize` = 256).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 3",
-   "belongs_to": "link 11, link 14; adds the exact log text to D14.1 and D14.32: what to look for after 'Skipping:'",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.1",
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK creates the device from a fresh capability query; if `vkCreateDevice` fails it logs 'Failed to create Vulkan device: <result>, retrying 'safe mode'.' and tries once more, and safe mode only switches off `nvxBinaryImport` and `nvxImageViewHandle` (CUDA interop); a second failure throws 'Failed to initialize DXVK device.'. The retry came with `60978eb9`, first in DXVK 3.0; 2.4.1 tries once.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 3",
-   "belongs_to": "link 11, link 14; new: DXVK has no fallback for a driver that advertises a feature it cannot create",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VBD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.13: compare before folding in"
-   ],
-   "text": "DXVK enables an extension only if one of its features is enabled; the one passive extension, enabled without a feature, is `VK_EXT_memory_budget` (`s_passiveExtensions`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 3",
-   "belongs_to": "link 11, link 14; adds to D14.13",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.28: compare before folding in"
-   ],
-   "text": "DXVK's present-timing calibration trusts only ANV, RADV, llvmpipe, Turnip, NVK and Nvidia's driver; on any other driver, Qualcomm's included, a calibration that drifts past twice the allowed deviation is treated as an error rather than corrected from DXVK's own clock (`dxvk_presenter.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Elsewhere\"",
-   "belongs_to": "link 11, link 14; agrees with D14.28",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.15, D14.22: compare before folding in"
-   ],
-   "text": "DXVK's Direct3D 9 reports a GPU whose vendor is not AMD, Nvidia or Intel as an AMD RX 6700 XT (logging 'D3D9: Detected nonclassical vendor ID: 0x…'), unless options hide AMD; on Adreno 7xx it queries 8x MSAA per format, because those GPUs lack 8x MSAA for 128-bit formats (`d3d9_adapter.cpp`). The masking came with `d121ec5d`, first in DXVK 2.7; 2.4.1 passes the real vendor ID through.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Elsewhere\"",
-   "belongs_to": "link 11, link 14; new: a Direct3D 9 game on DXVK 2.7 or later sees an AMD card on the Fold 7, while on GameNative's default 2.4.1-gplasync (D14.22) it sees Qualcomm's 0x5143, as DXGI does (D14.15)",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.15",
-    "D14.22"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.4: compare before folding in"
-   ],
-   "text": "DXVK's `DxvkGpuVendor` has only Amd (0x1002), Nvidia (0x10de) and Intel (0x8086); Qualcomm's proprietary driver and Turnip are recognised only by driver ID (`matchesDriver(VK_DRIVER_ID_QUALCOMM_PROPRIETARY)`, `VK_DRIVER_ID_MESA_TURNIP`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Qualcomm and Turnip, in one list\"",
-   "belongs_to": "link 11, link 14; agrees with D14.4",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.32, D5.1: compare before folding in"
-   ],
-   "text": "DXVK's `decodeDriverVersion()` treats only Nvidia's and Intel's Windows drivers specially and decodes all others with `VK_API_VERSION_MAJOR/MINOR/PATCH`; the major keeps 7 bits, so the phone's `0x80320027` prints as 0.800.39 in DXVK's 'Found device: … (<driver> <version>)' and 'Driver   :' lines; DXVK 2.4.1 decodes the same way (`DxvkAdapter::decodeDriverVersion`). No version cut-off at the pin names Qualcomm's driver.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Qualcomm and Turnip, in one list\"",
-   "belongs_to": "link 11, link 14; adds to D5.1 and D14.32: how a DXVK log from the phone shows 512.800.39",
-   "links": [
-    5,
-    11,
-    14
-   ],
-   "touches": [
-    "D14.32",
-    "D5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.1: compare before folding in"
-   ],
-   "text": "DXVK checks required features on the enabled set, after its own policy, so a policy line must never switch off a required feature; and it identifies drivers by driver ID, using vendor IDs only for front-end masking and a few Direct3D 9 caps.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Invariants\"",
-   "belongs_to": "link 11, link 14; adds to D14.1",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In a DXVK log from the phone, 'Qualcomm … 0.800.39' is the stock driver 512.800.39, not a broken or different driver; reading tools (B14.1) must decode it as such.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11, link 14; adds to B14.1 and O14.2",
-   "links": [
-    5,
-    11,
-    14
-   ],
-   "touches": [
-    "B14.1",
-    "D14.32",
-    "D5.1",
-    "O14.2"
-   ],
-   "from": "VBD8, D5.1, D14.32, B14.1"
-  },
-  {
-   "id": "VBL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "If DXVK fails to create a device on Qualcomm's driver, retrying inside DXVK will not help (safe mode changes only Nvidia extensions); the remedy is the other driver, Turnip, the chain's default for DXVK.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11, link 14; supports C14.3",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "C14.3"
-   ],
-   "from": "VBD3, C14.3"
-  },
-  {
    "id": "VBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14168,32 +13814,10 @@
    "from": ""
   },
   {
-   "id": "VND8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's `DxvkDeviceCapabilities::decodeDriverVersion()` decodes Nvidia and Intel Windows specially and every other driver with `VK_API_VERSION_MAJOR/MINOR/PATCH` (7-bit major), so the phone's Qualcomm driver version 0x80320027 (512.800.39 in Qualcomm's reading) decodes to 0.800.39; a version-ranged `matchesDriver()` written in Qualcomm's numbering (512.x) never matches. No cut-off at the pin uses a Qualcomm version, and DXVK has no Qualcomm vendor constant (`DxvkGpuVendor`: Amd, Nvidia, Intel only).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Pitfalls\"",
-   "belongs_to": "link 14 and link 11; DXVK's \"Driver\" log line on the phone's own driver will read 0.800.39, not 512.800.39",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VND9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14218,7 +13842,7 @@
    "id": "VND10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14243,7 +13867,7 @@
    "id": "VND11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14269,7 +13893,7 @@
    "id": "VND12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14294,7 +13918,7 @@
    "id": "VND13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14322,7 +13946,7 @@
    "id": "VND14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14343,7 +13967,7 @@
    "id": "VND15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14370,7 +13994,7 @@
    "id": "VND16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14395,7 +14019,7 @@
    "id": "VND17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14420,7 +14044,7 @@
    "id": "VND18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14445,7 +14069,7 @@
    "id": "VND19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14472,7 +14096,7 @@
    "id": "VND20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14498,7 +14122,7 @@
    "id": "VND21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14523,7 +14147,7 @@
    "id": "VND22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14549,7 +14173,7 @@
    "id": "VND23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14574,7 +14198,7 @@
    "id": "VND24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14601,7 +14225,7 @@
    "id": "VND25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14628,7 +14252,7 @@
    "id": "VND26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14653,7 +14277,7 @@
    "id": "VND27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14679,7 +14303,7 @@
    "id": "VND28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14705,7 +14329,7 @@
    "id": "VND29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14726,7 +14350,7 @@
    "id": "VND30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14752,7 +14376,7 @@
    "id": "VNL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14777,7 +14401,7 @@
    "id": "VNL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:72",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14800,7 +14424,7 @@
    "id": "VNL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:73",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:72",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14822,7 +14446,7 @@
    "id": "VNL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:74",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:73",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14844,7 +14468,7 @@
    "id": "VNO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:80",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14866,7 +14490,7 @@
    "id": "VNO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:81",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:80",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15291,38 +14915,10 @@
    "from": ""
   },
   {
-   "id": "VOD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.3, L14.4, S14.5: compare before folding in"
-   ],
-   "text": "DXVK issue #5899 (closed 14 Sep 2026): tiler rendering broken on Qualcomm's 842.xx driver on an Adreno 840; The Witcher 3 and GTA V froze, and turning tiler mode off avoided it. How it was closed was not recorded. (Labels: [other] (an Adreno 840, Qualcomm's 842.xx driver); the closing [lead].)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 6",
-   "belongs_to": "link 14 and link 11; the only report of GTA V under DXVK tiler mode on a Qualcomm proprietary driver; refines L14.4 and S14.5 for the Qualcomm fallback of C14.3",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "C14.3",
-    "L14.4",
-    "S14.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "VOD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15347,7 +14943,7 @@
    "id": "VOD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15372,7 +14968,7 @@
    "id": "VOD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15394,7 +14990,7 @@
    "id": "VOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15418,7 +15014,7 @@
    "id": "VOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15443,7 +15039,7 @@
    "id": "VOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15464,7 +15060,7 @@
    "id": "VOL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15487,7 +15083,7 @@
    "id": "VOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15508,7 +15104,7 @@
    "id": "VOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19789,36 +19385,10 @@
    "from": ""
   },
   {
-   "id": "WID14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.47: compare before folding in"
-   ],
-   "text": "Upstream Turnip reports `apiVersion` 1.4 on A7xx and later, `vendorID` 0x5143, `deviceID` equal to the chip id (`props->deviceID = pdevice->dev_id.chip_id`, `tu_device.cc`), and `timestampPeriod` 1e9 / 19,200,000 ≈ 52.08 ns (`ALWAYS_ON_FREQUENCY`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 7",
-   "belongs_to": "link 12 (link 11); with D11.47 (the probe's \"device 0x0001\")",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.47"
-   ],
-   "from": ""
-  },
-  {
    "id": "WID15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19844,7 +19414,7 @@
    "id": "WID16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19870,7 +19440,7 @@
    "id": "WID17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19897,7 +19467,7 @@
    "id": "WID18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19923,7 +19493,7 @@
    "id": "WID19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19942,36 +19512,10 @@
    "from": ""
   },
   {
-   "id": "WID20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.46: compare before folding in"
-   ],
-   "text": "On KGSL Turnip reads `KGSL_PROP_DEVICE_INFO`, sets the 32-bit chip id from it (no fuse bits) and matches it in `fd_dev_recs[]`: exact id, then patch wildcard, then with fuse bits forced to 0xffff; Mesa main lists the Adreno 830 as `0xffff44050000`, `0xffff44050001`, `0x44050001` (KGSL) and the 831 as `0x44050100` (KGSL). `85dea57e567` (authored 15 Sep, landed 25 Nov 2026) makes exact entries sort first.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 3",
-   "belongs_to": "link 12 (link 11); both of D11.46's revisions (0x44050000, 0x44050001) find the A830 entry",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.46"
-   ],
-   "from": ""
-  },
-  {
    "id": "WID21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19995,38 +19539,10 @@
    "from": ""
   },
   {
-   "id": "WID22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35, D11.38, D12.15: compare before folding in"
-   ],
-   "text": "Mesa groups the A830 with the A810, A812 and A825 in `a8xx_gen1` (`reg_size_vec4` 96, `has_salu_int_narrowing_quirk`, QCTDD10982019), while the A829, A840 and X2 parts are `a8xx_gen2` (`reg_size_vec4` 128, `has_fs_tex_prefetch` False); all share `CHIP` A8XX, so code tested on an A840 does not cover the A830's properties.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 5",
-   "belongs_to": "link 12 (link 11); agrees with D11.35, D11.38; weighs against Turnip results from 840 or X2 devices (D12.15)",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.35",
-    "D11.38",
-    "D12.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "WID23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20054,7 +19570,7 @@
    "id": "WID24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20079,7 +19595,7 @@
    "id": "WID25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20104,7 +19620,7 @@
    "id": "WID26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20125,7 +19641,7 @@
    "id": "WID27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20152,7 +19668,7 @@
    "id": "WIL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20175,7 +19691,7 @@
    "id": "WIL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20199,7 +19715,7 @@
    "id": "WIL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20219,33 +19735,10 @@
    "from": "WID10, D12.60, D12.69"
   },
   {
-   "id": "WIL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:64",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's `deviceID` is the KGSL chip id, so the probe's \"device 0x0001\" (D11.47) is most likely the low 16 bits of 0x44050001, the id D11.46 gives chip revision 2 ('Adreno830v2'); the phone most likely runs revision 2 [inferred: the 16-bit truncation happens in the probe or the DXGI layer, unread].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (link 12); answers D11.47's lead in part",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.46",
-    "D11.47"
-   ],
-   "from": "WID14, WID20, D11.46, D11.47"
-  },
-  {
    "id": "WIO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20284,35 +19777,10 @@
    "from": ""
   },
   {
-   "id": "WJD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.46: compare before folding in"
-   ],
-   "text": "Mesa's glossary: a chip id is the kernel's GPU identifier, 64-bit from drm/msm and 32-bit from KGSL, `core.major.minor.patch` plus a fuse id on msm.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), \"Terms\"",
-   "belongs_to": "link 11; agrees with D11.46 and WID20",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.46"
-   ],
-   "from": ""
-  },
-  {
    "id": "WJD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20338,7 +19806,7 @@
    "id": "WJD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20359,7 +19827,7 @@
    "id": "WJD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20380,7 +19848,7 @@
    "id": "WJD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20406,7 +19874,7 @@
    "id": "WJD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20431,7 +19899,7 @@
    "id": "WJD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20456,7 +19924,7 @@
    "id": "WJD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20477,7 +19945,7 @@
    "id": "WJD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20502,7 +19970,7 @@
    "id": "WJD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20527,7 +19995,7 @@
    "id": "WJD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20553,7 +20021,7 @@
    "id": "WJD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20578,7 +20046,7 @@
    "id": "WJD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20603,7 +20071,7 @@
    "id": "WJD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20629,7 +20097,7 @@
    "id": "WJD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20650,7 +20118,7 @@
    "id": "WJD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20671,7 +20139,7 @@
    "id": "WJD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20696,7 +20164,7 @@
    "id": "WJD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20717,7 +20185,7 @@
    "id": "WJD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20739,7 +20207,7 @@
    "id": "WJD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20765,7 +20233,7 @@
    "id": "WJD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20786,7 +20254,7 @@
    "id": "WJD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20812,7 +20280,7 @@
    "id": "WJD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20833,7 +20301,7 @@
    "id": "WJD25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20858,7 +20326,7 @@
    "id": "WJD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20879,7 +20347,7 @@
    "id": "WJD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20900,7 +20368,7 @@
    "id": "WJD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20921,7 +20389,7 @@
    "id": "WJL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20943,7 +20411,7 @@
    "id": "WJL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20967,7 +20435,7 @@
    "id": "WJL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20989,7 +20457,7 @@
    "id": "WJL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21012,7 +20480,7 @@
    "id": "WJL5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:66",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21034,7 +20502,7 @@
    "id": "WJO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:72",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22675,30 +22143,6 @@
     "D3.7"
    ],
    "from": ""
-  },
-  {
-   "id": "XJL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link11.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "adb can read `thermal_pwrlevel` on the owner's phone (RD4: 0 on 3 Dec) and the S25+ source makes it the index of the slower of the thermal and PM-QoS caps, so with the bin-5 table of 15 steps (D11.3, D11.6) the cap in MHz can be logged for any app without root, GameNative and Dolphin included [inferred]; only the clock now still needs Perfetto.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11",
-   "links": [
-    11
-   ],
-   "touches": [
-    "B11.1",
-    "D11.12",
-    "D11.3",
-    "D11.6"
-   ],
-   "from": "XJD2, XJD5, D11.12, D11.3, B11.1"
   },
   {
    "id": "XGD3",
@@ -24882,26 +24326,6 @@
    "from": ""
   },
   {
-   "id": "YQL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Fold 7 with the arena, the driver's share that remains is kgsl maps, which only the driver can reduce, and they jump with image views at an area load; the largest and fastest-growing part is Banana Native's guest block, which a driver change cannot touch. So a different driver or Turnip would not by itself remove the map risk, and area loads, about 4,500 maps in 7 s, are where it is greatest.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 and link 18",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": "YQD2, YQD3, YQD4, YPD6 (staged), YPD13 (staged)"
-  },
-  {
    "id": "YRD1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -25092,30 +24516,10 @@
    "from": "YRD2, YRD3, YRD4, YPD1 (staged), D7.23"
   },
   {
-   "id": "YRL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Fold 7 with the arena, the driver's blocks and kgsl maps follow image views as well as pipelines (0.63 to 0.68 blocks a pipeline in prewarm, 1.13 to 1.19 after an area load), which fits the Odin 3's block jumps at area changes (YOD1). A single \"0.63 to 1.19 blocks a pipeline\" (FPS 06, 3.4) mixes the two phases.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 and link 11",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": "YRD8, YOD1 (staged), YQD4 (staged)"
-  },
-  {
    "id": "YRL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25134,7 +24538,7 @@
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25157,7 +24561,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25174,7 +24578,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25191,7 +24595,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29355,65 +28759,10 @@
    "from": ""
   },
   {
-   "id": "TFD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.3, D11.46, D5.20, O10.9: compare before folding in"
-   ],
-   "text": "Samsung's GPU clock table for this chip (`sun-v2-gpu-pwrlevels.dtsi`, 1,099 lines, in the Galaxy S25+ kernel mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q` at commit `72b1dfe`) differs from Qualcomm's reference file in LineageOS's trees (`android_kernel_qcom_sm8750-devicetrees`, branch lineage-22.2, and the OnePlus tree at `d77b6851`, which are identical to each other) in one comment (line 368) and trailing spaces on lines 383 and 568. So the 15 steps from 1,200 down to 160 MHz are Qualcomm's own table for the chip, not a Samsung tuning.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W5: Chip power and the thermal budget\"",
-   "belongs_to": "link 11; adds to D11.3, D11.46 and D5.20 (the steps, read in Samsung's tree); the Fold 7's own file is still unread (O10.9)",
-   "links": [
-    5,
-    10,
-    11
-   ],
-   "touches": [
-    "D11.3",
-    "D11.46",
-    "D5.20",
-    "O10.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TFL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "As Samsung ships Qualcomm's step table unchanged, the steps carry no Samsung tuning: what differs on a Galaxy is which step the caps allow, as in the staged runs, where the cap moved between the table's steps with headroom at thermal status 0. Samsung's other changes (governor settings, KGSL code) were not compared here.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (L11.26); link 5 (L5.26)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.10",
-    "D11.3",
-    "L11.26",
-    "L5.26"
-   ],
-   "from": "TFD5, D11.3, D11.10, QAD9"
-  },
-  {
    "id": "TFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31201,39 +30550,10 @@
    "from": ""
   },
   {
-   "id": "NND3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.14, D11.16, D19.4: compare before folding in"
-   ],
-   "text": "The GLES renderer string tells the two 2026 Fold 7 drivers apart where Vulkan does not: `V@0800.64.7 (GIT@f61dec9117 ... Date:03/26/26)` on an SM-F966U (a GitHub issue of 20 Aug 2026, One UI 8.5 firmware) and `V@0800.64.8 (GIT@0603ba43d2 ... Date:06/22/26)` on an SM-F966U1 (an issue of 28 Nov 2026, One UI 9), both reporting Vulkan driver 512.800.64; this phone's One UI 8.0 driver is build 4316f069ec in its own logs, and its GLES string is not recorded (two other Fold 7s on that build log `V@0800.39`: D19.4). Both 2026 strings are from other owners' phones; the quotes read in evidence W12, items W12-2 and W12-4",
-   "labels": [
-    "[F7]",
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[firmware 03](../../research/13-fold7-firmware-and-android/03-how-it-is-programmed.md), section 3.4",
-   "belongs_to": "link 11; adds to D11.14 and D11.16 (which say only hash, date or compiler tell the builds apart: the GL string's last number does too)",
-   "links": [
-    11,
-    19
-   ],
-   "touches": [
-    "D11.14",
-    "D11.16",
-    "D19.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "NND8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31259,7 +30579,7 @@
    "id": "NND15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31280,57 +30600,6 @@
     "D19.48"
    ],
    "from": ""
-  },
-  {
-   "id": "NND17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.33, D12.49: compare before folding in"
-   ],
-   "text": "APKMirror lists Samsung's SM8350 GameDriver packages (the Snapdragon 888 generation) at 0.01 to 0.02 MB, the size of a placeholder with no driver inside",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"News and community reports\"",
-   "belongs_to": "link 11; adds to D11.33 (Samsung's GameDriver app), D12.49 (an empty placeholder package on a Canadian Fold 7)",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.33",
-    "D12.49"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NNL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An app's GLES renderer line (Dolphin's or Banana Native's log, any GL info app) names the Fold 7's driver build without adb: `V@0800.39` is this phone's One UI 8.0 driver, `.64.7` One UI 8.5's and `.64.8` One UI 9's, so a log that shows a change means the firmware moved",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (O10.5)",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "D11.14",
-    "D11.16",
-    "O10.5"
-   ],
-   "from": "NND3, D11.14, D11.16"
   },
   {
    "id": "JDO1",
@@ -41901,31 +41170,10 @@
    "from": ""
   },
   {
-   "id": "KCD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "XDA reports that Qualcomm is considering DirectX 12 support for future Snapdragon chips, shown in a demo on an engineering phone at about 30 fps; nothing is confirmed",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.4",
-   "belongs_to": "link 11; no effect on the Adreno 830 expected",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KCD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41951,7 +41199,7 @@
    "id": "KCD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41975,35 +41223,10 @@
    "from": ""
   },
   {
-   "id": "KCD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35: compare before folding in"
-   ],
-   "text": "A community issue (StevenMXZ's Adreno-Tools-Drivers #8, written with AI help) claims Qualcomm's 891.14 holds a full mesh pipeline switched off on the Adreno 830; no public evidence supports it",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.2",
-   "belongs_to": "link 11; answered by GMD14 (staged: 891.14 on an 830 has no mesh shaders) and D11.35",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42024,7 +41247,7 @@
    "id": "KCD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42052,7 +41275,7 @@
    "id": "KCD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42077,7 +41300,7 @@
    "id": "KCD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42103,7 +41326,7 @@
    "id": "KCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42129,7 +41352,7 @@
    "id": "KCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42154,7 +41377,7 @@
    "id": "KCD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42180,7 +41403,7 @@
    "id": "KCD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42205,7 +41428,7 @@
    "id": "KCD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42229,104 +41452,10 @@
    "from": ""
   },
   {
-   "id": "KCD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44, L11.24: compare before folding in"
-   ],
-   "text": "Qualcomm's Adreno Neural Fusion SDK (super resolution and frame generation from colour, depth and motion vectors; public on GitHub) is supported, by Qualcomm, on Snapdragon 8 Elite Gen 6 and higher, so not on the Adreno 830",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-   "belongs_to": "link 11; adds to D11.44 and L11.24 (only SGSR is open to an app here)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44",
-    "L11.24"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KCD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44, S11.4: compare before folding in"
-   ],
-   "text": "Snapdragon Game Super Resolution 2 (SGSR 2) is Qualcomm's temporal upscaler for Adreno GPUs; its repository (`SnapdragonGameStudios/snapdragon-gsr`, branch main) carries a 3-clause BSD licence, copyright 2023 Qualcomm Innovation Center",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-   "belongs_to": "link 11; adds to D11.44 and S11.4 (Banana uses SGSR 1)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44",
-    "S11.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KCD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm measured SGSR 2's two-pass fragment variant at about 0.9–1.1 ms a frame on a Snapdragon 8 Gen 3 phone",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-   "belongs_to": "link 11; with KCD24",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KCD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Arm Accuracy Super Resolution is a mobile temporal upscaler derived from AMD's FSR 2 v2.2.2 under the MIT licence (README of `arm/accuracy-super-resolution-generic-library`, branch main, SPDX MIT, copyright 2024–2025); report 07 dates it open since March 2025",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-   "belongs_to": "link 11; no chain line; an alternative to SGSR 2 for a runner",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KCD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42352,7 +41481,7 @@
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42378,7 +41507,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -56253,7 +55382,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 58,
+   "staged": 57,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -56289,7 +55418,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 41,
+   "staged": 40,
    "nothing to fold in": 8
   },
   "research/13-banana-native": {
@@ -56301,7 +55430,7 @@
   "research/13-fold7-firmware-and-android": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 7,
+   "staged": 6,
    "nothing to fold in": 3
   },
   "research/13-measurement-gaps": {
@@ -56385,7 +55514,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 229,
+   "staged": 224,
    "nothing to fold in": 0
   },
   "expert/fex": {
@@ -56397,7 +55526,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 147,
+   "staged": 146,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {

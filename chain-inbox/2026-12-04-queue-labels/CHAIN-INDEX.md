@@ -223,9 +223,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link10.md
 
 - **Title:** research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link11.md
 
@@ -349,9 +349,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-fold7-firmware-and-android-link10-01.md
 
 - **Title:** research/13-fold7-firmware-and-android, link 10: the stack map, firmware upkeep and the source list
-- **Labels used:** [F7] [F7-other] [doc] [report]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link10.md
 
@@ -722,7 +722,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 - **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 22 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 

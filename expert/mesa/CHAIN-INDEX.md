@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 16; not cited: 0.
-- Sections: 296; in the chain: 149; not cited yet: 147.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 147 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 296; in the chain: 150; not cited yet: 146.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 146 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -144,7 +144,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · msm and virtio, briefly | (the file as a whole) |
 | 5. Buffer objects and memory | (the file as a whole) |
 | 6. Queue submission, end to end | D12.195 |
-| 7. Features and properties | (the file as a whole) |
+| 7. Features and properties | D12.372 |
 | 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199, D12.359 |
 | 9. TU_DEBUG and the other variables | (the file as a whole) |
 | 10. Tracing: u_trace, perfetto and RMV | (the file as a whole) |
@@ -280,9 +280,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | D12.285 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-09 |
-| 3. Identifying the GPU | D12.279, D12.371 |
+| 3. Identifying the GPU | D12.279, D12.371, D12.373, D12.374 |
 | 4. The device table | D12.286, D12.287, D12.369 |
-| 5. The generations as the code sees them | **not cited yet**; staged as WID22 |
+| 5. The generations as the code sees them | D12.375 |
 | 6. The Adreno 830's entry, and who reads it | **not cited yet**; staged as WID23, WID24, WID25 |
 | 7. Quirks | **not cited yet**; staged as WID26 |
 | 8. The register database | D12.288 |

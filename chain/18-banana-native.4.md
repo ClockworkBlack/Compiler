@@ -28,6 +28,7 @@ Page 4 of [link 18](18-banana-native.md), whose first page holds the question, w
 | ID | From | Therefore |
 |---|---|---|
 | L18.38 | D6.23, D5.63, D5.91, L6.14, B18.6 | B18.6's proof run needs a light scene on a cooled phone as well as the outdoors. In run E's Link's house (thermal status 0, 29–30 fps) the Fold 7's GPU cap sat at 832–967 MHz from 03:14:34 to 03:24:59 (D5.63, D5.91), under 85 % of the highest seen (1,020 of 1,200 MHz), which is build 4's warm rule (D6.23); so with Automatic settings on the house would most likely have been held at 20 fps while it could run 29–30 (L6.14), and a 20 fps reading in a light scene with it on is the hold, not the scene [inferred]. Refines B18.6: its proof run needs a light scene, where a 20 fps reading is the hold. |
+| L18.39 | D18.157, D18.158, D18.100, D18.136 | On the Fold 7 with the arena, the driver's arena blocks and its `/kgsl-3d0` maps follow image views as well as pipelines (0.63-0.68 blocks a pipeline in prewarm, 1.13-1.19 after an area load, about one kgsl map per new view there), which fits the Odin 3's block jumps at area changes; one range of 0.63-1.19 a pipeline mixes the two phases [inferred] |
 
 ## Conclusions
 

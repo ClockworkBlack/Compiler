@@ -23,7 +23,6 @@ The chain has nothing on why the GPU driver's maps pile up. The memory-map track
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YQL1 | On the Fold 7 with the arena, the driver's share that remains is kgsl maps, which only the driver can reduce, and they jump with image views at an area load; the largest and fastest-growing part is Banana Native's guest block, which a driver change cannot touch. So a different driver or Turnip would not by itself remove the map risk, and area loads, about 4,500 maps in 7 s, are where it is greatest. | YQD2, YQD3, YQD4, YPD6 (staged), YPD13 (staged) | link 11 and link 18 |
 
 ## Open items
 

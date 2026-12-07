@@ -1,6 +1,6 @@
 # research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
 
-> **Slice:** `research-12-fold7-heat-fix-link10` · **Prefix:** `TF` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 5 of 5) (marked `src` or `repo`)
+> **Slice:** `research-12-fold7-heat-fix-link10` · **Prefix:** `TF` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 5 of 5) (marked `src` or `repo`)
 
 Samsung's GPU clock table for this chip is Qualcomm's reference table, unchanged but for one comment, so the steps this phone's caps land on carry no Samsung tuning. Samsung says its Light performance profile "does not affect or apply to game performance", so whether One UI classes the runner as a game decides whether that profile can do anything, and that classing is still unread. The runner's "Use fast cores" switch, which report 12 could not explain, is read here in the app's public source: it would put the replay thread on this phone's two prime cores, the opposite of run K. The nine source lists hold web addresses and dates only; every address in each was found in its evidence file.
 
@@ -24,13 +24,11 @@ Samsung's GPU clock table for this chip is Qualcomm's reference table, unchanged
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TFD5 | Samsung's GPU clock table for this chip (`sun-v2-gpu-pwrlevels.dtsi`, 1,099 lines, in the Galaxy S25+ kernel mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q` at commit `72b1dfe`) differs from Qualcomm's reference file in LineageOS's trees (`android_kernel_qcom_sm8750-devicetrees`, branch lineage-22.2, and the OnePlus tree at `d77b6851`, which are identical to each other) in one comment (line 368) and trailing spaces on lines 383 and 568. So the 15 steps from 1,200 down to 160 MHz are Qualcomm's own table for the chip, not a Samsung tuning. | [doc] | src | [research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), "W5: Chip power and the thermal budget" | link 11; adds to D11.3, D11.46 and D5.20 (the steps, read in Samsung's tree); the Fold 7's own file is still unread (O10.9) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| TFL3 | As Samsung ships Qualcomm's step table unchanged, the steps carry no Samsung tuning: what differs on a Galaxy is which step the caps allow, as in the staged runs, where the cap moved between the table's steps with headroom at thermal status 0. Samsung's other changes (governor settings, KGSL code) were not compared here. | TFD5, D11.3, D11.10, QAD9 | link 11 (L11.26); link 5 (L5.26) |
 
 ## Open items
 

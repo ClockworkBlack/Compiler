@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 200; not cited yet: 67.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 201; not cited yet: 66.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 57 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -58,7 +58,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.1 Upstream Mesa (Turnip) | D12.310 |
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
-| · 2.4 Wrappers and architectures | (the file as a whole) |
+| · 2.4 Wrappers and architectures | D11.116 |
 | · 2.5 OEM differences (Samsung) | D4.60 |
 | · 2.6 Recommended driver order for the Fold 7 | (the file as a whole) |
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
@@ -208,7 +208,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.3 Ranking for the Fold 7 | **not cited yet**; staged as YED7 |
 | 3. Why it is slow and what fixes it | (inside it) |
 | · 3.1 Bottlenecks (Ocarina remake on Adreno 830) | **not cited yet**; staged as KCD10, KCD11 |
-| · 3.2 Mesh shaders on Adreno 8xx | **not cited yet**; staged as KCD12 |
+| · 3.2 Mesh shaders on Adreno 8xx | D11.117 |
 | · 3.3 Upscaling and frame generation | D3.50 |
 | · 3.4 Memory on 12 GB vs 16 GB | **not cited yet**; staged as KBD11, KBD9 |
 | · 3.5 Expected frame rates on a Fold 7 (Kokiri Forest) | **not cited yet**; staged as research-nolink |
@@ -240,7 +240,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186, D10.187 |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
-| · 3.6 Frame generation and upscaling | D2.71 |
+| · 3.6 Frame generation and upscaling | D2.71, D11.118, D11.119, D11.120, D11.121 |
 | · 3.7 Stability, trust and maintenance | D3.56, D3.57, D4.64, D4.65 |
 | · 3.8 Fold 7 specifics | D3.54 |
 | 4. Build specifications | (inside it) |
