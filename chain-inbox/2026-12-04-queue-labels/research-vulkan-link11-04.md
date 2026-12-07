@@ -1,6 +1,6 @@
 # research/vulkan, link 11: the watch list, the method and three source lists
 
-> **Slice:** `research-vulkan-link11-04` · **Prefix:** `NH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 0 of 2) (marked `src` or `repo`)
+> **Slice:** `research-vulkan-link11-04` · **Prefix:** `NH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 2) (marked `src` or `repo`)
 
 The watch list is already partly overtaken: its "cross-vendor cooperative vector, 2027 or later" arrived as `VK_EXT_cooperative_vector` in the Vulkan 1.4.370 spec update of 4 Dec 2026 (staged as UED39, re-read in Vulkan-Docs' change log for this slice). Two facts are new to the chain: the Steam Frame's launch was still pending ("later this year", after a delay for the 2026 memory shortage) and unchecked after August, and Samsung's Sokatoa profiler, launched in March 2026 and built on GFXReconstruct, was promised as open source later in 2026; both rest on vendor statements this container cannot open. The rest is held: Mesa 27.0 (D12.67), Qualcomm's drivers only through Samsung firmware (D11.33), `VK_QCOM_queue_perf_hint` only on Adreno 840 drivers (D11.35), vkd3d-proton's next release (D15.26).
 
@@ -18,7 +18,6 @@ The watch list is already partly overtaken: its "cross-vendor cooperative vector
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| NHD1 | Valve delayed its Steam Frame headset (Snapdragon 8 Gen 3, Adreno 750; Proton with FEX, Turnip, Zink) because of the 2026 memory shortage and said it would ship "later this year"; whether it had shipped by December 2026 was not checked after the August 2026 reports (vulkan claims ledger L-05). | [vendor] | report | [vulkan/11](../../research/vulkan/11-what-it-means-for-the-fold-7.md), section 6 | link 13; beside D13.15 ([lead], which dates the Steam Frame 14 Sep 2026): neither is checked; adds to D15.26 |
 
 ## Logic
 

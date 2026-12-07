@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 976,
-  "logic": 120,
+  "data": 970,
+  "logic": 100,
   "open": 147,
-  "checked_src": 480,
+  "checked_src": 478,
   "checked_repo": 69,
   "contradictions": 5
  },
@@ -13058,62 +13058,9 @@
      "contradicts": []
     },
     {
-     "id": "VEL1",
-     "kind": "L",
-     "line": 53,
-     "text": "The first info-level DXVK run on the phone (S14.1) settles which DXVK version GameNative unpacked, which D14.15 could only infer: the 'DXVK:' line comes before any device line.",
-     "from_chain": [
-      "D14.15",
-      "S14.1"
-     ],
-     "from_staged": [
-      "VED6",
-      "VED13",
-      "VED21"
-     ],
-     "belongs_to": "link 14; adds to O14.2 and C14.10",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VEL2",
-     "kind": "L",
-     "line": 54,
-     "text": "A `dxvk.conf` or `DXVK_CONFIG` entry for GTA V beats the built-in 'GTA V performance issues' profile, so an A/B of `d3d11.cachedDynamicResources` must state the user value on both arms.",
-     "from_chain": [
-      "D14.30",
-      "L14.16"
-     ],
-     "from_staged": [
-      "VED15",
-      "VED16"
-     ],
-     "belongs_to": "link 14; refines L14.16",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VEL3",
-     "kind": "L",
-     "line": 55,
-     "text": "Whether the compile workers run truly in the background on the phone depends on how Wine maps `THREAD_PRIORITY_LOWEST` to Linux; D14.18's 'lowest priority' is the Win32 request, not a measured scheduling class.",
-     "from_chain": [
-      "D14.18"
-     ],
-     "from_staged": [
-      "VED10"
-     ],
-     "belongs_to": "link 14; qualifies L14.8",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VEO1",
      "kind": "O",
-     "line": 61,
+     "line": 58,
      "text": "What scheduling priority DXVK's compile workers get on the phone under GameNative's Wine (nice value or class of the `dxvk-shader-*` threads)",
      "how": "During a GTA V session, `adb shell ps -T -o tid,ni,cls,name -p <wine pid>` and look at the DXVK worker threads",
      "needs": "the phone, wireless adb",
@@ -14377,66 +14324,9 @@
      "contradicts": []
     },
     {
-     "id": "VHL1",
-     "kind": "L",
-     "line": 45,
-     "text": "On the phone DXVK 3.x's IR cache fills more slowly than one run suggests: a session Android ends by killing GameNative loses up to the last 31 converted shaders, and a switch of driver or DXVK version starts the cache over. L14.6's 'judge each change on its second run' holds for the driver's pipeline cache; for 3.x's IR cache the second run after a clean exit is the safe one.",
-     "from_chain": [
-      "D14.19",
-      "L14.6"
-     ],
-     "from_staged": [
-      "VHD7",
-      "VHD13",
-      "VHD14"
-     ],
-     "belongs_to": "link 14; refines L14.6, C14.4",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VHL2",
-     "kind": "L",
-     "line": 46,
-     "text": "Upstream Turnip gives DXVK usable GPL (both properties), so with it a new state costs a fast link on dxvk-cs and the optimised pipeline follows on a worker; Qualcomm's stock driver has no GPL, so every new state and every compute shader's first dispatch compiles on dxvk-cs. Even on Turnip, GTA V's tessellated or geometry-shader draws and the fast-link exceptions still compile on dxvk-cs at first use.",
-     "from_chain": [
-      "D14.8",
-      "D14.9"
-     ],
-     "from_staged": [
-      "VHD20",
-      "VHD21",
-      "VHD22",
-      "VHD23",
-      "VHD26"
-     ],
-     "belongs_to": "link 14; refines L14.5, C14.3",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VHL3",
-     "kind": "L",
-     "line": 47,
-     "text": "`dxvk.enableGraphicsPipelineLibrary = True` on Turnip would stop all background optimised compiles (less worker heat, VHD18) at the price of slower fast-linked pipelines; it is the one DXVK switch that trades compile heat for GPU time, and nothing measures either side on the Adreno 830.",
-     "from_chain": [
-      "C14.8",
-      "D14.33"
-     ],
-     "from_staged": [
-      "VHD18"
-     ],
-     "belongs_to": "link 14; a candidate arm after a baseline, not a default (C14.8 stands)",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VHO1",
      "kind": "O",
-     "line": 53,
+     "line": 50,
      "text": "How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended.",
      "how": "List the file in the container's `drive_c/users/…/AppData/Local/dxvk` after each kind of exit, on a 3.x arm of O14.6.",
      "needs": "phone, a 3.x DXVK arm",
@@ -14445,7 +14335,7 @@
     {
      "id": "VHO2",
      "kind": "O",
-     "line": 54,
+     "line": 51,
      "text": "Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL.",
      "how": "The info-level log's 'Graphics pipeline libraries supported' line (O14.2), then DXVK_HUD's `compiler` item over a first pass of one area (O14.5).",
      "needs": "phone, game running",
@@ -14848,27 +14738,9 @@
      "contradicts": []
     },
     {
-     "id": "VIL1",
-     "kind": "L",
-     "line": 43,
-     "text": "On upstream Turnip DXVK's remaining first-draw compiles reduce to the non-EDS3 cases (wireframe, conservative rasterisation, dual-source blending, interface mismatches, format-emulation swizzles) and the unqueued geometry or tessellation libraries; a library rebuild skips SPIR-V through module identifiers. On Qualcomm's stock driver none of this applies: no GPL, no EDS3.",
-     "from_chain": [
-      "D14.8",
-      "D14.9"
-     ],
-     "from_staged": [
-      "VID1",
-      "VID2"
-     ],
-     "belongs_to": "link 14; refines L14.5, C14.3 (adds to VHL2 of `expert-dxvk-link14-04`)",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VIL2",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK.",
      "from_chain": [],
      "from_staged": [
@@ -14883,44 +14755,9 @@
      ]
     },
     {
-     "id": "VIL3",
-     "kind": "L",
-     "line": 45,
-     "text": "Moving GTA V's DXVK_CONFIG from 2.4.1-gplasync to a 3.x arm needs one check: keys that 3.0 removed are ignored without warning yet still listed under 'Effective configuration', so the log line alone does not prove an option acts.",
-     "from_chain": [
-      "D14.32",
-      "S14.6"
-     ],
-     "from_staged": [
-      "VID9"
-     ],
-     "belongs_to": "link 14; adds to O14.3 and C14.10",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VIL4",
-     "kind": "L",
-     "line": 46,
-     "text": "Every DXVK build from a new commit (a WCP of master, a gplasync release) starts with an empty IR cache and, after a driver change, empty driver pipelines; so each arm of the DXVK A/B (D14.25) and each driver switch pays a full first-run compile, and only runs after it compare.",
-     "from_chain": [
-      "D14.25",
-      "L14.6"
-     ],
-     "from_staged": [
-      "VID3",
-      "VID4"
-     ],
-     "belongs_to": "link 14; confirms L14.6 with the mechanism",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VIO1",
      "kind": "O",
-     "line": 52,
+     "line": 49,
      "text": "Whether Turnip V30 and Qualcomm's .39 keep DXVK's pipelines across runs (their disk caches and module identifiers), and how long GTA V's first pass of an area compiles on each; no DXVK pipeline compile time has been measured on the phone.",
      "how": "Two runs of the same pass on one driver: DXVK_HUD `compiler,pipelines` and the late-frame verdict on the first and second pass; repeat on the other driver.",
      "needs": "phone, game running",
@@ -14929,7 +14766,7 @@
     {
      "id": "VIO2",
      "kind": "O",
-     "line": 53,
+     "line": 50,
      "text": "Qualcomm's 512.800.39 float-control properties (denormal independence, RTE and flush for f32, f16 denormals) and `shaderFloat16`.",
      "how": "A Vulkan Hardware Capability Viewer report on the phone's own driver, or its Banana Native log lines if it prints them.",
      "needs": "phone, an app",
@@ -15327,28 +15164,9 @@
      "contradicts": []
     },
     {
-     "id": "VJL1",
-     "kind": "L",
-     "line": 43,
-     "text": "Through DXVK the Fold 7 looks to a Direct3D 11 game like a non-tiler with separate memory (both flags FALSE) at feature level at most 12_0 on Turnip, never 12_1; so GTA V Legacy picks its desktop paths, and every tiler saving must come from DXVK's own tiler mode (2.6 on) or the driver, not the game.",
-     "from_chain": [
-      "D14.5",
-      "L14.18"
-     ],
-     "from_staged": [
-      "VJD3",
-      "VJD8",
-      "VJD9"
-     ],
-     "belongs_to": "link 14; adds to L14.4 and C14.2",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VJL2",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "GameNative's 2.4.1-gplasync lacks three dxvk-cs savings that later DXVK versions bring to a Direct3D 11 game: lazy binding (2.6), state-object freeing (3.0), and the tiler flush rules (2.6–3.0). A CPU-bound GTA V may gain from a newer arm for reasons other than the async model.",
      "from_chain": [
       "D14.22"
@@ -15364,27 +15182,9 @@
      ]
     },
     {
-     "id": "VJL3",
-     "kind": "L",
-     "line": 45,
-     "text": "Two Direct3D 11 options trade picture for GPU work without touching the game's settings: `d3d11.samplerAnisotropy` (lower anisotropy on linear samplers) and `d3d11.maxTessFactor` (lower tessellation). Both are untested and fit the 'one change per session' rule only after a baseline; neither caps frames.",
-     "from_chain": [
-      "C14.8",
-      "C7.3"
-     ],
-     "from_staged": [
-      "VJD2",
-      "VJD17"
-     ],
-     "belongs_to": "link 14; candidate S-lines beside S14.6, not defaults",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VJO1",
      "kind": "O",
-     "line": 51,
+     "line": 49,
      "text": "Whether GTA V Legacy records on Direct3D 11 deferred contexts and how often it creates samplers and state objects.",
      "how": "A DXVK_HUD with `cs,submissions,drawcalls` during play, or an apitrace on a PC (the owner's copy); nothing in the repository reads it.",
      "needs": "phone, game running; or a PC",
@@ -15393,7 +15193,7 @@
     {
      "id": "VJO2",
      "kind": "O",
-     "line": 52,
+     "line": 50,
      "text": "Whether `d3d11.samplerAnisotropy` or `d3d11.maxTessFactor` changes GTA V Legacy's late-frame verdict on the phone.",
      "how": "One arm each after a baseline, from cool starts, through DXVK_CONFIG; f7 bench's verdict per arm and the 'Effective configuration' line.",
      "needs": "phone, game running, a baseline",
@@ -15886,44 +15686,9 @@
      "contradicts": []
     },
     {
-     "id": "VKL1",
-     "kind": "L",
-     "line": 46,
-     "text": "D14.41 and L14.14 should read: 2.5 brought the 48 MiB per-submission throttle with three times that in flight; 3.2 raised the in-flight limit to four times. GameNative's 2.4.1-gplasync predates both, so a GTA V arm on 2.5–3.1.1 stalls the game at 144 MiB of uploads in flight, on 3.2 at 192 MiB. The reasoning of L14.14 (the throttle is a 2.5 change to watch) stands.",
-     "from_chain": [
-      "D14.22",
-      "D14.41",
-      "L14.14"
-     ],
-     "from_staged": [
-      "VKD3"
-     ],
-     "belongs_to": "link 14; corrects D14.41's figure",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VKL2",
-     "kind": "L",
-     "line": 47,
-     "text": "Three Direct3D 11 behaviours GTA V Legacy may meet on the phone with any DXVK: predication never skips draws (VKD7), mapping of a GPU-read buffer renames only in cached memory (VKD2), and query polling forces flushes even on a tiler (VKD5). Each costs GPU or CPU time, none is a fault; the info log's 'SetPredication: Stub' line and the HUD's submissions count show whether the first and third apply.",
-     "from_chain": [],
-     "from_staged": [
-      "VKD2",
-      "VKD5",
-      "VKD7",
-      "VKD16"
-     ],
-     "belongs_to": "link 14; adds to O14.2 and O14.4",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VKL3",
      "kind": "L",
-     "line": 48,
+     "line": 46,
      "text": "DXVK versions before 3.2 lack two caps a long GTA V session may need on the phone: the 32-submission limit on the immediate context (f8637768) and the in-flight staging raise (VKD3); a 2.4.1-gplasync session therefore has no bound on queued submissions when the game never presents, as in a loading screen.",
      "from_chain": [
       "D14.22"
@@ -15940,7 +15705,7 @@
     {
      "id": "VKO1",
      "kind": "O",
-     "line": 54,
+     "line": 52,
      "text": "Whether GTA V Legacy uses Direct3D 11 predication, event-query polling or `Map` without discard on GPU-read buffers.",
      "how": "The first info-level run (S14.1): look for 'SetPredication: Stub'; DXVK_HUD `submissions` during play; a `DXVK_DEBUG=capture` run's flush reasons if a capture is possible.",
      "needs": "phone, game running",
@@ -16496,27 +16261,9 @@
      "contradicts": []
     },
     {
-     "id": "VLL1",
-     "kind": "L",
-     "line": 49,
-     "text": "GTA V's game thread on the phone can be held in three DXVK places per frame: the acquire wait for the previous present (VLD10), the CS thread's 32-buffer cap when submission is held up by an acquire (VLD11), and the frame-latency wait that enforces the cap (VLD18). Only the last is the limiter; uneven frames at a steady average with the HUD showing GPU stalls point first at presentation, not the Adreno.",
-     "from_chain": [
-      "D14.26"
-     ],
-     "from_staged": [
-      "VLD10",
-      "VLD11",
-      "VLD18"
-     ],
-     "belongs_to": "link 14; adds to O14.2 and L14.11",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VLL2",
      "kind": "L",
-     "line": 50,
+     "line": 49,
      "text": "With GTA V's two-buffer swap chain, if it has one, DXVK's queue is at most 2 frames, not 3; `dxgi.maxFrameLatency = 1` (S14.7) would cut one more. Which applies is read from the HUD's `latency` item or the game's `BufferCount`, not from DXVK's default.",
      "from_chain": [
       "D14.26",
@@ -16534,7 +16281,7 @@
     {
      "id": "VLL3",
      "kind": "L",
-     "line": 51,
+     "line": 50,
      "text": "A Direct3D 9 or 8 game on the phone is handed AMD's identity and AMD's hacks (VLD3), runs `ProcessVertices()` through a geometry shader on upstream Turnip (VLD7) and, in a 32-bit process, uses the address-space saver only if GameNative's 32-bit `d3d9.dll` is DXVK's (VLD2). None of this touches GTA V or NFL Street (Dolphin); it is groundwork for an older PC game.",
      "from_chain": [],
      "from_staged": [
@@ -16551,7 +16298,7 @@
     {
      "id": "VLO1",
      "kind": "O",
-     "line": 57,
+     "line": 56,
      "text": "Which `d3d9.dll` GameNative puts in the container's 32-bit system folder, and whether it is a 32-bit DXVK build.",
      "how": "Read GameNative's dxwrapper archives for an x86 (32-bit) `d3d9.dll`, as D15.41 read the x86-64 ones; or a `d3d9.log` from a 32-bit game.",
      "needs": "repo, or phone",
@@ -16560,7 +16307,7 @@
     {
      "id": "VLO2",
      "kind": "O",
-     "line": 58,
+     "line": 57,
      "text": "The swap chain DXVK actually gets on the phone: present mode, image count, colour space and format, and whether it is dynamic.",
      "how": "The info log's 'Presenter: Actual swapchain properties:' block from the first run (S14.1).",
      "needs": "phone, game running",
@@ -16995,100 +16742,9 @@
      "contradicts": []
     },
     {
-     "id": "VML1",
-     "kind": "L",
-     "line": 43,
-     "text": "The game's VSync setting does not mean the same thing across C14.4's arms: on 2.4.1-gplasync VSync Half presents each frame twice, on 2.7.1-1, 3.1.1 and 3.2 it is FIFO plus DXVK's own limiter at half of Wine's reported refresh. Keeping the game's VSync off (C7.3) keeps the arms comparable; a VSync Half run on 2.5+ will log \"Enabling frame rate limiter\" with no DXVK_CONFIG at all.",
-     "from_chain": [
-      "C14.4",
-      "C7.3",
-      "L7.21"
-     ],
-     "from_staged": [
-      "VMD3",
-      "VMD4",
-      "VMD18"
-     ],
-     "belongs_to": "link 14; refines L7.21",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VML2",
-     "kind": "L",
-     "line": 44,
-     "text": "S14.3's `dxgi.maxFrameRate=30` behaves the same in every version (positive), but a negative value means \"only if exceeded\" up to 3.1.1 and a plain cap from 3.2; any snippet with a negative cap must name its DXVK version.",
-     "from_chain": [
-      "D14.26",
-      "S14.3"
-     ],
-     "from_staged": [
-      "VMD1",
-      "VMD2"
-     ],
-     "belongs_to": "link 14; corrects D14.26 for 3.2+",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VML3",
-     "kind": "L",
-     "line": 45,
-     "text": "DXVK's own cap is a host-clock grid not tied to vblank, so on a 60 Hz composition path its 30 fps holds can show as 16.7/50 ms frames; GameNative's limiter, which gates acquire on the vblank grid, is the better primary cap, and running both lets the lower one win with the worse pacing. This supports C14.5 and B14.4's single-limiter arms.",
-     "from_chain": [
-      "B14.4",
-      "C14.5"
-     ],
-     "from_staged": [
-      "VMD5",
-      "VMD17"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VML4",
-     "kind": "L",
-     "line": 46,
-     "text": "Present timing is out of reach on Qualcomm's driver twice over: Android 16 lacks the extension (D14.28) and, under Wine, DXVK distrusts any non-listed driver's calibration on a QPC mismatch. On Turnip it would still need VSync on and a limit below the refresh rate. C14.6 stands.",
-     "from_chain": [
-      "C14.6",
-      "D14.28"
-     ],
-     "from_staged": [
-      "VMD8",
-      "VMD9"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VML5",
-     "kind": "L",
-     "line": 47,
-     "text": "DXVK_HUD's `frametimes` cannot judge pacing on the phone (GPU timestamps, not display), and `gpuload` reads low when GameNative's limiter blocks acquire; f7 bench's late-frame verdict or SurfaceFlinger latency stays the judge, the HUD only a DXVK-side view.",
-     "from_chain": [
-      "D14.36",
-      "S14.2"
-     ],
-     "from_staged": [
-      "VMD16"
-     ],
-     "belongs_to": "link 14; refines D14.36's CPU-bound reading",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VMO1",
      "kind": "O",
-     "line": 53,
+     "line": 48,
      "text": "The sleep granularity DXVK gets under F7 Wine (whether Wine's `NtQueryTimerResolution` still fails or returns a value), which sets how precise DXVK's limiter is",
      "how": "One info-level DXVK run with S14.1: look for \"Setting timer interval to\" (absent means the query failed and only the OS sleep's precision applies)",
      "needs": "phone, a Direct3D 11 program on DXVK 2.5+ (O14.2's run)",
@@ -17097,7 +16753,7 @@
     {
      "id": "VMO2",
      "kind": "O",
-     "line": 54,
+     "line": 49,
      "text": "The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+",
      "how": "An info-level run on a 2.5+ DXVK with the game's VSync Half: read \"Enabling frame rate limiter (X FPS)\"",
      "needs": "phone, a 2.5+ DXVK arm running a Direct3D 11 game",
@@ -17106,7 +16762,7 @@
     {
      "id": "VMO3",
      "kind": "O",
-     "line": 55,
+     "line": 50,
      "text": "Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork)",
      "how": "A Vulkan capability report of V30 (O14.1's report)",
      "needs": "phone or FauxVkDB",
@@ -42100,38 +41756,9 @@
    ],
    "lines": [
     {
-     "id": "YZD3",
-     "kind": "D",
-     "line": 22,
-     "text": "DXVK's `proton-11` branch (tip 05c76893) holds `subprojects/dxbc-spirv`, `dxvk_descriptor_heap.cpp`, `dxvk_shader_cache.cpp` and no state cache, but still `src/dxso` and a 3,016-line `d3d9_fixed_function.cpp` (149 lines on master): Direct3D 10 and 11 shaders go through dxbc-spirv, Direct3D 9 shader-model 1–3 shaders through the old DXSO compiler, unlike DXVK 3.0 and later.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/16-deployment-wine-proton-windows.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 40
-      }
-     ],
-     "source_text": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
-     "belongs_to": "link 13 and link 14; Valve's DXVK behaves like 3.x for GTA V's Direct3D 11 (D14.20) but has neither 3.x's version nor its Direct3D 9 path",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [
-      "D14.20"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YZD4",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "DXVK loads `winevulkan.dll` directly where possible since 2.1; under Wine it writes its log to stderr and, since 2.2, no log file unless `DXVK_LOG_PATH` is set (`wine game.exe > game.log 2>&1` captures it).",
      "label": "[doc]",
      "labels": [
@@ -42159,7 +41786,7 @@
     {
      "id": "YZD5",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "A visible DXVK_HUD (for example `DXVK_HUD=1`) shows DXVK is drawing; without it Wine's own wined3d is. A pure 32-bit prefix takes the x32 DLLs in `system32`.",
      "label": "[doc]",
      "labels": [
@@ -42187,7 +41814,7 @@
     {
      "id": "YZD6",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Upstream DXVK keeps maintenance branches `v2.6.x` and `v3.0.x` and Proton branches `proton-9.0-4` and `proton-11` (DXVK clone at 736e80b: 331 remote branches, most short-lived topic branches).",
      "label": "[doc]",
      "labels": [
@@ -42211,92 +41838,9 @@
      "contradicts": []
     },
     {
-     "id": "YZD7",
-     "kind": "D",
-     "line": 26,
-     "text": "Proton switches named by DXVK's wiki and README: `PROTON_USE_WINED3D=1` (wined3d in place of DXVK), `PROTON_ENABLE_NVAPI=1` (dxvk-nvapi, and DXVK stops hiding NVIDIA GPUs through `DXVK_ENABLE_NVAPI`), `PROTON_LOG=1` (writes `steam-<appid>.log`); all `DXVK_*` variables pass through Proton.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/16-deployment-wine-proton-windows.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 40
-      }
-     ],
-     "source_text": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
-     "belongs_to": "link 13; Valve's Proton switches, not GameNative's, which sets DX Wrapper and its own variables (D17.17)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D17.17"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YZD8",
-     "kind": "D",
-     "line": 27,
-     "text": "DXVK release-note couplings: DXVK 2.1 and later need vkd3d-proton 2.8 or later; Direct3D 11-on-12 (2.2) needs vkd3d-proton 26c4fed or later; dxvk-nvapi before ac00a42 broke Red Dead Redemption 2 with DXVK 2.1; NVAPI HDR (2.3) needs dxvk-nvapi c3a1c48 or later; Reflex (2.6) needed Proton Experimental at the time.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/16-deployment-wine-proton-windows.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 40
-      }
-     ],
-     "source_text": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
-     "belongs_to": "link 13 and link 15; GameNative's pairs (DXVK 2.4.1-gplasync with VKD3D-Proton 3.1, D17.3) meet the vkd3d-proton 2.8 floor",
-     "links": [
-      13,
-      15
-     ],
-     "chain_ids": [
-      "D17.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YZD9",
-     "kind": "D",
-     "line": 28,
-     "text": "DXVK's README (master 736e80b): changing Direct3D libraries \"in multi-player games may be considered cheating and can get your account banned\", also for single-player games with a multiplayer part; the 3.0.2 and 3.1.1 notes record anti-virus tools flagging DXVK's 32-bit builds. Windows is unsupported but works on clean systems, exclusive fullscreen off by default.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/16-deployment-wine-proton-windows.md",
-       "section": "",
-       "heading": "The short version",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), \"The short version\"",
-     "belongs_to": "link 13; GTA V Online would fall under the README's warning; the anti-virus note concerns Windows users only",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YZD10",
      "kind": "D",
-     "line": 29,
+     "line": 25,
      "text": "DXVK's bug template (`.github/ISSUE_TEMPLATE/bug_report.yml`, master 736e80b) makes the reporter confirm \"I have not copy-pasted an LLM-generated response into the description\", and asks for description, game and settings, GPU, driver, Wine and DXVK versions, an apitrace file when possible, and logs (`PROTON_LOG=1 %command%` and its `steam-xxxxx.log` under Proton).",
      "label": "[doc]",
      "labels": [
@@ -42326,7 +41870,7 @@
     {
      "id": "YZD11",
      "kind": "D",
-     "line": 30,
+     "line": 26,
      "text": "DXVK's `AGENTS.md` (present at master 736e80b) asks AI-assisted triage for a clear reproducer and debug info, uploaded by the user through the template; agents must not open issues or pull requests or write their descriptions, should bisect regressions and not speculate about fixes before a reproducer exists.",
      "label": "[doc]",
      "labels": [
@@ -42356,7 +41900,7 @@
     {
      "id": "YZD12",
      "kind": "D",
-     "line": 31,
+     "line": 27,
      "text": "`ValveSoftware/dxvk` holds only historical branches (`proton_3.7` to `proton_7.0`, `experimental_5.13` to `experimental_7.0`, `d9vk-release-*`), by `git ls-remote` on 2 Dec 2026; Proton 10.0's `.gitmodules` points DXVK at upstream directly.",
      "label": "[doc]",
      "labels": [
@@ -42383,29 +41927,9 @@
      "contradicts": []
     },
     {
-     "id": "YZL1",
-     "kind": "L",
-     "line": 37,
-     "text": "A DXVK arm taken from Valve's Proton 11 (for example D15.43's ARM64X build) is neither 2.7.1 nor 3.x: it has 3.x's Direct3D 10/11 compiler, heaps and shader cache on a February base, so a result from it cannot be credited to a tagged DXVK version in C14.4's order, and its log's \"2.7.1\" must not be read as gplasync 2.7.1-1's base.",
-     "from_chain": [
-      "D14.25",
-      "D15.43",
-      "D2.22"
-     ],
-     "from_staged": [
-      "YZD2",
-      "YZD3"
-     ],
-     "belongs_to": "link 13 and link 14; refines L14.15 and S15.14's Valve arm",
-     "links": [
-      13,
-      14
-     ]
-    },
-    {
      "id": "YZO1",
      "kind": "O",
-     "line": 43,
+     "line": 38,
      "text": "Which DXVK commit Valve's Proton 11.0-3 ARM64 build (D15.43) bundles: the `proton-11` pin 4ea31ab2 or a later one.",
      "how": "Read `.gitmodules` and the `dxvk` submodule pointer at Proton's 11.0-3 tag.",
      "needs": "nothing but reading",
@@ -82095,37 +81619,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "NHD1",
-     "kind": "D",
-     "line": 21,
-     "text": "Valve delayed its Steam Frame headset (Snapdragon 8 Gen 3, Adreno 750; Proton with FEX, Turnip, Zink) because of the 2026 memory shortage and said it would ship \"later this year\"; whether it had shipped by December 2026 was not checked after the August 2026 reports (vulkan claims ledger L-05).",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/vulkan/11-what-it-means-for-the-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 81
-      }
-     ],
-     "source_text": "[vulkan/11](../../research/vulkan/11-what-it-means-for-the-fold-7.md), section 6",
-     "belongs_to": "link 13; beside D13.15 ([lead], which dates the Steam Frame 14 Sep 2026): neither is checked; adds to D15.26",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.15",
-      "D15.26"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-vulkan-link12-01.md",
@@ -82193,36 +81687,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "NLD1",
-     "kind": "D",
-     "line": 17,
-     "text": "Valve has published Lepton (its layer that runs Android games on the Steam Frame) and FEX as compatibility tools on Steam, in 2026, per TechSpot, PC Gamer and hwbusters as the source list names them; the articles' dates and what Valve's own pages say were not recorded.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/vulkan/sources.md",
-       "section": "",
-       "heading": "Translation layers and Valve",
-       "found_at_line": 51
-      }
-     ],
-     "source_text": "[vulkan/sources](../../research/vulkan/sources.md), \"Translation layers and Valve\"",
-     "belongs_to": "link 13; adds to D13.16 and ZMD2 (staged): Valve's Arm stack for its own headset",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.16"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-vulkan-link14-01.md",

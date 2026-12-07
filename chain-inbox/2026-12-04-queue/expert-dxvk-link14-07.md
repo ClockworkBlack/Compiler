@@ -43,8 +43,6 @@ These sections give the chain how DXVK's Direct3D 11 front end maps and uploads 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VKL1 | D14.41 and L14.14 should read: 2.5 brought the 48 MiB per-submission throttle with three times that in flight; 3.2 raised the in-flight limit to four times. GameNative's 2.4.1-gplasync predates both, so a GTA V arm on 2.5–3.1.1 stalls the game at 144 MiB of uploads in flight, on 3.2 at 192 MiB. The reasoning of L14.14 (the throttle is a 2.5 change to watch) stands. | VKD3, D14.41, L14.14, D14.22 | link 14; corrects D14.41's figure |
-| VKL2 | Three Direct3D 11 behaviours GTA V Legacy may meet on the phone with any DXVK: predication never skips draws (VKD7), mapping of a GPU-read buffer renames only in cached memory (VKD2), and query polling forces flushes even on a tiler (VKD5). Each costs GPU or CPU time, none is a fault; the info log's 'SetPredication: Stub' line and the HUD's submissions count show whether the first and third apply. | VKD2, VKD5, VKD7, VKD16 | link 14; adds to O14.2 and O14.4 |
 | VKL3 | DXVK versions before 3.2 lack two caps a long GTA V session may need on the phone: the 32-submission limit on the immediate context (f8637768) and the in-flight staging raise (VKD3); a 2.4.1-gplasync session therefore has no bound on queued submissions when the game never presents, as in a loading screen. | VKD3, VFD16, D14.22 | link 14; adds to L14.14 (the 2.4.1 baseline has its own risks, unmeasured) |
 
 ## Open items

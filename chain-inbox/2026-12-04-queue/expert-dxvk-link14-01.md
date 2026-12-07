@@ -50,9 +50,6 @@ This note is the groundwork for reading a DXVK log from the phone and for any DX
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VEL1 | The first info-level DXVK run on the phone (S14.1) settles which DXVK version GameNative unpacked, which D14.15 could only infer: the 'DXVK:' line comes before any device line. | VED6, VED13, VED21, D14.15, S14.1 | link 14; adds to O14.2 and C14.10 |
-| VEL2 | A `dxvk.conf` or `DXVK_CONFIG` entry for GTA V beats the built-in 'GTA V performance issues' profile, so an A/B of `d3d11.cachedDynamicResources` must state the user value on both arms. | VED15, VED16, D14.30, L14.16 | link 14; refines L14.16 |
-| VEL3 | Whether the compile workers run truly in the background on the phone depends on how Wine maps `THREAD_PRIORITY_LOWEST` to Linux; D14.18's 'lowest priority' is the Win32 request, not a measured scheduling class. | VED10, D14.18 | link 14; qualifies L14.8 |
 
 ## Open items
 

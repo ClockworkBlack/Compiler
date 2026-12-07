@@ -40,9 +40,7 @@ These sections close the dxbc-spirv compiler file and open DXVK's Direct3D 11 an
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VJL1 | Through DXVK the Fold 7 looks to a Direct3D 11 game like a non-tiler with separate memory (both flags FALSE) at feature level at most 12_0 on Turnip, never 12_1; so GTA V Legacy picks its desktop paths, and every tiler saving must come from DXVK's own tiler mode (2.6 on) or the driver, not the game. | VJD9, VJD3, VJD8, L14.18, D14.5 | link 14; adds to L14.4 and C14.2 |
 | VJL2 | GameNative's 2.4.1-gplasync lacks three dxvk-cs savings that later DXVK versions bring to a Direct3D 11 game: lazy binding (2.6), state-object freeing (3.0), and the tiler flush rules (2.6–3.0). A CPU-bound GTA V may gain from a newer arm for reasons other than the async model. | VJD12, VJD16, VFL1, D14.22 | link 14; adds to L14.15, O14.6 |
-| VJL3 | Two Direct3D 11 options trade picture for GPU work without touching the game's settings: `d3d11.samplerAnisotropy` (lower anisotropy on linear samplers) and `d3d11.maxTessFactor` (lower tessellation). Both are untested and fit the 'one change per session' rule only after a baseline; neither caps frames. | VJD17, VJD2, C14.8, C7.3 | link 14; candidate S-lines beside S14.6, not defaults |
 
 ## Open items
 

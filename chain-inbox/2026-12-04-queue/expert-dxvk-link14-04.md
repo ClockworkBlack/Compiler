@@ -42,9 +42,6 @@ These sections give the chain the rest of DXVK's resource side (formats, the leg
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VHL1 | On the phone DXVK 3.x's IR cache fills more slowly than one run suggests: a session Android ends by killing GameNative loses up to the last 31 converted shaders, and a switch of driver or DXVK version starts the cache over. L14.6's 'judge each change on its second run' holds for the driver's pipeline cache; for 3.x's IR cache the second run after a clean exit is the safe one. | VHD13, VHD14, VHD7, L14.6, D14.19 | link 14; refines L14.6, C14.4 |
-| VHL2 | Upstream Turnip gives DXVK usable GPL (both properties), so with it a new state costs a fast link on dxvk-cs and the optimised pipeline follows on a worker; Qualcomm's stock driver has no GPL, so every new state and every compute shader's first dispatch compiles on dxvk-cs. Even on Turnip, GTA V's tessellated or geometry-shader draws and the fast-link exceptions still compile on dxvk-cs at first use. | VHD20, VHD21, VHD22, VHD23, VHD26, D14.8, D14.9 | link 14; refines L14.5, C14.3 |
-| VHL3 | `dxvk.enableGraphicsPipelineLibrary = True` on Turnip would stop all background optimised compiles (less worker heat, VHD18) at the price of slower fast-linked pipelines; it is the one DXVK switch that trades compile heat for GPU time, and nothing measures either side on the Adreno 830. | VHD18, D14.33, C14.8 | link 14; a candidate arm after a baseline, not a default (C14.8 stands) |
 
 ## Open items
 

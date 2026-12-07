@@ -346,7 +346,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's tree, build, shared utility code and how changes are made
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 12 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 12 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-02.md
 
@@ -367,42 +367,42 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's descriptors, shader cache and pipeline paths, and where a draw still stalls
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 4 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-05.md
 
 - **Title:** expert/dxvk, link 14: DXVK's compile workers on a tiler, its pipeline checks, and dxbc-spirv's options and shader math on Turnip
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-06.md
 
 - **Title:** expert/dxvk, link 14: dxbc-spirv's robustness and tessellation rules, its tools, and the Direct3D 11 front end's device, binding and state objects
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-07.md
 
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 11 mapping, flushes, stubs, DXGI and options, and the Direct3D 9 front end's identity on an Adreno
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-08.md
 
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 9 locking, formats and options, and the path of one presented frame
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 8 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 2 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-09.md
 
 - **Title:** expert/dxvk, link 14: DXVK's frame-rate limiter, present timing, HUD and the device gate at the pin
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 5 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 3 open items (not in the chain yet)
 
 ### expert-dxvk-link14-10.md
 
@@ -1067,7 +1067,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 13: how DXVK is deployed in Wine and Proton, Proton 11's DXVK, and reporting upstream
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-01.md
 

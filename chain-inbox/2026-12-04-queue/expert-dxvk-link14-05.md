@@ -40,10 +40,7 @@ These sections finish DXVK's pipeline file (compile workers, the tile-based-driv
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VIL1 | On upstream Turnip DXVK's remaining first-draw compiles reduce to the non-EDS3 cases (wireframe, conservative rasterisation, dual-source blending, interface mismatches, format-emulation swizzles) and the unqueued geometry or tessellation libraries; a library rebuild skips SPIR-V through module identifiers. On Qualcomm's stock driver none of this applies: no GPL, no EDS3. | VID2, VID1, D14.9, D14.8 | link 14; refines L14.5, C14.3 (adds to VHL2 of `expert-dxvk-link14-04`) |
 | VIL2 | DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK. | VID11, VID13, VID17, VIO2 | link 14; a caution for driver A/B of GTA V's picture (C12.2, C14.3) |
-| VIL3 | Moving GTA V's DXVK_CONFIG from 2.4.1-gplasync to a 3.x arm needs one check: keys that 3.0 removed are ignored without warning yet still listed under 'Effective configuration', so the log line alone does not prove an option acts. | VID9, D14.32, S14.6 | link 14; adds to O14.3 and C14.10 |
-| VIL4 | Every DXVK build from a new commit (a WCP of master, a gplasync release) starts with an empty IR cache and, after a driver change, empty driver pipelines; so each arm of the DXVK A/B (D14.25) and each driver switch pays a full first-run compile, and only runs after it compare. | VID3, VID4, L14.6, D14.25 | link 14; confirms L14.6 with the mechanism |
 
 ## Open items
 

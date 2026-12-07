@@ -1,6 +1,6 @@
 # research/vulkan, link 13: the source list for translation layers and Valve
 
-> **Slice:** `research-vulkan-link13-01` · **Prefix:** `NL` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (marked `src` or `repo`)
+> **Slice:** `research-vulkan-link13-01` · **Prefix:** `NL` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 1) (marked `src` or `repo`)
 
 One new fact, from press reports only: Valve has published Lepton, its layer for Android games on the Steam Frame, and FEX as compatibility tools on Steam. The rest is held or staged: DXVK's tags (D14.21, ZMD1, which dates 3.1's tag 27 Aug against the release page's 28 Aug), vkd3d-proton 3.0 and 3.1 (D15.32, D15.26) and 3.0.1 (ZHD11), the Proton 11 betas with FEX-2604 and FEX-2605 (D13.16, ZMD2), DXVK's wiki on mobile drivers (ZND3).
 
@@ -14,7 +14,6 @@ One new fact, from press reports only: Valve has published Lepton, its layer for
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| NLD1 | Valve has published Lepton (its layer that runs Android games on the Steam Frame) and FEX as compatibility tools on Steam, in 2026, per TechSpot, PC Gamer and hwbusters as the source list names them; the articles' dates and what Valve's own pages say were not recorded. | [report] | report | [vulkan/sources](../../research/vulkan/sources.md), "Translation layers and Valve" | link 13; adds to D13.16 and ZMD2 (staged): Valve's Arm stack for its own headset |
 
 ## Logic
 

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 14; not cited: 0.
-- Sections: 111; in the chain: 57; not cited yet: 54.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 52 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 58; not cited yet: 53.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 51 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -128,7 +128,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. DXVK 3.x, release by release | D14.164, D14.165 |
 | 2. DXVK 3.x: what the code actually requires | M14.12 |
 | 3. vkd3d-proton 3.x | D15.1, D15.3, M15.10 |
-| 4. Proton on Arm, and the Steam Frame | D13.16 |
+| 4. Proton on Arm, and the Steam Frame | D13.16, D13.382, D13.383 |
 | 5. OpenGL on Vulkan | D10.165, D12.345, D16.65 |
 | 6. Apple and Windows layers (for completeness) | **not cited yet**; staged as research-vulkan-link11-02 |
 | 7. GameNative's Wrapper, as seen on the owner's phone | D17.37 |
@@ -199,7 +199,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Per game, through the Vulkan lens | **not cited yet**; staged as research-vulkan-link11-03 |
 | 4. New A/B tests worth adding | M17.9 |
 | 5. What not to do | **not cited yet**; staged as research-vulkan-link11-03 |
-| 6. Watch list | D10.303 |
+| 6. Watch list | D10.303, D13.382 |
 
 ### README.md
 
@@ -241,7 +241,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Primary sources read locally (cloned from GitHub on 2 December 2026) | D11.274 |
 | Khronos and LunarG | **not cited yet**; staged as NHD2 |
 | Drivers | **not cited yet**; staged as ZID5 |
-| Translation layers and Valve | **not cited yet**; staged as NLD1 |
+| Translation layers and Valve | D13.383 |
 | Android and Qualcomm | **not cited yet**; staged as research-vulkan-link11-04 |
 | Shaders, ML and tools | **not cited yet**; staged as NHD2 |
 | The repository's own evidence | **not cited yet**; staged as research-vulkan-link11-04 |

@@ -119,7 +119,10 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 
 ## Wave 6 (V36–V42), 7 Dec
 
-- Seven Opus/high agents, launched by resume 6 (weekly 57 %, MEASURED by `token_counter.py limits --probe`), with wave 5's prompt and lessons.
+- **Result:** 164 folded, 14 held as standing lines, 51 kept staged, 10 deferred (deferred-V36, deferred-V37), in the seven batches' commits, folded in the order V40, V39, V38, V41, V42, V37, V36 so that each batch's premises stood first (V36 with deferred-V35's YZL1); `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after each.
+- **Budget:** weekly 57 % to 59 % for the whole wave, agents and folds, MEASURED by `token_counter.py limits --probe` (06:58 UTC).
+- Seven Opus/high agents, launched by resume 6 (weekly 57 %, MEASURED), with wave 5's prompt and lessons.
+- **Lessons:** Direct3D 9- and 8-only lines are kept staged as out of scope in every batch (VCD4–VCD6, VKD17–VLD6, VID10, VID14); the wave's seven DXVK batches overlap one another, so each batch after the first is checked against the lines the earlier ones folded and cut to what they lack (VND1, VND3, VND6, VND18, VND22, VND24, QFD3) or held (VHD9, VND19, VND23, VED2); a logic line whose premise was kept staged gets a standing premise in its From (VEL2, VHL1, VJL1); a mechanism of GameNative's limiter not shown at a source is not written (VML3, VML5).
 
 | Batch | Folded | Held | Kept staged | Lead's changes |
 |---|---|---|---|---|
@@ -129,3 +132,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V41 | 30 | 0 | 4 | none; commit dates and first tags of 85d52ccb, c678e8c8, 89ebabd8, 99f11793 and 86a2a2ed checked with git |
 | V42 | 27 | 3 | 4 | twins of lines folded earlier in the wave: VND19 held as D14.276 and VND23 as D14.266; VND1, VND3, VND6, VND18, VND22 and VND24 cut to what D14.249, D14.257, D14.227, D14.261, D14.292 and D14.245 lack; VND12 kept staged as code names for D14.262's rule (as VED16); D14.158 partly replaced (124 Direct3D 9 profiles and 261 in all, recounted by block), STALE-FIXED row |
 | V37 | 12 | 9 | 6 | QFD3 cut to the pull-request template (the bug form's tick box is D14.263); VED2 held as D14.313 (with D14.333); seven logic lines deferred (deferred-V37) until their premises in V43, V45 and V47; a STALE-FIXED path corrected (D14.158 is on link 14's third page) |
+| V36 | 25 | 1 | 6 | VEL2, VHL1 and VJL1 given standing premises for VED16, VHD7 and VJD3 (kept staged); VML3's and VML5's mechanism of GameNative's limiter written from D7.64 and VMD16 (gating acquire is unread); VHL3's 'the one DXVK switch' cut; YZL1 (deferred-V35) folded as L14.70; UUL2, JHL1 and VIL2 deferred (deferred-V36: UUD9, JHD2, VIO2) |

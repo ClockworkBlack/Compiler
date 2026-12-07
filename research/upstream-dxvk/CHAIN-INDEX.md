@@ -342,10 +342,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | D13.374 |
+| The short version | D13.374, D13.380, D13.381 |
 | 1. Which DLLs an API needs | D15.30 |
 | 2. A plain Wine prefix | **not cited yet**; staged as YZD4, YZD5 |
-| 3. Proton | D13.375 |
+| 3. Proton | D13.375, D13.376, D13.377, D13.378, D13.379 |
 | 4. Launchers | **not cited yet**; staged as research-upstream-dxvk-link13 |
 | 5. Windows | **not cited yet**; staged as ZFD1 |
 | 6. Checking what is actually running | D14.36 |

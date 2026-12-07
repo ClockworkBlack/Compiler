@@ -46,7 +46,6 @@ These sections give the chain DXVK's Direct3D 9 buffer and texture locking, its 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VLL1 | GTA V's game thread on the phone can be held in three DXVK places per frame: the acquire wait for the previous present (VLD10), the CS thread's 32-buffer cap when submission is held up by an acquire (VLD11), and the frame-latency wait that enforces the cap (VLD18). Only the last is the limiter; uneven frames at a steady average with the HUD showing GPU stalls point first at presentation, not the Adreno. | VLD10, VLD11, VLD18, D14.26 | link 14; adds to O14.2 and L14.11 |
 | VLL2 | With GTA V's two-buffer swap chain, if it has one, DXVK's queue is at most 2 frames, not 3; `dxgi.maxFrameLatency = 1` (S14.7) would cut one more. Which applies is read from the HUD's `latency` item or the game's `BufferCount`, not from DXVK's default. | VLD18, VLD19, D14.26, S14.7 | link 14; [inferred]: GTA V's BufferCount is unread |
 | VLL3 | A Direct3D 9 or 8 game on the phone is handed AMD's identity and AMD's hacks (VLD3), runs `ProcessVertices()` through a geometry shader on upstream Turnip (VLD7) and, in a 32-bit process, uses the address-space saver only if GameNative's 32-bit `d3d9.dll` is DXVK's (VLD2). None of this touches GTA V or NFL Street (Dolphin); it is groundwork for an older PC game. | VLD2, VLD3, VLD7, VKD18 | link 14 |
 

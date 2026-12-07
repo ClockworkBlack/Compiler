@@ -40,11 +40,6 @@ These sections add how DXVK's limiter actually waits (a host-clock grid, not vbl
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VML1 | The game's VSync setting does not mean the same thing across C14.4's arms: on 2.4.1-gplasync VSync Half presents each frame twice, on 2.7.1-1, 3.1.1 and 3.2 it is FIFO plus DXVK's own limiter at half of Wine's reported refresh. Keeping the game's VSync off (C7.3) keeps the arms comparable; a VSync Half run on 2.5+ will log "Enabling frame rate limiter" with no DXVK_CONFIG at all. | VMD3, VMD4, VMD18, L7.21, C7.3, C14.4 | link 14; refines L7.21 |
-| VML2 | S14.3's `dxgi.maxFrameRate=30` behaves the same in every version (positive), but a negative value means "only if exceeded" up to 3.1.1 and a plain cap from 3.2; any snippet with a negative cap must name its DXVK version. | VMD1, VMD2, D14.26, S14.3 | link 14; corrects D14.26 for 3.2+ |
-| VML3 | DXVK's own cap is a host-clock grid not tied to vblank, so on a 60 Hz composition path its 30 fps holds can show as 16.7/50 ms frames; GameNative's limiter, which gates acquire on the vblank grid, is the better primary cap, and running both lets the lower one win with the worse pacing. This supports C14.5 and B14.4's single-limiter arms. | VMD5, VMD17, C14.5, B14.4 | link 14 |
-| VML4 | Present timing is out of reach on Qualcomm's driver twice over: Android 16 lacks the extension (D14.28) and, under Wine, DXVK distrusts any non-listed driver's calibration on a QPC mismatch. On Turnip it would still need VSync on and a limit below the refresh rate. C14.6 stands. | VMD8, VMD9, D14.28, C14.6 | link 14 |
-| VML5 | DXVK_HUD's `frametimes` cannot judge pacing on the phone (GPU timestamps, not display), and `gpuload` reads low when GameNative's limiter blocks acquire; f7 bench's late-frame verdict or SurfaceFlinger latency stays the judge, the HUD only a DXVK-side view. | VMD16, D14.36, S14.2 | link 14; refines D14.36's CPU-bound reading |
 
 ## Open items
 
