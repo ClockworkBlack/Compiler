@@ -1,0 +1,11 @@
+id	verdict	sources_read	finding	fix
+D12.92	ok	expert/mesa/01-tree-build-ci.md sections 7.3, 8; src: mesa .gitlab-ci/build/gitlab-ci.yml:599-614 (debian-no-libdrm), :362-397 (debian-android) at the pin	none	none
+D12.93	ok	expert/mesa/01-tree-build-ci.md section 7.4; src: mesa src/freedreno/ci/deqp-freedreno-a750-vk.toml (gmem- fraction 20; gmem-unaligned-, gmem-cb-, dynamic- include renderpass2.*, bypass- renderpass.*; multiq-; [[vkd3d]]) at the pin	none	none
+D12.94	ok	expert/mesa/01-tree-build-ci.md section 7.5; src: mesa grep -ri fossil src/freedreno/ci/ (no hit), .gitlab-ci/fossils.yml (no freedreno entry) at the pin	none	none
+D12.95	ok	expert/mesa/01-tree-build-ci.md section 7.6; src: mesa docs/submittingpatches.rst:438,445; git log -200 at the pin (200 of 200 carry Part-of:)	none	none
+D12.96	ok	expert/mesa/01-tree-build-ci.md section 9; src: mesa VERSION, docs/release-calendar.csv:1-11 at the pin	none	none
+D12.97	ok	expert/mesa/01-tree-build-ci.md section 9; src: mesa bin/pick/core.py:51-56 (IS_FIX {6,40}, IGNORECASE), :292-340 (resolve_nomination) at the pin	none	none
+D12.98	ok	expert/mesa/01-tree-build-ci.md section 4; src: mesa meson.build:11-12,64; src/compiler/nir/nir.h:5384-5470,5499-5524; src/compiler/nir/nir.c:51 (novalidate) at the pin	none	none
+D12.99	ok	expert/mesa/11-debugging-and-testing.md section 12; expert/mesa/01 section 7.3; git log -1 d6cc2dc (3 Dec 2026)	none	none
+D12.100	ok	expert/mesa/11-debugging-and-testing.md section 12; src: mesa src/freedreno/ci/deqp-freedreno-a750-vk.toml (gmem-, bypass-, spillall comment) at the pin	none	none
+D12.101	ok	expert/mesa/11-debugging-and-testing.md section 13; src: mesa src/freedreno/vulkan/tu_device.cc:113-137 (cache uuid), :108-109 (no_multi_pos, compute_round_robin); tu_util.cc:30,58; git log -1 5943d01e862 (4 Jun 2026); meson.options:799	none	none
