@@ -90,6 +90,7 @@ Then run `python3 kit/f7.py chain fold <output folder>/decisions.jsonl`, **witho
 
 ## Rules
 
+- **If a command is refused by the permission check** (the dry run, for one), say so in your reply and stop trying: do not copy the working tree or find another route.
 - Edit nothing in the repository but your output folder: not the chain, the slices, STATE.md, reports or `banana/`.
   - Write only in your output folder.
   - Never run `--write`, commit or push.
