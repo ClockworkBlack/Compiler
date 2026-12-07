@@ -64,3 +64,6 @@ Resume 18, 7 Dec about 21:55 UTC. The 19 fixers J29-J47 finished: 336 edit, 4 no
 
 --- 2026-12-07T21:58:36+00:00 ---
 Owner, 7 Dec about 21:57 UTC, typed: "Ensure our prompt also includes that we want to test token allocation from Claude code now. Then log our results in github and update our logoc accordingly". Lead: tbr-step6/TOKEN-ALLOCATION.md holds the log (row 1: the cloud wave of 19 fixers on Max), the test for Claude Code (readings before and after each verifier wave, tokens counted three ways) and how its results update the budget logic; HANDOFF.md's Remaining steps, Next action and Resume prompt now carry it; resealed and pushed.
+
+--- 2026-12-07T22:01:56+00:00 ---
+Resume 19 (Claude Code, cloud container), 7 Dec 22:01 UTC: setup restored (go, stop_at_plan_pct=97, depth 0 of 8 MEASURED). Reading 0 (token_counter limits --probe, MEASURED): 5-hour 39 %, weekly 6 %. Token-allocation test, wave A: verifiers Y15-Y19 (J29-J38 with their new lines and outside changes; VERIFY-BRIEF-J29-J47.md), 5 Opus/high subagents launched together at 22:01 UTC; the lead only waits. Gate: 39 + 5 x 1.95 (ESTIMATED) = 49 < 95. Wave B (Y20-Y24, J39-J47) is sized from wave A's reading.
