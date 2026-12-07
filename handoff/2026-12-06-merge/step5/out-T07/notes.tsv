@@ -28,3 +28,8 @@ KZD4	fold	5	D5.230, L5.75, D5.231, D10.104	the staged 'under no heading': the fi
 KZD5	fold	5	D5.230, L5.75, D10.104	the note's 'nearly five times on a prime core' compares across core types; against its own 1.96 GHz it is 2.6 (as staged)	yes
 KZD7	fold	5	D10.104, D5.230, L5.75	none	yes
 KZD8	fold	5	D5.133, D5.231	none	yes
+TDL2	fold	5	L5.13, D5.74, D5.75, D5.77, D6.23, D5.27, B18.7	none	yes
+TDL4	hold		D5.194, D5.258, D5.30, D7.35, TDD11	the kit's split moved from 1,000 to 2,000 draws on 5 Dec; the line's figures are the old split's	yes
+TEL1	fold	5	L5.18, D5.31, D5.53, D5.246	none	yes
+TEL3	fold	5	S5.1, D5.87	none	yes
+TEL4	hold		L18.7, L18.23, D5.216, D5.81, D18.88, D18.90	the staged 'build 4's floor already drops to 0' in light scenes conflicts with D5.216; 'the floor made no difference' misreads issue 683	yes
