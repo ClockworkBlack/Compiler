@@ -29,3 +29,8 @@ M15.4	ok	kit/wine/tools/d3d12probe/README.md 'Reading the summary' L32-45	none	n
 O15.1	ok	chain show B15.1 (f7d3d12probe 3 = next version), kit/wine/tools/d3d12probe/f7d3d12probe.c PROBE_VERSION 2 and L1576; .github/workflows/f7-proton-wine.yml L73	none	none
 O15.5	ok	chain show D15.16, D15.17, D15.51, S15.5, L15.24; README 'The wave check' L47-58	none	none
 O15.6	ok	src: dxvk AGENTS.md at the pin (no PRs/issues by agents; no Co-authored-by or similar trailer); chain show D15.62, D14.340, B14.7	none	none
+D16.2	ok	research/gamenative/01-builds-and-versions.md section 1 L17-24, section 3 L22; chain show D16.49, D16.86, D16.103	none	none
+D16.3	ok	research/gamenative/01-builds-and-versions.md section 3 L46-53; research/13-wine-proton/README.md section 3 L69,80; chain show D16.49, D17.51	none	none
+D16.7	ok	research/13-wine-proton/02-open-questions-answered.md section 2 L62; research/gamenative/01 L51; research/STALE-FIXED.md L923 (gn-9 at c1dc119, gn-13 PR #2552); chain show D16.77	none	none
+D16.12	ok	research/gamenative/02-what-gamenative-sets-on-a-fold-7.md 'The answer first', section 2 L30-60, L72-73; chain show D16.49, D16.97	none	none
+D16.13	ok	research/gamenative/02 section 1 L16-26; research/adreno-830/README.md section 3.4 L259-264; chain show D16.79	none	none
