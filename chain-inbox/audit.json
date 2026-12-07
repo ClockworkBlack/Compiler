@@ -3456,35 +3456,10 @@
    "from": ""
   },
   {
-   "id": "QMD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link16.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C4.2: compare before folding in"
-   ],
-   "text": "Dolphin's emulated-behaviour code is not written by an AI, whatever library it sits in (Dolphin's contributor rules, as `expert/00-ai-rules.md` reads them)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), \"Invariants\"; Dolphin `AGENTS.md` (contributions \"from humans, not from AI agents\")",
-   "belongs_to": "link 4: C4.2's do-not-build list should name it",
-   "links": [
-    4
-   ],
-   "touches": [
-    "C4.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "QMD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link16.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link16.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8418,32 +8393,10 @@
    "from": ""
   },
   {
-   "id": "QYD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's LLM policy in `Contributing.md` (`4602199f`) is first in release 2606; `AGENTS.md` (`46db2fde`, merged 10 Nov 2026) is in no release.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.10",
-   "belongs_to": "link 19; adds to link 4: any upstream Dolphin patch from this project must follow that policy",
-   "links": [
-    4,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QYD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8468,7 +8421,7 @@
    "id": "QYD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8489,7 +8442,7 @@
    "id": "QYD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8510,7 +8463,7 @@
    "id": "QYD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8535,7 +8488,7 @@
    "id": "QYL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8557,7 +8510,7 @@
    "id": "QYL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8580,7 +8533,7 @@
    "id": "QYL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8603,7 +8556,7 @@
    "id": "QYO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8726,32 +8679,10 @@
    "from": ""
   },
   {
-   "id": "QZD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `AGENTS.md` at the pin: 'We accept contributions from humans, not from AI agents. Pull requests submitted by AI agents are not accepted and will be closed'; AI agents must not change emulated-console behaviour and 'must include 🤖 in every pull request title and commit message'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 1",
-   "belongs_to": "link 19; adds to link 4: a Claude session may prepare a host-side Dolphin patch for the owner but never submit it",
-   "links": [
-    4,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QZD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8773,7 +8704,7 @@
    "id": "QZD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8794,7 +8725,7 @@
    "id": "QZD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8815,7 +8746,7 @@
    "id": "QZD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8836,7 +8767,7 @@
    "id": "QZD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8857,7 +8788,7 @@
    "id": "QZD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8878,7 +8809,7 @@
    "id": "QZD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8899,7 +8830,7 @@
    "id": "QZD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8920,7 +8851,7 @@
    "id": "QZD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8941,7 +8872,7 @@
    "id": "QZD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8966,7 +8897,7 @@
    "id": "QZD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8987,7 +8918,7 @@
    "id": "QZD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9008,7 +8939,7 @@
    "id": "QZD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9029,7 +8960,7 @@
    "id": "QZD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9050,7 +8981,7 @@
    "id": "QZD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9071,7 +9002,7 @@
    "id": "QZL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9093,7 +9024,7 @@
    "id": "QZL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9109,30 +9040,10 @@
    "from": "QZD20"
   },
   {
-   "id": "QZL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Dolphin change prepared in this project is the owner's to submit, with 🤖 in each commit subject and a list of the generated parts; a session never opens the pull request.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to link 4",
-   "links": [
-    4,
-    19
-   ],
-   "touches": [],
-   "from": "QZD6, QZD7, QZD15"
-  },
-  {
    "id": "QZO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9204,48 +9115,6 @@
    "belongs_to": "link 19: a reset game setting falls through to Dolphin's own GN7.ini, not to the global default",
    "links": [
     19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QID2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link4.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At the pin 2,357 files under `Source/` carry `SPDX-License-Identifier: GPL-2.0-or-later`; others carry `MIT` (49), `CC0-1.0` (13), `MPL-2.0` (5), `BSD-3-Clause` (3) and `Apache-2.0` (2)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 10",
-   "belongs_to": "link 4: a redistributed Dolphin APK carries more than one licence",
-   "links": [
-    4
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QID4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link4.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`Tools/update-license-headers.sh` is stale: it writes the old three-line header (\"Licensed under GPLv2+\", \"Refer to the license.txt file included.\"), not the SPDX form",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 10",
-   "belongs_to": "link 4: copy a neighbouring file's header instead",
-   "links": [
-    4
    ],
    "touches": [],
    "from": ""
@@ -30191,31 +30060,6 @@
    "from": "the phone or the component archive; a pc"
   },
   {
-   "id": "JND1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link4.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "Mesa at the pin (`d6cc2dc2e495`), `docs/license.rst`: the core Mesa library is under the MIT licence and most of Mesa's code is MIT, but \"individual files may have their own licenses\"; all the licences used are in the tree's `licenses/` folder (Apache-2.0, BSL-1.0, GPL-1.0-or-later, GPL-2.0-only, MIT, SGI-B-2.0 and exceptions). Turnip's files carry their own SPDX line (`tu_lrz.cc`: MIT).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/README](../../expert/README.md), \"How it stays correct\"",
-   "belongs_to": "link 4; adds to D4.23, which lists the licences of GameNative, Dolphin, Wine and FEX but not Mesa's (a shipped Turnip build keeps Mesa's notices)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "NUD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -45404,35 +45248,10 @@
    "from": ""
   },
   {
-   "id": "UCD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.8: compare before folding in"
-   ],
-   "text": "Banana Native has a fourth resolution level, \"Max performance\", not offered to players: 37.2 ms of GPU a frame (25.6 fps) against Performance 39.0 ms (24.4 fps) and Quality 42.7 ms (22 fps), same spot and phone as UCD2 (game note at v0.3.54, lines 46 and 67, read 4 Dec 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
-   "belongs_to": "link 3; adds to D3.8 and YAD19 (staged: the resolution presets)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "UCD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45457,7 +45276,7 @@
    "id": "UCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45484,7 +45303,7 @@
    "id": "UCD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45510,7 +45329,7 @@
    "id": "UCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45674,35 +45493,10 @@
    "from": ""
   },
   {
-   "id": "TWD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.18: compare before folding in"
-   ],
-   "text": "Hokkaido, a sibling runner that embeds Banana Native's engine, lists Ocarina as playable on a Galaxy S26 with an Xclipse GPU; it gives no Adreno 830 figure (its README was not reachable at `main` on 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 1",
-   "belongs_to": "link 3; adds to D3.18 (no runner has a Fold 7 figure)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45724,61 +45518,10 @@
    "from": ""
   },
   {
-   "id": "TWD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.8: compare before folding in"
-   ],
-   "text": "Diagnostic runs on the same Adreno 840 phone: occlusion queries off saved 6.9 ms of GPU time a frame, event waits off 3.5 ms (Banana's game note, as report 07 relays it)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-   "belongs_to": "link 3; adds to D3.8: the replay's per-query and per-wait cost is as large as the mesh draws'",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TWD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.8, D3.9: compare before folding in"
-   ],
-   "text": "A frame profile on an Adreno 740 (Banana Native issue #249, `DM_VK_GPUPROF`): about 132 render passes, 446 full barriers, 27 passes split for a mesh draw and 41 mesh batches a frame; the `oot-perf` fix of 14 Nov 2026 cuts the full barriers to about 200 by letting the look-ahead cross barriers for draws whose shaders write nothing; unmeasured on a phone, and the project claims no gain",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-   "belongs_to": "link 3; adds to D3.8 and D3.9; the fix is not public (TWD7)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.8",
-    "D3.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45804,7 +45547,7 @@
    "id": "TWD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45828,60 +45571,10 @@
    "from": ""
   },
   {
-   "id": "TWD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.9: compare before folding in"
-   ],
-   "text": "Report 07 counts 495 mesh shaders, 378 of which write nothing, against the 500 that OoT Native's issue #2 gives (with 20 task shaders)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-   "belongs_to": "link 3; refines D3.9 (20 task and 500 mesh shaders)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TWD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.10: compare before folding in"
-   ],
-   "text": "Anka Native on Turnip (its author's POCO F8 Pro, Adreno 830): the NDSR bilinear stand-in took GPU time from 127.4 to 92.9 ms a frame, and \"Ground plants\" at Lowest from 78.8 to 55–56 ms (report 07, from Anka's notes; not in the README at `main` on 4 Dec 2026)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 3",
-   "belongs_to": "link 3; adds to D3.10 (59.1 ms after such settings)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45907,7 +45600,7 @@
    "id": "TWD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45934,7 +45627,7 @@
    "id": "TWL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45959,7 +45652,7 @@
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45983,7 +45676,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46024,36 +45717,10 @@
    "from": ""
   },
   {
-   "id": "TXD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.10, D3.4: compare before folding in"
-   ],
-   "text": "Anka Native's Ocarina note (POCO F8 Pro, Adreno 830, 12 GB, sessions of 7 Nov 2026): the runs that reached gameplay had `DM_VK_PLACE_PART_MB=64` and `DM_VK_PSO_ASYNC=2` with a local Mesa main Turnip; runs on the app's default driver, with placed parts from 1024 MiB and no background pipelines, were ended by the low-memory killer in the scene load. At 64 MiB parts about 0.36 GB less driver memory was used in the load; the rest of the difference (about 1–1.5 GB) is the note's estimate.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-   "belongs_to": "link 3; adds to D3.4 and D3.10 (Anka on 12 GB); XZD14 (staged) is the same switch on another game",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.10",
-    "D3.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46074,7 +45741,7 @@
    "id": "TXD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46099,7 +45766,7 @@
    "id": "TXD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46125,7 +45792,7 @@
    "id": "TXD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46151,7 +45818,7 @@
    "id": "TXD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46169,35 +45836,10 @@
    "from": ""
   },
   {
-   "id": "TXD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.10: compare before folding in"
-   ],
-   "text": "In Anka Native on Turnip, a pipeline cache file that held the game's NDVE network took 1.3 GB of GPU memory at every start, and the test app was killed in the forest load at every start for three hours; the network's pipelines are no longer saved. Read in Anka's Ocarina note, line 184.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 8",
-   "belongs_to": "link 3; a memory risk beside D3.10",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46224,7 +45866,7 @@
    "id": "TXD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46249,7 +45891,7 @@
    "id": "TXD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46277,7 +45919,7 @@
    "id": "TXD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46302,7 +45944,7 @@
    "id": "TXD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46323,7 +45965,7 @@
    "id": "TXD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46344,7 +45986,7 @@
    "id": "TXD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46369,7 +46011,7 @@
    "id": "TXD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46394,7 +46036,7 @@
    "id": "TXD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46419,7 +46061,7 @@
    "id": "TXD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46441,56 +46083,10 @@
    "from": ""
   },
   {
-   "id": "TXD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.18: compare before folding in"
-   ],
-   "text": "No issue, device page or sibling project names a Galaxy Z Fold 7 (SM-F966) running Ocarina: Banana Native's issue searches \"Fold\" and \"F966\" and its Device-Reports and Tested-Devices pages, DroidPlay Core PR 421 and 0.8.14, Swap2-Native's game note, Anka's device thread, Hokkaido's notes and oot-android (read 2 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-   "belongs_to": "link 3; widens D3.18 (Banana and Anka list no Fold 7) to four more projects",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TXD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Switch 2 itself the remake holds 60 fps docked and handheld; handheld it renders between 720p and 1080p with more aggressive level of detail and texture filtering, with SMAA and AMD FSR 1, not DLSS (GamesRadar and Twisted Voxel, 4 Nov 2026, both relaying Digital Foundry).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-   "belongs_to": "link 3; adds to XWD3 (staged: the 60 fps target)",
-   "links": [
-    3
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TXD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46517,7 +46113,7 @@
    "id": "TXD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46543,7 +46139,7 @@
    "id": "TXD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46566,112 +46162,10 @@
    "from": ""
   },
   {
-   "id": "UBD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.20: compare before folding in"
-   ],
-   "text": "Swap2-Native 0.1.9.1-beta (17 Nov 2026) on a POCO F7 Ultra (Snapdragon 8 Elite) at Link's porch: 20 to 30 fps with its Mesh geometry switch off, which leaves out \"much of the foliage, the falling leaves and some objects\", and about 22 fps with it on; the earlier 20 was a stuck frame hold fixed in that version; GPU time went from 38–40 ms to about 30 ms a frame. No method, duration or temperature (release notes as quoted in the Banana state verification note, row banana-state-44).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-   "belongs_to": "link 3; adds to D3.20 (the mesh fallback's cost)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C3.1: compare before folding in"
-   ],
-   "text": "Swap2-Turnip 0.1.1 (28 Nov 2026, for Android 16) on a POCO F7 Ultra: Castle Town on Turnip went from 10.3 to 12.6–13.1 fps (GPU 87 to 70–71 ms a frame); the gain needs the shader library of Swap2-Native's next update (release notes as the note read them).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-   "belongs_to": "link 3; adds to C3.1 (Turnip slower than Qualcomm's driver in Castle Town; compare YAD1, about 14.5 fps on 891.14)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "C3.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.4: compare before folding in"
-   ],
-   "text": "DroidPlay Core 0.8.14 (25 Nov 2026) on a Galaxy S25 Edge: Ocarina's Kokiri pond 20.0 fps at the default scale (19.2 on 0.8.13), with the replay thread 5 ms and the completion thread 8 ms less CPU a frame (release notes as the note read them).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-   "belongs_to": "link 3; adds to D7.4",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D7.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.4: compare before folding in"
-   ],
-   "text": "DroidPlay Core 0.8.14 added a Render scale for Ocarina (default 100 % = 1440x810): on a warm Galaxy S25 Edge 50 % held 29.5–29.9 fps in Kokiri where 100 % ran 18.4–25.2 (release notes, as quoted in the Banana state verification note, row banana-state-25).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-   "belongs_to": "link 3; adds to D7.4 (the 18 Nov cool runs)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D7.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "UBD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46697,7 +46191,7 @@
    "id": "UBD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46720,36 +46214,10 @@
    "from": ""
   },
   {
-   "id": "UBD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.17: compare before folding in"
-   ],
-   "text": "The Galaxy S25 of Banana Native issue #338 (Android 17) later ran 0.3.26 with Qualcomm build 891.14 loaded as a custom driver (15–16 Nov 2026): the log digest gives about 30, 22 and 36 fps before each log was cut short; all seven of its logs end cut short or crashed.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-   "belongs_to": "link 3; adds to D18.17 (891.14 not shown faster)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "UBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46770,7 +46238,7 @@
    "id": "UBD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46795,7 +46263,7 @@
    "id": "UBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46822,7 +46290,7 @@
    "id": "UBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47440,35 +46908,10 @@
    "from": ""
   },
   {
-   "id": "TPD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L3.15: compare before folding in"
-   ],
-   "text": "Castle Town market on an AYN Odin 3 (23 Nov 2026): a Turnip build (Banners AIO, Mesa `dd7dc906`) ran 8.4 fps with 117 ms of GPU a frame against 18.8 fps on Qualcomm's driver. The 18.8 had Keep cave walls on at every 4th report; with it off the spot ran 22 fps (the banana-state verification note, row 33, reading PR #629)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Levers\"",
-   "belongs_to": "link 3; adds to L3.15 (a second, larger Turnip gap than Kokiri's 20 %, at a heavier spot)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "L3.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "TPD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47494,7 +46937,7 @@
    "id": "TPD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47520,7 +46963,7 @@
    "id": "TPD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47547,7 +46990,7 @@
    "id": "TPD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47573,7 +47016,7 @@
    "id": "TPD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47600,7 +47043,7 @@
    "id": "TPD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47630,7 +47073,7 @@
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47654,7 +47097,7 @@
    "id": "TPL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47677,7 +47120,7 @@
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48736,61 +48179,10 @@
    "from": ""
   },
   {
-   "id": "TRD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.20: compare before folding in"
-   ],
-   "text": "Swap2-Native 0.2.0-beta's notes: \"Without the grass and the fog, Hyrule Field goes from about 22 to 28 fps on a POCO F7 Ultra\" (Grass and plants none, Fog off; no method, run length or temperature given). Quoted in the verification of the note (banana-state-44).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Short verbatim quotes\"",
-   "belongs_to": "link 3; adds to D3.20 (the grass's cost outdoors)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.2: compare before folding in"
-   ],
-   "text": "The nx2android fork with Switch 2 support (\"Switch 2 v1.0\", 10 Nov 2026) on an AYN Odin 3: Kokiri Forest a locked 30 fps over a 280 s walk (frame p50 33.3, p95 33.65, max 34.5 ms; GPU 20-20.6 ms); heavy views of 1,100-2,050 draws took 25-34 ms of GPU plus about 23 ms of replay CPU: \"Those stretches fall to 20 fps\"; about 8.1 GB PSS, no session longer than about 5 minutes (droidplay-core issue #195).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Short verbatim quotes\"",
-   "belongs_to": "link 3; adds to D7.2 (same chip, another runner)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D7.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48815,7 +48207,7 @@
    "id": "TRD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48837,37 +48229,10 @@
    "from": ""
   },
   {
-   "id": "TRD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.13, D3.20: compare before folding in"
-   ],
-   "text": "Swap2-Native's README (main, read 4 Dec 2026), its frame-rate table \"on the POCO F7 Ultra\" (Snapdragon 8 Elite, Adreno 830): Ocarina \"about 30 fps in Kokiri Forest (the 30 fps cap); 17-18 fps in its heaviest views (Qualcomm 891.14)\", status \"In bring-up, gets into gameplay\". The earlier ledger listed this as unsourced (cited only as finding E8).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), \"Claims never sourced\"",
-   "belongs_to": "link 3; adds to D3.20 and D18.13",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.13",
-    "D3.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48894,7 +48259,7 @@
    "id": "TRD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48920,7 +48285,7 @@
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48943,7 +48308,7 @@
    "id": "TRL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48966,7 +48331,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48987,7 +48352,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49008,7 +48373,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53686,36 +53051,10 @@
    "from": ""
   },
   {
-   "id": "KRD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.22: compare before folding in"
-   ],
-   "text": "PR #660 (merged 30 Nov 2026), AYN Odin 3, System driver: on stock v0.3.51 a start with no pipeline cache ran 41.2–51.2 ms a frame (18.5–23.0 fps) after its compile burst against 37.7–38.0 warm, with 6,109–22,634 draws skipped waiting; with the 200 ms waits 38.4–40.0 ms and 1,655–3,531 skipped. On v0.3.50 the same start showed a white veil over the whole scene for 20–30 s, which v0.3.51's kept-texture rule (`b6f635de`) removed",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.2",
-   "belongs_to": "link 3; adds to D6.22",
-   "links": [
-    3,
-    6
-   ],
-   "touches": [
-    "D6.22"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53736,7 +53075,7 @@
    "id": "KRD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53757,7 +53096,7 @@
    "id": "KRD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53775,36 +53114,10 @@
    "from": ""
   },
   {
-   "id": "KRD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.22: compare before folding in"
-   ],
-   "text": "PR #697 (merged 30 Nov 2026), AYN Odin 3, System driver: the prewarm list holds many compute keys whose compiles take 1–4.5 s each on Qualcomm's driver; building graphics pipelines first cut the worst frame after the scene opens from 21.7 s to 4.5 s (median of 4 fresh starts each)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.3",
-   "belongs_to": "link 3; adds to D6.22",
-   "links": [
-    3,
-    6
-   ],
-   "touches": [
-    "D6.22"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53829,7 +53142,7 @@
    "id": "KRD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53854,7 +53167,7 @@
    "id": "KRD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53879,7 +53192,7 @@
    "id": "KRD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53904,7 +53217,7 @@
    "id": "KRD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53925,7 +53238,7 @@
    "id": "KRD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53946,7 +53259,7 @@
    "id": "KRD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53967,7 +53280,7 @@
    "id": "KRD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53993,7 +53306,7 @@
    "id": "KRD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54015,36 +53328,10 @@
    "from": ""
   },
   {
-   "id": "KRD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.2: compare before folding in"
-   ],
-   "text": "Banana v0.3.13 (12 Nov 2026) fixed see-through scenery and black lines flickering on drivers without mesh shading (Adreno 830 on Qualcomm's driver, and Turnip, #180), brought back Ocarina's full foliage on Qualcomm's own driver, and claimed Kokiri Forest at about 26–30 fps on Qualcomm's own driver (release notes; device not named)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 6",
-   "belongs_to": "link 3; adds to D6.2",
-   "links": [
-    3,
-    6
-   ],
-   "touches": [
-    "D6.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54065,7 +53352,7 @@
    "id": "KRD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54086,7 +53373,7 @@
    "id": "KRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54107,7 +53394,7 @@
    "id": "KRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -66267,7 +65554,7 @@
   "expert": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 32,
+   "staged": 31,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
@@ -66321,7 +65608,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 171,
+   "staged": 165,
    "nothing to fold in": 15
   },
   "research/gamenative": {
@@ -66339,7 +65626,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 65,
+   "staged": 61,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {

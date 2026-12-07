@@ -174,9 +174,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-link4.md
 
 - **Title:** expert, link 4: how the expert notes stay correct, and the four projects' licences
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-nolink.md
 
@@ -608,30 +608,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link17-01.md
 
 - **Title:** research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
-- **Labels used:** [other] [doc] [vendor] [lead]
+- **Labels used:** [doc] [vendor] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-01.md
 
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [8E] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 16 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 11 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
 - **Title:** research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Labels used:** [8E] [other] [doc] [vendor] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 23 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 19 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link3.md
 
 - **Title:** research/fps, link 3: sibling Ocarina runners on the Adreno 830, and the memory check
 - **Labels used:** [8E] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 10 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-03.md
 
@@ -652,7 +652,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
@@ -666,7 +666,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 - **Labels used:** [F7-other] [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 18 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 15 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
@@ -867,9 +867,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link3-01.md
 
 - **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
-- **Labels used:** [8E] [other] [doc] [lead]
+- **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 20 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 17 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link3-02.md
 

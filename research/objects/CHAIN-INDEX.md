@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 4; not cited: 3.
-- Sections: 93; in the chain: 23; not cited yet: 70.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 65 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 27; not cited yet: 66.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 61 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -30,10 +30,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | **not cited yet**; staged as KPD5, KPD6, KPD7, KPD8 |
 | · 1.4 Mesh draws through compute | **not cited yet**; staged as KQD9, KTD10, KTD6, KTD7 … |
 | · 1.5 Lighting work out of order (fixed) | **not cited yet**; staged as KPD10, KPD9 |
-| 2. Pop-in: objects appear late | **not cited yet**; staged as KPD11, KRD1, KRD2, KRD3 … |
+| 2. Pop-in: objects appear late | (inside it) |
 | · 2.1 Shaders built while you play | **not cited yet**; staged as KRD1, KRD2, KRD3 |
-| · 2.2 Draws skipped while pipelines compile | **not cited yet**; staged as KRD4, KRD5 |
-| · 2.3 Effects missing or frozen the first time (compute) | **not cited yet**; staged as KRD6, KRD7, KRD8 |
+| · 2.2 Draws skipped while pipelines compile | D6.57 |
+| · 2.3 Effects missing or frozen the first time (compute) | D6.58 |
 | · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | **not cited yet**; staged as KRD8, KUD1, KUD2 |
 | · 2.5 The pipeline cache is lost or reset | **not cited yet**; staged as KUD3, KUD4 |
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | **not cited yet**; staged as KPD11 |
@@ -59,7 +59,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.4 Keep the shader library current | **not cited yet**; staged as KPD22, KPD23 |
 | · 4.5 Smaller texture, terrain and HUD reports | **not cited yet**; staged as KRD19, KRD20 |
 | 5. The game's own behaviour | **not cited yet**; staged as KUD5, KUD6, KUD7, KUD8 |
-| 6. Fixed problems (history) | **not cited yet**; staged as KRD18 |
+| 6. Fixed problems (history) | D6.59 |
 | Sources | **not cited yet** |
 
 ### 02-gold-flash.md

@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1884,
-  "logic": 234,
+  "data": 1856,
+  "logic": 233,
   "open": 147,
-  "checked_src": 912,
-  "checked_repo": 196,
+  "checked_src": 899,
+  "checked_repo": 193,
   "contradictions": 5
  },
  "slices": [
@@ -1426,37 +1426,9 @@
      "contradicts": []
     },
     {
-     "id": "QMD6",
-     "kind": "D",
-     "line": 21,
-     "text": "Dolphin's emulated-behaviour code is not written by an AI, whatever library it sits in (Dolphin's contributor rules, as `expert/00-ai-rules.md` reads them)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "Invariants",
-       "found_at_line": 237
-      }
-     ],
-     "source_text": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), \"Invariants\"; Dolphin `AGENTS.md` (contributions \"from humans, not from AI agents\")",
-     "belongs_to": "link 4: C4.2's do-not-build list should name it",
-     "links": [
-      4
-     ],
-     "chain_ids": [
-      "C4.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QMD13",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "Dolphin's minimum Android at the pin is `minSdk = 24` (Android 7.0)",
      "label": "[doc]",
      "labels": [
@@ -11000,36 +10972,9 @@
      "contradicts": []
     },
     {
-     "id": "QYD19",
-     "kind": "D",
-     "line": 53,
-     "text": "Dolphin's LLM policy in `Contributing.md` (`4602199f`) is first in release 2606; `AGENTS.md` (`46db2fde`, merged 10 Nov 2026) is in no release.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "4.10",
-       "heading": "",
-       "found_at_line": 157
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.10",
-     "belongs_to": "link 19; adds to link 4: any upstream Dolphin patch from this project must follow that policy",
-     "links": [
-      4,
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QYD20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Open Dolphin pull requests on 3 Dec 2026 that bear on the phone: #14819 (fixed versions for old Adreno bugs), #15076 (driver meta.json with missing fields), #14483 (an Android Vulkan crash moving from windowed to full screen), #13495 ('Sync to Host Refresh Rate', RFC), #15032 (Immediately Present XFB falls back to normal presentation when no XFB copy happened). Only titles and dates were read.",
      "label": "[doc]",
      "labels": [
@@ -11057,7 +11002,7 @@
     {
      "id": "QYD21",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Dolphin had 502 open pull requests on 3 Dec 2026; #12035 ('closed-loop latency control for Vulkan vsync') has been open since 6 Jul 2023.",
      "label": "[doc]",
      "labels": [
@@ -11083,7 +11028,7 @@
     {
      "id": "QYD22",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "Dolphin's most active 2026 authors: Jordan Woyak (205 non-merge commits), JosJuice (143), Joshua Vandaële (90); in `Source/Android/` Tom Pratt (55), Simonx22 (30), JosJuice (25); in the Vulkan back end JosJuice (3) and one each by eight others.",
      "label": "[doc]",
      "labels": [
@@ -11109,7 +11054,7 @@
     {
      "id": "QYD23",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "A driver bug that changes Dolphin's generated shader text but no `ShaderHostConfig` bit is not part of any shader-cache file name (`GetDiskShaderCacheFileName()`); `BUG_BROKEN_TEV_COLOR_ZERO` is such a bug, so a cache made without it is reused with it until cleared (the note's inference).",
      "label": "[inferred]",
      "labels": [
@@ -11137,7 +11082,7 @@
     {
      "id": "QYL1",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "The 2609b release that C19.1 asks for carries the TEV workaround and the driver-version fetch, but not the master-only changes of Oct–Dec 2026 (security bounds, hotkey battery fix, cheaper logging, Mali and any-vendor drivers); none of those changes a reason to pick a development build over 2609b for NFL Street.",
      "from_chain": [
       "C19.1",
@@ -11158,7 +11103,7 @@
     {
      "id": "QYL2",
      "kind": "L",
-     "line": 64,
+     "line": 63,
      "text": "Dolphin has no GPU-clock switch in any release, so the heat and clock questions of link 5 apply to Dolphin without an in-app lever; only the system decides the clock.",
      "from_chain": [
       "C5.1"
@@ -11175,7 +11120,7 @@
     {
      "id": "QYL3",
      "kind": "L",
-     "line": 65,
+     "line": 64,
      "text": "By Dolphin's quarterly cadence a 2612 release is due about now; it will carry the master-only changes and possibly #14819, which D19.15 and L19.19 say changes Qualcomm workarounds; a release after 2609b needs its Qualcomm entries re-read before it replaces 2609b on the phone.",
      "from_chain": [
       "D19.15",
@@ -11193,7 +11138,7 @@
     {
      "id": "QYO1",
      "kind": "O",
-     "line": 71,
+     "line": 70,
      "text": "What 2609b holds beyond tag 2609, by commit",
      "how": "Fetch tag 2609b from GitHub into the Dolphin clone (`git fetch origin tag 2609b`) and list `git log refs/tags/2609..refs/tags/2609b --oneline`",
      "needs": "network access to GitHub",
@@ -11654,36 +11599,9 @@
      "contradicts": []
     },
     {
-     "id": "QZD6",
-     "kind": "D",
-     "line": 40,
-     "text": "Dolphin's `AGENTS.md` at the pin: 'We accept contributions from humans, not from AI agents. Pull requests submitted by AI agents are not accepted and will be closed'; AI agents must not change emulated-console behaviour and 'must include 🤖 in every pull request title and commit message'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/11-recipes-and-pitfalls.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 10
-      }
-     ],
-     "source_text": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 1",
-     "belongs_to": "link 19; adds to link 4: a Claude session may prepare a host-side Dolphin patch for the owner but never submit it",
-     "links": [
-      4,
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QZD7",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Dolphin's `Contributing.md`: 'If a non-trivial part of your contribution is generated using AI, you need to disclose which parts are generated', and no use of LLMs 'to make changes related to the behavior of the emulated console or … to obtain information related to the console'.",
      "label": "[doc]",
      "labels": [
@@ -11710,7 +11628,7 @@
     {
      "id": "QZD8",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Since `c3be0495` (first in 2509) Dolphin for Android always pauses when the app goes to the background: `EmulationFragment.onPause()` overrides the RetroAchievements pause restriction, while a pause from the in-game menu still obeys it.",
      "label": "[doc]",
      "labels": [
@@ -11736,7 +11654,7 @@
     {
      "id": "QZD9",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "`480968f0` (in tag 2609) stops `EmulationFragment` from restoring its temporary save state while NetPlay is launching; its message says that after process death the game resumes single-player and that NetPlay drifts further out of sync with each rotation.",
      "label": "[doc]",
      "labels": [
@@ -11762,7 +11680,7 @@
     {
      "id": "QZD10",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Dolphin's `AndroidManifest.xml` declares `EmulationActivity` with no `android:configChanges`, so a rotation or a fold recreates the activity and reruns its restore path.",
      "label": "[doc]",
      "labels": [
@@ -11788,7 +11706,7 @@
     {
      "id": "QZD11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "`b1e360e1` (first in tag 2609, so in 2609b) repaired a crash loading NFC figures: `GetContent()` URIs did not grant the write access the native `r+b` open needs; the fix returned to `OpenDocument()` and replaced a `!!` with a check and a toast.",
      "label": "[doc]",
      "labels": [
@@ -11814,7 +11732,7 @@
     {
      "id": "QZD12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "Since `9883235c` (first in 2512) `DirectIOFile` refuses to create a file on a `content://` path (`ASSERT_MSG` 'DirectIOFile doesn't support creating SAF files', then failure); files under the Storage Access Framework are created by the system picker.",
      "label": "[doc]",
      "labels": [
@@ -11840,7 +11758,7 @@
     {
      "id": "QZD13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "Every Dolphin unit test is an OBJECT library linked into one `tests` executable by `add_dolphin_test()`; the `unittests` target builds it and runs `ctest --output-on-failure` (`Source/UnitTests/CMakeLists.txt`).",
      "label": "[doc]",
      "labels": [
@@ -11866,7 +11784,7 @@
     {
      "id": "QZD14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "The recipe's test exemplars by release: `46369ef1` (AtomicMutex, SpinMutex) first in 2512, `1d9e4751` (TransferableSharedMutex) first in 2603, `17d24c62` (SPSCQueue) and `3c72f4d5` (a test made independent) master-only; the Visual Studio files a pre-2026 example names were removed by `707d3c7a` (in 2609).",
      "label": "[doc]",
      "labels": [
@@ -11892,7 +11810,7 @@
     {
      "id": "QZD15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "Dolphin requires clang-format 19.1 (`Contributing.md`); `Tools/lint.sh` refuses another major version without `--force` and by default checks the staged changes (`--cached`); Kotlin is not linted and follows Android Studio's official Kotlin style.",
      "label": "[doc]",
      "labels": [
@@ -11918,7 +11836,7 @@
     {
      "id": "QZD16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "In `VulkanContext::Create()` Dolphin calls `InitDriverDetails()` (which calls `DriverDetails::Init()`) before `CreateDevice()`, which calls `SelectDeviceExtensions()`; so a workaround gate may decide which device extensions are enabled.",
      "label": "[doc]",
      "labels": [
@@ -11946,7 +11864,7 @@
     {
      "id": "QZD17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "No commit message in the pinned Dolphin clone contains 🤖 (`git log --format=%s`: 0); `AGENTS.md` was three weeks old at the pin.",
      "label": "[doc]",
      "labels": [
@@ -11972,7 +11890,7 @@
     {
      "id": "QZD18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "None of the recipe note's commands was run on the owner's Chromebook.",
      "label": "[doc]",
      "labels": [
@@ -11998,7 +11916,7 @@
     {
      "id": "QZD19",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "Dolphin's Android native code is built `RelWithDebInfo` (`build.gradle.kts`), and debug-level log lines exist only with `_DEBUG` or `DEBUGFAST` (`Common/Logging/Log.h`), so the Android release writes no debug-level log lines.",
      "label": "[doc]",
      "labels": [
@@ -12024,7 +11942,7 @@
     {
      "id": "QZD20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Dolphin's 'Log Render Time to File' setting says it writes `User/Logs/render_time.txt` (Android `strings.xml`, desktop `AdvancedWidget.cpp`), but the tracker writes `render_times.txt` (`VideoCommon/PerformanceMetrics.h`).",
      "label": "[doc]",
      "labels": [
@@ -12050,7 +11968,7 @@
     {
      "id": "QZD21",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Each Dolphin note was written from the pinned tree and checked claim by claim by a second reader; note 11 had a second full pass; unread statements carry a label.",
      "label": "[doc]",
      "labels": [
@@ -12076,7 +11994,7 @@
     {
      "id": "QZL1",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "A first NFL Street session on the Fold 7 should fold and unfold once right after the game starts, and once mid-game: each recreates Dolphin's emulation screen, and the restore path behind it has broken before.",
      "from_chain": [
       "D19.31"
@@ -12093,7 +12011,7 @@
     {
      "id": "QZL2",
      "kind": "L",
-     "line": 62,
+     "line": 61,
      "text": "A frame-time log from Dolphin on the phone is `User/Logs/render_times.txt`; a kit step that pulls `render_time.txt`, as the setting's text says, would find nothing.",
      "from_chain": [],
      "from_staged": [
@@ -12105,26 +12023,9 @@
      ]
     },
     {
-     "id": "QZL3",
-     "kind": "L",
-     "line": 63,
-     "text": "A Dolphin change prepared in this project is the owner's to submit, with 🤖 in each commit subject and a list of the generated parts; a session never opens the pull request.",
-     "from_chain": [],
-     "from_staged": [
-      "QZD6",
-      "QZD7",
-      "QZD15"
-     ],
-     "belongs_to": "link 19; adds to link 4",
-     "links": [
-      4,
-      19
-     ]
-    },
-    {
      "id": "QZO1",
      "kind": "O",
-     "line": 69,
+     "line": 67,
      "text": "Whether Dolphin 2609b keeps NFL Street running smoothly through a fold and an unfold on the Fold 7",
      "how": "During the first session, fold and unfold once after boot and once in a game, and note any restart, black screen or lost state",
      "needs": "the phone, Dolphin 2609b, NFL Street Reborn",
@@ -12275,60 +12176,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "QID2",
-     "kind": "D",
-     "line": 19,
-     "text": "At the pin 2,357 files under `Source/` carry `SPDX-License-Identifier: GPL-2.0-or-later`; others carry `MIT` (49), `CC0-1.0` (13), `MPL-2.0` (5), `BSD-3-Clause` (3) and `Apache-2.0` (2)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/01-tree-build-contributing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 222
-      }
-     ],
-     "source_text": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 10",
-     "belongs_to": "link 4: a redistributed Dolphin APK carries more than one licence",
-     "links": [
-      4
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QID4",
-     "kind": "D",
-     "line": 20,
-     "text": "`Tools/update-license-headers.sh` is stale: it writes the old three-line header (\"Licensed under GPLv2+\", \"Refer to the license.txt file included.\"), not the SPDX form",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/01-tree-build-contributing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 222
-      }
-     ],
-     "source_text": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 10",
-     "belongs_to": "link 4: copy a neighbouring file's header instead",
-     "links": [
-      4
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md",
@@ -50155,7 +50003,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 657
+       "found_at_line": 658
       }
      ],
      "staged_as": [
@@ -50221,7 +50069,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 1042
+       "found_at_line": 1043
       }
      ],
      "staged_as": [
@@ -50282,7 +50130,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 864
+       "found_at_line": 865
       }
      ],
      "staged_as": [],
@@ -50348,7 +50196,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 1022
+       "found_at_line": 1023
       }
      ],
      "staged_as": [
@@ -50377,7 +50225,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 616
+       "found_at_line": 617
       }
      ],
      "staged_as": [
@@ -50453,7 +50301,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 616
+       "found_at_line": 617
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -50480,7 +50328,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 616
+       "found_at_line": 617
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -60684,36 +60532,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "JND1",
-     "kind": "D",
-     "line": 17,
-     "text": "Mesa at the pin (`d6cc2dc2e495`), `docs/license.rst`: the core Mesa library is under the MIT licence and most of Mesa's code is MIT, but \"individual files may have their own licenses\"; all the licences used are in the tree's `licenses/` folder (Apache-2.0, BSL-1.0, GPL-1.0-or-later, GPL-2.0-only, MIT, SGI-B-2.0 and exceptions). Turnip's files carry their own SPDX line (`tu_lrz.cc`: MIT).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/README.md",
-       "section": "",
-       "heading": "How it stays correct",
-       "found_at_line": 32
-      }
-     ],
-     "source_text": "[expert/README](../../expert/README.md), \"How it stays correct\"",
-     "belongs_to": "link 4; adds to D4.23, which lists the licences of GameNative, Dolphin, Wine and FEX but not Mesa's (a shipped Turnip build keeps Mesa's notices)",
-     "links": [
-      4
-     ],
-     "chain_ids": [
-      "D4.23"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/expert-nolink.md",
@@ -89363,37 +89182,9 @@
      "contradicts": []
     },
     {
-     "id": "UCD3",
-     "kind": "D",
-     "line": 19,
-     "text": "Banana Native has a fourth resolution level, \"Max performance\", not offered to players: 37.2 ms of GPU a frame (25.6 fps) against Performance 39.0 ms (24.4 fps) and Quality 42.7 ms (22 fps), same spot and phone as UCD2 (game note at v0.3.54, lines 46 and 67, read 4 Dec 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "Every frame-rate or pacing setting (exact names)",
-       "found_at_line": 159
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
-     "belongs_to": "link 3; adds to D3.8 and YAD19 (staged: the resolution presets)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UCD4",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "Ocarina's **Unlocked frame rate** (Game options, off) \"does not raise fps\", so the profile keeps it off (game note at v0.3.54, line 46, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -89421,7 +89212,7 @@
     {
      "id": "UCD5",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "GTA V's `-frameLimit` start option, with VSync on, caps the frame rate at a fraction of the refresh rate (the 30 fps lock kind), so report 01 took `-frameLimit 2` out of its `commandline.txt`; no source for the option's behaviour is given in report 01 or the ledger: it needs a game-side reference or a test.",
      "label": "[lead]",
      "labels": [
@@ -89450,7 +89241,7 @@
     {
      "id": "UCD6",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "GTA V Enhanced's stated PC minimum includes a 4 GB GPU (GTX 1630 or RX 6400 class), beside 8 GB of RAM and 105 GB on an SSD (system requirements as report 01 read them, Nov 2026, via a third-party requirements page).",
      "label": "[vendor]",
      "labels": [
@@ -89478,7 +89269,7 @@
     {
      "id": "UCL1",
      "kind": "L",
-     "line": 28,
+     "line": 27,
      "text": "On the Fold 7 Ocarina has no switch that keeps game speed at low frame rates: where a scene runs under the 20 fps step (the porch at 11–12 fps in the runs of 3–4 Dec), the game itself runs slow, so a floor test there measures slow motion as well as low fps.",
      "from_chain": [],
      "from_staged": [
@@ -89951,37 +89742,9 @@
      "contradicts": []
     },
     {
-     "id": "TWD9",
-     "kind": "D",
-     "line": 33,
-     "text": "Hokkaido, a sibling runner that embeds Banana Native's engine, lists Ocarina as playable on a Galaxy S26 with an Xclipse GPU; it gives no Adreno 830 figure (its README was not reachable at `main` on 4 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 38
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 1",
-     "belongs_to": "link 3; adds to D3.18 (no runner has a Fold 7 figure)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TWD10",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "With mesh draws off (`DM_VK_MESH=0`) on the maintainers' Adreno 840 phone (system driver, Banana's game note): Link's house 25.5 → 17.7–18.8 ms of GPU a frame, Kokiri Forest 50–55 → 36–38 ms; report 07 sums both as \"about 7 ms\", though the forest figures differ by 12–19 ms",
      "label": "[other]",
      "labels": [
@@ -90007,66 +89770,9 @@
      "contradicts": []
     },
     {
-     "id": "TWD11",
-     "kind": "D",
-     "line": 35,
-     "text": "Diagnostic runs on the same Adreno 840 phone: occlusion queries off saved 6.9 ms of GPU time a frame, event waits off 3.5 ms (Banana's game note, as report 07 relays it)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-     "belongs_to": "link 3; adds to D3.8: the replay's per-query and per-wait cost is as large as the mesh draws'",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TWD12",
-     "kind": "D",
-     "line": 36,
-     "text": "A frame profile on an Adreno 740 (Banana Native issue #249, `DM_VK_GPUPROF`): about 132 render passes, 446 full barriers, 27 passes split for a mesh draw and 41 mesh batches a frame; the `oot-perf` fix of 14 Nov 2026 cuts the full barriers to about 200 by letting the look-ahead cross barriers for draws whose shaders write nothing; unmeasured on a phone, and the project claims no gain",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-     "belongs_to": "link 3; adds to D3.8 and D3.9; the fix is not public (TWD7)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.8",
-      "D3.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TWD13",
      "kind": "D",
-     "line": 37,
+     "line": 34,
      "text": "Ocarina's submission time in Kokiri was 5–8 ms a frame on a Mac, against 25–55 ms of GPU time on phones, so report 07 ranks thread affinity low and pins the replay thread only if submission passes 10 ms",
      "label": "[other]",
      "labels": [
@@ -90094,7 +89800,7 @@
     {
      "id": "TWD14",
      "kind": "D",
-     "line": 38,
+     "line": 35,
      "text": "Why Turnip is slower for this game, from the projects' notes (no upstream profiling): `vkQueueSubmit` blocks about one GPU frame on emulated timelines on Turnip v32 (0.1 ms on Banners A8xx r2); raw global loads cost 2 µs against 0.03 µs per vertex in vertex shaders; ir3 spills at its 48-register cap; shader compiles take 6–22 s each; a private-memory size field wraps above 64 KiB; the translator branch `oot30-xlate` took a probe from 158 to 53 ms on Turnip",
      "label": "[report]",
      "labels": [
@@ -90121,65 +89827,9 @@
      "contradicts": []
     },
     {
-     "id": "TWD15",
-     "kind": "D",
-     "line": 39,
-     "text": "Report 07 counts 495 mesh shaders, 378 of which write nothing, against the 500 that OoT Native's issue #2 gives (with 20 task shaders)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-     "belongs_to": "link 3; refines D3.9 (20 task and 500 mesh shaders)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TWD17",
-     "kind": "D",
-     "line": 40,
-     "text": "Anka Native on Turnip (its author's POCO F8 Pro, Adreno 830): the NDSR bilinear stand-in took GPU time from 127.4 to 92.9 ms a frame, and \"Ground plants\" at Lowest from 78.8 to 55–56 ms (report 07, from Anka's notes; not in the README at `main` on 4 Dec 2026)",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 3",
-     "belongs_to": "link 3; adds to D3.10 (59.1 ms after such settings)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TWD18",
      "kind": "D",
-     "line": 41,
+     "line": 36,
      "text": "Banana Native issues #397 and #405 report crashes in Hyrule Field and Dodongo's Cavern, besides the memory kills, as risks to a 20–30 minute Ocarina session (issue list as report 07 read it)",
      "label": "[report]",
      "labels": [
@@ -90207,7 +89857,7 @@
     {
      "id": "TWD19",
      "kind": "D",
-     "line": 42,
+     "line": 37,
      "text": "Full vegetation off moved Kokiri Forest's GPU time from 42.7 to 41.0 ms on the maintainers' Adreno 840 phone (system driver, Banana's wiki), about 4 %",
      "label": "[other]",
      "labels": [
@@ -90236,7 +89886,7 @@
     {
      "id": "TWL1",
      "kind": "L",
-     "line": 48,
+     "line": 43,
      "text": "On the same-chip handheld the light scenes held 30 at thermal status 3 with 7–9 ms to spare at every third report, but that handheld has a fan; the Fold 7 at status 2 has already logged its GPU at 342–607 MHz in play (D11.5), so these readings say the light-scene target is reachable on a cool phone, not that it survives the Fold 7's heat [inferred]",
      "from_chain": [
       "D11.5",
@@ -90253,7 +89903,7 @@
     {
      "id": "TWL2",
      "kind": "L",
-     "line": 49,
+     "line": 44,
      "text": "The replay's fixed costs (occlusion queries 6.9 ms, event waits 3.5 ms, mesh draws 7–19 ms on an Adreno 840) are each larger than the 2–3.7 ms the upscaling presets save, and their fixes sit in branches that are not public; so no setting or pickable patch is known to recover them, and the outdoor 20 cap stands [inferred]",
      "from_chain": [
       "D3.8"
@@ -90271,7 +89921,7 @@
     {
      "id": "TWO1",
      "kind": "O",
-     "line": 55,
+     "line": 50,
      "text": "What LSFG costs per game frame on the Fold 7's Adreno 830, on the system driver",
      "how": "Only if frame generation is ever wanted, after the floor runs: one cool session with `DM_LSFG_GPUTIME` set, which makes Banana Native log the generation pass's GPU time; expect about 2–3 ms at 2x, as on an Adreno 740 (YAD14)",
      "needs": "phone, Lossless.dll, a cool start",
@@ -90573,38 +90223,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD4",
-     "kind": "D",
-     "line": 28,
-     "text": "Anka Native's Ocarina note (POCO F8 Pro, Adreno 830, 12 GB, sessions of 7 Nov 2026): the runs that reached gameplay had `DM_VK_PLACE_PART_MB=64` and `DM_VK_PSO_ASYNC=2` with a local Mesa main Turnip; runs on the app's default driver, with placed parts from 1024 MiB and no background pipelines, were ended by the low-memory killer in the scene load. At 64 MiB parts about 0.36 GB less driver memory was used in the load; the rest of the difference (about 1–1.5 GB) is the note's estimate.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 140
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-     "belongs_to": "link 3; adds to D3.4 and D3.10 (Anka on 12 GB); XZD14 (staged) is the same switch on another game",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.10",
-      "D3.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD5",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "DroidPlay Core PR #296, as report 07 read it: file-backing the roughly 2 GB of texture pools, written once per area load, on phones under 14 GiB stopped the low-memory killer ending a specific scene; compressed swap alone did not. Device and scene not given in the ledger.",
      "label": "[doc]",
      "labels": [
@@ -90630,7 +90251,7 @@
     {
      "id": "TXD6",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Qualcomm's Adreno Neural Fusion SDK (super resolution and frame generation from colour, depth and motion vectors; Qualcomm developer blog, Sep 2026) is supported on Snapdragon 8 Elite Gen 6 and higher, so not on the Adreno 830, as report 07 read it.",
      "label": "[vendor]",
      "labels": [
@@ -90658,7 +90279,7 @@
     {
      "id": "TXD7",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "AMD FSR 3.1 frame interpolation needs depth, motion vectors and colour without the HUD, which Banana Native's replay of the game's draws does not have; untested on any Adreno (report 07).",
      "label": "[doc]",
      "labels": [
@@ -90686,7 +90307,7 @@
     {
      "id": "TXD8",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Snapdragon Game Super Resolution 2 costs about 0.9–1.1 ms a frame on a Snapdragon 8 Gen 3, by Qualcomm's own figure (blog, Oct 2024); Arm's ASR upscaler is MIT-licensed. Report 07's reading: an upscaler buys little in Ocarina, whose cost is not in the pixels.",
      "label": "[vendor]",
      "labels": [
@@ -90715,7 +90336,7 @@
     {
      "id": "TXD9",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "Anka Native replaced the game's NDSR upscaler network with a bilinear stand-in (on by its profile since 8 Nov 2026): on its POCO F8 Pro (Adreno 830, Turnip) the GPU median went from 127.4 to 92.9 ms a frame, the upscaler's step from 42.6 to 0.4 ms and the frame rate from about 6–7.6 to 9.3–11.3 fps, with a softer picture. Read in Anka's Ocarina note, line 77.",
      "label": "[8E]",
      "labels": [
@@ -90739,37 +90360,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD10",
-     "kind": "D",
-     "line": 34,
-     "text": "In Anka Native on Turnip, a pipeline cache file that held the game's NDVE network took 1.3 GB of GPU memory at every start, and the test app was killed in the forest load at every start for three hours; the network's pipelines are no longer saved. Read in Anka's Ocarina note, line 184.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 8",
-     "belongs_to": "link 3; a memory risk beside D3.10",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD11",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "Banana Native's shader library for Ocarina held 42,766 of 42,852 shaders on 7 Nov (now 42,848 of 42,848): 74 vertex and pixel shaders fail validation, 7 compute shaders use unimplemented instructions and 5 mesh programs have no mesh layout (game note line 377, a phone run of 7 Nov 2026 on an Adreno 840).",
      "label": "[doc]",
      "labels": [
@@ -90798,7 +90391,7 @@
     {
      "id": "TXD12",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "On Turnip (a Galaxy S25, Adreno 830) one mesh shader and three vertex shaders take 8–22 s each to compile, every run, and long compiles at once filled the process's memory maps (a crash about 17 s in, with a warm cache); since then Banana Native's prewarm builds one pipeline at a time on Turnip. Mesh `73dc0b90c4082e43` takes about 2.7 GB of compile memory with its pixel shader. Game note lines 307 and 338.",
      "label": "[8E]",
      "labels": [
@@ -90826,7 +90419,7 @@
     {
      "id": "TXD13",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "DroidPlay Core's multi-core Prepare cut the game's shader preparation from 51 to about 7 minutes (report 06's figure); Banana Native prepares in 20–45 min on a phone the first time, and 5–10 min on a PC is an estimate.",
      "label": "[doc]",
      "labels": [
@@ -90855,7 +90448,7 @@
     {
      "id": "TXD14",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "Report 10 says Anka Native gives \"16-20 FPS\" on 16 GB Snapdragon 8 Elite handhelds. No device, scene or source is tied to it; Anka's README states that every number it gives is from one 12 GB POCO F8 Pro. Needs a named log.",
      "label": "[lead]",
      "labels": [
@@ -90883,7 +90476,7 @@
     {
      "id": "TXD15",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "Report 10 lists Swap2-Native features: 3,666 pre-compiled pipelines, coalesced mprotect write-tracking frees, a swap-aware texture-cache cap, real-time 1/20 s frame stepping below 30 fps and Qualcomm SGSR 2 temporal upscaling (\"SGSR 2 Balanced\"). Swap2-Native's Ocarina note (main, read 4 Dec 2026) holds neither \"3,666\" nor \"SGSR 2\". Needs Swap2-Native's own release notes.",
      "label": "[lead]",
      "labels": [
@@ -90909,7 +90502,7 @@
     {
      "id": "TXD16",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Report 10's hardware arithmetic: the Adreno 830 at 3.69 TFLOPS peak and about 1.77 when throttled, against 1.71 TFLOPS for the Switch 2's handheld GPU. No source is tied to either figure.",
      "label": "[lead]",
      "labels": [
@@ -90935,7 +90528,7 @@
     {
      "id": "TXD17",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Report 09's working notes give a \"UMA memory budget\" of 8,788 MiB usable on 12 GB and 12,884 MiB on 16 GB, and \"about 7.45 GB modeled\" for a zero-copy port. Nothing ties them to a source.",
      "label": "[lead]",
      "labels": [
@@ -90963,7 +90556,7 @@
     {
      "id": "TXD19",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "Frame generation on a panel the system keeps at 60 Hz (Banana Native, Honor PNM-N49, 3 Nov 2026): the window asked for 120 Hz for x2, the LTPO panel stayed at 60 and x2 held a 60 fps game at half rate (Donkey Kong Bananza reached its level at 51.5 s instead of 33.4). Since then the generator makes no more frames than the refreshes leave room for and shows `not generating, the display runs at 60 Hz`; `DM_VK_FG_REFRESH_CAP=0` turns the limit off. Read in v0.3.54's `docs/reference/frame-rate.md`, line 421 on.",
      "label": "[other]",
      "labels": [
@@ -90991,7 +90584,7 @@
     {
      "id": "TXD20",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "GameNative PR #2223 (merged 22 Oct 2026): Gamescope sessions crashed at launch on a Galaxy Z Fold 5 (SM-F946U1, Snapdragon 8 Gen 2) while X11 worked; after the fix Celeste reached its title at 60 fps under Gamescope. PR #2252 (\"Fix Gamescope startup on Samsung Android 16\") was closed on 18 Nov 2026 by the owner, asking for logs if it still happens on payload 20261116.1. No Fold 7 test found.",
      "label": "[other]",
      "labels": [
@@ -91019,7 +90612,7 @@
     {
      "id": "TXD21",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Commit texts on GameNative PR #2484's page: in early 1.4.0 builds a 60 cap read 54 on a Retroid Pocket 6 (fixed in payload 20261031.1), and MGS V at a cap of 20 on a 120 Hz panel ran 40–50 fps (fixed by #2336, payload 20261103.7). With LSFG, cap 40 on a 120 Hz Retroid Pocket Nova gave 80 / 120 / 160 at x2 / x3 / x4.",
      "label": "[other]",
      "labels": [
@@ -91045,63 +90638,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD22",
-     "kind": "D",
-     "line": 45,
-     "text": "No issue, device page or sibling project names a Galaxy Z Fold 7 (SM-F966) running Ocarina: Banana Native's issue searches \"Fold\" and \"F966\" and its Device-Reports and Tested-Devices pages, DroidPlay Core PR 421 and 0.8.14, Swap2-Native's game note, Anka's device thread, Hokkaido's notes and oot-android (read 2 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/ocarina-measurements.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 17
-      }
-     ],
-     "source_text": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-     "belongs_to": "link 3; widens D3.18 (Banana and Anka list no Fold 7) to four more projects",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TXD26",
-     "kind": "D",
-     "line": 46,
-     "text": "On the Switch 2 itself the remake holds 60 fps docked and handheld; handheld it renders between 720p and 1080p with more aggressive level of detail and texture filtering, with SMAA and AMD FSR 1, not DLSS (GamesRadar and Twisted Voxel, 4 Nov 2026, both relaying Digital Foundry).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/ocarina-measurements.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 17
-      }
-     ],
-     "source_text": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-     "belongs_to": "link 3; adds to XWD3 (staged: the 60 fps target)",
-     "links": [
-      3
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TXD29",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "After a large update emptied the pipeline cache, the first scene entry built 100–200 pipelines at once: one 15–23 s freeze, and under 0.5 s at the same moment from the next run on (a project collaborator's comment on Banana Native issue #636, AYN Odin 3, 27 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -91130,7 +90669,7 @@
     {
      "id": "TXD30",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "DroidPlay Core 0.8.14 (25 Nov 2026, PR 552): Ocarina's replay thread uses 5 ms and its completion thread 8 ms less CPU a frame; the same notes keep Tears of the Kingdom's GPU clock up by default because looking at the sky let Qualcomm's governor drop the GPU to 160 MHz and the frame rate to 20. Devices not named for the CPU figures.",
      "label": "[doc]",
      "labels": [
@@ -91158,7 +90697,7 @@
     {
      "id": "TXD31",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "Hokkaido's release notes (0.6.5 to 0.7.1, Nov 2026): \"Ocarina of Time will no longer be optimized for 12 GB devices\", 16 GB is recommended, and \"The phone heats up during long sessions and slows down until it cools\"; tested on Galaxy S26, S24 and S25.",
      "label": "[doc]",
      "labels": [
@@ -91308,121 +90847,9 @@
    ],
    "lines": [
     {
-     "id": "UBD1",
-     "kind": "D",
-     "line": 20,
-     "text": "Swap2-Native 0.1.9.1-beta (17 Nov 2026) on a POCO F7 Ultra (Snapdragon 8 Elite) at Link's porch: 20 to 30 fps with its Mesh geometry switch off, which leaves out \"much of the foliage, the falling leaves and some objects\", and about 22 fps with it on; the earlier 20 was a stuck frame hold fixed in that version; GPU time went from 38–40 ms to about 30 ms a frame. No method, duration or temperature (release notes as quoted in the Banana state verification note, row banana-state-44).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "C. Sibling runners on Adreno 830",
-       "found_at_line": 146
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-     "belongs_to": "link 3; adds to D3.20 (the mesh fallback's cost)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.20"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UBD2",
-     "kind": "D",
-     "line": 21,
-     "text": "Swap2-Turnip 0.1.1 (28 Nov 2026, for Android 16) on a POCO F7 Ultra: Castle Town on Turnip went from 10.3 to 12.6–13.1 fps (GPU 87 to 70–71 ms a frame); the gain needs the shader library of Swap2-Native's next update (release notes as the note read them).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "C. Sibling runners on Adreno 830",
-       "found_at_line": 146
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-     "belongs_to": "link 3; adds to C3.1 (Turnip slower than Qualcomm's driver in Castle Town; compare YAD1, about 14.5 fps on 891.14)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "C3.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UBD3",
-     "kind": "D",
-     "line": 22,
-     "text": "DroidPlay Core 0.8.14 (25 Nov 2026) on a Galaxy S25 Edge: Ocarina's Kokiri pond 20.0 fps at the default scale (19.2 on 0.8.13), with the replay thread 5 ms and the completion thread 8 ms less CPU a frame (release notes as the note read them).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "C. Sibling runners on Adreno 830",
-       "found_at_line": 146
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-     "belongs_to": "link 3; adds to D7.4",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D7.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UBD4",
-     "kind": "D",
-     "line": 23,
-     "text": "DroidPlay Core 0.8.14 added a Render scale for Ocarina (default 100 % = 1440x810): on a warm Galaxy S25 Edge 50 % held 29.5–29.9 fps in Kokiri where 100 % ran 18.4–25.2 (release notes, as quoted in the Banana state verification note, row banana-state-25).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "C. Sibling runners on Adreno 830",
-       "found_at_line": 146
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"C. Sibling runners on Adreno 830\"",
-     "belongs_to": "link 3; adds to D7.4 (the 18 Nov cool runs)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D7.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UBD5",
      "kind": "D",
-     "line": 24,
+     "line": 20,
      "text": "Banana Native's memory notes (v0.3.54 = `41b24b42ee`, public mirror Kaoz625/BananaNative, `docs/reference/memory.md` lines 511–513, read 4 Dec 2026): on Turnip some vertex and mesh shaders take 8–22 s to compile every run, and three or four such compiles at once held 27,000 blocks, 4.1 GB and 54,000 memory maps and took free memory under 1 GB (up to 2,500 major page faults a frame); on a Galaxy S25 with Turnip Gen8 V39-patched, one long prewarm build at a time brought frame time p95 to 17.7–19.4 ms against 30–38 ms before.",
      "label": "[8E]",
      "labels": [
@@ -91450,7 +90877,7 @@
     {
      "id": "UBD8",
      "kind": "D",
-     "line": 25,
+     "line": 21,
      "text": "AOSP's Memory Limiter page (undated, read 2 Dec 2026): limits apply to app UIDs of 10000 and up; \"Production builds must not ship allowlists, per-app overrides, or global switches that disable platform memory limits\"; `am memory-limiter manual` can only lower a limit and `ignore` is temporary.",
      "label": "[doc]",
      "labels": [
@@ -91476,37 +90903,9 @@
      "contradicts": []
     },
     {
-     "id": "UBD9",
-     "kind": "D",
-     "line": 26,
-     "text": "The Galaxy S25 of Banana Native issue #338 (Android 17) later ran 0.3.26 with Qualcomm build 891.14 loaded as a custom driver (15–16 Nov 2026): the log digest gives about 30, 22 and 36 fps before each log was cut short; all seven of its logs end cut short or crashed.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-memory-stability.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes, or correcting them)",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-     "belongs_to": "link 3; adds to D18.17 (891.14 not shown faster)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D18.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UBD10",
      "kind": "D",
-     "line": 27,
+     "line": 22,
      "text": "Two Banana Native items read by title only (bodies unread, need opening): issue #627, Prepare (`:pack`) died 9 times in 32 minutes during gameplay on a 16 GB AYN Thor (23 Nov 2026); PR #777 (opened 1 Dec 2026), a foreground service so that a suspended game is not the first one the low-memory killer ends.",
      "label": "[lead]",
      "labels": [
@@ -91532,7 +90931,7 @@
     {
      "id": "UBD11",
      "kind": "D",
-     "line": 28,
+     "line": 23,
      "text": "— No Fold 7 issue was found in Banana Native's tracker (search \"Fold\", 2 Dec 2026), and GameNative's tracker had no issue on Android 17's memory limiter (two unrelated pull requests).",
      "label": "[report]",
      "labels": [
@@ -91560,7 +90959,7 @@
     {
      "id": "UBD12",
      "kind": "D",
-     "line": 29,
+     "line": 24,
      "text": "Banana Native's development branch was 696 commits ahead of v0.3.54 on 2 Dec 2026; its merges of 30 Nov–1 Dec include #700 (texture-cache give-back), #576 (prewarm before play behind a compiling-shaders screen), #655 (pause Prepare while a game runs) and #602; no release holds them.",
      "label": "[doc]",
      "labels": [
@@ -91589,7 +90988,7 @@
     {
      "id": "UBL1",
      "kind": "L",
-     "line": 35,
+     "line": 30,
      "text": "A Turnip A/B for Ocarina in Banana Native risks the compile-storm stutter and map crash in its first minutes, which the owner's system-driver runs do not meet; such an arm's first session is a warm-up, not a test, as for a new cache.",
      "from_chain": [
       "C18.3",
@@ -93235,37 +92634,9 @@
      "contradicts": []
     },
     {
-     "id": "TPD3",
-     "kind": "D",
-     "line": 33,
-     "text": "Castle Town market on an AYN Odin 3 (23 Nov 2026): a Turnip build (Banners AIO, Mesa `dd7dc906`) ran 8.4 fps with 117 ms of GPU a frame against 18.8 fps on Qualcomm's driver. The 18.8 had Keep cave walls on at every 4th report; with it off the spot ran 22 fps (the banana-state verification note, row 33, reading PR #629)",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Levers\"",
-     "belongs_to": "link 3; adds to L3.15 (a second, larger Turnip gap than Kokiri's 20 %, at a heavier spot)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "L3.15"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TPD4",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Banana Native's wiki (Settings: Performance and Getting Higher FPS, 16–21 Nov 2026): on Qualcomm's driver in Kokiri Forest, Classic render passes, Instanced draws and Background pipelines each made \"no change\"; the \"no change\" rests on the maintainers' Adreno 840 phone",
      "label": "[other]",
      "labels": [
@@ -93294,7 +92665,7 @@
     {
      "id": "TPD5",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Android's low-memory killer (lmkd, AOSP's README as report 07 cites it): the app in front has score 0 and background processes go first; the killer acts on memory-pressure stalls, with a default complete-stall threshold `ro.lmk.psi_complete_stall_ms` of 700 ms. The AOSP page could not be opened from here (the GitHub mirror holds no copy)",
      "label": "[doc]",
      "labels": [
@@ -93322,7 +92693,7 @@
     {
      "id": "TPD6",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "The kit's `f7 bench` reads the game layer's present times with `dumpsys SurfaceFlinger --latency` once a second (`poll_s` 1.0), counts an \"overrun\" when the layer's 128-frame history has moved past the last poll, and samples temperatures, clocks, GPU busy and battery power every 5 s (`sample_s` 5.0), where reports 03, 06 and 08 asked for once a second (`kit/f7kit/bench.py`, read 4 Dec 2026)",
      "label": "[doc]",
      "labels": [
@@ -93351,7 +92722,7 @@
     {
      "id": "TPD7",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "The kit's frame statistics: median fps is 1000 / the median interval; its \"1% low\" is 1000 / the 99th-percentile interval and \"0.1% low\" 1000 / the 99.9th, not the mean of the slowest frames; intervals over 1 s are counted as gaps and left out of these figures (`kit/f7kit/stats.py`, `frame_stats`, `GAP_MS` 1000, read 4 Dec 2026). GameNative's HUD or GTA V's benchmark may define a 1% low otherwise",
      "label": "[doc]",
      "labels": [
@@ -93380,7 +92751,7 @@
     {
      "id": "TPD8",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "The kit's thermal fail: `bench.py` sets `gpu_fail` when the mean GPU clock over minutes 19–21 is under half the mean of the first 60 s, and `stats.verdict()` only adds the sentence \"thermal fail: GPU clock at minute 20 under half of minute 1\"; it never turns a pass into a fail, needs a run of 19 minutes or more and a readable GPU clock, and has no CPU or skin counterpart (read 4 Dec 2026)",
      "label": "[doc]",
      "labels": [
@@ -93409,7 +92780,7 @@
     {
      "id": "TPD9",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy) the Social Club overlay's web renderer alone took 59 % of a fast core during a benchmark; the project's launcher therefore parks the Rockstar launcher and the Social Club helpers on the slow cores at low priority while the game runs (`GTA_SC_MASK`, default `07`). Read in tarikbc/gtav-android, `README.md` on `main`, opened 4 Dec 2026",
      "label": "[other]",
      "labels": [
@@ -93439,7 +92810,7 @@
     {
      "id": "TPL1",
      "kind": "L",
-     "line": 45,
+     "line": 44,
      "text": "On this phone the kit's thermal fail can never fire: adb is refused the GPU clock (C11.5), so `gpu_fail` stays empty, and even with a clock it would only add a sentence. A heat rule for a GameNative run has to come from the CPU caps, the skin reading or the app's own log, as FPS 07's gap 3 proposes",
      "from_chain": [
       "C11.5",
@@ -93456,7 +92827,7 @@
     {
      "id": "TPL2",
      "kind": "L",
-     "line": 46,
+     "line": 45,
      "text": "Notebookcheck's three Wild Life figures (best 129.7, mean 77.4, lowest 66.8 fps) bound the Fold 7's fall without a model, if the run falls steadily from a best first loop: at most 96.6 fps by loop 6, 83.4 by loop 10 (within a quarter of the floor) and 77.5 by loop 15. They do not show the curve's shape: a sharp drop after loop 1 and a straight taper fit the same numbers, and the fitted time constant is no property of a phone (the same fit gives a Magic7 Pro 7.9 loops in Wild Life and 3.6 in Steel Nomad Light). So \"most of the drop comes in the first minutes\" is a bound, not a measured timeline",
      "from_chain": [
       "D11.40"
@@ -93472,7 +92843,7 @@
     {
      "id": "TPO1",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
      "how": "Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it",
      "needs": "the video, or the phone and the owner's charger",
@@ -95518,65 +94889,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD17",
-     "kind": "D",
-     "line": 47,
-     "text": "Swap2-Native 0.2.0-beta's notes: \"Without the grass and the fog, Hyrule Field goes from about 22 to 28 fps on a POCO F7 Ultra\" (Grass and plants none, Fog off; no method, run length or temperature given). Quoted in the verification of the note (banana-state-44).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "Short verbatim quotes",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Short verbatim quotes\"",
-     "belongs_to": "link 3; adds to D3.20 (the grass's cost outdoors)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.20"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD18",
-     "kind": "D",
-     "line": 48,
-     "text": "The nx2android fork with Switch 2 support (\"Switch 2 v1.0\", 10 Nov 2026) on an AYN Odin 3: Kokiri Forest a locked 30 fps over a 280 s walk (frame p50 33.3, p95 33.65, max 34.5 ms; GPU 20-20.6 ms); heavy views of 1,100-2,050 draws took 25-34 ms of GPU plus about 23 ms of replay CPU: \"Those stretches fall to 20 fps\"; about 8.1 GB PSS, no session longer than about 5 minutes (droidplay-core issue #195).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "Short verbatim quotes",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Short verbatim quotes\"",
-     "belongs_to": "link 3; adds to D7.2 (same chip, another runner)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D7.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD20",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
      "label": "[doc]",
      "labels": [
@@ -95604,7 +94919,7 @@
     {
      "id": "TRD21",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
      "label": "[8E]",
      "labels": [
@@ -95630,38 +94945,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD22",
-     "kind": "D",
-     "line": 51,
-     "text": "Swap2-Native's README (main, read 4 Dec 2026), its frame-rate table \"on the POCO F7 Ultra\" (Snapdragon 8 Elite, Adreno 830): Ocarina \"about 30 fps in Kokiri Forest (the 30 fps cap); 17-18 fps in its heaviest views (Qualcomm 891.14)\", status \"In bring-up, gets into gameplay\". The earlier ledger listed this as unsourced (cited only as finding E8).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "",
-       "heading": "Claims never sourced",
-       "found_at_line": 295
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), \"Claims never sourced\"",
-     "belongs_to": "link 3; adds to D3.20 and D18.13",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D18.13",
-      "D3.20"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD23",
      "kind": "D",
-     "line": 52,
+     "line": 49,
      "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
      "label": "[8E]",
      "labels": [
@@ -95690,7 +94976,7 @@
     {
      "id": "TRD24",
      "kind": "D",
-     "line": 53,
+     "line": 50,
      "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
      "label": "[doc]",
      "labels": [
@@ -95718,7 +95004,7 @@
     {
      "id": "TRL1",
      "kind": "L",
-     "line": 59,
+     "line": 56,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -95736,7 +95022,7 @@
     {
      "id": "TRL2",
      "kind": "L",
-     "line": 60,
+     "line": 57,
      "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
      "from_chain": [
       "D5.9"
@@ -95755,7 +95041,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 66,
+     "line": 63,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -95764,7 +95050,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 67,
+     "line": 64,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -95773,7 +95059,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 68,
+     "line": 65,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -101941,7 +101227,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 603
+       "found_at_line": 604
       }
      ],
      "staged_as": [],
@@ -102715,7 +102001,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 649
+       "found_at_line": 650
       }
      ],
      "staged_as": [],
@@ -105005,37 +104291,9 @@
      "contradicts": []
     },
     {
-     "id": "KRD4",
-     "kind": "D",
-     "line": 30,
-     "text": "PR #660 (merged 30 Nov 2026), AYN Odin 3, System driver: on stock v0.3.51 a start with no pipeline cache ran 41.2–51.2 ms a frame (18.5–23.0 fps) after its compile burst against 37.7–38.0 warm, with 6,109–22,634 draws skipped waiting; with the 200 ms waits 38.4–40.0 ms and 1,655–3,531 skipped. On v0.3.50 the same start showed a white veil over the whole scene for 20–30 s, which v0.3.51's kept-texture rule (`b6f635de`) removed",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.2",
-     "belongs_to": "link 3; adds to D6.22",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D6.22"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KRD5",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Banana's background compiles run one at a time on Turnip and with RAM saver Strong, against up to four on Qualcomm's driver",
      "label": "[doc]",
      "labels": [
@@ -105061,7 +104319,7 @@
     {
      "id": "KRD6",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Banana's Vulkan replay (v0.3.54; on `android` since 4 Dec only with `DM_VK_CS_ASYNC=1`) makes a compute pipeline it lacks in the background and the dispatch waits up to 150 ms for it (`DM_VK_CS_WAIT_MS`, live; one such wait at a time), then is skipped until it is made; Ocarina's library holds 3,587 effect compute programs (`cs_effect.bin`), too many to make ahead, so an effect seen for the first time compiles when it appears (`rendering.md`, compute pipeline entries)",
      "label": "[doc]",
      "labels": [
@@ -105087,7 +104345,7 @@
     {
      "id": "KRD7",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "On an Adreno 840 phone with Qualcomm 891.14 (15 Nov 2026), the Deku Seed shot's effect compute shader compiled for 3.5–4.4 s on the replay thread, three more of 3.5–4.4 s came at about frame 6,000; the picture and input stopped for that time (`rendering.md`, \"A new compute pipeline stopped the frame for seconds\")",
      "label": "[other]",
      "labels": [
@@ -105111,37 +104369,9 @@
      "contradicts": []
     },
     {
-     "id": "KRD8",
-     "kind": "D",
-     "line": 34,
-     "text": "PR #697 (merged 30 Nov 2026), AYN Odin 3, System driver: the prewarm list holds many compute keys whose compiles take 1–4.5 s each on Qualcomm's driver; building graphics pipelines first cut the worst frame after the scene opens from 21.7 s to 4.5 s (median of 4 fresh starts each)",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.3",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.3",
-     "belongs_to": "link 3; adds to D6.22",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D6.22"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KRD9",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "Issue #267's state on 2 Dec 2026: two legal fixes written up (a 3D sampler added by the translator, or copying the slices into a real 2D array), waiting for a save that reproduces it; the maintainers' Kokiri save never triggers it (0 of 762 runs); the reporter's patch only silenced the log line",
      "label": "[doc]",
      "labels": [
@@ -105169,7 +104399,7 @@
     {
      "id": "KRD10",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "In the PC recompiles Hookshot and HeyListen, a texture filled after the submit that samples it gave roofs, banners or ground another material's colours, or magenta or white lightmaps, for one frame, 8–35 s after arriving in an area; Banana's documented gate limit leaves the same one-frame window",
      "label": "[other]",
      "labels": [
@@ -105197,7 +104427,7 @@
     {
      "id": "KRD11",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "HeyListen, a PC recompile of the same game, carries two guards Banana lacks: `EDEN_NX2_LOCAL_ZERO` (developer; from NX2navi `ee6fbaf`) zeroes shader local memory the game's clustered-light loop reads before writing, and `RX_VK_METER_HOLD` (player; from Hookshot `53eb0441`) handles an exposure-meter read that comes before the frame's sums land (`docs/SWITCHES.md`, raw file, `main`)",
      "label": "[doc]",
      "labels": [
@@ -105225,7 +104455,7 @@
     {
      "id": "KRD12",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "The game sets the sun's visibility from occlusion counts; in another runner sunlight left the ground and the haze brightened for one frame in about 70; Qualcomm's zero counts may do the same in Banana, not measured",
      "label": "[other]",
      "labels": [
@@ -105253,7 +104483,7 @@
     {
      "id": "KRD13",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "Banana v0.3.26 (15 Nov 2026): the texture cache's reserve follows the measured memory pressure (PR #326), and evictions can run on a per-frame budget (`DM_VK_PRUNE_MS`, PR #330) (release notes)",
      "label": "[doc]",
      "labels": [
@@ -105279,7 +104509,7 @@
     {
      "id": "KRD14",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "PR #524 (open on 4 Dec 2026) adds `low_ram_img_cache_max_mb 1280` and `low_ram_place_part_mb 64` to Ocarina's `game.tsv`: a 1,280 MiB texture-cache ceiling and smaller pool parts on phones with 12 GB or less; Preview builds carry it, this phone's 16 GB is outside it",
      "label": "[doc]",
      "labels": [
@@ -105305,7 +104535,7 @@
     {
      "id": "KRD15",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "An old fixed 512 MiB texture-cache limit made Ocarina evict about 250 MiB of textures in use every frame, 1.0–1.5 fps in Kokiri Forest on an Adreno 840 phone; with the memory pressure guard off, a permanent reserve dropped a Galaxy S24+ (Exynos 2400, RADV) to 0.8 fps (`memory.md`, per the folder; the figures not found there by search)",
      "label": "[other]",
      "labels": [
@@ -105331,7 +104561,7 @@
     {
      "id": "KRD16",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "A Galaxy S25 log on v0.3.20 used 58,437 of 65,530 memory maps 32 s into Ocarina. Not found in #248 (no log) or #338 (54,322–57,807 at its counts); needs the issue that holds it",
      "label": "[lead]",
      "labels": [
@@ -105359,7 +104589,7 @@
     {
      "id": "KRD17",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Saria's farewell adds a 650–770 MB burst of memory; a 12 GB AYN Odin 2 (Adreno 740, Turnip, RAM saver on) was killed at 852 and 919 s; images the GPU drew stay resident (0.7–1.2 GB) and Android killed the game at 12–20 % pressure, before Banana's heavy-pressure mark (#438, PR #700)",
      "label": "[other]",
      "labels": [
@@ -105385,37 +104615,9 @@
      "contradicts": []
     },
     {
-     "id": "KRD18",
-     "kind": "D",
-     "line": 44,
-     "text": "Banana v0.3.13 (12 Nov 2026) fixed see-through scenery and black lines flickering on drivers without mesh shading (Adreno 830 on Qualcomm's driver, and Turnip, #180), brought back Ocarina's full foliage on Qualcomm's own driver, and claimed Kokiri Forest at about 26–30 fps on Qualcomm's own driver (release notes; device not named)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 356
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 6",
-     "belongs_to": "link 3; adds to D6.2",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D6.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KRD19",
      "kind": "D",
-     "line": 45,
+     "line": 42,
      "text": "Banana issue #563 (22 Nov 2026, open, no comments): on an AYN Odin 2 Max (Snapdragon 8 Gen 2, 16 GB, Android 13) with a custom driver on v0.3.50, Ocarina's grass texture turns brown after a few minutes of play",
      "label": "[other]",
      "labels": [
@@ -105441,7 +104643,7 @@
     {
      "id": "KRD20",
      "kind": "D",
-     "line": 46,
+     "line": 43,
      "text": "Banana's terrain write-back switch `DM_VK_TILED_WB` (live, default 0) writes rendered mips of block-linear textures back to their pool storage, for games that move such textures with the CPU (`docs/env_switches.tsv` at `f885e9e7`); the folder says it has never been run on Ocarina",
      "label": "[doc]",
      "labels": [
@@ -105467,7 +104669,7 @@
     {
      "id": "KRL1",
      "kind": "L",
-     "line": 52,
+     "line": 49,
      "text": "A cold cache costs this game more than pop-in: on an Odin 3 stock v0.3.51 ran 3.2–13.5 ms a frame slower than warm for the rest of the run (41.2–51.2 against 37.7–38.0 ms), and still 0.4–2.3 ms slower with the 200 ms waits (38.4–40.0 ms). A test run on a cache that is not warm measures the warm-up, as C18.3 says, and its frame times run slower too",
      "from_chain": [
       "C18.3"
@@ -105484,7 +104686,7 @@
     {
      "id": "KRO1",
      "kind": "O",
-     "line": 58,
+     "line": 55,
      "text": "How long this phone's Qualcomm driver takes for Ocarina's first effect compute compiles, and whether an effect stays missing after the 150 ms wait; expected 1–4.5 s each, as on the Odin 3 and the Adreno 840 phone",
      "how": "In a warm-cache session, fire a Deku Seed shot once and read the log's `compute pipeline … not made in 150 ms` and `long compile` lines",
      "needs": "The phone",
@@ -107828,7 +107030,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 395
+       "found_at_line": 396
       }
      ],
      "staged_as": [
@@ -107936,7 +107138,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 474
+       "found_at_line": 475
       }
      ],
      "staged_as": [],
@@ -107950,7 +107152,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 1093
+       "found_at_line": 1094
       }
      ],
      "staged_as": [
@@ -108010,7 +107212,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 395
+       "found_at_line": 396
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -108036,7 +107238,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 395
+       "found_at_line": 396
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -108062,7 +107264,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 395
+       "found_at_line": 396
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -108088,7 +107290,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 395
+       "found_at_line": 396
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -108114,7 +107316,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 395
+       "found_at_line": 396
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",

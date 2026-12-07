@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 43; not cited: 3.
-- Sections: 494; in the chain: 308; not cited yet: 186.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 171 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 314; not cited yet: 180.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 165 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -596,13 +596,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | **not cited yet**; staged as TRD17, TYD4 |
 | Claims | D4.31 |
-| Short verbatim quotes | **not cited yet**; staged as TRD17, TRD18 |
-| Measurement tables | **not cited yet**; staged as TMD4, TRD17, TWD5, TYD5 … |
+| Short verbatim quotes | D3.70, D3.71 |
+| Measurement tables | (inside it) |
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet**; staged as TWD5 |
 | · B. Lever effects | **not cited yet**; staged as TMD4, TYD5 |
-| · C. Sibling runners on Adreno 830 | **not cited yet**; staged as TRD17, UBD1, UBD2, UBD3 … |
-| Every frame-rate or pacing setting (exact names) | D3.62 |
-| Levers | **not cited yet**; staged as TPD1, TPD2, TPD3, TPD4 |
+| · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
+| Every frame-rate or pacing setting (exact names) | D3.62, D3.63 |
+| Levers | D3.69 |
 | Contradictions with the earlier reports | **not cited yet**; staged as XSD1 |
 | Dead ends | **not cited yet**; staged as TWD6, TWD7 |
 | Open questions | D18.130 |
@@ -699,21 +699,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as XXL4 |
 | Ledger | (inside it) |
-| · 1. Position and targets | D2.76 |
-| · 2. Bottleneck analysis | **not cited yet**; staged as TWD10, TWD11, TWD12, TWD13 … |
+| · 1. Position and targets | D2.76, D3.73 |
+| · 2. Bottleneck analysis | D3.74, D3.75, D3.76 |
 | · 3. Measurements | D2.77 |
 | · 4. Settings and their effect | **not cited yet**; staged as TWD19 |
 | · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
 | · 6. Thermal behaviour | **not cited yet**; staged as RD18 |
-| · 7. Memory limits that end sessions | D7.150, D7.151, D7.152 |
-| · 8. Frame generation and upscaling | **not cited yet**; staged as TXD10, TXD6, TXD7, TXD8 … |
+| · 7. Memory limits that end sessions | D3.77, D7.150, D7.151, D7.152 |
+| · 8. Frame generation and upscaling | **not cited yet**; staged as TXD6, TXD7, TXD8, TXD9 |
 | · 9. Drivers and mesh shaders | D11.96, D12.346, D18.131 |
 | · 10. Shader compilation and first start | **not cited yet**; staged as TXD11, TXD12, TXD13 |
 | · 11. What the kit holds and plans to measure | **not cited yet**; staged as research-fps-link18-02 |
 | · 12. Measurement plans and experiment designs in the reports | **not cited yet**; staged as research-fps-link18-02 |
 | · 13. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet**; staged as HD34, TXD14, TXD15, TXD16 … |
 | Inconsistencies between reports | **not cited yet**; staged as research-fps-link7-02 |
-| Claims never sourced | **not cited yet**; staged as TRD22, TRD23 |
+| Claims never sourced | D3.72 |
 | Open questions and planned experiments | **not cited yet**; staged as research-fps-link7-04 |
 | What a new study should check first | **not cited yet**; staged as research-fps-link18-02 |
 
@@ -756,7 +756,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdict table | D7.158 |
-| New findings (not in the researcher's notes, or correcting them) | D7.159 |
+| New findings (not in the researcher's notes, or correcting them) | D3.68, D7.159 |
 | Could not be opened | (the file as a whole) |
 
 ### notes/verification/cross-pacing-measurement.verify.md
@@ -916,6 +916,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D5.420, D7.154, D7.155 |
+| Verdicts | D3.78, D3.79, D5.420, D7.154, D7.155 |
 | New findings the researcher missed | D5.421, D7.156, D7.157 |
 | Not done | **not cited yet**; staged as research-fps-link18-02 |
