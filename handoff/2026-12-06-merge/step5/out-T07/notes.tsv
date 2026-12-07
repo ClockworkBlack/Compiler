@@ -33,3 +33,5 @@ TDL4	hold		D5.194, D5.258, D5.30, D7.35, TDD11	the kit's split moved from 1,000 
 TEL1	fold	5	L5.18, D5.31, D5.53, D5.246	none	yes
 TEL3	fold	5	S5.1, D5.87	none	yes
 TEL4	hold		L18.7, L18.23, D5.216, D5.81, D18.88, D18.90	the staged 'build 4's floor already drops to 0' in light scenes conflicts with D5.216; 'the floor made no difference' misreads issue 683	yes
+TGL1	fold	5	L5.73, L5.36, D5.224, D5.10, D5.228	none	yes
+TGL2	fold	18	B18.7, O9.5, O9.16, D18.46, L18.23	none	yes
