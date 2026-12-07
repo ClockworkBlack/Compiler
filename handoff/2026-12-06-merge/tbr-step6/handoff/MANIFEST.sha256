@@ -1,5 +1,5 @@
 420889a4ab4a82721f58fae99802cd592d40124810eb05c654f707a7a8b905b1  handoff/ARTIFACTS.txt
-18a0a2ab38de92b0bfd9e784181bad1a89b4fc1e4665ce819433c1dc41b9a2a8  handoff/BUDGET.json
+969aa0cc85e16e65d3ee4922bdb5379773469cac4d182171ebeae6c8caa1efdb  handoff/BUDGET.json
 4a1089d90f3157ef013dc213fcd2976548f55a49fb87dd9758278adab74d600a  handoff/HANDOFF.md
 34ec432f1d2480cc0bcc521141fcffbe030085584302275b3f2ddd8fb82976a3  handoff/LEDGER.md
 c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
@@ -7,10 +7,11 @@ db3d798e98f77c26e49a3c72a2da55a68af109316f2bf7ccfcda3706a865e0dd  handoff/PLAN.m
 660855e325df5a3ec0229b4935d1c3b839a15ab398f7d9639ca381064c478757  handoff/ROOT
 a8daa135956d958acd5d087bc6d75cb5685929047c9a3db7470341e4940a66a7  handoff/SEALED
 13127de3ca097d83619b33efd6d36749fef7123a8a773a78c06d5ee1a7e69e48  handoff/checks/step-1.txt
-8f87ff87b8f18dd942cb15af5c7863f6264c0fb76c25e8a762899d63ad95b4d2  handoff/context/decisions.md
+fb2bae46505c8ca133e5084a0b31fd3212f494df7566734e0d50b5ccc964d28a  handoff/context/decisions.md
 0896db6cb7787410f2880387c36484890d721f8961360d9cd09380c624221baa  handoff/context/request.md
-47213a8f446ca93946c7a83c4ab8c959a4af605a8656fb685ae726b86e977939  handoff/handovers.json
+0f9bc32d36475a9b5108f47b7da95ecab9cfa52a9303a02bdd163e5c22d6df49  handoff/handovers.json
 274ab6b955c0d5eb33181e93e0dfe9b5d956ebda722ec6cbaf6366c816fa2843  handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-6.md
+e026d93370ab42bc731bfd89bf9e6e585cf33a8be21be5a45ab3a0cb4e60a39f  handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-7.md
 ffba967e398b9edf48e0244b52e1a5cc90c20e05ee19895187f2cdcc2c1e1a50  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-1.md
 17c21045e5d7a7a2dca8620bdef710ae504b931db62ac2747ba18ce48f1292d9  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-2.md
 4533513e4b14bd8d55bd86ec3c2c57a43da2cf8f5cbf3d5eaa0b5b1c370f8c29  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-3.md
