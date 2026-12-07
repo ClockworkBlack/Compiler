@@ -1,6 +1,6 @@
 # expert/dxvk, link 14: DXVK's testing gaps, and its releases from 2.5 to the pin, read against the phone
 
-> **Slice:** `expert-dxvk-link14-11` · **Prefix:** `VO` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 19 data lines (as staged: 11 of 20)
+> **Slice:** `expert-dxvk-link14-11` · **Prefix:** `VO` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 18 data lines (as staged: 11 of 20)
 
 These sections add the release-by-release history behind C14.4's arms (what each of 2.5, 2.6, 2.7, 3.0, 3.1 and 3.2 changed for a tiler and for Qualcomm's driver), the 16 commits after 3.2, and upstream's open issues on the phone's path. The most important finding is DXVK issue #5899: on an Adreno 840 with Qualcomm's 842.xx driver, tiler mode (DXVK 2.6 and later) froze GTA V and The Witcher 3, and turning tiler mode off avoided it; on Qualcomm's driver, the chain's Direct3D 11 fallback (C14.3), a 2.6+ arm may need `dxvk.tilerMode=False`. Second: DXVK 2.7 removed the state cache on the ground that only "unsupported Android drivers" lack pipeline libraries, which is the phone's own driver (D14.8).
 
@@ -51,7 +51,6 @@ These sections add the release-by-release history behind C14.4's arms (what each
 | VOD16 | Open DXVK PR #5929, "Nuke descriptor buffer path", a draft by the maintainer (25 Sep 2026), would remove the descriptor-buffer binding model, which 3.0's notes called deprecated. | [doc] | report | [expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 6 | link 14; no effect on the phone: neither Adreno driver gets descriptor buffers (D14.7); strengthens B14.9's rejection |
 | VOD18 | DXVK issues on Turnip and Adreno, read 3 Dec 2026: #6022 (Hedgehog Engine 2 games on Turnip, UNORM8 halfway rounding; closed 3 Nov 2026, the reporter's workaround subtracts 1/127500), #6077 (AC Syndicate missing terrain, Adreno 7xx through Winlator; closed 27 Nov 2026); a search for "turnip" gave 44 issues. Android reports are accepted and sometimes fixed, while 2.6's notes say Android is not officially supported. | [other] (Adreno 7xx and Turnip user reports) | report | [expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 6 | link 14; refines D14.34 |
 | VOD19 | Of DXVK's 901 commits in 2026 (to the pin), Philip Rebohle wrote 688, Robin Kertels 82 and WinterSnowfall 40; ARM64X is Arkadiusz Hiler's, the ARM64EC hot-patch attribute Jacek Caban's. | [doc] | report | [expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 7 | link 14; whose commits to read for an ARM64EC or ARM64X arm (B14.5) |
-| VOD20 | Danylo Piliaiev's 2026 DXVK commits are fixes in pipeline-state comparison and queue lookup (`0cfe0898`, `2097f566`, `c42bd323`); that the author works on Turnip is not stated in the commits. | [lead] | report | [expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 7 | link 14 and link 12; a possible Turnip-side contact, unverified |
 
 ## Logic
 

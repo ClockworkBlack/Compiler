@@ -13785,39 +13785,10 @@
    "from": ""
   },
   {
-   "id": "VND7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.3, D8.27, L14.18: compare before folding in"
-   ],
-   "text": "Upstream Turnip at the Mesa pin (d6cc2dc), not the phone's V30 fork: `maxPushConstantsSize` 256 (`MAX_PUSH_CONSTANTS_SIZE`, `src/freedreno/vulkan/tu_common.h`), exactly DXVK's minimum; `shaderFloat64` false (no Direct3D 11 doubles); no VK_EXT_fragment_shader_interlock (so no ROVs, 12_0 at most); no maintenance10 or 11; VK_EXT_present_timing only when the chip has calibrated timestamps; `maxMultiDrawCount` 2048. (Labels: [doc] (upstream Mesa source; V30 unread [lead]).)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 10",
-   "belongs_to": "link 14 and link 12; refines D14.3 and L14.18 for Turnip; matches the probe's 12_0 without ROVs (D8.27)",
-   "links": [
-    8,
-    12,
-    14
-   ],
-   "touches": [
-    "D14.3",
-    "D8.27",
-    "L14.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "VND9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13842,7 +13813,7 @@
    "id": "VND10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13867,7 +13838,7 @@
    "id": "VND11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13893,7 +13864,7 @@
    "id": "VND12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13918,7 +13889,7 @@
    "id": "VND13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13946,7 +13917,7 @@
    "id": "VND14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13967,7 +13938,7 @@
    "id": "VND15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13994,7 +13965,7 @@
    "id": "VND16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14019,7 +13990,7 @@
    "id": "VND17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14044,7 +14015,7 @@
    "id": "VND18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14069,7 +14040,7 @@
    "id": "VND19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14096,7 +14067,7 @@
    "id": "VND20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14122,7 +14093,7 @@
    "id": "VND21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14147,7 +14118,7 @@
    "id": "VND22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14173,7 +14144,7 @@
    "id": "VND23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14198,7 +14169,7 @@
    "id": "VND24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14225,7 +14196,7 @@
    "id": "VND25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14252,7 +14223,7 @@
    "id": "VND26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14277,7 +14248,7 @@
    "id": "VND27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14303,7 +14274,7 @@
    "id": "VND28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14329,7 +14300,7 @@
    "id": "VND29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14350,7 +14321,7 @@
    "id": "VND30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14376,7 +14347,7 @@
    "id": "VNL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14401,7 +14372,7 @@
    "id": "VNL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14424,7 +14395,7 @@
    "id": "VNL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:72",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14446,7 +14417,7 @@
    "id": "VNL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:73",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:72",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14468,7 +14439,7 @@
    "id": "VNO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:79",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14490,7 +14461,7 @@
    "id": "VNO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:80",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14965,32 +14936,10 @@
    "from": ""
   },
   {
-   "id": "VOD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Danylo Piliaiev's 2026 DXVK commits are fixes in pipeline-state comparison and queue lookup (`0cfe0898`, `2097f566`, `c42bd323`); that the author works on Turnip is not stated in the commits.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 7",
-   "belongs_to": "link 14 and link 12; a possible Turnip-side contact, unverified",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15014,7 +14963,7 @@
    "id": "VOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15039,7 +14988,7 @@
    "id": "VOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15060,7 +15009,7 @@
    "id": "VOL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15083,7 +15032,7 @@
    "id": "VOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15104,7 +15053,7 @@
    "id": "VOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51998,7 +51947,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 224,
+   "staged": 222,
    "nothing to fold in": 0
   },
   "expert/fex": {

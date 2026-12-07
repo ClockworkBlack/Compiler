@@ -409,14 +409,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 29 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 28 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-11.md
 
 - **Title:** expert/dxvk, link 14: DXVK's testing gaps, and its releases from 2.5 to the pin, read against the phone
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 18 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-12.md
 

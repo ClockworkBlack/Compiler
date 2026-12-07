@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1364,
+  "data": 1362,
   "logic": 172,
   "open": 147,
-  "checked_src": 727,
+  "checked_src": 726,
   "checked_repo": 85,
   "contradictions": 5
  },
@@ -21063,40 +21063,9 @@
      "contradicts": []
     },
     {
-     "id": "VND7",
-     "kind": "D",
-     "line": 42,
-     "text": "Upstream Turnip at the Mesa pin (d6cc2dc), not the phone's V30 fork: `maxPushConstantsSize` 256 (`MAX_PUSH_CONSTANTS_SIZE`, `src/freedreno/vulkan/tu_common.h`), exactly DXVK's minimum; `shaderFloat64` false (no Direct3D 11 doubles); no VK_EXT_fragment_shader_interlock (so no ROVs, 12_0 at most); no maintenance10 or 11; VK_EXT_present_timing only when the chip has calibrated timestamps; `maxMultiDrawCount` 2048. (Labels: [doc] (upstream Mesa source; V30 unread [lead]).)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/09-vulkan-requirements-and-drivers.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 292
-      }
-     ],
-     "source_text": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 10",
-     "belongs_to": "link 14 and link 12; refines D14.3 and L14.18 for Turnip; matches the probe's 12_0 without ROVs (D8.27)",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [
-      "D14.3",
-      "D8.27",
-      "L14.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VND9",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "DXVK option-name slips: `dxvk.disableNvLowLatency2` worked from `c700d764` (2.6) until 2.7 stopped using it and was renamed `dxvk.enableNvLowLatency2` by `a7e278a6` (3 Nov 2026, v3.2); `dxvk.useRawSsbo` is read but does nothing since `fcc91dc8` (Sep 2025, v3.0, legacy compiler removed), while dxvk.conf still documents it. DXVK enables only one present-ID pair and prefers the old present_id/wait over id2/wait2 since `2e9ef72b` (v3.0), except for present timing.",
      "label": "[doc]",
      "labels": [
@@ -21124,7 +21093,7 @@
     {
      "id": "VND10",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "At DXVK's pin the descriptor-heap allow-list had been revised seven times in 2026; `654a2410` (Nvidia compute mip generation removed, 24 Nov 2026) is in v3.2; `94c9033e` (30 Nov) is after 3.2.",
      "label": "[doc]",
      "labels": [
@@ -21152,7 +21121,7 @@
     {
      "id": "VND11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "DXVK reads its configuration once, in the `DxvkInstance` constructor; DXGI and D3D9 keep one instance per DLL in a singleton, so changing dxvk.conf mid-game does nothing; nothing validates keys or values: an unknown, misspelt or ill-typed one is ignored without a message and the default applies, yet still listed under \"Effective configuration:\".",
      "label": "[doc]",
      "labels": [
@@ -21181,7 +21150,7 @@
     {
      "id": "VND12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "DXVK precedence: `DXVK_CONFIG` > the file (`DXVK_CONFIG_FILE`, else `dxvk.conf` relative to the working directory, not the executable's folder) > the built-in profile > the `getOption()` default. `Config::setOption()` uses `insert_or_assign` (env beats file per key) and `Config::merge()` uses `insert` (a profile only fills keys the user left unset; its other keys stay). (Labels: [doc]; the working-directory reading [inferred].)",
      "label": "[doc]",
      "labels": [
@@ -21209,7 +21178,7 @@
     {
      "id": "VND13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "On Windows builds, which is what runs under Wine, DXVK's `env::getEnvVar()` reads into a `MAX_PATH` buffer and returns an empty string when the value is 260 characters or longer (`len >= MAX_PATH`, `src/util/util_env.cpp`), in v2.4.1 as at the pin: a long `DXVK_CONFIG` is dropped whole, without a message.",
      "label": "[doc]",
      "labels": [
@@ -21240,7 +21209,7 @@
     {
      "id": "VND14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "DXVK's `[name]` sections in a config apply only when `name` equals the executable's file name with extension, case-sensitive, no wildcard; built-in profiles match the full Windows path with a case-insensitive extended regex and the first matching entry wins whole (two never combine). `dxvk.maxFrameRate` beats `dxgi.maxFrameRate` and `d3d9.maxFrameRate`, also a profile's (`3db36db2`).",
      "label": "[doc]",
      "labels": [
@@ -21266,7 +21235,7 @@
     {
      "id": "VND15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "DXVK config syntax (`parseUserConfigLine()`): keys are `0-9 A-Z a-z . _`, case-sensitive; a value ends at the first blank outside double quotes, so `dxvk.hud = fps, memory` sets `fps,`; a `bool` takes only `true`/`false` in any case (not `1`, `0`, `yes`), a `Tristate` `true`/`false`/`auto`; an `int32_t` takes an optional `-` and digits (no `+`, no hex); a `float` needs digits on both sides of a point (`.5`, `1e3` fail). A value that fails to parse leaves the default, silently.",
      "label": "[doc]",
      "labels": [
@@ -21295,7 +21264,7 @@
     {
      "id": "VND16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "DXVK's built-in profile table at the pin (`src/util/config/config.cpp`): 261 entries, 338 settings of 66 keys, in D3D12 (7), D3D11 (90), D3D9 (124) and D3D8 (39) blocks plus one Steam Deck entry; under Wine patterns match the Windows path (`\\\\…\\.exe$`). The commonest keys are frame-rate caps (`d3d9.maxFrameRate` 40 entries) and cached-memory settings (`d3d11.cachedDynamicResources` 23).",
      "label": "[doc]",
      "labels": [
@@ -21323,7 +21292,7 @@
     {
      "id": "VND17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "DXVK's GTA V entry `\\\\GTA5\\.exe$` → `d3d11.cachedDynamicResources = vi` was added by `977669c6` (25 Mar 2023, first in v2.2, \"Fixes #3311\") and is in v2.4.1 unchanged; it puts dynamic vertex and index buffers in host-cached memory. Upstream Turnip has a device-local, host-visible, coherent, cached memory type when the kernel offers cached coherent memory. Whether the gplasync fork changed the table is unread. (Labels: [doc]; the fork [lead].)",
      "label": "[doc]",
      "labels": [
@@ -21351,7 +21320,7 @@
     {
      "id": "VND18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "`DXVK_LOG_LEVEL` takes `trace`, `debug`, `info`, `warn`, `error` or `none`, lower case only; anything else gives `info` (`Logger::getMinLogLevel()`, `src/util/log/log.cpp`, at v2.4.1 and at the pin). `trace` lines are compiled in (`TRACE_ENABLED` in `log_debug.h`), though the README lists five levels.",
      "label": "[doc]",
      "labels": [
@@ -21379,7 +21348,7 @@
     {
      "id": "VND19",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "`DXVK_SHADER_DUMP_PATH` turns DXVK's shader cache off as well as dumping shaders (`src/dxvk/dxvk_device.cpp`: the cache needs `DXVK_SHADER_CACHE` other than 0 and an empty dump path); the cache folder falls back from `DXVK_SHADER_CACHE_PATH` to `LOCALAPPDATA` (Windows builds), `XDG_CACHE_HOME`, then `HOME/.cache`, each plus `dxvk`.",
      "label": "[doc]",
      "labels": [
@@ -21408,7 +21377,7 @@
     {
      "id": "VND20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "`ENABLE_GAMESCOPE_WSI=1` makes DXVK's presenter assume Gamescope's fence-signal bug (`m_hasGamescopeFenceSignalBug`); `DXVK_WSI_DRIVER` is required only for native builds (Win32 by default on Windows builds); `DXVK_FRAME_RATE` was removed in `dae35be7` (17 Nov 2025, v3.0) and `DXVK_STATE_CACHE` with the state cache in 2.7.",
      "label": "[doc]",
      "labels": [
@@ -21437,7 +21406,7 @@
     {
      "id": "VND21",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "DXVK at the pin reads 111 keys through `getOption()`, plus the HUD's `scale` and `opacity`; `dxvk.conf` documents 104. Seven keys are in the code but not in dxvk.conf, among them `d3d11.ignoreExplicitFlush` (`6fd968e9`: drops `Flush()` calls without an event) and `dxvk.zeroShaderScratchMemory`.",
      "label": "[doc]",
      "labels": [
@@ -21465,7 +21434,7 @@
     {
      "id": "VND22",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "dxvk.conf is wrong at DXVK's pin in four more places beyond D14.38: `maxFrameRate`'s \"-n\" text (the sign is ignored since 3.2); `dxvk.enableDebugUtils` \"enables user annotations\" (it sets only the capture flag; markers need `DXVK_DEBUG=markers`, `542e0d2a`, v2.6); `d3d11.maxFeatureLevel` \"Override\" (it can raise the level unchecked); `dxgi.enableHDR = True` (the default is `DXVK_HDR == \"1\"`).",
      "label": "[doc]",
      "labels": [
@@ -21493,7 +21462,7 @@
     {
      "id": "VND23",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "`dxvk.enableDescriptorUpdateTemplates` defaults to false (the constructor in `src/dxvk/dxvk_options.cpp` passes `false`; the header initialiser says `env::is32BitHostPlatform()`), since `c96835ba` (28 Jul 2026, v3.1, \"Apparently there's some environments where we can't use this feature\"). It applies to the legacy binding model, which both Adreno drivers use.",
      "label": "[doc]",
      "labels": [
@@ -21521,7 +21490,7 @@
     {
      "id": "VND24",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "`dxgi.maxDeviceMemory` and `dxgi.maxSharedMemory` (MiB) only lower `DedicatedVideoMemory` and `SharedSystemMemory` in DXVK's adapter description (`src/dxgi/dxgi_adapter.cpp`); `DxgiAdapter::QueryVideoMemoryInfo()` still returns the heaps' `memoryBudget` sum, unchanged. Same in v2.4.1. Removed options (`dxvk.enableStateCache`, `d3d11.floatControls`, `dxvk.latencySleep` and others) are ignored silently but still shown in \"Effective configuration:\".",
      "label": "[doc]",
      "labels": [
@@ -21551,7 +21520,7 @@
     {
      "id": "VND25",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "Each DXVK DLL has its own logger (`dxgi.log`, `d3d11.log`, `d3d9.log`, `d3d8.log`); the core is linked into each, so for a Direct3D 11 game the instance, configuration and adapter lines go to the DXGI log and the device and feature-level lines to the D3D11 log. Under Wine every line also goes to Wine's debug output in pieces of at most 1018 characters.",
      "label": "[doc]",
      "labels": [
@@ -21581,7 +21550,7 @@
     {
      "id": "VND26",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "DXVK prints heap and budget sizes of 1 GiB and more as `size / 100 \".\" size % 100` with no zero padding (`src/dxvk/dxvk_device_info.cpp`), so 1.05 GiB prints as \"1.5 GiB\"; sizes under 1 GiB print in MiB.",
      "label": "[doc]",
      "labels": [
@@ -21609,7 +21578,7 @@
     {
      "id": "VND27",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "DXVK failure lines worth searching in a phone log: \"Failed to create Vulkan device:\", \"Minimum required feature level … not supported\", \"DxvkSubmissionQueue: Command submission failed:\", \"DxvkSubmissionQueue: Timeout occured, GPU likely hung.\", \"DxvkMemoryAllocator: Memory allocation failed\", \"DxvkGraphicsPipeline: Failed to compile pipeline\".",
      "label": "[doc]",
      "labels": [
@@ -21638,7 +21607,7 @@
     {
      "id": "VND28",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "`DXVK_DEBUG` is decided by an `else if` chain in `DxvkInstance::initVulkanInstance()`: `validation`, then `markers` (capture and markers), then `capture` or `dxvk.enableDebugUtils` or an implied capture, then `hang` (capture and hang). So `DXVK_DEBUG=hang` with `dxvk.enableDebugUtils = True` gives capture only, without hang tracking; with no flag VK_EXT_debug_utils is not enabled at all.",
      "label": "[doc]",
      "labels": [
@@ -21667,7 +21636,7 @@
     {
      "id": "VND29",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "DXVK forces `d3d11.cachedDynamicResources` to all when apitrace's `dxgitrace.dll` is loaded (`IsAPITracingDXGI()`, `d3d11_options.cpp`); an apitrace capture of a commercial game is game material and never enters this repository.",
      "label": "[doc]",
      "labels": [
@@ -21693,7 +21662,7 @@
     {
      "id": "VND30",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "DXVK's debugging order (its AGENTS.md): reproducer first, bisect if a regression, then a report filed by a human through `.github/ISSUE_TEMPLATE/bug_report.yml`, whose required tick box says the description is not a pasted language-model answer; when bisecting builds, test with `DXVK_SHADER_CACHE=0`, as two dirty builds can share a version string.",
      "label": "[doc]",
      "labels": [
@@ -21722,7 +21691,7 @@
     {
      "id": "VNL1",
      "kind": "L",
-     "line": 70,
+     "line": 69,
      "text": "S14.4's memory caps change only the adapter description; a game that sizes its streaming from `QueryVideoMemoryInfo()` still sees the live budget on Turnip (4,805 MB in the probe) or the whole heap on Qualcomm's driver. S14.4 can help GTA V only if GTA V reads the description, which is unread (VNO1); L14.10's \"telling the game less\" is not guaranteed.",
      "from_chain": [
       "D14.13",
@@ -21742,7 +21711,7 @@
     {
      "id": "VNL2",
      "kind": "L",
-     "line": 71,
+     "line": 70,
      "text": "Any `DXVK_CONFIG` typed in GameNative must be under 260 characters, `;`-joined, with no blank inside a value and `True`/`False` for switches; a failure in any of these is silent, so every DXVK_CONFIG run must read \"Found config env:\" and \"Effective configuration:\" in the DXGI log.",
      "from_chain": [
       "D17.17",
@@ -21763,7 +21732,7 @@
     {
      "id": "VNL3",
      "kind": "L",
-     "line": 72,
+     "line": 71,
      "text": "The first info log from the phone must be read from both files (adapter and configuration in `<exe>_dxgi.log`, device and feature level in `<exe>_d3d11.log`), with memory sizes taken from the MiB or budget lines, and Qualcomm's driver version read as 0.800.39. B14.1's parser needs all three rules.",
      "from_chain": [
       "B14.1",
@@ -21782,7 +21751,7 @@
     {
      "id": "VNL4",
      "kind": "L",
-     "line": 73,
+     "line": 72,
      "text": "No DXVK workaround can target a fixed Qualcomm driver version as long as it is written in Qualcomm's numbering: multi-draw stays off for every Qualcomm build, the 512.800.39 on the phone included, whatever a newer driver fixes.",
      "from_chain": [
       "D14.4"
@@ -21798,7 +21767,7 @@
     {
      "id": "VNO1",
      "kind": "O",
-     "line": 79,
+     "line": 78,
      "text": "Whether GTA V Legacy sizes its texture streaming from DXGI's `DedicatedVideoMemory` (which `dxgi.maxDeviceMemory` lowers) or from `QueryVideoMemoryInfo()` (which it does not)",
      "how": "One run with S14.4 against one without, from cool starts, reading DXVK_HUD's memory item for the same route; or a source-level reading of what DXVK's DXGI is asked, with `DXVK_LOG_LEVEL=trace` if those calls trace",
      "needs": "phone, GTA V in gameplay",
@@ -21807,7 +21776,7 @@
     {
      "id": "VNO2",
      "kind": "O",
-     "line": 80,
+     "line": 79,
      "text": "Whether DXVK's first info log on the phone prints Qualcomm's driver as 0.800.39 (as computed) and whether the Turnip heap's GiB figure is mangled by the format",
      "how": "S14.1's run on each driver",
      "needs": "phone, a Direct3D 11 program on DXVK",
@@ -22684,36 +22653,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD20",
-     "kind": "D",
-     "line": 54,
-     "text": "Danylo Piliaiev's 2026 DXVK commits are fixes in pipeline-state comparison and queue lookup (`0cfe0898`, `2097f566`, `c42bd323`); that the author works on Turnip is not stated in the commits.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 237
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 7",
-     "belongs_to": "link 14 and link 12; a possible Turnip-side contact, unverified",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VOL1",
      "kind": "L",
-     "line": 60,
+     "line": 59,
      "text": "If a DXVK 2.6+ arm runs GTA V on Qualcomm's stock driver (C14.3's fallback) and freezes, the first single switch is `dxvk.tilerMode=False`, as on the Adreno 840 in #5899; on Turnip, tiler mode stays Auto (S14.5, L14.4). GameNative's 2.4.1-gplasync has no tiler mode, so the default arm cannot show this.",
      "from_chain": [
       "C14.3",
@@ -22733,7 +22675,7 @@
     {
      "id": "VOL2",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "On Qualcomm's stock driver, DXVK 2.7 and later have neither pipeline libraries (D14.8) nor DXVK's state cache (removed on the ground that only unsupported Android drivers lack GPL); only the driver's own pipeline cache and, from 3.0, DXVK's shader-code cache carry work between runs. 2.4.1-gplasync's state cache is the only DXVK-side pipeline cache that driver can use, a further reason C14.3 keeps Qualcomm's driver as a fallback.",
      "from_chain": [
       "C14.3",
@@ -22753,7 +22695,7 @@
     {
      "id": "VOL3",
      "kind": "L",
-     "line": 62,
+     "line": 61,
      "text": "C14.4's arm order already skips 2.5.x, which by 2.6's notes carried a UMA memory regression on Qualcomm's driver; any extra arm should likewise avoid 2.5.x on that driver.",
      "from_chain": [
       "C14.4"
@@ -22769,7 +22711,7 @@
     {
      "id": "VOL4",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "A 3.2 arm differs from 2.4.1-gplasync in what GTA V reads as non-local (shared) budget: the full device-local budget on 3.2 against 0 before. If GTA V sizes anything from that segment, memory behaviour can change between arms for this reason alone; read the HUD's memory item in both.",
      "from_chain": [
       "C14.4",
@@ -22787,7 +22729,7 @@
     {
      "id": "VOO1",
      "kind": "O",
-     "line": 69,
+     "line": 68,
      "text": "How DXVK issue #5899 was closed (a later Qualcomm driver, a DXVK change, or tiler mode off as the answer), and whether Qualcomm's 512.800.39 shows the freeze",
      "how": "Read github.com/doitsujin/dxvk/issues/5899 to its close; then, only if a 2.6+ arm on Qualcomm's driver is ever run, one run with tiler mode Auto",
      "needs": "a pc for the reading; the phone for the run",
@@ -22796,7 +22738,7 @@
     {
      "id": "VOO2",
      "kind": "O",
-     "line": 70,
+     "line": 69,
      "text": "What DXVK PR #4358 (\"performance on certain mobile GPUs\", v2.5) changed",
      "how": "Read the PR on github.com/doitsujin/dxvk",
      "needs": "a pc",
