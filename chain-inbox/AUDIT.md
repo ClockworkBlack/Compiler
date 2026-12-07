@@ -366,5 +366,6 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/2026-12-07-desk-answers | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-07-step6 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
 | all | 0 | 2 | 883 | 251 |

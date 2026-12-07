@@ -522,7 +522,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Set-up | (the file as a whole) |
-| Times (local) | (the file as a whole) |
+| Times (local) | D5.176 |
 | Read from the log | (the file as a whole) |
 | After | (the file as a whole) |
 | Also stored | (the file as a whole) |

@@ -4651,3 +4651,5 @@ UFO2	D11.276	2026-12-07	already in the chain: the lead: an open item answered at
 UGO2	D11.276	2026-12-07	already in the chain: the lead: an open item answered at its source; the answer is folded in the same run as MYD1 (chain-inbox/2026-12-07-desk-answers), as the V66 hold reason asked
 UGO5	D16.104	2026-12-07	already in the chain: the lead: an open item answered at its source; the answer is folded in the same run as MZD1 (chain-inbox/2026-12-07-desk-answers), as the V66 hold reason asked
 KCO1	D12.473	2026-12-07	already in the chain: the lead: an open item answered at its source; the answer is folded in the same run as MVD1 (chain-inbox/2026-12-07-desk-answers), as the V66 hold reason asked
+ZQD1	D14.445	2026-12-07	src: DXVK at v2.4.1, v2.7.1, v3.1.1, v3.2 and the pin, read by fix group G08 and again by verifier V11 (accepted), 7 Dec 2026; S14.3 and D14.26 name it in their own cells (link 14 page 1 has no room for marks)
+ZQD2	D14.446	2026-12-07	src: DXVK at v2.4.1, src/dxbc/dxbc_compiler.cpp, read by fix group G09 and again by verifier V8 (amended: register-indexed scratch only), 7 Dec 2026

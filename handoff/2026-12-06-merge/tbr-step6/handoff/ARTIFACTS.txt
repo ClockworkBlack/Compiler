@@ -4,3 +4,5 @@
 /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W1.json
 /home/user/Compiler/handoff/2026-12-06-merge/step6/score.py
 /home/user/Compiler/handoff/2026-12-06-merge/step6/W1-final-edits.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-2.md
+/home/user/Compiler/handoff/2026-12-06-merge/step6/W2-final-edits.jsonl

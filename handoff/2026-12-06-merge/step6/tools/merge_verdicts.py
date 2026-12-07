@@ -6,6 +6,7 @@ csv.field_size_limit(10**7)
 verd = {}
 for vf in glob.glob(vglob):
     for r in csv.DictReader(open(vf), delimiter='\t'):
+        if not r['file'].endswith('edits.jsonl'): continue   # rows for proposed new lines are read by the lead
         f = os.path.basename(os.path.dirname(r['file'])) if '/' in r['file'] else r['file']
         verd[(f, int(r['n']))] = r
 keep = drop = amend = 0; missing = []

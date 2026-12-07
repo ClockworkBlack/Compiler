@@ -6,3 +6,4 @@ step | status | spend | files | time
 2 | started | - | - | 2026-12-07T15:01:29+00:00
 3 | started | - | - | 2026-12-07T15:21:07+00:00
 2 | done | MEASURED weekly 70% to 73% with wave 2 (15:00-15:21 UTC) | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-1.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/W1-final-edits.jsonl | 2026-12-07T15:22:06+00:00
+3 | done | MEASURED weekly 73% to 75% (15:21-15:35 UTC) for wave 2's fixes and verifiers | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-2.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/W2-final-edits.jsonl | 2026-12-07T15:45:41+00:00

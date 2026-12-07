@@ -109,7 +109,7 @@ The Proton 11 branch of DXVK (chapter 16) has the 2.6–early-3.0 tiler work but
 | Way to set DXVK's limiter | Works with | Note |
 |---|---|---|
 | The container's DXVK frame-rate value | DXVK up to 2.x | GameNative passes it only as `DXVK_FRAME_RATE`, which DXVK 3.0 removed (FPS notes translation-stack-19) **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* it works with no DXVK version: GameNative removes `DXVK_FRAME_RATE` before launch, the container's own included. *Corrected 3 Dec 2026 (chain D17.8; GameNative's `GraphicsTab.kt` at v1.4.1, `14c5905`, and at `f674209`):* nor is there a container value to set: the container tabs have no DXVK frame-rate field. The only `framerate` is a key of the DX Wrapper config, which defaults to 0 and no screen sets (`DXVKHelper.java` lines 11 and 40–42; chain D17.42) |
-| Environment Variables: `DXVK_CONFIG=dxgi.maxFrameRate=30` | Every DXVK version | Logged as `Presenter: Enabling frame rate limiter (30.0 FPS)` **[doc]** |
+| Environment Variables: `DXVK_CONFIG=dxgi.maxFrameRate=30` | Every DXVK version | Logged as `Presenter: Enabling frame rate limiter (30.0 FPS)` only from DXVK 3.2, at `DXVK_LOG_LEVEL=info`; 3.1 and 3.1.1 warn `Built-in frame rate limiter enabled`; 2.4.1 logs nothing for a fixed cap (chain D14.445) **[doc]** |
 | `VKD3D_FRAME_RATE=30` | vkd3d-proton (Enhanced) | vkd3d-proton 3.0 dropped `DXVK_FRAME_RATE` and kept this one **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* not in GameNative: it removes `VKD3D_FRAME_RATE` before launch too, typed into the container or not, so the value never reaches vkd3d-proton |
 | `dxgi.maxFrameRate` for a D3D12 game | Only if vkd3d-proton's swap chain accepts DXVK's frame-rate call (`IDXGIVkSwapChain2`) | Not checked **[lead]** |
 
@@ -183,7 +183,7 @@ Read each run's DXVK log (section 9) to confirm what was active. A newer Turnip 
 | `Graphics pipeline libraries supported` or `not supported` | Section 5's two cases |
 | `Binding model: Legacy` | Expected on both drivers |
 | `Presenter: Actual swapchain properties:` with `Present mode:` and `Timing:` | What the window system gave DXVK; `Timing: no` is expected |
-| `Presenter: Enabling frame rate limiter (30.0 FPS)` | DXVK's limiter is on (only if you set it) |
+| `Presenter: Enabling frame rate limiter (30.0 FPS)` | DXVK's limiter is on (only if you set it; DXVK 3.2 or newer, at log level info: 2.4.1 logs no line for a fixed cap, 3.1.1 a warning; chain D14.445) |
 | `Skipping: ...` | The device failed DXVK's checks; the reason follows (chapter 03) |
 
 The HUD shows the same at a glance: `DXVK_HUD=devinfo,fps,frametimes,compiler,memory` (chapter 17), with the V30 caution of section 5.
