@@ -25,3 +25,7 @@ L19.47	ok	chain show D19.236,D19.237,O19.2 (report only for the FIFO claims)	non
 L19.48	wrong	chain show D19.246,D19.247,D19.250,D16.47; src: dolphin Source/Android/app/build.gradle.kts:82-87 (debug applicationIdSuffix .debug), versionCode at :193	"the official 2809b" is not a Dolphin release; the release is 2609b (D19.7). Also, as in L19.28, D16.47 shows the signer-lineage rule for GameNative's APKs, not for Dolphin's key	Replace "official 2809b" with "official 2609b"; replace "(D16.47, as L19.28 was corrected)" with "(the signer-lineage rule read in D16.47 for GameNative's APKs; for Dolphin it is [inferred], as L19.28 was corrected)"
 L19.49	ok	chain show D11.140 (6,658; 6,625; 6,232), D5.384 (5,417; 2,548); arithmetic 6232/2548=2.45, 6658/5417=1.23, 2548/6232=0.41; D5.8,D11.45,L19.9 (refined-by mark matches)	none	none
 L19.50	ok	src: dolphin VulkanLoader.cpp:66-84 (INFO "Successfully loaded driver", WARN fallback), LogManager.cpp:115; D19.67,D19.331	none	none
+L19.51	ok	src: dolphin MainSettings.cpp:65 (CPUThread default), D19.90, L19.31	none	none
+L19.52	ok	src: dolphin AndroidManifest.xml:46,52 (isGame, profileable), grep of PerformanceHint etc. at pin: no match; D19.276,D19.56,D19.79	none	none
+L19.53	ok	src: dolphin StartupHandler.kt:22-77, MainActivity.kt:80-82; kit/f7kit/manifest.py:193-194	none	none
+L19.54	ok	src: dolphin git show 847ac88a (27 Nov 2026; removes forceMaxGpuClocks/adrenotools_set_turbo), git grep refs/tags/2609 (declared, no caller), merge 6b78bcf3 PR #15071 (2 Dec 2026)	none	none
