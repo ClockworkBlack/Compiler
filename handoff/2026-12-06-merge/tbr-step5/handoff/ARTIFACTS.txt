@@ -11,3 +11,4 @@ handoff/context/request.md
 handoff/checks/step-4.txt
 /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-1.md
 /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
+handoff/handovers.json
