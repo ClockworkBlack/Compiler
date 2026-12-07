@@ -31,3 +31,5 @@ L19.53	ok	src: dolphin StartupHandler.kt:22-77, MainActivity.kt:80-82; kit/f7kit
 L19.54	ok	src: dolphin git show 847ac88a (27 Nov 2026; removes forceMaxGpuClocks/adrenotools_set_turbo), git grep refs/tags/2609 (declared, no caller), merge 6b78bcf3 PR #15071 (2 Dec 2026)	none	none
 L19.55	ok	src: dolphin GXPipelineTypes.h:22 at tags 2603 (8) and 2609 (9), ShaderCache.cpp:800-809, LinearDiskCache.h:152-154, VulkanContext.cpp:437; D19.295,D19.299,D19.300,D19.75,C18.2	none	none
 L19.56	ok	src: dolphin DirectoryInitialization.kt:121-129,219, ShaderCache.cpp:800 (.uidcache under D_CACHE_IDX), UserDataActivity.kt:328 (dolphin-emu.zip); D19.271,D19.272	none	none
+L19.57	ok	src: dolphin ObjectCache.cpp:563,593-640 (pipeline cache validated by vendor ID/UUID), ShaderGenCommon.cpp; D19.310,D19.142,D19.323,L19.35,C18.2	none	none
+L19.58	ok	src: dolphin VKSwapChain.cpp:311-313 (IDENTITY), VKGfx.cpp:256-283 (SUBOPTIMAL: execute, resize, reacquire); D19.320,D19.321,D19.51,D19.22,C19.4	none	none
