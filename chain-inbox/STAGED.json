@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1117,
+  "data": 1094,
   "logic": 131,
   "open": 147,
-  "checked_src": 582,
+  "checked_src": 567,
   "checked_repo": 70,
   "contradictions": 5
  },
@@ -16704,252 +16704,9 @@
      "contradicts": []
     },
     {
-     "id": "VJD10",
-     "kind": "D",
-     "line": 45,
-     "text": "DXVK validates each Direct3D 11 shader on creation by parsing its DXBC with dxbc-spirv's parser (2e2340d2, first in 3.0): shader models other than 4.0, 4.1 and 5.0 are refused, and so are features the device lacks (inner coverage, stencil-reference export, viewport or layer output from VS/DS without support, doubles without `shaderFloat64`/`shaderInt64`, sparse-residency opcodes below tiled resources tier 2), each with `E_INVALIDARG` and a warning naming the shader. Since 8be1ef91 (first in 3.1) a bad shader model returns an error instead of throwing.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 60
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 3",
-     "belongs_to": "link 14; a missing driver feature shows as a named shader warning in the log, not as a crash (adds to D14.32)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD11",
-     "kind": "D",
-     "line": 46,
-     "text": "DXVK answers `ID3D11Device` to `ID3D11Device5`, the Direct3D 10 interfaces, DXVK's extension and interop interfaces, `ID3D11VideoDevice` and `ID3DLowLatencyDevice` (`D3D11ReflexDevice`) from one COM object (`D3D11DXGIDevice::QueryInterface()`), and refuses `ID3D11Debug`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 60
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 3",
-     "belongs_to": "link 14; background for the launcher's Direct3D 10 path (D14.39)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.39"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD12",
-     "kind": "D",
-     "line": 47,
-     "text": "DXVK's Direct3D 11 context binds lazily since f2ab76c8 (19 Feb 2025, first in 2.6): a non-null bind to a slot the current shader uses is forwarded at once; a null bind, or a bind to an unused slot, only marks the slot dirty until the next draw or dispatch; graphics UAVs are always lazy; still-dirty slots are bound to null at each submission. Setters filter redundant calls by pointer comparison.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 84
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 4",
-     "belongs_to": "link 14; a 2.6 CPU saving on dxvk-cs that GameNative's 2.4.1-gplasync lacks (adds to D14.21, D14.22)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.21",
-      "D14.22"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD13",
-     "kind": "D",
-     "line": 48,
-     "text": "DXVK's `BatchDraw()` appends consecutive draws of the same kind with no state change between them to one CS command (`ctx->draw(count, draws)`); any other command ends the run; zero-count draws return early. Each render-target change adds a render-pass cost and, on the immediate context, calls the tiler hook `NotifyRenderPassBoundary()`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 84
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 4",
-     "belongs_to": "link 14; with VFD19 (multi-draw on Turnip only) this is where many small draws get cheaper on dxvk-cs",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VJD14",
-     "kind": "D",
-     "line": 49,
-     "text": "DXVK's Direct3D 11 deferred contexts allow only `D3D11_MAP_WRITE_DISCARD`, and `NO_OVERWRITE` on a buffer already discarded in the same list; `GetData`, `Flush`, `Signal` and `Wait` warn once and fail or do nothing; their chunks are not single-use, so a command list can be replayed.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 106
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 5",
-     "belongs_to": "link 14; whether GTA V Legacy records on deferred contexts is unread (VJO1)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VJD15",
-     "kind": "D",
-     "line": 50,
-     "text": "When the immediate context executes a command list, DXVK dispatches every recorded chunk with its recorded cost, using a strong flush hint instead of a weak one for a chunk that touched a tracked resource, and restores or resets the context state as `RestoreContextState` says.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 106
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 5",
-     "belongs_to": "link 14; on a tiler strong hints still flush (VFD14 of `expert-dxvk-link14-02`), so command-list replays may add submissions",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VJD16",
-     "kind": "D",
-     "line": 51,
-     "text": "DXVK keeps one Direct3D 11 state object per distinct description (blend, depth-stencil, rasteriser, sampler; `D3D11StateObjectSet`), so equal states are the same object; since 5c68150f (10 Dec 2025, first in 3.0) they are destroyed when unreferenced, because the number of samplers is limited (2,048, VGD20 of `expert-dxvk-link14-03`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 124
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 6",
-     "belongs_to": "link 14; on 2.4.1-gplasync state objects are never freed, so a game that creates many samplers can hit the 'Failed to allocate sampler' fallback sooner",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VJD17",
-     "kind": "D",
-     "line": 52,
-     "text": "`d3d11.samplerAnisotropy` (default −1, off) replaces a sampler's anisotropy only when its min filter is linear; `d3d11.samplerLodBias` (default 0, clamped to −2…1) is added, and `d3d11.clampNegativeLodBias` (default false) clamps the result at 0, only when both min and mag filters are linear (`d3d11_sampler.cpp`, `d3d11_options.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 124
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 6",
-     "belongs_to": "link 14; two untested texture-bandwidth levers for GTA V Legacy through DXVK_CONFIG (S14.3's route); point-filtered samplers are untouched",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VJD18",
-     "kind": "D",
-     "line": 53,
-     "text": "A Direct3D 11 rasteriser state's `ForcedSampleCount` was lost when promoting a `D3D11_RASTERIZER_DESC1` until ef3ef871 (20 Oct 2026) and is clamped to device limits since 1c284449 (10 Nov 2026), both first in 3.2.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 124
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 6",
-     "belongs_to": "link 14; a 3.2-only correctness fix; minor for GTA V",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VJL1",
      "kind": "L",
-     "line": 59,
+     "line": 50,
      "text": "Through DXVK the Fold 7 looks to a Direct3D 11 game like a non-tiler with separate memory (both flags FALSE) at feature level at most 12_0 on Turnip, never 12_1; so GTA V Legacy picks its desktop paths, and every tiler saving must come from DXVK's own tiler mode (2.6 on) or the driver, not the game.",
      "from_chain": [
       "D14.5",
@@ -16968,7 +16725,7 @@
     {
      "id": "VJL2",
      "kind": "L",
-     "line": 60,
+     "line": 51,
      "text": "GameNative's 2.4.1-gplasync lacks three dxvk-cs savings that later DXVK versions bring to a Direct3D 11 game: lazy binding (2.6), state-object freeing (3.0), and the tiler flush rules (2.6–3.0). A CPU-bound GTA V may gain from a newer arm for reasons other than the async model.",
      "from_chain": [
       "D14.22"
@@ -16986,7 +16743,7 @@
     {
      "id": "VJL3",
      "kind": "L",
-     "line": 61,
+     "line": 52,
      "text": "Two Direct3D 11 options trade picture for GPU work without touching the game's settings: `d3d11.samplerAnisotropy` (lower anisotropy on linear samplers) and `d3d11.maxTessFactor` (lower tessellation). Both are untested and fit the 'one change per session' rule only after a baseline; neither caps frames.",
      "from_chain": [
       "C14.8",
@@ -17004,7 +16761,7 @@
     {
      "id": "VJO1",
      "kind": "O",
-     "line": 67,
+     "line": 58,
      "text": "Whether GTA V Legacy records on Direct3D 11 deferred contexts and how often it creates samplers and state objects.",
      "how": "A DXVK_HUD with `cs,submissions,drawcalls` during play, or an apitrace on a PC (the owner's copy); nothing in the repository reads it.",
      "needs": "phone, game running; or a PC",
@@ -17013,7 +16770,7 @@
     {
      "id": "VJO2",
      "kind": "O",
-     "line": 68,
+     "line": 59,
      "text": "Whether `d3d11.samplerAnisotropy` or `d3d11.maxTessFactor` changes GTA V Legacy's late-frame verdict on the phone.",
      "how": "One arm each after a baseline, from cool starts, through DXVK_CONFIG; f7 bench's verdict per arm and the 'Effective configuration' line.",
      "needs": "phone, game running, a baseline",
@@ -17374,390 +17131,9 @@
    ],
    "lines": [
     {
-     "id": "VKD1",
-     "kind": "D",
-     "line": 36,
-     "text": "DXVK's Direct3D 11 buffer memory (`D3D11Buffer::GetMemoryFlags()`): DEFAULT buffers are device-local, and also host-visible when they are constant buffers or have CPU access, so a full constant-buffer update is a rename; DYNAMIC buffers are host-visible coherent (plus device-local with a bind flag); STAGING host-visible, coherent and cached; `d3d11.cachedDynamicResources` (letters c, v, i, r, a; forced to all when apitrace's `dxgitrace.dll` is loaded) makes the matched host-visible memory cached and not device-local. GTA V's built-in profile (`\\\\GTA5\\.exe$`) sets it to `vi`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 136
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 7",
-     "belongs_to": "link 14; refines D14.30 with what `vi` does: GTA V's vertex and index buffers in cached memory, which DXVK 3.x's tiler rule gives all mapped memory anyway (L14.16)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.30",
-      "L14.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VKD2",
-     "kind": "D",
-     "line": 37,
-     "text": "A Direct3D 11 `Map` for writing without DISCARD or NO_OVERWRITE on a buffer up to 48 MiB that the GPU only reads, in host-cached memory, becomes a discard plus a CPU copy of the old contents ('uncached reads can be so slow that a GPU sync may actually be faster'); otherwise DXVK waits for the GPU. With `D3D11_MAP_FLAG_DO_NOT_WAIT` it requests a synchronisation flush and returns `DXGI_ERROR_WAS_STILL_DRAWING`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 136
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 7",
-     "belongs_to": "link 14; on the phone whether the memory type is cached (VGO1 of `expert-dxvk-link14-03`) decides rename or stall for such maps",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD4",
-     "kind": "D",
-     "line": 38,
-     "text": "DXVK's Direct3D 11 initial-data uploads go to a private chunk in the CS thread's high-priority queue, flushed after 512 commands (`MaxCommandsPerSubmission`) or 48 MiB of staging, and are flushed before every immediate-context chunk so a resource is initialised before first use. `UpdateSubresource` of up to 64 dword-aligned bytes is copied into the CS command; larger goes through the 256 KiB staging buffer.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 136
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 7",
-     "belongs_to": "link 14; why loading screens upload on dxvk-cs at high priority",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD5",
-     "kind": "D",
-     "line": 39,
-     "text": "DXVK's Direct3D 11 `GetData()` returning S_FALSE requests a synchronisation flush even with `D3D11_ASYNC_GETDATA_DONOTFLUSH` ('some games will spin on queries without ever flushing'); an event, timestamp or disjoint query whose results were spun on in 16 of its last 32 ends is flushed immediately at `End()` from then on. `d3d11.ignoreExplicitFlush` (6fd968e9, first in 3.2) drops every `Flush()` without an event.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 183
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 8",
-     "belongs_to": "link 14; refines VFD15 of `expert-dxvk-link14-02`: on a tiler a game that polls queries still gets its flushes",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD6",
-     "kind": "D",
-     "line": 40,
-     "text": "DXVK's Direct3D 11 immediate context is not locked unless the game calls `ID3D10Multithread::SetMultithreadProtected(TRUE)` or `d3d11.enableContextLock` is set; two threads calling it at once race, as on Windows. Deferred contexts never lock.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 183
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 8",
-     "belongs_to": "link 14; an option for a game that crashes only on DXVK from unsynchronised calls",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD7",
-     "kind": "D",
-     "line": 41,
-     "text": "Direct3D 11 predication is a stub in DXVK: `SetPredication()` stores the predicate and logs 'D3D11DeviceContext::SetPredication: Stub' once; draws are never skipped.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 9",
-     "belongs_to": "link 14; a Direct3D 11 game that relies on occlusion predication draws everything on DXVK: more GPU work, never a missing object; the log line tells whether GTA V uses it",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD8",
-     "kind": "D",
-     "line": 42,
-     "text": "`SetResourceMinLOD()` is not implemented in DXVK's Direct3D 11 context, and its warning never prints: it declares a non-static `bool s_errorShown = false` and logs only when `std::exchange(s_errorShown, true)` returns true, which it never does (`d3d11_context.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 9",
-     "belongs_to": "link 14; an upstream slip beside D14.38's, unreported; a game's min-LOD streaming hint is ignored silently",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.38"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VKD9",
-     "kind": "D",
-     "line": 43,
-     "text": "`D3D11VideoDevice::CreateVideoDecoder()` returns `E_NOTIMPL` in DXVK, so no hardware video decoding is offered through Direct3D 11; the video processor does colour-conversion blits only. Direct3D 11 annotations become Vulkan labels only with `DXVK_DEBUG=markers`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 212
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 10",
-     "belongs_to": "link 14; a game whose videos need Direct3D 11 video decoding cannot get it through DXVK",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD11",
-     "kind": "D",
-     "line": 44,
-     "text": "DXVK's DXGI offers HDR10 only with `dxgi.enableHDR` (default from `DXVK_HDR=1`) and a presenter that supports it, and forces HDR off for Unreal Engine 4 Direct3D 11 games; `DxgiOutput::WaitForVBlank()` only sleeps to an estimate from the last mode's refresh rate ('Inaccurate'); `dxgi.forceRefreshRate` also changes mode matching.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 221
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 11",
-     "belongs_to": "link 14; a game that paces itself on WaitForVBlank gets a timed sleep, not the phone's display",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD12",
-     "kind": "D",
-     "line": 45,
-     "text": "DXVK's DXGI on a unified-memory adapter reports the device-local budget for `DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL` too (02e2028c 'Advertize fake nonlocal heap on integrated graphics', 21 Oct 2026, first in 3.2, because Unreal Engine treats a missing non-local heap as an old Intel IGP); `AvailableForReservation` is half of each heap; a heap that is an exact multiple of 4 GiB is reported 32 MiB smaller; the user-mode driver version reported for non-NVIDIA GPUs has low part `0xffffffff`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 235
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 12",
-     "belongs_to": "link 14; refines D14.13 and L14.9: from 3.2 a game on the phone also reads a non-local budget, the same figure; 2.4.1-gplasync reports none",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.13",
-      "L14.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VKD13",
-     "kind": "D",
-     "line": 46,
-     "text": "`d3d11.maxFeatureLevel` replaces the device's computed maximum when it names a known level, without checking support (`D3D11Device::GetMaxFeatureLevel()`), so it can raise the level past what the driver offers as well as lower it. `d3d11.disableMsaa` makes textures single-sampled and resolves become copies.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 251
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 14",
-     "belongs_to": "link 14; refines L14.18: forcing 12_x on Qualcomm's stock driver through this option would claim features the driver lacks",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "L14.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VKD14",
-     "kind": "D",
-     "line": 47,
-     "text": "DXVK's option table at the pin (`D3D11Options`, `DxgiOptions`): `d3d11.cachedDynamicResources` is the most used per-game option (23 games), then `dxgi.hideNvidiaGpu` and `dxgi.customVendorId` (13 each); `d3d11.maxTessFactor` defaults to 0 (the header says 8 to 64); `dxgi.maxFrameLatency` 0 and `dxgi.syncInterval` −1 are read here and act in presentation.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 251
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 14",
-     "belongs_to": "link 14; context for S14.3 to S14.8",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.3",
-      "S14.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VKD15",
-     "kind": "D",
-     "line": 48,
-     "text": "DXVK refuses a Direct3D 11 shader that writes `oStencilRef` unless the conservative-rasterisation tier is at least 2, although the game is told `PSSpecifiedStencilRefSupported` from `VK_EXT_shader_stencil_export`; the report infers this is unintended. Turnip at the Mesa pin offers `VK_EXT_conservative_rasterization` on chip generation 7 and later, the A830 included.",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 293
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), \"Pitfalls\"",
-     "belongs_to": "link 14; on Turnip at feature level 11_1 or above the mismatch cannot refuse a shader; on Qualcomm's driver unread",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VKD16",
-     "kind": "D",
-     "line": 49,
-     "text": "DXVK's Direct3D 11 log lines for device creation: 'D3D11InternalCreateDevice: Maximum supported feature level: …' and 'D3D11InternalCreateDevice: Using feature level …'; DXGI's 'DXGI: Hiding actual GPU, reporting:' (never printed for Qualcomm, D14.15). With `DXVK_DEBUG=capture` each submission carries its flush reason ('Explicit Flush', 'Map <name> (MAP_READ_WRITE)' and others).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 312
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), \"How to check\"",
-     "belongs_to": "link 14; adds the feature-level lines to D14.32's list for the first Direct3D 11 info run (O14.2)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.32",
-      "O14.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VKD17",
      "kind": "D",
-     "line": 50,
+     "line": 36,
      "text": "DXVK's Direct3D 9 device keeps state on the game thread and turns dirty bits into CS commands at the next draw (`PrepareDraw()`); its device lock is a no-op unless the game created the device with `D3DCREATE_MULTITHREADED`.",
      "label": "[doc]",
      "labels": [
@@ -17783,7 +17159,7 @@
     {
      "id": "VKD18",
      "kind": "D",
-     "line": 51,
+     "line": 37,
      "text": "DXVK's Direct3D 9 front end hides every GPU that is not NVIDIA, AMD or Intel: on an Adreno (vendor 0x5143) it logs 'D3D9: Detected nonclassical vendor ID: 0x5143' and reports 'AMD Radeon RX 6700 XT', vendor 0x1002, device 0x73df (`D3D9Adapter::CacheIdentifierInfo()`); `d3d9.hideIntelGpu` defaults to True; `d3d9.customVendorId` skips the hiding. Formats and vendor hacks then follow the reported AMD identity.",
      "label": "[doc]",
      "labels": [
@@ -17811,7 +17187,7 @@
     {
      "id": "VKD19",
      "kind": "D",
-     "line": 52,
+     "line": 38,
      "text": "DXVK's Direct3D 9 `GetAvailableTextureMem()` starts from device plus system memory capped at `d3d9.maxAvailableMemory` (default 4096 MiB) less 8 MiB, rounded to 1 MiB; `EvictManagedResources()` does nothing.",
      "label": "[doc]",
      "labels": [
@@ -17837,7 +17213,7 @@
     {
      "id": "VKD20",
      "kind": "D",
-     "line": 53,
+     "line": 39,
      "text": "DXVK's Direct3D 9 front end has typed CS commands (d4b5dff4) and batches consecutive draws with no state change into one command (4322877d, both 16 Jun 2026, first in 3.0); like Direct3D 11 it caps flushes at a strong hint on tilers and at explicit flushes with `d3d9.reproducibleCommandStream`.",
      "label": "[doc]",
      "labels": [
@@ -17863,7 +17239,7 @@
     {
      "id": "VKD21",
      "kind": "D",
-     "line": 54,
+     "line": 40,
      "text": "Since DXVK 3.0 (cf983c1a, 28 May 2026; 56b54d8f, 10 Jun 2026) Direct3D 9 fixed function is two prebuilt GLSL ubershaders whose state is packed into spec data and push data, so a fixed-function state change costs a pipeline variant, not a new shader.",
      "label": "[doc]",
      "labels": [
@@ -17889,7 +17265,7 @@
     {
      "id": "VKL1",
      "kind": "L",
-     "line": 60,
+     "line": 46,
      "text": "D14.41 and L14.14 should read: 2.5 brought the 48 MiB per-submission throttle with three times that in flight; 3.2 raised the in-flight limit to four times. GameNative's 2.4.1-gplasync predates both, so a GTA V arm on 2.5–3.1.1 stalls the game at 144 MiB of uploads in flight, on 3.2 at 192 MiB. The reasoning of L14.14 (the throttle is a 2.5 change to watch) stands.",
      "from_chain": [
       "D14.22",
@@ -17907,7 +17283,7 @@
     {
      "id": "VKL2",
      "kind": "L",
-     "line": 61,
+     "line": 47,
      "text": "Three Direct3D 11 behaviours GTA V Legacy may meet on the phone with any DXVK: predication never skips draws (VKD7), mapping of a GPU-read buffer renames only in cached memory (VKD2), and query polling forces flushes even on a tiler (VKD5). Each costs GPU or CPU time, none is a fault; the info log's 'SetPredication: Stub' line and the HUD's submissions count show whether the first and third apply.",
      "from_chain": [],
      "from_staged": [
@@ -17924,7 +17300,7 @@
     {
      "id": "VKL3",
      "kind": "L",
-     "line": 62,
+     "line": 48,
      "text": "DXVK versions before 3.2 lack two caps a long GTA V session may need on the phone: the 32-submission limit on the immediate context (f8637768) and the in-flight staging raise (VKD3); a 2.4.1-gplasync session therefore has no bound on queued submissions when the game never presents, as in a loading screen.",
      "from_chain": [
       "D14.22"
@@ -17941,7 +17317,7 @@
     {
      "id": "VKO1",
      "kind": "O",
-     "line": 68,
+     "line": 54,
      "text": "Whether GTA V Legacy uses Direct3D 11 predication, event-query polling or `Map` without discard on GPU-read buffers.",
      "how": "The first info-level run (S14.1): look for 'SetPredication: Stub'; DXVK_HUD `submissions` during play; a `DXVK_DEBUG=capture` run's flush reasons if a capture is possible.",
      "needs": "phone, game running",

@@ -381,14 +381,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: dxbc-spirv's robustness and tessellation rules, its tools, and the Direct3D 11 front end's device, binding and state objects
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 18 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 9 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-07.md
 
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 11 mapping, flushes, stubs, DXGI and options, and the Direct3D 9 front end's identity on an Adreno
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 19 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-08.md
 

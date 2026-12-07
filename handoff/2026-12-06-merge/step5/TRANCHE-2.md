@@ -116,3 +116,11 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V33 | 25 | 4 | 9 | WED30 kept staged as out of scope (authorship counts, as WUD20); WFD9 kept staged as out of scope (an SHLD flag fix in every shipped FEX); WEL1 and WFL1 (deferred-V30) folded with standing premises in place of WED21 and WFD1, which stay staged; WEL3 (deferred-V15) folded; WFL2 decided from waiting-V (From cut to WFD7 and WFD8, 'only from FEX-2612'); UYL1 and YZL1 deferred again (deferred-V33) |
 | V34 | 20 | 5 | 11 | WFD17, WFD18, WFD19 kept staged as out of scope (FEX test internals and code names for D13.118's effect); WGD1 kept staged (the project note's own classification of FEX fixes); WGL1 decided from waiting-V, cut to 'can show' (one documented case); UXL2 (deferred-V29) folded; TUL1 and TUL2 deferred again until V35 |
 | V35 | 30 | 5 | 2 | none to its own lines; TUL1, TUL2 (deferred-V34) and UYL1 (deferred-V33) folded, and the doubled D17.50 the tool wrote in TUL1's and TUL2's From (both premises held as D17.50) removed by hand (L13.76, L13.77); YZL1 deferred again (deferred-V35, waits for YZD3 in V36) |
+
+## Wave 6 (V36–V42), 7 Dec
+
+- Seven Opus/high agents, launched by resume 6 (weekly 57 %, MEASURED by `token_counter.py limits --probe`), with wave 5's prompt and lessons.
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V40 | 23 | 0 | 11 | none; the 11 Direct3D 9 and 8 lines (VKD17–VKD21, VLD1–VLD6) kept staged as out of scope, as VCD4–VCD6; D14.107 partly replaced (the option `d3d11.ignoreExplicitFlush` came with 6fd968e9, 3.2, not c276b56b; checked with `git log -S`), STALE-FIXED row |

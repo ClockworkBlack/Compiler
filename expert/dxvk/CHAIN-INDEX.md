@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 65; not cited yet: 215.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 215 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 76; not cited yet: 204.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 204 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -194,22 +194,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as VFD1 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-06 |
-| 3. Device creation, identity and feature reporting | **not cited yet**; staged as VJD10, VJD11, VJD8, VJD9 |
-| 4. The context: state, redundancy filtering, lazy binding, draw batching | **not cited yet**; staged as VJD12, VJD13 |
-| 5. Immediate and deferred contexts, command lists | **not cited yet**; staged as VJD14, VJD15 |
-| 6. State objects and their caches | **not cited yet**; staged as VJD16, VJD17, VJD18 |
-| 7. Resources and mapping | D14.61 |
-| 8. Flushes and multithread protection, from the front end's side | **not cited yet**; staged as VKD5, VKD6 |
-| 9. Queries, predication, stream output, tessellation, UAVs, tiled resources | **not cited yet**; staged as VKD7, VKD8 |
-| 10. Shaders, class linkage, video, 11-on-12, annotations | **not cited yet**; staged as VKD9 |
-| 11. DXGI: factory, swap-chain wrapping, full screen, HDR | D14.190, D14.191 |
-| 12. DXGI adapter: what a game sees | **not cited yet**; staged as VKD12 |
+| 3. Device creation, identity and feature reporting | D14.195, D14.196, D14.197 |
+| 4. The context: state, redundancy filtering, lazy binding, draw batching | D14.198, D14.199 |
+| 5. Immediate and deferred contexts, command lists | D14.200, D14.201 |
+| 6. State objects and their caches | D14.202, D14.203, D14.204 |
+| 7. Resources and mapping | D14.61, D14.205, D14.206, D14.207, D14.208, D14.209 |
+| 8. Flushes and multithread protection, from the front end's side | D14.210, D14.211, D14.212 |
+| 9. Queries, predication, stream output, tessellation, UAVs, tiled resources | D14.213, D14.214 |
+| 10. Shaders, class linkage, video, 11-on-12, annotations | D14.215, D14.216 |
+| 11. DXGI: factory, swap-chain wrapping, full screen, HDR | D14.190, D14.191, D14.217, D14.218 |
+| 12. DXGI adapter: what a game sees | D14.219 |
 | 13. Direct3D 10 on top of D3D11 | **not cited yet**; staged as expert-dxvk-link14-07 |
-| 14. Front-end options | **not cited yet**; staged as VKD13, VKD14 |
+| 14. Front-end options | D14.220, D14.221, D14.222, D14.223, D14.224 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-07 |
-| Pitfalls | **not cited yet**; staged as VKD15 |
+| Pitfalls | D14.225, D14.226 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-07 |
-| How to check | **not cited yet**; staged as VKD16 |
+| How to check | D14.227 |
 | In flux at the pin | **not cited yet**; staged as VKD3 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-07 |
 | Not covered | **not cited yet**; staged as expert-dxvk-link14-07 |
