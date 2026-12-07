@@ -10,3 +10,4 @@ step | status | spend | files | time
 4 | done | MEASURED 2 points (75% to 77% weekly) | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-3.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/flagged-W3.tsv, /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W3.json | 2026-12-07T15:58:47+00:00
 5 | started | ESTIMATED 1 point: 6 Opus/high fixers launched 16:13 UTC at 77% weekly (MEASURED) | - | 2026-12-07T16:12:18+00:00
 5 | done | MEASURED 1 point (77% at 16:11 to 78% at 16:32 UTC weekly) | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-3.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-final-edits.jsonl, /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-new-lines.jsonl | 2026-12-07T16:35:53+00:00
+6 | started | ESTIMATED: handed to a fresh Opus/high lead; stop line 95 percent (owner, 17:25 UTC) | - | 2026-12-07T17:25:44+00:00
