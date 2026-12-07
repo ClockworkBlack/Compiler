@@ -1,0 +1,12 @@
+id	verdict	sources_read	finding	fix
+D2.69	ok	research/06 sec 4 table row g (L230) and sec 1 table (L64); report dated 30 Nov 2026 (L11)	none	none
+D2.70	ok	research/06 sec 1 corrections table (L56); D3.5 shown	none	none
+D2.71	ok	research/07 sec 3.6 (L335) and sec 2 row (L103)	none	none
+D2.72	partly	research/06 sec 1 (L57); research/05 L91	"continuation of Hookshot" is not in report 06 section 1 (it says only that Longshot's changes are being merged into Hookshot); the wording comes from report 05's table row (L91), which the Source cell does not cite; report 07 calls Longshot a fork	Add "05, section 2 (table row Longshot: continuation of Hookshot)" to the Source cell
+D2.73	ok	research/06 sec 1 (L58)	none	none
+D2.74	ok	research/06 sec 1 (L64), sec 2.2 (L140)	none	none
+D2.75	partly	research/07 sec 7 (L506), sec 3.7 (L371)	Hookshot v3.0.1, forks Longshot, Mako, HeyListen, x86-64 and the README claim are in section 7; the GPL-3.0-or-later licence is in section 3.7 (L371: "its GitHub mirror's licence field; the HeyListen README"), not section 7, and is not stated in the line as secondhand	Source cell: "section 7; section 3.7 (licence)"
+D2.76	ok	research/fps/notes/prior-ocarina.md ledger prior-ocarina-12 (section 1); research/06 sec 4 row f (L229)	none	none
+D2.77	ok	research/fps/notes/prior-ocarina.md prior-ocarina-36 (section 3), L251; research/06 sec 2.2 (OoT Native); D3.48, D2.16 shown	none (Was-quote matches the ledger; the mark names D3.48, which does replace it)	none
+D2.78	ok	README of XDanfr/RaymanOriginsRecomp main fetched live 7 Dec (L59: stock XenonAnalyse finds 0, resolves all 173); research/10 heading L126, L130	none	none
+D2.79	ok	same README (L11, L31, L40, L41, L51: S23 Android 16 60 fps 19.5:9; A56 Xclipse 60 fps; Redmi 10C Adreno 610 runs, "Next: measure it")	none	none
