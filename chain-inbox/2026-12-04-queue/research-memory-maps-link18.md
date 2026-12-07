@@ -1,6 +1,6 @@
 # research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 
-> **Slice:** `research-memory-maps-link18` · **Prefix:** `YR` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 4 data lines (as staged: 8 of 12)
+> **Slice:** `research-memory-maps-link18` · **Prefix:** `YR` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 8 of 12)
 
 With the F7 build's arena, the driver is no longer the largest user of memory maps on the Fold 7: at 95 s Banana Native's own guest block held 18,271 of 31,694 lines (58 %), against 3,613 kgsl maps, and the session had 34,467 real maps to spare. The arena's blocks follow image views as well as pipelines here: 0.63 to 0.68 a live pipeline while prewarm ran, then 1.13 to 1.19 after an area load. FPS 06's single range of 0.63 to 1.19 mixes those two phases. The chain holds only the Odin 3's 2.6 a pipeline and the official app's 62 % (D7.23). New: the breakdown, the remaining space, the kit's OK/WATCH/DANGER levels, and the tests that would settle the open questions.
 
@@ -20,10 +20,6 @@ With the F7 build's arena, the driver is no longer the largest user of memory ma
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YRD2 | At the Castle Town gate on an AYN Odin 3 (driver 512.800.72, `0x80320048`): 2,629 object-scope blocks of 64 KiB or more (308.5 MiB), 253 cache-scope and 24 instance-scope, 2,906 in all, for 997 live pipelines; 2,629 / 997 = 2.64. Of 400 sampled blocks 95 % began with zeros and 2 % with SPIR-V, so they are not obviously copies of shader code. | [8E] (AYN Odin 3) | repo | [memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-driver-blocks-per-pipeline`, `maps-driver-blocks-content` | link 18; the counts behind D7.23's "about 2.6" |
-| YRD6 | Banana Native coarsens its write tracking by its own count: blocks of 64 KiB from 40 % of the limit, 256 KiB (and speculative compiles held) from 50 %, 1 MiB from 60 %, 4 MiB from 70 %, compaction past 75 %. The Fold 7's log shows the first step at 41 % ("in blocks of 64 KiB from now on (684 regions protected so far)"). | [doc]; [F7] | repo | [memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `kit/f7kit/maps.py`, `BANANA_LEVELS`, lines 27–33 | link 18 |
-| YRD9 | Other phones: the Odin 3 (512.800.72, a test build) with prewarm on and 7,563 keys was at 52,284 maps (80 %) two minutes after loading, outcome not stated; a Galaxy S25 (system driver, v0.3.25, Android 17, uncapped) logged 57,807 (88 %) last and aborted with `std::bad_alloc`. | [8E] | report | [memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 5 | link 18; the prewarm figure is new beside D7.23 |
-| YRD10 | At line 1488 the session had 34,467 real maps to spare (65,530 − 31,063): about 7 area loads like line 1077's (about 4,500 each), or 3 rises like the largest (8,955); the rest of the prewarm list (3,469 keys; 1,875 pipelines live) under 1,000 kgsl maps; the same play without the arena about +4,500 at line 1488, still under 75 %. From 14 s to 95 s the count rose about 250 maps a second, which would reach the limit within three minutes if it went on; it cannot, as prewarm ends and the guest block slowed after the 40 % step, by an amount not measured. | [inferred] (from [F7] counts) | report | [memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 6 | link 18 |
 
 ## Logic
 

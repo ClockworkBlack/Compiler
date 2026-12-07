@@ -1,6 +1,6 @@
 # research/memory-maps, link 10: the kernel's map limit on the Fold 7, and how to read it
 
-> **Slice:** `research-memory-maps-link10` · **Prefix:** `YP` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 8 of 16)
+> **Slice:** `research-memory-maps-link10` · **Prefix:** `YP` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 8 of 16)
 
 > **Folded into the chain on 6 Dec 2026:** YPD1 is chain D18.109, YPD2 D10.158, YPD3 D18.110, YPD4 D18.111 (the 25-hour wording kept as upstream's; 185,000 frames read as about 2.7 hours at 19 fps), YPD6 D18.112, YPD8 D10.159, YPD9 D10.160, YPD10 D10.161, YPD11 D10.162, YPD12 D10.163, YPD13 D18.113, YPD14 D10.164, YPD15 D18.114, YPL1 L10.40; YPD5 is held by D18.99, YPD7 by D10.135 (its reasons are D10.159–D10.161 and D10.163), YPO1 by O10.16, YPD16 and section 4 of 04 are cited from M25.3, section 2 of 04 from M25.2.
 
@@ -30,7 +30,6 @@ The chain holds the map crash only as "65,530 by default" (D7.23, D3.11). The me
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YPD5 | On the Fold 7 (F7 build, the stored log of 1 Dec, at 95 s): `driver arena: 2236 blocks live, 418.5 of 8192 MiB carved, 2889 carved and 144582 reused so far, 0 refused`; at about two maps a block, about 4,500 maps saved. | [F7]; [inferred] (maps saved) | repo | [memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 4; `research/memory-maps/facts.json`, `maps-arena-fold7` | link 18 |
 | YPD16 | The memory-map folder's `facts.json` is a chain of its own (each record's source, `rests_on`, `supersedes`, `used_by`); `kit/tests/test_maps.py` checks that every link resolves, labels are the repository's, and the kit's constants equal the facts (for example `FOLD7_LIMIT = 65530` with status `inferred`, `kit/f7kit/maps.py` lines 22–23, against `maps-limit-fold7`). | [doc] | repo | [memory-maps/README](../../research/memory-maps/README.md), "How this folder fits the repository"; `kit/tests/test_maps.py` lines 300–301 | link 10 and link 9 |
 
 ## Logic

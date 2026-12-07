@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 358; not cited yet: 136.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 121 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 360; not cited yet: 134.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 119 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -600,10 +600,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | D6.62 |
 | · B. Lever effects | D18.289 |
 | · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
-| Every frame-rate or pacing setting (exact names) | D3.62, D3.63 |
-| Levers | D3.69, D6.63 |
+| Every frame-rate or pacing setting (exact names) | D3.62, D3.63, D18.290, D18.291 |
+| Levers | D3.69, D6.63, D18.296, D18.297, D18.298 |
 | Contradictions with the earlier reports | **not cited yet**; staged as XSD1 |
-| Dead ends | **not cited yet**; staged as TWD6, TWD7 |
+| Dead ends | D18.292, D18.293 |
 | Open questions | D18.130 |
 | Sources | **not cited yet** |
 
@@ -699,15 +699,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as XXL4 |
 | Ledger | (inside it) |
 | · 1. Position and targets | D2.76, D3.73 |
-| · 2. Bottleneck analysis | D3.74, D3.75, D3.76, D12.463, D12.464, D12.465 |
-| · 3. Measurements | D2.77 |
+| · 2. Bottleneck analysis | D3.74, D3.75, D3.76, D12.463, D12.464, D12.465, D18.294 |
+| · 3. Measurements | D2.77, D18.295 |
 | · 4. Settings and their effect | **not cited yet**; staged as TWD19 |
 | · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
 | · 6. Thermal behaviour | **not cited yet**; staged as RD18 |
-| · 7. Memory limits that end sessions | D3.77, D7.150, D7.151, D7.152 |
-| · 8. Frame generation and upscaling | **not cited yet**; staged as TXD6, TXD7, TXD9 |
+| · 7. Memory limits that end sessions | D3.77, D7.150, D7.151, D7.152, D18.299, D18.300 |
+| · 8. Frame generation and upscaling | **not cited yet**; staged as TXD6, TXD9 |
 | · 9. Drivers and mesh shaders | D11.96, D12.346, D18.131 |
-| · 10. Shader compilation and first start | **not cited yet**; staged as TXD11, TXD12, TXD13 |
+| · 10. Shader compilation and first start | D18.301, D18.302 |
 | · 11. What the kit holds and plans to measure | **not cited yet**; staged as research-fps-link18-02 |
 | · 12. Measurement plans and experiment designs in the reports | **not cited yet**; staged as research-fps-link18-02 |
 | · 13. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet**; staged as HD34, TXD14, TXD15, TXD16 … |
@@ -744,7 +744,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Claims | D18.272 |
-| New findings | D7.153, D16.100, D16.101 |
+| New findings | D7.153, D16.100, D16.101, D18.303, D18.304 |
 
 ### notes/verification/cross-memory-stability.verify.md
 
@@ -754,8 +754,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | D7.158, D18.274, D18.277, D18.281 |
-| New findings (not in the researcher's notes, or correcting them) | D3.68, D7.159, D10.270 |
+| Verdict table | D7.158, D18.274, D18.277, D18.281, D18.308, D18.309 |
+| New findings (not in the researcher's notes, or correcting them) | D3.68, D7.159, D10.270, D18.310, D18.311, D18.312 |
 | Could not be opened | (the file as a whole) |
 
 ### notes/verification/cross-pacing-measurement.verify.md
@@ -898,7 +898,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of ocarina-banana-state.md (adversarial check, 2 Dec 2026)
 - **Labels used:** none
-- **Cited as a whole by:** D5.304, D7.4
+- **Cited as a whole by:** D5.304, D7.4, D18.296, D18.297
 
 | Section | Chain lines |
 |---|---|
@@ -916,5 +916,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D3.78, D3.79, D5.420, D7.154, D7.155 |
-| New findings the researcher missed | D5.421, D7.156, D7.157 |
+| New findings the researcher missed | D5.421, D7.156, D7.157, D18.305, D18.306, D18.307 |
 | Not done | **not cited yet**; staged as research-fps-link18-02 |

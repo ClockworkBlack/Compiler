@@ -14798,32 +14798,10 @@
    "from": ""
   },
   {
-   "id": "YPD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Fold 7 (F7 build, the stored log of 1 Dec, at 95 s): `driver arena: 2236 blocks live, 418.5 of 8192 MiB carved, 2889 carved and 144582 reused so far, 0 refused`; at about two maps a block, about 4,500 maps saved.",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 4; `research/memory-maps/facts.json`, `maps-arena-fold7`",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YPD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14845,7 +14823,7 @@
    "id": "YPO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14859,106 +14837,10 @@
    "from": "The phone, adb"
   },
   {
-   "id": "YRD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "At the Castle Town gate on an AYN Odin 3 (driver 512.800.72, `0x80320048`): 2,629 object-scope blocks of 64 KiB or more (308.5 MiB), 253 cache-scope and 24 instance-scope, 2,906 in all, for 997 live pipelines; 2,629 / 997 = 2.64. Of 400 sampled blocks 95 % began with zeros and 2 % with SPIR-V, so they are not obviously copies of shader code.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-driver-blocks-per-pipeline`, `maps-driver-blocks-content`",
-   "belongs_to": "link 18; the counts behind D7.23's \"about 2.6\"",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YRD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native coarsens its write tracking by its own count: blocks of 64 KiB from 40 % of the limit, 256 KiB (and speculative compiles held) from 50 %, 1 MiB from 60 %, 4 MiB from 70 %, compaction past 75 %. The Fold 7's log shows the first step at 41 % (\"in blocks of 64 KiB from now on (684 regions protected so far)\").",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `kit/f7kit/maps.py`, `BANANA_LEVELS`, lines 27–33",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "YRD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "Other phones: the Odin 3 (512.800.72, a test build) with prewarm on and 7,563 keys was at 52,284 maps (80 %) two minutes after loading, outcome not stated; a Galaxy S25 (system driver, v0.3.25, Android 17, uncapped) logged 57,807 (88 %) last and aborted with `std::bad_alloc`.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 5",
-   "belongs_to": "link 18; the prewarm figure is new beside D7.23",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YRD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At line 1488 the session had 34,467 real maps to spare (65,530 − 31,063): about 7 area loads like line 1077's (about 4,500 each), or 3 rises like the largest (8,955); the rest of the prewarm list (3,469 keys; 1,875 pipelines live) under 1,000 kgsl maps; the same play without the arena about +4,500 at line 1488, still under 75 %. From 14 s to 95 s the count rose about 250 maps a second, which would reach the limit within three minutes if it went on; it cannot, as prewarm ends and the guest block slowed after the 40 % step, by an amount not measured.",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 6",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14981,7 +14863,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14998,7 +14880,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15015,7 +14897,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20253,61 +20135,10 @@
    "from": "TZD5, D17.1"
   },
   {
-   "id": "UCD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.33: compare before folding in"
-   ],
-   "text": "Banana Native's **Full game speed** (frame-rate decoupling, `DM_FPS_DECOUPLE`, default 1) works only in games whose profile opts in with an `fps_decouple` row (`docs/env_switches.tsv` line 74 at v0.3.54, `41b24b42ee`, public mirror Kaoz625/BananaNative, read 4 Dec 2026); Ocarina's profile (`dm/games/0400486024DEC000/game.tsv`, same tag) has no `fps_decouple` row, so the switch does nothing for it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
-   "belongs_to": "link 18; adds to XXL4 (staged: Ocarina's speed follows its frame rate) and D7.33",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UCD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.22: compare before folding in"
-   ],
-   "text": "Ocarina's **Unlocked frame rate** (Game options, off) \"does not raise fps\", so the profile keeps it off (game note at v0.3.54, line 46, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
-   "belongs_to": "link 18; adds to D18.22",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.22"
-   ],
-   "from": ""
-  },
-  {
    "id": "UCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20331,73 +20162,10 @@
    "from": ""
   },
   {
-   "id": "UCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Fold 7 Ocarina has no switch that keeps game speed at low frame rates: where a scene runs under the 20 fps step (the porch at 11–12 fps in the runs of 3–4 Dec), the game itself runs slow, so a floor test there measures slow motion as well as low fps.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.1)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1"
-   ],
-   "from": "UCD1, XXL4, HD44"
-  },
-  {
-   "id": "TWD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On 2 Dec 2026 Banana Native had no pull request for multi-threaded replay or draw batching; only the nx2android fork has a \"Multithread replay\" option, for its own ports",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Dead ends\"",
-   "belongs_to": "link 18; no upstream lever for the replay's per-draw cost (TWD11) is in sight",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TWD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The `oot-perf`, `oot30-xlate`, `oot30-submit` and `oot-30fps` branches are not in Banana Native's public repository: they stayed in the previous lead's private repository",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Dead ends\"",
-   "belongs_to": "link 18; the barrier fix of TWD12 and the translator fix of TWD14 cannot be picked into an F7 build",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TWD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20419,89 +20187,10 @@
    "from": ""
   },
   {
-   "id": "TWD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.36: compare before folding in"
-   ],
-   "text": "Ocarina's submission time in Kokiri was 5–8 ms a frame on a Mac, against 25–55 ms of GPU time on phones, so report 07 ranks thread affinity low and pins the replay thread only if submission passes 10 ms",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2",
-   "belongs_to": "link 18; no phone submission figure exists (the owner's logs give CPU time per frame, D5.36)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TWD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11: compare before folding in"
-   ],
-   "text": "Banana Native issues #397 and #405 report crashes in Hyrule Field and Dodongo's Cavern, besides the memory kills, as risks to a 20–30 minute Ocarina session (issue list as report 07 read it)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 3",
-   "belongs_to": "link 18; adds to D3.11 (the memory kills); whether either is fixed in v0.3.54 is not recorded",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TWD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C6.2, D18.12: compare before folding in"
-   ],
-   "text": "Full vegetation off moved Kokiri Forest's GPU time from 42.7 to 41.0 ms on the maintainers' Adreno 840 phone (system driver, Banana's wiki), about 4 %",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 4",
-   "belongs_to": "link 18; adds to D18.12 and C6.2 (Full vegetation off is part of Recommended and the frame-rate profile; its gain is small); staged again as TYD1",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "C6.2",
-    "D18.12"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20525,7 +20214,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20539,84 +20228,10 @@
    "from": "phone, Lossless.dll, a cool start"
   },
   {
-   "id": "TXD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11: compare before folding in"
-   ],
-   "text": "Where Ocarina's memory goes in Banana Native (its game note, v0.3.54, lines 252 and 254): texture pools of 1,737 and 232 MiB, which Game settings › RAM saver keeps in a file (opt-in); 205 shader-code pools of 345 MiB, unplaced and file-backed by default on Android (343.9 MiB file-backed, read on the maintainers' phone on 10 Nov 2026); driver Vulkan image allocations of about 1.6–3.6 GiB and a guest heap of about 2 GiB make up most of the resident memory.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-   "belongs_to": "link 18; adds to D3.11 and to XZD27 and XED10 (staged: the note's conclusion and the file-backing switch)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TXD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DroidPlay Core PR #296, as report 07 read it: file-backing the roughly 2 GB of texture pools, written once per area load, on phones under 14 GiB stopped the low-memory killer ending a specific scene; compressed swap alone did not. Device and scene not given in the ledger.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-   "belongs_to": "link 18; adds to XED10 and XEL2 (staged: Banana's RAM saver file-backs texture pools); staged again as KBD17 (report 07, section 3.3, which also names 12 GB phones)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TXD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.13: compare before folding in"
-   ],
-   "text": "AMD FSR 3.1 frame interpolation needs depth, motion vectors and colour without the HUD, which Banana Native's replay of the game's draws does not have; untested on any Adreno (report 07).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 8",
-   "belongs_to": "link 18; adds to D3.13 (no motion vectors from the game) and YAD10 (staged)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20634,37 +20249,10 @@
    "from": ""
   },
   {
-   "id": "TXD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.34, D3.12: compare before folding in"
-   ],
-   "text": "Banana Native's shader library for Ocarina held 42,766 of 42,852 shaders on 7 Nov (now 42,848 of 42,848): 74 vertex and pixel shaders fail validation, 7 compute shaders use unimplemented instructions and 5 mesh programs have no mesh layout (game note line 377, a phone run of 7 Nov 2026 on an Adreno 840).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 10",
-   "belongs_to": "link 18; narrows D3.12 (42,848 now: D18.34)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.34",
-    "D3.12"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20686,38 +20274,10 @@
    "from": ""
   },
   {
-   "id": "TXD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.12, D4.5: compare before folding in"
-   ],
-   "text": "DroidPlay Core's multi-core Prepare cut the game's shader preparation from 51 to about 7 minutes (report 06's figure); Banana Native prepares in 20–45 min on a phone the first time, and 5–10 min on a PC is an estimate.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 10",
-   "belongs_to": "link 18; adds to D3.12 and D4.5 (PC packing exists since v0.2.0)",
-   "links": [
-    3,
-    4,
-    18
-   ],
-   "touches": [
-    "D3.12",
-    "D4.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20742,7 +20302,7 @@
    "id": "TXD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20763,7 +20323,7 @@
    "id": "TXD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20784,7 +20344,7 @@
    "id": "TXD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20806,35 +20366,10 @@
    "from": ""
   },
   {
-   "id": "TXD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.25: compare before folding in"
-   ],
-   "text": "Frame generation on a panel the system keeps at 60 Hz (Banana Native, Honor PNM-N49, 3 Nov 2026): the window asked for 120 Hz for x2, the LTPO panel stayed at 60 and x2 held a 60 fps game at half rate (Donkey Kong Bananza reached its level at 51.5 s instead of 33.4). Since then the generator makes no more frames than the refreshes leave room for and shows `not generating, the display runs at 60 Hz`; `DM_VK_FG_REFRESH_CAP=0` turns the limit off. Read in v0.3.54's `docs/reference/frame-rate.md`, line 421 on.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/cross-framegen-upscaling.verify](../../research/fps/notes/verification/cross-framegen-upscaling.verify.md), \"New findings\"",
-   "belongs_to": "link 18; adds to D18.25; a panel-rate risk for the Fold 7's 120 Hz screen",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.25"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20856,188 +20391,10 @@
    "from": ""
   },
   {
-   "id": "TXD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.44, D3.21: compare before folding in"
-   ],
-   "text": "After a large update emptied the pipeline cache, the first scene entry built 100–200 pipelines at once: one 15–23 s freeze, and under 0.5 s at the same moment from the next run on (a project collaborator's comment on Banana Native issue #636, AYN Odin 3, 27 Nov 2026).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 18; adds to D3.21 and D18.44 (a new cache's first session is a warm-up)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.44",
-    "D3.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TXD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.4: compare before folding in"
-   ],
-   "text": "DroidPlay Core 0.8.14 (25 Nov 2026, PR 552): Ocarina's replay thread uses 5 ms and its completion thread 8 ms less CPU a frame; the same notes keep Tears of the Kingdom's GPU clock up by default because looking at the sky let Qualcomm's governor drop the GPU to 160 MHz and the frame rate to 20. Devices not named for the CPU figures.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 18; a sibling runner's CPU work, beside D7.4",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TXD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.32: compare before folding in"
-   ],
-   "text": "Hokkaido's release notes (0.6.5 to 0.7.1, Nov 2026): \"Ocarina of Time will no longer be optimized for 12 GB devices\", 16 GB is recommended, and \"The phone heats up during long sessions and slows down until it cools\"; tested on Galaxy S26, S24 and S25.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 18; adds to D4.32 (Hokkaido's engine choice)",
-   "links": [
-    4,
-    18
-   ],
-   "touches": [
-    "D4.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "Banana Native's memory notes (v0.3.54 = `41b24b42ee`, public mirror Kaoz625/BananaNative, `docs/reference/memory.md` lines 511–513, read 4 Dec 2026): on Turnip some vertex and mesh shaders take 8–22 s to compile every run, and three or four such compiles at once held 27,000 blocks, 4.1 GB and 54,000 memory maps and took free memory under 1 GB (up to 2,500 major page faults a frame); on a Galaxy S25 with Turnip Gen8 V39-patched, one long prewarm build at a time brought frame time p95 to 17.7–19.4 ms against 30–38 ms before.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"Verdict table\"",
-   "belongs_to": "link 18; adds to TKD6 (staged: the 50 % map gate) and D7.23; overlaps XZD11 (the Galaxy S25 on Turnip: free memory under 1 GB, up to 2,500 major page faults a frame, 17.7–19.4 ms after the fix), re-read here at the source",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Two Banana Native items read by title only (bodies unread, need opening): issue #627, Prepare (`:pack`) died 9 times in 32 minutes during gameplay on a 16 GB AYN Thor (23 Nov 2026); PR #777 (opened 1 Dec 2026), a foreground service so that a suspended game is not the first one the low-memory killer ends.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-   "belongs_to": "link 18; adds to TQD3 (staged: a foreground-service process counts as not visible under Android 17's limiter)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UBD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.16: compare before folding in"
-   ],
-   "text": "— No Fold 7 issue was found in Banana Native's tracker (search \"Fold\", 2 Dec 2026), and GameNative's tracker had no issue on Android 17's memory limiter (two unrelated pull requests).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-   "belongs_to": "link 18; adds to D18.16 (the nearest phones)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.8",
-    "touches B18.8, D18.4: compare before folding in"
-   ],
-   "text": "Banana Native's development branch was 696 commits ahead of v0.3.54 on 2 Dec 2026; its merges of 30 Nov–1 Dec include #700 (texture-cache give-back), #576 (prewarm before play behind a compiling-shaders screen), #655 (pause Prepare while a game runs) and #602; no release holds them.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-   "belongs_to": "link 18; adds to D18.4 and B18.8 (#655 left out of the F7 build)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "B18.8",
-    "D18.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "UBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21172,63 +20529,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TPD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.22, D7.2: compare before folding in"
-   ],
-   "text": "On an AYN Odin 3 (system driver, Kokiri standing spot, 30 cap, 4 runs an arm; Banana Native's Ocarina game note, 26 Nov 2026) v0.3.0 ran 26.5 ms of GPU p50 against 31.9 ms on v0.3.51 with the launcher settings made equal; v0.3.0 also skipped 49 mesh-shader draw groups. The larger gap players saw, \"about 16 ms with these add-ons on\", came from stored Quality, Max resolution, Texture pool x2 and Full vegetation, the 30 against 60 cap and the restored mesh draws, so those account for roughly 10 ms of it [inferred, the note's subtraction]. Quote read in the banana-state verification note, row 20",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Levers\"",
-   "belongs_to": "link 18; adds to D7.2 and D18.22 (the add-ons are the costly part of an old-against-new comparison, not the new build)",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D18.22",
-    "D7.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.22, S18.8: compare before folding in"
-   ],
-   "text": "Banana Native's wiki (Settings: Performance and Getting Higher FPS, 16–21 Nov 2026): on Qualcomm's driver in Kokiri Forest, Classic render passes, Instanced draws and Background pipelines each made \"no change\"; the \"no change\" rests on the maintainers' Adreno 840 phone",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Levers\"",
-   "belongs_to": "link 18; adds to D18.22 and S18.8 (keeping them off costs nothing on the system driver)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.22",
-    "S18.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21252,7 +20556,7 @@
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21734,36 +21038,10 @@
    "from": ""
   },
   {
-   "id": "KBD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11: compare before folding in"
-   ],
-   "text": "Starting a New Game raises Ocarina's PSS from 2.7 to 5.3 GB (report 07, labelled measured; no device or runner named, needs its source)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 18; adds to D3.11",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21788,7 +21066,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21813,7 +21091,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22851,37 +22129,10 @@
    "from": "KWD2, C5.13, D10.51"
   },
   {
-   "id": "KTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.5, S18.6: compare before folding in"
-   ],
-   "text": "Keep cave walls' history in Banana Native's release notes: v0.3.15 (13 Nov 2026) made the Qualcomm cave-wall fix (#210) an option, off by default because \"it slowed some phones\" (Game settings › Game › Keep cave walls (Qualcomm)); v0.3.40 (16 Nov 2026) made it switch live",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.1",
-   "belongs_to": "link 18; adds to D6.5, S18.6",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.5",
-    "S18.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "KTD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22903,31 +22154,10 @@
    "from": ""
   },
   {
-   "id": "KTD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Neither `DM_VK_PUSH_AFTER_SET` (#661) nor `DM_VK_FS_NAN_ZERO` (#662) is in Banana's switch list on `android` at `f885e9e7` (`docs/env_switches.tsv`, read 5 Dec 2026): both live only in their open pull requests, and in the F7 build",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.1",
-   "belongs_to": "link 18; adds to KQD10",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KTD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22948,7 +22178,7 @@
    "id": "KTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22988,60 +22218,10 @@
    "from": ""
   },
   {
-   "id": "KVD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.12: compare before folding in"
-   ],
-   "text": "AYN Odin 3, System driver, Kokiri standing spot, Performance preset, 60 fps cap (game note, 26 Nov 2026, build `ba6094da`): Full vegetation on cost +0.3 ms of GPU at the median (30.3 against 30.0 ms; 2 of 6 pairs, n = 2 against 3) and `DM_OOT_LOD_SCALE=0.5` −1.15 ms (5 of 9 pairs); both 95 % intervals cross zero, so neither is separable from stock there",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.7",
-   "belongs_to": "link 18; adds to D18.12, TYD1 (the Adreno 840's 1.7 ms)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KVD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.12: compare before folding in"
-   ],
-   "text": "Full vegetation off leaves out seven reviewed depth-and-colour draw pairs of near-field ferns and leafy plants everywhere; three other pairs stay drawn because their shaders declare guest writes (game note at `f885e9e7`): a constant omission, not pop-in",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.7",
-   "belongs_to": "link 18; adds to D18.12",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.12"
-   ],
-   "from": ""
-  },
-  {
    "id": "KVD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23062,7 +22242,7 @@
    "id": "KVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23088,7 +22268,7 @@
    "id": "KVD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23109,7 +22289,7 @@
    "id": "KVD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23135,7 +22315,7 @@
    "id": "KVD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23156,7 +22336,7 @@
    "id": "KVD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23182,7 +22362,7 @@
    "id": "KVD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23203,7 +22383,7 @@
    "id": "KVL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23221,60 +22401,10 @@
    "from": "KVD8, D6.11"
   },
   {
-   "id": "KUD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.4: compare before folding in"
-   ],
-   "text": "PR #576 (merged into `android` 30 Nov 2026): on a start whose pipeline cache lacks earlier runs' pipelines, the game waits until the prewarm list is made, with a Compiling shaders screen (count, time left, Skip) from 1 s in; the hold admits 4 compiles at once (`DM_VK_PREPARE_SLOTS`), fewer when memory or memory maps run short and 1 under RAM saver Strong, but Turnip keeps 1 unless set; it ends after `DM_VK_PREPARE_MAX_S`, 300 s (also in `docs/env_switches.tsv` at `f885e9e7`); the prewarm threads now save the cache during the hold, as before runs of Ocarina on Turnip stopped at 90 s and 200 s of a 204 s hold had saved nothing",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.4",
-   "belongs_to": "link 18; adds to D18.4 (Preview's 90 s hold)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KUD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C18.3: compare before folding in"
-   ],
-   "text": "The log attached to Banana issue #248 (Galaxy S25, Android 16, v0.3.20, System driver `0x80320040`, a warm start): the prewarm made 4,250 of 4,389 pipeline keys of earlier runs in 3.6 s on 4 threads, and by frame 300 the run had 3,634 graphics and 616 compute pipelines, 1,466 ms creating, 1 draw skipped waiting, background compiles 3 at once by memory",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.4",
-   "belongs_to": "link 18; answers KQD7 (staged as a lead); adds to C18.3",
-   "links": [
-    18
-   ],
-   "touches": [
-    "C18.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "KUD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23300,7 +22430,7 @@
    "id": "KUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23325,7 +22455,7 @@
    "id": "KUD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23346,7 +22476,7 @@
    "id": "KUD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23367,7 +22497,7 @@
    "id": "KUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34987,7 +34117,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 121,
+   "staged": 119,
    "nothing to fold in": 15
   },
   "research/gamenative": {
@@ -35005,7 +34135,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 30,
+   "staged": 29,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {

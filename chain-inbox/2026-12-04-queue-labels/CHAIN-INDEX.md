@@ -608,30 +608,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link17-01.md
 
 - **Title:** research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
-- **Labels used:** [doc] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-01.md
 
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
-- **Labels used:** [other] [doc] [report] [inferred]
+- **Labels used:** [other] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
 - **Title:** research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
-- **Labels used:** [8E] [other] [doc] [lead]
+- **Labels used:** [8E] [other] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 16 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link3.md
 
 - **Title:** research/fps, link 3: sibling Ocarina runners on the Adreno 830, and the memory check
-- **Labels used:** [8E] [doc] [report] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-03.md
 
@@ -650,9 +650,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-05.md
 
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
-- **Labels used:** [8E] [other]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 0 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
@@ -715,7 +715,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
@@ -841,7 +841,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
 - **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -853,16 +853,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link17.md
 
 - **Title:** research/objects, link 17: Ocarina's distance and vegetation settings, items, and Banana Native's diagnostic tools and switches
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 10 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link18.md
 
 - **Title:** research/objects, link 18: Banana Native's warm-up hold, pipeline-cache saves and the game's own look
 - **Labels used:** [F7-other] [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link3-01.md
 

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 7; not cited: 0.
-- Sections: 93; in the chain: 58; not cited yet: 35.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 30 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 59; not cited yet: 34.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 29 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -19,7 +19,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 0. Builds, and where to look | **not cited yet**; staged as KPD1 |
 | 1. Objects vanish, blink or flicker | (inside it) |
-| · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67 |
+| · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67, D18.320 |
 | · 1.2 Occlusion counting must stay on | D6.86, D6.87 |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90, D10.299 |
 | · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104, D11.262, D12.467 |
@@ -28,14 +28,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.1 Shaders built while you play | D6.80 |
 | · 2.2 Draws skipped while pipelines compile | D6.57 |
 | · 2.3 Effects missing or frozen the first time (compute) | D6.58 |
-| · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | **not cited yet**; staged as KRD8, KUD1, KUD2 |
+| · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | D18.324, D18.325 |
 | · 2.5 The pipeline cache is lost or reset | **not cited yet**; staged as KUD3, KUD4 |
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | D6.93 |
-| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D12.468 |
+| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D12.468, D18.322, D18.323 |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
 | · 2.9 Items and effects | D6.76, D6.77 |
 | 3. Objects turn gold, white, green or another wrong colour | (inside it) |
-| · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | D6.52, D6.70, D6.71 |
+| · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | D6.52, D6.70, D6.71, D18.321 |
 | · 3.2 Clothes change colour with distance (Qualcomm) | D6.72, D6.73 |
 | · 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | D6.81 |
 | · 3.4 The whole frame white and gold (lightmap layer carried as float bits) | D6.94, D6.95, D6.96 |

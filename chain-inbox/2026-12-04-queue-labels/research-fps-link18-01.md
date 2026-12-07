@@ -1,6 +1,6 @@
 # research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 
-> **Slice:** `research-fps-link18-01` · **Prefix:** `TW` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 6 data lines (as staged: 2 of 19) (marked `src` or `repo`)
+> **Slice:** `research-fps-link18-01` · **Prefix:** `TW` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 2 of 19) (marked `src` or `repo`)
 
 The most useful new fact: Banana Native PR #629's 30 fps readings at every third report (Deku Tree B1, the Kokiri path, the forest exit) were taken with the AYN Odin 3 Portal at thermal status 3, so the light-scene 30 held on a hot same-chip handheld with a fan; the fact-check note quotes the PR. The earlier Ocarina ledger adds the replay's cost centres on the maintainers' Adreno 840 phone (occlusion queries 6.9 ms, event waits 3.5 ms, mesh draws 7.8 ms in the house but 12–19 ms in the forest) and an Adreno 740 frame profile, none re-read at its origin. Most of the frame-generation note is already staged (YAD10–YAD31), and the same-chip table is in D7.2, D6.5 and D6.8. Almost every line here is `report`: the Banana Native forge cannot be opened from this container, and the Anka README on `main` no longer carries the figures the reports quote.
 
@@ -24,12 +24,7 @@ The most useful new fact: Banana Native PR #629's 30 fps readings at every third
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TWD6 | On 2 Dec 2026 Banana Native had no pull request for multi-threaded replay or draw batching; only the nx2android fork has a "Multithread replay" option, for its own ports | [doc] | report | [fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), "Dead ends" | link 18; no upstream lever for the replay's per-draw cost (TWD11) is in sight |
-| TWD7 | The `oot-perf`, `oot30-xlate`, `oot30-submit` and `oot-30fps` branches are not in Banana Native's public repository: they stayed in the previous lead's private repository | [doc] | report | [fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), "Dead ends" | link 18; the barrier fix of TWD12 and the translator fix of TWD14 cannot be picked into an F7 build |
 | TWD10 | With mesh draws off (`DM_VK_MESH=0`) on the maintainers' Adreno 840 phone (system driver, Banana's game note): Link's house 25.5 → 17.7–18.8 ms of GPU a frame, Kokiri Forest 50–55 → 36–38 ms; report 07 sums both as "about 7 ms", though the forest figures differ by 12–19 ms | [other] (Adreno 840 phone) | report | [fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2 | link 3; refines D3.8 ("mesh draws about 7 ms in house and forest") |
-| TWD13 | Ocarina's submission time in Kokiri was 5–8 ms a frame on a Mac, against 25–55 ms of GPU time on phones, so report 07 ranks thread affinity low and pins the replay thread only if submission passes 10 ms | [other] (a Mac) | report | [fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 2 | link 18; no phone submission figure exists (the owner's logs give CPU time per frame, D5.36) |
-| TWD18 | Banana Native issues #397 and #405 report crashes in Hyrule Field and Dodongo's Cavern, besides the memory kills, as risks to a 20–30 minute Ocarina session (issue list as report 07 read it) | [report] | report | [fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 3 | link 18; adds to D3.11 (the memory kills); whether either is fixed in v0.3.54 is not recorded |
-| TWD19 | Full vegetation off moved Kokiri Forest's GPU time from 42.7 to 41.0 ms on the maintainers' Adreno 840 phone (system driver, Banana's wiki), about 4 % | [other] (Adreno 840 phone) | report | [fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 4 | link 18; adds to D18.12 and C6.2 (Full vegetation off is part of Recommended and the frame-rate profile; its gain is small); staged again as TYD1 |
 
 ## Logic
 
