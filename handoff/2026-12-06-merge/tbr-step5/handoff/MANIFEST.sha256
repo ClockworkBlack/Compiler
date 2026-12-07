@@ -1,5 +1,5 @@
 38c3de4b9f4d1fe352d1b4a32690bbeb503c8143874a2cfd34851864f364fc2d  /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-1.md
-c6c0aa8d3e4b84da8d7a79412c6c40ca0c0311deec726365bd240b59fda00b92  /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
+2a484ed544e8fcf23a1a9994788e67bc5f3e25a2a202f1678d15af4e6372a3ae  /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
 99674f80da36dabb77d1e7d270858f9764817e7fe3608c5d530ee872fd150683  /home/user/Compiler/handoff/2026-12-06-merge/step5/batch-S.tsv
 8358f738407856370f9eef4529e394b3513bf44c5704c718583fc2edd058f2d5  /home/user/Compiler/handoff/2026-12-06-merge/step5/gold-S.jsonl
 ae03154db9834bae3952df87b40684f940fab3dece69e8a4c7bc8624c2d6ddb1  /home/user/Compiler/handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl
@@ -12,7 +12,7 @@ b22af45060bd87490e5b69a1b955d5b4e3080979c76612416685720b48e1d309  /home/user/Com
 7f58a4348d14883fdb79a4fca72f2abd74c166475361625cfe96c6f029e5ce73  handoff/ARTIFACTS.txt
 dac133162e877128fbdf6e1b97091de5b1476daf304c5a1a75565e48177f0e8f  handoff/BUDGET.json
 97243716253759ebf312a48ae193c948c46eaa487be38365e6224cb0a8541e9b  handoff/HANDOFF.md
-60f36c81a7b2648d10706a70541cf24e20ac35a4f2fa7fd0faaa897d2682c73c  handoff/LEDGER.md
+f25180fcfb86e661c28016ad11578f71190d2abdf7322f6f6c150fb5694e3380  handoff/LEDGER.md
 c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
 b63c3714496d507017175c5f6fc663fb7f4b24d96178a3ba13d4eadc1a6a9b4a  handoff/PLAN.md
 286c47f0affe70786d73b27dc4a899405fd48c7d8740d31a2f0a1a59c64a112f  handoff/ROOT
@@ -20,7 +20,7 @@ b63c3714496d507017175c5f6fc663fb7f4b24d96178a3ba13d4eadc1a6a9b4a  handoff/PLAN.m
 eb3921985e68d60609c50676bdfb17acb397f59af27ac0784e5aba7d2af45bd4  handoff/checks/step-4.txt
 1cde2f0df2ee74a1367fede5fa182e3ac37ce267b5b11069f3dd0a312ea155b5  handoff/context/decisions.md
 44f60d81311fb5c485fcfded151f56fe8bbfe393de2ba442f16cce98b0a6f21b  handoff/context/request.md
-56912b35505c3b77c97f38ada5e5720ff970e3259cfdafc6c5009c96db98f437  handoff/handovers.json
+4079e5a6fcdda37ed44d9db45d77eda67b8c07f657f6f115412dba611b73eed3  handoff/handovers.json
 c84825b24a2f30e31d82725379b891bbb9d289788fed826711a6bd3ea86453cc  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-1.md
 19d43d09e4271a5010397525777cbc574086d4d81222516e92a49a26765ae6c1  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-3.md
 a50b6c402614fb54ec55c3016d11390a36609ee5848d25b9df09e74339c5e59c  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-4.md
@@ -28,5 +28,6 @@ a50b6c402614fb54ec55c3016d11390a36609ee5848d25b9df09e74339c5e59c  handoff/handov
 f8f349cae7f38c956ebe66d6c24e006e78b8027f8e071c159b4381c0951f3706  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-6.md
 5c1b0ab77d1c7ec7b4941201c21c42ccb0883df3d13b66c77196b01694a159e0  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-7.md
 d331c4191a7d1a77dc2692385e14e0904835af14ebaf6fe9c53b8398c66de996  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-8.md
-0e6144466261e07bf77320aa7fa3de69ed911db44843b6d647742455d9ba27be  handoff/metrics.jsonl
+0f359c40adca28ddaeb7ec741b68e358ec2341f96a77021f3278bdc0691721d2  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-9.md
+b76dd7e8f8f6e7a00226cc4fe32980fb61ec7d476a9c655cca46281ef275c7b6  handoff/metrics.jsonl
 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  handoff/sessions.json
