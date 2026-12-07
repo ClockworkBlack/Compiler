@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L11.29	ok	chain D11.60,D11.63,D6.35 and run E log lines 12956-12981 via chain show; arithmetic	none	none
+L11.30	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.31	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.32	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.33	ok	chain-inbox/2026-12-05-expert-measurement-gaps/derived.tsv lines 8,18,32	none	none
+L11.34	ok	chain-inbox/2026-12-04-fold7-runs/timeline.tsv (recomputed cycles per cap, draws), D20.39, D20.63	none	none
+L11.35	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.36	ok	chain D20.77,D5.60,D10.57,O9.19; kit heat.py/bench.py	none	none
+L11.37	ok	kit/f7kit/heat.py judge/read, bench.py:166-217,731-746, cli.py:1018-1038, heatlog.py format_table, make_timeline.py	none	none
+L11.38	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.39	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.40	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.41	ok	src: mesa src/freedreno/vulkan/tu_device.cc at d6cc2dc2e4 (no pipeline_binary etc.); research/vulkan/01 Roadmap 2026 list; D12.343, D11.29	none	none
+L11.42	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.43	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.44	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.45	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.46	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.47	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.48	wrong	D11.113,D11.4,D11.6 and D11.12	the line says the cap sat at 282 MHz on four lines; D11.4 (and the 1 Dec log) read 222 MHz on 4 lines at status 4 (160 MHz on 22)	replace 'on the four lines at 282 MHz it kept the vote' with 'on the four lines at 222 MHz it kept the vote'
+L11.49	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.50	ok	research/memory-maps/01 sec 5 lines 99-114, 03 lines 36-37,68,97; D18.112/136/157/174/176	none	none
+L11.51	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.52	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.53	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.54	ok	D11.148-150,D11.92; arithmetic	none	none
+L11.55	ok	D11.175,D11.176,D10.24; arithmetic	none	none
+L11.56	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.57	ok	D11.205,D11.206,D11.7; arithmetic	none	none
+L11.58	ok	D11.191,D11.204,D11.35; arithmetic	none	none
+L11.59	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.60	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.61	ok	chain show of every cited ID and its source section; kit/mesa/report cross-read	none	none
+L11.62	wrong	D11.222,D11.202,D11.165; arithmetic	1,200 ÷ 1,100 = 1.09, not 1.29 (the 9 % in the same sentence and D11.222's 'up to 9 % faster' agree with 1.09)	replace '(1,200 ÷ 1,100 = 1.29)' with '(1,200 ÷ 1,100 = 1.09)'
