@@ -40,3 +40,6 @@ Lead, resume 15, 17:45 UTC: weekly 84% (MEASURED). The source trees at the pins 
 
 --- 2026-12-07T18:10:52+00:00 ---
 Resume 16: waves 4e-4g (W4-69..104) launched together at 86 % weekly (gate 86 + 36 x 0.14 <= 93), all checked and scored; weekly 90 % MEASURED at 18:06 UTC; fixers wait for the reset
+
+--- 2026-12-07T18:42:52+00:00 ---
+7 Dec 18:45 UTC, the owner, on everything but the Sonnet pass at 90 % weekly: "Go til 97%". So: stop by 97 % weekly, launch no agent at 95 % or more; wave-4 fixes first (wrong, stale, unsure), then the partly lines in link order.
