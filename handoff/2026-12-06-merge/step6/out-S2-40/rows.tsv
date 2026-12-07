@@ -2,3 +2,35 @@ id	verdict	sources_read	finding	fix
 O10.34	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md claims 28,29,36,39 and lines 227-251; chain show D10.102, D10.134, D10.215	none	none
 O10.35	wrong	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md line 10, cpu-heat-09 (588 against 238); chain show D10.104	Row says the power coefficients are "238 and 581"; source and D10.104 give 238 and 588 (CPUs 6-7 <588>).	Replace "238 and 581" with "238 and 588".
 O10.36	ok	research/13-measurement-gaps/notes/gap-gpu-clock-readers.md gpu-clock-43 and line 306; chain show D10.235, D10.220, L10.49	none	none
+D11.1	ok	research/adreno-830/README.md section 2 "Identity" (lines 50-55); chain show D11.277, L11.26	none	none
+D11.2	ok	research/adreno-830/notes/verification/platform-vendor-features.verify.md pv-54, item 7 (Rev D -AB/-AC 4.47 GHz; Rev A -AB 4.32 GHz); README "Identity"; chain show D11.208, D11.279	none	none
+D11.3	partly	research/adreno-830/notes/silicon-architecture.md Table 2; README "Clock steps and memory bus"; chain show D11.82, D11.107	The 15 steps, the 222 start, the other bins' tops (900-1,150) and the standard 8 Elite's 1,100 all match. But "Not read on a Fold 7" is out of date: D11.82 reads the same table, bin 5, in the Fold 7's own SM-F966U source (mirror), and D11.107 reads the 15 steps over adb on the phone; neither is named in the marks.	Replace "Not read on a Fold 7." with "Not read on a Fold 7 when written (read later: D11.82, D11.107)." and add "Refined by D11.82, D11.107." after the existing marks.
+D11.6	ok	research/adreno-830/notes/silicon-architecture.md Table 3 (lines 188-209)	none	none
+D11.7	ok	research/adreno-830/notes/silicon-architecture.md Table 3 and "Contradictions" (line 861); README lines 63-76	none	none
+D11.9	ok	research/adreno-830/notes/performance-power-observability.md lines 20-22; verification/performance-power-observability.verify.md perf-power-obs-20, 24, finding 20; README section 6.2 "The busy burst"	none	none
+D11.10	ok	research/adreno-830/README.md section 6.1 (line 539), Power check finding 1	none	none
+D11.11	ok	research/adreno-830/README.md section 6.2; kit/f7kit/bench.py lines 55-57, 225-227	none	none
+D11.12	ok	research/adreno-830/README.md line 391; research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log; chain show D11.107; STATE.md "The phone"	none	none
+D11.14	ok	research/adreno-830/README.md section 7 table and text (lines 626-666)	none	none
+D11.15	ok	research/13-fold7-firmware-and-android/01-firmware.md lines 81, 91, 96, 123-124; adreno-830/README.md section 7 build list	none	none
+D11.16	ok	research/adreno-830/README.md section 3.1 line 194, section 7; notes/verification/horizon.verify.md lines 168, 179-196	none	none
+D11.17	ok	research/adreno-830/README.md section 3.1 table; notes/verification/stock-driver.verify.md line 30 (ten builds, 4316f069ec not among them)	none	none
+D11.21	wrong	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log lines 163, 164, 241, 368; adreno-830/notes/stock-driver.md stock-driver-25, -29	The image heap line ("image heap 15103 MiB ... MemTotal 15103 MiB") is log line 368, not 362; the other cited lines (163, 164, 241) are right.	Replace "(line 362)" with "(line 368)".
+D11.22	ok	research/adreno-830/notes/stock-driver.md stock-driver-33, -35, -40, line 82; stock-driver.md lines 72-82	none	none
+D11.23	ok	research/adreno-830/notes/stock-driver.md lines 64-68, feature matrix lines 373-442	none	none
+D11.24	ok	research/vulkan/08-android-and-adreno.md section 2 table and line 68; adreno-830/notes/stock-driver.md lines 72-82	none	none
+D11.25	ok	research/adreno-830/notes/verification/stock-driver.verify.md lines 14, 36, 38, 133	none	none
+D11.26	ok	research/vulkan/01-vulkan-in-december-2026.md lines 7, 9, 12, 25-27, 122; chain show D11.111 (newest spec now 1.4.370, marked as partial replace)	none	none
+D11.28	ok	research/adreno-830/notes/verification/stock-driver.verify.md lines 99-125 (Q2); notes/platform-vendor-features.md lines 419-424, 445	none	none
+D11.29	ok	research/adreno-830/README.md section 7 (Android 17 loader: six extensions, 13 entries, IMMEDIATE/FIFO_RELAXED still refused)	none	none
+D11.30	ok	research/adreno-830/README.md section 7 ("The proof is a natural experiment", a97e8c1cc4 512.800.74)	none	none
+D11.31	ok	research/adreno-830/README.md section 7 "What the driver itself adds"; notes/verification/horizon.verify.md item 4	none	none
+D11.32	ok	research/adreno-830/README.md section 3.1 defects table (lines 188-194)	none	none
+D11.33	ok	research/adreno-830/README.md section 3.1 "How it changes"; research/13-wine-proton/02-open-questions-answered.md line 149	none	none
+D11.35	ok	research/adreno-830/README.md lines 134-136; chain show D11.27 (891.14 tile memory heap on the 830)	none	none
+D11.36	ok	research/adreno-830/README.md "Ray tracing, mesh shading and the AQE"; notes/verification/silicon-architecture.verify.md C01, C35-C38; 13-fold7-firmware-and-android/01-firmware.md line 43	none	none
+D11.39	ok	research/adreno-830/README.md lines 112-119 (UBWC 5, BC, system cache)	none	none
+D11.40	ok	research/adreno-830/notes/verification/performance-power-observability.verify.md perf-power-obs-02, -03, lines 126-129; README lines 138-148	none	none
+D11.41	ok	research/adreno-830/notes/verification/performance-power-observability.verify.md perf-power-obs-06, -14; README line 156	none	none
+D11.43	ok	research/adreno-830/notes/stock-driver.md lines 92-100, stock-driver-55; log lines 158-160 of the 1 Dec Banana Native log	none	none
+D11.44	ok	research/adreno-830/notes/verification/platform-vendor-features.verify.md pv-54, pv-64; 1 Dec log line 58	none	none
