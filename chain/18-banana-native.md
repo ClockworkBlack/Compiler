@@ -13,7 +13,7 @@
 | [2](18-banana-native.2.md) | D18.51–D18.137 · L18.19–L18.25 · B18.14 · O18.9–O18.11 |
 | [3](18-banana-native.3.md) | D18.138–D18.219 · L18.26–L18.37 · O18.12–O18.13 |
 | [4](18-banana-native.4.md) | D18.220–D18.314 · L18.38–L18.42 |
-| [5](18-banana-native.5.md) | D18.315–D18.325 |
+| [5](18-banana-native.5.md) | D18.315–D18.327 · L18.43–L18.49 |
 
 ## How it works
 
@@ -84,7 +84,7 @@
 | L18.1 | D18.6, D18.14, L3.6 | The GPU sets Ocarina's pace: the code runs natively, and mesh work goes through the app's own compute path, which the one driver-side alternative measured on this chip did not beat. |
 | L18.2 | D18.8, D18.9, D3.21, D18.34, D5.17, D6.22 | A driver's first start, a new build of it (a firmware update) or a fresh install starts an empty pipeline cache, which Export pack does not carry; a switch back to a warmed driver does not. Each costs a slow first session (the F7 build's picks shorten it, D6.22), so no driver change during tests and no update (C5.5). |
 | L18.3 | D18.10, D18.12, D18.13, D18.17, D3.7 | The system driver stays for Ocarina: Recommended picks it, same-chip Turnip runs 1.1–2.2× slower, and 891.14 is not shown faster and has lost the GPU and stalled for seconds on this chip. A driver A/B comes only after run A. |
-| L18.4 | D18.18, D18.9, D3.21, D18.19 | A driver test counts only if the log's driver line shows the driver that was picked, and the first session on a driver is a warm-up. |
+| L18.4 | D18.18, D18.9, D3.21, D18.19 | A driver test counts only if the log's driver line shows the driver that was picked, and the first session on a driver is a warm-up. Refined by L18.47. |
 | L18.5 | D18.15, D18.16 | The app already works around this driver's gaps, and the nearest phones' figures were throttled, ended in a crash or came from a faster chip, so they set no bound for this phone. |
 | L18.6 | D18.22, D18.26, D18.43, D7.1, C6.2, C5.2, C7.5 | Report 13's starting values stand, except: caps of 30 or 20 only; Keep GPU clock up and frame generation off; Draw distance Medium only in the frame-rate profile; 16:9; Background pipelines off once warm, and only in the picture profile. |
 | L18.7 | D18.23, D18.24, D18.46, D18.47, D5.13, D5.50, D5.27, D7.33 | **Partly replaced by L18.23.** Was: "In the official app the cap's floor asks for, and most likely holds (D5.50), the top clock here in every scene, menus included: heat, not a saving. F7 patch 0005 is the fix: the floor follows the frame, keeping the top clock near the frame period, where #710's floor of 0 risks a stuck 20 from a 60 cap, late frames at 30 (D7.33)." |

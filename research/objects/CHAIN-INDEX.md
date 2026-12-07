@@ -31,7 +31,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | D18.324, D18.325 |
 | · 2.5 The pipeline cache is lost or reset | **not cited yet**; staged as KUD3, KUD4 |
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | D6.93 |
-| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D12.468, D18.322, D18.323 |
+| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D12.468, D18.322, D18.323, D18.326, D18.327 |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
 | · 2.9 Items and effects | D6.76, D6.77 |
 | 3. Objects turn gold, white, green or another wrong colour | (inside it) |

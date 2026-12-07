@@ -27,7 +27,6 @@ The most important finding answers a staged lead: the Galaxy S25 warm start behi
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KUL1 | A warm cache on the same chip and driver family brings a start to play in seconds with almost no skipped draws (4,250 pipelines in 3.6 s, 1 skip on a Galaxy S25). A run on this phone that skips hundreds of draws or holds for minutes therefore ran on a cache that was empty or thrown away, and is a warm-up, not a test | KUD2, D3.21, C18.3 | link 18 (C18.3) |
 
 ## Open items
 

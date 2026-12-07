@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 360; not cited yet: 134.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 119 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 365; not cited yet: 129.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 114 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -346,7 +346,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Pacing on the Fold 7 panels | D7.120, D7.121, D7.122, D10.272, D10.273, D10.274, D10.276, D18.283 |
 | Where to cap | (inside it) |
 | · PC and Linux evidence | D7.173, D7.174 |
-| · GameNative (GTA V) | **not cited yet**; staged as TQD11, TQD12, TQD13 |
+| · GameNative (GTA V) | D17.86, D17.87, D17.88 |
 | · Banana Native (Ocarina) | D3.29, D5.249, D7.76, D18.128, D18.129 |
 | No-root measurement on Android 17 | D7.175, D7.176, D7.177, D18.285 |
 | · Recipe | (by its parent section) |
@@ -413,7 +413,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD46 |
-| Claims | D5.400, D5.401, D5.489, D7.128, D7.129, D7.130, D7.131, D10.281, D10.282, D10.283, D10.284 |
+| Claims | D5.400, D5.401, D5.489, D7.128, D7.129, D7.130, D7.131, D10.281, D10.282, D10.283, D10.284, D17.89 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD46 |
 | Measurement tables | D5.402 |
 | Levers | D10.283, D10.284 |
@@ -442,7 +442,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | First-test protocol for the owner | D8.56, D8.57, D8.58, D17.54 |
 | Levers | **not cited yet**; staged as TUD3, TUD6 |
 | Contradictions with the earlier reports | D8.59, D16.60 |
-| Dead ends | D8.75 |
+| Dead ends | D8.75, D17.90 |
 | Open questions | **not cited yet**; staged as research-fps-link8-01 |
 | Sources | **not cited yet** |
 
@@ -480,14 +480,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as research-fps-link16-01 |
-| Claims | D7.148, D16.97, D16.98 |
-| Verbatim quotes (25 words or fewer) | D12.461 |
+| Claims | D7.148, D16.97, D16.98, D17.95, D17.96, D17.97, D17.98 |
+| Verbatim quotes (25 words or fewer) | D12.461, D17.91, D17.92, D17.93, D17.94 |
 | Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
 | · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12 |
-| · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
-| Levers | D17.80 |
+| · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | D17.99, D17.100 |
+| Levers | D17.80, D17.101 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TZD3 |
 | Dead ends | D8.76 |
 | Open questions | **not cited yet**; staged as XYD9 |
@@ -519,7 +519,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V settings, files and launch options ranked by the CPU and GPU work they remove
 - **Labels used:** none
-- **Cited as a whole by:** D7.22, D14.53
+- **Cited as a whole by:** D7.22, D14.53, D17.102
 
 | Section | Chain lines |
 |---|---|
@@ -676,7 +676,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
 | · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3 |
 | · 7. Vulkan driver and firmware | D12.347 |
-| · 8. In-game settings | **not cited yet**; staged as UCD5 |
+| · 8. In-game settings | D17.102 |
 | · 9. Phone, Android and Samsung settings | **not cited yet**; staged as TTD9 |
 | · 10. Frame cap strategy | D16.99 |
 | · 11. A/B list, protocols and pass/fail rules | **not cited yet**; staged as research-fps-link13-02 |
@@ -744,7 +744,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Claims | D18.272 |
-| New findings | D7.153, D16.100, D16.101, D18.303, D18.304 |
+| New findings | D7.153, D16.100, D16.101, D17.103, D17.104, D18.303, D18.304 |
 
 ### notes/verification/cross-memory-stability.verify.md
 
@@ -762,7 +762,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-pacing-measurement.md
 - **Labels used:** none
-- **Cited as a whole by:** D14.368, D18.29, D18.284, D18.285
+- **Cited as a whole by:** D14.368, D17.88, D18.29, D18.284, D18.285
 
 | Section | Chain lines |
 |---|---|
@@ -835,13 +835,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gtav-gamenative-state.md
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D17.89, D17.95
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | **not cited yet**; staged as TZD2 |
+| Verdict table | D17.105 |
 | New findings (not in the researcher's notes) | D16.33 |
-| Not done / limits | **not cited yet**; staged as research-fps-link16-01 |
+| Not done / limits | (the file as a whole) |
 
 ### notes/verification/gtav-measurements.verify.md
 
@@ -861,7 +861,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: GTA V settings, files and launch options (gtav-gtav-settings.md)
 - **Labels used:** none
-- **Cited as a whole by:** D7.8
+- **Cited as a whole by:** D7.8, D17.102
 
 | Section | Chain lines |
 |---|---|

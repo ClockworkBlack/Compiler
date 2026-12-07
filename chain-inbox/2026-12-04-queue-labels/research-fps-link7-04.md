@@ -1,6 +1,6 @@
 # research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 
-> **Slice:** `research-fps-link7-04` · **Prefix:** `TR` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 14 of 24) (marked `src` or `repo`)
+> **Slice:** `research-fps-link7-04` · **Prefix:** `TR` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 14 of 24) (marked `src` or `repo`)
 
 The most useful new fact is the energy a frame may cost: at the chain's 3.5 W budget (D5.9) and a 1.2 W base a frame may spend about 77 mJ at 30 fps and 115 mJ at 20, while D5.10's outdoor-20 estimate needs 120 to 220 mJ, so outdoor play sits past the budget unless the phone is cooled (TRL1). Two sources the earlier Ocarina ledger called missing were found and read: Swap2-Native's README gives the "30 in Kokiri, 17-18 in the heaviest views" figures on a POCO F7 Ultra, and its game note the Castle Town collapse to 0.1-0.5 fps with 5.9 GiB in swap. GameNative's adaptive cap was re-read on master for its upward probe and backoff, which the chain does not hold. Most of the rest was already in the chain or staged: the frame-generation claims (research-fps-link11), the watt budget and kit watts (research-fps-link5-01), the telemetry and the Thor's runs (D1.8, D1.9, D7.13, D7.25). The screen and brightness costs and two outside game tests could be read only in the notes.
 
@@ -33,7 +33,6 @@ The most useful new fact is the energy a frame may cost: at the chain's 3.5 W bu
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TRD12 | GameNative's adaptive cap on master (AdaptiveFpsCap.kt, raw file read 4 Dec 2026): rungs are the cap, round(3/4) and round(1/2), never under 20, so 45 gives 45, 34, 23, 36 gives 36, 27 and 30 gives 30, 23. It steps up as well as down: after 60 cycles in a row within 1 fps of the cap while the clock tuner reports spare headroom, it probes one rung up and opens all clocks; it watches 15 cycles, and after 3 grace cycles one cycle more than 3 fps under the new cap steps back down and starts a backoff of 300, 600, then 1,200 cycles (`CYCLES_PER_MINUTE` 60: 5, 10, 20 min), during which no probe starts; a clean watch commits the rung. The downward step waits while a tuner holds the clocks back. | [doc] | src | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Adaptive cap ladder (AdaptiveFpsCap.kt, master)" | link 17; adds to D17.27 (the downward rule) and D16.32 (patch 0001 keeps this probe) |
 
 ## Logic
 

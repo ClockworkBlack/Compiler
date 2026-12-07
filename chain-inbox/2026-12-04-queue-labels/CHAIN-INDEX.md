@@ -274,7 +274,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
 - **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 6 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-04.md
 
@@ -477,7 +477,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -559,9 +559,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link10-01.md
 
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
@@ -587,9 +587,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13-01.md
 
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
-- **Labels used:** [doc] [report] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13-02.md
 
@@ -601,16 +601,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link16-01.md
 
 - **Title:** research/fps, link 16: GameNative's state note, its check, and three open-question lists
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link17-01.md
 
 - **Title:** research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
-- **Labels used:** [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-01.md
 
@@ -622,16 +622,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link18-02.md
 
 - **Title:** research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
-- **Labels used:** [8E] [other] [lead]
+- **Labels used:** [8E] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link3.md
 
 - **Title:** research/fps, link 3: sibling Ocarina runners on the Adreno 830, and the memory check
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-03.md
 
@@ -659,21 +659,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 4 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link7-04.md
 
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
 - **Title:** research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link11-01.md
 
@@ -715,14 +715,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 3 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 - **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 
@@ -853,16 +853,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link17.md
 
 - **Title:** research/objects, link 17: Ocarina's distance and vegetation settings, items, and Banana Native's diagnostic tools and switches
-- **Labels used:** [other] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link18.md
 
 - **Title:** research/objects, link 18: Banana Native's warm-up hold, pipeline-cache saves and the game's own look
 - **Labels used:** [F7-other] [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link3-01.md
 

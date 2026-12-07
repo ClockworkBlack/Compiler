@@ -36,8 +36,6 @@ The most useful new fact is about the panel: the stored 1 Dec 2026 log shows Ban
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UHL1 | Besides D18.28's two switches (DEFAULT compatibility, touch boost off), two levers on the vote are untried: the change strategy ALWAYS instead of the three-argument call's ONLY_IF_SEAMLESS, and a vote after every new swapchain (today one follows each new window but not a rotation without one). Android's source supports DEFAULT as the game value but does not show which lever keeps the inner panel at 30 Hz. | UHD1, UHD3, D18.28, D18.27 | link 18 (S18.11) |
-| UHL2 | A possible, untested reason for the inner screen's return to 120 Hz: if its 120 to 30 Hz switch is not seamless, an ONLY_IF_SEAMLESS vote leaves it at 120. The first inner swapchains read 30 Hz, so this explains at most part of it. | UHD1, UHD3, D18.27 | link 18 |
 
 ## Open items
 

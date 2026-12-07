@@ -14593,57 +14593,10 @@
    "from": "XTD1, D19.10, D19.13, D16.20"
   },
   {
-   "id": "YBD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's Display Server A/B: Gamescope (default) or X11, and on X11 Compatibility Mode off can give inverted colours or crashes; the release notes claim lower latency and less memory and CPU for Gamescope, with no numbers.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Levers\"",
-   "belongs_to": "link 17; no measured reason to leave Gamescope",
-   "links": [
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "YBD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.29, S17.30: compare before folding in"
-   ],
-   "text": "GameNative offers community configs sorted by \"Same device\" and a \"use known config\" action; a config can pin old components.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Levers\"",
-   "belongs_to": "link 17; adds to D17.29 and S17.30: a config may change the driver or Wine under a test",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.29",
-    "S17.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:25",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14669,7 +14622,7 @@
    "id": "YBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14686,7 +14639,7 @@
    "id": "YBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14703,7 +14656,7 @@
    "id": "YBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17332,37 +17285,10 @@
    "from": "TCD9, TCD15, TCD10, XWL5, D6.23, C6.4"
   },
   {
-   "id": "TCL7",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.7"
-   ],
-   "text": "With the cache warm (QAD11), the Background pipelines switch had three pipelines to decide in runs A and E together (TCD16): shaders first met in that run, made in 67–342 ms. Off, each would have held one frame for well under half a second instead of costing up to 5 skipped draws; D18.43 puts the same choice at a hitch of seconds on an Odin 3 [inferred]. With the list unfinished the picture differs: on 2 Dec most pipelines the prewarm had not reached were made on the frame path whatever the switch said, which is B18.7's reason for not holding the prewarm.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (D18.22, D18.43, B18.7)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "B18.7",
-    "D18.22",
-    "D18.43",
-    "D6.22"
-   ],
-   "from": "TCD16, QAD11, D18.43, D6.22, B18.7"
-  },
-  {
    "id": "TCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17379,7 +17305,7 @@
    "id": "TCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19147,54 +19073,10 @@
    "from": "a desk read"
   },
   {
-   "id": "UHL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Besides D18.28's two switches (DEFAULT compatibility, touch boost off), two levers on the vote are untried: the change strategy ALWAYS instead of the three-argument call's ONLY_IF_SEAMLESS, and a vote after every new swapchain (today one follows each new window but not a rotation without one). Android's source supports DEFAULT as the game value but does not show which lever keeps the inner panel at 30 Hz.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (S18.11)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27",
-    "D18.28",
-    "S18.11"
-   ],
-   "from": "UHD1, UHD3, D18.28, D18.27"
-  },
-  {
-   "id": "UHL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A possible, untested reason for the inner screen's return to 120 Hz: if its 120 to 30 Hz switch is not seamless, an ONLY_IF_SEAMLESS vote leaves it at 120. The first inner swapchains read 30 Hz, so this explains at most part of it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27"
-   ],
-   "from": "UHD1, UHD3, D18.27"
-  },
-  {
    "id": "UHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19633,58 +19515,10 @@
    "from": "UPD3, UPD4, UPD5, UPD7, D18.29, D19.56"
   },
   {
-   "id": "TSD47",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.45: compare before folding in"
-   ],
-   "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.45 (GameNative asks with timeout 0)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.45"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (S18.8)",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D10.14",
-    "S18.8"
-   ],
-   "from": "TSD7, TSD8, D10.14, YFD8"
-  },
-  {
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19707,7 +19541,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19728,7 +19562,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19812,111 +19646,6 @@
    "from": ""
   },
   {
-   "id": "TUD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.27: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1's settings text says In-Game Power Control is \"enabled on tested devices: AYN Odin 3, Retroid Pocket 6/Nova\", but its `DeviceGate.kt` lists only Retroid Pocket 6 and Retroid Pocket Nova as tested (an Odin 3 model constant is defined and not listed), and its comment says the list \"decides the defaults a fresh profile starts with, never whether a feature is available\" (`strings.xml` line 1258 and `DeviceGate.kt`, raw files at tag v1.4.1, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 17; agrees with D17.27 (the code: two Retroids); the app's text is wrong about the Odin 3, and Power Control stays reachable by hand on the Fold 7",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.3, D7.10, S16.8: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1's FPS limiter with LSFG frame generation \"Caps the base rate. On-screen rate is the cap times the LSFG multiplier.\" (`strings.xml` line 463, raw file at tag v1.4.1, read 4 Dec 2026): a 30 cap at 2x shows 60.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 17; adds to D7.10 and S16.8: the 30 cap of C7.3 limits the game's own frames whatever the multiplier",
-   "links": [
-    7,
-    16,
-    17
-   ],
-   "touches": [
-    "C7.3",
-    "D7.10",
-    "S16.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.10: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1 describes its LSFG frame generation as \"Only known to work on Adreno 6xx and above\" (`strings.xml`, `lsfg_description`, raw file at tag v1.4.1, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 17; adds to D7.10 (no Adreno 830 figure)",
-   "links": [
-    7,
-    17
-   ],
-   "touches": [
-    "D7.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.45: compare before folding in"
-   ],
-   "text": "Android Authority (19 Aug 2026, read in an Internet Archive copy of 16 Nov 2026) says GameNative's CPU and GPU clock controls \"work on Samsung Galaxy devices as well as AYN and Retroid handhelds\"; its author saw the feature only on a Retroid Pocket G2 and does not say what a Galaxy phone can set.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 17; weaker than D17.45 (the one Samsung test, a Fold 8 Ultra) and TZD1 (staged; Samsung's SDK or nothing)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.45"
-   ],
-   "from": ""
-  },
-  {
    "id": "TVD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -19960,205 +19689,6 @@
     8
    ],
    "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TZD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.27, D17.45: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1 picks its power driver at start (`PowerManager.initializeDriver`, raw file at tag v1.4.1 read 4 Dec 2026, lines 249-267): on a Samsung device it uses the Samsung Performance driver if the SDK reports supported, else a no-op driver with the log line \"Samsung device detected but Performance SDK not available\"; the PServer driver is tried only on non-Samsung devices, and per-cluster tuning (`ClusterTuner`) is selected only with the PServer driver (line 407).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.27 and D17.45 (the CPU-governor and clock controls the note's row 19 names need PServer, so they never run on the Fold 7)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.27",
-    "D17.45"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.45: compare before folding in"
-   ],
-   "text": "GameNative's Samsung driver (v1.4.1 `SamsungPerformanceDriver.kt`, line 56, raw file read 4 Dec 2026) wraps `SPerf.initialize` in `catch (e: Exception)`: an Error such as a linkage error is not caught there, and \"Samsung Performance SDK initialized successfully\" is logged whenever nothing throws, whatever the call returns.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/gtav-gamenative-state.verify](../../research/fps/notes/verification/gtav-gamenative-state.verify.md), \"Verdict table\"",
-   "belongs_to": "link 17; adds to D17.45 (which holds the ignored result and timeout 0)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.45"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.2: compare before folding in"
-   ],
-   "text": "GameNative's default Processor Affinity for 32-bit (WoW64) programs is the upper half of the cores (`Container.getFallbackCPUListWoW64`, from availableProcessors/2 up; v1.4.1 `Container.java` lines 1407-1412, read 4 Dec 2026); 64-bit programs get every core.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.2 (which holds only the 64-bit default); on the Fold 7's 8 cores that would be cpu4-7 [inferred]",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.1: compare before folding in"
-   ],
-   "text": "A GameNative container starts with Compatibility Mode on (`sfCompatMode = true`) and the display renderer's present mode \"fifo\" (`rendererPresentMode`), v1.4.1 `Container.java` lines 107 and 112, read 4 Dec 2026; the app's own text says Compatibility Mode off is \"better performance\" but can give inverted colours or crashes.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.1 and YBD12 (staged)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.1, S17.6: compare before folding in"
-   ],
-   "text": "GameNative's Display Server default is Gamescope only when the GPU is an Adreno and Android is API 29 or later (`defaultDisplayServer`, `GAMESCOPE_MIN_SDK = 29`), and a container saved before the setting existed is loaded as X11 (`Container.java` lines 339-341 and 1200-1204 at tag v1.4.1, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.1 and S17.6",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.1",
-    "S17.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Fold 7 GameNative's Power Control can do no more than Samsung's SDK levels, and if the SDK fails to start it silently runs a driver that does nothing; the logcat line \"Samsung device detected but Performance SDK not available\" is the tell, while \"initialized successfully\" proves only that nothing threw.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 17 (L17.13)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.27",
-    "D17.45",
-    "L17.13"
-   ],
-   "from": "TZD1, TZD2, D17.27, D17.45"
-  },
-  {
-   "id": "TZL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A GTA V container made before GameNative had the Display Server setting runs on X11, not Gamescope, whatever the Adreno default says; read Display Server in Edit container before a run that assumes Gamescope's limiter.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 17 (S17.6)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.1",
-    "S17.6"
-   ],
-   "from": "TZD5, D17.1"
-  },
-  {
-   "id": "UCD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.8, S17.33: compare before folding in"
-   ],
-   "text": "GTA V's `-frameLimit` start option, with VSync on, caps the frame rate at a fraction of the refresh rate (the 30 fps lock kind), so report 01 took `-frameLimit 2` out of its `commandline.txt`; no source for the option's behaviour is given in report 01 or the ledger: it needs a game-side reference or a test.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 8",
-   "belongs_to": "link 17; adds to S17.33 (the game's VSync off) and D7.8",
-   "links": [
-    7,
-    17
-   ],
-   "touches": [
-    "D7.8",
-    "S17.33"
-   ],
    "from": ""
   },
   {
@@ -20366,54 +19896,6 @@
    "from": ""
   },
   {
-   "id": "TXD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.26: compare before folding in"
-   ],
-   "text": "Commit texts on GameNative PR #2484's page: in early 1.4.0 builds a 60 cap read 54 on a Retroid Pocket 6 (fixed in payload 20261031.1), and MGS V at a cap of 20 on a 120 Hz panel ran 40–50 fps (fixed by #2336, payload 20261103.7). With LSFG, cap 40 on a 120 Hz Retroid Pocket Nova gave 80 / 120 / 160 at x2 / x3 / x4.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/cross-framegen-upscaling.verify](../../research/fps/notes/verification/cross-framegen-upscaling.verify.md), \"New findings\"",
-   "belongs_to": "link 17; adds to D17.26 (the limiter on the vsync grid since #2336): use 1.4.1 or later for a cap test",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Turnip A/B for Ocarina in Banana Native risks the compile-storm stutter and map crash in its first minutes, which the owner's system-driver runs do not meet; such an arm's first session is a warm-up, not a test, as for a new cache.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (C18.3)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "C18.3",
-    "C3.1"
-   ],
-   "from": "UBD5, C3.1, C18.3"
-  },
-  {
    "id": "TMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
@@ -20570,85 +20052,10 @@
    "from": "the video, or the phone and the owner's charger"
   },
   {
-   "id": "TQD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.27, D7.32: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1 sends every cap change through one call, `PowerManager.applyFpsCapToEngines()`, which sets the same three limiters the quick menu drives (`xServerView.setFrameRateLimit`, the X11 Present extension and `ShmFramePacer`), unless `fpsCapApplier`, set \"while frame generation owns pacing\", takes it first (`PowerManager.kt`, lines 551–570, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"GameNative (GTA V)\"",
-   "belongs_to": "link 17; adds to D7.32 and D17.27: the FPS limiter and Automatic FPS reduction act on the same limiters",
-   "links": [
-    7,
-    17
-   ],
-   "touches": [
-    "D17.27",
-    "D7.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's X11 limiter is a \"back-pressure limiter\" in the Present extension: it paces on the Choreographer's vsync callback, fires 0.7 ms early (`FIRE_EARLY_NS = 700_000L`) and falls back to a CPU pacer thread when no Choreographer is available (`PresentExtension.java`, lines 43, 72–104 and 142–190, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"GameNative (GTA V)\"",
-   "belongs_to": "link 17; the X11 counterpart of the Gamescope gate (staged XXD5); which path GTA V's container uses decides which applies",
-   "links": [
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TQD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.21, S17.33: compare before folding in"
-   ],
-   "text": "GTA V's own VSync, per PCGamingWiki (page of 27 Nov 2026): a \"Half Refresh Rate option\" exists; the game is \"Double buffered in fullscreen mode, triple buffered in bordeless windowed mode\" (as quoted in the verification note, row 30).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"GameNative (GTA V)\"",
-   "belongs_to": "link 17; adds to S17.33 and L7.21: the window mode changes the game's buffering, one more setting to hold fixed across arms",
-   "links": [
-    7,
-    17
-   ],
-   "touches": [
-    "L7.21",
-    "S17.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20673,7 +20080,7 @@
    "id": "TQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20697,7 +20104,7 @@
    "id": "TQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20714,7 +20121,7 @@
    "id": "TQO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20728,37 +20135,10 @@
    "from": "phone, a camera with a 240 fps mode"
   },
   {
-   "id": "TRD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.32, D17.27: compare before folding in"
-   ],
-   "text": "GameNative's adaptive cap on master (AdaptiveFpsCap.kt, raw file read 4 Dec 2026): rungs are the cap, round(3/4) and round(1/2), never under 20, so 45 gives 45, 34, 23, 36 gives 36, 27 and 30 gives 30, 23. It steps up as well as down: after 60 cycles in a row within 1 fps of the cap while the clock tuner reports spare headroom, it probes one rung up and opens all clocks; it watches 15 cycles, and after 3 grace cycles one cycle more than 3 fps under the new cap steps back down and starts a backoff of 300, 600, then 1,200 cycles (`CYCLES_PER_MINUTE` 60: 5, 10, 20 min), during which no probe starts; a clean watch commits the rung. The downward step waits while a tuner holds the clocks back.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Adaptive cap ladder (AdaptiveFpsCap.kt, master)\"",
-   "belongs_to": "link 17; adds to D17.27 (the downward rule) and D16.32 (patch 0001 keeps this probe)",
-   "links": [
-    16,
-    17
-   ],
-   "touches": [
-    "D16.32",
-    "D17.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20781,7 +20161,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20802,7 +20182,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20823,7 +20203,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20835,55 +20215,6 @@
    "links": [],
    "touches": [],
    "from": "phone, adb"
-  },
-  {
-   "id": "UAD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link8-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.29: compare before folding in"
-   ],
-   "text": "GameNative's known-config lookup (`BestConfigService.kt` at tag v1.4.1, raw file read 4 Dec 2026, lines 37 and 137-156) is a POST to `api.gamenative.app/api/best-config` that adds the app's signing-certificate SHA-256, a key-attestation nonce and certificate chain when the phone gives one, and a Play Integrity token in the `X-Integrity-Token` header when one is obtained; the content of GTA V's known config was not obtained.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Dead ends\"",
-   "belongs_to": "link 17; adds to D17.29 (Auto-apply known config)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UAL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link8-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The F7 side-by-side GameNative build signs with the owner's own key, so its known-config requests carry a signing hash GameNative's server has not seen from the official app; whether the server still answers them is unknown, and a container made in the F7 app may start from the plain defaults [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 16 (D16.31)",
-   "links": [
-    16,
-    17
-   ],
-   "touches": [
-    "D16.31",
-    "D16.38",
-    "D17.29"
-   ],
-   "from": "UAD1, D17.29, D16.38"
   },
   {
    "id": "NED1",
@@ -21012,36 +20343,10 @@
    "from": ""
   },
   {
-   "id": "KBD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11: compare before folding in"
-   ],
-   "text": "Banana Native's Ocarina game note splits the memory: texture pools of 1,737 and 232 MiB, shader-code pools of 345 MiB (file-backed by default), driver Vulkan images about 1.6–3.6 GiB, guest heap about 2 GiB; report 07 does not name the device (needs the game note)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 18; splits D3.11's 9–10 GB; compare XZD27 (staged); staged again as TXD3 (read there in the game note itself: src)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21066,7 +20371,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21091,7 +20396,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21283,36 +20588,10 @@
    "from": ""
   },
   {
-   "id": "KCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (S18.9, C7.5)",
-   "links": [
-    3,
-    7,
-    18
-   ],
-   "touches": [
-    "C7.5",
-    "D3.13",
-    "D7.1",
-    "S18.9"
-   ],
-   "from": "KCD28, D3.13, D7.1"
-  },
-  {
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22192,57 +21471,10 @@
    "from": "Phone"
   },
   {
-   "id": "KVD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.3: compare before folding in"
-   ],
-   "text": "Ocarina's Foliage distance (Game settings › Advanced, experimental) offers Long 75 %, Medium 50 % and Short 35 %, Auto being the game's own; it sets `DM_OOT_FOLIAGE_DISTANCE`, which accepts 25 to 200 % of the game's foliage draw distances on six observation gates (`oot_foliage.c`), so values beyond the menu are reachable only through the environment (game note at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.7",
-   "belongs_to": "link 17; adds to D7.3, YFD2",
-   "links": [
-    7,
-    17
-   ],
-   "touches": [
-    "D7.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KVD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Hookshot, a PC recompile of the same game, found far foliage flickering when its foliage distance went past 150 %; nobody has tried Banana's switch above 100 % (per the folder; Hookshot's guide not opened)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.7",
-   "belongs_to": "link 17",
-   "links": [
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22268,7 +21500,7 @@
    "id": "KVD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22289,7 +21521,7 @@
    "id": "KVD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22315,7 +21547,7 @@
    "id": "KVD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22336,7 +21568,7 @@
    "id": "KVD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22362,7 +21594,7 @@
    "id": "KVD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22383,7 +21615,7 @@
    "id": "KVL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22492,29 +21724,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "KUL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A warm cache on the same chip and driver family brings a start to play in seconds with almost no skipped draws (4,250 pipelines in 3.6 s, 1 skip on a Galaxy S25). A run on this phone that skips hundreds of draws or holds for minutes therefore ran on a cache that was empty or thrown away, and is a warm-up, not a test",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (C18.3)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "C18.3",
-    "D3.21"
-   ],
-   "from": "KUD2, D3.21, C18.3"
   },
   {
    "id": "KRD1",
@@ -34117,7 +33326,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 119,
+   "staged": 114,
    "nothing to fold in": 15
   },
   "research/gamenative": {

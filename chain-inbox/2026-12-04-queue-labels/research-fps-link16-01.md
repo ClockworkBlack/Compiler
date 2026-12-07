@@ -1,6 +1,6 @@
 # research/fps, link 16: GameNative's state note, its check, and three open-question lists
 
-> **Slice:** `research-fps-link16-01` · **Prefix:** `TZ` · **Sections:** 9 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 5 of 5 data lines (as staged: 8 of 13) (marked `src` or `repo`)
+> **Slice:** `research-fps-link16-01` · **Prefix:** `TZ` · **Sections:** 9 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 8 of 13) (marked `src` or `repo`)
 
 The most important finding: on a Samsung phone GameNative 1.4.1 never tries its PServer power driver; if Samsung's Performance SDK does not start it falls back to a driver that does nothing, so Power Control on the Fold 7 is Samsung's SDK levels or nothing (read in GameNative's v1.4.1 code). Also new and read in that code: containers saved before the Display Server setting existed are moved to X11, the 32-bit default affinity is the upper half of the cores, Compatibility Mode starts on, and the DirectX-version lookup for Steam games waits at most 10 s. Most of the note's claims were already in the chain (D16.12, D16.14, D17.1–D17.5, D17.21, D17.27–D17.29, D17.45, D4.13, D16.8, D1.8, D7.13, D7.38) or staged by earlier slices (XYD7, XYD9, YMD1, YMD8, YBD12, YBD13, YLD3, TRD12, TRD21, XXD5, YAD25). The three open-question lists are questions only; the ones the chain lacks were staged before (TQO2, TSO2).
 
@@ -22,18 +22,11 @@ The most important finding: on a Samsung phone GameNative 1.4.1 never tries its 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TZD1 | GameNative v1.4.1 picks its power driver at start (`PowerManager.initializeDriver`, raw file at tag v1.4.1 read 4 Dec 2026, lines 249-267): on a Samsung device it uses the Samsung Performance driver if the SDK reports supported, else a no-op driver with the log line "Samsung device detected but Performance SDK not available"; the PServer driver is tried only on non-Samsung devices, and per-cluster tuning (`ClusterTuner`) is selected only with the PServer driver (line 407). | [doc] | src | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Claims" | link 17; adds to D17.27 and D17.45 (the CPU-governor and clock controls the note's row 19 names need PServer, so they never run on the Fold 7) |
-| TZD2 | GameNative's Samsung driver (v1.4.1 `SamsungPerformanceDriver.kt`, line 56, raw file read 4 Dec 2026) wraps `SPerf.initialize` in `catch (e: Exception)`: an Error such as a linkage error is not caught there, and "Samsung Performance SDK initialized successfully" is logged whenever nothing throws, whatever the call returns. | [doc] | src | [fps/notes/verification/gtav-gamenative-state.verify](../../research/fps/notes/verification/gtav-gamenative-state.verify.md), "Verdict table" | link 17; adds to D17.45 (which holds the ignored result and timeout 0) |
-| TZD3 | GameNative's default Processor Affinity for 32-bit (WoW64) programs is the upper half of the cores (`Container.getFallbackCPUListWoW64`, from availableProcessors/2 up; v1.4.1 `Container.java` lines 1407-1412, read 4 Dec 2026); 64-bit programs get every core. | [doc] | src | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Claims" | link 17; adds to D17.2 (which holds only the 64-bit default); on the Fold 7's 8 cores that would be cpu4-7 [inferred] |
-| TZD4 | A GameNative container starts with Compatibility Mode on (`sfCompatMode = true`) and the display renderer's present mode "fifo" (`rendererPresentMode`), v1.4.1 `Container.java` lines 107 and 112, read 4 Dec 2026; the app's own text says Compatibility Mode off is "better performance" but can give inverted colours or crashes. | [doc] | src | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Claims" | link 17; adds to D17.1 and YBD12 (staged) |
-| TZD5 | GameNative's Display Server default is Gamescope only when the GPU is an Adreno and Android is API 29 or later (`defaultDisplayServer`, `GAMESCOPE_MIN_SDK = 29`), and a container saved before the setting existed is loaded as X11 (`Container.java` lines 339-341 and 1200-1204 at tag v1.4.1, read 4 Dec 2026). | [doc] | src | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Claims" | link 17; adds to D17.1 and S17.6 |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| TZL1 | On the Fold 7 GameNative's Power Control can do no more than Samsung's SDK levels, and if the SDK fails to start it silently runs a driver that does nothing; the logcat line "Samsung device detected but Performance SDK not available" is the tell, while "initialized successfully" proves only that nothing threw. | TZD1, TZD2, D17.27, D17.45 | link 17 (L17.13) |
-| TZL2 | A GTA V container made before GameNative had the Display Server setting runs on X11, not Gamescope, whatever the Adreno default says; read Display Server in Edit container before a run that assumes Gamescope's limiter. | TZD5, D17.1 | link 17 (S17.6) |
 
 ## Open items
 

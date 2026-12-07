@@ -22,7 +22,6 @@ The most important finding, re-read in Banana Native v0.3.54's own memory notes:
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UBL1 | A Turnip A/B for Ocarina in Banana Native risks the compile-storm stutter and map crash in its first minutes, which the owner's system-driver runs do not meet; such an arm's first session is a warm-up, not a test, as for a new cache. | UBD5, C3.1, C18.3 | link 18 (C18.3) |
 
 ## Open items
 

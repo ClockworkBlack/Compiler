@@ -1,6 +1,6 @@
 # research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
 
-> **Slice:** `research-fps-link13` · **Prefix:** `YB` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 3 data lines (as staged: 4 of 17)
+> **Slice:** `research-fps-link13` · **Prefix:** `YB` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 17)
 
 Links 13, 14 and 17 already hold the container defaults, the measured costs of ntsync, Multiblock and TSO, and the corrected DXVK and VKD3D facts; these sections add the measured levers the chain lacks (thread readings, pinning, the Sleep(0) throttle, an ARM64EC DXVK) and two source reads that answer an open question of the translation note: upstream FEX names the 8 Elite's cores Oryon-1 and turns off their broken RNDRRS, and since FEX-2605 FEX's ARM64EC side tells Turnip to map uncached memory as cached-coherent, an option Turnip gained on 1 May 2026, the day V30 was built, so whether V30 has it is open and confounds a V30 against newer-Turnip A/B.
 
@@ -20,8 +20,6 @@ Links 13, 14 and 17 already hold the container defaults, the measured costs of n
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YBD12 | GameNative's Display Server A/B: Gamescope (default) or X11, and on X11 Compatibility Mode off can give inverted colours or crashes; the release notes claim lower latency and less memory and CPU for Gamescope, with no numbers. | [doc] | report | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Levers" | link 17; no measured reason to leave Gamescope |
-| YBD13 | GameNative offers community configs sorted by "Same device" and a "use known config" action; a config can pin old components. | [doc] | report | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Levers" | link 17; adds to D17.29 and S17.30: a config may change the driver or Wine under a test |
 | YBD16 | Upstream FEX's `DiskCache` option ("Enables disk caching for code blocks") defaults to false (`FEXCore/Source/Interface/Config/Config.json.in`), with DiskCachePath, DiskCacheMemorySize and other sub-options beside it; whether `FEX_DISKCACHE=1` works in GameNative's FEX 2611-gn-13 ARM64EC containers, and whether it collides with GameNative's own code cache, is open. | [doc] | src | [fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), "Open questions", question 7; FEX at `efe2bb7` | link 13; bears on S17.29 (Use FEX code caches) |
 
 ## Logic

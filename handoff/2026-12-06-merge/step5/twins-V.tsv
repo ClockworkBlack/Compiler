@@ -19,4 +19,3 @@ ZBD18	V45	VHD9, VID16	D14.249	the same flags; named by V38's agent
 VND23	V42	VHD2	D14.266	enableDescriptorUpdateTemplates' commits and defaults; named by V38's agent
 YZD10	V47	VED17, QFD3	D14.263	DXVK's bug-form tick box; named by V37's and V38's agents
 YZD11	V47	QFD1	(V37)	DXVK's AGENTS.md; named by V37's agent
-KBD12	V51	TXD3	(V54)	held by V51 as TXD3 (the verified reading of the texture and shader pools); decided with TXD3

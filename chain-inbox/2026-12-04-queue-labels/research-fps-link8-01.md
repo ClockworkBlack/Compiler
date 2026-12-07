@@ -1,6 +1,6 @@
 # research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
 
-> **Slice:** `research-fps-link8-01` · **Prefix:** `UA` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 1 of 2) (marked `src` or `repo`)
+> **Slice:** `research-fps-link8-01` · **Prefix:** `UA` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 2) (marked `src` or `repo`)
 
 Almost everything in these eight sections is already in link 8 (the owner's copy, the launcher runs, the CD key, the full Steam client: D8.1, D8.9, D8.20, D8.21, D8.28, D8.48) or in links 1 and 7 (the Thor test, the crowd telemetry), or was staged by earlier slices (TQD2, XYD1, YFD13, YED8, YFD10, TSD7, TRD19). One new fact, read in GameNative's v1.4.1 code: the known-config service that Auto-apply known config uses is a POST to GameNative's server that carries the app's signing-certificate hash, a key-attestation chain and, where available, a Play Integrity token. Also new: the stand-in's own repository answers 404, so how it handles Enhanced cannot be read. The device ledger's "the owner's Android 17 Fold 7" is wrong: the phone runs Android 16.
 
@@ -21,13 +21,11 @@ Almost everything in these eight sections is already in link 8 (the owner's copy
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UAD1 | GameNative's known-config lookup (`BestConfigService.kt` at tag v1.4.1, raw file read 4 Dec 2026, lines 37 and 137-156) is a POST to `api.gamenative.app/api/best-config` that adds the app's signing-certificate SHA-256, a key-attestation nonce and certificate chain when the phone gives one, and a Play Integrity token in the `X-Integrity-Token` header when one is obtained; the content of GTA V's known config was not obtained. | [doc] | src | [fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), "Dead ends" | link 17; adds to D17.29 (Auto-apply known config) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UAL1 | The F7 side-by-side GameNative build signs with the owner's own key, so its known-config requests carry a signing hash GameNative's server has not seen from the official app; whether the server still answers them is unknown, and a container made in the F7 app may start from the plain defaults [inferred]. | UAD1, D17.29, D16.38 | link 16 (D16.31) |
 
 ## Open items
 

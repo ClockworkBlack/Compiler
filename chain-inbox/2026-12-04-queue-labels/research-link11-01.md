@@ -33,7 +33,6 @@ Most of these sections are already in the chain: the A830's missing extensions a
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KCL1 | One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor | KCD28, D3.13, D7.1 | link 18 (S18.9, C7.5) |
 
 ## Open items
 

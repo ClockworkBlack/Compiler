@@ -1,6 +1,6 @@
 # research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 
-> **Slice:** `research-fps-link10-01` · **Prefix:** `TS` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 7 of 58) (marked `src` or `repo`)
+> **Slice:** `research-fps-link10-01` · **Prefix:** `TS` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 7 of 58) (marked `src` or `repo`)
 
 Most of what these notes found is already in the chain or staged from the reports built on them (FPS 02 and 06 in XU, XZ, YA, YE, YF, XY; report 12's heat notes in TA–TE): the memory kills, the map counts, the reviewers' stress runs, the Samsung clamp, bypass charging. What is new is detail behind those lines: Banana Native's own rules for the texture-cache reserve and frame generation's memory (re-read in v0.3.54's source, `41b24b42ee`), a 12 GB Galaxy S25's MemTotal, the same-lab comparison that the missing vapour chamber costs time more than floor, Android's refresh and Game Mode routes (the `device_config` route is not on AOSP's adb allowlist, re-read in AOSP's mirror), and Samsung's per-game and charging switches. Almost every outside page (reviews, Samsung, GitHub issues, Android's documentation) is unreachable from here, so most lines stay `report`; two leads have no source at all.
 
@@ -33,13 +33,11 @@ Most of what these notes found is already in the chain or staged from the report
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TSD47 | Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented. | [doc] | report | [fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), "Claims" | link 17; adds to D17.45 (GameNative asks with timeout 0) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| TSL2 | Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results. | TSD7, TSD8, D10.14, YFD8 | link 18 (S18.8) |
 
 ## Open items
 
