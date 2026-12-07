@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QTD2	fold	19	D10.173, D19.195, D19.197, D19.204, O13.23	the staged text's 'HWCAP2_AFP not read' is overtaken by D10.173 (the phone lists afp); left out	yes
+QVD4	fold	19	D19.113, D14.150	none	yes
+QWD9	fold	19	D19.40, D19.72, B19.1	none	yes
+QWD26	fold	19	D19.55, D19.88, D19.123, D19.124, D19.228	none	yes
+QYD14	fold	19	D19.80, D19.81, D19.115, L19.27	none (the staged 'Nov 2025' is the merge date; the commits were authored 27 Oct 2025)	yes
+QZD20	fold	19	D19.121, D19.250, L19.30	none	yes
+QZD3	fold	19	D19.141, D19.151	none (the note's 'six days before' is already corrected to four in the report)	yes
+VED20	fold	14	D14.30, D14.158, D14.159, L14.16	none	yes
+VND26	fold	14	D14.15, L14.9	the staged text has 'size / 010'; the code and the report have 'size / 100'	yes
+VND5	fold	14	D14.107, D14.123, D14.125	none	yes
+VZD19	fold	13	D13.105, D13.104, D13.51	none	yes
+WED21	fold	13	D13.60, D13.62, D13.64, D13.281	none	no: the figures are D13.60 and D13.62; folded only for the struct name and the stated consequence, a held reading is arguable
+WMD8	fold	12	D12.83, D12.98, D12.338, D12.187, L12.43, L12.71	none	yes
+NUD2	fold	8	D1.21, D8.1, O8.5	none	yes
+TJD4	fold	5	D5.203, D18.27	none	yes
+TJD12	fold	5	D5.47, S5.4	none	yes
+TGD7	fold	5	D5.10, D5.228, L5.36	the staged text has '1,050 GHz'; the report has '1,050 MHz'	yes
+KZD16	fold	10	D20.65, D10.102, D10.134, D10.141	the staged text has '10 s units'; the source has 10 ms	no: D20.65 already holds the 10 ms units and idle; folded only for the line format, a held reading is arguable
+UED27	fold	10	L10.5, D7.29, D10.40	none	yes
+UHD10	fold	11	D11.2, D10.19	none	yes
+UTD3	fold	19	D19.47, D19.48, S19.13, D12.50	none	yes
+TWD13	fold	18	D5.78, L11.27, C5.17, D20.52	none	yes
+TND16	fold	7	L7.13, D7.20, D7.21, L20.30	the staged and note's exponent '1.9–2.1' recomputes to 1.86–1.90; written as about 1.9	no: the exponent is my recomputation, not the note's range; check the arithmetic
+KCD7	fold	16	D16.23, D16.50, D16.51	none	yes
+KCD4	fold	13	D4.34, O13.6, L13.9, D8.54	none (label lowered from [doc] to [report]: read only in report 01)	yes
+KGD4	fold	19	D19.33	the staged line attributes the 2x-3x and PPSSPP 2x-4x to Retro Game Corps; the report gives them as its own advice	yes
+ZCD10	fold	14	D14.7, D14.151, C14.2, S14.6, D14.70	none	no: D14.7 holds every driver and version; folded for the verbatim comment and the override, a held reading is arguable
+ZFD14	fold	14	D14.23, D14.39	none	yes
+QBL2	held	8	C8.6, D8.51, O8.7, L8.20	none	yes
+VKL3	fold	14	D14.108, D14.102, D14.61, D14.41, D14.118, L14.14	the staged second cap (VKD3, the staging raise) is a loosening, not a cap; replaced by the CS chunk brake; 'no bound on queued submissions' narrowed to the game thread	no: rewritten logic with different grounds; holding it instead is defensible
+TPL2	fold	5	D5.207, D11.40, D5.8, D20.27	none	yes
+XXL5	held	5	L7.36, D5.72, D5.74, D3.31, O9.13, O9.40, D18.42	none	yes
+TRO1	hold	7	D20.12, D5.258, D7.37, L20.40, O20.21	none	yes

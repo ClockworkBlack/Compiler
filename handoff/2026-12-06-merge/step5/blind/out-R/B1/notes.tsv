@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD6	held		D7.40, D7.41, D5.258, D5.238	frozen row says 4,302,812 uA; the source (charging-events.tsv, D7.41) says 4,032,812 uA	yes
+QOD2	fold	19	S19.4, D19.121, D19.122, L19.30	label: frozen row [F7], but the source is a method in a note, nothing measured on the phone; written [inferred]	yes
+QPD20	hold		M19.1-M19.10	none checked: the folder holds files 01 to 11 as stated	yes
+QVD24	fold	19	D19.10, D19.61, D19.67	none in figures; the merge commit 6b78bcf3 (2 Dec) from the source added	yes
+QWD21	hold		D19.31	none	yes
+VBD4	fold	14	D14.13, D14.100, D14.32	frozen row: passive extension 'enabled without a feature'; source: never put in the enabled list (needs no enabling)	yes
+VCD5	fold	14	D14.13, D12.56 (none holds it; chain find deviceLocalConstantBuffers found nothing)	none	no: HELD.tsv held it as out of scope (no Direct3D 9 game here); folded under the brief's rule that a library fact folds
+VID6	fold	14	D14.32, D14.121, D14.73, D14.100	frozen row: percentage 'after 300 s'; source: after 300 ms (MinShowDuration / 5 = 1,500 / 5 ms)	yes
+VWD24	fold	13	D13.186, D13.193, D13.165	none	no: HELD.tsv held it as out of scope (FEX internals); folded under the brief's rule that a library fact folds
+VXD32	fold	13	D13.186, D13.193 (no chain line names either commit)	frozen row: 5006e0249 'in FEX-2611'; git tag --contains: first in FEX-2610	no: HELD.tsv held it as out of scope (FEX internals); folded under the brief's rule that a library fact folds
+WED4	fold	13	D13.53, D13.69, D13.71	none	yes
+WFD10	fold	13	D13.231, L13.47	none	yes
+TKD7	fold	18	D18.72, D5.29, D3.11, D7.23	none; the report section cited does not itself hold the figures (they are in the code comment)	yes
+KZD2	fold	5	D5.6, D5.18, D5.57, D20.1	none; the cooling-case limit (status 4 at 1.04) added from the verification	yes
+UFD7	fold	11	D11.49, D11.84, D11.87, D11.88, O11.16	staged 'lines 928–940 and 2721'; the verification gives 2721–2722 (written)	yes
+UGD13	fold	11	D11.3, D11.6, D11.82, D11.46	none; the top DDR level's figure (4,761 MHz) and bin numbers added	yes
+UHD4	fold	11	D11.52, D11.53, D12.8, D12.61	none	yes
+TSD50	fold	5	D5.37, D5.125, D10.155, D10.168	the staged row joins the UK page's date to the US page's quote; written with each page	yes
+TXD3	fold	18	D3.11, D18.107, D10.166, D7.23	none; 'Anka Native's count', the frame and the maintainers' phone model added from the source	yes
+TXD17	hold		D10.14	none	yes
+TMD13	fold	5	D5.53, D5.247, L20.29	frozen row: 'seen as a search snippet only, always read'; source: search snippet only, not read	yes
+TMD3	fold	18	D18.89, C11.9	none; the finder's phone (Honor PNM-N49) added from the source	yes
+TRD2	fold	7	D7.21, D5.210, O11.9; staged TND17	none in figures; Star Rail 78 (verification, 59.9 fps) and 79 (note table, 59.2 fps) are two tests, kept as 78–79	yes
+UYD6	hold		D8.27; staged TUD4	none	yes
+KDD4	fold	18	D18.10, D18.117, D3.5	staged row and report 06: Mario Tennis Fever Supported (6 supported, 5 experimental); v0.3.54 README: Experimental (5 supported, 6 experimental)	no: the README read is a local copy of the public mirror at the v0.3.54 commit, not the official repository; report 06 disagrees on one game
+KDD27	hold		none (no chain line dates the game)	none	yes
+KGD6	fold	19	D1.5, D1.16, D19.52, O19.4	frozen row: Windows launcher 3.1.40; report 02 section 5.3: 3.0.40	yes
+YPD7	held		D10.135, D10.118, D10.159, D10.160, D10.161, D10.163, D7.23	none	yes
+ZFD8	fold	14	D14.21, D14.1	none	yes
+ZID11	fold	11	D12.351, D11.26, D11.97	frozen row: '1.5.340'; Mesa b30f780c4f and the report: 1.4.340	yes
+QKL2	held		L19.36, L19.4, L19.21, D19.145, D19.147, D19.148, D19.62	none	yes
+XJL1	held		L10.42, L10.37, D10.57, D11.107, C11.15	the staged 'only the clock now still needs Perfetto' is overturned by the 5 Dec adb reads (D11.107); L10.42 carries the correction	yes
+XVL3	held		C5.30, C5.17, C5.16, C5.4, L5.80, D5.73, D5.77, D5.74, D5.253, D5.240	none	yes
