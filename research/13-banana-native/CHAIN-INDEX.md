@@ -26,8 +26,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. What Banana Native Is | (inside it) |
 | · 1.1 Identity | D18.1, D18.2, D18.259 |
-| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, D18.257, D18.398, M18.2 |
-| · 1.3 Related projects (same lineage) | D18.390, D18.391, D18.392, D18.393, D18.394, D18.395 |
+| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, D18.257, D18.392, D18.398, M18.2 |
+| · 1.3 Related projects (same lineage) | D18.390, D18.391, D18.393, D18.394, D18.395 |
 
 ### 02-architecture.md
 
@@ -52,12 +52,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 3. Banana Native on the Galaxy Z Fold 7 | (inside it) |
-| · 3.1 Hardware that matters | M11.15, D18.7 |
+| · 3.1 Hardware that matters | M11.15 |
 | · 3.2 Firmware status (December 2026) | D10.192, D10.193, D10.194, D18.255 |
 | · 3.3 Root and bootloader | **not cited yet**; staged as research-13-banana-native-link10 |
 | · 3.4 Real data from the closest devices (issue tracker, November 2026) | D18.15, D18.16 |
 | · 3.5 Thermals: Black Shark Magnetic Cooler 6 Pro and the OtterBox Defender Pro XT | M5.1 |
-| · 3.6 One UI settings (general Samsung guidance; Banana Native-specific behavior is marked) | D10.195, D18.256, D18.257 |
+| · 3.6 One UI settings (general Samsung guidance; Banana Native-specific behavior is marked) | D10.195, D18.7, D18.256, D18.257 |
 | · 3.7 Foldable-specific behavior | D18.26 |
 | · 3.8 Controllers on the Fold 7 | D18.20 |
 

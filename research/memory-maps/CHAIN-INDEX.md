@@ -28,7 +28,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. What the kernel counts | D10.158 |
 | 2. When two neighbours merge | D10.291, D11.256, D11.257 |
 | 3. The driver's host blocks: the 2.6 figure | D10.292, D10.293, D11.260, D18.237, D18.238, D18.314, D18.315 |
-| 4. The fix the F7 build carries: the driver arena | D18.110, D18.111, D18.313 |
+| 4. The fix the F7 build carries: the driver arena | D18.85, D18.110, D18.111, D18.313 |
 | 5. What fills the maps on the Fold 7 with the arena | D11.261, D18.136, D18.157, D18.158, D18.159, D18.173, D18.174, D18.175, D18.176, D18.316 |
 | 6. What each part costs, and what removes it | D18.112 |
 

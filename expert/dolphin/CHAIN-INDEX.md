@@ -119,7 +119,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. Code regions and how space is reused | D19.215, D19.216, D19.217 |
 | 9. Block exits and linking | D19.218, D19.219 |
 | 10. Fast-memory code paths and back-patching | D19.220, D19.221, D19.222 |
-| 11. Block-local optimisations as mechanisms | D19.223, D19.224 |
+| 11. Block-local optimisations as mechanisms | D19.200, D19.223, D19.224 |
 | 12. Host CPU features and the host floating-point environment | D19.337, D19.338 |
 | 13. What the JIT tells you about host performance | D19.339 |
 | 14. 2025–2026 history of this directory, by theme | **not cited yet**; staged as QTD6 |
@@ -229,7 +229,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Start-up and directory initialisation | D19.266, D19.267 |
 | 5. The JNI bridge | D19.268 |
 | 6. Threads: who calls what | D19.269, D19.270 |
-| 7. The emulation screen and its lifecycle | D19.326, D19.327, D19.328, D19.329 |
+| 7. The emulation screen and its lifecycle | D19.281, D19.326, D19.327, D19.328, D19.329 |
 | 8. Settings: how an item reaches the core | D19.67, D19.70, D19.171, D19.256, D19.330, D19.331, D19.332 |
 | 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet**; staged as QOD19 |
 | 10. Storage | D19.271, D19.272, D19.273 |
@@ -241,7 +241,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Invariants | D19.259, D19.260 |
 | Pitfalls | D19.261, D19.262 |
 | How to change it | **not cited yet**; staged as expert-dolphin-link17-02 |
-| How to check | D19.281, D19.282 |
+| How to check | D19.282 |
 | In flux at the pin | D19.283 |
 | Terms | **not cited yet**; staged as expert-dolphin-link19-07 |
 | Not covered | **not cited yet**; staged as QWD21 |

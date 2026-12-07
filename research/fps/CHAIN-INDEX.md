@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 390; not cited yet: 104.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 93 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
+- Sections: 494; in the chain: 400; not cited yet: 94.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 84 staged in `chain-inbox/` (read, waiting to be folded in), 10 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -109,11 +109,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | **not cited yet**; staged as research-fps-link17 |
-| 1. Where things stand | D1.14, D16.8 |
-| 2. What limits the frame rate | D7.197, D7.198 |
-| 3. What has been measured | D7.38 |
+| 1. Where things stand | D1.14, D16.8, D16.63 |
+| 2. What limits the frame rate | D7.197, D7.198, D13.364 |
+| 3. What has been measured | D7.38, D13.363 |
 | 4. The cap: 30 against 40 | D17.27 |
-| 5. Stack settings | D13.363, D13.364, D17.80 |
+| 5. Stack settings | D17.80 |
 | 6. In-game settings | D7.165, D14.60, D17.81, D17.82, D17.83, D17.84 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
@@ -268,7 +268,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | (the file as a whole) |
 | Firmware timeline (SM-F966U1 and its carrier twin SM-F966U) | (the file as a whole) |
-| Claims | D10.263 |
+| Claims | D10.263, D16.86 |
 | Verbatim quotes (25 words or fewer) | (the file as a whole) |
 | Measurement tables | (the file as a whole) |
 | · A. Does the Android 17 fix (PR #2520) cost frames? AYN Odin 3, Adreno 830, Android 15 | (the file as a whole) |
@@ -309,26 +309,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Cross-cutting track: memory and process stability
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.300
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as TSD3 |
+| Summary | (the file as a whole) |
 | Claims | D8.68, D10.265, D10.266, D10.267, D14.367, D16.96, D18.271, D18.274, D18.275, D18.276, D18.277, D18.278, D18.279, D18.280 |
 | Verbatim quotes (25 words or fewer) | D10.268 |
 | Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | D18.281, D18.282 |
-| · B. Memory maps against the 65,530 limit | **not cited yet**; staged as TSD6 |
+| · B. Memory maps against the 65,530 limit | (the file as a whole) |
 | · C. Android 17 Memory Limiter platform limits (AOSP documentation) | D7.167, D7.168, D7.169 |
-| · D. GTA V memory in a Wine container | **not cited yet**; staged as XYD1 |
+| · D. GTA V memory in a Wine container | (the file as a whole) |
 | Levers | D10.269 |
-| Checklists | **not cited yet**; staged as TQD2, XYD3 |
-| · 12 GB Fold 7 (256 GB and 512 GB models) | **not cited yet**; staged as TQD2 |
-| · 16 GB Fold 7 (1 TB model) | **not cited yet**; staged as XYD3 |
-| Contradictions with the earlier reports | **not cited yet**; staged as XXD2 |
-| Dead ends | **not cited yet**; staged as TSD17 |
-| Open questions | **not cited yet**; staged as TSO1 |
-| Sources | **not cited yet** |
+| Checklists | (the file as a whole) |
+| · 12 GB Fold 7 (256 GB and 512 GB models) | (the file as a whole) |
+| · 16 GB Fold 7 (1 TB model) | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/cross-pacing-measurement.md
 
@@ -343,7 +343,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · What serious sources measure | D7.170, D7.171, D7.172 |
 | · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet**; staged as research-fps-link7-03 |
 | · Recommended definition of "maintains at least 30 fps" | **not cited yet**; staged as research-fps-link7-03 |
-| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122, D10.272, D10.273, D10.274, D10.276, D18.283 |
+| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122, D10.272, D10.273, D10.274, D10.276, D18.283, D18.284 |
 | Where to cap | (inside it) |
 | · PC and Linux evidence | D7.173, D7.174 |
 | · GameNative (GTA V) | D17.86, D17.87, D17.88 |
@@ -351,7 +351,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | No-root measurement on Android 17 | D7.175, D7.176, D7.177, D18.285 |
 | · Recipe | (by its parent section) |
 | Adaptive caps | D5.422, D7.123, D10.275, D11.255, D18.286 |
-| Claims | D5.457, D10.272, D10.273, D10.274, D10.276, D10.277, D18.284 |
+| Claims | D5.457, D10.272, D10.273, D10.274, D10.276, D10.277 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | D7.89, D7.90 |
 | Dead ends | **not cited yet**; staged as TSD26 |
@@ -480,7 +480,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D7.148, D16.97, D16.98, D17.95, D17.96, D17.97, D17.98 |
+| Claims | D7.148, D16.97, D16.98, D17.54, D17.95, D17.96, D17.97, D17.98 |
 | Verbatim quotes (25 words or fewer) | D12.461, D17.91, D17.92, D17.93, D17.94 |
 | Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
@@ -551,7 +551,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | (the file as a whole) |
 | Claims | D13.3, D13.9 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
-| Measurement tables | D17.71 |
+| Measurement tables | D13.363, D17.71 |
 | · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | D1.45, D8.78 |
 | · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (by its parent section) |
 | · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (by its parent section) |
@@ -589,7 +589,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Banana Native and sibling runners: state on 2 December 2026, and every frame-rate setting
 - **Labels used:** [F7] [inferred]
-- **Cited as a whole by:** D11.255
+- **Cited as a whole by:** D11.255, D18.298, D18.322
 
 | Section | Chain lines |
 |---|---|
@@ -601,7 +601,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · B. Lever effects | D18.289 |
 | · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
 | Every frame-rate or pacing setting (exact names) | D3.62, D3.63, D18.290, D18.291 |
-| Levers | D3.69, D6.63, D18.296, D18.297, D18.298 |
+| Levers | D3.69, D6.63, D18.296, D18.297 |
 | Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D18.292, D18.293 |
 | Open questions | D18.130 |
@@ -835,7 +835,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gtav-gamenative-state.md
 - **Labels used:** none
-- **Cited as a whole by:** D17.89, D17.95
+- **Cited as a whole by:** D17.89, D17.95, D17.99, D17.100
 
 | Section | Chain lines |
 |---|---|
@@ -898,7 +898,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of ocarina-banana-state.md (adversarial check, 2 Dec 2026)
 - **Labels used:** none
-- **Cited as a whole by:** D5.304, D7.4, D18.296, D18.297
+- **Cited as a whole by:** D5.304, D7.4, D18.296, D18.297, D18.322
 
 | Section | Chain lines |
 |---|---|

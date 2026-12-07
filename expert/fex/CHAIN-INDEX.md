@@ -171,8 +171,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Unaligned atomics: fault and back-patch | D13.244, D13.245, D13.246, D13.247 |
 | 6. LOCK-prefixed instructions and other atomics | D13.248 |
 | 7. Self-modifying code | D13.249, D13.250, D13.251 |
-| 8. Faults and signals in generated code | D13.288 |
-| 9. Threads | D13.252 |
+| 8. Faults and signals in generated code | D13.252, D13.288 |
+| 9. Threads | (the file as a whole) |
 | 10. 32-bit guests: the address space | (the file as a whole) |
 | Invariants | D13.289 |
 | Pitfalls | D13.253, D13.254 |
@@ -323,7 +323,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.10 Debugging features in the core | **not cited yet**; staged as expert-fex-link13-11 |
 | · 3.11 Removals | D13.317 |
 | 4. The monthly releases | D13.147, D13.318 |
-| 5. From FEX-2611 to the pin | D13.174, D13.319, D13.320, D13.321 |
+| 5. From FEX-2611 to the pin | D13.174, D13.300, D13.319, D13.320, D13.321 |
 | 6. The launcher's own build of FEX-2611 | D13.322, D13.323, D16.77 |
 | 7. Open at the pin | D13.296, D13.306, D13.324, D13.325, D13.326, D13.327, D13.328 |
 | 8. Who works on what | **not cited yet**; staged as WED30 |

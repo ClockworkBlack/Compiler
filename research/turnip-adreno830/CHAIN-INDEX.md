@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The builds that matter | D4.39, D12.24, D12.26, D12.28, D12.29, D12.30, D12.31, D12.32, D12.52, M12.4, D17.41 |
 | · Banners-Turnip's five drivers (2 Dec 2026) | D12.25, D12.27 |
 | 2. What each app offers or ships | D12.357, D18.144 |
-| 3. What each driver offers on an A830 | D11.27, M11.11, D12.44, D12.45 |
+| 3. What each driver offers on an A830 | D11.27, M11.11, D12.44, D12.45, D19.148 |
 | 4. Patches that differ from Mesa on purpose | D15.17 |
 | 5. How old is V30, in fixes | D15.22 |
 | 6. Which build to try, for what | **not cited yet**; staged as research-turnip-adreno830-link12 |

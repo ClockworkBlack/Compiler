@@ -48,7 +48,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.11 Fixed colour faults (history) | D6.102, D11.263, D18.345 |
 | 4. Textures late, black or stale, and long sessions | (inside it) |
 | · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54, D6.99, D11.264 |
-| · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | D18.335, D18.336, D18.337, D18.338 |
+| · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | D18.278, D18.335, D18.336, D18.337, D18.338 |
 | · 4.3 Long sessions: memory maps and low-memory kills | D7.195 |
 | · 4.4 Keep the shader library current | D18.343, D18.344 |
 | · 4.5 Smaller texture, terrain and HUD reports | D6.84, D6.85 |
@@ -109,7 +109,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Before testing | **not cited yet**; staged as research-objects-link6-02 |
 | 2. Tools in the release app | D18.348, D18.349, D18.350 |
 | 3. Log lines to search for | D6.105 |
-| 4. A/B switches | D18.351, D18.352, D18.353, D18.354 |
+| 4. A/B switches | D18.321, D18.351, D18.352, D18.353, D18.354 |
 | 5. Test spots | D6.108 |
 | 6. Counting methods | D6.106, D6.107 |
 | 7. Reporting upstream | **not cited yet**; staged as research-objects-link3-01 |

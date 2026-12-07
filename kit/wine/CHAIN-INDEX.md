@@ -32,7 +32,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** F7 Wine: GameNative's Proton 11.0-2 arm64ec with the kit's patches
 - **Labels used:** none
-- **Cited as a whole by:** D13.135
+- **Cited as a whole by:** D13.135, D13.339
 
 | Section | Chain lines |
 |---|---|
