@@ -1,0 +1,4 @@
+later_staged	its_batch	twin_of	folded_as	note
+TCD9	V52	TDD8	see FOLDED.tsv	no automated test of hle_fpslock.c; hold it, or fold only what is new
+TYD1	V53	UCD2, KCD10	D3.62	Full vegetation off 42.7 to 41.0 ms on the Adreno 840 phone
+TKD12 Odin 3 pass counts	V07	used by TKL3 and TKL4	(folded in V07)	TKL3 and TKL4 were folded without the Odin 3 clause; nothing to do unless a later line needs it

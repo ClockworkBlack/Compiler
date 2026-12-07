@@ -221,7 +221,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Tests | **not cited yet**; staged as TAD23 |
 | 7. Risks | (inside it) |
 | · (a) Start notice | D18.201 |
-| · (b) Cap | D7.95, D7.96, D7.97 |
+| · (b) Cap | D7.95, D7.96, D7.97, D18.221 |
 | · (c) Compiles | D18.202, D18.203 |
 | · (d) Floor | **not cited yet**; staged as QAD23 |
 | · General | **not cited yet**; staged as TDD4, TDD5 |
@@ -263,7 +263,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | D18.205 |
+| Found by the re-check | D18.205, D18.222, D18.223 |
 | Open questions | **not cited yet**; staged as QAD1 |
 
 ### evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md
@@ -275,7 +275,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | D18.146 |
-| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D7.94, D18.154, D18.155 |
+| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D6.60, D7.94, D18.154, D18.155 |
 | Open questions | D5.260, D18.180, D18.181 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md

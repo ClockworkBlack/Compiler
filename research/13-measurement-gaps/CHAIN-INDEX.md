@@ -87,7 +87,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · B. Device-tree model against the tuner's table (inferred) | D5.359 |
 | · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | D5.364 |
 | · D. Worked estimates (inferred; every input labelled) | D5.467, D5.468, D5.469 |
-| Levers | D7.101 |
+| Levers | D6.61, D7.101 |
 | Readings to take once, on a cool phone | (the file as a whole) |
 | Contradictions with the earlier reports | D5.370, D7.103 |
 | Dead ends | (the file as a whole) |

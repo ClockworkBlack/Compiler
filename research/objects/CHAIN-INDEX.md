@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 4; not cited: 3.
-- Sections: 93; in the chain: 30; not cited yet: 63.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 43; not cited yet: 50.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 45 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -25,13 +25,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 0. Builds, and where to look | **not cited yet**; staged as KPD1 |
 | 1. Objects vanish, blink or flicker | (inside it) |
-| · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | **not cited yet**; staged as KTD1, KTD2, KTD3, KTD4 … |
-| · 1.2 Occlusion counting must stay on | **not cited yet**; staged as KPD2, KPD3, KPD4 |
-| · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | **not cited yet**; staged as KPD5, KPD6, KPD7, KPD8 |
-| · 1.4 Mesh draws through compute | **not cited yet**; staged as KQD9, KTD10, KTD6, KTD7 … |
+| · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67 |
+| · 1.2 Occlusion counting must stay on | D6.86, D6.87 |
+| · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90 |
+| · 1.4 Mesh draws through compute | D6.68, D6.69 |
 | · 1.5 Lighting work out of order (fixed) | D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
-| · 2.1 Shaders built while you play | **not cited yet**; staged as KRD1, KRD2, KRD3 |
+| · 2.1 Shaders built while you play | D6.80 |
 | · 2.2 Draws skipped while pipelines compile | D6.57 |
 | · 2.3 Effects missing or frozen the first time (compute) | D6.58 |
 | · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | **not cited yet**; staged as KRD8, KUD1, KUD2 |
@@ -39,26 +39,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | **not cited yet**; staged as KPD11 |
 | · 2.7 Distance sliders, Full vegetation and the game's own detail levels | **not cited yet**; staged as KUD5, KVD1, KVD2, KVD3 … |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
-| · 2.9 Items and effects | **not cited yet**; staged as KVD6, KVD7 |
+| · 2.9 Items and effects | D6.76, D6.77 |
 | 3. Objects turn gold, white, green or another wrong colour | (inside it) |
-| · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | D6.52 |
-| · 3.2 Clothes change colour with distance (Qualcomm) | **not cited yet**; staged as KTD15, KTD16 |
-| · 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | **not cited yet**; staged as KRD9 |
+| · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | D6.52, D6.70, D6.71 |
+| · 3.2 Clothes change colour with distance (Qualcomm) | D6.72, D6.73 |
+| · 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | D6.81 |
 | · 3.4 The whole frame white and gold (lightmap layer carried as float bits) | **not cited yet**; staged as KPD12, KPD13, KPD14 |
-| · 3.5 White cloud at the Kokiri Forest exit (mist NaN, PR #662) | **not cited yet**; staged as KQD13, KTD17 |
+| · 3.5 White cloud at the Kokiri Forest exit (mist NaN, PR #662) | D6.74 |
 | · 3.6 Glowing objects with "Hidden layers off" (the Speedhack) | **not cited yet**; staged as KPD15, KPD16 |
 | · 3.7 Turnip only: white screen and green glow (V39), gold surfaces (#285) | D6.34 |
-| · 3.8 Castle Town red column and orange glow | **not cited yet**; staged as KTD18 |
+| · 3.8 Castle Town red column and orange glow | D6.75 |
 | · 3.9 Black pond and wrong reflections (cube faces in the wrong layers) | **not cited yet**; staged as KPD17, KPD18 |
-| · 3.10 Candidates found by other runners of the same game | **not cited yet**; staged as KRD10, KRD11 |
+| · 3.10 Candidates found by other runners of the same game | D6.82, D6.83 |
 | · 3.11 Fixed colour faults (history) | **not cited yet**; staged as KQD3, KTD19 |
 | 4. Textures late, black or stale, and long sessions | (inside it) |
 | · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54 |
 | · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | **not cited yet**; staged as KRD13, KRD14, KRD15 |
 | · 4.3 Long sessions: memory maps and low-memory kills | **not cited yet**; staged as KRD16, KRD17 |
 | · 4.4 Keep the shader library current | **not cited yet**; staged as KPD22, KPD23 |
-| · 4.5 Smaller texture, terrain and HUD reports | **not cited yet**; staged as KRD19, KRD20 |
-| 5. The game's own behaviour | **not cited yet**; staged as KUD5, KUD6, KUD7, KUD8 |
+| · 4.5 Smaller texture, terrain and HUD reports | D6.84, D6.85 |
+| 5. The game's own behaviour | D6.78, D6.79 |
 | 6. Fixed problems (history) | D6.59 |
 | Sources | **not cited yet** |
 

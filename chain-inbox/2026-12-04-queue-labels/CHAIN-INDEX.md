@@ -246,7 +246,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 5 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link3.md
 
@@ -281,7 +281,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 7 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -372,7 +372,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 13: the CPU-heat levers in watts
 - **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-01.md
 
@@ -615,9 +615,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link18-01.md
 
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
-- **Labels used:** [8E] [other] [doc] [report] [inferred]
+- **Labels used:** [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 11 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 10 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -652,7 +652,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
@@ -839,9 +839,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link11.md
 
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
-- **Labels used:** [8E] [other] [doc] [report]
+- **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 21 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 9 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -853,23 +853,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link17.md
 
 - **Title:** research/objects, link 17: Ocarina's distance and vegetation settings, items, and Banana Native's diagnostic tools and switches
-- **Labels used:** [8E] [other] [doc] [report]
+- **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 13 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 11 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link18.md
 
 - **Title:** research/objects, link 18: Banana Native's warm-up hold, pipeline-cache saves and the game's own look
-- **Labels used:** [F7-other] [8E] [other] [doc] [report]
+- **Labels used:** [F7-other] [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link3-01.md
 
 - **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 17 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 11 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link3-02.md
 
@@ -883,7 +883,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 22 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 17 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 

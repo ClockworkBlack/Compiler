@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 43; not cited: 3.
-- Sections: 494; in the chain: 314; not cited yet: 180.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 165 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 315; not cited yet: 179.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 164 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -598,11 +598,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D4.31 |
 | Short verbatim quotes | D3.70, D3.71 |
 | Measurement tables | (inside it) |
-| · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet**; staged as TWD5 |
+| · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | D6.62 |
 | · B. Lever effects | **not cited yet**; staged as TMD4, TYD5 |
 | · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
 | Every frame-rate or pacing setting (exact names) | D3.62, D3.63 |
-| Levers | D3.69 |
+| Levers | D3.69, D6.63 |
 | Contradictions with the earlier reports | **not cited yet**; staged as XSD1 |
 | Dead ends | **not cited yet**; staged as TWD6, TWD7 |
 | Open questions | D18.130 |

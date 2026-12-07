@@ -30592,39 +30592,10 @@
    "from": ""
   },
   {
-   "id": "TKD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.33, D6.5, D6.8, D7.2: compare before folding in"
-   ],
-   "text": "Render passes a frame on the AYN Odin 3 of D6.8 (Adreno 830, Qualcomm's driver `0x80320048`, Performance preset, standing still, 23 Nov 2026), from the table in upstream's notes for Ocarina as evidence L5 quotes it under row L5-5: with no occlusion split Deku Tree B1 181 passes (30 fps), Kokiri village 140 (20.0 fps), Hyrule Field 136 (20.1 fps); with the split at every 4th report 313 (30, the cap), 939 (17.8 fps) and 573 (18.2 fps); in a separate warm sweep in Hyrule Field 610 passes at every 4th (17.2 fps) and 763 at every 3rd (16.2 fps). The table is on upstream's `android` branch and not in the v0.3.54 tree of the public mirror, so it was read only through the evidence note.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 6; adds the pass counts to D6.5, D6.8 and D7.2, which hold these frame rates; the yardstick for D6.33's \"150–250 passes left\"",
-   "links": [
-    6,
-    7
-   ],
-   "touches": [
-    "D6.33",
-    "D6.5",
-    "D6.8",
-    "D7.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30651,7 +30622,7 @@
    "id": "TKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31329,37 +31300,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TDD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B18.6, D6.23: compare before folding in"
-   ],
-   "text": "While build 4's Automatic settings hold 20 fps, the in-game panel still shows the cap the player chose and says nothing about the hold. Patch 0015 changes no panel file (its ten files are the game and main screens, the preferences, `vka_adapt.h`, `vka_perf.c`, `hle_fpslock.c`, a test with its Makefile and two switch tables), and its comment in `hle_fpslock.c` says of the hold: \"It is not the player's cap: the in-game panel's cap stays as chosen and comes back when the step is let go\". v0.3.54's panel adds a line only when a chosen 45 or 40 is held at a lower rate (`android/app/src/main/java/dev/nxnative/android/SidePanel.java` lines 1191–1197, public mirror Kaoz625/BananaNative, tag `v0.3.54`). The frame step, the state page, the ADPF target and frame generation follow the hold, by the same comment. The signs left are the overlay's frame rate and the log line `main: automatic settings: the frame step holds at most 20 fps`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(b) Cap\"",
-   "belongs_to": "link 18 (and link 6); adds to D6.23 and B18.6: a player who set 30 and sees 20 has no reason on the screen; the risk the design note saw for the rejected governor holds for build 4's own hold",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "B18.6",
-    "D6.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31388,7 +31332,7 @@
    "id": "TDD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31414,37 +31358,10 @@
    "from": ""
   },
   {
-   "id": "TDD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B18.6, D6.23: compare before folding in"
-   ],
-   "text": "No automated test covers the 20 fps hold of build 4's Automatic settings. The F7 workflow runs seven upstream host tests (`HOST_TESTS` in `banana/pins.env`: `t_android_auto`, `t_android_hostmem`, `t_android_memu`, `t_android_psogate`, `t_android_pworder`, `t_android_spvpatch`, `t_android_adapt`). Patch 0015's own `t_android_adapt` includes only `vka_adapt.h`, the rule that decides when to hold, not `hle_fpslock.c`, which does the holding. Upstream's test of that file, `t_fpslock`, is not on the list, and evidence L3's re-check found that it cannot be built on the workflow's Linux as it stands: the host's `plat.h` stops with an `#error` anywhere but Apple platforms and Android arm64 (`dm/host/plat/plat.h` line 26, public mirror Kaoz625/BananaNative, tag `v0.3.54`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build](../../research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md), \"Found by the re-check\"",
-   "belongs_to": "link 18 (and link 6); adds to B18.6 (\"run once with it off, never on\") and D6.23: the first session with Automatic settings on is also the hold's first test of any kind; overlaps TCD9 (no automated test covers the frame step or the 20 fps hold: `t_fpslock` is not among the host tests and cannot be built on the workflow's Linux)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "B18.6",
-    "D6.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31473,7 +31390,7 @@
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31500,7 +31417,7 @@
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31529,7 +31446,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31556,7 +31473,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31573,7 +31490,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31590,7 +31507,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33574,31 +33491,10 @@
    "from": "phone, adb, two cool starts"
   },
   {
-   "id": "JFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Estimate: in Ocarina outdoors, Draw distance Medium or Short also saves CPU, because render-pass calls were 55–62 % of the encoder thread's CPU in the hot 1 Dec log (evidence L4-3; the pass counts staged as TKD9); perhaps 0.2–0.5 W of the scene's 1.0–1.8 W of CPU (JED2).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Levers\"",
-   "belongs_to": "link 6 (and 5); adds a CPU side to the draw lever behind build 4's Automatic settings",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JFD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33623,7 +33519,7 @@
    "id": "JFD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33652,7 +33548,7 @@
    "id": "JFL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44201,36 +44097,10 @@
    "from": ""
   },
   {
-   "id": "TWD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.5, D6.8: compare before folding in"
-   ],
-   "text": "Banana Native PR #629's readings at every third report (Keep cave walls) were taken with the AYN Odin 3 Portal (Adreno 830, 16 GB, Android 15, Qualcomm `0x80320048`) at thermal status 3: Deku Tree B1 30 fps (GPU 26.1–26.2 ms), the Kokiri path 30 fps (25.9–26.2 ms), the forest exit 30 fps (23.9–24.1 ms); in the same state Hyrule Field ran 11.9 fps at every report and 17.2 at every fourth (the PR quoted in the fact-check note, banana-state-14 and new finding 7)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver\"",
-   "belongs_to": "link 6; adds the thermal state to D6.8 (which says the clock is not stated) and D6.5",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.5",
-    "D6.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44251,7 +44121,7 @@
    "id": "TWD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44272,7 +44142,7 @@
    "id": "TWD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44297,7 +44167,7 @@
    "id": "TWD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44323,7 +44193,7 @@
    "id": "TWD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44350,7 +44220,7 @@
    "id": "TWD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44376,7 +44246,7 @@
    "id": "TWD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44403,7 +44273,7 @@
    "id": "TWL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44428,7 +44298,7 @@
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44452,7 +44322,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45577,37 +45447,10 @@
    "from": ""
   },
   {
-   "id": "TPD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.9, D7.3: compare before folding in"
-   ],
-   "text": "Shadow range on Banana Native's maintainers' Adreno 840 phone (system driver, a Hyrule Field walk, game note of 16 Nov 2026): 100 and 50 gave 2,382 and 2,093 draws against about 2,600–2,760 at Auto, 10–20 % fewer; Model detail distance 0.5 or 0.3 and Foliage distance 50 or 35 % showed no drop in draws in the same walk",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Levers\"",
-   "belongs_to": "link 6; adds to D6.9 and D7.3 (Shadow range is a draw lever; Model detail and Foliage cut GPU time, D7.3, not draw counts)",
-   "links": [
-    6,
-    7
-   ],
-   "touches": [
-    "D6.9",
-    "D7.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "TPD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45633,7 +45476,7 @@
    "id": "TPD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45659,7 +45502,7 @@
    "id": "TPD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45686,7 +45529,7 @@
    "id": "TPD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45712,7 +45555,7 @@
    "id": "TPD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45739,7 +45582,7 @@
    "id": "TPD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45769,7 +45612,7 @@
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45793,7 +45636,7 @@
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50210,137 +50053,10 @@
    "from": ""
   },
   {
-   "id": "KTD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.13, D6.5: compare before folding in"
-   ],
-   "text": "PR #629 (AYN Odin 3 Portal, Qualcomm `0x80320048`, standing still): Ocarina makes about 1,600 counted reports a frame in Hyrule Field and Castle Town; Hyrule Field ran 136 render passes a frame with no split against 1,565 at every report; in the Castle Town market on a cool phone (thermal status 0) every 4th report gave 18.8 fps, 553 passes and 684 full barriers against 14.6 fps, 1,751 and 1,901 at every report; draws per frame do not change with the spacing",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.1",
-   "belongs_to": "link 6; adds to D6.5, D6.13; overlaps TPD3 (the Castle Town market at every 4th report: 18.8 fps on an AYN Odin 3)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.13",
-    "D6.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.13: compare before folding in"
-   ],
-   "text": "PR #629: a stand-alone Vulkan program on the same Odin 3 and driver counted exactly with up to 4,096 precise queries in one render pass, with occluders drawn earlier in the pass, the game's B10G11R11 and D32 formats, a LOAD pass after a terrain pass and EQUAL colour draws in between, so the zero counts are not a plain per-pass query limit",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.1",
-   "belongs_to": "link 6; adds to D6.13",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.15: compare before folding in"
-   ],
-   "text": "PR #629's wider spacings: every 8th report ran 20.1 fps in Kokiri village and 19.8 in Hyrule Field with mild flicker (Deku Tree, field); every 16th 20.0 and 20.6 with strong flicker (Deku Tree); in the forest two reports read 0 in 18 % of frames at every 4th, 0 of 315 at every 3rd and 2 of about 305 at every report and every 2nd",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.1",
-   "belongs_to": "link 6; adds to D6.15",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.15, D6.5: compare before folding in"
-   ],
-   "text": "PR #629's drop-out counts and its warm-phone Hyrule Field sweep came from a build that also had #661's push workaround and a patch of the mist shader; without them sky shards and a white cloud cover those views (the split's code is the same)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.1",
-   "belongs_to": "link 6; adds to D6.5, D6.15",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.15",
-    "D6.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.24 (14 Nov 2026) shipped the fix for white edges and flicker on drivers without mesh shaders (the depth and colour passes' mesh results made to agree in position) as \"a likely fix\" and \"not yet confirmed on a phone\" (release notes); the folder records white grass streaks still seen on Turnip V39 on 23 Nov",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.4",
-   "belongs_to": "link 6; adds to D6.16",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KTD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50365,7 +50081,7 @@
    "id": "KTD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50388,31 +50104,10 @@
    "from": ""
   },
   {
-   "id": "KTD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`DM_VK_MESH_EMU=0` skips the game's mesh programs: about 3.5 times less GPU work on an Adreno 740 on Turnip (#394, per the folder), but turf, foliage, houses and doors vanish",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.4",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KTD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50430,56 +50125,10 @@
    "from": ""
   },
   {
-   "id": "KTD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "PR #661 (AYN Odin 3 Portal, Qualcomm `0x80320048`): Banana pushes set 0 for a draw with at most `maxPushDescriptors` descriptors (32 on that driver) and binds a descriptor set for more (Ocarina's root material has 33), so pushes and set binds alternate; a draw 22 draws and 3 render passes after a set-bound one pushed its own object block at binding 3, and the earlier draw then read it: its exact depth test failed and its counted report read 0 instead of 6,875; the workaround is one push with a host layout of its own after each set bind; no stand-alone reproduction",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.1",
-   "belongs_to": "link 6; adds to D6.16 (rank 3)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "PR #661's cost on the Odin 3 at the Kokiri save: GPU 27.6–27.9 ms a frame with the workaround on, 27.6–28.1 ms off (five readings each); Turnip with it forced on 22.7 against 22.6 ms",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.1",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KTD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50497,102 +50146,10 @@
    "from": ""
   },
   {
-   "id": "KTD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Clothes changing colour with distance, in Banana's issues: #301 (15 Nov 2026, Adreno 740, Qualcomm v863.1: NPC tunics white from a distance, red up close and green only while talking to the character; Keep cave walls no help; none of it on Turnip T30), #378 (16 Nov, Nubia Z80 Ultra, Snapdragon 8 Elite Gen 5, stock driver, v0.3.24: red that turns green on approach, no colour change on Turnip), #324 (15 Nov, Nubia Z70 Ultra, Snapdragon 8 Elite, system driver, v0.3.24: flickering vegetation and NPC clothes); all closed, none traced",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.2",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KTD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "PR #661's tester saw Link's tunic switch between green and red at times on Qualcomm `0x80320048`, and not since the push workaround; untraced, so it only hints that the clothes reports share #661's cause",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.2",
-   "belongs_to": "link 6; adds to D6.16",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "PR #662: the ground mist (pixel shader `5ad65c0eefd09c7f`) ray-marches a slab and divides by a density sum the game fades to exactly 0 at the Kokiri exit (`fp_c5[34]` = (2.8571, 0.99, 0, 0.1)), so it writes NaN with alpha 0; Adreno keeps the NaN and later passes spread it; the froxel fog held 0.01–0.04 there, no NaN; only 2 of the library's 42,848 entries (`5ad65c0eefd09c7f`, `04574e4e5bcc2948`) have that ray march; the fix writes NaN or infinite float colour outputs as 0 at load, on every driver, 16 stores a module",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.5",
-   "belongs_to": "link 6; adds to D6.16 (rank 9), KQD13",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KTD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Castle Town's dark-red column from the fountain, an orange-yellow wall bar and Temple of Time slabs: one tester reproduces the column every time on downloaded Qualcomm 819.2 and 837.6 drivers on an Adreno 740 and saw the slabs once on 837.6 before a GPU hang; Turnip does not show it, the maintainers' A/B at the plaza did not reproduce it, and no report names an Adreno 830 or a 512.800 driver (#409 comment, not opened here)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.8",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KTD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50618,7 +50175,7 @@
    "id": "KTD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50639,7 +50196,7 @@
    "id": "KTD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50664,7 +50221,7 @@
    "id": "KTD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50682,31 +50239,10 @@
    "from": ""
   },
   {
-   "id": "KTL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The push workaround costs nothing measurable (at most 0.2 ms of a 28 ms frame on the Odin 3), so keeping it on costs no speed; only its picture effect needs a test",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 6 (C6.1)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "C6.1"
-   ],
-   "from": "KTD13"
-  },
-  {
    "id": "KTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50838,52 +50374,10 @@
    "from": ""
   },
   {
-   "id": "KVD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "No Banana or PC-recompile source the folder read names an item, pickup or token that fails to draw; the one item named anywhere is Link's slingshot, which on nxnative's Mac host left white streaks and lost parts for a frame, from a uniform-read bound that Banana's Android path never had",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.9",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KVD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana issue #301 (15 Nov 2026, Adreno 740, Qualcomm v863.1, Keep cave walls on): in the Kokiri shop the counter flashes white from time to time, and a yellow stain shows on the floor near the Rupee and chest mini-game building; none of it on Turnip T30",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.9",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50909,7 +50403,7 @@
    "id": "KVD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50930,7 +50424,7 @@
    "id": "KVD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50956,7 +50450,7 @@
    "id": "KVD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50977,7 +50471,7 @@
    "id": "KVD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51003,7 +50497,7 @@
    "id": "KVD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51024,7 +50518,7 @@
    "id": "KVL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51185,56 +50679,10 @@
    "from": ""
   },
   {
-   "id": "KUD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Grass fades in at the game's own patch radius, 30 m in Zora's Domain (Longshot PR #2929, a PC recompile; not opened here)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KUD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.6: compare before folding in"
-   ],
-   "text": "Glows that the remake shows on the console too, by game guides: faint golden webs mark where a night-only Gold Skulltula will appear, the Echo Gem (which replaces the Stone of Agony) glows and chimes near one, Navi is a dynamic coloured light (blue or green, red when targeting), and Fairy Thoughts and Big Poe objects glow (guides not opened here)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5",
-   "belongs_to": "link 6; adds to D6.6 (what is not a fault)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "KUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51300,35 +50748,10 @@
    "from": ""
   },
   {
-   "id": "KRD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "On Hokkaido, which embeds Banana's engine, a Galaxy S24+ user (Xclipse 940 GPU, not an Adreno) reported Ocarina's character overexposure and white glow gone after building all 42,848 shaders (Hokkaido issue #32, not opened here)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.1",
-   "belongs_to": "link 6; adds to D6.16 (rank 2)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51349,7 +50772,7 @@
    "id": "KRD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51370,7 +50793,7 @@
    "id": "KRD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51388,85 +50811,10 @@
    "from": ""
   },
   {
-   "id": "KRD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "Issue #267's state on 2 Dec 2026: two legal fixes written up (a 3D sampler added by the translator, or copying the slices into a real 2D array), waiting for a save that reproduces it; the maintainers' Kokiri save never triggers it (0 of 762 runs); the reporter's patch only silenced the log line",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.3",
-   "belongs_to": "link 6; adds to D6.16 (rank 4)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KRD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "In the PC recompiles Hookshot and HeyListen, a texture filled after the submit that samples it gave roofs, banners or ground another material's colours, or magenta or white lightmaps, for one frame, 8–35 s after arriving in an area; Banana's documented gate limit leaves the same one-frame window",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.10",
-   "belongs_to": "link 6; adds to D6.16",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KRD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "HeyListen, a PC recompile of the same game, carries two guards Banana lacks: `EDEN_NX2_LOCAL_ZERO` (developer; from NX2navi `ee6fbaf`) zeroes shader local memory the game's clustered-light loop reads before writing, and `RX_VK_METER_HOLD` (player; from Hookshot `53eb0441`) handles an exposure-meter read that comes before the frame's sums land (`docs/SWITCHES.md`, raw file, `main`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.10",
-   "belongs_to": "link 6; adds to D6.16",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51491,7 +50839,7 @@
    "id": "KRD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51512,7 +50860,7 @@
    "id": "KRD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51533,7 +50881,7 @@
    "id": "KRD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51554,7 +50902,7 @@
    "id": "KRD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51580,7 +50928,7 @@
    "id": "KRD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51602,52 +50950,10 @@
    "from": ""
   },
   {
-   "id": "KRD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana issue #563 (22 Nov 2026, open, no comments): on an AYN Odin 2 Max (Snapdragon 8 Gen 2, 16 GB, Android 13) with a custom driver on v0.3.50, Ocarina's grass texture turns brown after a few minutes of play",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.5",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KRD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana's terrain write-back switch `DM_VK_TILED_WB` (live, default 0) writes rendered mips of block-linear textures back to their pool storage, for games that move such textures with the CPU (`docs/env_switches.tsv` at `f885e9e7`); the folder says it has never been run on Ocarina",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.5",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51668,7 +50974,7 @@
    "id": "KRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51876,60 +51182,10 @@
    "from": ""
   },
   {
-   "id": "KPD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.32: compare before folding in"
-   ],
-   "text": "Two switches tried and ruled out as the cave-wall fix in Banana's Ocarina game note (commit `f885e9e7`), on the AYN Odin 3 of its Keep cave walls study: `DM_VK_RC_QUERY_MEM=1` drew Link and the foliage black, and `DM_VK_OCCLUSION=0` kept the geometry but made lights and fog flicker",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.2",
-   "belongs_to": "link 6; adds to D6.32 (occlusion off as an A/B arm: expect lights and fog to flicker in it)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.13: compare before folding in"
-   ],
-   "text": "Since the samples-passed fix in Banana's Vulkan replay (`rendering.md`, \"Samples-passed reports counted with Vulkan occlusion queries\"), one sample is counted for every query result not available after its fence, every draw counted without a query (ring of 16,384 full) and every draw the replay skipped: what is not known reads as visible. Before it, every report read a constant 1, which the game read as \"hidden\" between two reports",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.2",
-   "belongs_to": "link 6; adds to D6.13",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "KPD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51947,77 +51203,10 @@
    "from": ""
   },
   {
-   "id": "KPD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.13: compare before folding in"
-   ],
-   "text": "Banana Native issue #546, opened 21 Nov 2026 by a Poco F8 Ultra (Snapdragon 8 Gen 5) player on a downloaded Qualcomm 891.14 driver, is the tracker for Ocarina flicker and white or black patches on Qualcomm's own driver: a maintainer comment of 22 Nov closed eight duplicates into it (#183, #225, #283, #378, #436, #495, #179, #324) and keeps one watch item, clothes that change colour as you get close",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.3",
-   "belongs_to": "link 6; adds to D6.13",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native issue #183 (12 Nov 2026, Galaxy S25 SM-S931W, Android 17, v0.3.13: textures flickering between visible and invisible): its first log ran a downloaded Qualcomm 842.8 driver (`DM_VK_DRIVER`, driver version `0x80320040`), not the System driver, and printed `graphics pipeline libraries: not on this device`; the maintainer pointed this out, and the reporter then wrote that it flickered inside the Deku Tree on the System driver with Full vegetation on (that log not read). Closed into #546 on 22 Nov",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.3",
-   "belongs_to": "link 6; see Corrections (the folder calls it Samsung's `0x80320040` driver)",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KPD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native issue #248 (13 Nov 2026, open, Galaxy S25, Android 16, v0.3.20, System driver): grass flickering in Ocarina and CPU and GPU clocks at 1.7 GHz after an update; its opening post carries no log (the placeholder text only)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.3",
-   "belongs_to": "link 6; differs from KUD2 and KWD1 (no log in the post's text here; a log attached to the issue there, read at the forge)",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KPD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52043,7 +51232,7 @@
    "id": "KPD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52064,7 +51253,7 @@
    "id": "KPD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52085,7 +51274,7 @@
    "id": "KPD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52110,7 +51299,7 @@
    "id": "KPD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52135,7 +51324,7 @@
    "id": "KPD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52160,7 +51349,7 @@
    "id": "KPD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52185,7 +51374,7 @@
    "id": "KPD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52210,7 +51399,7 @@
    "id": "KPD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52235,7 +51424,7 @@
    "id": "KPD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52256,7 +51445,7 @@
    "id": "KPD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52277,7 +51466,7 @@
    "id": "KPD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52298,7 +51487,7 @@
    "id": "KPD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52319,7 +51508,7 @@
    "id": "KPD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52340,7 +51529,7 @@
    "id": "KPD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52361,7 +51550,7 @@
    "id": "KPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52382,7 +51571,7 @@
    "id": "KPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -63882,7 +63071,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 165,
+   "staged": 164,
    "nothing to fold in": 15
   },
   "research/gamenative": {
@@ -63900,7 +63089,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 58,
+   "staged": 45,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {
