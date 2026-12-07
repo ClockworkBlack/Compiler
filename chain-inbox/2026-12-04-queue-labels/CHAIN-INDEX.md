@@ -279,9 +279,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
-- **Labels used:** [F7] [doc] [inferred] [lead]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 9 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -314,9 +314,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-banana-native-link16.md
 
 - **Title:** research/13-banana-native, link 16: the source lists for GameNative and other engines
-- **Labels used:** [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link18-01.md
 
@@ -330,7 +330,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-banana-native, link 19: the owner's titles as report 13 saw them
 - **Labels used:** [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link2.md
 
@@ -566,9 +566,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link10-02.md
 
 - **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 11 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 9 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link11-01.md
 
@@ -594,16 +594,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13-02.md
 
 - **Title:** research/fps, link 13: the translation stack's dead ends and the earlier GTA V ledger (time, measurements, settings, FEX, A/B list, raw leads, inconsistencies)
-- **Labels used:** [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link16-01.md
 
 - **Title:** research/fps, link 16: GameNative's state note, its check, and three open-question lists
 - **Labels used:** [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 10 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link17-01.md
 
@@ -666,7 +666,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 - **Labels used:** [F7-other] [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 19 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 18 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
@@ -708,7 +708,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
 - **Labels used:** [8E] [doc] [vendor] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link10.md
 
@@ -734,9 +734,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link13-01.md
 
 - **Title:** research, link 13: reports 02, 04 and 05 on translators, caches and native builds
-- **Labels used:** [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 12 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-link13-02.md
 
@@ -762,16 +762,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link19.md
 
 - **Title:** research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
-- **Labels used:** [doc] [vendor] [report] [inferred]
+- **Labels used:** [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 9 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link2.md
 
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
 - **Labels used:** [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 35 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 22 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 
@@ -806,7 +806,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 8: report 01's game status and GTA V crowd figures, and report 02's tuning without root
 - **Labels used:** [other] [vendor] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link10-01.md
 

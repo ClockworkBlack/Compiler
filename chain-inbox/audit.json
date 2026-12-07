@@ -32582,37 +32582,10 @@
    "from": ""
   },
   {
-   "id": "TDD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.11, D5.8: compare before folding in"
-   ],
-   "text": "IGN's figure for the Fold 7, a drop of \"nearly 60%\" in a Steel Nomad Light stress test (about 40 % kept), was never read at its origin: report 12's re-check found the syndicated copy gone and saw the words only in two search summaries. Missing: the review itself. Until it is read, the lowest share a reviewer's Fold 7 kept in a stress test stands at 45.4 % (D5.8).",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware](../../research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md), \"Found by the re-check\"",
-   "belongs_to": "link 1 (and link 5); qualifies D1.11, which cites IGN's figure through report 01: a lead, not a reading",
-   "links": [
-    1,
-    5
-   ],
-   "touches": [
-    "D1.11",
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32637,7 +32610,7 @@
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32664,7 +32637,7 @@
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32693,7 +32666,7 @@
    "id": "TDL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32717,7 +32690,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32744,7 +32717,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32761,7 +32734,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32778,7 +32751,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33428,31 +33401,6 @@
    "from": ""
   },
   {
-   "id": "JTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link16.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.6: compare before folding in"
-   ],
-   "text": "A Tom's Hardware article's title (only its address was read) says a YouTuber ran The Witcher 3, Spider-Man: Miles Morales and Cyberpunk 2077 \"playable at 720p\" on a Snapdragon 8 Elite Android device with 16 GB of RAM; the device, the app and the frame rates are not in the address",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/sources](../../research/13-banana-native/sources.md), \"Other engines and titles\"",
-   "belongs_to": "link 1; adds to D1.6 (working translators exist); no frame rate to compare",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "JRD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -33651,31 +33599,6 @@
    "touches": [
     "D1.16",
     "D19.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JWD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link19.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.18: compare before folding in"
-   ],
-   "text": "An AndroidSage article (9 Sep 2026) and a YouTube video claim a \"native GTA 5 Android port\" reaching 58–80 fps on Snapdragon 8 Elite phones (devices not named); report 13 found no official source and flags such APKs as a common malware vector",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2",
-   "belongs_to": "link 1; adds to D1.18 (Take-Two stopped a native GTA V Android port in September 2026): the 58–80 fps is no evidence for any route",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.18"
    ],
    "from": ""
   },
@@ -44270,63 +44193,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TTD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.8, D7.38: compare before folding in"
-   ],
-   "text": "GameNative's GTA V Legacy telemetry (180 days to 1 Dec 2026), the other bare Snapdragon 8 Elite phones (sessions, playable share, median): Galaxy S25 120, 50 %, 30 fps; Galaxy S25+ 52, 58 %, 32; Xiaomi 15 24, 38 %, none; OnePlus 13 15, 33 %, 53; OnePlus 13s 15, 53 %, 20; HONOR Magic7 Pro 20, 20 %, none; Poco F7 Ultra 14, 14 %, rated Broken. Settings and session length are not published. The S25's and S25+'s medians were re-read in the fact-check (gtav-measurements-04).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices\"",
-   "belongs_to": "link 1; adds to D1.8 and D7.38 (the rows behind the 30–32 cluster)",
-   "links": [
-    1,
-    7
-   ],
-   "touches": [
-    "D1.8",
-    "D7.38"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.8: compare before folding in"
-   ],
-   "text": "A third GameNative title, \"Grand Theft Auto V\" (store not stated, 82 devices), gives other medians than the Legacy entry: AYN Thor 387 of 670 sessions playable, 58 fps (34 under Legacy); AYN Odin 3 124 of 214, 31 fps (36 under Legacy); Samsung SM-F976N 189 of 237, 41 fps; Retroid Pocket 6 86 of 154, 59 fps.",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026)\"",
-   "belongs_to": "link 1; adds to D1.8 (one game can sit under more than one database title)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44347,7 +44217,7 @@
    "id": "TTD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44373,7 +44243,7 @@
    "id": "TTD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44398,7 +44268,7 @@
    "id": "TTD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44424,7 +44294,7 @@
    "id": "TTD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44452,7 +44322,7 @@
    "id": "TTD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44477,7 +44347,7 @@
    "id": "TTD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44503,7 +44373,7 @@
    "id": "TTD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44528,7 +44398,7 @@
    "id": "TTD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44555,7 +44425,7 @@
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44578,7 +44448,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45322,61 +45192,10 @@
    "from": "TUD12, D17.21, D13.57"
   },
   {
-   "id": "TVD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.10, D1.9: compare before folding in"
-   ],
-   "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, 1280x720, built-in benchmark, GPU at its top clock, core pin, launchers parked), rendering Social Club's overlay in software (the project's fourth `libcef` patch, launcher v0.2.1) with TSO on gave 55.4 fps in pass 4 (median 18.7 ms) and 48.7 overall, with 65 frames over 50 ms, against 52.5, 40.4 and 401 with the overlay on the GPU, one run each: \"the overlay's GPU helper had been competing with the game for the GPU\" (tarikbc/gtav-android, `docs/how-it-works/PERFORMANCE.md` and `README.md` on `main`, read 4 Dec 2026)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-   "belongs_to": "link 1; adds to D1.9 and D1.10 (the TSO-on 52.5 run) and to TPD9 (the overlay's 59 % of a core)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.10",
-    "D1.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TVD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.10: compare before folding in"
-   ],
-   "text": "On the 16 GB AYN Thor, free memory fell to 4 GB during GTA V Legacy at 1280x720 and to 3.3 GB at 1920x1080, where one of two sessions was killed by Android about 90 s into the game (tarikbc/gtav-android, `README.md` \"What to expect\" and `PERFORMANCE.md` on `main`, read 4 Dec 2026)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-   "belongs_to": "link 1; adds the 720p figure to D1.10 (which holds only the 1080p 3.3 GB)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TVD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45402,7 +45221,7 @@
    "id": "TVD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45428,7 +45247,7 @@
    "id": "TVD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45453,7 +45272,7 @@
    "id": "TVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45474,7 +45293,7 @@
    "id": "TVD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45498,35 +45317,10 @@
    "from": ""
   },
   {
-   "id": "TVD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.12: compare before folding in"
-   ],
-   "text": "The controlled test's README gives GTA V Legacy's Epic download as 117 GB, about 120 GB on disk (tarikbc/gtav-android, `README.md` \"What you need\" on `main`, read 4 Dec 2026), against Steam's 125 GB storage requirement (D1.12) and raw report 10's \"about 93–105 GB\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), \"Inconsistencies between reports\"",
-   "belongs_to": "link 1; adds to D1.12 (125 GB is a store requirement, not the installed size)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.12"
-   ],
-   "from": ""
-  },
-  {
    "id": "TVL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45753,38 +45547,10 @@
    "from": ""
   },
   {
-   "id": "TZD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C1.8",
-    "touches C1.8, C7.3: compare before folding in"
-   ],
-   "text": "A web search for \"Fold 7\" with GTA V (2 Dec 2026) returns the owner's own public research repository, so summaries that quote \"30-40 sustained, 40-50 bursts\" for the Fold 7 may echo report 01's estimate and are not independent evidence.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Dead ends\"",
-   "belongs_to": "link 1; adds to C1.8 (that estimate, replaced by C7.3)",
-   "links": [
-    1,
-    7
-   ],
-   "touches": [
-    "C1.8",
-    "C7.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "TZD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45809,7 +45575,7 @@
    "id": "TZL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45832,7 +45598,7 @@
    "id": "TZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49338,35 +49104,10 @@
    "from": ""
   },
   {
-   "id": "TRD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.8: compare before folding in"
-   ],
-   "text": "GameNative's telemetry for GTA V Legacy (180 days to 29 Nov 2026), two bare phones of this chip: HONOR Magic V5 (foldable) 161 sessions, 83 % playable, median 31 fps; Galaxy S25 Edge 51 sessions, 90 %, median 46 (46 sessions and 89 % when read again on 1-2 Dec). Read in report 01's table, the first-hand record.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"C. Frame rates the earlier research expects to hold\"",
-   "belongs_to": "link 1; adds to D1.8 (the other devices' rows)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49391,7 +49132,7 @@
    "id": "TRD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49416,7 +49157,7 @@
    "id": "TRD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49443,7 +49184,7 @@
    "id": "TRD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49470,7 +49211,7 @@
    "id": "TRD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49496,7 +49237,7 @@
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49519,7 +49260,7 @@
    "id": "TRL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49542,7 +49283,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49563,7 +49304,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49584,7 +49325,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49776,63 +49517,10 @@
    "from": ""
   },
   {
-   "id": "KFD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "PC ports of the Switch 2 Ocarina as report 05 listed them on 30 Nov 2026: NX2navi's last version v0.12.0 (15 Nov 2026), after which it merged into Triforce (GPL-3.0); Ocarina Recomp (sostenesfreitas) v0.3.4 (11 Nov 2026), its standalone builds paused in favour of Hookshot; HeyListen v0.4.4-rc2 (28 Nov 2026), Windows and Linux. Read from the projects' trackers and wiki, not re-read here.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-   "belongs_to": "link 2; adds to D3.5 (Hookshot v3.0.1, Longshot v3.2.0)",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.15, D3.5: compare before folding in"
-   ],
-   "text": "HeyListen (Sacrappy/HeyListen, README on its main branch, read 5 Dec 2026) is a performance fork of Hookshot for Windows 10/11 and Linux (an AppImage since v0.3.2); it needs a CPU with AVX2, 16 GB of RAM or more, and a GPU with Vulkan 1.3 and mesh shaders (12 GB of VRAM recommended); it was tested on NVIDIA RTX cards only. So it runs on the phone no better than Hookshot.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-   "belongs_to": "link 2; adds to D2.15 and D3.5 (the same PC-only needs)",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D2.15",
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "KFD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49858,7 +49546,7 @@
    "id": "KFD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49886,7 +49574,7 @@
    "id": "KFD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49911,7 +49599,7 @@
    "id": "KFD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49937,7 +49625,7 @@
    "id": "KFD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49963,7 +49651,7 @@
    "id": "KFD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49989,7 +49677,7 @@
    "id": "KFL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50011,7 +49699,7 @@
    "id": "KFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51715,82 +51403,10 @@
    "from": ""
   },
   {
-   "id": "UXD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Wind Waker HD recompile is reported at about 59 fps on a Galaxy S25 Ultra (Adreno 830); report 04 gives no settings, scene or link.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 3",
-   "belongs_to": "link 2; the only frame rate of a native recompile port on this chip in reports 01–05",
-   "links": [
-    2
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UXD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.22, D2.3: compare before folding in"
-   ],
-   "text": "In Winlator-Ludashi issue #632 (15 Sep 2026) the arm64ec DXVK that the container provided by itself was of the wrong machine type (0x8664, x86-64) for the native ARM64 program.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 3",
-   "belongs_to": "link 2; adds to D2.22 and D2.3 (graphics DLLs, not the crash, are rung 2's gap)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.22",
-    "D2.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UXD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.2: compare before folding in"
-   ],
-   "text": "The SansNope UnleashedRecomp-Android fork (PR #160, Sep 2026) fixed three ARM-only faults: PowerPC `sync`/`lwsync` must become `dmb`, the FPSCR rounding-mode table was swapped, and an overlapping `memcpy` caused a \"ring crash\" (PR #158).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 3",
-   "belongs_to": "link 2; adds to D2.2: a self-built Unleashed APK must carry these fixes",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "UXD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51816,7 +51432,7 @@
    "id": "UXL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51838,7 +51454,7 @@
    "id": "UXL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52967,35 +52583,10 @@
    "from": ""
   },
   {
-   "id": "KGD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.18: compare before folding in"
-   ],
-   "text": "Rockstar's policy on mods, as report 01 cites it: Take-Two \"generally will not take legal action\" against single-player, non-commercial mods, so texture-downscaling mods (OpenIV) are a single-player-only option with a small to moderate memory gain (the gain is the report's estimate).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
-   "belongs_to": "link 1; adds to D1.18 (Take-Two's enforcement targets ports, not single-player mods)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "KGD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53020,7 +52611,7 @@
    "id": "KGD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53046,7 +52637,7 @@
    "id": "KGD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53073,7 +52664,7 @@
    "id": "KGD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53099,7 +52690,7 @@
    "id": "KGD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53125,7 +52716,7 @@
    "id": "KGD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53154,7 +52745,7 @@
    "id": "KGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53173,141 +52764,10 @@
    "from": "KGD5, D19.37, S19.8"
   },
   {
-   "id": "UZD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.2, D1.3: compare before folding in"
-   ],
-   "text": "Official Android GTA games, per report 01's sources (What's on Netflix, Engadget, GameSpot, GTA BOOM): GTA III, Vice City, San Andreas, Liberty City Stories and Chinatown Wars; the Definitive Edition trilogy came to mobile through Netflix Games on 14 Dec 2023, GTA III and Vice City left Netflix on 13 Dec 2024 and San Andreas DE in Dec 2025; they stay paid Play Store titles. No GTA V or GTA VI mobile version exists or is announced",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/01](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 2",
-   "belongs_to": "link 1; adds to D1.2, D1.3",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.2",
-    "D1.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.17: compare before folding in"
-   ],
-   "text": "XenonRecomp's README (hedge-dev/XenonRecomp, main, read 4 Dec 2026): instructions are converted directly, \"meaning the output is not very human-readable\", and the project gives no runtime: the converted code \"is not going to function correctly without a runtime backing it\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/01](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 2",
-   "belongs_to": "link 1; adds to D1.17 (console recompiles need a hand-built runtime)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.2, D13.21: compare before folding in"
-   ],
-   "text": "GTA V is widely reported to ship with Arxan anti-tamper obfuscation, which is made to defeat static analysis; report 01 names no source for it",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/01](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 2",
-   "belongs_to": "link 1; adds to D1.2; FEX's Arxan handling is D13.21",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.2",
-    "D13.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.2, D2.8: compare before folding in"
-   ],
-   "text": "ReXGlue (Xbox 360 recompiler SDK) released v0.11.0 on 14 Nov 2026 and one tracker counts it as the basis of about 164 projects; the claim that its Gears of War 2 port ships an Android APK could not be verified (report 03, section 2.1), while other ReXGlue ports do have Android builds",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 6.1",
-   "belongs_to": "link 2; adds to D2.2, D2.8 (v0.12.0)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.2",
-    "D2.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.17: compare before folding in"
-   ],
-   "text": "GameCube recompiles in late Nov 2026: several young toolkits (GekkoAOT, gcn-recomp, RustCube, gcrecomp); XRecomp ships an Android app with a GameCube \"first version (0.13)\"; one tracker says that as of 24 Nov 2026 no GameCube project meets its rules for a static recompilation",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 6.1",
-   "belongs_to": "link 2 (also link 19: NFL Street 2 is a GameCube game with no recompile, D1.17)",
-   "links": [
-    1,
-    2,
-    19
-   ],
-   "touches": [
-    "D1.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53330,158 +52790,10 @@
    "from": ""
   },
   {
-   "id": "UZD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.11: compare before folding in"
-   ],
-   "text": "Unleashed Recompiled's upstream ARM64 pull request #1812, \"Arm64 (CI test)\" (Windows and Linux ARM64 CI, ARM64 XenosRecomp), was opened 22 Nov 2026 and closed unmerged on 28 Nov 2026",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 1",
-   "belongs_to": "link 2; adds to D2.11 (upstream Unleashed has no ARM64 build)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.1, L2.1: compare before folding in"
-   ],
-   "text": "The CPU side of RT64 (RSP vertex processing and TMEM hashing) is scalar or SSE2, per the RoadRash64Recompiled proposal #40 as report 04 cites it, so the ports' hot paths are 128-bit or scalar",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 1",
-   "belongs_to": "link 2; adds to D2.1, L2.1",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.1",
-    "L2.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Xendroid+ (an Android Xbox 360 emulator) reports 50–52 fps in Sonic Unleashed gameplay; project-published, no device or method given, so unverified (needs the device and a log)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"Options compared\"",
-   "belongs_to": "link 2; the emulator row of report 04's options (J)",
-   "links": [
-    2
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UZD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.11: compare before folding in"
-   ],
-   "text": "XenonRecomp needs CMake 3.20 or later and Clang 18 or later to build (its README, main, read 4 Dec 2026; CMakeLists.txt opens with cmake_minimum_required 3.20)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-   "belongs_to": "link 2; adds to D2.11 (a pinned toolchain for self-built APKs)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.11, D2.8: compare before folding in"
-   ],
-   "text": "ReXGlue requires Clang 20 or newer (AppleClang 17 or newer for C++23) and refuses other compilers (CMakeLists.txt of rexglue/rexglue-sdk main, read 4 Dec 2026, where the project version is now 0.13.0, against report 04's v0.12.0)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-   "belongs_to": "link 2; adds to D2.8, D2.11",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.11",
-    "D2.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.2: compare before folding in"
-   ],
-   "text": "ReXGlue Android ports build with Android NDK 27.2.12479018 at API 33 (the RE5-Android-Recomp README, as report 04 read it)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-   "belongs_to": "link 2; adds to D2.2",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53505,35 +52817,10 @@
    "from": ""
   },
   {
-   "id": "UZD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.2: compare before folding in"
-   ],
-   "text": "The linkzenic Zelda64Recomp-Android fork (v0.6.10) recommends the Mr Purple Turnip driver and asks for the player's standard ROM; on ARM64 no `-march` flag is applied",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-   "belongs_to": "link 2; adds to D2.2",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53558,7 +52845,7 @@
    "id": "UZD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53580,37 +52867,10 @@
    "from": ""
   },
   {
-   "id": "UZD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.18, D2.21: compare before folding in"
-   ],
-   "text": "No takedown of Zelda64Recomp, Unleashed Recompiled, Ship of Harkinian or 2 Ship 2 Harkinian was found through November 2026; Take-Two's actions hit projects that distributed game code",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"Roadmap, hygiene and legal notes\"",
-   "belongs_to": "link 2; adds to D2.21, D1.18",
-   "links": [
-    1,
-    2
-   ],
-   "touches": [
-    "D1.18",
-    "D2.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53635,7 +52895,7 @@
    "id": "UZD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53661,7 +52921,7 @@
    "id": "UZD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53687,7 +52947,7 @@
    "id": "UZD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53712,7 +52972,7 @@
    "id": "UZD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53737,7 +52997,7 @@
    "id": "UZD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53762,7 +53022,7 @@
    "id": "UZD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53787,7 +53047,7 @@
    "id": "UZD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53812,7 +53072,7 @@
    "id": "UZD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53837,7 +53097,7 @@
    "id": "UZD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53863,7 +53123,7 @@
    "id": "UZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53884,7 +53144,7 @@
    "id": "UZD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53909,7 +53169,7 @@
    "id": "UZD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53936,7 +53196,7 @@
    "id": "UZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53961,7 +53221,7 @@
    "id": "UZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53988,7 +53248,7 @@
    "id": "UZD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54015,7 +53275,7 @@
    "id": "UZD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54040,7 +53300,7 @@
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54061,7 +53321,7 @@
    "id": "UZL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54083,7 +53343,7 @@
    "id": "UZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54106,7 +53366,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54480,60 +53740,10 @@
    "from": ""
   },
   {
-   "id": "KMD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.12: compare before folding in"
-   ],
-   "text": "Report 01's minimum PC specs for GTA V (Steam, Nov 2026): Legacy 4 GB RAM, a GeForce 9800 GT or Radeon HD 4870, an older quad-core; Enhanced 8 GB RAM, a GTX 1630 or RX 6400 (4 GB), a Core i7-4770 or FX-9590, ray tracing, DLSS/FSR and DirectStorage.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-   "belongs_to": "link 1; adds to D1.12 (sizes and APIs)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KMD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.16: compare before folding in"
-   ],
-   "text": "EA's 2026 football games, as report 01 lists them: Madden NFL 27 (13 Aug 2026; PS5, Xbox Series X/S, Switch 2, PC) and EA Sports College Football 27 (9 Jul 2026; PS5, Xbox Series X/S and, for the first time, PC); neither is a \"Street\" game nor on Android, and Madden 27 is a Frostbite game with online modes and EA's account and anti-cheat stack.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-   "belongs_to": "link 1; adds to D1.16 (no \"NFL Street 2026\")",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KMD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54559,7 +53769,7 @@
    "id": "KMD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54579,31 +53789,6 @@
    "touches": [
     "C17.7",
     "D1.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KMD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.3: compare before folding in"
-   ],
-   "text": "A secondary guide (cloudloadout.com) says PS Plus Premium streaming carries GTA VI on PS5 and PlayStation Portal only; report 01 could not confirm it with Sony, and it would not include Android phones either way.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-   "belongs_to": "link 1; adds to D1.3 (Remote Play from one's own console is the route)",
-   "links": [
-    1
-   ],
-   "touches": [
-    "D1.3"
    ],
    "from": ""
   },
@@ -68649,7 +67834,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 102,
+   "staged": 92,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -68691,7 +67876,7 @@
   "research/13-banana-native": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 17,
+   "staged": 15,
    "nothing to fold in": 8
   },
   "research/13-fold7-firmware-and-android": {
@@ -68733,7 +67918,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 177,
+   "staged": 174,
    "nothing to fold in": 15
   },
   "research/gamenative": {

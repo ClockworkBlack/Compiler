@@ -300,5 +300,5 @@ ZAL2	2026-12-07	not correct as written: the 5 s submission timeout that DXVK rea
 ZED2	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
 ZED3	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
 ZED6	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
-ZEL1	2026-12-06	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec
+ZEL1	2026-12-07	out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec (confirmed 6 Dec)
 ZLD2	2026-12-05	out of scope: Intel ANV's descriptor heaps on desktop; no effect on the phone (D12.54)

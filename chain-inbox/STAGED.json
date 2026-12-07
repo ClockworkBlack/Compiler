@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1976,
+  "data": 1944,
   "logic": 237,
   "open": 147,
-  "checked_src": 932,
-  "checked_repo": 200,
+  "checked_src": 925,
+  "checked_repo": 199,
   "contradictions": 5
  },
  "slices": [
@@ -65823,38 +65823,9 @@
      "contradicts": []
     },
     {
-     "id": "TDD12",
-     "kind": "D",
-     "line": 41,
-     "text": "IGN's figure for the Fold 7, a drop of \"nearly 60%\" in a Steel Nomad Light stress test (about 40 % kept), was never read at its origin: report 12's re-check found the syndicated copy gone and saw the words only in two search summaries. Missing: the review itself. Until it is read, the lowest share a reviewer's Fold 7 kept in a stress test stands at 45.4 % (D5.8).",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md",
-       "section": "",
-       "heading": "Found by the re-check",
-       "found_at_line": 154
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware](../../research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md), \"Found by the re-check\"",
-     "belongs_to": "link 1 (and link 5); qualifies D1.11, which cites IGN's figure through report 01: a lead, not a reading",
-     "links": [
-      1,
-      5
-     ],
-     "chain_ids": [
-      "D1.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TDD13",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Where the Fold 7's chip sits under the back has no written source: \"beside the camera island, toward the hinge\" is report 12's own reading of Notebookcheck's surface grid and a Tom's Guide thermal video. The four teardown videos it lists (iFixit, JerryRigEverything, PBKreviews, WekiHome) could not be watched, and no written teardown names the spot.",
      "label": "[inferred]",
      "labels": [
@@ -65882,7 +65853,7 @@
     {
      "id": "TDD15",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "The `panel … Hz` figure in Banana Native's pace lines is the display's refresh period as Android reports it through `vkGetRefreshCycleDurationGOOGLE`: v0.3.54 read it at each new swapchain and for 300 presents after a change of the window's frame rate, and F7 patch 0010 reads it every 240 presents after those 300 (the patch's own description, `banana/patches/`). It is the display mode the system has set, not a measurement of the LTPO panel's scan, so a logged 120 Hz is an upper bound on what the panel did [inferred].",
      "label": "[inferred]",
      "labels": [
@@ -65912,7 +65883,7 @@
     {
      "id": "TDD20",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "This phone's Power HAL is most likely at interface version 5, and Android 16's CPU and GPU headroom queries are then not supported on it [inferred]. The app's ADPF feature line (stored 1 Dec log, line 172: sessions 1, power efficiency 1, graphics pipeline 0, auto CPU 0, auto GPU 0) is exactly what Android 16 fills in itself for a Power HAL older than version 6: at version 5 one session mode, power efficiency, with `headroom.isCpuSupported` and `headroom.isGpuSupported` false (`aosp-mirror/platform_frameworks_base`, branch `android16-release`, `services/core/java/com/android/server/power/hint/HintManagerService.java`, `getSupportInfo`, lines 373–422). A vendor side built from Android 15 (D10.8) fits. Not read on the phone.",
      "label": "[inferred]",
      "labels": [
@@ -65943,7 +65914,7 @@
     {
      "id": "TDL3",
      "kind": "L",
-     "line": 50,
+     "line": 49,
      "text": "With Automatic settings on, run E's house would most likely have been held at 20 fps while it was able to run 29 to 30. The warm rule comes on when the GPU cap is under 85 % of the highest seen (D6.23; `VKAD_CAP_SHARE` in patch 0015), which is 1,020 of 1,200 MHz, and in the house the cap sat at 832 to 967 MHz for its last ten minutes, all at thermal status 0 (QAD9, QAD30; in the stored log 124 five-second lines in a row, at a median 29.5 fps). The panel would still have shown 30 (TDD2). So B18.6's proof run needs a light scene on a cooled phone as well as the outdoors, and a 20 fps reading there is the hold, not the scene [inferred].",
      "from_chain": [
       "D6.23"
@@ -65962,7 +65933,7 @@
     {
      "id": "TDL4",
      "kind": "L",
-     "line": 51,
+     "line": 50,
      "text": "By the kit's limits Link's house at Draw distance Auto is an open scene: at about 1,020 to 1,055 draws a frame (QAD21, QAD30) it sits just over the 1,000-draw line (TDD11) and is judged against 20 fps, not 30. So `heat log` prints for run A \"light scenes 28.7 fps (27 windows), open scenes 12.8 fps (339 windows)\" and for run E \"light scenes 26.0 fps (1 window), open scenes 15.1 fps (358 windows)\", with house and village mixed in the open figure; run E's house (a median 28.8 fps, QAD30) is counted there, where it clears the 19.5 mark, while as a light scene it would miss 29.0. A verdict on \"30 in light scenes\" (D5.30) needs the line above the house's draws, or a split by scene.",
      "from_chain": [
       "D5.30"
@@ -65981,7 +65952,7 @@
     {
      "id": "TDO1",
      "kind": "O",
-     "line": 57,
+     "line": 56,
      "text": "Whether a long wait at the F7 build's warm-start notice, with the screen switched off, ends in the \"stopped in the background\" error instead of a start (TDD9, TDD10). Expected: the game starts, unless Android has ended the app meanwhile, which a phone with several GB in swap may do (QAD36: closed for memory after about 85 s on 2 Dec)",
      "how": "On a warm phone (thermal status 2, or headroom 0.85 or more) start Ocarina in the F7 build, leave the notice up, let the screen switch off for ten minutes, wake the phone, tap Start anyway, then read the log's `[nxlaunch] heat at start:` line or the error shown",
      "needs": "phone, F7 build 4, one warm start",
@@ -65990,7 +65961,7 @@
     {
      "id": "TDO2",
      "kind": "O",
-     "line": 58,
+     "line": 57,
      "text": "Whether this phone's Power HAL answers Android 16's CPU and GPU headroom queries (TDD20 infers no)",
      "how": "`adb shell dumpsys performance_hint` while Banana Native runs: the lines `CPU Headroom Supported:` and `GPU Headroom Supported:`. They come after the list of sessions, so the doctor's stored first 200 lines may not reach them. Expected: both false",
      "needs": "phone, adb",
@@ -65999,7 +65970,7 @@
     {
      "id": "TDO3",
      "kind": "O",
-     "line": 59,
+     "line": 58,
      "text": "Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30)",
      "how": "On a cool phone set the game's page › Performance › Speed › Frame rate cap to 60, start a new game and time the opening movie against a clock; then once more at 30. Expected: the same length at both, twice the movie's own",
      "needs": "phone, F7 build 4, two starts",
@@ -67461,36 +67432,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "JTD1",
-     "kind": "D",
-     "line": 18,
-     "text": "A Tom's Hardware article's title (only its address was read) says a YouTuber ran The Witcher 3, Spider-Man: Miles Morales and Cyberpunk 2077 \"playable at 720p\" on a Snapdragon 8 Elite Android device with 16 GB of RAM; the device, the app and the frame rates are not in the address",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/sources.md",
-       "section": "",
-       "heading": "Other engines and titles",
-       "found_at_line": 54
-      }
-     ],
-     "source_text": "[13-banana-native/sources](../../research/13-banana-native/sources.md), \"Other engines and titles\"",
-     "belongs_to": "link 1; adds to D1.6 (working translators exist); no frame rate to compare",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.6"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md",
@@ -67821,34 +67763,6 @@
      "chain_ids": [
       "D1.16",
       "D19.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "JWD2",
-     "kind": "D",
-     "line": 18,
-     "text": "An AndroidSage article (9 Sep 2026) and a YouTube video claim a \"native GTA 5 Android port\" reaching 58–80 fps on Snapdragon 8 Elite phones (devices not named); report 13 found no official source and flags such APKs as a common malware vector",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/05-compatibility.md",
-       "section": "5.2",
-       "heading": "",
-       "found_at_line": 25
-      }
-     ],
-     "source_text": "[13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2",
-     "belongs_to": "link 1; adds to D1.18 (Take-Two stopped a native GTA V Android port in September 2026): the 58–80 fps is no evidence for any route",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.18"
      ],
      "contradicts": []
     }
@@ -86817,67 +86731,9 @@
    ],
    "lines": [
     {
-     "id": "TTD3",
-     "kind": "D",
-     "line": 34,
-     "text": "GameNative's GTA V Legacy telemetry (180 days to 1 Dec 2026), the other bare Snapdragon 8 Elite phones (sessions, playable share, median): Galaxy S25 120, 50 %, 30 fps; Galaxy S25+ 52, 58 %, 32; Xiaomi 15 24, 38 %, none; OnePlus 13 15, 33 %, 53; OnePlus 13s 15, 53 %, 20; HONOR Magic7 Pro 20, 20 %, none; Poco F7 Ultra 14, 14 %, rated Broken. Settings and session length are not published. The S25's and S25+'s medians were re-read in the fact-check (gtav-measurements-04).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices",
-       "found_at_line": 96
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices\"",
-     "belongs_to": "link 1; adds to D1.8 and D7.38 (the rows behind the 30–32 cluster)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.8",
-      "D7.38"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD7",
-     "kind": "D",
-     "line": 35,
-     "text": "A third GameNative title, \"Grand Theft Auto V\" (store not stated, 82 devices), gives other medians than the Legacy entry: AYN Thor 387 of 670 sessions playable, 58 fps (34 under Legacy); AYN Odin 3 124 of 214, 31 fps (36 under Legacy); Samsung SM-F976N 189 of 237, 41 fps; Retroid Pocket 6 86 of 154, 59 fps.",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026)",
-       "found_at_line": 97
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026)\"",
-     "belongs_to": "link 1; adds to D1.8 (one game can sit under more than one database title)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD9",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "Game Booster's resolution scaling is said to have broken some games' layouts, so report 01 advises setting the app to 100 % resolution in Game Booster; no source or device is given.",
      "label": "[lead]",
      "labels": [
@@ -86903,7 +86759,7 @@
     {
      "id": "TTD10",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "On a Galaxy S25 Ultra the zRAM pool stayed at 16 GB whatever the RAM Plus setting (SamMobile, as reports 06, 07 and 11 carry it).",
      "label": "[8E]",
      "labels": [
@@ -86932,7 +86788,7 @@
     {
      "id": "TTD11",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "samdb lists F966U1UESECZK2 as \"released November 7, 2026\" on bootloader binary 14, with all 21 regions on that build and no December build (read 2 Dec 2026); Samsung's security bulletin had no December entry, its November one revised on 2 Dec.",
      "label": "[report]",
      "labels": [
@@ -86960,7 +86816,7 @@
     {
      "id": "TTD12",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "Verizon's Fold 7 update page: System Update 18 (5 Nov 2026, `CP2A.260605.016.F966USQUDCZJB`, October patch) \"provides performance improvements for your device\", with no detail of what changed; System Update 19 (17 Nov 2026, CZK2) is the newest listed.",
      "label": "[vendor]",
      "labels": [
@@ -86989,7 +86845,7 @@
     {
      "id": "TTD15",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "PPSSPP PR #23017 (merged 9 Nov 2026) fixed the loader's constructor and hid the custom-driver manager on API 37 and up; after a Galaxy S23+ owner on Android 17 reported custom drivers working (issue #23022), PR #23079 (merged 16 Nov 2026) removed that gate.",
      "label": "[doc]",
      "labels": [
@@ -87018,7 +86874,7 @@
     {
      "id": "TTD16",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Android 17 adds nothing to thermal, hint-session, game-mode or sustained-performance APIs: its features page lists none, the API 37 diff of android.os changes no PerformanceHintManager or PowerManager and android.app no GameManager, and the NDK thermal page's newest functions are API 36. Its performance items are app memory limits, generational garbage collection and changes for apps targeting SDK 37.",
      "label": "[doc]",
      "labels": [
@@ -87046,7 +86902,7 @@
     {
      "id": "TTD18",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "Android 17 QPR3 betas: Beta 4 on 12 Nov 2026 (`DP11.261030.003`), Beta 5 on 1 Dec 2026 (`DP11.261109.008`); QPR2's stable date of 10 Nov 2026 was seen only in search summaries.",
      "label": "[doc]",
      "labels": [
@@ -87074,7 +86930,7 @@
     {
      "id": "TTD29",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Google (Android Developers Blog, 19 Aug 2026): per-app memory limits came in Android 17 \"starting with Pixel devices\", and \"over the coming year, an increasing number of manufacturers\" will apply them to devices from 4 GB to 16 GB and more; nothing read says One UI 9 turns them on.",
      "label": "[vendor]",
      "labels": [
@@ -87102,7 +86958,7 @@
     {
      "id": "TTD33",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
      "label": "[doc]",
      "labels": [
@@ -87131,7 +86987,7 @@
     {
      "id": "TTO1",
      "kind": "O",
-     "line": 55,
+     "line": 53,
      "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
      "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
      "needs": "phone, adb",
@@ -87140,7 +86996,7 @@
     {
      "id": "TTO2",
      "kind": "O",
-     "line": 56,
+     "line": 54,
      "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
      "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
      "needs": "phone, adb",
@@ -88968,66 +88824,9 @@
    ],
    "lines": [
     {
-     "id": "TVD1",
-     "kind": "D",
-     "line": 24,
-     "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, 1280x720, built-in benchmark, GPU at its top clock, core pin, launchers parked), rendering Social Club's overlay in software (the project's fourth `libcef` patch, launcher v0.2.1) with TSO on gave 55.4 fps in pass 4 (median 18.7 ms) and 48.7 overall, with 65 frames over 50 ms, against 52.5, 40.4 and 401 with the overlay on the GPU, one run each: \"the overlay's GPU helper had been competing with the game for the GPU\" (tarikbc/gtav-android, `docs/how-it-works/PERFORMANCE.md` and `README.md` on `main`, read 4 Dec 2026)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-     "belongs_to": "link 1; adds to D1.9 and D1.10 (the TSO-on 52.5 run) and to TPD9 (the overlay's 59 % of a core)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.10",
-      "D1.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TVD2",
-     "kind": "D",
-     "line": 25,
-     "text": "On the 16 GB AYN Thor, free memory fell to 4 GB during GTA V Legacy at 1280x720 and to 3.3 GB at 1920x1080, where one of two sessions was killed by Android about 90 s into the game (tarikbc/gtav-android, `README.md` \"What to expect\" and `PERFORMANCE.md` on `main`, read 4 Dec 2026)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-     "belongs_to": "link 1; adds the 720p figure to D1.10 (which holds only the 1080p 3.3 GB)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TVD3",
      "kind": "D",
-     "line": 26,
+     "line": 24,
      "text": "A GameNative fork's pull request (niceandeevee/GameNative #54) measured startup falling from 46 s to 33 s with FEX's disk cache (`FEX_DISKCACHE`) together with a listing cache; report 11 relays it as \"measured elsewhere\", and the repository names neither the device nor the game",
      "label": "[report]",
      "labels": [
@@ -89055,7 +88854,7 @@
     {
      "id": "TVD6",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "A YouTube comparison of FEX 2510 against Box64 0.3.8 in Winlator Ludashi on a Snapdragon 8 Gen 3 phone exists (report 03, B4), but its method and figures could not be verified: no source with numbers was found",
      "label": "[lead]",
      "labels": [
@@ -89083,7 +88882,7 @@
     {
      "id": "TVD7",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "Raw report 10 says \"community tests\" on Snapdragon 8 Elite devices ran GTA V Legacy at 40–55 fps uncooled in a \"Balance\" mode with two performance cores off (GameHub 6.2.1, Turnip v26.2.0, a 27-minute test without crashes) and up to 60 fps in \"Performance\" mode at 1280x720, in a 4–6 GB process; the two cited videos were not opened and the claim is tied to no passage",
      "label": "[lead]",
      "labels": [
@@ -89113,7 +88912,7 @@
     {
      "id": "TVD8",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Raw report 10 says that ending `GTAVLauncher.exe` in the middle of a game triggers an anti-tamper crash within 30 minutes; no source is tied to it",
      "label": "[lead]",
      "labels": [
@@ -89139,7 +88938,7 @@
     {
      "id": "TVD9",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "Raw report 10's \"x87 14x speedup\" for FEX-2605 has no match in FEX's commit log at `efe2bb7` (no commit message names 14x or a speed-up for x87); FEX-2605 (8 May 2026) holds JIT-inlining of reduced-precision x87 operations (F64SCALE, F2XM1, ATAN, FYL2X), and the FPREM inlining of 14 Apr first appears in FEX-2607",
      "label": "[doc]",
      "labels": [
@@ -89166,37 +88965,9 @@
      "contradicts": []
     },
     {
-     "id": "TVD10",
-     "kind": "D",
-     "line": 31,
-     "text": "The controlled test's README gives GTA V Legacy's Epic download as 117 GB, about 120 GB on disk (tarikbc/gtav-android, `README.md` \"What you need\" on `main`, read 4 Dec 2026), against Steam's 125 GB storage requirement (D1.12) and raw report 10's \"about 93–105 GB\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "",
-       "heading": "Inconsistencies between reports",
-       "found_at_line": 234
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), \"Inconsistencies between reports\"",
-     "belongs_to": "link 1; adds to D1.12 (125 GB is a store requirement, not the installed size)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TVL1",
      "kind": "L",
-     "line": 37,
+     "line": 34,
      "text": "On the owner's route Rockstar's real launcher and Social Club run beside the game (D8.2), so the overlay's GPU helper may take GPU time from GTA V as it did on the Thor, where software rendering was worth 5.5 % in pass 4 (55.4 against 52.5) and 20.5 % overall (48.7 against 40.4) with TSO on. Record in the first Legacy run whether Social Club renders on the GPU, and treat its share as a candidate cause of a low floor [inferred]",
      "from_chain": [
       "D1.9",
@@ -89681,38 +89452,9 @@
      "contradicts": []
     },
     {
-     "id": "TZD11",
-     "kind": "D",
-     "line": 33,
-     "text": "A web search for \"Fold 7\" with GTA V (2 Dec 2026) returns the owner's own public research repository, so summaries that quote \"30-40 sustained, 40-50 bursts\" for the Fold 7 may echo report 01's estimate and are not independent evidence.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 208
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Dead ends\"",
-     "belongs_to": "link 1; adds to C1.8 (that estimate, replaced by C7.3)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "C1.8",
-      "C7.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TZD13",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "GameNative's tracker searched for \"GTA V\" on 2 Dec 2026: 18 results, all pull requests about the Rockstar launcher stand-in; no issue or discussion about GTA V frame rate, stutter, memory, an Adreno 830 crash or \"Activation Required\", and no maintainer statement on expected GTA V performance on the Snapdragon 8 Elite.",
      "label": "[report]",
      "labels": [
@@ -89740,7 +89482,7 @@
     {
      "id": "TZL1",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "On the Fold 7 GameNative's Power Control can do no more than Samsung's SDK levels, and if the SDK fails to start it silently runs a driver that does nothing; the logcat line \"Samsung device detected but Performance SDK not available\" is the tell, while \"initialized successfully\" proves only that nothing threw.",
      "from_chain": [
       "D17.27",
@@ -89758,7 +89500,7 @@
     {
      "id": "TZL2",
      "kind": "L",
-     "line": 41,
+     "line": 40,
      "text": "A GTA V container made before GameNative had the Display Server setting runs on X11, not Gamescope, whatever the Adreno default says; read Display Server in Edit container before a run that assumes Gamescope's limiter.",
      "from_chain": [
       "D17.1"
@@ -96172,37 +95914,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD19",
-     "kind": "D",
-     "line": 49,
-     "text": "GameNative's telemetry for GTA V Legacy (180 days to 29 Nov 2026), two bare phones of this chip: HONOR Magic V5 (foldable) 161 sessions, 83 % playable, median 31 fps; Galaxy S25 Edge 51 sessions, 90 %, median 46 (46 sessions and 89 % when read again on 1-2 Dec). Read in report 01's table, the first-hand record.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "C. Frame rates the earlier research expects to hold",
-       "found_at_line": 63
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"C. Frame rates the earlier research expects to hold\"",
-     "belongs_to": "link 1; adds to D1.8 (the other devices' rows)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD20",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
      "label": "[doc]",
      "labels": [
@@ -96230,7 +95944,7 @@
     {
      "id": "TRD21",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
      "label": "[8E]",
      "labels": [
@@ -96258,7 +95972,7 @@
     {
      "id": "TRD22",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "Swap2-Native's README (main, read 4 Dec 2026), its frame-rate table \"on the POCO F7 Ultra\" (Snapdragon 8 Elite, Adreno 830): Ocarina \"about 30 fps in Kokiri Forest (the 30 fps cap); 17-18 fps in its heaviest views (Qualcomm 891.14)\", status \"In bring-up, gets into gameplay\". The earlier ledger listed this as unsourced (cited only as finding E8).",
      "label": "[8E]",
      "labels": [
@@ -96287,7 +96001,7 @@
     {
      "id": "TRD23",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
      "label": "[8E]",
      "labels": [
@@ -96316,7 +96030,7 @@
     {
      "id": "TRD24",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
      "label": "[doc]",
      "labels": [
@@ -96344,7 +96058,7 @@
     {
      "id": "TRL1",
      "kind": "L",
-     "line": 60,
+     "line": 59,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -96362,7 +96076,7 @@
     {
      "id": "TRL2",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
      "from_chain": [
       "D5.9"
@@ -96381,7 +96095,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 67,
+     "line": 66,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -96390,7 +96104,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 68,
+     "line": 67,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -96399,7 +96113,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 69,
+     "line": 68,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -97127,66 +96841,9 @@
    ],
    "lines": [
     {
-     "id": "KFD1",
-     "kind": "D",
-     "line": 22,
-     "text": "PC ports of the Switch 2 Ocarina as report 05 listed them on 30 Nov 2026: NX2navi's last version v0.12.0 (15 Nov 2026), after which it merged into Triforce (GPL-3.0); Ocarina Recomp (sostenesfreitas) v0.3.4 (11 Nov 2026), its standalone builds paused in favour of Hookshot; HeyListen v0.4.4-rc2 (28 Nov 2026), Windows and Linux. Read from the projects' trackers and wiki, not re-read here.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "2.3",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-     "belongs_to": "link 2; adds to D3.5 (Hookshot v3.0.1, Longshot v3.2.0)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KFD2",
-     "kind": "D",
-     "line": 23,
-     "text": "HeyListen (Sacrappy/HeyListen, README on its main branch, read 5 Dec 2026) is a performance fork of Hookshot for Windows 10/11 and Linux (an AppImage since v0.3.2); it needs a CPU with AVX2, 16 GB of RAM or more, and a GPU with Vulkan 1.3 and mesh shaders (12 GB of VRAM recommended); it was tested on NVIDIA RTX cards only. So it runs on the phone no better than Hookshot.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "2.3",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-     "belongs_to": "link 2; adds to D2.15 and D3.5 (the same PC-only needs)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.15",
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KFD3",
      "kind": "D",
-     "line": 24,
+     "line": 22,
      "text": "Anka Native 0.3.0 (EddizEge/AnkaNative, README on its main branch, read 5 Dec 2026), on its one test phone, a 12 GB POCO F8 Pro (Adreno 830, Turnip): with the RAM saver on (the game's ⋯ › Game settings › RAM saver) Ocarina's total RAM use dropped to 9.6 GB; without it \"Android may close the game in heavy areas\", and the README's known problems add that on 12 GB phones Android may close it \"after a long session or in a heavy area\".",
      "label": "[8E]",
      "labels": [
@@ -97215,7 +96872,7 @@
     {
      "id": "KFD4",
      "kind": "D",
-     "line": 25,
+     "line": 23,
      "text": "A lovegame.space news page (Nov 2026) says Banana Native holds a steady 30 fps in Ocarina by default and that the compute fallback for mesh shading in v0.3.12 fixed the foliage, grass and houses; no device, driver or method named.",
      "label": "[report]",
      "labels": [
@@ -97245,7 +96902,7 @@
     {
      "id": "KFD5",
      "kind": "D",
-     "line": 26,
+     "line": 24,
      "text": "Quiver Launcher's Android build (ShizCalev/quiver-launcher README, main branch, read 5 Dec 2026) \"installs and launches APK release assets\"; desktop binaries (.exe, AppImage, Wine/Proton) are not supported on the device. It can fetch a native APK port's releases, nothing else.",
      "label": "[doc]",
      "labels": [
@@ -97273,7 +96930,7 @@
     {
      "id": "KFD6",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "`n64hub/oot-recompiled-web` (README, main branch, read 5 Dec 2026) plays OoT: Recompiled 0.6.2 in a browser from the user's own NTSC-U 1.0 ROM, kept in the browser; it needs WebGPU, Chrome or Edge 113 and up (Firefox 141 and up on Windows). Untried on any phone.",
      "label": "[doc]",
      "labels": [
@@ -97302,7 +96959,7 @@
     {
      "id": "KFD7",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "Google's \"What's New in WebGPU (Chrome 121)\" post, as report 05 quotes it: WebGPU is on by default from Chrome 121 on Android 12 and later with Qualcomm and ARM GPUs, which would cover the Fold 7. Not re-read here.",
      "label": "[vendor]",
      "labels": [
@@ -97330,7 +96987,7 @@
     {
      "id": "KFD8",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Report 06 on November 2026's takedowns: one of Nintendo's four notices of 6 Nov formally named one repository, but GitHub blocked that repository's whole fork network; Banana Native's GitHub repository became unavailable around 8 Nov and the project moved to Eden's Forgejo; no notice naming Hookshot or Banana Native was found. Secondary reports, not re-read.",
      "label": "[report]",
      "labels": [
@@ -97359,7 +97016,7 @@
     {
      "id": "KFL1",
      "kind": "L",
-     "line": 35,
+     "line": 33,
      "text": "Every PC port of the Switch 2 Ocarina, the fastest fork included, needs AVX2, mesh shaders and 16 GB, so none is a route on the phone; Banana Native stays the runner.",
      "from_chain": [
       "C3.1",
@@ -97377,7 +97034,7 @@
     {
      "id": "KFO1",
      "kind": "O",
-     "line": 41,
+     "line": 39,
      "text": "Whether the browser build of OoT: Recompiled starts and holds 60 in Chrome on the Fold 7 (expected: it starts, as WebGPU is on by default, but frame rate is unknown and D11.32's WebGPU defect may show on this driver)",
      "how": "Open the n64hub page in Chrome on the phone with the owner's own ROM, cool start, note the frame rate",
      "needs": "phone",
@@ -100164,92 +99821,9 @@
      "contradicts": []
     },
     {
-     "id": "UXD9",
-     "kind": "D",
-     "line": 37,
-     "text": "A Wind Waker HD recompile is reported at about 59 fps on a Galaxy S25 Ultra (Adreno 830); report 04 gives no settings, scene or link.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 69
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 3",
-     "belongs_to": "link 2; the only frame rate of a native recompile port on this chip in reports 01–05",
-     "links": [
-      2
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "UXD10",
-     "kind": "D",
-     "line": 38,
-     "text": "In Winlator-Ludashi issue #632 (15 Sep 2026) the arm64ec DXVK that the container provided by itself was of the wrong machine type (0x8664, x86-64) for the native ARM64 program.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 69
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 3",
-     "belongs_to": "link 2; adds to D2.22 and D2.3 (graphics DLLs, not the crash, are rung 2's gap)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.22",
-      "D2.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UXD11",
-     "kind": "D",
-     "line": 39,
-     "text": "The SansNope UnleashedRecomp-Android fork (PR #160, Sep 2026) fixed three ARM-only faults: PowerPC `sync`/`lwsync` must become `dmb`, the FPSCR rounding-mode table was swapped, and an overlapping `memcpy` caused a \"ring crash\" (PR #158).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 69
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 3",
-     "belongs_to": "link 2; adds to D2.2: a self-built Unleashed APK must carry these fixes",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UXD12",
      "kind": "D",
-     "line": 40,
+     "line": 37,
      "text": "The Snapdragon 8 Elite Gen 5 (SM8850) adds SVE2 and SME1, but phone SVE is 128 bits wide (simdjson issue #2683; Chips and Cheese measured 128-bit SVE on Oryon), and FEX's SVE route for AVX needs 256 bits.",
      "label": "[report]",
      "labels": [
@@ -100277,7 +99851,7 @@
     {
      "id": "UXL1",
      "kind": "L",
-     "line": 46,
+     "line": 43,
      "text": "On the Fold 7's Oryon cores FEX already takes the store path for `vzeroupper`, so report 04's `dc zva` point gives this phone nothing and there is nothing to set [inferred].",
      "from_chain": [
       "D2.9"
@@ -100293,7 +99867,7 @@
     {
      "id": "UXL2",
      "kind": "L",
-     "line": 47,
+     "line": 44,
      "text": "`BOX64_SKIPCPU` exists to keep work off little cores, which the 8 Elite lacks, so it is no lever here even on GameNative's Box64 path [inferred].",
      "from_chain": [
       "D1.9",
@@ -102247,37 +101821,9 @@
      "contradicts": []
     },
     {
-     "id": "KGD3",
-     "kind": "D",
-     "line": 24,
-     "text": "Rockstar's policy on mods, as report 01 cites it: Take-Two \"generally will not take legal action\" against single-player, non-commercial mods, so texture-downscaling mods (OpenIV) are a single-player-only option with a small to moderate memory gain (the gain is the report's estimate).",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 239
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
-     "belongs_to": "link 1; adds to D1.18 (Take-Two's enforcement targets ports, not single-player mods)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KGD4",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Retro Game Corps' Android emulator advice, as report 01 cites it: ARMSX2 as the main PS2 emulator with NetherSX2 kept for games that run better there; Vulkan on Snapdragon 8 Gen 2, Gen 3 and 8 Elite; 2x–3x internal resolution easy on an 8 Elite; PSP games at 2x–4x in PPSSPP. No device, game or frame rate named.",
      "label": "[report]",
      "labels": [
@@ -102305,7 +101851,7 @@
     {
      "id": "KGD5",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "Dolphin for Android's Import User Data (master `44f6a703`, 3 Dec 2026: `UserDataActivity.kt` `importUserData`, string `user_data_import_warning`) accepts only a zip that holds `Config/Dolphin.ini`, warns \"All existing user data will be deleted!\", deletes every file in the user directory and the game-list cache, unpacks the zip and restarts the app. It cannot add a lone `Load/Textures/GN7E69` folder.",
      "label": "[doc]",
      "labels": [
@@ -102334,7 +101880,7 @@
     {
      "id": "KGD6",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Report 02's route to the patched image: dump the owner's own US GameCube NFL Street 2 with a homebrew-enabled Wii (for example CleanRip), install Reborn's Windows launcher 3.0.40 on a PC, Mac or Steam Deck, run its first-time setup, confirm current rosters on the splash, then copy the launcher's patched image and `User/Textures/GN7E69` to the phone; after each roster update run the PC launcher again and copy both again.",
      "label": "[report]",
      "labels": [
@@ -102363,7 +101909,7 @@
     {
      "id": "KGD7",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "The ImRetroidGaming guide (17 Jan 2026, pre-3.0 Reborn), as report 02 reads it: with PlayStation button icons the mod itself swaps Square and Circle; a Bluetooth controller is mapped in Dolphin.",
      "label": "[report]",
      "labels": [
@@ -102391,7 +101937,7 @@
     {
      "id": "KGD8",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Mesa commit `1da50a1b94` (\"tu/kgsl: Correctly merge timestamps and sync files\", authored 1 Oct 2026, merged 8 Oct with MR 44838; in the 26.3 branch point) says it fixes two cases: merging timestamps from different queues, and merging a timestamp with a sync file. It names no Dolphin crash and no first frame, which report 10 claims for it.",
      "label": "[doc]",
      "labels": [
@@ -102419,7 +101965,7 @@
     {
      "id": "KGD9",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Report 11's grades for its targets on a bare 16 GB Fold 7 over 20–30 minutes: GTA V Legacy 30 \"extrapolated\"; Ocarina 30 in light scenes \"measured elsewhere (Adreno 830 and 840 phones)\" and 20 outdoors \"extrapolated from 17–26 fps logs\"; NFL Street 60 and Ship of Harkinian 60 \"unknown (not measured)\".",
      "label": "[inferred]",
      "labels": [
@@ -102450,7 +101996,7 @@
     {
      "id": "KGL1",
      "kind": "L",
-     "line": 36,
+     "line": 35,
      "text": "To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
      "from_chain": [
       "D19.37",
@@ -102833,153 +102379,9 @@
    ],
    "lines": [
     {
-     "id": "UZD1",
-     "kind": "D",
-     "line": 34,
-     "text": "Official Android GTA games, per report 01's sources (What's on Netflix, Engadget, GameSpot, GTA BOOM): GTA III, Vice City, San Andreas, Liberty City Stories and Chinatown Wars; the Definitive Edition trilogy came to mobile through Netflix Games on 14 Dec 2023, GTA III and Vice City left Netflix on 13 Dec 2024 and San Andreas DE in Dec 2025; they stay paid Play Store titles. No GTA V or GTA VI mobile version exists or is announced",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 115
-      }
-     ],
-     "source_text": "[research/01](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 2",
-     "belongs_to": "link 1; adds to D1.2, D1.3",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.2",
-      "D1.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD2",
-     "kind": "D",
-     "line": 35,
-     "text": "XenonRecomp's README (hedge-dev/XenonRecomp, main, read 4 Dec 2026): instructions are converted directly, \"meaning the output is not very human-readable\", and the project gives no runtime: the converted code \"is not going to function correctly without a runtime backing it\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 115
-      }
-     ],
-     "source_text": "[research/01](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 2",
-     "belongs_to": "link 1; adds to D1.17 (console recompiles need a hand-built runtime)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.17"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD3",
-     "kind": "D",
-     "line": 36,
-     "text": "GTA V is widely reported to ship with Arxan anti-tamper obfuscation, which is made to defeat static analysis; report 01 names no source for it",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 115
-      }
-     ],
-     "source_text": "[research/01](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 2",
-     "belongs_to": "link 1; adds to D1.2; FEX's Arxan handling is D13.21",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.2",
-      "D13.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD4",
-     "kind": "D",
-     "line": 37,
-     "text": "ReXGlue (Xbox 360 recompiler SDK) released v0.11.0 on 14 Nov 2026 and one tracker counts it as the basis of about 164 projects; the claim that its Gears of War 2 port ships an Android APK could not be verified (report 03, section 2.1), while other ReXGlue ports do have Android builds",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-       "section": "6.1",
-       "heading": "",
-       "found_at_line": 320
-      }
-     ],
-     "source_text": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 6.1",
-     "belongs_to": "link 2; adds to D2.2, D2.8 (v0.12.0)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.2",
-      "D2.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD5",
-     "kind": "D",
-     "line": 38,
-     "text": "GameCube recompiles in late Nov 2026: several young toolkits (GekkoAOT, gcn-recomp, RustCube, gcrecomp); XRecomp ships an Android app with a GameCube \"first version (0.13)\"; one tracker says that as of 24 Nov 2026 no GameCube project meets its rules for a static recompilation",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-       "section": "6.1",
-       "heading": "",
-       "found_at_line": 320
-      }
-     ],
-     "source_text": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 6.1",
-     "belongs_to": "link 2 (also link 19: NFL Street 2 is a GameCube game with no recompile, D1.17)",
-     "links": [
-      2,
-      19
-     ],
-     "chain_ids": [
-      "D1.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD6",
      "kind": "D",
-     "line": 39,
+     "line": 34,
      "text": "Box64 needed a special mode, DIRTY=2, just for heavy self-modifying code: report 02's example of why self-modifying code and embedded JITs defeat static translation (no Box64 page re-read)",
      "label": "[doc]",
      "labels": [
@@ -103005,177 +102407,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD7",
-     "kind": "D",
-     "line": 40,
-     "text": "Unleashed Recompiled's upstream ARM64 pull request #1812, \"Arm64 (CI test)\" (Windows and Linux ARM64 CI, ARM64 XenosRecomp), was opened 22 Nov 2026 and closed unmerged on 28 Nov 2026",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 1",
-     "belongs_to": "link 2; adds to D2.11 (upstream Unleashed has no ARM64 build)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD8",
-     "kind": "D",
-     "line": 41,
-     "text": "The CPU side of RT64 (RSP vertex processing and TMEM hashing) is scalar or SSE2, per the RoadRash64Recompiled proposal #40 as report 04 cites it, so the ports' hot paths are 128-bit or scalar",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 1",
-     "belongs_to": "link 2; adds to D2.1, L2.1",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.1",
-      "L2.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD9",
-     "kind": "D",
-     "line": 42,
-     "text": "Xendroid+ (an Android Xbox 360 emulator) reports 50–52 fps in Sonic Unleashed gameplay; project-published, no device or method given, so unverified (needs the device and a log)",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "Options compared",
-       "found_at_line": 88
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"Options compared\"",
-     "belongs_to": "link 2; the emulator row of report 04's options (J)",
-     "links": [
-      2
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "UZD10",
-     "kind": "D",
-     "line": 43,
-     "text": "XenonRecomp needs CMake 3.20 or later and Clang 18 or later to build (its README, main, read 4 Dec 2026; CMakeLists.txt opens with cmake_minimum_required 3.20)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "The recommended build (native Android APK)",
-       "found_at_line": 105
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-     "belongs_to": "link 2; adds to D2.11 (a pinned toolchain for self-built APKs)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD11",
-     "kind": "D",
-     "line": 44,
-     "text": "ReXGlue requires Clang 20 or newer (AppleClang 17 or newer for C++23) and refuses other compilers (CMakeLists.txt of rexglue/rexglue-sdk main, read 4 Dec 2026, where the project version is now 0.13.0, against report 04's v0.12.0)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "The recommended build (native Android APK)",
-       "found_at_line": 105
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-     "belongs_to": "link 2; adds to D2.8, D2.11",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.11",
-      "D2.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD12",
-     "kind": "D",
-     "line": 45,
-     "text": "ReXGlue Android ports build with Android NDK 27.2.12479018 at API 33 (the RE5-Android-Recomp README, as report 04 read it)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "The recommended build (native Android APK)",
-       "found_at_line": 105
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-     "belongs_to": "link 2; adds to D2.2",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD13",
      "kind": "D",
-     "line": 46,
+     "line": 35,
      "text": "On an Adreno 830 the SansNope UnleashedRecomp-Android fork selects by itself a bundled Mesa 26.3 Turnip with `TU_DEBUG=sysmem,nobin`; report 04 says to check the fork has the `dmb` barrier, FPSCR and `memmove` fixes before shipping a build",
      "label": "[doc]",
      "labels": [
@@ -103202,37 +102436,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD14",
-     "kind": "D",
-     "line": 47,
-     "text": "The linkzenic Zelda64Recomp-Android fork (v0.6.10) recommends the Mr Purple Turnip driver and asks for the player's standard ROM; on ARM64 no `-march` flag is applied",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "The recommended build (native Android APK)",
-       "found_at_line": 105
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-     "belongs_to": "link 2; adds to D2.2",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD15",
      "kind": "D",
-     "line": 48,
+     "line": 36,
      "text": "Zelda64Recomp is licensed GPL version 3 (COPYING on its dev branch, read 4 Dec 2026), so a modified build that is distributed must carry its source",
      "label": "[doc]",
      "labels": [
@@ -103260,7 +102466,7 @@
     {
      "id": "UZD16",
      "kind": "D",
-     "line": 49,
+     "line": 37,
      "text": "The ReXGlue SDK's LICENSE (main, read 4 Dec 2026) is a BSD 3-clause licence, with portions derived from the Xenia project",
      "label": "[doc]",
      "labels": [
@@ -103286,38 +102492,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD17",
-     "kind": "D",
-     "line": 50,
-     "text": "No takedown of Zelda64Recomp, Unleashed Recompiled, Ship of Harkinian or 2 Ship 2 Harkinian was found through November 2026; Take-Two's actions hit projects that distributed game code",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "Roadmap, hygiene and legal notes",
-       "found_at_line": 178
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"Roadmap, hygiene and legal notes\"",
-     "belongs_to": "link 2; adds to D2.21, D1.18",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D1.18",
-      "D2.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD18",
      "kind": "D",
-     "line": 51,
+     "line": 38,
      "text": "A tracker (heldgames, 23 Nov 2026) counts 72 Switch and Switch 2 recompiled games: 43 have Linux builds and 20 have an Android build, usually because the guest code is already ARM64",
      "label": "[report]",
      "labels": [
@@ -103345,7 +102522,7 @@
     {
      "id": "UZD19",
      "kind": "D",
-     "line": 52,
+     "line": 39,
      "text": "ReXGlue's release matrix lists win-amd64, linux-amd64, linux-arm64, mac-amd64 and mac-arm64: no Windows ARM64 and no Android target, so every game on its template gets Linux ARM64 but neither of the other two (the workflow file was not found on raw.githubusercontent under common names)",
      "label": "[doc]",
      "labels": [
@@ -103374,7 +102551,7 @@
     {
      "id": "UZD20",
      "kind": "D",
-     "line": 53,
+     "line": 40,
      "text": "Shipped Windows ARM64 builds are the exception: Top Spin 4 v0.3.1 (\"Windows (x64 and ARM)\"), Castlevania 64 v0.5.0 and TheXTech ship them through multi-arch installers",
      "label": "[doc]",
      "labels": [
@@ -103403,7 +102580,7 @@
     {
      "id": "UZD21",
      "kind": "D",
-     "line": 54,
+     "line": 41,
      "text": "Jet Force Gemini's maintainer agreed on 31 Oct 2026 to take Android upstream as an experimental build for version 1.4",
      "label": "[report]",
      "labels": [
@@ -103431,7 +102608,7 @@
     {
      "id": "UZD22",
      "kind": "D",
-     "line": 55,
+     "line": 42,
      "text": "Upstream RT64 has no Android support: the WCW recompile's planning document notes that RT64's app-window code still hits a `static_assert(false)` on Android",
      "label": "[doc]",
      "labels": [
@@ -103459,7 +102636,7 @@
     {
      "id": "UZD23",
      "kind": "D",
-     "line": 56,
+     "line": 43,
      "text": "On 30 Nov 2026 none of the shared components had an upstream Android target: N64ModernRuntime, RT64 and Plume, the N64Recomp template, ReXGlue's release CI, XenonRecomp; the Android changes live in forks (VibinToast/N64ModernRuntime#1, VibinToast/rt64#3, VibinToast/plume#2 with Adreno-safe descriptor pools, sp00nznet/rt64#5); SDL2 and SDL3 have mature Android back ends",
      "label": "[doc]",
      "labels": [
@@ -103487,7 +102664,7 @@
     {
      "id": "UZD24",
      "kind": "D",
-     "line": 57,
+     "line": 44,
      "text": "In the Lamborghini recompile's Android port RT64's present thread spun for about 17.5 s of CPU while blocked on a Qualcomm gralloc lock (its PR #355); the device is not named",
      "label": "[report]",
      "labels": [
@@ -103515,7 +102692,7 @@
     {
      "id": "UZD25",
      "kind": "D",
-     "line": 58,
+     "line": 45,
      "text": "Anka Native's on-phone Prepare rewrites the game's code and translates its shaders in the background and takes \"about an hour for Ocarina of Time\", which has about 42,000 shaders (EddizEge/AnkaNative README, main, read 4 Dec 2026)",
      "label": "[doc]",
      "labels": [
@@ -103543,7 +102720,7 @@
     {
      "id": "UZD26",
      "kind": "D",
-     "line": 59,
+     "line": 46,
      "text": "Nintendo's GitHub notices dated 6 Nov 2026 included one that disabled 144 Switch modchip-firmware repositories; the four recompile and decompile projects removed around 12–13 Nov were PowerMoon (Super Mario Odyssey), SkyRecomp (Skyward Sword HD), Project Tandem (Double Dash) and MTF-Recomp",
      "label": "[report]",
      "labels": [
@@ -103571,7 +102748,7 @@
     {
      "id": "UZD27",
      "kind": "D",
-     "line": 60,
+     "line": 47,
      "text": "OoT: Recompiled's release builds contain translated game code, and its author says so openly, unlike Recompia and Hookshot, which build everything on the player's own machine",
      "label": "[report]",
      "labels": [
@@ -103600,7 +102777,7 @@
     {
      "id": "UZD28",
      "kind": "D",
-     "line": 61,
+     "line": 48,
      "text": "Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile",
      "label": "[doc]",
      "labels": [
@@ -103626,7 +102803,7 @@
     {
      "id": "UZD29",
      "kind": "D",
-     "line": 62,
+     "line": 49,
      "text": "Building a PC recompile of the Switch 2 Ocarina takes about 60 GB and 10–45 min on a PC (x86 figures); generated code is derived from the game and must never be published",
      "label": "[doc]",
      "labels": [
@@ -103654,7 +102831,7 @@
     {
      "id": "UZD30",
      "kind": "D",
-     "line": 63,
+     "line": 50,
      "text": "Echora, a Rust ahead-of-time recompiler, has an experimental Ocarina build for PC only (GPL-3.0-or-later); no WebGPU build of the remake was found",
      "label": "[report]",
      "labels": [
@@ -103683,7 +102860,7 @@
     {
      "id": "UZD31",
      "kind": "D",
-     "line": 64,
+     "line": 51,
      "text": "Recompia (Pokopia) for Android, per its README (Dittobyte/Recompia, main, read 4 Dec 2026): one arm64 APK for Android 11 or later with Vulkan 1.3, which holds no game files and builds the game on the phone from the player's dump; on Adreno phones it uses the included Turnip because \"the phone's own driver shows a black picture in this game\"; translating its shaders on the phone takes about 1.5 to 2 hours on its test phone, a Snapdragon 8 Gen 3 (Adreno 750); 12 GB of RAM is recommended",
      "label": "[doc]",
      "labels": [
@@ -103711,7 +102888,7 @@
     {
      "id": "UZD32",
      "kind": "D",
-     "line": 65,
+     "line": 52,
      "text": "Hookshot and its forks Longshot, Mako and HeyListen are x86-64 desktop recompiles of the Switch 2 Ocarina; Hookshot is GPL-3.0-or-later and its README says the repository holds no game, keys or executable",
      "label": "[doc]",
      "labels": [
@@ -103740,7 +102917,7 @@
     {
      "id": "UZD33",
      "kind": "D",
-     "line": 66,
+     "line": 53,
      "text": "RaymanOriginsRecomp's `tools/jumptables` (XDanfr/RaymanOriginsRecomp README, main, read 4 Dec 2026): stock XenonAnalyse finds 0 jump tables in Rayman Origins, as its compiler reorders instructions and inserts `nop`s; the tool simulates each switch block and resolves all 173",
      "label": "[doc]",
      "labels": [
@@ -103769,7 +102946,7 @@
     {
      "id": "UZD34",
      "kind": "D",
-     "line": 67,
+     "line": 54,
      "text": "RaymanOriginsRecomp runs natively on a Galaxy S23 (Android 16) through its own Vulkan renderer at 60 fps in true widescreen, and at 60 fps on a Galaxy A56 (Xclipse GPU); it also runs on a Redmi 10C (Adreno 610) (its README, main, read 4 Dec 2026, the project's own figures)",
      "label": "[other]",
      "labels": [
@@ -103797,7 +102974,7 @@
     {
      "id": "UZD35",
      "kind": "D",
-     "line": 68,
+     "line": 55,
      "text": "Report 10's counts of recompile projects (Xbox 360: 50 projects, 33 building for Android ARM64; XBE Recomp: 83 builds, 14 on Android; GameCube: 44 builds, 5 on Android) carry no source; needs the tracker they came from",
      "label": "[lead]",
      "labels": [
@@ -103823,7 +103000,7 @@
     {
      "id": "UZL1",
      "kind": "L",
-     "line": 74,
+     "line": 61,
      "text": "The ports that already run as native Android APKs (Rayman Origins at 60 fps on a Galaxy S23, Recompia on a Snapdragon 8 Gen 3) show the native-APK rung works on older Snapdragon phones; none has been run on the Fold 7, so rung 1 stays a plan here",
      "from_chain": [
       "C2.1",
@@ -103841,7 +103018,7 @@
     {
      "id": "UZL2",
      "kind": "L",
-     "line": 75,
+     "line": 62,
      "text": "Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows",
      "from_chain": [
       "C12.1",
@@ -103858,7 +103035,7 @@
     {
      "id": "UZO1",
      "kind": "O",
-     "line": 81,
+     "line": 68,
      "text": "Where report 10's recompile counts (UZD35) come from, and whether a current tracker agrees with UZD5's 24 Nov rule",
      "how": "Read the trackers report 02 and 05 sampled (heldgames, recomp.gg) once reachable",
      "needs": "desk, network",
@@ -104630,65 +103807,9 @@
      "contradicts": []
     },
     {
-     "id": "KMD2",
-     "kind": "D",
-     "line": 20,
-     "text": "Report 01's minimum PC specs for GTA V (Steam, Nov 2026): Legacy 4 GB RAM, a GeForce 9800 GT or Radeon HD 4870, an older quad-core; Enhanced 8 GB RAM, a GTX 1630 or RX 6400 (4 GB), a Core i7-4770 or FX-9590, ray tracing, DLSS/FSR and DirectStorage.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-     "belongs_to": "link 1; adds to D1.12 (sizes and APIs)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KMD3",
-     "kind": "D",
-     "line": 21,
-     "text": "EA's 2026 football games, as report 01 lists them: Madden NFL 27 (13 Aug 2026; PS5, Xbox Series X/S, Switch 2, PC) and EA Sports College Football 27 (9 Jul 2026; PS5, Xbox Series X/S and, for the first time, PC); neither is a \"Street\" game nor on Android, and Madden 27 is a Frostbite game with online modes and EA's account and anti-cheat stack.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-     "belongs_to": "link 1; adds to D1.16 (no \"NFL Street 2026\")",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KMD4",
      "kind": "D",
-     "line": 22,
+     "line": 20,
      "text": "The original NFL Street games, by report 01: NFL Street (13 Jan 2004; PS2, Xbox, GameCube), NFL Street 2 (Dec 2004; PS2, Xbox, GameCube; PSP *Unleashed* Mar 2005) and NFL Street 3 (Nov 2006; PS2 and PSP only). So NFL Street 3 has no GameCube version for Dolphin.",
      "label": "[report]",
      "labels": [
@@ -104716,7 +103837,7 @@
     {
      "id": "KMD5",
      "kind": "D",
-     "line": 23,
+     "line": 21,
      "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, built-in benchmark, all Low, 1280x720), setting GameNative's Power Control GPU power level to 8/8 (the top clock), with TSO left off by mistake (D1.9), lifted the overall rate from 38.6 to 47.0 fps (+22 %, \"the single biggest gain measured\") and pass 4 from 42.1 to 48.6 fps (median frame 23.9 to 19.2 ms); runs of one set-up differ by up to 10 %; with TSO on, the top clock, a pin and parking together gave 40.4 overall (run 18) (tarikbc/gtav-android README on main and its TESTING and PERFORMANCE pages, read 5 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -104739,34 +103860,6 @@
      "chain_ids": [
       "C17.7",
       "D1.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KMD6",
-     "kind": "D",
-     "line": 24,
-     "text": "A secondary guide (cloudloadout.com) says PS Plus Premium streaming carries GTA VI on PS5 and PlayStation Portal only; report 01 could not confirm it with Sony, and it would not include Android phones either way.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-     "belongs_to": "link 1; adds to D1.3 (Remote Play from one's own console is the route)",
-     "links": [
-      1
-     ],
-     "chain_ids": [
-      "D1.3"
      ],
      "contradicts": []
     }

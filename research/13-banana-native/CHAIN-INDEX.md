@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 21; cited by the chain: 15; not cited: 6.
-- Sections: 91; in the chain: 66; not cited yet: 25.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 17 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Files: 21; cited by the chain: 16; not cited: 5.
+- Sections: 91; in the chain: 68; not cited yet: 23.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -14,7 +14,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `design-patterns-and-engines/07-bleeding-edge.md`: 07 · Bleeding edge (October–December 2026)
 - `design-patterns-and-engines/08-roadmap.md`: 08 · Roadmap (build or patch, within the decisions)
 - `design-patterns-and-engines/sources.md`: Design-patterns study: sources
-- `sources.md`: Report 13: sources
 
 ## Files
 
@@ -88,7 +87,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 5. Game Compatibility and Your Titles | (inside it) |
 | · 5.1 Official Banana Native list (README and wiki, December 1–2, 2026; numbers from the developer's Adreno 840 phone unless stated) | D18.10, M18.7 |
-| · 5.2 Your named titles | **not cited yet**; staged as JWD1, JWD2 |
+| · 5.2 Your named titles | D1.41 |
 
 ### 06-bleeding-edge.md
 
@@ -287,4 +286,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | GPU drivers | **not cited yet** |
 | The Fold 7: hardware, stress tests, firmware, bootloader | **not cited yet**; staged as JQD1 |
 | Cooling | **not cited yet** |
-| Other engines and titles | **not cited yet**; staged as JTD1 |
+| Other engines and titles | D1.42 |

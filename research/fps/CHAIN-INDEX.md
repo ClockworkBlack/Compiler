@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 43; not cited: 3.
-- Sections: 494; in the chain: 302; not cited yet: 192.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 177 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 305; not cited yet: 189.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 174 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -484,7 +484,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D7.148 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TUD10, TUD11, TUD7, TUD8 … |
 | Measurement tables | (inside it) |
-| · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | **not cited yet**; staged as TRD19, TTD3 |
+| · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
 | · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12, TUD13 |
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
@@ -506,13 +506,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
-| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134 |
+| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134, D7.161 |
 | · B. Runs with stated settings | (the file as a whole) |
 | · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | (the file as a whole) |
 | · D. Ratios | D5.463 |
 | Levers | (the file as a whole) |
 | Contradictions with the earlier reports | (the file as a whole) |
-| Dead ends | D7.149 |
+| Dead ends | D1.43, D7.149 |
 | Open questions | (the file as a whole) |
 | Sources | (the file as a whole) |
 
@@ -644,7 +644,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Ledger (108 entries) | (inside it) |
 | · A. Hardware and firmware facts | D5.405 |
 | · B. Stress tests, heat and the throttling timeline | **not cited yet**; staged as HD34 |
-| · C. Frame rates the earlier research expects to hold | **not cited yet**; staged as TRD19 |
+| · C. Frame rates the earlier research expects to hold | D1.44 |
 | · D. Samsung software and clock controls | **not cited yet**; staged as TSD56, TTD10, TTD9 |
 | · E. Android APIs (thermal headroom, ADPF, game mode, memory killer) | **not cited yet**; staged as TPD5 |
 | · F. Refresh rate and frame pacing | **not cited yet**; staged as research-fps-link7-02 |
@@ -671,7 +671,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as research-fps-link8-01 |
 | Ledger | (inside it) |
 | · 1. Position on holding 30 fps, targets and edition choice | **not cited yet**; staged as research-fps-link7-04 |
-| · 2. Where the time goes | D5.419 |
+| · 2. Where the time goes | D1.45, D5.419 |
 | · 3. Measurements and database figures | D7.147 |
 | · 4. Container, Wine and launcher settings | **not cited yet**; staged as TSD12 |
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
@@ -684,7 +684,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 12. Reliability and crash causes | **not cited yet**; staged as TRD19 |
 | · 13. Status of the owner's copy | **not cited yet**; staged as research-fps-link8-01 |
 | · 14. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet**; staged as TVD7, TVD8, TVD9 |
-| Inconsistencies between reports | **not cited yet**; staged as TVD10 |
+| Inconsistencies between reports | D1.46 |
 | Claims never sourced | **not cited yet**; staged as TPD9 |
 | Open questions and planned experiments | **not cited yet**; staged as research-fps-link16-01 |
 | What a new study should check first | **not cited yet**; staged as TRD21 |
@@ -848,7 +848,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 - **Labels used:** none
-- **Cited as a whole by:** D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D7.46, D14.43
+- **Cited as a whole by:** D1.42, D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D7.46, D14.43
 
 | Section | Chain lines |
 |---|---|

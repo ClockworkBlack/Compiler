@@ -317,7 +317,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | (the file as a whole) |
-| Found by the re-check | (the file as a whole) |
+| Found by the re-check | D1.40 |
 | Open questions | D5.332 |
 
 ### evidence/W10-folded-against-unfolded-and-display-power.md
