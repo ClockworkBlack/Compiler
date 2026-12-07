@@ -33,3 +33,4 @@ with open(f'{SP}/flagged-{wave}.tsv', 'w') as o:
     o.write('batch\tid\tverdict\tsources_read\tfinding\tfix\n')
     for x in flagged: o.write('\t'.join(s.replace('\t', ' ').replace('\n', ' ') for s in x) + '\n')
 print('flagged written:', len(flagged))
+sys.exit(0 if caught == nplants and not missing else 1)
