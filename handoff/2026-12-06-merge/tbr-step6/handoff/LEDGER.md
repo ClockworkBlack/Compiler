@@ -8,3 +8,4 @@ step | status | spend | files | time
 2 | done | MEASURED weekly 70% to 73% with wave 2 (15:00-15:21 UTC) | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-1.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/W1-final-edits.jsonl | 2026-12-07T15:22:06+00:00
 3 | done | MEASURED weekly 73% to 75% (15:21-15:35 UTC) for wave 2's fixes and verifiers | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-2.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/W2-final-edits.jsonl | 2026-12-07T15:45:41+00:00
 4 | done | MEASURED 2 points (75% to 77% weekly) | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-3.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/flagged-W3.tsv, /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W3.json | 2026-12-07T15:58:47+00:00
+5 | started | ESTIMATED 1 point: 6 Opus/high fixers launched 16:13 UTC at 77% weekly (MEASURED) | - | 2026-12-07T16:12:18+00:00
