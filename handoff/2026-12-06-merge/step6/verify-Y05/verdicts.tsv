@@ -1,2 +1,4 @@
 file	n	id	column	verdict	sources_read	why	new
 fixout-J09/edits.jsonl	1	D5.118	source	accept	run A log line 2745 (thermal 1, headroom 0.84) and 2698 (thermal 0, 0.77); chain show D5.59, D5.56	Line 2745 is the run's first status 1, at headroom 0.84 = (40.2 - 15)/30 by D5.56's mapping; D5.59 cites the same line	
+fixout-J09/edits.jsonl	2	D5.120	fact	accept	gist jjaychen1e/ebab9fc37e17f5584f46a9922f3c425a raw (fetched: four SDHMS:D SIOP:: lines 21:25:06-21:26:06)	Every SIOP:: line reads '... SKIN:415 SKINF:401 SKINB:415 LRP:415 LRP2:415 LRF2:401 LRB2:415 ...': no LRF field, LRF2 = SKINF; LRP = SKIN holds	
+fixout-J09/edits.jsonl	3	D5.120	fact	accept	chain show D5.148; gist jjaychen1e raw	SM-S9010 is the Galaxy S22 (China), as D5.148 names it	

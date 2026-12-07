@@ -1,2 +1,3 @@
 file	n	id	column	verdict	sources_read	why	new
 fixout-J02/edits.jsonl	1	D5.248	source	accept	chain show D5.248; kit/f7kit/heat.py lines 38-42, 60-65	Line 40 is MEM_OK_MIB = 8000; line 62 is @@MODEL (getprop ro.product.model); line 63 is @@MEM (MemAvailable, SwapTotal, SwapFree), the read the fact names	
+fixout-J02/edits.jsonl	2	D5.316	fact	accept	chain show D5.316; research/12-fold7-heat-fix/07-power-budget.md section 5 (lines 76, 83); evidence/W10 line 63; FOLDED.tsv TBD21; recomputed	With the line's own 183 J and 0.27 W/K: tau 11.30 min, 1-exp(-7/11.30)=0.462, 17.1 of 37.0 degrees: 46 %; 47 % only from the report's rounded 180 J (0.467); TBD21 records 0.46	
