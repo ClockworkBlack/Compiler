@@ -1,0 +1,18 @@
+id	verdict	sources_read	finding	fix
+O14.25	ok	src: dxvk src/dxvk/dxvk_pipemanager.cpp:111-133 (names h/n/l, set_priority Lowest); chain D14.260, L14.54	none	none
+O14.26	ok	src: dxvk src/dxvk/dxvk_shader_cache.cpp:474-520 (32-entry local queue, drain at full or stop), :613-667 (<hash>.dxvk.bin in LOCALAPPDATA)	none	none
+O14.27	ok	src: dxvk src/dxvk/dxvk_shader.cpp:279-298 (m_compiledOnce per object); D14.185, D14.239, L14.60	none	none
+O14.28	ok	research/adreno-830/notes/translation-layers.md rows translation-layers-15, -39; D16.93, L16.18	none	none
+O14.29	ok	src: dxvk README.md HUD list; src/dxvk/hud/dxvk_hud_item.cpp (CS chunks/syncs/load, Queue submissions/syncs, Draw/Dispatch calls, Render passes, Barriers)	none	none
+O14.30	ok	src: dxvk src/util/config/config.cpp:1793 ('Effective configuration:'), d3d11_options.cpp (samplerAnisotropy, maxTessFactor)	none	none
+O14.31	ok	src: dxvk src/d3d11/d3d11_context.cpp:2693-2705 (Stub, once, Logger::err); d3d11_context_imm.cpp:385; dxvk_instance.cpp:178 (capture)	none	none
+O14.32	ok	src: dxvk dxvk_presenter.cpp:912 (swapchain) vs v2.4.1:318 and v2.5.3:338 (swap chain); v2.4.1 pickImageCount + d3d11_swapchain.cpp:472 BufferCount+1; v2.6 pickImageCount(min,max)	none	none
+O14.33	ok	src: dxvk src/util/util_sleep.cpp:23-110 (comment on Wine 6.10, log line, granularity 0 path)	none	none
+O14.34	wrong	src: dxvk dxvk_presenter.cpp:555-565, util_fps_limiter.cpp v2.7.1:104, v3.1.1:101; chain D8.27	Cell says 'the DirectX 15 probe presented 60 a second (D8.27)'; D8.27 is the DirectX 12 probe (180 frames in 3.0 s, 60 per second). Rest of the row checks out.	Replace 'the DirectX 15 probe' with 'the DirectX 12 probe'
+O14.35	ok	src: mesa src/freedreno/vulkan/tu_device.cc:1465 (maxMultiDrawCount = 2048 at d6cc2dc2e4; present in history since 2024); dxvk dxvk_context.cpp:71, dxvk_context.h:27 (256)	none	none
+O14.36	ok	src: dxvk src/dxgi/dxgi_adapter.cpp:488-490 (maxDeviceMemory only caps the description), :305-313 (QueryVideoMemoryInfo budget from heaps, no log); D14.43	none	none
+O14.37	ok	src: dxvk include/vulkan/include/vulkan/vulkan_core.h:88 (MAJOR masks 0x7F); src/dxvk/dxvk_device_info.cpp:243-260 (GiB print); 0x80320027 decodes 0.800.39	none	none
+O14.38	ok	src: dxvk git log d92226b6 (7 Aug 2026, in v3.1), none of 124 commits 1 Aug-30 Sep name Qualcomm/Adreno/5899; expert/dxvk/11-bleeding-edge-2026.md:232 (#5899 closed 14 Sep 2026)	none	none
+O14.39	ok	expert/dxvk/11-bleeding-edge-2026.md v2.5 section; D14.427	none	none
+O14.40	ok	research/gamenative/03-components-for-the-adreno-830.md:93; research/05-day-one-system-for-new-recompilations.md:185; D17.38, D14.394	none	none
+O14.41	ok	D17.78, D16.93, D14.344, L12.32, O12.14	none	none
