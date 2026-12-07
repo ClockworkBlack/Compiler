@@ -320,7 +320,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | kit/gamenative | 0 | 0 | 1 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
 | research/pool | 0 | 0 | 0 | 0 |
-| expert | 0 | 0 | 18 | 2 |
+| expert | 0 | 0 | 19 | 2 |
 | research/12-fold7-heat-fix | 0 | 0 | 34 | 5 |
 | research/13-banana-native | 0 | 0 | 10 | 8 |
 | research/13-fold7-firmware-and-android | 0 | 0 | 6 | 3 |
@@ -328,7 +328,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/13-wine-proton | 0 | 0 | 5 | 3 |
 | research/14-expert-measurement-gaps | 0 | 0 | 0 | 0 |
 | research/14-gemini-measurement-gaps | 0 | 0 | 21 | 1 |
-| research/adreno-830 | 0 | 0 | 49 | 7 |
+| research/adreno-830 | 0 | 0 | 35 | 4 |
 | research/fps | 0 | 0 | 93 | 11 |
 | research/gamenative | 0 | 0 | 14 | 2 |
 | research/memory-maps | 0 | 0 | 5 | 3 |
@@ -339,7 +339,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | expert/dolphin | 0 | 0 | 62 | 1 |
 | expert/dxvk | 0 | 0 | 124 | 0 |
 | expert/fex | 0 | 0 | 74 | 0 |
-| expert/mesa | 0 | 0 | 136 | 0 |
+| expert/mesa | 0 | 0 | 123 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
 | chain-inbox/2026-12-04-gemini-research | 0 | 0 | 0 | 25 |
@@ -368,4 +368,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-07-step6 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 859 | 244 |
+| all | 0 | 2 | 833 | 241 |

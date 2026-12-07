@@ -117,7 +117,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The allocator's building blocks | D14.402, D14.403 |
 | 2. Picking memory types | D14.404 |
 | 3. Renaming, relocation and stable addresses | (the file as a whole) |
-| 4. Budget, defragmentation and eviction | D14.14 |
+| 4. Budget, defragmentation and eviction | D12.509, D14.14 |
 | 5. Images: layouts, views and usage | D11.269, D14.405 |
 | 6. Sparse (tiled) resources | D14.406, D14.407 |
 | 7. Staging and uploads | D14.408 |
@@ -242,7 +242,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The short version | D14.360 |
 | 1. Factories, adapters, devices | D14.361 |
-| 2. Vendor and device ID reporting | D14.362, D14.363 |
+| 2. Vendor and device ID reporting | D12.497, D14.362, D14.363 |
 | 3. Memory reporting | D14.13 |
 | 4. Outputs, monitors and modes | D14.364 |
 | 5. Swap chains | D15.30 |

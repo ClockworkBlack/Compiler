@@ -25047,7 +25047,7 @@
   "expert": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 18,
+   "staged": 19,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
@@ -25095,8 +25095,8 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 49,
-   "nothing to fold in": 7
+   "staged": 35,
+   "nothing to fold in": 4
   },
   "research/fps": {
    "ready": 0,
@@ -25161,7 +25161,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 136,
+   "staged": 123,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {

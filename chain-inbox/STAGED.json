@@ -2,8 +2,8 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 277,
-  "sections": 2477,
+  "slices": 279,
+  "sections": 2479,
   "data": 486,
   "logic": 37,
   "open": 21,
@@ -66674,6 +66674,37 @@
    "lines": []
   },
   {
+   "file": "chain-inbox/2026-12-07-step6/research-link11-step6-w4.md",
+   "slice": "research-link11-step6-w4",
+   "prefix": "ZS",
+   "title": "Step 6's corrections, link 11: wave 4's data lines no page had room for",
+   "sections": [
+    {
+     "section": "Wave 4's corrections, held for page room",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/WAVE-4.md",
+       "section": "",
+       "heading": "The fixes, first part",
+       "found_at_line": 103
+      }
+     ],
+     "staged_as": [
+      "ZSD1",
+      "ZSD2",
+      "ZSD3"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.1",
+      "D11.2",
+      "D11.24"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
    "file": "chain-inbox/2026-12-07-step6/research-link11-step6.md",
    "slice": "research-link11-step6",
    "prefix": "ZR",
@@ -66701,6 +66732,103 @@
       "O11.10",
       "O11.12",
       "O11.9"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-step6/research-link12-step6-w4.md",
+   "slice": "research-link12-step6-w4",
+   "prefix": "ZT",
+   "title": "Step 6's corrections, link 12: wave 4's data lines no page had room for",
+   "sections": [
+    {
+     "section": "Wave 4's corrections, held for page room",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/WAVE-4.md",
+       "section": "",
+       "heading": "The fixes, first part",
+       "found_at_line": 103
+      }
+     ],
+     "staged_as": [
+      "ZTD1",
+      "ZTD2",
+      "ZTD3",
+      "ZTD4",
+      "ZTD5",
+      "ZTD6",
+      "ZTD7",
+      "ZTD8",
+      "ZTD9",
+      "ZTD10",
+      "ZTD11",
+      "ZTD12",
+      "ZTD13",
+      "ZTD14",
+      "ZTD15",
+      "ZTD16",
+      "ZTD17",
+      "ZTD18",
+      "ZTD19",
+      "ZTD20",
+      "ZTD21",
+      "ZTD22",
+      "ZTD23",
+      "ZTD24",
+      "ZTD25",
+      "ZTD26",
+      "ZTD27",
+      "ZTD28",
+      "ZTD29",
+      "ZTD30",
+      "ZTD31",
+      "ZTD32",
+      "ZTD33",
+      "ZTD34",
+      "ZTD35",
+      "ZTD36"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D12.100",
+      "D12.106",
+      "D12.107",
+      "D12.112",
+      "D12.115",
+      "D12.122",
+      "D12.123",
+      "D12.130",
+      "D12.131",
+      "D12.132",
+      "D12.135",
+      "D12.141",
+      "D12.142",
+      "D12.149",
+      "D12.151",
+      "D12.160",
+      "D12.164",
+      "D12.168",
+      "D12.169",
+      "D12.178",
+      "D12.186",
+      "D12.188",
+      "D12.193",
+      "D12.273",
+      "D12.310",
+      "D12.367",
+      "D12.79",
+      "D12.80",
+      "D12.85",
+      "D12.86",
+      "D12.87",
+      "D12.88",
+      "D12.91",
+      "D12.92",
+      "D12.93",
+      "D12.95"
      ]
     }
    ],

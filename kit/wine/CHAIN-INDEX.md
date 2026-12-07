@@ -48,7 +48,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 86 lines; first: f7d3d12probe 1, 2026-12-02 15:38
 - **Labels used:** none
-- **Cited as a whole by:** D2.9, D2.19, D8.13, D8.23, D8.27, D11.47, D13.12, D13.261, D14.15, D15.5, D15.34, M15.5, D16.27, D17.10
+- **Cited as a whole by:** D2.9, D2.19, D8.13, D8.23, D8.27, D11.47, D12.506, D13.12, D13.261, D14.15, D15.5, D15.34, M15.5, D16.27, D17.10
 
 ### tools/d3d12probe/README.md
 

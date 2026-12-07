@@ -97,7 +97,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | In short | **not cited yet**; staged as research-turnip-adreno830-link12 |
-| 1. A830 issues in Mesa's tracker | D12.169, D12.170, D12.171, D12.172, D12.173 |
+| 1. A830 issues in Mesa's tracker | D12.169, D12.170, D12.171, D12.172, D12.173, D12.502 |
 | · Issues in community trackers that touch the A830 | (by its parent section) |
 | 2. Measurements on the same chip | M3.1, D12.23, D18.13, D18.14 |
 | · Ocarina of Time (Switch 2), from the FPS research | (by its parent section) |

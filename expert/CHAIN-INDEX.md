@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 3; not cited: 4.
-- Sections: 41; in the chain: 21; not cited yet: 20.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 0 need a label first, 18 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 41; in the chain: 20; not cited yet: 21.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 0 need a label first, 19 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -46,7 +46,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet**; staged as QDD1 |
 | 2. Map | **not cited yet**; staged as expert-link14-01 |
 | 3. Who translates what on the Windows path | **not cited yet**; staged as QED1 |
-| 4. How a setting reaches each layer | D12.179, D12.180 |
+| 4. How a setting reaches each layer | D12.179, D12.180, D12.196 |
 | 5. FEX sets a Turnip option for you | D12.453, D13.299, D13.310 |
 | 6. The GPU, as each project sees it | D19.61 |
 | 7. What DXVK at the pin needs from the driver | D12.454, D14.343, D14.344, D17.67 |
@@ -77,7 +77,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Rules of evidence | D4.49, D4.50 |
 | 3. The shape of a file | **not cited yet**; staged as QCD1 |
 | 4. Anchors, and the checker | D4.51 |
-| 5. Writing for an AI reader | D12.309 |
+| 5. Writing for an AI reader | **not cited yet**; staged as JKD1 |
 | 6. Never in these files | D4.52 |
 | 7. Dolphin: one extra rule | **not cited yet**; staged as QMD6 |
 | 8. Keeping the files current | **not cited yet**; staged as expert-nolink |

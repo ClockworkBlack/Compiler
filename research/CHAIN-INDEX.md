@@ -55,7 +55,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | TL;DR | D1.22 |
 | 1. Bottom line: the best current stack | (the file as a whole) |
 | 2. Adreno 830 driver: state of the art | (inside it) |
-| · 2.1 Upstream Mesa (Turnip) | D12.310 |
+| · 2.1 Upstream Mesa (Turnip) | D12.310, D12.508 |
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26, D12.388 |
 | · 2.4 Wrappers and architectures | D11.116 |

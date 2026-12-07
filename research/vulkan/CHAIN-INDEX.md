@@ -44,7 +44,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Machine learning and new number types | **not cited yet**; staged as research-vulkan-link11-01 |
 | 8. Video | **not cited yet**; staged as research-vulkan-link11-01 |
 | 9. Platforms and tools | **not cited yet**; staged as research-vulkan-link11-01 |
-| 10. The full timeline | D11.271, D12.351 |
+| 10. The full timeline | D11.271, D12.345, D12.351 |
 
 ### 03-descriptor-heaps.md
 
@@ -144,7 +144,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The short version | **not cited yet**; staged as research-vulkan-link11-02 |
 | 1. Android's Vulkan platform in 2026 | D7.29 |
-| 2. The Adreno 830 as a Vulkan target | D11.24, M11.8 |
+| 2. The Adreno 830 as a Vulkan target | D11.24, D11.278, M11.8 |
 | 3. Qualcomm's extensions, explained | D12.356 |
 | 4. Turnip on the Adreno 830 | **not cited yet**; staged as research-vulkan-link11-02 |
 | 5. What comes next on Snapdragon | **not cited yet**; staged as research-vulkan-link11-03 |
@@ -163,7 +163,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Synchronization | **not cited yet**; staged as research-vulkan-link11-03 |
 | 3. Pipelines and shader compilation | D11.51 |
 | 4. Descriptors | **not cited yet**; staged as research-vulkan-link11-03 |
-| 5. Memory | D11.105, D12.367 |
+| 5. Memory | D11.105, D12.367, D12.509 |
 | 6. Shaders on Adreno | **not cited yet**; staged as research-vulkan-link11-03 |
 | 7. Pacing, clocks and heat | D11.94 |
 | 8. Measuring on an Adreno | D10.303, M10.15 |

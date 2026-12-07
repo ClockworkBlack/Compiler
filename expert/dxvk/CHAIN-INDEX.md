@@ -114,7 +114,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 11.2 Legacy pools | D14.267 |
 | · 11.3 How a draw writes descriptors | D14.268, D14.269 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-04 |
-| Pitfalls | D12.178, D14.14, D14.46 |
+| Pitfalls | D12.178, D12.503, D14.14, D14.46 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-04 |
 | How to check | D14.270, D14.271 |
 | In flux at the pin | **not cited yet**; staged as VGD3 |

@@ -21,12 +21,12 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `05-heat.2.md` | 58,985 | 57,344 | -1,641 | **full** |
 | `05-heat.3.md` | 59,069 | 57,344 | -1,725 | **full** |
 | `05-heat.4.md` | 59,160 | 57,344 | -1,816 | **full** |
-| `05-heat.5.md` | 58,691 | 57,344 | -1,347 | **full** |
+| `05-heat.5.md` | 58,677 | 57,344 | -1,333 | **full** |
 | `05-heat.6.md` | 57,485 | 57,344 | -141 | **full** |
 | `05-heat.7.md` | 37,230 | 57,344 | 20,114 |  |
 | `06-ocarina-picture-and-build.md` | 58,087 | 57,344 | -743 | **full** |
 | `06-ocarina-picture-and-build.2.md` | 45,123 | 57,344 | 12,221 |  |
-| `07-thirty-fps-floor.md` | 61,085 | 57,344 | -3,741 | **full** |
+| `07-thirty-fps-floor.md` | 61,078 | 57,344 | -3,734 | **full** |
 | `07-thirty-fps-floor.2.md` | 59,427 | 57,344 | -2,083 | **full** |
 | `07-thirty-fps-floor.3.md` | 58,970 | 57,344 | -1,626 | **full** |
 | `07-thirty-fps-floor.4.md` | 1,759 | 57,344 | 55,585 |  |
@@ -38,17 +38,17 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `10-phone-platform.3.md` | 58,916 | 57,344 | -1,572 | **full** |
 | `10-phone-platform.4.md` | 57,568 | 57,344 | -224 | **full** |
 | `10-phone-platform.5.md` | 2,401 | 57,344 | 54,943 |  |
-| `11-gpu-and-qualcomm-driver.md` | 61,375 | 57,344 | -4,031 | **full** |
-| `11-gpu-and-qualcomm-driver.2.md` | 58,603 | 57,344 | -1,259 | **full** |
+| `11-gpu-and-qualcomm-driver.md` | 61,426 | 57,344 | -4,082 | **full** |
+| `11-gpu-and-qualcomm-driver.2.md` | 58,826 | 57,344 | -1,482 | **full** |
 | `11-gpu-and-qualcomm-driver.3.md` | 57,840 | 57,344 | -496 | **full** |
 | `11-gpu-and-qualcomm-driver.4.md` | 60,540 | 57,344 | -3,196 | **full** |
-| `11-gpu-and-qualcomm-driver.5.md` | 18,331 | 57,344 | 39,013 |  |
+| `11-gpu-and-qualcomm-driver.5.md` | 20,304 | 57,344 | 37,040 |  |
 | `12-turnip-and-driver-loading.md` | 59,902 | 57,344 | -2,558 | **full** |
-| `12-turnip-and-driver-loading.2.md` | 60,707 | 57,344 | -3,363 | **full** |
-| `12-turnip-and-driver-loading.3.md` | 59,418 | 57,344 | -2,074 | **full** |
-| `12-turnip-and-driver-loading.4.md` | 58,201 | 57,344 | -857 | **full** |
+| `12-turnip-and-driver-loading.2.md` | 61,414 | 57,344 | -4,070 | **full** |
+| `12-turnip-and-driver-loading.3.md` | 61,392 | 57,344 | -4,048 | **full** |
+| `12-turnip-and-driver-loading.4.md` | 61,283 | 57,344 | -3,939 | **full** |
 | `12-turnip-and-driver-loading.5.md` | 59,258 | 57,344 | -1,914 | **full** |
-| `12-turnip-and-driver-loading.6.md` | 5,270 | 57,344 | 52,074 |  |
+| `12-turnip-and-driver-loading.6.md` | 28,705 | 57,344 | 28,639 |  |
 | `13-wine-proton-fex.md` | 59,394 | 57,344 | -2,050 | **full** |
 | `13-wine-proton-fex.2.md` | 57,940 | 57,344 | -596 | **full** |
 | `13-wine-proton-fex.3.md` | 59,706 | 57,344 | -2,362 | **full** |
@@ -94,14 +94,14 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 14 | 11 · 2 · 1 | 2026-12-04-queue (7), 2026-12-04-queue-labels (4), pool (3) | 54,097 B | - | D2.9, D2.22, D2.34 |
 | 3 | 14 | 12 · 2 · 0 | 2026-12-04-queue-labels (13), 2026-12-04-queue (1) | 31,823 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, L3.15, L3.23 … |
 | 4 | 4 | 3 · 1 · 0 | 2026-12-04-queue-labels (3), 2026-12-04-queue (1) | 39,117 B | - | D4.2, D4.14, C4.2, B4.10 |
-| 5 | 43 | 16 · 18 · 7 | 2026-12-04-queue-labels (18), 2026-12-04-gemini-research (7), 2026-12-04-queue (6) | 9,363 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
+| 5 | 43 | 16 · 18 · 7 | 2026-12-04-queue-labels (18), 2026-12-04-gemini-research (7), 2026-12-04-queue (6) | 9,377 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
 | 6 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 11,478 B | - | D6.2, C6.2 |
-| 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 48,135 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
+| 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 48,142 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
 | 8 | 12 | 10 · 2 · 0 | 2026-12-04-queue (6), 2026-12-04-queue-labels (5), pool (1) | 30,952 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9 |
 | 9 | 8 | 2 · 5 · 1 | 2026-12-04-queue-labels (4), 2026-12-04-queue (2), 2026-12-05-expert-measurement-gaps (1) | 6,411 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 20 | 13 · 7 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 48,457 B | - | D10.14, D10.17, D10.19, D10.20, D10.38, D10.51, D10.55, C10.1 … |
-| 11 | 20 | 11 · 7 · 2 | 2026-12-04-queue-labels (7), 2026-12-05-fold7-reads (5), 2026-12-04-queue (4) | 30,031 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
-| 12 | 213 | 208 · 3 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (86), 2026-12-04-queue-labels (21) | 41,308 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
+| 11 | 20 | 11 · 7 · 2 | 2026-12-04-queue-labels (7), 2026-12-05-fold7-reads (5), 2026-12-04-queue (4) | 27,784 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
+| 12 | 213 | 208 · 3 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (86), 2026-12-04-queue-labels (21) | 12,110 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
 | 13 | 105 | 97 · 6 · 2 | 2026-12-04-queue (85), pool (12), 2026-12-04-queue-labels (8) | 29,492 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
 | 14 | 132 | 119 · 11 · 2 | 2026-12-04-queue (112), 2026-12-04-queue-labels (11), pool (8) | 23,207 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 15 | 10 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (7), pool (1) | 29,977 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |

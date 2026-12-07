@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 370; not cited yet: 56.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 49 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 426; in the chain: 387; not cited yet: 39.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 35 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -26,7 +26,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Per app | **not cited yet**; staged as research-adreno-830-link15 |
 | · The five things that matter most | **not cited yet**; staged as research-adreno-830-link11 |
 | 2. The chip | M11.1, D12.22, D12.41, D18.14 |
-| · Identity | D11.1, D11.2 |
+| · Identity | D11.1, D11.2, D11.277 |
 | · Clock steps and memory bus | D11.3, D11.6, D11.8 |
 | · Tile memory (GMEM) and how each driver uses it | D11.37, D11.52, D15.6, D15.15, D19.36 |
 | · Waves, registers and compute | D15.16, D15.18 |
@@ -94,17 +94,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Custom Vulkan drivers for the Adreno 830 (Galaxy Z Fold 7): state on 3 December 2026
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D12.152, D12.499
 
 | Section | Chain lines |
 |---|---|
-| Summary | D12.150, D12.151, D12.152, D12.153 |
+| Summary | D12.150, D12.151, D12.153 |
 | Q1. Upstream Mesa: how Adreno 830 support entered Turnip, what is on, who works on it | D12.7, D12.43, D12.369 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q2. Community Turnip builds for Adreno 8xx: newest release, base, patches, fixes, A830 issues | D12.4, D12.35, D12.52 |
+| Q2. Community Turnip builds for Adreno 8xx: newest release, base, patches, fixes, A830 issues | D12.4, D12.35, D12.52, D12.331, D12.332 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -119,11 +119,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5. How loading works on Android 16 / One UI 8.0 | **not cited yet**; staged as XOD16 |
-| · Takeaway | **not cited yet**; staged as XOD16 |
-| · Cited Findings | **not cited yet**; staged as XOD16 |
-| · Inferences | **not cited yet**; staged as XOD16 |
-| · Gaps | **not cited yet**; staged as XOD16 |
+| Q5. How loading works on Android 16 / One UI 8.0 | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
 | Q6. The variables that tune Turnip | D12.37 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -134,15 +134,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Variable table | D12.154, D12.155, D12.156, D12.157, D16.52 |
 | What the Fold 7 can use | (inside it) |
 | · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | D12.158 |
-| · Banana Native: Ocarina | D12.331, D12.332 |
+| · Banana Native: Ocarina | (the file as a whole) |
 | · Dolphin: NFL Street Reborn | D19.375, D19.376 |
-| · Ship of Harkinian | **not cited yet** |
+| · Ship of Harkinian | (the file as a whole) |
 | · If a Winlator fork or Eden is ever used | D12.423 |
 | Contradictions with the repository | D12.159 |
 | · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | (by its parent section) |
-| Dead ends | **not cited yet**; staged as XPD22 |
-| Open questions | **not cited yet**; staged as XPO1 |
-| Sources | **not cited yet** |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/emulator-ecosystem.md
 
@@ -346,7 +346,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Adreno 830: silicon and microarchitecture, for the Galaxy Z Fold 7
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.279
 
 | Section | Chain lines |
 |---|---|
@@ -399,16 +399,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
-| · Takeaway | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
-| · Cited Findings | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
-| · Inferences | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
-| · Gaps | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
-| What the Fold 7 can use | **not cited yet**; staged as XOD11 |
+| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | D11.231, D12.457 |
 | Dead ends | D11.233, D11.234, D11.235 |
-| Open questions | **not cited yet**; staged as XOO1 |
-| Sources | **not cited yet** |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/stock-driver.md
 
@@ -418,7 +418,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | D18.17, D19.4 |
+| Summary | D11.278, D18.17, D19.4 |
 | Claims | D11.245, D19.14 |
 | · Verbatim words that pin the numbers | D15.8, D15.9 |
 | Feature matrix | D11.23, M11.6 |
@@ -489,12 +489,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Verdicts | D12.8, D12.10, D12.16, D12.19, D15.14, D15.15, D16.19 |
 | Cross-note questions | (inside it) |
-| · 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga | D12.160, D12.161 |
+| · 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga | D12.160, D12.161, D12.500 |
 | · 2. UBWC 6 (this note) against UBWC 5.0 (silicon-architecture.md) | (the file as a whole) |
 | · 3. Can the adb shell set debug.mesa. on a non-rooted Samsung, and can an app read it? | D12.162, D12.163 |
-| Corrected statements for the final report | D12.164, D12.165, D12.166, D17.47 |
+| Corrected statements for the final report | D12.164, D12.165, D12.166, D12.501, D17.47 |
 | Further findings the researcher missed | M12.12, D15.20 |
-| · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71, D12.72, D12.73, D12.74, D12.75, D12.368 |
+| · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71, D12.72, D12.73, D12.74, D12.75, D12.368, D12.476 |
 | Sources | (the file as a whole) |
 
 ### notes/verification/emulator-ecosystem.verify.md
@@ -570,7 +570,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D11.36, D11.52, D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.191, D11.192, D11.195, D11.196, D11.198, D11.209, D12.275 |
-| Cross-note questions | D15.17, M15.11 |
+| Cross-note questions | D12.507, D15.17, M15.11 |
 | · 1. V30's wave size: does Turnip Gen8 V30 allow 128 on A8xx, and is wave128 a correctness risk? | (by its parent section) |
 | Re-read 5 Dec 2026 | (the file as a whole) |
 | · 2. UBWC 5 against "up to 6" in custom-drivers.md | (the file as a whole) |
@@ -599,7 +599,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: DXVK, VKD3D-Proton and GameNative's wrapper on the Adreno 830
 - **Labels used:** [F7] [8E] [doc] [inferred] [lead]
-- **Cited as a whole by:** D11.247, D15.53, D15.67, D15.68, D15.69, D15.71
+- **Cited as a whole by:** D11.247, D12.500, D15.53, D15.67, D15.68, D15.69, D15.71
 
 | Section | Chain lines |
 |---|---|
