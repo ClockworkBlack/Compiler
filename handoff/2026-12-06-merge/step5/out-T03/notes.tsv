@@ -1,2 +1,27 @@
 staged	action	link	compared_with	discrepancy	sure
 NVD3	fold	13	D8.40, D8.15, C8.5, D8.41	staged text omits 'which was already 0' (source line 62)	yes
+TKD5	fold	18	D18.56, D3.21, D18.52, D18.102, L10.32, D12.346	none (source section holds no figures; read in the logs)	yes
+TKD14	fold	6	D11.62, D11.63, D6.33, D5.96, D6.36	median 790.45 by recomputation, staged 790.4; 'every 3rd report' not in the log, left out	yes
+THD8	fold	18	D18.117, D18.7, D18.115, D3.18	none (evidence L5 gives the android branch's line 404; v0.3.54 has it at 303)	yes
+TCD16	fold	18	D18.43, D18.22, D6.22, D18.102, B18.7	none	yes
+TDD22	fold	18	D18.27, D18.60, D18.71, S18.11	none	yes
+TDD23	fold	18	D18.27, D18.28, S18.11, D18.71	staged 'earlier session'; the patch does not order the logs, written 'another'	yes
+ULD22	fold	18	D18.27, D18.60, O10.6	none	yes
+UHD3	fold	18	D18.27, D18.28, D7.27	staged omits the 1234-1235/1248 pair and the 'from the first vote on' limit; verified version folded	yes
+TQD29	hold	18	D18.23	the note (v0.3.50) and report 13/01 (v0.3.51) disagree; v0.3.54's wiki does not list it under 0.3.50	no: the release page decides and was not read
+KTD12	fold	6	D6.16, D18.15, D11.18, D18.97, O9.36	staged lists 4 logs; all 6 stored logs (runs E and A2 too) carry the lines	yes
+LAD1	fold	18	D18.2, L3.23, L18.14, B18.2	none	yes
+KPD19	fold	6	D6.28, D6.16, D10.145	staged omits 2 Dec's 4 evicted-and-read-again images; run A2 (3 evicted) added	yes
+KQD2	fold	6	D6.16	staged names five logs; run A2 also lacks the line	yes
+KQD4	fold	6	D6.16, D13.226	staged names run A only; all six logs carry the line	yes
+JHD3	fold	14	D14.56, L14.25, D14.3, D14.50	none (the message continues with the extension's name)	yes
+QBD6	held	10	D10.135, L10.40, D10.163	none	yes
+QBD8	fold	18	D18.86, D18.87, D18.136, D7.23	none; only the 2,878 figure is new	yes
+VMD1	fold	14	D14.62, D14.26, D14.70, D14.154	none	yes
+WED2	fold	13	D13.18, D13.267, D13.179, D13.287	the 'dated 2026' count is by commit date (--since); by author date 1,156	yes
+QED2	held	13	D13.12, D2.9, D13.230	none	yes
+QFD11	fold	17	D17.10, D12.138, S17.5	staged 'not read in any source' dropped: GameNative's XServerScreen.kt sets them from settings	yes
+XOD11	held	17	QFD11, D17.10, D12.138	none	yes
+YRD5	fold	18	D18.99, D18.87, D18.136, D10.135, D18.72	'1,896 MiB reserved' is the 224 maps' size, not the whole ---p row	yes
+YFD4	held	6	D6.33, D6.1	the staged [F7] overstates: the 36-42 ms is an estimate (D6.33)	yes
+YFD12	held	5	D5.242, D7.23	none	yes

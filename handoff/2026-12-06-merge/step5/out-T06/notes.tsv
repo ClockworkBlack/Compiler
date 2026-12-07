@@ -1,0 +1,27 @@
+staged	action	link	compared_with	discrepancy	sure
+TBD19	fold	5	D5.21, D5.225, D5.239, D6.35, D5.78, L11.29	none (staged IDs TKD11/TKD14 replaced by chain D6.35 for the two-calls rule)	yes
+TBD20	fold	5	D5.34, S5.2, D5.162, D5.180, D5.144, L20.30	staged 'about 180 J per degree'; the re-check W10-4 gives 183 J/K (folded 183)	yes
+TBD21	fold	5	D5.74, D5.171, L20.31, D5.34	none (the comparison with run A rewritten to name chain D5.74 in place of staged QAD19)	yes
+TBD22	fold	5	D5.11, L5.12, C5.12	none	yes
+TBD23	fold	5	D5.34, D5.160, D5.30, O20.6	the staged 'page dated 19 Sep 2023' is the page's date in the evidence; the article is of 30 Nov 2015 (FPS notes): date left out; the Bhat et al. part left out (not in section 5's figures, never reopened)	no: the MobiCom quote was never reopened at its origin; folded as [report]
+TBD24	fold	18	D18.14, D18.79, D5.52, D6.33, D6.35	none	yes
+TBD26	fold	5	D5.30, D5.193, D7.75, D5.241, L5.21	staged 'on a build whose floor does not follow the frame' and '20 % at its first pause': the code warns on a pinned floor held by Keep GPU clock up or a floor line, or host DCVS before PR #710, and needs the compile thread to be the busiest; folded the code's version	yes
+TBD27	fold	18	D5.22, O18.2, D7.49, D20.73, S5.5	staged: the warm-up end line in 'the two logs that hold it' (4 and 7 lines); it is in four logs (1, 4, 7, 7 lines): corrected	yes
+TBD29	fold	5	S5.5, D5.46, O9.27	none	yes
+TBD30	fold	5	D5.14, D5.38, D5.56, D5.57	staged 'the one quoted origin'; README row 3 also rests on the S25 Ultra's 40 °C light line (W3-3): written 'a quoted origin'	yes
+TBD31	fold	5	D5.35, D5.246, D5.122, D5.31	staged '5 V charger is held to 1.8 A (1.2 A input) at either step': only with the screen on (screen off: the default currents); corrected	yes
+TCD1	fold	5	D5.32, D5.44	none	yes
+TCD2	fold	5	D5.32, D12.314, D10.157	none	yes
+TCD3	fold	5	D5.44, D5.35, D10.157	none (two parts; the Play part read in evidence W11-7 only)	yes
+TCD8	hold		—	none	yes
+TCD15	fold	18	D6.23, D6.41, D6.44, B18.6, B18.7, L5.13	staged 'none of the five stored logs': six now (run A2 of 5 Dec), all without a patch 0015 line	yes
+TCD17	fold	5	D5.18, D5.229	none; run A2's 294 of 294 added (newer log)	yes
+TCD20	fold	18	D5.26, S18.12, B5.1	none	yes
+TDD3	fold	18	D5.11, D6.22, D18.14, B18.7	staged 'none of the five stored logs': six now (run A2), none sets it	yes
+TDD7	fold	18	D5.31, D5.11, D18.72	none	yes
+TDD9	fold	18	D5.27, S18.12	staged 'at Start anyway': the same button reads 'Start' once the phone has cooled; written 'the notice's start button'	yes
+TDD11	fold	7	D5.241, D5.258, D5.194, D5.196, D5.30, D7.35	staged split at 1,000 draws (4 Dec kit); the code moved it to 2,000 on 5 Dec: folded the code's version	yes
+TDD14	fold	5	D5.15, D5.46, S5.5	label [report] changed to [F7-other]; 'One UI 8' not in the source, left out; '(27 °C)' left out	yes
+TDD16	fold	5	S5.2, O9.8	none	no: the 22 %/27 % figure has no readable origin; folded only as an unverified [lead]
+TDD17	fold	10	D10.1, C10.1, D5.37	none	yes
+TDD18	fold	5	D5.37, D10.6	none	yes
