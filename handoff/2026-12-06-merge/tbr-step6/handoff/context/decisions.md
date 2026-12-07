@@ -37,3 +37,6 @@ Lead, resume 15, about 17:45 UTC: the skill's URGENT fresh-session alert (15% sa
 
 --- 2026-12-07T17:44:59+00:00 ---
 Lead, resume 15, 17:45 UTC: weekly 84% (MEASURED). The source trees at the pins (Mesa, FEX, DXVK, Dolphin; 916 MB) were cloned into ~/.cache/expert-src with expert/tools/fetch_sources.sh, after waves 4a-4c found them missing (many link 11-12 lines checked from reports only or unsure). Wave 4d (W4-52..68, links 12-14, the Mesa and DXVK lines) launched here so it can read them; gate 84 + 2.4 <= 93. FRESH_NOW (19% saving, about 224k tokens) is deferred to the boundary after 4d: the saving is small beside a wave's 2.4 points, and a fresh container would need the trees cloned again. Checkers' tmp/ folders are ignored from wave 4 on (fetched upstream files stay out of the repository).
+
+--- 2026-12-07T18:10:52+00:00 ---
+Resume 16: waves 4e-4g (W4-69..104) launched together at 86 % weekly (gate 86 + 36 x 0.14 <= 93), all checked and scored; weekly 90 % MEASURED at 18:06 UTC; fixers wait for the reset

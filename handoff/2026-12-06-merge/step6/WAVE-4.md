@@ -59,7 +59,7 @@ Launched at 17:45 UTC after a plan reading of 84 % (MEASURED; gate 84 + 2.4 ≤ 
 
 **Cost.** 17 agents of 183k to 245k tokens each (MEASURED, completion notices); weekly 84 % (17:44 UTC) to 86 % (17:53 UTC, with 16 of 17 done), MEASURED, with the lead's own work.
 
-**The key.** W4-01..68's plants are committed as [plants-W4-01-68.json](plants-W4-01-68.json); W4-69..104's stay outside the repository until scored.
+**The key.** W4-01..68's plants were committed first as [plants-W4-01-68.json](plants-W4-01-68.json); since every batch was scored (7 Dec, 18:15 UTC) the whole key is in [plants-W4.json](plants-W4.json).
 
 ## Wave 4e: W4-69 to W4-85 (links 14–18, D14.192 to D18.187)
 
@@ -75,3 +75,27 @@ Launched at 18:00 UTC by resume 16 after a plan reading of 86 % (MEASURED; gate 
 **Sources outside the pins.** No GameNative or Banana Native tree is in the container. The proxy refused Banana Native's own forge (git.eden-emu.dev), so the checkers of W4-83 to W4-85 (and of W4-88, W4-90 and W4-102 in wave 4f) read v0.3.54's files from a third party's public GitHub mirror, read-only; none could tie the mirror's tag to the pinned commit `41b24b42ee`, so those reads are leads for the fixers, not proof. W4-77 read GameNative's README and one Kotlin file at `4e1ccf5` from raw.githubusercontent.com.
 
 **Cost (waves 4e–4g).** Weekly 86 % (17:58 UTC) to 90 % (18:06 UTC, with 31 of 36 checkers done), MEASURED, with the lead's own work: about 0.13 point an agent. 174k to 252k tokens an agent (MEASURED, completion notices).
+
+## Wave 4f: W4-86 to W4-102 (links 18–20, D18.188 to D20.19)
+
+Launched at 18:00 UTC with wave 4e (the gate above).
+
+**Plants:** 32 of 34 caught (MEASURED). Missed, read past as `ok`: D19.301 ("376" changed to "373") and D19.318 ("12" changed to "15"). D18.390's plant ("67" changed to "64") was caught, but its checker gives the README line as 71, not 67: the fixer reads that README at the pinned commit before writing either figure.
+
+**Verdicts on the 556 real lines** (MEASURED): 419 ok, 132 partly, 4 wrong, 1 unsure, 0 stale, 0 unreadable. The 137 not ok are in [flagged-W4f.tsv](flagged-W4f.tsv); none is applied yet.
+- Wrong (real lines): D18.294 (report 07 is dated 30 Nov, not 2 Dec), D19.253 (its Source says the spec was "not read"; the facts are in stock-driver.md and the 7 Dec Khronos fetch), D20.9 and D20.13 (pa2q is the Galaxy S25+, not the S25).
+- Unsure: D18.306 (the release notes, not in the repository, may name a device).
+- The partly lines: as before, Source cells that miss the file or mirror read holding the figure (21 of W4-86's 34 lines), Refines marks that describe the next line (D18.267, D18.269, D18.286, D18.359, D18.362, D18.379, D18.382, D19.259, D19.360), report dates (reports 06 and 07 are dated 30 Nov, the objects study 2 Dec: D18.235, D18.295, D18.302, D18.327), missing [inferred] labels, and overstatements the Dolphin code shows (D19.21, D19.304, D19.320). D19.114's mark "Refined by D19.293, D19.294" should name D19.293 only (W4-99, W4-94).
+
+## Wave 4g: W4-103 to W4-104 (link 20, D20.20 to D20.90)
+
+**Plants:** 4 of 4 caught (MEASURED).
+
+**Verdicts on the 66 real lines** (MEASURED): 50 ok, 14 partly, 2 unreadable. The 16 not ok are in [flagged-W4g.tsv](flagged-W4g.tsv); none is applied yet. Unreadable: D20.60 and D20.62 (the proxy refused source.android.com and the ISPASS paper). Partly, among others: D20.24 (run E's house GPU cap was 832–967 MHz, not 900–1,200), D20.36 (run E's later porch ran 10.7–15.3 fps), D20.39 (23 windows at 1,200 MHz, not 18), D20.65, D20.66 and D20.69 (they point at staged pages the fold-in emptied).
+
+## Wave 4 in all
+
+- **Checked:** all 104 batches, 3,614 lines: 3,406 real lines, 844 flagged (MEASURED: 554 in waves 4a–4d, 137 in 4e, 137 in 4f, 16 in 4g); none corrected yet.
+- **Plants:** 201 of 208 caught (MEASURED); across waves 2–4, 247 of 258: about one error in 23 read past (ESTIMATED; Wilson 95 % range one in 13 to one in 42). A clean row is therefore no proof: the fixers and verifiers re-read each flagged line at its source, and the Sonnet pass (step 7) is a second, independent read.
+- **Cost:** weekly 78 % (17:27 UTC, MEASURED) to 90 % (18:06 UTC, MEASURED, with 31 of the last 36 done) and about 91 % at the end (ESTIMATED), for 104 checkers and the leads, about 0.13 point an agent.
+- **Next (after the reset of 13 Dec, 11:00 UTC):** fixers and verifiers ([FIX-BRIEF.md](FIX-BRIEF.md), [VERIFY-BRIEF.md](VERIFY-BRIEF.md)) for flagged-W4a to flagged-W4g, in link order, first the wrong and stale lines, then the link 11–12 lines left unsure or "report only" for want of the Mesa tree in waves 4a–4c, then D14.412's mangled "MD5" and any like it; the seven missed plants' lines need no fix (the chain's own lines were never changed).
