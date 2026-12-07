@@ -16,3 +16,4 @@ L11.52	ok	chain show D11.124, D11.14, D11.16, D19.4; research/12-fold7-heat-fix/
 L11.53	ok	chain show D11.126, D11.127, D11.129, D11.12, D10.57, D11.107, D10.30; research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt via D11.107	none	none
 L11.54	ok	research/adreno-830/notes/performance-power-observability.md:45,53,58,354-358 (6,126; 6,845; 5,800; 2,255; 2,651; 2,272; review dates); arithmetic rechecked (+5.6 %, -10.5 %, -0.7 %, -14.9 %); chain show D11.148, D11.149, D11.150, D11.92	none	none
 L11.55	ok	chain show D11.175, D11.176, D11.4, S11.4, D10.24, D18.26; arithmetic rechecked (2,184 x 1,968 = 4.30 MP, /3.84 MP = 1.12, 0.2952 x 1.12 = 0.33 ms; 2,520 x 1,080 = 2.72 MP, 0.21 ms; 0.33/33.3 = 1 %; x 7.5 = 2.5 ms)	none	none
+L11.56	ok	chain show D11.165, D11.6 (967 MHz: 4,224 to 4,761), D11.3	none	none
