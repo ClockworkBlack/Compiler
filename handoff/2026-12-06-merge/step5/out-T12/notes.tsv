@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TKD10	fold	7	D18.88, D18.128, D5.13, D7.2	source quote says Ocarina of Time 2.0; otherwise none	yes
+TDD1	fold	7	D7.85, D7.33, D7.34, L7.39, D5.77, D5.91	none; run E house lines left out as held by D7.85 (folded 7 Dec)	yes
+TED14	fold	7	D7.1, D7.33	none (checked in the F7 review export, not the public mirror)	yes
+TGD1	fold	7	D18.17, D5.21, D6.42, D18.124	the staged line states the origin of report 12 figure as fact; the report names no source, so it is folded as [inferred]	yes
+JFD1	fold	7	C7.3, L7.13, D5.230, D5.42	the staged 'the 2.0 GHz clamp on the Fold 7' written as 'a 2.0 GHz clamp' (the cap is no fixed ceiling)	yes
+KZD29	fold	7	D7.5, C7.3, D5.230	none	yes
+KZD36	fold	7	D5.42, D7.5, C7.3	none	yes
+KZD40	fold	20	D20.81, D20.7, D20.9, D7.37	none; placed in link 20, not the named 7	yes
+KZD41	fold	20	D20.8, D20.9, D20.81	staged line numbers 59 and 63 left out: not checkable here	no: a Linux driver example of scale only; the lead may prefer to hold it as out of scope
+KZD42	fold	7	D7.37, D20.81, D5.52, S11.5	none	yes
+KZD43	fold	7	D7.14, D7.15, L7.28, D20.73	none	yes
+KZD44	fold	20	D20.15, D20.27, D1.11	none; placed in link 20	yes
+KZD49	fold	20	L20.39, L20.41	none; placed in link 20	yes
+KZD50	fold	7	D7.30, D7.51, D7.15	none (twin JBD4 elsewhere)	yes
+KZD51	fold	7	D7.50, D7.51, D7.54, D7.30	the staged line gives the kit of 4 Dec (low1 judged under a cap); the kit now skips it, folded as today's code	yes
+KZD52	fold	7	D7.65, D7.50, D7.54	verified figures 5.4/18.6/50.0 % for the note's 5/19/50 %; past tense, as the kit changed	yes
+KZD53	fold	7	D20.79, D7.54, D7.66, D7.15	none (twin JBD3 elsewhere)	yes
+XXD4	held	5	D5.193, D5.61, D5.105	staged code line numbers are the kit of 4 Dec; the code has moved (same constants)	yes
+WYD5	hold		O9.39	none	yes
+ZGD2	held	12	D12.355, D11.19, D11.35	none	yes
+TDL1	fold	7	L7.39, D7.85, D7.86, D7.87, D7.88, C5.17, C20.6, D7.53, D7.35	staged From UCL1 and QAO2 replaced (UCL1 not folded; QAO2 by C5.17); D7.35 by D7.53	yes
+TCL6	held	7	TDL1, L7.39, D7.86, C5.17	none	yes
+TEL2	fold	7	D7.1, D7.33, D6.23	'what the app offers' narrowed to the menus (DM_FPS_LIMIT not read)	yes
+XOL3	hold		D5.9, L5.36, D5.135	counts the reference phone's 4.1 W game average as a 30-cap figure; rests on the replaced 3-4 W budget	yes
+XUL1	held	5	C5.12, D5.60, D5.71, C5.29, L10.38, C5.14	its advice (start check at the title screen) is overruled by C5.14	yes
+XUL2	held	5	L5.65, D5.206, L5.37, C5.14	none	yes
+XVL1	held	11	L11.34, D20.39, D5.96, C5.17, C20.6	'bound by GPU work' overruled by C5.17 / C20.6	yes
+XVL2	held	5	D5.74, D5.56, D10.57, D7.40, D5.85, D5.180, O7.3, O9.8	none	no: a summary of answered questions; held as D5.74 with the others, the tool takes one ID
+XWL2	held	7	C7.1, D5.77, D5.92, D5.94, C5.17, D6.8	none	yes
+XXL2	held	20	L20.37, D5.213, D5.101, D5.195	none	yes
+XXL3	held	5	L5.65, L5.80, C5.16, D5.61, D5.94, O7.3	none	yes
+XAL2	held	5	C5.27, D5.250, D6.44, D16.32	the staged 'rebuild versus patch edit' distinction is wrong: both marks are compiled constants	yes
+WYL2	held	5	L5.65, D5.42, D5.16, D5.259, D5.49	none	yes
+ZAL2	hold		D14.118, D14.37, D5.5, C14.1	the 5 s timeout exists only from DXVK 3.2	yes

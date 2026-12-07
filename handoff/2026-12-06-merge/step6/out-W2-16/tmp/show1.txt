@@ -1,0 +1,275 @@
+D19.7  data  chain/19-dolphin-and-native-ports.md:39  (live)
+  Fact: 2609b is Dolphin's newest release on 3 December 2026; its tag is dated the evening of 7 November in the tagger's time, 01:16 UTC on 8 November (one release). Refined by D19.157. Refined by D19.353.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), section 8.4; [emulator check](../research/adreno-830/notes/verification/emulator-ecosystem.verify.md), "Verdicts"
+  Named as grounds by: L19.38, L19.41
+  Open items that would move it: O19.16, O19.26
+
+D19.156  data  chain/19-dolphin-and-native-ports.2.md:107  (live)
+  Fact: At the pin `CMake/ScmRevGen.cmake` sets `DOLPHIN_VERSION_MAJOR` "2609", `MINOR` "0". The clone's tags are 2407, 2409, 2412, 2503, 2503a, 2506, 2506a, 2509, 2512, 2603, 2606 and 2609: no 2603a, 2606a, 2609a or 2609b, since hotfix tags sit on release-prep branches. Any "read at 2609b" claim needs that tag fetched Refined by D19.354.
+  Label: [doc]
+  Source: [expert/dolphin/01](../expert/dolphin/01-tree-build-contributing.md), section 9
+  Named as grounds by: L19.38
+
+D19.158  data  chain/19-dolphin-and-native-ports.2.md:109  (live)
+  Fact: Some Dolphin tag names are also valid abbreviated hashes, so `git log 2609` warns "refname is ambiguous" (confirmed 6 Dec on the pinned clone); use `refs/tags/2609`
+  Label: [doc]
+  Source: [expert/dolphin/01](../expert/dolphin/01-tree-build-contributing.md), "Pitfalls" (P4)
+  Named as grounds by: L19.38
+
+D19.9  data  chain/19-dolphin-and-native-ports.md:41  (live)
+  Fact: Dolphin's defaults in 2609b: V-Sync off, Internal Resolution 1x, Shader Compilation Mode Specialized, Compile Shaders Before Starting off, EFB access off, custom textures off. The kit's ShaderCompilationMode 2 is Hybrid Ubershaders (0 is Specialized, 1 Exclusive Ubershaders, 3 Skip Drawing). Refined by D19.110. Refined by D19.116. Refined by D19.286. Refined by D19.302, D19.303. Refined by D19.348.
+  Label: [doc]
+  Source: [emulator check](../research/adreno-830/notes/verification/emulator-ecosystem.verify.md), "Verdicts"
+  Named as grounds by: L19.2, L19.5, S19.4, S19.6, S19.8
+  Rests on it in all: 13 lines (f7 chain uses D19.9)
+
+D19.10  data  chain/19-dolphin-and-native-ports.md:42  (live)
+  Fact: The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or later and the Adreno kernel device. Its condition names no backend; the driver is used only when a game runs on Vulkan. Refined by D19.61. Refined by D19.67. Refined by D19.375.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), section 4.4
+  Named as grounds by: C12.2, L19.4, S19.3
+  Rests on it in all: 8 lines (f7 chain uses D19.10)
+
+D19.13  data  chain/19-dolphin-and-native-ports.md:45  (live)
+  Fact: With Turnip loaded, 2609b maps the driver to Mesa/freedreno and no work-around names freedreno: 32-bit float depth instead of the 24-bit substitute, and no colour fix (the pull request says newer Turnip fixes the bug). Custom drivers load only through Vulkan; OpenGL always runs on the system driver. Refined by D19.59.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), section 4.4; [emulator check](../research/adreno-830/notes/verification/emulator-ecosystem.verify.md), "Verdicts" (emu-eco-09)
+  Named as grounds by: C12.2, L19.4, L19.13, L19.66, S19.3
+  Rests on it in all: 15 lines (f7 chain uses D19.13)
+
+D19.172  data  chain/19-dolphin-and-native-ports.3.md:11  (live)
+  Fact: Dolphin rejects a save state whose `STATE_VERSION` is not its own (`loaded_version != STATE_VERSION`, `State.cpp`); there is no migration
+  Label: [doc]
+  Source: [expert/dolphin/02](../expert/dolphin/02-core-threads-timing-state.md), section 10.3
+  Named as grounds by: L19.39
+
+D19.173  data  chain/19-dolphin-and-native-ports.3.md:12  (live)
+  Fact: `STATE_VERSION` at each tag, read with `git show refs/tags/<tag>:Source/Core/Core/State.cpp`: 175 at 2512, 177 at 2603, 191 at 2606, 192 at 2609 and at the pin ("Last changed in PR 14646"). The installed 2603a (D19.1) writes 177 and 2609b reads only 192 [inferred: a hotfix keeps its release's version]
+  Label: [doc]
+  Source: [expert/dolphin/02](../expert/dolphin/02-core-threads-timing-state.md), section 10.3
+  Named as grounds by: L19.39
+
+S19.1  setting  chain/19-dolphin-and-native-ports.md:134  (live)
+  Setting: Dolphin 2609b or newer (2603a is installed)
+  Where: dolphin-emu.org's download page (package org.dolphinemu.dolphinemu); development builds from about 2609-57 on also carry the fix, by the emulator note's count (not re-checked)
+  Effect: The first release that works around Qualcomm's colour miscompile on this phone's driver; 2606 and later also carry the game file's EFB access line (2603a's file keeps only XFB off).
+  State: untested: 2603a is installed (D19.1)
+  From: D19.1, D19.2, D19.4, D19.55, L19.1
+  Named as grounds by: L19.32, L19.39
+  Rests on it in all: 3 lines (f7 chain uses S19.1)
+  Open items that would move it: O19.13
+
+D19.1  data  chain/19-dolphin-and-native-ports.md:33  (live)
+  Fact: Dolphin on the owner's Fold 7 is 2603a (`f7 doctor`, 2 Dec 2026), package org.dolphinemu.dolphinemu. NFL Street has not run in it.
+  Label: [F7]
+  Source: [STATE.md](../research/STATE.md), "The phone (from its own logs)" and "Each game"; [doctor.py](../kit/f7kit/doctor.py) (the package)
+  Named as grounds by: L19.1, L19.39, L19.41, S19.1, B19.3
+  Rests on it in all: 9 lines (f7 chain uses D19.1)
+
+D19.167  data  chain/19-dolphin-and-native-ports.2.md:118  (live)
+  Fact: A stop that arrived while a game was still booting overwrote the `PowerDown` state and hung Dolphin until `0436c9f6` (3 Nov 2026, "CPU: Fix quickly-stopped games hanging Dolphin"), which is not in tag 2609 (checked 6 Dec). Whether 2609b holds it is unread; backing out of NFL Street right after launch may hang 2609b [inferred]
+  Label: [doc]
+  Source: [expert/dolphin/02](../expert/dolphin/02-core-threads-timing-state.md), section 4.3
+  Named as grounds by: L19.40
+
+D19.188  data  chain/19-dolphin-and-native-ports.3.md:27  (live)
+  Fact: The three guess address sets became `LazyMemoryRegionBitSet`s of 2^32 / 4 bits in `94070473` (authored 9 Aug 2026, committed 22 Aug 2026); it is not an ancestor of tag 2609 (checked 6 Dec), so release 2609, and 2609b unless the commit was picked onto its branch, still uses `std::unordered_set`s
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), section 8
+  Named as grounds by: L19.41
+  Open items that would move it: O19.18
+
+D19.199  data  chain/19-dolphin-and-native-ports.3.md:38  (live)
+  Fact: Dolphin's page-table fastmem: host mappings for page-table translation (`083f3a7e`, authored 20 Jun 2025) and combining guest pages into larger host pages (`b0e2a28e`) are in tag 2603; its off switch (`989a95a1`, INI only) and Android's Config › Debug "Disable Page Table Fastmem" (`4aaecbb1`) arrive in 2606. So the installed 2603a has the mechanism with no switch, and 2609b has both
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), "In flux at the pin"
+  Named as grounds by: L19.41, L19.45
+
+D19.200  data  chain/19-dolphin-and-native-ports.3.md:39  (live)
+  Fact: JIT commits newer than tag 2609 that the notes treat as current (none an ancestor of 2609, checked 6 Dec): `94070473` lazy bit sets; `4c9019d6` per-block vectors in `m_fault_to_handler` (committed 3 Oct 2026); `819553ea` smaller `FixupBranch`; `ffc28790` "Invalidate instruction block cache only with dcbf" (committed 28 Oct 2026); `69b75fed` analyser-driven branch following (authored 22 Dec 2025, committed 19 Oct 2026). Read 2609b's JIT in the 2609 tree, not at the pin
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), "In flux at the pin"
+  Named as grounds by: L19.41
+  Open items that would move it: O19.18
+
+D19.207  data  chain/19-dolphin-and-native-ports.3.md:46  (live)
+  Fact: Emitter encoding fixes and the first tag holding each: `596b2901` (missing ORR pattern in `MOVI2RImpl()`) 2512; `84261cfc` (Q bit of vector SHL/URSHR) 2603; `058c7021` (`MSRUpdated()` gave `TBZ` a `LogicalImm` mask instead of a bit index) 2606. All three are in 2609b; the installed 2603a (D19.1) lacks `058c7021`
+  Label: [doc]
+  Source: [expert/dolphin/04](../expert/dolphin/04-jitarm64.md), section 5
+  Named as grounds by: L19.41
+
+D19.212  data  chain/19-dolphin-and-native-ports.3.md:51  (live)
+  Fact: Register-cache bug fixes and their first tag: `49e9cd42` (`subfcx` read a constant after binding for write; panic alerts under the `2995aa5b` assert) 2512; `da45cbe8` (uninitialised register in `dcbx`, 8 Jun 2026) 2609. The installed 2603a lacks `da45cbe8`
+  Label: [doc]
+  Source: [expert/dolphin/04](../expert/dolphin/04-jitarm64.md), section 6
+  Named as grounds by: L19.41
+
+C19.1  conclusion  chain/19-dolphin-and-native-ports.md:120  (live)
+  From: L19.1, C1.3
+  Conclusion: Update Dolphin from 2603a to 2609b or newer before NFL Street's first start: 2609b is the first release that works around Qualcomm's colour miscompile on this phone's driver (on OpenGL too, by the GL version other Fold 7s report), and only 2606 and later carry the game file's line that keeps the portraits right.
+  Status: Holds from Dolphin's source; nothing has run on the phone (O9.9). Whether 2603a shows wrong colours here is unknown (D19.5).
+  Named as grounds by: L19.41, L19.55, L19.60
+
+D19.204  data  chain/19-dolphin-and-native-ports.3.md:43  (live)
+  Fact: Dolphin's ARM64 emitter does not crash on overflow: `Write32()` past `m_code_end` sets `m_write_failed`, `DoJit()` returns false and `Jit()` logs "flushing code caches, please report if this happens a lot" (warning), clears the whole cache and retries once. Poisoned code memory is `BRK #0` = `0xD4200000`
+  Label: [doc]
+  Source: [expert/dolphin/04](../expert/dolphin/04-jitarm64.md), section 5
+  Named as grounds by: L19.42
+
+D19.215  data  chain/19-dolphin-and-native-ports.3.md:54  (live)
+  Fact: JitArm64 allocates `TOTAL_CODE_SIZE` = 256 MiB as one region: two near-code and two far-code regions of 64 MiB each (`Jit.cpp`), laid out far 0, near 0, near 1, far 1 so every pair reaches within `B`'s ±128 MiB; far code is as large as near code since ARM64 emits far code for the slow path of every load and store. Up to 256 MiB of the phone's RAM [inferred]
+  Label: [doc]
+  Source: [expert/dolphin/04](../expert/dolphin/04-jitarm64.md), section 8
+  Named as grounds by: L19.42
+
+D19.191  data  chain/19-dolphin-and-native-ports.3.md:30  (live)
+  Fact: Dolphin's BLR optimisation read-protects a `GUARD_SIZE` = 64 KiB guard at `GUARD_OFFSET` = `SAFE_STACK_SIZE` (256 KiB) − 64 KiB above the CPU thread's stack base and needs `MIN_UNSAFE_STACK_SIZE` = 192 KiB below it, else it panics "Stack is too small for BLR optimization"; a fault in the guard logs "BLR cache disabled due to excessive BL in the emulated program." (POWERPC, warning) and clears the whole JIT cache (`JitBase.h`, `JitBase.cpp`)
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), section 10
+  Named as grounds by: L19.42
+  Open items that would move it: O19.17
+
+D19.196  data  chain/19-dolphin-and-native-ports.3.md:35  (live)
+  Fact: Dolphin's Cached Interpreter writes callback records into a non-executable 128 MiB region (`CODE_SIZE`, `Jit64Common/Jit64Constants.h`), uses no fastmem and no block linking, and is the slower choice on ARM64. A fault that goes away on it but stays on the plain Interpreter is not a JIT fault (the note's reasoning)
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), section 12
+  Named as grounds by: L19.43
+
+D19.197  data  chain/19-dolphin-and-native-ports.3.md:36  (live)
+  Fact: Dolphin names the active CPU core `JITARM64`, `Cached Interpreter` or `Interpreter64` (`GetName()`), and JitArm64 logs "Dispatcher is <address>" at warning level from `GenerateAsm()` (`JitAsm.cpp`), so a logcat shows which core started
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), "How to check"
+  Named as grounds by: L19.43
+
+D19.192  data  chain/19-dolphin-and-native-ports.3.md:31  (live)
+  Fact: Dolphin's JIT block profiling runs only when both `JitEnableProfiling` and `DebugModeEnabled` are on (`IsProfilingEnabled()`, `JitBase.h`); `31ba2af9` (18 Sep 2025, in tag 2512 and so in 2609) added the debugging half, as profiling alone crashed at game start
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), section 11
+  Named as grounds by: L19.44
+
+D19.193  data  chain/19-dolphin-and-native-ports.3.md:32  (live)
+  Fact: Dolphin for Android has Config › Debug › Jit Profiling with "Enable Jit Block Profiling" and "Write Jit Block Log Dump" (to the user folder's Dump/Debug/JitBlocks/<game ID>.txt), but no Android code sets `DebugModeEnabled` (`[Interface]`, `MAIN_ENABLE_DEBUGGING`; no match under `Source/Android/app/src/main/java`), so the dump's run columns read "-" unless the key is written into Dolphin.ini another way
+  Label: [doc]
+  Source: [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), section 11
+  Named as grounds by: L19.44
+
+D19.40  data  chain/19-dolphin-and-native-ports.md:72  (live)
+  Fact: By the kit's own account, not yet run on a Fold 7: Dolphin's AutoStartFile launch (manifest.py starts .ui.main.MainActivity with it) and adb write access to Dolphin's folder on Android 17. Refined by D19.277.
+  Label: [doc]
+  Source: [README.md](../kit/README.md), "What is checked and what is not"; [manifest.py](../kit/f7kit/manifest.py)
+  Named as grounds by: L19.44, L19.53
+  Open items that would move it: O19.25
+
+D10.172  data  chain/10-phone-platform.3.md:50  (live)
+  Fact: Platform (5 Dec): build `BP2A.250605.031.A3.F966U1UES5AYJ3`, `ro.boot.rp` 5, One UI 80000, security patch 2025-10-01, vendor and board API 202404, virtual A/B on slot `_a`, verified boot green, both lock flags 1; kernel `6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k`, 4,096-byte pages, SELinux Enforcing; `ro.hardware.egl` adreno, `persist.graphics.egl` empty; device states CLOSED, TENT, HALF_OPENED, OPENED and two CONCURRENT ones; `/dev/gunyah` present. Partly replaces D19.47: read on the owner's phone on 5 Dec: `ro.hardware.egl` adreno, `persist.graphics.egl` empty. Partly replaces D10.1: `ro.boot.rp` was read on 5 Dec: 5. Partly replaces D10.25: the Fold 7's own list was read on 5 Dec: CLOSED, TENT, HALF_OPENED, OPENED and two CONCURRENT states.
+  Label: [F7]
+  Source: [getprop](../research/12-fold7-heat-fix/logs/2026-12-05-1447-getprop.txt); [kernel](../research/12-fold7-heat-fix/logs/2026-12-05-1447-kernel.txt); [device states](../research/12-fold7-heat-fix/logs/2026-12-05-1447-device-states.txt); [gunyah](../research/12-fold7-heat-fix/logs/2026-12-05-1447-gunyah.txt)
+  Named as grounds by: L19.45
+
+D19.106  data  chain/19-dolphin-and-native-ports.2.md:57  (live)
+  Fact: The Fold 7's kernel uses 4,096-byte pages, so Dolphin most likely classes it `HostPageType::SmallPages` and skips the large-page combining path (the expert note, which first left the page size as a lead, now gives this reading itself; the classing is read from `GetHostPageTypeForPageSize()`, which returns `SmallPages` for a power-of-two page no larger than the guest's 4 KiB, not run). Refines D10.58.
+  Label: [F7]; [inferred]
+  Source: [phone's runs and reads](../handoff/2026-12-06-merge/retired-links/45-phone-runs-and-reads.md), D10.172; D10.58 (`f7 doctor`, 3 Dec); [expert/dolphin/03](../expert/dolphin/03-jit-infrastructure.md), section 9
+
+D10.58  data  chain/10-phone-platform.2.md:10  (live)
+  Fact: `f7 doctor` on the Fold 7, 3 Dec 2026: kernel `6.6.57-android15-8-…-4k`, page size 4,096 bytes Refined by D19.106.
+  Label: [F7]
+  Source: owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)
+
+D19.227  data  chain/19-dolphin-and-native-ports.3.md:66  (live)
+  Fact: When Dolphin adds a game's INI layers it logs "Active title: …" at NOTICE under CORE (`ConfigManager.cpp`), and `Config::GetLayerName()` names the winning layer (Base, Command Line, Global GameINI, Local GameINI, Movie, Netplay, Current Run); the Android UI marks a setting as overridden when the active layer is not Base. "Active title" in logcat confirms the game's INIs were found [inferred]. Refines D19.65.
+  Label: [doc]
+  Source: [expert/dolphin/08](../expert/dolphin/08-config-and-game-inis.md), "How to check"
+  Named as grounds by: L19.46
+
+D19.240  data  chain/19-dolphin-and-native-ports.3.md:79  (live)
+  Fact: Dolphin's Logger.ini defaults: `WriteToFile` false, `WriteToConsole` true, `WriteToWindow` true, `Verbosity` notice, and every `[Logs]` type false (`LogManager.cpp`, `Options` section); on Android Settings › Config › Log lists one switch per type (the expert's reading of the Android UI). An empty Dolphin logcat means no type was switched on [inferred]. Refines D19.61: with Dolphin's defaults every log type is off, so its log lines print only once their type is switched on. Refines O19.8: with Dolphin's defaults every log type is off, so the Vulkan version line prints only once its type is switched on.
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 9
+  Named as grounds by: L19.46, L19.50
+
+D19.244  data  chain/19-dolphin-and-native-ports.3.md:83  (live)
+  Fact: Dolphin's layer-by-layer isolation on a phone: app and lifecycle (logcat "DolphinEmuNative", "Error: Surface is null."), storage (BOOT, DIO), input (CI), video back end and driver (Host GPU, Video; Vulkan against OpenGL; system against custom driver; a .dff), shader stutter (Video "Loaded … cached shaders" at Info; spikes that vanish on a second pass), CPU against GPU (lower the internal resolution: if speed does not move, the CPU limits) Refined by D19.335.
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 13
+  Named as grounds by: L19.46
+
+D19.245  data  chain/19-dolphin-and-native-ports.3.md:84  (live)
+  Fact: Dolphin has no thermal code, so a speed fall after minutes that recovers after rest is heat outside Dolphin; the note's check is render_times.txt from a cool start against a warm one, read with `adb shell dumpsys thermalservice` (agrees with C5.1)
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 13
+  Named as grounds by: L19.46
+
+O19.2  open item  chain/19-dolphin-and-native-ports.md:164  (live)
+  The missing data: NFL Street's three A/Bs, one change per cool session: 2x against 3x, Vulkan against OpenGL, then GPU Driver Default against a current Turnip (S19.3).
+  How to get it: Paths in S19.2, S19.3 and S19.6; for OpenGL remove the INI's GFXBackend line. Each arm from a cool start, unplugged, phone open: `f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 21`, since a verdict needs 20 judged minutes from minute 2 (D7.14), as FPS 07 (section 5) now asks of each arm; 30 for a verdict (O19.3); compare the arms' verdicts and per-minute late shares by hand (L7.34), with Dolphin's speed percentage. One run per arm is a hint; four runs per arm, or six pairs, in A B B A or randomised order, decide (C7.8).
+  Needs: the phone, a cool start per arm, Dolphin 2609b or newer and the patched image
+  We expect: 2x, Vulkan and Default near 60 at first: the chip held 55–60 at 3x in four other games on a fan-cooled handheld (D19.28); on a warm phone 3x falls first (L19.9). No basis for the driver arm; wrong colours on Default would mean the gate misses this driver.
+  It decides: C19.2, C19.3, S19.2, S19.3, S19.6: the backend, resolution and driver NFL Street keeps
+  Named as grounds by: L19.23, L19.46, L19.47
+  Open items that would move it: O19.19
+
+D19.236  data  chain/19-dolphin-and-native-ports.3.md:75  (live)
+  Fact: Dolphin's FIFO log (.dff) records the graphics command stream and the memory it reads: `FILE_ID` 0x0d01f1f0, `VERSION_NUMBER` 6, `MIN_LOADER_VERSION` 1 (`FifoDataFile.cpp`); booting one logs "Booting DFF: …" under BOOT (`Boot.cpp`)
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 8
+  Named as grounds by: L19.47
+
+D19.237  data  chain/19-dolphin-and-native-ports.3.md:76  (live)
+  Fact: Dolphin for Android opens a .dff from Open File in the game grid (`dff` is in `FileBrowserHelper.kt`'s game-like extensions) but has no FIFO-recording UI: record on a desktop and play it on the phone to separate GPU or driver cost from emulated-CPU cost (the note's reading). A .dff holds game data and must not enter the repository
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 8
+  Named as grounds by: L19.47
+
+D19.246  data  chain/19-dolphin-and-native-ports.3.md:85  (live)
+  Fact: Dolphin for Android's `versionCode` is `commitCount * 2 + (if (isRelease) 0 else 1)`, with `commitCount` from `git rev-list --first-parent --count HEAD` and `isRelease` from `git describe --exact-match HEAD` (`getBuildVersionCode()`, `build.gradle.kts`); the pinned shallow clone counts 1,491 first-parent commits, so an APK built from it gets 2,983
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 14
+  Named as grounds by: L19.28, L19.48
+
+D19.247  data  chain/19-dolphin-and-native-ports.3.md:86  (live)
+  Fact: Dolphin's version string is `git describe --always --long --dirty` with the hash stripped (`CMake/ScmRevGen.cmake`), so a development build after tag 2609 reads "2609-<commits since tag>"; the debug APK installs beside the release as `org.dolphinemu.dolphinemu.debug`
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), section 14
+  Named as grounds by: L19.48
+
+D19.250  data  chain/19-dolphin-and-native-ports.3.md:89  (live)
+  Fact: Dolphin debugging pitfalls: the Android UI string says "render_time.txt" (`strings.xml`) while the expert says the code writes render_times.txt; measuring speed with log types and Write Logs to File on adds cost on the emitting threads; Android refuses to install an older development APK over a newer one, and uninstalling deletes app-private data
+  Label: [doc]
+  Source: [expert/dolphin/09](../expert/dolphin/09-testing-debugging-tools.md), "Pitfalls"
+  Named as grounds by: L19.30, L19.48
+
+D11.140  data  chain/11-gpu-and-qualcomm-driver.3.md:39  (live)
+  Fact: An AYN Odin 3 Portal Max (Adreno 830, fan, plugged in, stock driver V@0800.72; ATN, tested 29 Nov 2026): 3DMark Wild Life Extreme 6,658 points (39.87 fps), Steel Nomad Light 2,485 (18.41 fps), the 20-minute Wild Life Extreme stress test 6,625 best and 6,232 lowest loop (94.1 %, 23–26 °C at the battery sensor); Geekbench 7 2,310 single-core and 8,137 multi-core; AnTuTu v12 3,397,636. Refines D11.45: the Odin 3 Portal Max's peak and loop figures.
+  Label: [8E] (AYN Odin 3 Portal Max)
+  Source: [adreno-830/notes/emulator-ecosystem](../research/adreno-830/notes/emulator-ecosystem.md), "Claims"; [emulator-ecosystem.verify](../research/adreno-830/notes/verification/emulator-ecosystem.verify.md), "Verdicts", row emu-eco-43
+  Named as grounds by: L19.49
+
+D5.384  data  chain/05-heat.6.md:30  (live)
+  Fact: Sogi's Fold 7 review unit (Taiwan, review of 16 Jul 2025; not the owner's phone) in 3DMark's Wild Life Extreme stress test: best loop 5,417, lowest 2,548 (47 %), 30 to 40 °C by 3DMark's own readout (Sogi calls it core temperature); room and posture not stated. Refines D5.8: Sogi's Wild Life Extreme run with its loop scores.
+  Label: [F7-other] (Sogi's review unit)
+  Source: [adreno-830/notes/emulator-ecosystem](../research/adreno-830/notes/emulator-ecosystem.md), "Claims"; [fps/notes/verification/device-fold7-thermal-envelope.verify](../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), claim 29 and new finding 9
+  Named as grounds by: L19.49
+
+D11.45  data  chain/11-gpu-and-qualcomm-driver.md:78  (live)
+  Fact: A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half. Refined by D11.140. Refined by D11.149.
+  Label: [8E]
+  Source: [Adreno 830](../research/adreno-830/README.md), "How fast it is"
+  Named as grounds by: L11.18, L19.9, L19.49
+  Rests on it in all: 7 lines (f7 chain uses D11.45)
+
+D5.8  data  chain/05-heat.md:33  (live)
+  Fact: The Fold 7 has no vapour chamber: Samsung replaced it with a graphene sheet. In ten published Wild Life stress runs of about 20 minutes on reviewers' phones (every stated one a 12 GB model on One UI 8), the lowest 3DMark loop was 45.4–66.9% of the best (median 51.75%, about 52%); one run in warmer air fell to 22%. Only one review states its room (22 °C). In the same lab a Galaxy S25 Ultra, with a vapour chamber, kept 54.9% and 50.6%. Solar Bay's 98% (D5.9) is a different test Refined by D5.137. Refined by D5.177. Refined by D7.56. Refined by D5.299. Refined by D5.301. Refined by D5.302. Refined by D5.303. Refined by D5.384. Refined by D5.385. Refined by D5.395. Refined by D5.413.
+  Label: [vendor] (no vapour chamber); [F7-other] (reviewers' Fold 7s); [8E] (Galaxy S25 Ultra)
+  Source: [FPS 02](../research/fps/02-fold-7-heat-power-and-samsung-limits.md), sections 1.1 and 1.2
+  Named as grounds by: L5.4, L5.27, L5.100, L5.102, L7.2, L11.18, L19.9, L19.49, L20.28
+  Rests on it in all: 73 lines (f7 chain uses D5.8)
+
+L19.9  logic  chain/19-dolphin-and-native-ports.md:103  (live)
+  From: D19.28, D19.30, D5.8, D11.45, L11.18, L7.2, D19.36
+  Therefore: The same-chip Dolphin figures come from a fan-cooled, plugged-in handheld that kept 94.1 % of its best GPU score over 20 minutes (D11.45); reviewers' bare Fold 7s kept 45–67 %, median about 52 % (D5.8, L11.18). So they bound the first minutes only. By L7.2's break-even a GPU-bound 60 needs about 115 fps from a cool start at 52 %, and 3x draws 2.25 times 2x's pixels (D19.36): on a warm bare phone 3x is the first arm at risk. Refined by L19.49.
+  Named as grounds by: L19.49, C19.6, S19.6
+  Rests on it in all: 4 lines (f7 chain uses L19.9)
+  Open items that would move it: O20.18
+

@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D5.209	ok	fps/02 section 1.5; chain show D5.113, D5.251; marks checked	none	none
+D5.210	ok	fps/02 section 1.7; chain show D5.9, L5.36, D7.21	none	none
+D5.211	ok	fps/02 section 1.7; chain show D5.10, D5.134, D5.135, D10.54	none	none
+D5.212	ok	fps/02 section 1.7; chain show D5.107, D5.108, D5.9, D7.37, D20.40, L20.40; 0.27*17.1/(34/60)=8.1 W	none	none
+D5.213	ok	research/12-fold7-heat-fix/logs run A log, run E log [mem] lines (1,090/5,190; 1,289/5,167); chain show D5.82, D5.83, D5.101, D5.102	none	none
+D5.214	ok	research/13-measurement-gaps/README.md sections 1, 3; notes/verification/gap-cpu-heat-budget.verify.md cpu-heat-08	none	none
+D5.215	ok	chain-inbox/2026-12-04-fold7-runs/timeline.tsv run-e rows recomputed (147 lines: 93/21/12/21; max headroom 0.80)	none	none
+D5.216	ok	timeline.tsv floor column recomputed (250 floor-0 lines, 245 at 160 MHz, others 342-660; run A 366/492, run E 360/400, one at 61 draws)	none	none
+D5.217	ok	charging-events.tsv; chain show D5.65	none	none
+D5.218	ok	readings.tsv RR2, RR6; chain show D5.69	none	none
+D5.219	ok	timeline.tsv run-a rows 01:33-01:44 (0.70 first at 01:41:18); run-a-notes.md; chain show D5.71	none	none
+D5.220	ok	run-a-notes.md Set-up; readings.tsv RR2, RR3, RR5	none	none
+D5.221	ok	run A and run E logs [mem] lines recomputed; run E log line 1244	none	none
+D5.222	ok	readings.tsv RR4; thermalservice-after-run-a dump summary in run-a-notes.md	none	none
+D5.223	ok	run E log lines 47, 244; readings.tsv RR6; run-e-notes.md	none	none
+D5.224	ok	run E log line 244; readings.tsv RR7, RR8; run-e-notes.md	none	none
+D5.225	wrong	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log lines 1297-1590; research/13-measurement-gaps/claims-ledger.md error-bars-25	Cell says heavy = "GPU busy over 230 ms", but four of the eleven listed windows read 221.4, 210.1, 209.0 and 210.7 ms; the source says "GPU busy median over 200 ms" (and D5.5 says 200 ms); no other window over 200 ms exists in the log.	Change "GPU busy over 230 ms" to "GPU busy over 200 ms".
+D5.226	ok	research/13-measurement-gaps/README.md section 2; recomputed from log windows	none	none
+D5.227	ok	research/13-measurement-gaps/README.md section 2; 0.07*17.1/(1/3)=3.6 W	none	none
+D5.228	ok	13/README section 2; notes/gap-error-bars.md claim 11	none	none
+D5.229	ok	13/README section 2; verify error-bars-12, -13	none	none
+D5.230	ok	13 claims-ledger cpu-heat-01; gap-cpu-heat-budget.md; 13/README section 3	none	none
+D5.231	ok	13 claims-ledger and verify cpu-heat-12	none	none
+D5.232	ok	13 claims-ledger and verify cpu-heat-19	none	none
+D5.233	ok	fps/02 section 3.2; chain show D11.107, C11.15	none	none
+D5.234	ok	fps/02 section 3.2	none	none
+D5.235	ok	fps/02 section 7	none	none
+D5.236	ok	fps/02 section 7; chain show D5.9, L5.36	none	none
+D5.237	ok	fps/02 section 7	none	none
+D5.238	wrong	research/fps/02-fold-7-heat-power-and-samsung-limits.md "Open questions" (bypass row) and section 6; D7.40, D7.41, D5.258 via chain show	Two faults: (1) the test runs "over 30 minutes" in FPS 02, not 33 (no source says 33); (2) the cell cites itself, "(D5.238; D5.258)", where the refused sysfs file and `current now` are D7.40, D7.41 (D5.258 repeats them).	Replace "over 33 minutes" with "over 30 minutes" and "(D5.238; D5.258)" with "(D7.40, D7.41; D5.258)".
+D5.239	ok	fps/03 sections 3.1, 4; log windows recomputed (209.0x222=46; 210.1x160=34; 346.3x222=77)	none	none
+D5.240	ok	fps/03 section 3.4; run A/E logs	none	none
+D5.241	ok	kit/f7kit/heatlog.py lines 92, 100	none	none
+D5.242	ok	1 Dec log lines 1124, 1487 (in swap 1,130 -> 4,421 MiB); lifecycle lines 1229-1236; fps/07 section 5	none	none

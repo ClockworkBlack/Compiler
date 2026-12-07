@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QFD2	fold	14	D14.74, D12.182, D14.34	staged says Mesa asks Assisted-by on 'AI-developed commits'; Mesa's AGENTS.md: Generated-by for AI-written, Assisted-by for AI-assisted; source's version written	yes
+JMD2	fold	12	D12.60, D12.66, D12.376	the note dates both 18 Nov (author date) and calls them locking; they landed 3 Dec and are a switch to portable types	yes
+QED7	fold	13	D13.146, D12.199	none (staged label [doc]; the probe clause is [inferred] in the source)	yes
+QED8	hold		D12.199, D13.146, WID9 (held 7 Dec)	none	yes
+QED9	held		D12.396, D12.366, D12.199, D13.146, O12.21	staged omits 'write-back' and 'one page'; D12.396 has both	yes
+QED10	fold	12	D12.199, D13.146	none	yes
+QFD9	held		D12.136, D12.134, L12.32	none	no: held by D12.136 with D12.134 together; the generator helper c_android_condition() is the one name not in them
+QFD10	fold	12	D11.39, D11.240, D14.2	none	yes
+VHD6	fold	12	D15.14, D12.250, L15.28, D8.27	staged 'image residency' covers image2D, which also needs ubwc_all_formats_compatible (D12.250); the sparse queue family named exactly	yes
+VHD20	held		D14.66, D14.9, L14.5, O14.2	none	yes
+VID2	fold	14	D14.9, D14.146, D14.147, L14.42	none	yes
+VID11	fold	14	D12.186, L12.42, O12.19	none	yes
+VCD4	hold		—	none	yes
+VCD5	hold		—	none	yes
+VCD6	hold		—	none	yes
+UFL2	fold	12	D12.47, D12.333, L3.22, UED5 (V28)	none	yes
+UHL5	fold	12	B12.6, D12.15, D11.36, D11.228, L11.23	the staged closing advice on TU_EXPERIMENTAL left out (not read in the patch)	yes
+UZL2	fold	12	D3.36, C12.1, C12.2, C3.1	none	yes
+QKL3	held		L19.37, D19.133, D19.54	none	yes
+QEL1	held		L12.68, D12.199, D12.60, D13.146, C12.13	none	yes
+WIL1	fold	12	D12.398, D12.195, D12.36, L12.11, L12.59, C12.7	the log string is 'KGSL timestamp %s failed'; EDEADLK also loses the device	yes
+WIL2	fold	12	D12.400, D12.401, D12.148, D12.56, D15.7, L14.9, L15.16, D11.21	none	yes
+WIL3	held		L12.46, D12.201, D12.145, D12.69	none	yes
+WJL2	held		D12.368, D12.67, D12.376, L12.3	none	yes
+WKL4	fold	12	D12.97, D12.368, L12.3, L12.40, D12.145, D12.201	none	yes
+WJL1	held		L12.3, D12.12, D12.145, D12.201, L12.46, L12.40, WKL4	none	no: held through L12.3's D12.12 ('KGSL changes of 11-21 Nov'), which does not name the rollover repairs; WKL4 names them
+WJL3	fold	12	L12.32, L12.73, D12.134, D12.136, D12.87, D14.50	staged 'current DXVK' made exact: 2.7 or later	yes
+WKL1	fold	12	L12.32, O12.33, O12.13, D12.87, D12.134, D12.144	none	yes
+WJL4	held		L12.59, D12.300, D12.306, L12.11, S12.8	none	yes
+WJL5	fold	12	D12.284, D12.152, D10.252, L12.59, O11.13	staged 'the phone has no GPU performance counters'; the sources show only that Turnip on KGSL exposes no performance query	yes
+WLL3	hold		D15.22, L12.24, D12.61, WLD19 (held)	none	yes
+WML1	hold		L12.6, B12.5	none	yes
+YBL1	held		L12.68, D12.199, D13.146, L12.4, O12.2	staged says the option came on 1 May (author date); it landed on 8 May (D12.199)	yes
+YEL1	held		L12.68, C12.13, D14.60, D7.8, S14.8	none	yes

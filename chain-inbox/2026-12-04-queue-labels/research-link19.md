@@ -1,0 +1,36 @@
+# research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
+
+> **Slice:** `research-link19` · **Prefix:** `KG` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 2 of 9) (marked `src` or `repo`)
+
+The most important finding, re-read in Dolphin's source (master `44f6a703`): Dolphin's **Import User Data** takes only a Dolphin backup zip (one holding `Config/Dolphin.ini`) and deletes the whole user directory before unpacking it, so the step that reports 02 and 03 give for bringing NFL Street Reborn's `GN7E69` texture folder into Dolphin would wipe Dolphin's settings and saves unless the zip is a full export with the textures added. Second: the Mesa commit that report 10 ties to Dolphin crashes, `1da50a1b`, says nothing about Dolphin or the first frame; it fixes merging timestamps across queues and timestamps with sync files. Most of report 01's game verdicts and report 11's targets are held (D1.3, D1.4, D1.12, D1.16, C7.1–C7.4, C19.6, D19.46). New, from the reports only: GTA V Legacy's launch-option file, Rockstar's single-player mod policy and the PS2 and PSP emulator advice.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| TL;DR | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), "TL;DR" | KGD1; the rest is held | D1.3, D1.4, D1.8, D1.12, D1.16 |
+| Verdict per game | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), "Verdict per game" | nothing new: held; the 30–40 cap advice is overruled by C7.3 (cap 30, 40 only an experiment) | D1.3, D1.16, D1.20, C7.3 |
+| 5. "Massively downgrading": what you can and can't cut | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5 | KGD2, KGD3, KGD4; the settings levers are held in D1.20 and the VSync correction in D1.9 | D1.20, D1.9, C7.3, D19.33 |
+| 5.3 Step-by-step (✅ verified by a source · ⚠️ unverified) | [02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3 | KGD5, KGD6, KGD7; the texture switches are S19.8, the 2609b date D19.7, the menu paths D19.8 and D19.10 | S19.8, D19.7, D19.8, D19.10, D19.37, D1.5 |
+| 2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod) | [research/10](../../research/10-gemini-fact-check-of-research-archive.md), "2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod)" | KGD8; its Windows-launcher-under-FEX warning is held in D1.27's route and its RebornSync and fork-port proposals are proposals only | D1.5, D1.16, D19.26, D19.31 |
+| 8. Honest sustained targets (bare 16 GB SM-F966U1, 20–30 min) | [research/11](../../research/11-claude-fact-check-of-gemini-f7rk-unified.md), section 8 | KGD9 (the grades only); the targets themselves are held | C7.1, C7.3, C7.4, C19.6, D19.46 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- Report 02, section 5.3 step 5 (and report 03, B11) advise bringing the `GN7E69` texture folder in "with Dolphin's own Import User Data". In Dolphin's source that action takes only a full user-data backup and deletes the existing user directory first (KGD5): it cannot add a folder, and used with an edited export it replaces every setting and save.
+- Report 10, section 2 says Mesa `1da50a1b` "fixed frame-1 timestamp + sync_file crashes in Dolphin"; the commit names neither Dolphin nor the first frame (KGD8). Report 10 is raw output.

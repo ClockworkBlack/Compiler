@@ -1,0 +1,1 @@
+{"edit": "L13.33", "column": "from", "old": "D8.15, D8.17, L8.9", "new": "D8.15, D8.17", "why": "L8.9 now rests on L13.33 (its write-fault step), so L13.33 naming L8.9 as grounds made a cycle; L8.9 stays named in the text"}

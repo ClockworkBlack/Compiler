@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KBD19	fold	10	D10.55, D10.16, D10.17, D10.174	none	yes
+KCD15	hold		D10.4, D10.154, D10.136, D11.15	September date against 2 Oct (Samsung's page)	yes
+TFD2	fold	10	D5.53, D5.275, D5.47, D5.474, O9.8	none	yes
+TJD7	fold	10	S10.1, S10.8, L10.7, D10.43, C10.1	none	yes
+TDD10	fold	18	D10.27, D18.27, B10.3, D19.60	none	yes
+TKD7	fold	18	D5.29, D18.44, D7.23, D10.163, D3.11, D3.68	staged label cites D3.11 for the phone; D3.68 names the SM-S931W	yes
+TDD20	fold	10	D18.77, D18.30, D10.8, D10.141, O10.21	none	no: an inference; a version-6 HAL could report the same itself
+JQD1	fold	10	D10.154, D10.4	staged adds an attribution and a 550 MB figure the report does not give (left out)	yes
+JQD2	fold	10	D10.154, D10.4, D10.9	the section's 'about October 5' is corrected in the same section to 2 Oct; sources named in the staged text not in the section	yes
+JQD3	fold	10	D10.40, L10.6, L10.21	none	yes
+JQD5	fold	10	D5.275, D18.29	staged 'Samsung's low-power modes'; the report says 'low-power modes'	yes
+NND1	fold	10	D10.152, D10.9, D10.172, D16.29	none	yes
+NND2	fold	10	D10.172, O10.1, D10.152	the phone check the staged line leaves open was done on 5 Dec (D10.172)	yes
+NND4	fold	10	D10.4, D10.136, D11.15	none	yes
+NND5	fold	10	D10.154, D10.4, D11.15	none	no: only the press date is new; D10.154 holds the rest
+NND6	held	10	D10.154, D10.40	none	yes
+NND7	held	10	D10.153	none	yes
+NND9	held	10	D10.153	none	yes
+NND10	fold	10	O10.1, D10.144	none	yes
+NND11	fold	10	D10.6, D10.7	none	yes
+NND12	fold	10	D10.43, D10.172, O10.1	the Fold 7's own virtual A/B was read on 5 Dec (D10.172); the staged 'unread' is stale	yes
+NND13	fold	10	D10.19, D10.104	none	yes
+NND14	fold	10	D10.39, O10.5	none	yes
+NND16	fold	10	D10.144	none	yes
+KZD1	fold	10	D10.141, O10.21, D10.28	doctor.py line 53 (4 Dec) is line 64 now	yes
+KZD6	fold	10	D10.104, D10.108, D10.112, D5.359	none	yes
+KZD9	fold	10	D5.361, D5.362, D10.104	staged lines 227-259; the block is 225-259	yes
+KZD12	fold	10	D5.362, D10.127, D5.117, D5.189	the note says gpuss-0 to -4; the tree has 0 to 7 (staged right)	yes
+KZD14	held	10	D20.59, D5.363, O11.17	none	yes
+KZD15	fold	10	D5.291, D10.51, O7.1	none	yes
+KZD16	held	10	D20.65, D10.102, D10.134	none	yes
+KZD17	held	10	D10.102, D10.134, D20.65, D10.141	none	no: D10.102 lacks the file line numbers and the genfscon line, which only place the rule
+KZD18	fold	10	D10.102, D10.141, D20.65	none	yes
+KZD20	fold	10	D5.117, D5.130, D5.189, D10.28	none	yes

@@ -75,7 +75,7 @@ From [FPS 06](../fps/06-memory-and-platform-stability.md) §3.4 (the owner's log
 | Build | Condition | App's lines | Outcome |
 |---|---|---|---|
 | Official v0.3.54, no arena | 19 minutes, 6 in play, 30 cap | 33,488 (51 %) when play began, 40,705 (62 %) at most | Killed in the background, not at the map limit |
-| F7 build, arena, 22:23 | About 30 s in, at the title | 21,029 (32 %); arena 142 blocks, 0 refused | Closed for memory later in the save load, with 626 arena blocks and none refused |
+| F7 build, arena, 22:23 | About 30 s in, at the title | 21,029 (32 %); arena 142 blocks, 0 refused | Closed by Android later in the save load, most likely for memory [inferred; corrected 5 Dec 2026], with 626 arena blocks and none refused |
 
 The official app's session ran 19 minutes, and the stored F7 log ends after 95 s, so the two cannot be compared directly.
 

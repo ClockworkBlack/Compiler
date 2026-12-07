@@ -1,0 +1,14 @@
+staged	action	link	compared_with	discrepancy	sure
+QCD2	hold	4	D4.49, D4.50	none: the staged list matches CONVENTIONS section 2's table	yes
+QCD4	hold	4	D4.50, D4.51	none: the checker's message reads 'line numbers rot, cite a symbol instead'	yes
+QCD8	hold	4	D4.52	none	yes
+KLD3	hold		D11.197, D11.223, D11.7	none: report 10 line 47 gives the same figures	yes
+UJD24	hold	11	D11.204, D11.210, D11.226, D12.409	none: the source agrees with the staged text (and contradicts the note, as the slice's Corrections say)	no: could fold as a refinement of D11.204 (chip ID, template and the ray-intersection flag); held as Mesa internals of a GPU not on this phone
+NSD3	hold		D4.44, D10.301	none	yes
+NSD4	hold		D4.44, D10.301	none	yes
+NSD5	hold		D4.44	none	yes
+NRD1	hold		D4.44	none	yes
+NRD2	hold		D4.44	none	yes
+NRD3	hold		D4.44	none	yes
+NRD4	hold		D4.44	none	yes
+ZBO1	fold	14	O14.19, O14.1, O14.17, D11.21, D11.269, D11.270, D12.354, D12.402, D11.248	the staged item asks for both drivers' alignment; the phone's log already gives .39's (64 B), so the item is narrowed to V30's	yes

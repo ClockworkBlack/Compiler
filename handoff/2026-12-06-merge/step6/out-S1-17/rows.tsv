@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L14.65	ok	src: dxvk v2.4.1/v2.5/v2.7.1/v3.1.1 src/util/util_fps_limiter.cpp (Detected frame rate..., Built-in frame rate limiter), pin src/dxvk/dxvk_presenter.cpp:565; D14.293, D14.307	none	none
+L14.66	ok	src: dxvk v2.7.1/v3.0/v3.1.1 src/dxgi/dxgi_swapchain.cpp UpdateTargetFrameRate (max(...,0), != -1.0); expert/dxvk/08 s8; D14.62, D14.167	none	none
+L14.67	ok	expert/dxvk/08 s8 (line 148) and s13; D14.295, D14.306, D7.64	none	none
+L14.68	ok	expert/dxvk/08 s9 (isTrustedDriver list, calibration under Wine); D14.28, D14.298, D14.299	none	none
+L14.69	ok	expert/dxvk/08 s12 (frametimes, gpuload); D14.305, D14.36	none	none
+L14.70	ok	D13.375, D13.376 (upstream-dxvk/16 s3), D15.43; report only	none	none
+L14.71	ok	research/upstream-dxvk/19 lines 41 and 70; D14.394, D14.40, D15.41	none	none
+L14.72	ok	src: dxvk src/d3d11/d3d11_shader.cpp:242-247, src/dxvk/dxvk_device.cpp:810; D14.246, D14.59	none	none
+L14.73	ok	src: dxvk v2.4.1 src/dxbc/dxbc_compiler.cpp:5729; v2.6 dxvk_context.cpp (m_implicitResolves); git tag --contains 1b16af97 = v2.7; D14.405, D14.416, D14.446	none	none
+L14.74	ok	src: dxvk git tag --contains 4a92b92f/ac17d5f9/60bf1f9e = v2.6; D14.93, D14.429	none	none
+L14.75	ok	D14.430 (v2.6 release notes via expert/dxvk/11); C14.4 order	none	none
+L14.76	ok	src: dxvk git log dates of 9157dcc0, c42bd323, d6e0e947, 3200bb10, 0cfe0898, 7b2c3c2d, 02d97846 match D14.426/438/439	none	none
+L14.77	wrong	research/adreno-830/notes/translation-layers.md line 140 (translation-layers-39); D16.93	The row says 'DXVK 2.3 or newer would see a pipeline-library extension the driver does not have'. The wrapper source fakes VK_KHR_pipeline_library only 'for DXVK 2.7+' (translation-layers-39: 'for DXVK 2.7+ "Faking VK_KHR_pipeline_library"'; D16.93: 'from DXVK 2.7'); line rasterization is hidden for DXVK in general.	Replace 'DXVK 2.3 or newer' with 'DXVK 2.7 or newer' (and, for exactness, 'would see a faked pipeline-library extension the driver does not have, and no line rasterization').
+L14.78	ok	src: mesa src/freedreno/vulkan/tu_device.cc:276 (KHR_pipeline_library = true); D14.166, D14.396, D16.93, D14.56	none	none
+L14.79	ok	src: mesa src/freedreno/vulkan/tu_device.cc:540,673,1039-1050 (A8XX denorm preserve f16, shaderFloat16, FloatControls2); D14.186, D14.187, D14.247, D14.250, O14.28	none	none
+S14.1	ok	D14.31 (patch 0011), D17.42, D14.265; kit/wine/patches/0011	none	none
+S14.3	ok	D14.26, D14.445, D17.17; src dxgi_options.cpp	none	none
+S14.4	ok	D14.63, D14.13, D14.43, D14.163	none	none
+S14.5	ok	D14.5, D14.18, D14.429, D14.70	none	none
+S14.6	ok	D14.33, D14.37, D14.7, D14.69, D14.245, D14.374	none	none
+S14.7	ok	D14.27, D14.224, D14.290, D14.291	none	none
+S14.8	ok	D14.15, D14.60, D14.362, D14.363; research/upstream-dxvk/13 lines 22, 95-96; C12.13	none	none
+S14.9	ok	D14.28, D14.90, D14.88, D14.298; B14.8 rejected	none	none
+B15.1	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c (PROBE_VERSION 2, line 538 create-at loop, line 584, 1576 module_line after device); README.md line 13; D15.4, D15.34, D15.51	none	none
+C15.1	wrong	kit/wine/results/2026-12-02-d3d12-probe-1.txt lines 50, 66; D8.27	The row says 'shader model 6.3'. The probe read shader model 6.0 in pass 1 (with GameNative's overrides) and 6.6 in pass 2 (overrides removed); D8.27: 'shader model 6.6; 6.0 with them'. No 6.3 appears.	In the first cell replace 'shader model 6.3' with 'shader model 6.6 (pass 2)'.
+C15.3	ok	D15.3, D17.13, L15.7, L15.15, D8.12; ENHANCED.md	none	none
+C15.5	ok	probe source (device kept open), D15.50, L15.6	none	none
+C15.7	ok	kit/wine/ENHANCED.md lines 42, 76-90 (Headless, Intermediate, -nobattleye, three launches); D8.24, C17.5	none	none
+L15.3	ok	D15.12, D15.2, D15.14, D15.5; probe result line 51 (tier 2)	none	none
+L15.4	ok	probe result lines 37-38, 53; D15.9, D11.21, D11.19, D15.13, D15.40	none	none
+L15.5	ok	probe result; D8.27, L15.3, L15.4	none	none
+L15.11	ok	research/fps/notes/gap-gtav-enhanced.md lines 33, 137 (Hades II, AYN Odin 3); D7.7 (62 %), D13.49, D13.50, D17.24	none	none
+L15.12	ok	D15.26, D15.28, D15.44, D15.55; D15.37, D15.39	none	none
+L15.16	ok	D15.7, D17.16, probe result lines 37-38, 85	none	none

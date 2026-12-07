@@ -1,0 +1,5 @@
+[
+{"edit":"L7.28","column":"therefore","old":"(40 against 30, O17.4)","new":"(40 against 30, O17.11)","why":"O17.4 is marked 'Replaced by O17.11' (O17.11: 'The cap A/B: 30 against 40. Replaces O17.4')"},
+{"edit":"L7.28","column":"therefore","old":"no watt figure counts yet (D7.37)","new":"no watt figure counts yet (D7.37 (partly replaced), L20.40: a live current and its sign are still open)","why":"D7.37 is partly replaced by L20.40: bench now computes watts from dumpsys battery's µA and mV on battery samples only, but the current is cached (O20.1) and the sign dropped, so no watt figure counts yet still holds"},
+{"edit":"L7.28","column":"from","old":"D7.36, D7.15, D7.6, D7.37, L7.34","new":"D7.36, D7.15, D7.6, D7.37 (partly replaced), L20.40, L7.34","why":"the watt ground now stands in L20.40"}
+]

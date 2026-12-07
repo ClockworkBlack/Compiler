@@ -2,19 +2,17 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 21; cited by the chain: 15; not cited: 6.
-- Sections: 91; in the chain: 59; not cited yet: 32.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 9 ready to fold in, 15 need a label first, 8 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Files: 21; cited by the chain: 17; not cited: 4.
+- Sections: 91; in the chain: 73; not cited yet: 18.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `07-alternatives-comparison.md`: 13.7 Alternatives on the Fold 7
 - `design-patterns-and-engines/05-shared-services.md`: 05 · Shared services
 - `design-patterns-and-engines/07-bleeding-edge.md`: 07 · Bleeding edge (October–December 2026)
 - `design-patterns-and-engines/08-roadmap.md`: 08 · Roadmap (build or patch, within the decisions)
 - `design-patterns-and-engines/sources.md`: Design-patterns study: sources
-- `sources.md`: Report 13: sources
 
 ## Files
 
@@ -27,9 +25,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. What Banana Native Is | (inside it) |
-| · 1.1 Identity | D18.1, D18.2 |
-| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, M18.2 |
-| · 1.3 Related projects (same lineage) | **not cited yet** |
+| · 1.1 Identity | D18.1, D18.2, D18.259 |
+| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, D18.257, D18.392, D18.398, M18.2 |
+| · 1.3 Related projects (same lineage) | D18.390, D18.391, D18.393, D18.394, D18.395 |
 
 ### 02-architecture.md
 
@@ -40,10 +38,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 2. How It Works: Architecture | (inside it) |
-| · 2.1 The official description (from docs/players/how-it-works.md, v0.2.0, November 8, 2026) | **not cited yet** |
+| · 2.1 The official description (from docs/players/how-it-works.md, v0.2.0, November 8, 2026) | **not cited yet**; staged as research-13-banana-native-link18-01 |
 | · 2.2 Pipeline components | D18.6, D18.7 |
 | · 2.3 The Wine/Proton checklist from the brief, applied honestly | D18.8, D18.25 |
-| · 2.4 What "Native" buys you, and what it costs (inference) | **not cited yet** |
+| · 2.4 What "Native" buys you, and what it costs (inference) | D18.396 |
 
 ### 03-fold7-hardware-thermals-oneui.md
 
@@ -54,12 +52,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 3. Banana Native on the Galaxy Z Fold 7 | (inside it) |
-| · 3.1 Hardware that matters | M11.15, D18.7 |
-| · 3.2 Firmware status (December 2026) | **not cited yet** |
-| · 3.3 Root and bootloader | **not cited yet** |
+| · 3.1 Hardware that matters | M11.15 |
+| · 3.2 Firmware status (December 2026) | D10.192, D10.193, D10.194, D18.255 |
+| · 3.3 Root and bootloader | **not cited yet**; staged as research-13-banana-native-link10 |
 | · 3.4 Real data from the closest devices (issue tracker, November 2026) | D18.15, D18.16 |
 | · 3.5 Thermals: Black Shark Magnetic Cooler 6 Pro and the OtterBox Defender Pro XT | M5.1 |
-| · 3.6 One UI settings (general Samsung guidance; Banana Native-specific behavior is marked) | **not cited yet** |
+| · 3.6 One UI settings (general Samsung guidance; Banana Native-specific behavior is marked) | D10.195, D18.7, D18.256, D18.257 |
 | · 3.7 Foldable-specific behavior | D18.26 |
 | · 3.8 Controllers on the Fold 7 | D18.20 |
 
@@ -88,7 +86,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 5. Game Compatibility and Your Titles | (inside it) |
 | · 5.1 Official Banana Native list (README and wiki, December 1–2, 2026; numbers from the developer's Adreno 840 phone unless stated) | D18.10, M18.7 |
-| · 5.2 Your named titles | **not cited yet** |
+| · 5.2 Your named titles | D1.41, D19.373 |
 
 ### 06-bleeding-edge.md
 
@@ -108,7 +106,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 7. Alternatives on the Fold 7 | **not cited yet** |
+| 7. Alternatives on the Fold 7 | D4.70, D13.352, D16.87 |
 
 ### 08-troubleshooting.md
 
@@ -137,7 +135,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Report 13 (Claude research): Banana Native on the Galaxy Z Fold 7
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** D18.16, M18.1
 
 | Section | Chain lines |
@@ -157,16 +155,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | P1. Ahead-of-time code rewrite into a per-game "pack" | D18.7 |
-| P2. Code key + incremental re-prepare | **not cited yet** |
-| P3. Shader translation to SPIR-V with a vendored translator | **not cited yet** |
-| P4. Background pipeline compile + warm-up | **not cited yet** |
-| P5. Per-game, per-version profiles + "Recommended" | **not cited yet** |
+| P2. Code key + incremental re-prepare | D18.115 |
+| P3. Shader translation to SPIR-V with a vendored translator | D18.116, D18.117 |
+| P4. Background pipeline compile + warm-up | D18.118 |
+| P5. Per-game, per-version profiles + "Recommended" | D18.145, D18.146, D18.147 |
 | P6. Frame cap that also sets clocks and power hints | D18.23 |
-| P7. Readiness check | **not cited yet** |
-| P8. Log digest and issue bot | **not cited yet** |
-| P9. Pinned upstream + patch files + verified archives | **not cited yet** |
+| P7. Readiness check | **not cited yet**; staged as research-13-banana-native-link18 |
+| P8. Log digest and issue bot | D18.119 |
+| P9. Pinned upstream + patch files + verified archives | D18.120, D18.258 |
 | P10. Update channels, pack export/import, save backup before update | D18.4 |
-| P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver | **not cited yet** |
+| P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver | D18.121, D18.122, D18.123 |
 | P12. Developer switches through a file | D4.31 |
 | P13. Engine selection per game ("Auto") | D4.32 |
 | P14. AI-written code, hand-tested | D18.1 |
@@ -222,7 +220,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 06 · Licensing and legal
 - **Labels used:** [doc] [vendor] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.83
 
 | Section | Chain lines |
 |---|---|
@@ -256,7 +254,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What changed since report 13 (all checked 2 Dec 2026) | D18.1, D18.10 |
 | What to do next, in order | D4.33, M18.10 |
 | Files | **not cited yet** |
-| Caveats | **not cited yet** |
+| Caveats | **not cited yet**; staged as research-13-banana-native-link18 |
 
 ### design-patterns-and-engines/sources.md
 
@@ -266,12 +264,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Banana Native, nxnative and forks | **not cited yet** |
+| Banana Native, nxnative and forks | **not cited yet**; staged as JRD5 |
 | Hokkaido and Peanuts Native | **not cited yet** |
-| GameNative, GameHub, Winlator | **not cited yet** |
+| GameNative, GameHub, Winlator | **not cited yet**; staged as research-13-banana-native-link16 |
 | Front ends and launch rules | **not cited yet** |
-| Native ports | **not cited yet** |
-| Android platform and Game Mode | **not cited yet** |
+| Native ports | **not cited yet**; staged as research-13-banana-native-link2 |
+| Android platform and Game Mode | **not cited yet**; staged as TMD2 |
 | Drivers and frame generation | **not cited yet** |
 | Ryujinx licence history | **not cited yet** |
 
@@ -283,8 +281,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Banana Native and its lineage | **not cited yet** |
+| Banana Native and its lineage | **not cited yet**; staged as JRD1 |
 | GPU drivers | **not cited yet** |
-| The Fold 7: hardware, stress tests, firmware, bootloader | **not cited yet** |
+| The Fold 7: hardware, stress tests, firmware, bootloader | **not cited yet**; staged as JQD1 |
 | Cooling | **not cited yet** |
-| Other engines and titles | **not cited yet** |
+| Other engines and titles | D1.42 |

@@ -1,0 +1,30 @@
+rows = [
+("C15.3","none","research/adreno-830/notes/translation-layers.md line 106 (row translation-layers-05, read in vkd3d-proton's source 3 Dec); its verify note lines 35 and 91; research/adreno-830/README.md lines 20, 361; chain show L15.7, L15.15, D15.3, D15.23, D15.60, D17.13, S15.2",
+ "The line is right. The checker found no source for the 12_2 override claiming mesh shaders, but translation-layers.md row 05 (read in source) has it: 'At 12_2 it also sets RT 1.1, VRS 1, binding 3, tiled 3, conservative raster 3, SM 6.5, mesh 1 and sampler feedback 1.0'; its verify row 05 is 'confirmed'. No driver here has mesh shaders (D15.23, L15.15). Only a trace gap: no D line carries the mesh half of the override; the lead may stage one from that row.",""),
+("C15.7","edit","kit/wine/ENHANCED.md steps 3-5 (step 4's 'Added 5 Dec' paragraph); chain show D8.24, C17.5, L15.16, L8.22, L13.54",
+ "Finding holds: step 4 puts Disable child process restrictions and the five unrecorded settings before the first start, and the line claims to give steps 3 to 5. Added them with C17.5 in From; L8.22 and L13.54 do not move.",""),
+("S15.6","edit","chain show D14.63, S14.4, L14.10, L14.47, D14.43, D15.7; expert/dxvk/10 line 185; DXVK at pin 736e80b src/dxgi/dxgi_adapter.cpp 305-313, 488-508, dxgi_options.cpp 212-213",
+ "Finding holds: the two options cap only DedicatedVideoMemory/SharedSystemMemory in the adapter description; QueryVideoMemoryInfo's Budget is the heaps' memoryBudget. Effect reworded with D14.63 and L14.47 (GTA V's use of the description is unread).",""),
+("B16.4","edit","chain show D16.23, D16.24, D16.51, D16.57, O16.5; audit/2026-12-05/README.md lines 134, 209; research/STALE-FIXED.md line 219; README.md line 383; kit/gamenative/README.md line 5 (git am tried 6 Dec, on c1dc119 only)",
+ "Finding holds: the git am at 41de9fd is recorded only in audit/2026-12-05; cited it in the Build cell and added D16.57 (41de9fd = master on 5 Dec) to Rests on. GameNative's tree is not here to redo the git am.",""),
+("C16.3","edit","chain show L16.4, L16.5, D16.53, O16.1, O16.7; kit/gamenative/README.md line 24",
+ "Finding holds: an F7 APK ran on the phone on 3 Dec (D16.53). Status now says no F7 APK's first game start is logged, worded so as not to claim more than the record (nothing says whether a game was started in it).",""),
+("D16.34","edit","kit/gamenative/README.md line 24; chain show D16.53, D8.50, D16.35, uses D16.34",
+ "Finding holds: CancellationException is a timeout or a dropped connection, not known which; 'timed out' overstated. No line resting on D16.34 restates the timeout.",""),
+("D16.38","edit","kit/gamenative/FULL-STEAM.md lines 7-10; kit/gamenative/README.md lines 17-24 ('How they were checked'), 28-30 ('Build'); research/gamenative/01 section 4; .github/workflows/gamenative-f7.yml (install-check job); kit/f7kit/verify.py V40",
+ "Finding holds for the ref: c0115b2 on the ref is in the kit README's Build section (and V40), not in FULL-STEAM.md. Added the README to Source. Caveat: the README's install-check sentence names no run; no file here names 51f07a6's install-check result itself (history before 7 Dec is squashed).",
+ "kit/gamenative/FULL-STEAM.md, Status, third bullet: old \"built on 3 Dec (workflow run 47017894477) and is on `refs/builds/gamenative-f7` for signing.\" new \"built on 3 Dec (workflow run 47017894477); on 3 Dec `GameNative-F7-c0115b2` (0001–0004 and 0006, not 0005) took its place on `refs/builds/gamenative-f7` ([README](README.md), \"Build\"; chain D16.38).\""),
+("D16.53","edit","kit/gamenative/README.md line 24; chain/exam/grading/gamenative.md line 186; chain show D8.50",
+ "Finding holds: the two causes in the parenthesis are not in the README; they first appear in the exam grading's reading. Added [inferred] for them to the label.",""),
+("S16.2","edit",".github/workflows/gamenative-f7.yml lines 15-17; kit/gamenative/README.md lines 28-32; chain show D8.22, D16.38, D16.54, D16.57, D16.51, B16.1; STATE.open-items.md line 22",
+ "Finding holds: three F7 APKs on c1dc119 (3686bc9, 51f07a6, c0115b2); D16.57 names the six commits to 41de9fd. Where, Effect, State and From edited. STATE.open-items.md line 22 still right.",""),
+("D17.38","hold","research/adreno-830/notes/custom-drivers.md line 279; research/upstream-dxvk/20 line 29; research/fps/notes/verification/gap-gtav-enhanced.verify.md row 05; chain show D14.392, D14.393, D15.41; audit/2026-12-03/09-gamenative.md line 346",
+ "Totals (22 DXVK, 7 VKD3D), wowfix, no ARM64EC, no 3.2 match the reports; the split (eight on GameNative's host, fourteen from the WCP hub) and 'unchanged from 7db6dde to f674209' rest only on the cited git read of manifest.json, which is not in this container. Settle: git show 7db6dde:manifest.json and f674209:manifest.json in utkarshdalal/GameNative (or its manifest repo), count items.dxvk URLs by host and diff items.dxvk/items.vkd3d. Side note acted on: D14.392's mark edited (row below).",""),
+("O17.12","edit","chain show D17.31, D17.57, L17.16, S17.32, C17.5; research/fps/06 section 5 (line 187); kit/f7kit/doctor.py lines 44-46, 195-201",
+ "Finding holds: We expect and It decides named D17.31, replaced by D17.57, L17.16. Rewrote the expectation as [inferred] with FPS 06's 'false with the switch on', and It decides as L17.16, S17.32's state, C17.5's status, with D17.31 (replaced). STATE.md line 28 still right.",""),
+("D14.392","edit","chain show D14.392, D14.393, D17.38; research/upstream-dxvk/19 section 4 (via D14.393)",
+ "Outside the group (D17.38's side note): D14.392's note says it gives which two Sarek builds the list holds, but its text gives Sarek's options; D14.393 names the builds. Note reworded.",""),
+]
+with open("notes.tsv","w") as f:
+    f.write("id\tdecision\tsources_read\twhy\toutside\n")
+    for r in rows: f.write("\t".join(x.replace("\t"," ").replace("\n"," ") for x in r)+"\n")

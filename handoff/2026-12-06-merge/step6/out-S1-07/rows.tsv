@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L7.47	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.48	wrong	research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md:262 (test 3) and :217; D7.85-D7.88 logs	The row says '1.070 being the pass'. The design doc's pass is 'the `frame step: game time` line must read 1.000 (±0.01)' (1.000 = real speed); the phone's readings 0.978-1.006 agree.	Replace '1.070 being the pass' with '1.000 (±0.01) being the pass'.
+L7.49	ok	D7.98 chain; src: refs/builds/banana-f7-review not present locally, report only (W8/L5 evidence notes as cited)	none	none
+L7.50	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.51	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.52	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.53	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.54	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.55	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.56	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.57	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.58	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.59	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.60	partly	D5.447, D5.446, D5.440 (chain show); research/fps/notes/gap-power-budget.md claims	Figures check (0.36-0.61 W, 0.14-0.43 W, 3.5-15 % of 4 W, 184 mW). But 'at most about 0.2 W' turns one non-LTPO phone's black-screen idle gap into an upper bound; D5.447 says no reading exists for an LTPO panel or a Fold 7, and the gap under load is unmeasured.	Replace 'a 60 Hz panel mode would save at most about 0.2 W, by a non-LTPO phone's 184 mW (D5.447)' with 'a 60 Hz panel mode might save about 0.2 W, going by one non-LTPO phone's black-screen 184 mW (D5.447); no reading exists for a Fold 7'.
+L7.61	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.62	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L7.63	wrong	research/fps/notes/cross-memory-stability.md:130 (16 GB tier row), D7.168	The row says 'is throttled from 9,210 MiB'. The 16 GB tier's throttle point is 9,216 MiB (90 % of 10,240).	Replace '9,210 MiB' with '9,216 MiB'.
+S7.1	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+B8.2	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+B8.3	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+C8.2	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+C8.3	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+C8.6	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.3	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.4	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.9	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.14	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.20	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.21	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.22	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.23	ok	D8.59, D8.69, D8.70, D16.60, D7.13 (chain show); research/fps/notes/gap-gtav-enhanced.md	none	none
+L8.24	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+L8.25	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none
+S8.1	ok	cited D/L/C lines via chain show and their reports/kit files (report only for upstream code)	none	none

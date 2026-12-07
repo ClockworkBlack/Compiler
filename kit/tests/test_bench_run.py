@@ -61,7 +61,53 @@ class FakePhone:
         return P()
 
 
+class Fold7Phone(FakePhone):
+    """As the Fold 7 answered on 2 and 3 Dec 2026: adb may not read gpuclk, but it reads thermal_pwrlevel and
+    max_pwrlevel. The heat cap level here rises from 0 to 6 (734 MHz) after the first two samples."""
+
+    def __init__(self, fps=30.0):
+        super().__init__(fps)
+        self.samples = 0
+
+    def shell(self, cmd, timeout=None, check=False, label="adb.shell"):
+        if cmd.startswith("getprop"):
+            return "[ro.product.model]: [SM-F966U1]\n[ro.soc.model]: [SM8750]\n"
+        if cmd.startswith("echo @@THERMAL"):
+            self.samples += 1
+            denied = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/{}: Permission denied\n"
+            return ("@@THERMAL\n" + self.thermal + "@@BATTERY\n  level: 70\n  temperature: 360\n"
+                    "@@CPU\n/sys/devices/system/cpu/cpufreq/policy0 3532800\n"
+                    "@@GPU\n" + denied.format("gpuclk") + denied.format("gpu_busy_percentage")
+                    + f"@@GPULEVEL\n{0 if self.samples <= 2 else 6}\n0\n"
+                    "@@POWER\n-1500000\n4000000\n@@PS\n  PID   UID NAME\n 4242 10321 app.gamenative\n")
+        return super().shell(cmd, timeout, check, label)
+
+
 class BenchRunTest(unittest.TestCase):
+    def test_gpu_heat_cap_level_is_logged_where_the_clock_is_not(self):
+        root = tempfile.mkdtemp()
+        s = log.Session("bench-test", root=root, quiet=True)
+        out = s.path("bench", "fold7")
+        b = bench.Bench(Fold7Phone(), "app.gamenative", out, minutes=0.06, label="fold7", target_fps=30,
+                        sample_s=0.5, progress_s=1.0, poll_s=0.25, logcat=False)
+        sm = b.run()
+        s.close("ok", 0)
+        with open(os.path.join(out, "samples.jsonl"), encoding="utf-8") as fh:
+            samples = [json.loads(ln) for ln in fh if ln.strip()]
+        self.assertGreaterEqual(len(samples), 3)
+        first, last = samples[0], samples[-1]
+        self.assertEqual((first["gpu_mhz"], first["gpu_heat_level"], first["gpu_heat_cap_mhz"], first["gpu_user_level"]),
+                         (None, 0, 1200, 0))
+        self.assertEqual((last["gpu_heat_level"], last["gpu_heat_cap_mhz"]), (6, 734))
+        th = sm["thermal"]
+        self.assertEqual((th["gpu_heat_level_max"], th["gpu_heat_level_first_min"], th["gpu_heat_cap_mhz_min"]), (6, 6, 734))
+        self.assertGreater(th["gpu_heat_capped_pct"], 0)
+        with open(os.path.join(out, "samples.csv"), encoding="utf-8") as fh:
+            self.assertIn("gpu_heat_level,gpu_heat_cap_mhz,gpu_user_level", fh.readline())
+        with open(os.path.join(s.dir, "actions.jsonl"), encoding="utf-8") as fh:
+            self.assertIn("the GPU's heat cap level (thermal_pwrlevel) is logged instead", fh.read())
+
+
     def test_short_run(self):
         root = tempfile.mkdtemp()
         s = log.Session("bench-test", root=root, quiet=True)

@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QPD13	fold	19	D19.137, D19.2, D19.84, S19.1	section 5 gives no merge date; 13 Jul read in the clone	yes
+QTD4	fold	19	D19.204, D19.217, D19.101, L19.42	none	yes
+QUD29	fold	19	none found (searched 21ac489d, 700abd68, Mali queries)	staged '2509' for ec36fce7; the clone shows 2506	yes
+VMD12	fold	14	none found (searched latencySleep, VK_NV_low_latency2 Reflex)	none	yes
+WID8	fold	12	D12.195, D14.37	the wait timing and the third string are in section 6, not "KGSL in depth"; the third string is a format ('KGSL timestamp %s failed: ...')	yes
+WID21	fold	12	D17.15, S17.21, D12.285, C17.3	staged 'top-level sizes (gmem_size, num_ccu) can be overridden'; the source says they cannot	yes
+WMD1	hold	12	B12.5, D12.182, D12.183	not checked: held as out of scope	yes
+THD9	fold	18	D3.18, D12.3, D10.163	none in the quote; the cited sources.md section only lists addresses, so the wiki page is added to the source	yes
+TBD14	fold	5	D5.35, D5.151, C5.20, O9.23	the frozen staged text says LRP 'is a sensor the driver reads'; the driver source shows it is written by SSRM, not read from a sensor	yes
+TED9	fold	5	D5.237, D5.236	none	yes
+TED8	fold	5	D10.24, D5.236, D5.237	none	yes
+JCD15	fold	20	D20.59, D7.37	staged: power-rail counters 'available on most Google Pixel smartphones'; the page says that of the battery counters, and rails 'not yet available on most production phones'	yes
+JWD1	fold	19	D1.16, D19.26, D1.5	none	yes
+JAD15	fold	10	D10.18, D10.107, D5.61, D5.182	none	yes
+JAD28	fold	5	D5.6, D5.57, D5.229, C5.22	none	yes
+ULD20	fold	10	D5.45	none	yes
+ULD11	fold	11	D5.9, D11.35, D5.133	none	yes
+UMD2	fold	11	D11.36, D11.88, D11.87, D11.9	none	yes
+UFD15	fold	10	D10.34, D10.171	none	yes
+UJD2	fold	11	D11.37, L11.20, D12.244, D12.240	label [doc] staged; the report grades it a vendor statement, so [vendor]	yes
+UUD3	fold	15	D15.34, D15.46, D12.60, D15.16	none	yes
+TVD1	fold	1	D1.29, D1.10, D1.9	none (19.2 ms added from the same table)	yes
+YBD3	fold	13	D7.5, D7.25, D1.29	none (chips and dates added from the same report's table)	yes
+UCD3	fold	3	D3.8, D18.141, D3.1	none (scene size, driver and date added from the game note)	yes
+TXD30	fold	18	D7.4, D5.234, D3.33	none	yes
+TRD7	fold	7	D7.17, D20.67	none (black screen and airplane mode, date 24 Mar 2020 added from the claim row)	no: its twin TND21 (chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md) is staged too; if another batch folds it, this one should be held as it
+ZAD9	fold	14	D14.97, D14.69	staged 'since 2.7.2'; the report and the tags give 2.6.2	yes
+YYD4	fold	14	D14.161, D14.96, D13.1	none ('raised from wine 7.1' added from the commit)	yes
+KMD2	fold	1	D1.12	staged '(Steam, Nov 2026)' and [vendor]: the table gives that source only for storage, so [report]	yes
+KTD9	fold	6	D12.346, D18.79	none	yes
+KQD11	fold	6	D6.11, D6.22, D18.52, D18.102	'the three stand-ins the profile serves': only v0.3.54's profile (three) was read; build 4 is older	yes
+YAL3	held	18	L18.32, D18.133, D18.136, D7.23	none	yes
+JAO2	fold	20	L20.24, D7.66, D7.76, D7.54	staged It decides names JAD21 (not folded); replaced by L20.24 and D7.66; 'we expect' added	no: the expectation is my own reading of D7.76; check it reads right to the lead

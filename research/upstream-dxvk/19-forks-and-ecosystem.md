@@ -62,7 +62,7 @@ WinterSnowfall's D7VK puts a **modified copy of DXVK's D3D9 backend** behind Win
 - Immediate mode only; retained-mode applications are not supported, and games that mix DirectDraw or old D3D with GDI are not expected to work properly.
 - D3D7 came first, then D3D6 and D3D5, then D3D3 (in v1.5, with CkNoSFeRaTU) **[doc]**. v2.0 shipped in July 2026 **[doc]** (release assets dated 18 Jul 2026); v2.3 put the project into maintenance mode, and v2.4 followed in late October 2026 **[doc]**.
 - It will not be upstreamed: the README says DXVK's developers do not want to merge or maintain anything older than D3D8 **[doc]**.
-- It needs a current, Vulkan-1.4-class driver like DXVK itself; Sarek carries a backport for older GPUs **[doc]**.
+- It needs a current driver like DXVK itself, which checks for Vulkan 1.3 plus its required features, not 1.4 (`DxvkVulkanApiVersion` in `src/dxvk/dxvk_instance.h`; chain D14.1); DXVK's wiki only advises a Vulkan 1.4 driver. Sarek carries a backport for older GPUs **[doc]**.
 - DXVK's D3D9 options, such as frame-rate limits, apply to it, because everything ends in DXVK's D3D9 backend **[doc]**.
 
 ## 6. Android packaging

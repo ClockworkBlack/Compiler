@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TUD4	fold	8	D8.14, D8.61, D1.37	none (the 13 GB and the quotes are in the note's Claims row gtav-enhanced-29, section B summarises)	yes
+TUD5	fold	8	D8.14, D8.61	none (detail in the note's Claims row gtav-enhanced-30)	yes
+UAD2	fold	8	D8.48, D8.2, O8.5, C8.4	none	no: a record of what a research session could not reach; folded as a dash line because the stand-in's source is still not readable (GameNative ships only a prebuilt archive)
+TZD13	fold	8	D8.9, D8.64, D7.144, B8.3, D8.48	none	yes
+TUD23	fold	8	D1.15, L1.12, D1.21, D7.144, D8.10, O8.5	none (the build, 1.3.0 own build, added from the same note's row 24)	yes
+TUD28	fold	8	D1.45, D1.29, D1.9; twin TVD1 (folded as D1.45)	none in the figures; the reason is in the upstream file, not the note's table (source adds it)	no: largely repeats D1.45, folded only for the reason clause; the lead may prefer held as D1.45
+TPD9	fold	8	D1.29, D1.9, D1.45, D7.5, D10.18	none (the staged text matches the upstream README; the note itself calls the figure unsourced)	yes
+TVD8	hold	8	D1.36, D15.28	none	yes
+UCD6	held		D1.37, D1.12, D8.61	none	yes
+NSD2	hold	8	D4.44, D4.45, D8.9, D8.10, D8.24	none (registry entries match)	no: a kit-coverage line; could fold beside D4.44 in link 4 if the lead counts the pool's coverage as kit behaviour
+WGD5	fold	13	D13.293, D13.168, L13.37, B13.5, B8.3	none	yes
+YRD11	fold	18	D20.75, D10.164, D18.72, D18.155, D5.28	the cited cli.py lines (20, 931) moved in the merged kit: 23 and 1088 now	yes
+YPD16	hold	10	D10.118, D20.75, D10.164	the test's lines are 297-301 (staged 300-301; the two asserts named are at 299-300)	yes
+QBD5	held		D10.118, D10.90, D10.161, D10.135	none	yes
+QBD9	held		D20.75, D10.164	none	yes
+QBD10	held		D10.136, D10.4, C10.1	none	yes
+WFD10	fold	13	D13.231, L13.47, D13.12	none	yes
+WED14	held		WFD10 (staged twin, folded here), D13.231	none	yes
+WJD29	held		D4.37, D16.5, D19.35, D7.29, D12.5	none	yes
+KBD1	fold	10	D1.12, D5.405	none (label [report] for the staged [vendor])	yes
+KBD2	held		D5.405, D5.53	none	yes
+KBD3	fold	10	D5.456, D5.420	none	yes
+KBD4	fold	10	D10.9, D11.14, D5.285, D10.1	none	yes
+KBD5	fold	10	D16.68	none	yes
+KJD1	fold	10	D1.12, D3.12, D1.46	the staged text leaves out the source's 114-146 MB pipeline cache per driver (written)	yes
+KBD18	fold	10	D18.127, D7.72, D18.108, D7.11, D3.11	none	yes
+WEL3	fold	13	D13.152, D8.15, L13.33, D13.139; staged WED28, WED11, WED20 (batch V33)	none	no: rests on WED28, WED11 and WED20, not yet decided (batch V33)
+TJL3	fold	10	L10.7, S10.1, S10.8, C10.1, D3.21, D18.160, D18.162, D10.177	none (staged ID markers dropped from the text)	no: rests on TJD7 (batch V12, decided fold, not yet folded)
+JCL2	fold	10	D10.32, D11.67, D11.107, D11.12, D11.108, O11.3, B10.4	the last clause's ground JCL1 (undecided) is replaced by the chain's D11.107 and D11.12	no: rests on JCD11 and JCD12 (batch V13, decided fold, not yet folded)
+KZL4	fold	10	D10.102, D10.134, D10.141, D10.28, D5.364, D20.65, O10.13, O9.1	staged 'ride on O9.1's adb session': O9.1 is answered; the 5 Dec read (D10.134) added	yes
+JBL2	fold	10	D10.32, D10.169, D11.67	none	no: rests on JBD8 (held as JCD14) and JBD9, decided in batch V13, not yet folded
+TQL2	fold	10	D7.26, D5.471, D7.17, L10.14, D7.120	none	no: rests on TQD20 (batch V15, undecided)
+KBL2	fold	10	D13.32, D17.56, D3.11, L3.18, C3.6, D18.122, S18.8, D18.126	none (grounds added for the RAM saver and file-backed pools)	yes
+KJL1	fold	10	D1.1, D1.12, KJD1	none	yes

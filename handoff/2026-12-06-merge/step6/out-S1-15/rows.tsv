@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+L13.70	ok	chain show D13.319,D13.323,D13.131,D13.262,O13.5; src: fex git tags FEX-2611/2611.1 (0ec72ac1a in 2611.1 only), feee41a76	none	none
+L13.71	ok	D13.325/326/314/320/152, D8.15; expert/fex/11 L474-489,561; src: fex 71444c94b (13 Nov) only in FEX-2612, not 2611	none	none
+L13.72	ok	D13.330/331; src: fex bfad5d692 and 059a623b4 first in FEX-2612 (4 Dec), f256d97dd in 2611; 059a623b4 message quotes SecuROM	none	none
+L13.73	ok	D13.341,D13.42,D13.264,D10.66; research/02 L224	none	none
+L13.74	ok	D13.335,D8.15,D13.139; src: fex a69539e58 (1 Jan 2026, FEX-2601) message 'led to loops of segfaults that wine handled behind the scenes'	none	none
+L13.75	ok	D13.351,D13.35,D13.56,D1.10,D7.39,L13.12 (bionic claim taken from D13.351, not re-read)	none	none
+L13.76	ok	D17.50,D17.21,D13.131; src: fex Config.json.in SmallTSCScale default true (L149-155), VolatileMetadata default true (L659-666)	none	none
+L13.77	ok	D17.50,D17.21,D13.57; src: fex Config.json.in X87ReducedPrecision default false, 64-bit precision (L668-675)	none	none
+S13.3	ok	D13.353,D13.6,L13.20,D13.263,D13.368; research/fps/notes/gtav-translation-stack.md L39,L117,L160 (110 us, 100,50, PR #143, Odin 3)	none	none
+B14.1	ok	D14.32,D14.31,L14.49; src: dxvk dxvk_instance.cpp L26-28	none	none
+B14.2	ok	D14.1,D14.2,L14.51; research/upstream-dxvk/data/vulkan-features.tsv exists	none	none
+B14.3	ok	D14.25,L14.15,L14.71; git show 73fd3ed kit/manifests/gtav-legacy.json (3 Dec 2026, dxvk test arm b: 2.7.1-1, 3.1.1, 3.2, driver unchanged)	none	none
+C14.1	ok	L14.1,L14.2,L14.25; src: dxvk v2.7/v3.0 dxvk_device_info.cpp	none	none
+C14.4	ok	L14.14,L14.15,L14.6,L14.21,L14.23,D14.25; names L14.23 (the replacing line) beside L14.21	none	none
+C14.6	ok	L14.11,D14.28,B18.9,L14.32	none	none
+C14.9	ok	L14.17,D14.17,D14.44,D7.5,D1.29,O14.8	none	none
+L14.2	ok	D14.3,D11.18,D14.15,D14.2,D14.344,L14.46; src: dxvk v2.7 dxvk_device_info.cpp L873 ENABLE_EXT_FEATURE(khrMaintenance5,maintenance5,true); v2.6 lacks it	none	none
+L14.4	ok	D15.15,D14.5,D14.6,D14.21; src: mesa src/freedreno/vulkan/00-turnip-defaults.conf L26-48 (DXVK|vkd3d prefer_sysmem); dxvk v2.6 dxvk_options.cpp tilerMode (absent in v2.5.3); fd704f42 first in v3.0	none	none
+L14.5	ok	D14.11,D14.12,D14.9,D17.3,D14.32; research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv	none	none
+L14.6	ok	D14.19,D14.22,L14.55	none	none
+L14.10	wrong	D14.14,L7.8,D14.13,D14.43,L14.47; research/fps/04-gta-v-in-gamenative.md L192 ('512 and 2048 both failed'); D14.43	Row says 'on the Mali phone 519 and 2048 failed'. The source says budgets of 512 and 2048 failed ('both run into the memory wall again'); 519 is not a budget anyone tried.	Replace '519 and 2048 failed' with '512 and 2048 failed'.
+L14.14	ok	D14.21-25,D14.41,D15.20,L12.44	none	none
+L14.15	ok	D14.25,L7.41	none	none
+L14.16	ok	D14.30,D14.6,L14.53; src: dxvk src/util/config/config.cpp L386-389 (GTA5.exe profile d3d11.cachedDynamicResources=vi)	none	none
+L14.18	ok	D14.10,D14.9,D15.8,D8.27,L15.23 (marks Partly replaced by L15.23; L15.23 says it partly replaces L14.18)	none	none
+L14.21	ok	D14.23,24,25,41,D15.20,D12.24,D12.75,L14.23 (Was quote consistent with those lines)	none	none
+L14.22	ok	D14.48,L14.4,L14.23; src: dxvk dxvk_context.cpp L4809-4812 (maintenance10 gate), ec9111c0 first in v3.0; mesa tu_device.cc has no maintenance10 at the pin	none	none
+L14.23	ok	L12.4,L12.6,L12.7,D12.24,D12.69,D12.75,D14.23,D14.41,D15.20	none	none
+L14.24	wrong	D16.18,D15.41,D14.394; research/upstream-dxvk/19-forks-and-ecosystem.md L70 and 20 L169	Row says 'the hub's are DXVK 3.6 and 3.1.1'. The hub's ARM64EC DXVK is 3.2 (D16.18, report 19 L70: 'DXVK 3.2, DXVK-gplasync 3.1.1-1, DXVK-Sarek 1.14.1'), plus dxvk-arm64ec-3.1.1 (D15.41); there is no 3.6, and the latest upstream tag at the pin is 3.2.	Replace 'the hub's are DXVK 3.6 and 3.1.1' with 'the hub's are DXVK 3.2 and 3.1.1'.
+L14.25	partly	D14.56,D14.1,D14.3,D14.9,D11.51; src: dxvk v2.7/v2.7.1 dxvk_device_info.cpp L878 ENABLE_EXT(khrPipelineLibrary,true), v3.0 L1010 false; a830 tsv: Samsung stock columns lack VK_KHR_pipeline_library	Facts hold. But the 'Refines C14.1' sentence cites '(L14.25)', the line itself, as the ground; the evidence is D14.56 (the 2.7/2.7.1 hard requirement).	Replace 'which require pipeline libraries (L14.25)' with 'which require pipeline libraries (D14.56)'.
+L14.26	ok	D14.49,D14.59,D14.15; src: dxvk 02e2028c first in v3.2 (log v3.1.1..v3.2)	none	none
+L14.27	ok	D14.64,D14.6,C14.4,L12.11; src: dxvk 8b751b0b first in v3.0.1, d92226b6 first in v3.1	none	none
+L14.28	ok	D14.69,D14.70; src: dxvk v2.4.1 dxgi_options.cpp L90-93 (dxgi.maxFrameRate/maxDeviceMemory), v3.0 dxvk_options.cpp maxMemoryBudget/tilerMode, dxvk.maxFrameRate only from 3.0; DXVK_SHADER_CACHE not read by 2.4.1	none	none
+L14.29	ok	D14.73,D14.15,L14.52; src: dxvk dxvk_instance.cpp L26-28 (Game, DXVK, Build order)	none	none
+L14.30	ok	D14.75,D14.240,D14.19,L14.6,O14.8; src: dxvk dxvk_shader_cache.cpp L190,L213-215,L617-634	none	none

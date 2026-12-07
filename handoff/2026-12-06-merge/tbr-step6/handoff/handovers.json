@@ -1,0 +1,109 @@
+[
+  {
+    "n": 1,
+    "name": "Compiler \u00b7 resume 1 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-1.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T14:58:50",
+    "session_id": "session_01SzSEKujwQHJ3mMd9nmCgv1"
+  },
+  {
+    "n": 2,
+    "name": "Compiler \u00b7 resume 2 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-2.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T15:46:52",
+    "session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu",
+    "from_session_id": "session_01SzSEKujwQHJ3mMd9nmCgv1",
+    "archived": "2026-12-07T17:20:59"
+  },
+  {
+    "n": 3,
+    "name": "Compiler \u00b7 resume 3 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-3.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T15:59:10",
+    "session_id": null,
+    "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu",
+    "archived": "2026-12-07T19:13:11"
+  },
+  {
+    "n": 4,
+    "name": "Compiler \u00b7 resume 4 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-4.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T17:26:32",
+    "session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P",
+    "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu",
+    "archived": "2026-12-07T19:13:11"
+  },
+  {
+    "n": 5,
+    "name": "Compiler \u00b7 resume 5 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-5.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T17:55:35",
+    "session_id": "session_01SzSEKwazSZw5efYNf4vTh5",
+    "from_session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P",
+    "opened_status": "UNKNOWN",
+    "opened_checked_at": "2026-12-07T17:56:46",
+    "opened_why": "status '' is not one this skill knows: treat as not yet open, check again once",
+    "archived": "2026-12-07T18:15:58"
+  },
+  {
+    "n": 6,
+    "name": "Compiler \u00b7 resume 6 \u00b7 Merge step 6, the rest of the wave-4 fixes (o\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-6.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T19:20:56",
+    "session_id": null,
+    "from_session_id": "session_01SzSEKwazSZw5efYNf4vTh5"
+  },
+  {
+    "n": 7,
+    "name": "compiler \u00b7 resume 7 \u00b7 Merge step 6, the rest of the wave-4 fixe\u2026 \u00b7 Opus 5.5/high",
+    "path": "/home/claude/compiler/.tbr/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-7.md",
+    "format": "document",
+    "model": "Opus 5.5",
+    "effort": "high",
+    "time": "2026-12-07T16:06:09",
+    "session_id": null,
+    "from_session_id": "session_01XRAVDTZ1ZxFravczdpRxyA"
+  },
+  {
+    "n": 8,
+    "name": "compiler \u00b7 resume 8 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/claude/compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-8.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T21:55:32",
+    "session_id": null
+  },
+  {
+    "n": 9,
+    "name": "Compiler \u00b7 resume 9 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-9.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T22:49:24",
+    "session_id": "session_01XRAVDPehm47eHTZrCVTfZh",
+    "from_session_id": "session_01XRAVDPheNXdZPrY4a4MakN",
+    "opened_status": "UNKNOWN",
+    "opened_checked_at": "2026-12-07T22:50:36",
+    "opened_why": "status 'session_status_running' is not one this skill knows: treat as not yet open, check again once"
+  }
+]

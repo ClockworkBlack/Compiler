@@ -1,0 +1,306 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+ "lines": [
+  {
+   "id": "SAD1",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md",
+   "row": 9,
+   "data": "At 160 MHz, 3D frame time and GPU busy time both ran from 285 to 305 ms per frame.",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "285",
+     "unit": ""
+    },
+    {
+     "value": "305",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[README.md](../../research/12-fold7-heat-fix/README.md), \"2. What happened on 1 December\"",
+    "file": "../../research/12-fold7-heat-fix/README.md",
+    "heading": "2. What happened on 1 December",
+    "lines": null
+   },
+   "belongs": "link 5",
+   "checked": "read in the report only",
+   "digest": "731644e14df2",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt ties the 160 MHz readings to the 23:30 F7 session."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The paired frame-time and GPU-busy-time ranges describe one finding under the same condition."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source gives 285–305 ms per frame for both times at 160 MHz."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "D5.5 records the same 160 MHz range and says frame time matched GPU busy time."
+     }
+    }
+   }
+  },
+  {
+   "id": "SAD2",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md",
+   "row": 10,
+   "data": "Scaled to 1,200 MHz, the log's 11 heavy windows give 28–64 ms a frame (16–36 fps), 38–47 ms if the clock reading lags one window: about 20 fps is a lead, not a result. Corrected 5 Dec: it said scaling from 160 MHz gave about 40 ms, about 20 fps, which the report withdrew",
+   "label": "[inferred] (from the 1 Dec log's pace lines)",
+   "figures": [
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "28",
+     "unit": ""
+    },
+    {
+     "value": "64",
+     "unit": "ms"
+    },
+    {
+     "value": "16",
+     "unit": ""
+    },
+    {
+     "value": "36",
+     "unit": "fps"
+    },
+    {
+     "value": "38",
+     "unit": ""
+    },
+    {
+     "value": "47",
+     "unit": "ms"
+    },
+    {
+     "value": "20",
+     "unit": "fps"
+    },
+    {
+     "value": "160",
+     "unit": "MHz"
+    },
+    {
+     "value": "40",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[README.md](../../research/12-fold7-heat-fix/README.md), \"2. What happened on 1 December\"",
+    "file": "../../research/12-fold7-heat-fix/README.md",
+    "heading": "2. What happened on 1 December",
+    "lines": null
+   },
+   "belongs": "link 5",
+   "checked": "read in the report only",
+   "digest": "ad7fcab09d2b",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "fail",
+      "r": "The full-clock figures are scaled estimates, so they are inferred rather than measured."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The paired time and frame-rate figures express one scaled result."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source gives about 40 ms and about 20 fps after scaling to full clock."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "D5.5 reports measurements at 160 and 222 MHz, not the scaled full-clock result."
+     }
+    }
+   }
+  },
+  {
+   "id": "SAD3",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md",
+   "row": 11,
+   "data": "— How fast the owner's Fold 7 cools after the game closes remains unmeasured.",
+   "label": "—",
+   "figures": [],
+   "source": {
+    "cell": "[README.md](../../research/12-fold7-heat-fix/README.md), \"2. What happened on 1 December\"",
+    "file": "../../research/12-fold7-heat-fix/README.md",
+    "heading": "2. What happened on 1 December",
+    "lines": null
+   },
+   "belongs": "link 5",
+   "checked": "read in the report only",
+   "digest": "bc0f0e98a61b",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line records missing measurement data, matching the dash label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one unmeasured cooling duration for the owner's Fold 7."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source says cooling speed with the game closed has not been measured."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "D5.34 and L5.17 likewise say cooling speed is unmeasured."
+     }
+    }
+   }
+  },
+  {
+   "id": "SAD4",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md",
+   "row": 12,
+   "data": "Samsung throttles while the outside temperature is 40 to 43 °C.",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "40",
+     "unit": ""
+    },
+    {
+     "value": "43",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "[README.md](../../research/12-fold7-heat-fix/README.md), \"6. What not to do\"",
+    "file": "../../research/12-fold7-heat-fix/README.md",
+    "heading": "6. What not to do",
+    "lines": null
+   },
+   "belongs": "link 5",
+   "checked": "read in the report only",
+   "digest": "8dd024f4019e",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt gives the temperature range but does not identify its source or how it was obtained."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about throttling at a stated outside-temperature range."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt states Samsung throttles while the outside temperature is 40–43 °C."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates do not record a contrary finding under the same temperature conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "SAD5",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md",
+   "row": 13,
+   "data": "On an open Galaxy Fold 8, outside temperature read 36 °C while its score halved.",
+   "label": "[other]",
+   "figures": [
+    {
+     "value": "36",
+     "unit": "°C"
+    }
+   ],
+   "source": {
+    "cell": "[README.md](../../research/12-fold7-heat-fix/README.md), \"6. What not to do\"",
+    "file": "../../research/12-fold7-heat-fix/README.md",
+    "heading": "6. What not to do",
+    "lines": null
+   },
+   "belongs": "link 5",
+   "checked": "read in the report only",
+   "digest": "8f7c99d23f3d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source identifies an open Fold 8, which is hardware other than the owner's Fold 7."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The temperature and score change form one paired observation on the same device."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source says an open Fold 8 read 36 °C outside while its score halved."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this Fold 8 temperature-and-score observation."
+     }
+    }
+   }
+  }
+ ]
+}

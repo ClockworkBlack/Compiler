@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/error.schema.json",
+ "title": "One line of chain-inbox/judge/errors.jsonl",
+ "description": "Every failure and what was done.",
+ "type": "object",
+ "properties": {
+  "run": {
+   "type": "string"
+  },
+  "at": {
+   "type": "string"
+  },
+  "kind": {
+   "type": "string"
+  },
+  "done": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "run",
+  "at",
+  "kind",
+  "done"
+ ],
+ "additionalProperties": true
+}

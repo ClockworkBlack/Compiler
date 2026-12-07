@@ -4,7 +4,7 @@ The three gaps the [3 Dec audit](../../audit/2026-12-03/README.md) named (error 
 
 **Result first.**
 - GPU time follows the clock more slowly than 1/f: α = 0.86 (95 % 0.83–0.98) at the porch. RL5's "confirms" is too strong.
-- With the cooler and every clock at its top, the porch is held by the encoder thread, about 60 ms on a core a frame against the 50 ms a 20 cap allows. More CPU clock did not shorten it (58 ms at about 2.0 GHz, 61 ms at 2.7 GHz).
+- With the cooler and every cap at its top, the porch is held by the encoder thread, about 60 ms on a core a frame against the 50 ms a 20 cap allows. More CPU clock did not shorten it (58 ms at about 2.0 GHz, 61 ms at 2.7 GHz).
 - Frame rates sit on whole refreshes (12 fps = 5 refreshes at 60 Hz), so fps alone hid a 36 % fall in GPU time.
 - Battery percent gives about 8.2 W (6.8–9.5) for run E, and nothing for run A.
 
@@ -30,7 +30,7 @@ The long form is the [research report](../../research/14-expert-measurement-gaps
   - **Corrected:** the per-core watts. The SM8750 patch's values equal the SM8650's Cortex-X4 and A720 entries and are unexplained, and the forum post gives no clock or phone, so no prime-core heat cost stands (XL17, XD31).
   - **Corrected:** "power rails only on Pixels" was not found in Perfetto's docs; they say the hardware is not on most production phones, and Android Studio says ODPM is Pixel 6 and later (XD22).
   - **Dropped:** Wattson picking its model from `ro.soc.model`, and the Linux Plumbers 2026 talk; neither was found. SM8750 on the AOSP Wattson page holds (XD23).
-  - **Kept, with a contradiction:** Perfetto's proto calls positive battery current a drain, while its own battery page shows negative current while discharging (XD24).
+  - **Kept:** Perfetto's proto (since v41) and its battery page agree: negative current is discharge (XD24). Which sign Samsung's `current_now` uses stays open (XO6, D7.37).
   - **Dated:** Tech Advisor's review is 25 Jul 2025; HotHardware's page shows no date (XD26, XD27).
   - **Confirmed:** schedutil's 1.25 margin, the Android 16 headroom calls, Perfetto v59.1, Samsung's bypass-charging conditions, Ariadne's zram energy, the ISPASS unit spread and the two BIPM documents.
 

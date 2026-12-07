@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L12.75	wrong	silicon-architecture.md:470-483 (airidosas252 patch 0009, README patch 0014); D12.449	Names patches 0009 and 0019; the source says the default-on patch is 0014 (D12.449 also says 0014).	Replace 'patches 0009 and 0019' with 'patches 0009 and 0014'.
+L12.76	ok	research/07-closing-open-challenges-banana-anka.md:519 (Recompia bundles Turnip because the phone's own driver showed a black picture); chain show D3.36, C3.1, C12.1	none	none
+L12.77	ok	src: mesa src/freedreno/vulkan/tu_knl_kgsl.cc:903-910,1756,1972-1976 at pin; src: dxvk src/dxvk/dxvk_instance.cpp:269 (messenger only under Validation); chain D12.398/195/102/82	none	none
+L12.78	ok	src: mesa src/freedreno/vulkan/tu_device.cc:2161-2172, tu_knl_kgsl.cc:2196-2219; arithmetic 15103*0.75=11327; 15103-11327=3776 MiB=3.69 GiB	none	none
+L12.79	ok	git merge-base at the Mesa pin: f448ad3adf7 in 26.3-branchpoint, 5b2db4b8e3e/df911094d36/cc656a6ce1e not; trailers read	none	none
+L12.80	ok	src: mesa src/vulkan/util/vk_extensions.py:357-359,387-389; meson.options:608-613; src: dxvk src/dxvk/dxvk_device_info.cpp:1068-1080	none	none
+L12.81	ok	src: mesa meson.options:608-613 (default 35), vk_extensions.py:357-359; chain D12.87	none	none
+L12.82	ok	src: mesa tu_device.cc:274,275; tu_knl_kgsl.cc:2231 (is_perf_cntr_selectable=false); vk_extensions.py:319	none	none
+S12.6	ok	chain show D12.28,D12.30,D12.31,D12.39,D12.331,L12.6; research/turnip-adreno830/03-community-builds.md:24,29; 02:76-78 (nolrz added for names with 'gen8')	none	none
+S12.14	partly	chain show D12.49-51, D11.106, O12.8, L12.18 (partly replaced by L11.45); research/13-fold7-firmware-and-android/02-android-architecture.md:67	Rests on L12.18, which is marked 'Partly replaced by L11.45', without naming the new line.	In the Source cell write 'L12.18 (partly replaced by L11.45)'.
+B13.5	ok	research/13-wine-proton/03-error-433-upstream-and-default-build.md:55-62; kit/wine/patches/0001 subject; audit/2026-12-05/05-grading-exam.md:106 (wiki commit 245e599, 14 Apr 2026); chain show D13.256-258	none	none
+C13.1	ok	chain show D13.2, D13.7, L13.1, L13.3, L13.19, B13.1, O13.2, O13.3, L13.59	none	none
+C13.3	ok	research/13-wine-proton/03...:37-39,50-53,61-62; chain show D13.37, D13.38, D13.46, D13.256-258, C8.2, L13.8	none	none
+C13.5	ok	chain show L13.15, L13.16, L13.21, L13.25, L13.41, D13.53, O13.5, O13.20; src: fex Core.cpp:355-359, SharedCodeBufferManager.cpp:15-17	none	none
+L13.5	ok	chain show D13.2, D13.7, D13.10, D16.3, L13.59	none	none
+L13.10	ok	chain show D13.46, D13.47, D13.48, D13.256-258; research/13-wine-proton/03...:61-62	none	none
+L13.12	ok	chain show D13.33, D13.34, D13.56, D10.58, D10.172, D10.126, D13.259, O13.1, L13.75	none	none
+L13.13	ok	chain show D13.23, D13.25, D13.26, D13.27, D10.173, L13.52	none	none
+L13.15	ok	chain show D13.17, D17.22, D13.53, D17.28, D16.7, L13.25	none	none
+L13.17	ok	chain show D13.20, L13.41, D13.202	none	none
+L13.20	ok	chain show D13.4, D13.5, D16.17, D13.368, D13.34	none	none
+L13.21	ok	chain show D1.10, L1.7, D13.22, D13.42, L13.62	none	none
+L13.22	ok	chain show D13.28-D13.32, D17.31, L17.16, D13.35	none	none
+L13.25	ok	src: fex Core.cpp:355-359, SharedCodeBufferManager.cpp:15-17; chain show D13.53, D13.69, D13.71, L13.15	none	none
+L13.26	ok	kit/manifests/gtav-legacy.json:126-137 (fex-cache arm FEX_DISKCACHE=1); chain show D13.60, D13.62, D13.64, O17.5	none	none
+L13.27	ok	src: fex FEXCore/Source/Interface/Core/CodeCache.cpp:654-677 (magic, GIT_HASH, empty checks only); Source/Windows/Common/ImageTracker.cpp:240 (CodeCacheConfigId = 0)	none	none
+L13.28	ok	src: fex Syscalls.cpp:824-827 (kernel clamp 5.15-6.11), Allocator.cpp:369-371 (Bits<48), Config.json.in:729 (NeedsSeccomp); chain show D13.88, D13.97, D13.101, D13.104	none	none
+L13.29	ok	chain show D13.88, D13.111, D13.145, D13.16	none	none
+L13.30	wrong	kit/wine/patches/0009-kernelbase-Give-chosen-programs-the-emulator-s-exact.patch (f7_fex_environment edits the child's environment at CreateProcess); no patch 0069 exists (patches 0001-0012)	Names 'patch 0069'; the patch that edits the child's environment at creation is 0009 (F7 Wine patches are 0001-0012).	Replace 'patch 0069' with 'patch 0009'.
+L13.31	ok	chain show D13.119, D13.125, D13.151, D8.16, D8.18, B8.3, L13.68	none	none
+L13.32	ok	src: fex Core.cpp:680-690, Frontend.cpp:1143-1156 (FLAG_FORCE_TSO set only under mono hacks); chain show D13.126-128, D13.27	none	none
+L13.33	ok	src: fex Source/Windows/Common/InvalidationTracker.cpp:18; chain show D13.136, D13.139, D8.15, D8.17, L8.9	none	none
+L13.34	ok	src: fex git: 07a51e7f6, 71444c94b, 5009290f7, 5b5ac681f all first in FEX-2612 (tag --contains); chain show D13.118, D13.133, D13.134, D13.144, D13.18	none	none
+L13.35	ok	expert/fex/10-testing-and-debugging.md:17,147,186,341; chain show D13.159, D13.162, D8.18	none	none

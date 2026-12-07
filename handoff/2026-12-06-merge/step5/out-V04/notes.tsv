@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UCD3	fold	3	D3.8, D3.1, D18.141	the cited section lacks 37.2 ms; it is in the note's Claims row banana-state-24 and the verify file	yes
+UBD1	fold	3	D3.20, D3.30, D7.60	none	yes
+UBD2	fold	3	D3.30, D7.60, D18.13	the GPU ms and the condition come from the note's Claims row banana-state-45, not section C's table	yes
+UBD3	fold	3	D7.4, D5.234	the 19.2 and thread figures come from Claims row banana-state-47	yes
+UBD4	fold	3	D7.4, D5.420, M3.5	none	yes
+UBD9	fold	3	D18.17, D5.288, D10.163	none	yes
+TPD3	fold	3	D18.13, D6.36, L3.15	none	yes
+TRD17	fold	3	D3.20, D3.30, D7.60	none	yes
+TRD18	fold	3	D18.130, D7.2, O9.37	the staged label's 'fan' is not in the note	yes
+TRD22	fold	3	D18.13, D3.30, D3.20	the staged 'gets into gameplay' could not be read here; left out	yes
+TWD9	fold	3	D18.1, D3.18, D4.32	the README-unreachable remark could not be checked; left out	yes
+TWD10	hold	3	D3.8, D3.20, D18.97	DM_VK_MESH=0 read as 'mesh draws off' in report 07 and the staged line; the mesh verification says it is the compute path	yes
+TWD11	fold	3	D3.8, D6.13, D6.32	none	yes
+TWD12	fold	3	D3.8, D3.9, D18.93	report 07 says 'Forgejo #249', not 'issue #249'	yes
+TWD15	fold	3	D3.9	none	yes
+TWD17	held	3	D3.24, D3.10	none	yes
+TXD4	fold	3	D18.106, D3.10, D3.4	the staged note details (7 Nov sessions, PSO_ASYNC=2, local Mesa main, kills at 1024 MiB) are not in any file here	no: only the report's 0.36 GB and 1-1.5 GB could be checked
+TXD9	hold	3	D3.24	the extra figures could not be read	yes
+TXD10	fold	3	D3.10, D3.24	the three-hour kill loop and the cache change are not in any file here	no: only the report's 1.3 GB could be checked
+TXD14	hold	3	D3.10, D3.18	none	yes
+TXD22	fold	3	D3.18, D18.163	none	yes
+TXD26	fold	3	D7.58	none	yes
+KRD4	fold	6	D6.22, D6.30, D6.11	the staged frame times, 'System driver' and b6f635de are not in the cited section; left out	no: the frame times the staged line adds could not be checked, so only the section's figures go in
+KRD7	hold	3	D18.17, D6.22	device: Adreno 840 (staged) against no phone named (verification) and same-chip (D18.17)	yes
+KRD8	fold	6	D6.22	none	yes
+KRD18	fold	6	D6.2, D3.1	the foliage and 26-30 fps parts are not in section 6; left out	yes
+JND1	fold	4	D4.23, D12.351, D4.47	none	yes
+QID2	held	4	D4.46, D4.23	none	yes
+QID4	held	4	D4.47	none	yes
+QMD6	held	19	D19.131	none	yes
+QYD19	held	19	D19.155, D19.131, D19.132	none	yes
+QZD6	held	19	D19.131, D19.155	none	yes
+KKL1	fold	4	L3.24, C4.7, D4.23, D18.37	none	no: rests on KKD2, decided in batch V05; it must fold in the same run
+QZL3	held	19	L19.34, D19.131, D19.132	none	yes

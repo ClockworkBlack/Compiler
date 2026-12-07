@@ -27,8 +27,9 @@ Every claim in a note carries one of these grades (the FPS research's set). The 
 
 | Grade | Report label | Meaning |
 |---|---|---|
-| measured-fold7 | [F7] | A measurement on a Galaxy Z Fold 7 |
-| measured-same-soc | [8E] | A measurement on another Snapdragon 8 Elite / Adreno 830 device, which the note names |
+| measured-fold7 | [F7] | A measurement on the owner's Galaxy Z Fold 7 (SM-F966U1) and nothing else |
+| measured-fold7-other | [F7-other] | A measurement on another Galaxy Z Fold 7 (a review unit, another owner's phone, a database or issue report), which the note names |
+| measured-same-soc | [8E] | A measurement on another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the note names |
 | measured-other-device | [other] | A measurement on different hardware, which the note names |
 | read-in-source-or-docs | [doc] | Read in a project's source, release notes, wiki or official platform documentation |
 | vendor-statement | [vendor] | A vendor's claim about its own product |

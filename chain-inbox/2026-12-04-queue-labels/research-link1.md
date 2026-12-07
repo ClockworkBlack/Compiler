@@ -1,0 +1,35 @@
+# research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
+
+> **Slice:** `research-link1` · **Prefix:** `KF` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 8) (marked `src` or `repo`)
+
+The most important finding, re-read in Anka Native's own README: on its one 12 GB test phone (POCO F8 Pro) the RAM saver brought Ocarina's total memory use to 9.6 GB, and the README warns that Android may close the game after a long session on 12 GB. HeyListen, the fastest PC port, needs the same AVX2, 16 GB and mesh-shader PC as Hookshot (its README, re-read). The release list, the Hookshot requirements and the takedowns are mostly held (D2.15, D2.16, D3.5, D2.21); the day-one estimate is D2.4. The measurement plans (report 05 section 7) and the tool's architecture (report 06 section 6.1) are method only. Hookshot's own repository is gone (staged PD17), so its "about 10 GB a run" could not be re-read.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 2.3 The Switch 2 remake recompiles | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3 | KFD1, KFD2, KFD3, KFD4; Anka's hour-long on-phone Prepare is staged as UZD25; the Hookshot requirements, Anka's and OoT Native's frame rates and the frame-generated press figure are held | D2.15, D2.16, D3.5, D3.3, D3.1, D3.4, D3.10 |
+| 3.3 Day-one expectation for a recompile released next month (estimate) | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 3.3 | nothing new: held in D2.4 (the Linux x64 and macOS rows are estimates of no use to the phone) | D2.4 |
+| 4f. Anything newer or better | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), "4f. Anything newer or better"f | KFD5, KFD6, KFD7 | C1.10 (streaming) |
+| 7. Measurement plan | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 7 | nothing new: method only; its one figure (RT64 compiles 11–28 s on Android) is held in D2.14 | D2.14 |
+| 6.1 Architecture changes to report 05's tool | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.1 | nothing new: design only (path kinds, classifier and selector rules); the ladder's GameNative Proton rebuild is held | C2.3, D16.1 |
+| 8. Legal and repository hygiene (general information, not legal advice) | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 8 | KFD8; Nintendo's notices of 6 Nov and Hookshot's move are held | D2.21, D1.18, D4.23 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None.

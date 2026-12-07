@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+WFD17	fold	13	D13.18, D13.158, D13.160, D13.272	none (the line count and the first tag added from the source)	yes
+WFD18	fold	13	D13.160, D13.272, D13.158	none	yes
+WFD19	fold	13	D13.118, L13.34, D13.162	none	no: D13.118 already states the effect; the additions are the issue number, the two calls, the message and 'no test', which may count as FEX internals (hold) under the earlier waves' lesson
+WFD20	held	13	D13.162, L13.35	none	yes
+WGD1	fold	13	D13.156, D13.174	none	yes
+WGD2	fold	13	D13.140, D13.133, D8.15	none (two of the staged examples left out as already D13.140 and D13.133)	yes
+WGD3	fold	13	D13.118, D13.139, D13.168	the staged line gives no tag for 1fe17d55d (FEX-2507 at the source); 07a51e7f6 left out as D13.118	yes
+WGD6	hold	13	D13.293, D13.211, D13.281	the staged text says a patch lacking AffectsCodeGen 'can build at the pin'; the source's I2 says the generator asserts the field	yes
+WGD7	held	13	D13.111, D13.88, L13.29, D13.90	the note says FEXInterpreter, an installed name FEX removed in 523bbef03 (D13.90)	yes
+WGD8	hold	13	D13.283, D13.266	none	yes
+WGD9	held	13	L13.45, D13.142, D13.285, D13.223	none	yes
+WGD10	held	13	D13.62, D13.60, L13.36	none	yes
+WGD11	held	13	D13.129, L13.56	none	yes
+WGD12	hold	13	—	none	yes
+NXD1	fold	13	D4.56, D8.25, B15.1	the artifact also holds wavecheck.hlsl and is kept 30 days (workflow); the staged line and the README omit both	yes
+NXD2	fold	13	D4.56, B15.1, D15.51	none (the elided flags are -Wno-unused-parameter -Wno-missing-field-initializers -I shader)	yes
+NYD3	fold	13	D8.41, D16.15	the staged 'only where the container has not set it' misses that DXVK's level and path are also overridden when 'none'	yes
+KCD4	fold	13	D4.34, O13.6, C13.7, D8.54	label lowered from [doc] to [report]: read only in report 01	yes
+UXD1	fold	13	D13.42, D13.269, S13.8	none (the clause on GameNative's presets added from GameNative's code)	yes
+UXD2	fold	13	D13.269, D13.42, D1.23	none (the clause on GameNative's 0.3.7 added from D13.269)	yes
+UXD3	fold	13	D13.42, D13.269, S13.8	none	yes
+UXD4	fold	13	D2.9, D13.42, L13.66	none	yes
+UXD5	fold	13	D13.78, L13.45	none	yes
+UXD6	fold	13	D13.18, D13.174	none	yes
+UXD7	hold	13	S13.8, L13.21	none	yes
+UXD8	fold	13	D13.174, D13.287, D13.15	none (the main twin b9fc587ac and its tag added from the source)	yes
+UXD12	fold	13	D13.223, L13.45, D2.9, D13.23	none	yes
+UZD6	fold	13	D1.17, D13.42, S13.8	none (the USAGE.md reading added; the staged line read only the report)	yes
+KBD22	fold	13	D13.31, D1.10, D13.35	none (the staged inference on Wine's fsync left out)	no: the GitHub mirror's date against Android 16's Bionic is unchecked (stated in the line)
+UYD1	fold	13	D13.31, D1.10, D13.35, KBD22	none	no: as KBD22, the mirror's date against Android 16 is unchecked; it overlaps KBD22 on futex_waitv
+UYD3	hold	13	D13.42, D13.35, D13.278	none	yes
+UYD4	hold	13	D13.42, D13.35, D13.278	none	yes
+UYD5	hold	13	D13.42, D13.35, D13.278	none	yes
+JVD1	fold	13	D4.34, D5.293	none	yes

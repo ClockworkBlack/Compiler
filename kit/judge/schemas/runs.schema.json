@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/runs.schema.json",
+ "title": "Every judge and stager run (chain-inbox/judge/runs.json)",
+ "description": "One record per run; judge runs carry golden scores per variant, stager runs their slices.",
+ "type": "object",
+ "properties": {
+  "runs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "run": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
+     },
+     "mode": {
+      "enum": [
+       "run",
+       "golden",
+       "measure",
+       "stage"
+      ]
+     },
+     "gate": {
+      "type": "boolean"
+     },
+     "stopped": {
+      "type": "string"
+     },
+     "prompt_version": {
+      "type": "string"
+     },
+     "budget": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "run",
+     "at",
+     "mode",
+     "prompt_version"
+    ],
+    "additionalProperties": true
+   }
+  }
+ },
+ "required": [
+  "runs"
+ ],
+ "additionalProperties": false
+}

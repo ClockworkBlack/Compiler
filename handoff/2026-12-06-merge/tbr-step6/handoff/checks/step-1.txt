@@ -1,0 +1,35 @@
+$ python3 handoff/2026-12-06-merge/step6/score.py W1
+python3: can't open file '/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/2026-12-06-merge/step6/score.py': [Errno 2] No such file or directory
+[exit 2] 2026-12-07T14:58:20+00:00
+
+$ python3 /home/user/Compiler/handoff/2026-12-06-merge/step6/score.py W1
+PLANT W1-01 D3.19 17->24: wrong CAUGHT
+PLANT W1-01 D4.23 2026->2028: wrong CAUGHT
+PLANT W1-02 D5.14 45->52: wrong CAUGHT
+PLANT W1-02 D5.59 2745->2747: wrong CAUGHT
+PLANT W1-03 D5.77 36->39: wrong CAUGHT
+PLANT W1-03 D5.85 40->43: wrong CAUGHT
+PLANT W1-04 D6.19 300->303: wrong CAUGHT
+PLANT W1-04 D7.2 20->24: wrong CAUGHT
+PLANT W1-05 D7.29 17->20: wrong CAUGHT
+PLANT W1-05 D7.36 15->19: partly CAUGHT
+PLANT W1-06 D10.58 096->103: wrong CAUGHT
+PLANT W1-06 D10.118 530->533: wrong CAUGHT
+PLANT W1-07 D10.172 10->13: wrong CAUGHT
+PLANT W1-07 D10.174 20->27: wrong CAUGHT
+PLANT W1-08 D12.136 35->37: wrong CAUGHT
+PLANT W1-08 D12.473 128->131: wrong CAUGHT
+PLANT W1-09 B14.2 53->55: wrong CAUGHT
+PLANT W1-09 B14.3 20->24: wrong CAUGHT
+PLANT W1-10 D15.17 128->132: wrong CAUGHT
+PLANT W1-10 D16.104 2026->2029: wrong CAUGHT
+PLANT W1-11 D18.12 58->60: partly CAUGHT
+PLANT W1-11 D18.17 891->893: wrong CAUGHT
+PLANT W1-12 D18.44 362->369: partly CAUGHT
+PLANT W1-12 D18.400 33->36: wrong CAUGHT
+PLANT W1-13 D20.67 176->178: wrong CAUGHT
+PLANT W1-13 D20.72 20->27: wrong CAUGHT
+verdicts (real lines): {'ok': 258, 'partly': 95, 'unreadable': 6, 'stale': 10, 'unsure': 4, 'wrong': 1} | plants caught 26 of 26 | missing rows 0
+flagged written: 116
+[exit 0] 2026-12-07T14:58:31+00:00
+

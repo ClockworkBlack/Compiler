@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VND7	fold	12	D12.109, D12.107, D12.344, D14.111, D14.173, D14.152, D14.3, WID15, VMO3	none in figures; the 2048 figure is from tu_device.cc, not the report's table; interlock, maintenance10 and present timing dropped as already held	yes
+VOD20	fold	14	D4.55, D14.34 (find Piliaiev, Turnip contact: no chain line)	the versions v3.0 and v3.2 are added from git tag --contains; the report gives none	yes
+VCD12	hold		D14.22, D30.95 via RENUMBERED.tsv	none	yes
+WKD11	hold		B12.5	none	yes
+WKD13	hold		B12.5	none	yes
+WKD14	hold		B12.5, D12.24	none	yes
+WKD17	hold		D17.9	none	yes
+WKD24	hold		B12.5	none	yes
+WLD1	hold		B12.5	none	yes
+WLD3	hold		C3.5, O12.9	none	yes
+WLD4	hold		B12.5	none	yes
+WLD6	hold		B12.5	none	yes
+WLD7	hold		B12.5	none	yes
+WLD8	hold		B12.5	none	yes
+WLD9	hold		B12.5	none	yes
+WLD10	hold		B12.5	none	yes
+WLD11	hold		B12.5	none	yes
+WLD12	hold		D12.66, D12.67	none	yes
+WLD13	hold		B12.5	none	yes
+WLD14	hold		B12.5	none	yes
+WLD16	hold		D12.67	none	yes
+WLD17	hold		D12.46	none	yes
+WLD18	hold		B12.5	none	yes
+WLD19	hold		C12.12	none	yes
+WLD22	hold		B12.5	none	yes
+WLD24	hold		B12.5	none	yes
+WLD25	hold		D12.52, C3.5	none	yes
+WMD1	hold		B12.5	none	yes
+WMD2	hold		D12.46	none	yes
+WMD4	hold		D12.60	none	yes
+WMD5	hold		D12.60	none	yes
+WMD6	hold		D12.63, D12.64, D12.15	none	yes
+WMD7	hold		B12.5	none	yes
+WMD8	hold		D12.83	none	yes

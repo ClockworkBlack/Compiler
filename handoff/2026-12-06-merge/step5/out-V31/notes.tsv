@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VVD2	hold		D13.223, D13.222, L13.45, D2.9	none	yes
+VVD3	hold		D13.181	none	yes
+VVD4	held	13	D13.179, D13.180, L13.38	none	yes
+VVD5	hold		D13.180, D13.75	staged 'a decode buffer of 0x10000 bytes': the source's limit is 0x10000 decoded instructions	yes
+VVD6	hold		D13.136, D13.249, D13.139, L13.67	none	yes
+VVD7	hold		D13.185, S13.5, D13.237	none	yes
+VVD8	held	13	D13.239, D13.260, D13.236	none	yes
+VVD9	hold		D13.236, D13.238, D13.237, L13.49, L13.50	none	yes
+VVD10	fold	13	D13.117, D13.134	the staged line is true at the pin; at FEX-2611 and 2611.1 (GameNative's base) INT 0x81 is ARM64EC only, added	yes
+VVD11	fold	13	D13.75, D13.123	none	yes
+VVD12	hold		D13.202, D13.203, L13.41, L13.17, D13.20	none	no: could equally be held as D13.202 (with D13.203); kept staged as its only additions are names and #UD
+VVD13	hold		D13.219, D13.220, D13.191	none	yes
+VVD14	hold		D13.288, D13.236	none	no: could be folded as a refinement of D13.288 naming the registers; kept staged as it adds no new effect
+VVD15	fold	13	D13.117, D13.30	none; the assertion-only detail added from the source	no: scope; a FEX limit no program on this phone is known to hit
+VWD3	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD4	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD9	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD10	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD12	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD13	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD15	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD16	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD20	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD24	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD26	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD27	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VWD30	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD2	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD3	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD4	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD5	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD7	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD8	hold		HELD.tsv row; link 13 FEX lines	none	yes
+VXD11	hold		HELD.tsv row; link 13 FEX lines	none	yes

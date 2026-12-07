@@ -1,0 +1,41 @@
+# research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
+
+> **Slice:** `research-objects-link11` · **Prefix:** `KT` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 20 of 22) (marked `src` or `repo`)
+
+The most important finding is on this phone: all five stored Ocarina logs print `push descriptors yes (32)` and turn #661's workaround on by driver ID 8, so the pattern behind the Kokiri sky shards (pushes and set binds alternating, as the game's root material needs 33 descriptors, one over the driver's 32) does occur on driver `0x80320027` (KTD11, KTD12); the workaround cost nothing measurable on an Odin 3 (KTD13). PR #629 adds what the chain lacks on the occlusion split: about 1,600 reports a frame in Hyrule Field and Castle Town, 136 render passes with no split against 1,565 at every report, and a stand-alone Vulkan test that counted exactly with up to 4,096 queries in one pass (KTD2, KTD3). Qualcomm's native mesh path has been off by default since 12 Nov because it drew foliage as white spikes on an Adreno 840 (KTD8). Already held: the cave-wall costs and spacing counts (D6.5, D6.13, D6.15), the 891.x foliage refusal (D18.17). Not traced to an origin: the Castle Town red column report (#409's comment was not opened) and the 3.5-times figure of #394.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.1 | KTD1, KTD2, KTD3, KTD4, KTD5 | D6.4, D6.5, D6.13, D6.15 |
+| 1.4 Mesh draws through compute | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.4 | KTD6, KTD7, KTD8, KTD9, KTD10; the 128 MiB limit and Hyrule Field's 139.6 MiB staged as KQD9; v0.3.13's fix as KRD18; Turnip R3's 20 % in L3.15 | D6.2, L3.15 |
+| 2.8 Downloaded Qualcomm 891.x drivers skip foliage | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.8 | nothing new: the refusal and the 16–49 % are held (D18.17) and staged (YFD21); the silent fall-back of a custom driver is staged as KXD4 | D18.17, L3.22 |
+| 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.1 | KTD11, KTD12, KTD13, KTD14; #661's pixel counts staged as KQD12, its state as KQD10 | D6.16, D6.4 |
+| 3.2 Clothes change colour with distance (Qualcomm) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.2 | KTD15, KTD16 | — |
+| 3.5 White cloud at the Kokiri Forest exit (mist NaN, PR #662) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.5 | KTD17; its pixel counts staged as KQD13 | D6.16 (rank 9) |
+| 3.8 Castle Town red column and orange glow | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.8 | KTD18 | — |
+| 3.11 Fixed colour faults (history) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.11 | KTD19; the flush-to-zero fix staged as KQD3, KQD4; FSR 1 and SGSR 1 as KQD5; the white sparkles as KTD6 | — |
+| 4.3 Rank 3: Qualcomm's push-descriptor fault (PR #661) | [objects/02](../../research/objects/02-gold-flash.md), section 4.3 | nothing new: staged as KTD11, KTD12 (the same fault and the phone's 32 push descriptors); KTL1, KTO1 | D6.16 |
+| 5. Test spots | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 5 | KTD20; the spacing counts are held (D6.15), the Lon Lon kills (D7.11), the cube faces staged as KPD17 | D6.15, D7.11 |
+| 3. Changes still needed | [objects/05](../../research/objects/05-upstream-work.md), section 3 | KTD21, KTD22; the other items are staged as KRD9, KRD11, KRD19, KRD20, KPD11 to KPD14, KPD17, KPD18, KQD10 | D6.5, D6.13 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| KTD7 | PR #620 (open), AYN Odin 2 (Adreno 740) on Turnip V39: on stock v0.3.51 Castle Town's submissions asked up to 76.3 MiB of mesh arena and grew each of the 6 arenas to 128 MiB; in Hyrule Field single batches of 128 draws asked 128.5–130.4 MiB; with the per-batch arena and its cap no batch outgrew it again, at medians of 15.9–20.3 fps; Qualcomm 819.2 on the same handheld logged no `not drawn` line in 12 min but hung entering Hyrule Field (#409) | [other] (AYN Odin 2, Adreno 740) | src | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.4 | link 6; adds to D6.2, KQD9 |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- 01, section 3.5 and 05, section 3 call #662 "rebased on 1 Dec and mergeable"; the forge's API on 5 Dec reads it not mergeable (as KQD10 found on 4 Dec).

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QOD28	hold		D19.88, L19.34, D19.225	none; the source also names [WC24Patch] and the _RetroAchievements_Verified sections	no: could be folded as refining D19.88 with the section names
+QPD4	hold		D19.90, D19.226, D19.66, D19.143	none; the day and the subject are from the commit, not the note	no: could be held as D19.90 with D19.226
+QPD5	hold		D19.16, D19.141, D19.143, QTD14 (staged)	none	no: hold rests on QTD14 folding in batch V57; if it does not, fold this as refining D19.141
+QPD7	hold		D19.31	none	yes
+QWD22	fold	19	D19.65, D19.37, D19.154, L19.22	the staged text's 'and others' written out as the source's [ColorCorrection] and [Stereoscopy]	yes
+QWD23	fold	19	D19.53, D19.88, D19.124, D19.226	none; the four counts total 1,884 of D19.88's 1,887, the other three being non-game IDs	yes
+QWD24	hold		D19.226, D19.65, D19.69	none	no: the controller exclusion is real behaviour and could be folded as refining D19.226
+QWD25	fold	19	D19.69, D19.163, D19.17, D19.93, D19.162	none; the PopulateBackendInfo half is already D19.163	yes
+QWD26	fold	19	D19.55, D19.112, D19.124, D19.228, L19.20	none	yes
+QWD27	fold	19	D19.98, D19.93, D19.162, D19.220	none; the staged 'the one accuracy switch' is written as the source table's floating-point row	yes
+QWD28	fold	19	D19.9, D19.112, D19.114, D19.8, QOD18 (staged)	none; the samples and GPU-decoding defaults are left out as D19.112 and D19.114 hold them	yes
+QWD29	hold		D19.65, D19.68, D19.69, D19.93, D19.162, L19.22, QOD7 and QVD22 (staged)	none	no: may be held as D19.65 once QOD7 or QVD22 folds
+QHD2	hold		D19.68, D19.65, D19.227	none	no: could be held as D19.68
+QHD4	held		D19.69, D19.68	none	yes
+QHD8	held		D19.72, L19.25	none	yes
+QPD9	hold		D19.250, D19.121, L19.30	none	no: could be held as D19.250
+QYD1	fold	19	D19.198, D19.233, D19.230, D19.231	none	yes
+QYD2	hold		D19.241, D19.238, D19.156	17d24c62's 12 Nov is its author date; it was committed on 21 Nov 2026	no: the release membership could be folded as refining D19.241
+QYD3	hold		D19.31	none	yes
+QKD12	hold		D19.138, D19.3, D19.4	none	no: could be held as D19.138
+QKD16	fold	19	D19.141, D19.16, D19.143	none; the report gives only the months	yes
+QPD12	fold	19	D19.115, L19.32, O19.13	the staged '6103e4f5 (4 Oct)' is its author date; it was committed on 11 Oct	yes
+QYD9	fold	19	D19.84, D19.153, D19.232	none	yes
+QPD13	held		D19.137, D19.2, D19.84, QYD9	none	yes
+QYD4	fold	19	D19.7, D19.150, D19.156, D19.157	2512's tag commit is 21 Dec 2025 in its committer's time, 22 Dec in UTC; written in UTC	yes
+QYD5	hold		D19.181, L19.41	934 and 132 in the note; 938 and 135 in the clone by git log --no-merges --since=2026-01-01	no: the counting method of the note is not known; the other three counts agree
+QYD6	fold	19	D19.156, D19.247, D19.157	the staged '23 Sep 2026' for 0d93fc03 is its committer-local date (24 Sep in UTC); left out	yes
+QYD7	fold	19	D19.156, D19.157, D19.7	none	no: the only addition is a release title; could be held as D19.157
+QYD8	fold	19	D19.235, D19.189	none; the Screen Sharing flaw and the build range added from the source	yes
+QYD11	fold	19	D19.87, D19.157	none	no: NetPlay is not used for NFL Street; folded as a fact about the app
+QYD12	fold	19	D19.144, D19.60, D19.161	none	yes
+QYD13	fold	19	D19.181, L19.41, D19.221	none	no: a count of project activity; folded as it bears on which release's ARM64 JIT the phone runs
+QYD14	hold		D19.79, D19.80, D19.81, D19.143, D19.115	none	no: the merge month could be folded as refining D19.81
+QYD15	hold		D19.161, D19.168, D19.144	none	no: core internals, kept staged by the wave's rule

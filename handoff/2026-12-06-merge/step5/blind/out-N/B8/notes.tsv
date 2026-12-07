@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QTD2	fold	19	D10.173, L13.48, O13.23, D13.226	the staged 'not read' sentence is stale (D10.173 read AFP on 5 Dec); source otherwise matches	yes
+QVD4	fold	19	D19.113, D14.150	none	yes
+QWD9	fold	19	L19.20, D19.40, B19.1	none	yes
+QWD26	fold	19	D19.55, D19.88, D19.124, D19.228, L19.20	none	yes
+QYD14	fold	19	D19.115, D19.80, O19.12, L19.27	none (added the merge 3fd8d072 from the source)	yes
+QZD20	fold	19	D19.250, D19.121, L19.30	none	yes
+QZD3	hold	19	D19.141, D19.61	none: every date and hash true at the pin	no: a scope call; the facts are true, and the any-vendor custom-driver merge could be judged worth a line
+VED20	hold	14	D14.30, D14.158, D14.159	none	yes
+VND26	fold	14	D14.15, L14.9	staged 'size / 010'; source 'size / 100'	yes
+VND5	fold	14	D14.123, D14.107, D14.125, D14.6	none	no: D14.123 and D14.107 hold nearly all of it; folded only for the commit subject and the member name, could be judged held
+VZD19	hold	13	D13.51	none	yes
+WED21	fold	13	D13.60, D13.62, D13.64, L13.36	none	no: D13.60 with D13.62 hold the figures; folded for the struct name and the 2611/2611.1 non-sharing, could be judged held
+WMD8	hold	12	D12.83, D12.338, B12.5	none	yes
+NUD2	fold	8	D8.1, D1.21	none; added the dates and GameNative 1.4.1 from the same draft	yes
+TJD4	fold	5	D5.203, D18.27, D5.44	none	yes
+TJD12	fold	5	D5.47, S5.4	none	yes
+TGD7	fold	5	D5.10, D5.228, L5.36, D5.236	staged '1,050 GHz'; source '1,050 MHz'	yes
+KZD16	held	10	D20.65, D10.102, D10.134	staged '10 s units'; source '10 ms' (moot: held)	yes
+UED27	fold	10	L10.5, D7.29, D7.24, D10.40	none	yes
+UHD10	hold	11	D11.2, UJD16 (staged), XOD4 (staged)	none	no: could be folded here instead if UJD16 is not folded; held only to avoid a duplicate
+UTD3	fold	19	D19.48, S19.13, L19.14, D10.71, L10.18	none	yes
+TWD13	fold	18	D20.52, D11.81, D5.181, D5.36, L10.35	none in the fact; the staged Belongs to ('no phone submission figure') is stale against D20.52	yes
+TND16	fold	7	L7.13, D7.20, D7.21, D5.228	staged 'CPU and GPU battery run'; source 'CPU+GPU load run'	yes
+KCD7	fold	16	D16.23, D16.50, D16.51	none	yes
+KCD4	fold	13	D4.34, O13.6, D17.14	none	yes
+KGD4	hold	19	D19.33, C1.3, C19.1	staged attributes the resolution advice to Retro Game Corps; the report gives it as its own	yes
+ZCD10	fold	14	D14.7, C14.2, S14.6, D14.70, D14.151	none	no: D14.7 holds the substance; folded for the verbatim comment and the override, could be judged held
+ZFD14	fold	14	D14.23, D14.39	none; the history counts are true but left out as out of scope	no: a partial fold (counts dropped); could instead be held as out of scope with D14.23 and D14.39 holding the substance
+QBL2	held	8	C8.6, D8.51, O8.7, O8.8, L8.20	none	yes
+VKL3	hold	14	D14.61, D14.108, D14.118, D14.22, L14.14, D14.41	the line's 'no bound on queued submissions' contradicts v2.4.1's own 32-list submission queue; 'the in-flight staging raise' is a loosening, not a cap	yes
+TPL2	fold	5	D5.207, D11.40, D5.8, L5.77	none in the bounds; the Magic7 Pro aside is left out (not in its From lines)	yes
+XXL5	held	5	L7.36, D5.72, D5.74, D18.42, D3.31, O9.13, O9.40	none	yes
+TRO1	held	7	O20.1, D20.12, D7.40, D7.41, D20.7, L20.40, D7.37	none	no: half answered (D20.12) and half held (O20.1); its percentage-drop method is not in O20.1, so 'hold, answered' is the alternative

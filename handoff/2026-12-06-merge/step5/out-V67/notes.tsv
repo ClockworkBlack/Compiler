@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KRO1	fold	18	D6.58, D18.333, D18.334, D18.57, O14.5	the staged log string differs from objects/04 section 3 (`not made in 150 ms (DM_VK_CS_WAIT_MS)`); its Adreno 840 basis (KRD7) is held	yes
+KSO1	fold	18	D18.356, D18.346, D18.398, O7.2	the staged expectation calls #661 and #662 unmergeable (a 4 Dec forge read not kept here); objects/05 section 3 row 5 reads #662 mergeable after its 1 Dec rebase	no: #662's mergeable state differs between the report (2 Dec) and the staged 4 Dec read, so the expectation names both
+KPO1	fold	9	D6.97, D6.98, O9.36, O9.37, D3.66	the expectation is the stager's, not the source's; the phone's driver 0x80320027 is older than both drivers read	yes
+KQO1	fold	11	D6.104, O11.1, O11.25, O12.27, O12.12, B18.8	none	yes
+JHO1	fold	14	O14.11, L14.78, L14.25, L14.77, D16.93, D11.248, D14.9	the staged log string is only the start of DXVK v2.7.1's message; completed from dxvk_device_info.cpp	yes
+QAO2	held	9	O9.13, O9.40, D3.28, D7.3	none	yes
+QAO3	held	10	O9.18, O10.12, D10.174, O10.2, L10.24	none	yes
+QBO1	held	8	O8.6, B8.2, D16.53	the staged grep predates the correction (STALE-FIXED line 250) that O8.6 carries	yes
+QBO2	held	8	O8.8, O8.7, C8.6	none	yes
+QBO3	held	10	O10.16, D10.118, D10.119, D5.11	none	yes
+QBO4	held	20	O20.19, O20.22, O11.21, O11.23, D11.108, L10.37	none	yes
+QOO1	fold	19	D19.331, L19.50, D19.67, O19.13, O19.16, O19.18	none; the expectation adds the tag-2609 read	yes
+QQO1	held	19	O19.15, D19.125, D19.151	none	yes
+QTO1	held	10	D10.173, D19.337, D19.338	none: answered by the 5 Dec read	yes
+QUO1	fold	19	D19.123, D19.64, D19.66, D19.55, D19.285, O9.9	the staged menu path is wrong: OverlayStats ('Show Statistics') is in Graphics Settings › Advanced at tag 2609, not in the Statistics submenu	yes
+QUO2	fold	19	D19.311, O11.1, O11.25, O14.11	none; the expectation adds Mesa's Turnip values	yes
+QVO1	fold	19	L19.58, D19.320, D19.21, D19.51, O11.5, O19.5, C19.4	none	yes
+QVO2	fold	19	L19.26, D19.75, D19.313, D19.332, D19.299, D19.334	none	yes
+QWO1	fold	19	O18.7, D19.277, L19.53, D19.40, D4.25	none	yes
+QYO1	fold	19	O19.13, O19.16, O19.18, D19.115, D19.7, D19.2	none	yes
+QZO1	fold	19	O19.14, D19.326, D19.366, D19.144, D19.281, O10.6	none	no: near twin of O19.14; folded as a refinement because the posture decision and the fold at the menus are not in it, but the lead may judge it held
+VBO1	fold	14	O14.2, D14.4, D14.92, D14.180, L14.33, L14.43, O12.34, D14.15	none	yes
+VDO1	fold	14	B14.5, D14.40, D14.192, O14.7, O14.8, O15.2	none; the source read answers where the files go, the expectation says so	no: the code read half-answers the item; the lead may prefer folding that read as a data line and narrowing the item
+VEO1	fold	14	L14.8, L14.54, D14.260, D14.370, D14.121	none	no: the staged ps column names (ni, cls) were not checked against the phone's toybox ps
+VHO1	fold	14	L14.55, D14.273, D14.275, D14.276, L14.6, O14.6	none	yes
+VHO2	held	14	O14.20, O14.2, O14.5, D14.32, D14.66, L14.56, L14.42	none	no: held by two open items together; its decision clause (gplasync's draw skipping with GPL) is not written in either, so the lead may prefer a fold refining O14.20
+VIO1	fold	14	O14.5, O14.20, L14.60, L14.6, D14.185, D14.239	none	yes
+VIO2	fold	14	D14.186, D14.187, D14.247, D14.250, D16.93, L16.18, O14.1	none; It decides names chain lines instead of VIL2 to avoid a cycle (VIL2's From names VIO2)	yes
+VJO1	fold	14	D14.200, D14.201, D14.202, D14.94, O14.18	none	yes
+VJO2	fold	14	L14.62, D14.32, O14.3, O14.4	none	yes
+VKO1	fold	14	L14.63, D14.207, D14.210, D14.213, O14.2, O14.18	none; the log line is completed from the source	yes
+VLO2	fold	14	O14.16, O14.2, D14.287, D14.288, D14.289, L14.64, D14.309	none	yes
+VMO1	fold	14	D14.297, B14.4, S14.3, O14.3	the staged 'absent means the query failed' is narrower than the code (also when the set fails); the staged 'DXVK 2.5+' is wrong: the line is in every release from v2.0, 2.4.1 included	yes
+VLO1	hold	14	VLD2 (held), VLL3 (held), D15.41	none	yes

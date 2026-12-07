@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QYD10	fold	19	D19.61, D19.156, L19.38	staged 'tag 2069'; source tag 2609 (fixed); 'declares forceMaxGpuClocks' widened to both declarations	yes
+QYD6	fold	19	D19.156, L19.38, D19.157	staged '23 Oct 2026'; source and git 23 Sep 2026 (fixed)	yes
+VJD15	fold	14	D14.105, D14.106, D14.16, D14.95	none	yes
+VTD2	fold	13	D13.18, D13.213, L13.16	none (added fa9dac95e's merge date)	yes
+VVD15	fold	13	D13.30, D13.199, L13.44	none (pin and mechanism added)	yes
+VXD31	hold	13	HELD.tsv row; chain find FEX block exit: nothing	not compared at the source (held as out of scope)	yes
+QED1	fold	13	D13.111, D13.115, D13.147	none; the report's table lacks BTCpuSimulate, which the .def file has	yes
+WID25	fold	12	D12.73, L12.15	staged condition reworded to the code: has_sw_fuse makes KGSL's answer decide; has_ray_intersection also required	yes
+WMD10	hold	12	HELD.tsv row; B12.5	not compared at the source (held as out of scope)	yes
+TBD17	fold	5	D5.136, D5.230, L5.75	none	yes
+TBD28	fold	5	D5.11, D18.76	'finishing one compile' made literal (the 2,659 ms compile line); code read at v0.3.54 (41b24b4)	yes
+TGD9	fold	5	C5.2, O9.5, O11.9, L5.14	none	yes
+KZD57	fold	20	D20.62, C20.12, L20.39	frozen label [F7] wrong; source is a Nexus 9 study: [other] (Nexus 9); restarts and rounds added from the row	yes (link 20 chosen over the named link 7 by the spine)
+KZD23	fold	10	D10.95, D10.141, O10.15	none ('most values' are mA, as the file says)	yes
+JAD14	fold	7	D7.5, L7.30, L7.31	frozen label [F7] wrong; source labels it inferred: [inferred]	yes
+TSD20	fold	10	L10.14, D7.26, O10.7	frozen '7 Oct 2026'; source 7 Sep 2026 (fixed)	yes
+TZD11	fold	1	C1.8, L1.11, C7.3	staged 'report 01's estimate' not in the source (the chain has it as report 02's): dropped	yes
+TXD10	fold	3	D3.10, D3.13	none (added the trigger, one DM_VK_DISPATCH_SKIP=0 run)	yes
+TXD6	fold	11	D11.44	none	yes
+TXD21	fold	17	D7.64, D17.61, D17.26	none	yes
+TPD8	fold	7	D7.9, D7.14, O9.6, D11.89	none (date of reading now 6 Dec, code unchanged)	yes
+TQD22	fold	10	D5.203, L10.14	none	yes
+TRD5	fold	5	D5.211, D5.134	none	yes
+TRD6	fold	5	D5.134, D5.211, D5.203	none	yes
+UXD5	fold	13	D13.78	none; report 04 section 2's 'FEX-2611 converts vzeroupper zeroing to dc zva' is contradicted by the commit (noted in the line)	yes
+KDD25	hold	18	D3.12, D3.21, D3.26	none: report 10 line 65 says exactly this (in section '1. Ocarina of Time ...')	yes
+KJD4	fold	7	C7.1, C7.6, C7.8	none	yes
+KTD6	fold	6	D6.16	staged wording ('white edges and flicker', 'on drivers without mesh shaders', 'agree in position') replaced by the section's (specks, streaks, shining edges; compute form; no fused multiply-adds)	no: release notes unreachable, folded on the report's section only
+KVD12	fold	18	D6.22	staged 'live' and 'queues every missing graphics pipeline' not checkable (f885e9e7 not reachable): left out; objects/03 line 77 puts the switch in v0.3.54, which v0.3.54's tree lacks	no: written on the report's words; the f885e9e7 reading could not be repeated
+KRD13	fold	18	D18.121	staged 'PR #330' not found in the report or the tree: left out; reserve detail written from the report	yes
+YVD6	hold	12	HELD.tsv row; D12.2	none: research/turnip-adreno830/04 section 6 says this	yes
+ZDD14	fold	14	D14.69, D15.58	staged 'VR runtimes' made the report's 'OpenVR'	yes
+ZDD15	fold	14	D14.92	none	yes

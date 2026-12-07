@@ -1,0 +1,269 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/golden.schema.json",
+ "title": "The judge's golden set (kit/judge/golden/golden.json)",
+ "description": "Written by kit/judge/golden/build_golden.py. Every item: a staged line, its source excerpt, candidate chain lines and the four expected verdicts.",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "integer"
+  },
+  "built_by": {
+   "type": "string"
+  },
+  "read_at_commit": {
+   "type": "string"
+  },
+  "verdicts": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "label",
+     "one_fact",
+     "faithful",
+     "chain"
+    ]
+   }
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "note": {
+   "type": "string"
+  },
+  "items": {
+   "type": "array",
+   "minItems": 120,
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[GBU]\\d{2}$"
+     },
+     "split": {
+      "enum": [
+       "train",
+       "test"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "good",
+       "bad",
+       "cannot_tell"
+      ]
+     },
+     "fault": {
+      "enum": [
+       null,
+       "label",
+       "one_fact",
+       "faithful",
+       "chain"
+      ]
+     },
+     "made_from": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "line": {
+      "type": "object",
+      "properties": {
+       "data": {
+        "type": "string",
+        "minLength": 1
+       },
+       "label": {
+        "type": "string",
+        "pattern": "^(\\[(F7|8E|other|doc|vendor|report|inferred|lead)\\b.*|-|—|–)$"
+       },
+       "source": {
+        "type": "string"
+       },
+       "belongs": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "data",
+       "label",
+       "source",
+       "belongs"
+      ],
+      "additionalProperties": false
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "excerpt": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "sha1": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{12}$"
+       }
+      },
+      "required": [
+       "file",
+       "excerpt",
+       "text",
+       "sha1"
+      ],
+      "additionalProperties": false
+     },
+     "candidates": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[DLCOSBM]\\d+\\.\\d+$"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "text"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "expected": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "object",
+        "properties": {
+         "verdict": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "verdict",
+         "reason"
+        ],
+        "additionalProperties": false
+       },
+       "one_fact": {
+        "type": "object",
+        "properties": {
+         "verdict": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "verdict",
+         "reason"
+        ],
+        "additionalProperties": false
+       },
+       "faithful": {
+        "type": "object",
+        "properties": {
+         "verdict": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "verdict",
+         "reason"
+        ],
+        "additionalProperties": false
+       },
+       "chain": {
+        "type": "object",
+        "properties": {
+         "verdict": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "verdict",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "label",
+       "one_fact",
+       "faithful",
+       "chain"
+      ],
+      "additionalProperties": false
+     },
+     "checked": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "split",
+     "kind",
+     "fault",
+     "made_from",
+     "line",
+     "source",
+     "candidates",
+     "expected",
+     "checked"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "version",
+  "built_by",
+  "read_at_commit",
+  "verdicts",
+  "counts",
+  "note",
+  "items"
+ ],
+ "additionalProperties": false
+}

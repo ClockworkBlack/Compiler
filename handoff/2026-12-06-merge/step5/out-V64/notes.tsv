@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KGD4	fold	19	D19.367, D19.33, D1.16	staged attributes the resolution advice to Retro Game Corps; report 01 gives it as its own	yes
+KMD4	fold	19	D1.16, D19.367, D19.31	none	yes
+KGD5	fold	19	D19.272, D19.266, D19.37, S19.8	staged says the import restarts the app; the code exits the process (its comment: to restart and apply)	yes
+KGD6	fold	19	D1.5, D19.52, D1.16	none	yes
+KGD7	fold	19	D1.5	staged says the controller is mapped in Dolphin; report 02 says only map a Bluetooth controller	yes
+JWD1	fold	19	D1.16, D19.26, D1.5	staged says report 13 took it from the project site; report 13 names no source	yes
+NND15	fold	19	D19.47, D19.48, S19.13, S10.10	staged says ANGLE becomes the default OpenGL ES driver; the source list gives only the title, makes ANGLE the default; label lowered to [lead]	no: a bare headline from a source list; it could also be held as bearing on nothing on this phone
+KZD32	fold	19	D19.31, D19.90, D19.66, L19.51	none (staged [lead]; written as a missing-data line, its thread claim held by D19.90)	yes
+XTD1	fold	19	D19.10, D19.11, D19.257, D19.258, D19.331, D16.20	staged lists five failure strings for lines 937-949; line 949 holds a sixth (file not found), added	yes
+XTD2	fold	19	D19.11, D12.158, D19.54	staged says no other package was read; the verification file read five more (D19.11), so that part is left out	no: a driver that cannot run on the A830; it could be held as bearing on nothing on this phone
+UED1	fold	19	D19.15, D19.363, L19.19	none (label [report] written [other])	yes
+UED2	fold	19	D19.6, L19.2, S19.4, D19.110	none	yes
+UPD1	held	19	D19.29, D19.28, B19.5	staged adds that Sonic Colors runs at its own 30 fps, which no source states	no: D19.29 lacks the page date (30 Nov 2026), which sits in its cited verification row; held because the rest is all there
+UPD2	fold	19	D19.137, D19.2, D19.247, S19.1, L19.32	none	yes
+UPD6	fold	19	D19.48, O19.6, S19.13, C10.9, D7.131	note gives lines 1682-1683, the verification 1682-1684 (written)	yes
+UPD7	hold	19	D10.259, D18.29, D19.56, O11.4	none	yes
+UWD3	fold	19	D10.165, D19.48, S19.13	none	no: D10.165 holds the flag; only the snippet caveat is new, which could be judged too thin to fold
+ULD19	fold	19	D19.22, L19.7, S19.9, O11.5	none	yes
+UGD38	fold	19	D18.64, D18.234, D18.264, D10.28	none	yes
+UTD1	fold	19	D19.48, S19.13, O19.6, S10.10	staged puts the ANGLE-system-driver skip in queryAngleChoice; it is in setupAngle	yes
+UTD2	fold	19	D19.48, D19.47, S19.13	none	yes
+UTD3	fold	19	D12.50, D19.48, L10.18	none	yes
+NSD6	hold	19	D19.26, D4.44, D10.301	none	yes
+YWD1	held	19	D19.46, D19.43, C19.7, S19.12, L19.13	none	yes
+JMO1	hold		D15.41, D14.54, C14.4, D2.48	none	yes
+TFO1	fold	18	O20.8, O9.21, L18.35, D18.180, D18.181, D5.31, L10.11	none	yes
+TJO1	fold	10	D10.190, L10.47, S10.1, S10.8, L10.7, D10.136	none (the staged item gives no expectation; one written from D10.190 and D10.136)	yes
+TKO1	fold	18	O18.2, L18.50, S18.12, D18.72, D18.154, D18.385, D18.361, C18.2	none (no expectation staged; written from D18.72 and D18.154)	yes
+THO1	fold	18	D3.18, D7.23, D18.163, D18.215, D18.101	none	yes
+TAO1	held	5	O9.21, D18.363, D18.23, L5.37, D5.105	the staged expectation (no change) is overtaken by L5.37, which O9.21 uses	yes
+TAO2	fold	10	D10.179	none (the staged It decides also names TBO2, not folded; left out)	yes
+TAO3	hold	5	C5.13, C5.14, L5.37, D5.223	none	yes
+TAO4	hold	5	D5.266, D5.185, D20.50, L20.16, O9.14, C5.13, C7.1	none	no: it could be folded with its expectation re-grounded on D5.266 and L20.16, but it rests on TAL1 (held) as staged
+TBO1	fold	9	O9.17, O9.28, O10.9, D5.323, D5.324, D5.341, D5.476, D5.120, D5.65, D5.258	the staged expectation starts from 4.0 A (QAD12, folded as D5.217, partly replaced by D5.65); written from D5.65; TEO2 left out of It decides	yes

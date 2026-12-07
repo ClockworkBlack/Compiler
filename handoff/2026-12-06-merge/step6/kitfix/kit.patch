@@ -1,0 +1,159 @@
+--- a/kit/f7kit/fold.py
++++ b/kit/f7kit/fold.py
+@@ -5,8 +5,8 @@
+ 
+ - **fold**: the line goes in. The decision gives its kind, its link and its cells under the link's own column names.
+   The module allocates the next free ID of that kind in that link, writes the row on the link's last page (opening
+-  the next page when the row would pass the budget), rewrites every staged ID the cells name to the chain ID it became,
+-  rebases every file link from the staged file's folder (or the repository's root) to chain/, and marks the chain
++  the next page when the row would pass the budget), rewrites the staged IDs the decisions name to the chain IDs
++  they became (ID_COLUMNS says which), rebases every file link from the staged file's folder (or the repository's root) to chain/, and marks the chain
+   lines the decision contests ("Replaced by", "Partly replaced by", "Answered by", "Withdrawn by", "Refined by").
+ - **held**: the fact is already a chain line (same_as): nothing is written, the staged line leaves the inbox.
+ - **hold**: the line stays staged; its reason goes to chain-inbox/HELD.tsv, so the next session sees why.
+@@ -45,6 +45,15 @@
+ # A staged ID: a prefix, its kind and a number (RD1, QAD12, SBD130; never the chain's D5.3 form). A word of this
+ # shape counts only if it is a staged or folded line's ID, so names like CRC32 or ARM64 are never read as one.
+ STAGED_REF = re.compile(r"\b[A-Z]{1,3}[DLCOSB]\d+\b")
++# The cells that hold IDs and nothing else (chain-inbox/FOLDING.md: "From / Rests on / It decides name chain IDs or
++# staged IDs"): every staged or folded ID in them becomes its chain ID. Elsewhere (a fact, a source, a note, an
++# edit's text) a word of that shape may be a name that happens to be some earlier fold's ID: "an MD5" (MD5 became
++# D18.85 on 5 Dec), a check named SL6. There it is rewritten only if the run's decisions name it: as a decision's
++# staged line or same_as, or in one of these cells (a fold's, or an edit's of that column).
++ID_COLUMNS = chainmod.GROUND_COLUMNS + ("it decides",)
++# A Markdown code span: a run of backticks, its text, the same run again. Its text is quoted as written (two spaces
++# in a gtest banner, DXVK's `Driver   :` log label), so a cell keeps its spaces there.
++CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.S)
+ KIND_OF_SECTION = (("## Data", "D"), ("## Logic", "L"), ("## Conclusions", "C"), ("## Settings", "S"),
+                    ("## Builds", "B"), ("## Open items", "O"), ("## Where the detail is", "M"))
+ MARKS = {"replaced": "Replaced by", "partly replaced": "Partly replaced by", "answered": "Answered by",
+@@ -111,9 +120,16 @@
+ 
+ 
+ def cell_text(value: str) -> str:
+-    """One cell: one line, pipes escaped."""
+-    value = " ".join(str(value).split())
+-    return re.sub(r"(?<!\\)\|", r"\\|", value)
++    """One cell: one line, pipes escaped. A table row cannot hold a line break, and a decision's wrapped or padded
++    text should make one tidy row, so runs of white space become one space; inside a code span the text is quoted as
++    written and keeps its spaces, and only a line break there becomes a space, as Markdown reads it."""
++    value, out, at = str(value), [], 0
++    for m in CODE_SPAN.finditer(value):
++        out.append(re.sub(r"\s+", " ", value[at:m.start()]))
++        out.append(re.sub(r"\r\n|\r|\n", " ", m.group(0)))
++        at = m.end()
++    out.append(re.sub(r"\s+", " ", value[at:]))
++    return re.sub(r"(?<!\\)\|", r"\\|", "".join(out).strip())
+ 
+ 
+ @dataclass
+@@ -287,9 +303,25 @@
+                 why = demoted.get(twin) or hold_reasons.get(twin) or "it has no decision to fold it"
+                 twin_holds.append((sid, f"held as the same fact as {twin}, which is held back: {why}"))
+ 
+-        def resolve(text: str) -> str:
+-            return STAGED_REF.sub(lambda m: mapped.get(m.group(0), m.group(0)) if self.is_staged_id(m.group(0))
+-                                  else m.group(0), text)
++        # the staged and folded lines this run's decisions name: only these are rewritten outside ID_COLUMNS
++        named_here = {d.get("staged", "") for d in decisions if "staged" in d}
++        named_here |= {d.get("same_as", "") for d in helds}
++        for d in folds:
++            for part in parts(d):
++                for c, v in part["cells"].items():
++                    if c in ID_COLUMNS:
++                        named_here |= set(self.refs(str(v)))
++        for e in edits:
++            if e.get("column") in ID_COLUMNS:
++                named_here |= set(self.refs(str(e.get("new", ""))))
++
++        def resolve(text: str, column: Optional[str] = None) -> str:
++            def one(m):
++                w = m.group(0)
++                if not self.is_staged_id(w) or (column not in ID_COLUMNS and w not in named_here):
++                    return w
++                return mapped.get(w, w)
++            return STAGED_REF.sub(one, text)
+ 
+         # rows
+         rows: Dict[int, List[Tuple[str, str, str]]] = defaultdict(list)     # link -> (kind, row text, staged)
+@@ -312,7 +344,7 @@
+                         if not re.search(r"[.!?][\"')\]`*]*$", value):
+                             value += "."          # the note starts a sentence of its own
+                         value += " " + notes
+-                    text, bad = self.rebase(resolve(value), base)
++                    text, bad = self.rebase(resolve(value, c), base)
+                     problems += bad
+                     cells.append(cell_text(text))
+                 made.append((part["kind"], "| " + " | ".join([cid] + cells) + " |", sid))
+@@ -371,7 +403,7 @@
+                 if err:
+                     res.problems.append(f"{d['_where']}: {err}")
+         for e in edits:
+-            err = self.edit(e["edit"], e["column"], resolve(e["old"]), resolve(e["new"]))
++            err = self.edit(e["edit"], e["column"], resolve(e["old"], e["column"]), resolve(e["new"], e["column"]))
+             if err:
+                 res.problems.append(f"{e['_where']}: {err}")
+             else:
+--- a/kit/tests/test_fold.py
++++ b/kit/tests/test_fold.py
+@@ -167,6 +167,60 @@
+         res = run(root, [d], write=False)
+         self.assertEqual(res.folded, [("TTD1", "D1.6")])
+ 
++    def test_only_ids_the_decisions_name_are_rewritten(self):
++        """A word shaped like a staged ID that happens to be some earlier fold's ID (MD5 became D18.85 on 5 Dec;
++        SL6 is also a check's name) stays as written in free text, unless this run's decisions name it: as a
++        decision's staged line, or in a From, Rests on or It decides cell. Those cells always take the chain ID."""
++        root = tree()
++        with open(root / fold.FOLDED, "a", encoding="utf-8") as f:
++            f.write("MD5\tD1.5\t2026-12-05\tan earlier fold\nSL6\tL1.1\t2026-12-05\tan earlier fold\n"
++                    "RD9\tD1.1\t2026-12-05\tan earlier fold\n")
++        d = dict(D1, cells=dict(D1["cells"], fact="An MD5 of the log matched; the phone read 46.0 °C",
++                                source="[notes](../../chain/notes.md), section 2.1 (and check SL6)"))
++        later = {"staged": "TTL1", "action": "fold", "link": 1, "kind": "L", "checked": "follows from TTD1 and RD9",
++                 "cells": {"from": "TTD1, RD9", "therefore": "As RD9 and TTD1 show, the limit holds on a second day"}}
++        res = run(root, [d, later,
++                         {"edit": "L1.2", "column": "therefore", "old": "Other phones agree",
++                          "new": "Other phones agree (their MD5 sums match)"},
++                         {"edit": "L1.2", "column": "from", "old": "D1.3, D1.5", "new": "D1.3, D1.5, RD9"}])
++        self.assertEqual(res.problems, [])
++        c = chain.Chain(root / "chain", root=root)
++        self.assertEqual(c.rows["D1.6"].cells["fact"], "An MD5 of the log matched; the phone read 46.0 °C. "
++                         "Refines D1.1: a second day, 1 °C higher.", "MD5 is a hash here, not a line")
++        self.assertEqual(c.rows["D1.6"].cells["source"], "[notes](notes.md), section 2.1 (and check SL6)")
++        self.assertEqual(c.rows["L1.4"].cells["from"], "D1.6, D1.1", "a From cell takes every chain ID")
++        self.assertEqual(c.rows["L1.4"].cells["therefore"], "As D1.1 and D1.6 show, the limit holds on a second day",
++                         "an ID a decision names is rewritten in the text too")
++        self.assertEqual(c.rows["L1.2"].cells["therefore"], "Other phones agree (their MD5 sums match)")
++        self.assertEqual(c.rows["L1.2"].cells["from"], "D1.3, D1.5, D1.1")
++        self.assertEqual(c.check(), [])
++
++    def test_text_in_backticks_keeps_its_spaces(self):
++        """A cell is one line with single spaces, except inside backticks, where log text is quoted as written
++        (gtest's `[  PASSED  ]`, DXVK's `Driver   :`); a line break there is a space, as in Markdown."""
++        self.assertEqual(fold.cell_text("DXVK logs  `Driver   : Turnip`\nand  `[  PASSED  ] 3 tests.`  "),
++                         "DXVK logs `Driver   : Turnip` and `[  PASSED  ] 3 tests.`")
++        self.assertEqual(fold.cell_text("`a  |  b`\n`c\n  d`"), "`a  \\|  b` `c   d`", "pipes escaped, breaks made spaces")
++        self.assertEqual(fold.cell_text("an odd ` backtick  here"), "an odd ` backtick here", "no span: collapsed")
++        self.assertEqual(fold.cell_text("``a ` b``   and  ``c  d``"), "``a ` b`` and ``c  d``")
++        root = tree()
++        d = dict(D1, cells=dict(D1["cells"], fact="DXVK wrote `Driver   : Turnip` and the phone read 46.0 °C"))
++        res = run(root, [d, {"edit": "L1.1", "column": "therefore", "old": "The phone sits at its limit",
++                             "new": "The phone sits at its limit (`[  PASSED  ]`)"}])
++        self.assertEqual(res.problems, [])
++        c = chain.Chain(root / "chain", root=root)
++        self.assertTrue(c.rows["D1.6"].cells["fact"].startswith("DXVK wrote `Driver   : Turnip` and the phone"))
++        self.assertTrue(c.rows["D1.1"].cells["fact"].endswith("Refined by D1.6."))
++        self.assertEqual(c.rows["L1.1"].cells["therefore"], "The phone sits at its limit (`[  PASSED  ]`)")
++        # a later mark rewrites the cell: the spaces survive it
++        res = run(root, [{"staged": "TTD2", "action": "fold", "link": 1, "kind": "D", "checked": "repo",
++                          "cells": {"fact": "The phone read 45.0 °C", "label": "[F7]", "source": "notes"},
++                          "marks": [{"id": "D1.6", "how": "refined", "note": "x"}]}])
++        self.assertEqual(res.problems, [])
++        c = chain.Chain(root / "chain", root=root)
++        self.assertTrue(c.rows["D1.6"].cells["fact"].startswith("DXVK wrote `Driver   : Turnip` and the phone"))
++        self.assertTrue(c.rows["D1.6"].cells["fact"].endswith("Refined by D1.7."))
++
+     def test_a_write_that_fails_puts_everything_back(self):
+         """All or nothing: marks and edits past a full page's reserve, or an edit that cannot apply, leave every
+         file as it was."""

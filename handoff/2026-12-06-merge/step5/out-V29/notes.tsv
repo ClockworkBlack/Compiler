@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UJD11	hold	12	D12.15, D12.449, UND6 (held 5 Dec)	the cited section quotes only patch 0026, '10 to 17% faster' and 'up to 2x faster'; the other patch numbers and nogmemstack are not in it	no: scope judgement; D12.449 folded the same README's mesh patches, but those bear on Ocarina's mesh path, these on nothing here
+UJD12	fold	12	D12.352, D15.5, L11.61, D11.199, D11.23, D11.35	the staged 'per-draw' is Vulkan's pipelineFragmentShadingRate (from has_attachment_shading_rate)	yes
+UJD26	fold	12	D11.36, D11.185, D11.228, L12.75, D12.15	none; folded only the issue's claim, as the firmware names are standing	yes
+UND6	hold	12	D12.74, D12.15	none	yes
+UKD6	fold	12	D11.27, D12.47, D12.425, D12.439, D11.253	none; the build table holds only build, date, version and extensions, the fact-check the rest	yes
+UUD4	fold	12	D12.378, D12.444, D12.352, D15.10, D15.34	none; computeDerivativeGroupLinear is set on every chip, not under has_getfiberid as the staged sentence could be read	yes
+YBD10	held	12	D12.312, D12.23, D15.21, D15.20	none	yes
+TUD8	fold	12	D16.13, D12.423	the string starts with 'Tip: ' in the source	yes
+TUD27	fold	12	D12.10, D12.31, D12.440	none	yes
+TXD12	hold	12	D12.46, TWD14 (this batch), KBD16 (staged)	the cited section lacks the Galaxy S25, 8-22 s, the 17 s crash, the prewarm change and the hash	yes
+TWD14	fold	12	D12.46, L3.15, D12.262, D12.389, D3.41	none; the staged line's spill and wrap parts are standing and not folded again	no: three relayed claims with no device named; folded as [report]
+TTD15	fold	12	D12.434, D7.29, L10.5	none	yes
+NED1	hold	12	D12.26, D12.64	the cited section names the tags and newreleases.io links only, no README text	yes
+NED2	hold	12	D12.26, D12.64, D12.35	none	yes
+NED3	hold	12	D12.29	the cited section has no README quote	yes
+YRD4	fold	18	D18.109, D18.100, D18.86, D7.23, D7.151, D10.163	none	yes
+KTD10	fold	12	D12.46, L3.15, L7.57, D3.60	the cited section gives no device, date or figures; the staged figures are from Swap2-Native's note, not readable here	no: folded in the section's weaker wording; the staged figures could not be checked
+KVD4	fold	12	D12.46, D6.2	the section gives no date, device model or frame rate; 'unanswered' against the staged 'open'	no: folded in the section's wording; the staged device and date could not be checked
+JXD1	hold	12	L12.6	the staged recount (900, gmail.com 122) depends on the cut-off date	yes
+JXD2	hold	12	D15.22, D12.132, D12.170, D12.72	none	yes
+YVD2	hold	12	D11.185, D11.88, D12.250, D11.36, D15.8	none	yes
+YVD3	hold	12	D12.30	none	yes
+YVD4	hold	12	D12.30	none	yes
+YVD5	hold	12	D12.30	none	yes
+YVD6	hold	12	D12.2, D12.423	none	yes
+ZAD8	fold	12	D14.116, D12.455, D12.250, D15.52, D11.267	the staged line omits the driconf second queue for Android's framework engine	yes
+ZID6	fold	12	D12.105, D12.352, D12.316, D12.60	the staged 20 Mar is maintenance9's author date; it landed on 1 May 2026	yes
+ZID9	fold	12	D12.354	none	yes
+ZJD4	fold	12	D12.7, D12.105, D12.310, D12.72, D16.13	the report names neither commit; both read at the origin	yes
+JFL1	hold	13	D7.101, D5.214, L5.75, D5.181, L5.86, C7.3	the throttle's 0.1-0.2 W (0.3 W at free clocks) against the staged 'a tenth of a watt or less'	yes
+TUL1	fold	13	D17.50, D17.21, D13.131, L13.57	none	yes
+TUL2	fold	13	D17.50, D17.21, D13.57, D13.309, C13.8	none	yes
+UXL1	hold	13	D13.78, L13.34, D13.15, D2.9	none	no: scope judgement; it closes report 04's dc zva point, which D13.78 already contradicts
+UXL2	fold	13	D13.42, D13.264, D10.66, L5.75	none	yes

@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines-index.schema.json",
+ "line_schema": "kit/judge/schemas/lines.schema.json",
+ "folders": [
+  {
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/judge/lines/2026-12-04-fold7-runs.json",
+   "lines": 43,
+   "status": {
+    "has a fail": 28,
+    "needs a person": 10,
+    "passed once": 5
+   }
+  },
+  {
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-measurement-gaps.json",
+   "lines": 14,
+   "status": {
+    "not graded": 14
+   }
+  },
+  {
+   "folder": "2026-12-04-gemini-research",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-research.json",
+   "lines": 116,
+   "status": {
+    "not graded": 116
+   }
+  },
+  {
+   "folder": "2026-12-04-gemini-research-2",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-research-2.json",
+   "lines": 74,
+   "status": {
+    "not graded": 74
+   }
+  },
+  {
+   "folder": "2026-12-04-grading",
+   "file": "chain-inbox/judge/lines/2026-12-04-grading.json",
+   "lines": 12,
+   "status": {
+    "not graded": 12
+   }
+  },
+  {
+   "folder": "2026-12-04-merged-branches",
+   "file": "chain-inbox/judge/lines/2026-12-04-merged-branches.json",
+   "lines": 13,
+   "status": {
+    "has a fail": 10,
+    "needs a person": 1,
+    "passed once": 2
+   }
+  },
+  {
+   "folder": "2026-12-04-queue",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue.json",
+   "lines": 2195,
+   "status": {
+    "not graded": 2195
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-12-fold7-heat-fix-link5.json",
+   "lines": 12,
+   "status": {
+    "has a fail": 2,
+    "needs a person": 6,
+    "passed once": 4
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-12-fold7-heat-fix-link5-2.json",
+   "lines": 5,
+   "status": {
+    "has a fail": 1,
+    "needs a person": 1,
+    "passed once": 3
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-labels",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-labels.json",
+   "lines": 1345,
+   "status": {
+    "not graded": 1345
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-mesa-link12.json",
+   "lines": 130,
+   "status": {
+    "has a fail": 48,
+    "needs a person": 2,
+    "passed once": 80
+   }
+  },
+  {
+   "folder": "2026-12-04-sonnet-max-research-village-encoder",
+   "file": "chain-inbox/judge/lines/2026-12-04-sonnet-max-research-village-encoder.json",
+   "lines": 10,
+   "status": {
+    "not graded": 10
+   }
+  },
+  {
+   "folder": "2026-12-04-upstream-check-and-fixes",
+   "file": "chain-inbox/judge/lines/2026-12-04-upstream-check-and-fixes.json",
+   "lines": 14,
+   "status": {
+    "not graded": 14
+   }
+  },
+  {
+   "folder": "2026-12-05-exam",
+   "file": "chain-inbox/judge/lines/2026-12-05-exam.json",
+   "lines": 72,
+   "status": {
+    "not graded": 72
+   }
+  },
+  {
+   "folder": "2026-12-05-expert-measurement-gaps",
+   "file": "chain-inbox/judge/lines/2026-12-05-expert-measurement-gaps.json",
+   "lines": 31,
+   "status": {
+    "not graded": 31
+   }
+  },
+  {
+   "folder": "2026-12-05-fold7-kernel-source",
+   "file": "chain-inbox/judge/lines/2026-12-05-fold7-kernel-source.json",
+   "lines": 22,
+   "status": {
+    "not graded": 22
+   }
+  },
+  {
+   "folder": "2026-12-05-gemini-b-c-checked",
+   "file": "chain-inbox/judge/lines/2026-12-05-gemini-b-c-checked.json",
+   "lines": 58,
+   "status": {
+    "not graded": 58
+   }
+  },
+  {
+   "folder": "2026-12-05-kit-caps",
+   "file": "chain-inbox/judge/lines/2026-12-05-kit-caps.json",
+   "lines": 1,
+   "status": {
+    "not graded": 1
+   }
+  },
+  {
+   "folder": "2026-12-05-predictive-models",
+   "file": "chain-inbox/judge/lines/2026-12-05-predictive-models.json",
+   "lines": 18,
+   "status": {
+    "not graded": 18
+   }
+  },
+  {
+   "folder": "2026-12-05-probe-tiles",
+   "file": "chain-inbox/judge/lines/2026-12-05-probe-tiles.json",
+   "lines": 1,
+   "status": {
+    "not graded": 1
+   }
+  },
+  {
+   "folder": "2026-12-05-wave-and-battery-tests",
+   "file": "chain-inbox/judge/lines/2026-12-05-wave-and-battery-tests.json",
+   "lines": 3,
+   "status": {
+    "not graded": 3
+   }
+  },
+  {
+   "folder": "pool",
+   "file": "chain-inbox/judge/lines/pool.json",
+   "lines": 30,
+   "status": {
+    "has a fail": 11,
+    "needs a person": 10,
+    "passed once": 9
+   }
+  }
+ ]
+}

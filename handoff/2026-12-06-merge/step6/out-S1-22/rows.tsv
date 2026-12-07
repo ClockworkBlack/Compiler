@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L19.59	ok	D19.326, D19.318, D19.261 via chain show; src: dolphin Source/Android (44f6a703)	none	none
+L19.60	partly	D19.2, D19.360-362, D19.241, D19.254, D19.270, L19.32; src: dolphin git log (d02fc5f4 2026-11-08, f5438ce0 2026-10-04, 98c229ef 2026-09-18, f0ef8001 2026-10-19, 847ac88a 2026-11-27, 97b33a25/47075151 2026-10-31)	'The other Oct-Dec 2026 changes' includes the hotkey threads, whose commit 98c229ef is dated 18 Sep 2026 (only its battery fix f0ef8001 is 19 Oct); the range is wrong for that item.	Change 'The other Oct–Dec 2026 changes not in tag 2609' to 'The other Sep–Dec 2026 changes not in tag 2609'.
+L19.61	ok	D19.353, D19.363, D19.15, L19.19, C19.3; src: dolphin tags 2512/2603/2606/2609	none	none
+L19.62	ok	D19.365, D19.366, D19.60, D19.144, D19.31; src: dolphin git show 480968f0 (in tag 2609)	none	none
+L19.63	ok	D19.384, D19.385, D19.48, S19.13, O19.6; research/adreno-830/notes/platform-vendor-features.md:552	none	none
+L19.64	wrong	L19.16, D10.259, D18.29, D10.261, D7.118, D7.119; platform-vendor-features.md:352,661	Names 'Samsung's fallback list'; D10.259's source says the category can come 'from AOSP's fallback list (one line, "com.android.printspooler,7") or from an installer's category override'. Samsung's list is not what the source read.	Replace 'unless Samsung's fallback list or the installer gives it the game category (D10.259)' with 'unless AOSP's fallback list or the installer gives it the game category (D10.259)'.
+L19.65	ok	D19.370, D19.37, S19.8; src: dolphin Source/Android/.../features/DocumentProvider.kt exists, UserDataActivity per D19.370	none	none
+L19.66	ok	D19.375, D19.61, D19.13, D16.20; src: dolphin strings.xml 937-949	none	none
+S19.4	ok	D19.6, D19.9, L19.2, D19.110, D19.298, D19.336; src: dolphin SettingsFragmentPresenter.kt:1600, strings.xml:310; kit/f7kit/nfl.py:62	none	none
+S19.8	ok	D19.9, D19.37, D19.53, D19.116, D19.370; src: dolphin strings.xml:334-340, SettingsFragmentPresenter.kt:2046-2067; kit/f7kit/nfl.py:49-61,118	none	none
+S19.12	ok	D19.46; kit/manifests/soh-oot-n64.json lines 18-36	none	none
+S19.13	ok	D19.47, D10.172, D19.48, L19.14, D19.384, S10.10	none	none
+B20.1	ok	D7.14, D7.36, D7.42, D7.43, D20.70-72; ran f7 heat log on the 5 logs: HOT, HOT, WARM, HOT, WARM as stated; B20.2 carries the replacing mark and the same stage	none	none
+B20.2	ok	D7.14, D7.36, D7.43, D7.50, D20.70-72, D20.78; f7 heat log on six logs gives HOT, HOT, WARM, HOT, WARM, HOT; kit/f7kit/verify.py:34-37 (four logs); kit/tests/test_measure.py:38-59; git log (LOWER_IS_BETTER fee60fe4, 5 Dec)	none	none
+C20.1	stale	L5.40, L5.43, L20.4, C5.29, D5.192, C5.7; chain-inbox/2026-12-04-gemini-research/verification/verify-T7.md:68; gemini-research-2/verification/verify-V3.md:150; L20.13, O20.6, C20.4	The gate 'at the title screen after it settles, battery 30 °C or less' is T7's first design, which V3 corrected: L20.13 reads the start at the home screen before the game opens (the title screen adds a few hundredths of headroom), and O20.6 (the protocol C20.4 adopts) gates at the home screen with BAT 27 °C or less. C20.1 carries no mark for this.	Append to the first cell: 'Refined by L20.13, O20.6: the gate is read at the home screen before the game opens, with battery 27 °C or less.' (and in the status: 'the corrected protocol is C20.4's').
+C20.2	ok	L20.2, L20.3, L5.42, L20.40; D20.7-9, D20.14, D20.40, D5.212	none	none
+C20.3	ok	L20.4-6; verify-T7.md section 5 items 1-6; D20.23, D20.43; C7.8 carries 'Refined by C20.3'	none	none
+C20.4	ok	L20.10-13; verify-V3.md:30-31 (minutes 10-30 critique), O20.6	none	none
+C20.5	ok	L20.14-17; chain-inbox/2026-12-05-predictive-models/frame-model.json (g0 7.95668, g1 0.01306, alpha 0.83, c_g 3.719, cool chain 6.03 + 0.02527 D, relative_error_new_view 0.1705)	none	none
+C20.6	ok	L20.17, L20.18; predictive-models README:7; windows.tsv run-e 1,073-1,113 s (rec_ms 54.3-66.7 at ~3,080 draws); frame-model.json draws_for_20fps_cpu_chain 1740	none	none
+C20.7	ok	L20.19, L20.20; frame-model.json cluster_use and parameters (bR 0.95, bE 0.6, throttled 0.65/0.7); D18.180, D18.181 refine it	none	none
+C20.8	ok	L20.30-32; chain-inbox/2026-12-05-predictive-models/time-to-status.tsv (house 0.70: 46 s; 0.50: 202 s, hi 825 s); D5.255, D5.194	none	none
+C20.9	ok	L20.33, L20.34	none	none
+C20.10	ok	L20.21, L20.14, D20.53, O20.12	none	none
+C20.11	ok	D20.40, L5.36	none	none
+C20.12	ok	L20.23-26, D20.43, C7.8	none	none
+C20.13	ok	L20.27, L20.28, D20.55 (21.9 to 28.9 fps, 7.0 gain), O20.6	none	none
+L20.1	ok	D20.1, D20.3, D20.4, D20.5 (AOSP lines as cited)	none	none
+L20.2	ok	D20.7-9, D20.14, D7.45; replaced-mark names L20.40, which does what it says	none	none
+L20.3	wrong	D20.13 (polling_time <0x0a 0x1e 0x1e 0x1e 0xe10>: 10 s, 30 s, 30 s, 30 s, 3600 s), D20.10, O20.1	Says 'cached about every 37 s (D20.13)'; D20.13 and its source give 30 s.	Replace 'about every 37 s' with 'about every 30 s'.
+L20.4	ok	D20.24, D20.19, D20.22	none	none
+L20.5	wrong	D5.77, D5.78, D5.91, D5.92, D5.93, D20.55, D20.23; verify-T7.md section 5 item 5	Says 'the 24 → 29 fps between run A's and run E's house'; the sources give 21.9 fps (run A, D5.77) and 28.8-29.7 (run E, D5.92; 28.9 in D20.55), a 7 fps gain, about 30 %.	Replace '24 → 29 fps' with '22 → 29 fps'.
+L20.6	ok	D5.91-93, D20.24	none	none
+L20.7	ok	D5.79, D5.80, D5.94-96, D11.6, L11.3, L11.27, L5.67; arithmetic 81.4x660/1200=44.8, 75.2x734/1200=46.0, 64.5x900/1200=48.4 (L11.27 writes 48.3); 4761/1555=3.06, 1200/443=2.71	none	none

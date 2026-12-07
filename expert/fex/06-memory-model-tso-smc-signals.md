@@ -68,7 +68,7 @@ critical section              the store at the section's end faults and delivers
 | `TSOEnabled` | true | GPR loads and stores become acquire/release; LOCK ops are atomics | Off: "Highly likely to break any multithreaded application" |
 | `VectorTSOEnabled` | false | vector loads get `dmb ishld` after, vector stores `dmb ish` before | A barrier per SSE/AVX access; slow |
 | `MemcpySetTSOEnabled` | false | REP MOVS and REP STOS copy element by element with TSO accesses | Off: they use plain loads and stores, or FEAT_MOPS `cpy`/`set` when the host has MOPS (`DEF_OP(MemCpy)`, `DEF_OP(MemSet)`) |
-| `HalfBarrierTSOEnabled` | true | unaligned TSO accesses are back-patched to plain access plus a barrier | Off: back-patched to a plain access with no barrier (`UnalignedHandlerType::NonAtomic`). The option text warns: "aligned loadstores through the same code now become non-atomic" |
+| `HalfBarrierTSOEnabled` | true | unaligned TSO accesses are back-patched to plain access plus a barrier; the option text warns this "can be dangerous due to aligned loadstores through the same code now become non-atomic" | Off: back-patched to a plain access with no barrier (`UnalignedHandlerType::NonAtomic`) |
 | `StrictInProcessSplitLocks` | false | the unaligned-atomic emulation takes a process-wide lock for accesses that cross 16 bytes or a cache line | Serialises every split lock in the process |
 | `KernelUnalignedAtomicBackpatching` | true | asks a patched kernel to back-patch unaligned atomics itself | Needs downstream FEX kernel patches (section 5) |
 | `VolatileMetadata` | true | PE volatile metadata tells FEX which instructions need TSO | Windows only; see [09](09-wine-arm64ec-and-wow64.md) |

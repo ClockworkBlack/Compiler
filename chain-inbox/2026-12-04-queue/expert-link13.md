@@ -1,0 +1,33 @@
+# expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
+
+> **Slice:** `expert-link13` · **Prefix:** `QE` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 10 of 11) (src)
+
+Two sections of the expert stack note on the Windows path, re-read at the pinned FEX and Mesa trees. The finding that matters: FEX sets `tu_override_uncached_as_cache_coherent=true` on the Unix side under Wine, but the Mesa commit that brought the option (`103887766cb`) was committed on 8 May 2026, after the Mesa main of 25 April that GameNative's default Turnip Gen8 V30 is built from, so on V30 FEX's setting most likely does nothing; the expert note left this as a lead. Also new: FEX under Wine never offers SVE, and the default values of the six options GameNative's presets touch.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 3. Who translates what on the Windows path | [expert/01](../../expert/01-stack-on-the-fold7.md), section 3 | QED1–QED6 | D14.17 (ARM64EC against x86-64 DXVK on an AYN Thor), D2.9 (FEX presents no SVE; from a feature table) |
+| 5. FEX sets a Turnip option for you | [expert/01](../../expert/01-stack-on-the-fold7.md), section 5 | QED7–QED11 | — |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| QED1 | FEX (pin `efe2bb7c6373`) is two DLLs under Wine: `Source/Windows/ARM64EC/libarm64ecfex.def` names `libarm64ecfex.dll` (64-bit, ARM64EC: exports `ProcessInit`, `ThreadInit`, `BeginSimulation`, `DispatchJump`, `NotifyMemoryAlloc` and the other memory hooks), and `Source/Windows/WOW64/libwow64fex.def` names `libwow64fex.dll` (32-bit code: the `BTCpu…` set, including `BTCpuSimulate` and `BTCpuProcessInit`) | [doc] | src | [expert/01](../../expert/01-stack-on-the-fold7.md), section 3 | link 13: which FEX module a crash names tells 64-bit from 32-bit code (the Rockstar launcher's helpers) |
+| QED8 | In Mesa (pin `d6cc2dc2e495`) `tu_override_uncached_as_cache_coherent` is a drirc option, default false ("Only useful under x86 emulation where memory accesses tend to be atomic", `src/freedreno/vulkan/tu_drirc_gen.py`). When it is on and the device has cached-coherent memory, `tu_device.cc` records `preferred_uncached_as_cached_index`, and `tu_knl.cc` allocates each request whose flags are DEVICE_LOCAL, HOST_VISIBLE and HOST_COHERENT without HOST_CACHED as that cached-coherent type | [doc] | src | [expert/01](../../expert/01-stack-on-the-fold7.md), section 5 | link 12: DXVK's and VKD3D's upload buffers become CPU-cached under FEX |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- `expert/01-stack-on-the-fold7.md`, section 5, says whether V30 contains `103887766cb` "is not known" and dates the commit 1 May 2026. That is its author date; it was committed to Mesa on 8 May 2026, after V30's Mesa base of 25 Apr (chain D12.60), so V30 lacks it unless its fork carries it. Staged as QED10 and QEL1.

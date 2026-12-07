@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QTD2	fold	19	D10.173, L13.48, D19.204, D19.195	the staged second sentence ('whether the 8 Elite reports HWCAP2_AFP was not read') is stale since D10.173 (5 Dec, afp listed); left out	yes
+QVD4	fold	19	D19.113, D14.150 (find: descriptor pool; no Dolphin line holds it)	none (the 'high-water mark' written as the code's cumulative counter m_descriptor_set_count)	yes
+QWD9	fold	19	D19.40, D19.244, B19.1 (find: Storage Access Framework, getFolderPaths, game folder rescan; none holds it)	none	yes
+QWD26	fold	19	D19.55, D19.53, D19.88, D19.112, D19.124, D19.228, L19.20	none; folded as two parts, GN7.ini's EFB and XFB lines left to D19.55	yes
+QYD14	fold	19	D19.115, D19.80, O19.12, L19.27, L19.32	none; 'arrived in Nov 2025' written as the merge date (22 Nov 2025); the texture-decoder half (D19.115) and PrecisionFrameTiming (D19.80) left out as held	yes
+QZD20	fold	19	D19.250, D19.121, L19.30, D19.245	none	yes
+QZD3	fold	19	D19.141, D19.200, D19.188, D19.115	none in the figures; the Belongs-to note's 'six days before' correction is moot (the report now says four days); the d182533d part is D19.141 and the Jit64 and cubeb merges are left out as not about the phone	yes
+VED20	hold	14	D14.30, D14.158, D14.159, D14.32, B14.7, B14.11	none (correct at the source)	yes
+VND26	fold	14	L14.9, D14.15, D14.32, D14.100, D14.133	the staged formula 'size / 010' is 'size / 100' at the source and in the report; the version range (2.7 to the pin; 2.4.1 printed MiB) added from the source	yes
+VND5	held	14	D14.123, D14.125, D14.107, D14.48, L14.22, C14.4	none; its Belongs-to reading (a 3.2 arm carries the bug) is moot on Turnip without maintenance10, as D14.123 says	yes
+VZD19	hold	13	D13.51, L13.28, L13.61 (find: SIGNAL_FOR_PAUSE, SA_RESETHAND: nothing)	none (correct at the source)	yes
+WED21	held	13	D13.60, D13.62, D13.64, L13.36, D13.76	none	yes
+WMD8	hold	12	D12.83, D12.338, B12.5	none (correct at the source)	yes
+NUD2	fold	8	D8.1, D1.21, D8.9, D8.10, O8.5	none	yes
+TJD4	fold	5	D5.203, D5.44, D18.27, D20.67, O10.7; staged twins TQD20, TSD19	none; folded as two parts	yes
+TJD12	fold	5	D5.47, S5.4, D5.37, D10.1	'Samsung does not say what the sliders mean in MHz' is 'unverified' in the source; the 'performance range' wording has no quote in the notes and is left out	yes
+TGD7	fold	5	D5.9, D5.10, L5.36, D5.228, D5.52, L5.4	the frozen text's 'GPU near 1,050 GHz' is '1,050 MHz' in the report; its last sentence (worked table in notes not stored) is about the staging and is left out	yes
+KZD16	held	10	D20.65, D10.102, D10.134, D10.141, D7.67	the frozen text's 'time in 10 s units' is '10mS' (10 ms) at the source	yes
+UED27	fold	10	L10.5, D7.29, D16.5, D10.40, D7.24	none	yes
+UHD10	fold	11	D11.2, D11.3, D5.134, D3.2	none (the comparator, the standard part, is the note's reading in its section 7; staged twin UJD16)	yes
+UTD3	fold	19	D19.48, D10.37, D10.165, D10.34, D10.69, L10.18, L19.14, S19.13, O19.6	the staged method name getAngleDebugPackage is in no repository file and could not be read at its origin (AOSP not local): left out	yes
+TWD13	fold	18	D5.36, D5.78, D11.81, C5.17, L11.27, D18.76, L10.35, O9.21, O20.7	the staged text drops 'to a prime core' and 'if the pace line shows'; written as the source has them	yes
+TND16	fold	7	L7.13, L7.2, D5.9, D5.8, D11.45, D7.21	none (the central figures give an exponent of 1.86, the low end of the stated 1.9–2.1)	yes
+KCD7	fold	16	D16.23, D16.22, D17.12, L16.18, D12.57	none in the text; label [doc] lowered to [report], as report 02 names no source for the line	yes
+KCD4	fold	13	D4.34, O13.6, C13.7, C4.9, D8.54, L13.24	none (the release record in the pool is cut after 'EA, Ubisoft', so 'Rockstar' is report 01's alone)	yes
+KGD4	fold	19	D19.33, L19.18, D11.43	the staged text credits all four points to Retro Game Corps; the report credits it with Vulkan and ARMSX2/NetherSX2 only, the resolution advice is the report's own	yes
+ZCD10	held	14	D14.7, S14.6, C14.2, D14.151, L14.3	none	yes
+ZFD14	fold	14	D14.23, D14.39, D14.21	none	yes
+QBL2	held	8	C8.6, O8.7, D8.51, O8.1, O8.8, L8.20	none	yes
+VKL3	hold	14	D14.61, D14.108, D14.102, D14.41, D14.22, L14.14, L14.34	2.4.1 does bound queued submissions at 32 in its submission queue; 3.2's staging change is a raise, not a missing cap	yes
+TPL2	fold	5	D5.207, D11.40, D5.8, D20.27, L5.77, L5.27	none in the figures; the Magic7 Pro time-constant clause left out (its fits are in no chain line); XUD6 written as its chain ID D5.207	yes
+XXL5	held	7	L7.36, D5.72, D5.74, D3.31, D3.28, O9.13, O9.40, C5.30, D5.243, L7.16	none	yes
+TRO1	held	20	O20.1, D20.12, D7.40, D20.7, D20.9, L20.3, O20.23, O20.4, O20.16, D5.227, D7.37	none in the question as staged; its source asks it of One UI 9, the staged text of 'this firmware'	yes

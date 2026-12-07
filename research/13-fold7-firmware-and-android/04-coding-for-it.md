@@ -22,14 +22,14 @@ How to write, build, install and profile code for the Fold 7 without root: the C
 ## 4.2 The CPU (Oryon)
 
 - **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].
-- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].
+- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7-other: Geekbench, Jul 2025].
 - **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), "The phone"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.
 - **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.
 - **Compiler flags:**
   - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);
   - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;
   - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].
-- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].
+- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7-other: Geekbench].
 - **x86 memory order in FEX:**
   - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.
   - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].
@@ -38,9 +38,9 @@ How to write, build, install and profile code for the Fold 7 without root: the C
 
 ## 4.3 The GPU (Adreno 830)
 
-- **Vulkan version: 1.3.284.** The owner's driver says so [F7: the 1 December log], and every stock Adreno 830 driver in FauxVkDB through June 2026 says the same, including the Fold 7's One UI 9 driver (ten builds, 163–171 extensions) [F7/8E: FauxVkDB]. Vulkan 1.4 on this phone means a non-stock driver: Turnip builds report 1.4.335 to 1.4.368, and Qualcomm's own driver packages report 1.3.351 (891.x) or 1.4.295 (an 849 package) [8E: FauxVkDB]. The first draft's "later firmware drivers reach 1.4" was wrong.
+- **Vulkan version: 1.3.284.** The owner's driver says so [F7: the 1 December log], and every stock Adreno 830 driver in FauxVkDB through June 2026 says the same, including the Fold 7's One UI 9 driver (ten builds, 163–171 extensions) [8E: FauxVkDB, other Adreno 830 phones]; [F7-other: FauxVkDB, another owner's SM-F966U]. Vulkan 1.4 on this phone means a non-stock driver: Turnip builds report 1.4.335 to 1.4.368, and Qualcomm's own driver packages report 1.3.351 (891.x) or 1.4.295 (an 849 package) [8E: FauxVkDB]. The first draft's "later firmware drivers reach 1.4" was wrong.
 - **What the owner's driver offers** (from Banana Native's log, 1 December) [F7]: push descriptors (32), dynamic vertex input, null descriptors, 8-bit indices, geometry and tessellation shaders, subgroups of 64, buffer device address, update-after-bind, display timing; no placed memory maps.
-- **Extensions not on stock drivers:** `VK_QCOM_tile_memory_heap` and `VK_QCOM_tile_shading` appear only in Qualcomm's own 891.14 package [8E: FauxVkDB comparison, W12]; `VK_QCOM_queue_perf_hint` is on no Adreno 830 driver (W12). The first draft suggested the tile extensions; they are not available with the system driver.
+- **Extensions not on stock drivers:** `VK_QCOM_tile_memory_heap` and `VK_QCOM_tile_shading` appear only in Qualcomm's own 891.14 package [8E: FauxVkDB comparison, W12]; [F7-other: its stock side, another owner's SM-F966U]; `VK_QCOM_queue_perf_hint` is on no Adreno 830 driver (W12). The first draft suggested the tile extensions; they are not available with the system driver.
 - **Qualcomm's best practices** (checked against Qualcomm's own source text) [doc]:
   - prefer Vulkan;
   - keep each render pass in GMEM: clear or don't-care loads, don't store depth you don't need, and back transient attachments with lazily allocated memory;
@@ -58,7 +58,7 @@ How to write, build, install and profile code for the Fold 7 without root: the C
 - **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.
 - **Target SDK.**
   - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.
-  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7: property dump], and refuses to install apps that target below 24 [doc].
+  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7-other: property dump], and refuses to install apps that target below 24 [doc].
   - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).
   - API 37 brings Android 17's rules.
 - **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.

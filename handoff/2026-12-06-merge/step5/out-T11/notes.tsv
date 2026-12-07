@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TND20	fold	5	D5.236, D5.44, D5.211	none	yes
+TND21	fold	5	D10.24, L10.14, D7.17	none	yes
+TND24	fold	5	D5.162, D10.73, D20.40, L5.73	staged [lead] (4,272 mAh seen only in a search summary) is overtaken by D5.162 (Samsung UK states it); folded only the 3.88 V provenance and the 16.6 Wh	yes
+TND26	fold	5	D5.8, D5.209, S5.1	staged caveat 'temperatures and runtimes come from different runs' belongs to the h coefficient, left out	yes
+TND27	fold	5	D5.209, D5.113, D5.154	the note's open-phone reading of the grid left out (contested by its verification)	yes
+TND29	fold	5	D5.162, D5.144, D5.212, D5.180	none; the verification's caveats added	yes
+TPD10	held	5	TMD7 (batch T10), S5.1, D5.51	none	no: TMD7 lacks the tablet back-clip coolers (clip ranges unknown) and the 158.4 mm height
+TPD11	held	5	TMD6 (batch T10), D5.51, L5.27	none	no: twin TMD6 lacks 'room temperature not stated'; add it to TMD6's fact if the lead wants it
+TPD12	held	5	TMD10 (final-T01), D5.51	none	yes
+TPD13	held	5	TMD11 (batch T10), C5.19, D5.51	none	yes
+TPD14	fold	5	D5.245, D5.53, D5.244	none; the quote added from the same file's row cooling-charging-46	yes
+TPD15	fold	5	D5.53, D5.247, O9.8	none	yes
+TPD16	fold	5	D5.8, D11.40, D5.114, D5.200	the staged citation names 'Claims'; the figures are in the same file's 'New findings the researcher missed', item 8 (added to the source)	yes
+TQD27	held	5	TMD1 (batch T10), D5.18, D5.24, D5.57, D20.2, D20.4	none	no: TMD1 lacks the forecast range 0-60 s and the NaN clause
+TQD30	fold	5	D5.53, D5.245, L20.29	none	yes
+TQD31	fold	5	D5.8, D11.40, D5.207, TND5 (batch T10)	the Find N5's and S25 Ultra's best / lowest / mean added from the same table	yes
+TQD32	held	5	TND5 (batch T10), D5.207, D5.8	none	no: TND5 lacks the Fold 7's 2.6 loops in Steel Nomad Light
+TRD3	held	5	TND10 (batch T10), S5.2, D5.210	none	yes
+TRD4	held	5	TND10 (batch T10), S5.2	none	yes
+TRD8	fold	5	S5.1, D5.51, L5.27; TND26 (this file), TND11 (batch T10)	the spreading ratios and the Fold 6's 51 °C left out (in TND26 and TND11)	yes
+TRD9	fold	5	S5.2, S5.1, D5.154, D7.21	none	yes
+TRD15	fold	5	C5.1, D5.33	none; 'mode and cooling changed together' added from the row's own wording	yes
+KLD1	fold	5	D20.2, D20.4, D5.18, TMD1 (batch T10)	none	yes
+QAD38	hold	5	S5.1, D5.87	none	yes
+QBD14	held	5	D5.198, D5.225, D5.112, D5.226	none	yes
+XOD2	fold	5	D5.9, D5.135, D5.211, D11.41	the game behind IT Home's 4.1 W (Genshin) and the interpolation added from report 12's evidence W5-10	yes
+TNL1	fold	5	C5.11, D5.209, D5.8, D5.51, S5.1	From widened (TPD16, D5.209, C5.11); the Fold 8 clause added	yes
+TNL2	fold	5	D5.9, L5.36, D5.134, D5.211	'near a quarter of full power' (resting on staged TBL1) written as the verification's 'a small fraction of peak'	yes
+TPL3	fold	5	D5.207, D11.40, D5.8, L5.27	From widened (TQD31, D5.207)	yes
+TRL1	hold	5	C5.17, L5.36, D5.9, D5.10, D5.95	none	yes
+KWL1	hold	5	C5.13, C5.14, L5.37, L5.65, D10.51	none	yes
+QAL2	held	5	L5.65, D5.199, D5.161, C5.14, L5.37	QAL2's 'top pair at 0.73 and under' is partly overtaken by D5.161, as L5.65's mark says	yes
+QAL3	held	5	L5.79, D5.253, D5.251, C5.29	none	yes
+QAL6	held	5	L10.24, D5.221, D5.60, L10.38, C5.18	none	yes

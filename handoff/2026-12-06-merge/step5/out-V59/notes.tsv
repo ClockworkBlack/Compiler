@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QUD20	held	19	D19.66, D19.64	none	yes
+QUD21	held	19	D19.64, L19.23	none	yes
+QUD22	hold	19	D19.62, D19.59, D19.14	none	yes
+QUD23	hold	19	D19.9	none	yes
+QUD24	fold	19	L19.16, D19.55, D19.79	none	yes
+QUD25	fold	19	D19.79, D19.81, L19.16	none	yes
+QUD26	hold	19	D19.31	none	yes
+QUD27	hold	19	D19.115, D19.141, D19.7	none: the staged 'FPS arithmetic' is the commit's Windows-only cast fix	yes
+QUD28	hold	19	D19.92	none	yes
+QUD29	hold	19	D19.141, D19.115	ec36fce7 is first in 2506 (git tag --contains), not 2509 as staged	yes
+QUD30	fold	19	D19.9, D19.119	none	no: scope borderline, a Dolphin internal that bears only on a graphics change made mid-session
+QUD31	hold	19	L19.41, D19.115, D19.141	none	yes
+QUD32	hold	19	D19.31	none	yes
+QUD33	hold	19	D19.133, D19.92	none	yes
+QUD34	fold	19	D19.92, D19.63	the staged 'presenting frame N waits for N-1' is, in the code, a wait after N's submit and before N+1 is recorded	yes
+QUD35	fold	19	D19.14, D19.59, D19.137, D19.75, D19.13	none	yes
+QUD36	hold	19	D19.10, D19.61, D19.254	none	yes
+QUD37	hold	19	D19.59, D19.62, D19.14	none	yes
+QUD38	fold	19	D19.64, D19.66	none	no: scope borderline, pokes are a small cost, but the path differs on an Adreno
+QUD39	hold	19	D19.146, D19.59, L19.21, D19.14	none	yes
+QKD5	held	19	D19.136	none	yes
+QKD7	held	19	D19.62, D19.55	none	yes
+QKD9	hold	19	D19.137, D19.14	none	yes
+QOD3	held	19	D19.61, L19.50, D19.240	none	yes
+QOD4	hold	19	D19.61, D19.10	none	yes
+QOD5	hold	19	D19.254, D19.67, D19.10	none	no: the merge hash and pull request number are in no chain line, held back as identifiers of a change the chain states
+QOD6	hold	19	D19.35	none	yes
+QOD7	fold	19	D19.92, D19.75, D19.63, D19.9	none	yes
+QOD8	fold	19	D19.75, L19.26, D19.18, QVD2	none	yes
+QOD9	fold	19	D19.61, D19.133, D19.240, L19.50, O19.8	none	yes
+QVD1	hold	19	D19.138, D19.14, D19.59, D19.4	none	yes
+QVD2	held	19	D19.75, D19.59, D19.18	none	yes
+QVD3	fold	19	D19.63, D19.92	none	yes
+QVD4	hold	19	D19.92	none	yes

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TFD1	fold	5	D5.31, D18.29, O11.4, L10.29, D5.203	none	yes
+TJD10	fold	5	D5.31, D18.29, TFD1	staged paraphrased the Levant quote; source wording used; US quote left to TFD1	yes
+TJD11	fold	5	D5.31	staged left the tester unnamed; W2's re-check names it	yes
+TJD1	fold	5	D5.246, D5.35, D5.53, D5.238	staged gave no commit; W6 names 72b1dfeb	yes
+TJD2	fold	5	D5.236, D5.9, D5.10, D10.24	inner screen at 700 nits: the note's 2.09 W, recomputed 2.10; written as about 2.1 (W10-5's table)	yes
+TJD3	fold	5	D5.236, TJD2	the quoted sentences give 1,409 only; 1,408 is the evidence table's; written so	yes
+TJD5	fold	5	D18.27, D18.41, D10.24	none	yes
+TJD6	fold	10	S10.8, D5.43, D5.44	none	yes
+TJD8	fold	5	D5.9, D5.10, D5.117	evidence W11-11's row says Pixel 9 Pro XL; the file is the Pixel 9 Pro (its re-check); staged right	yes
+TJD9	fold	5	D5.9, TJD2, TJD8	none	yes
+TJD13	fold	5	D10.168, D5.125, D5.31, D5.37, D4.4	SamMobile gives the per-game steps in Hz; staged said frame rate	yes
+TJD14	fold	10	C10.1, S10.1	none	yes
+TLD5	fold	18	D5.186, D5.13, O9.5, D11.19, D18.24	none	yes
+TLD6	fold	18	D18.47, L18.24, D5.50, L18.7	none	yes
+TLL2	fold	18	D18.89, D18.91, D18.95, L18.23, C5.2, D18.46	staged's 'the F7 build keeps its own rule (D18.46)' is stale: build 5 picks #710 (D18.91); rewritten; TLD3's log lines dropped	no: rewritten from the staged text (stale clause, re-grounded on chain lines)
+TFD3	fold	18	C20.7, O20.8, L10.11, D5.31	none	yes
+THD4	fold	18	D18.23, C5.1	Getting-Higher-FPS line 11 advises 'Cool phone' and line 32 names 'below 45 °C at start'; staged said no start temperature is given; written as no temperature advised	yes
+THD3	fold	5	D5.33, D18.16, D5.42, C5.13, L5.26	none	yes
+THD5	fold	5	C5.13, D5.36, D5.24, D11.95	line 13 says 'one handheld', not the project's own test phone; left out	yes
+THD6	fold	18	D7.61, D7.79, D18.137, D5.25, C5.3, L11.11	staged's mirror-preview-branch note not checkable here; left out	yes
+THD10	fold	18	D18.23, D7.4, D5.33, O9.5	none	yes
+THD12	fold	5	D3.19, D5.49, C5.13	none	yes
+THD13	fold	5	S5.1, C5.11, D5.53	staged 'clip-on cooler' not in the quotes; written 'a cooler'	yes
+THD14	fold	5	D5.46, D5.126, L5.19, S5.5	none	yes
+THD15	fold	5	D5.47, D5.125, TJD13	none	yes
+THD18	fold	5	D5.8, D5.240, D10.138	none	yes
+THD19	fold	5	D5.37, D10.6, C10.2	none	yes
+TFL1	fold	5	L10.29, D5.31, D5.53, D18.29, O11.4	From changed: TFD2 dropped (another batch), L10.29 and TJD13 added	yes
+TFL2	fold	18	C20.7, O20.8, L10.11, L10.35, D5.42, C5.14	the cap of D5.42 (partly replaced) is now conditional: 'when Samsung caps the app' (C5.14); From re-grounded	yes
+TFL3	fold	11	D11.3, D11.46, D11.82, L11.26, D5.215	FOLDED.tsv row QAD9 -> D10.135 appears wrong (QAD9 is D5.215); named D5.215	no: rests on TFD5, decided in another batch
+TJL2	fold	5	D5.31, C5.13, C5.14, L5.37, D11.62	staged rests on C5.13 (replaced by C5.14): the fixed-ceiling wording rewritten; conclusion unchanged	yes
+TJL1	hold	5	D5.9, L5.36, D5.236, D5.111, O9.2	budget from D5.9 (partly replaced by L5.36); 707 vs 419 nits mixes two reviewers' units; O9.2 does not ask for brightness	yes
+THL1	hold	5	C5.13, C5.14, L5.26, L5.37, D5.16	C5.13 replaced by C5.14 (load as well as heat); THL1 reads 'follow temperature'	yes
+TKL1	fold	18	C5.8, D5.28, D18.52, D18.102, S18.12, O18.2	none	no: rests on TKD1, TKD3, TKD5, TKD8, decided in another batch

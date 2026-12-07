@@ -2,19 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 0; not cited: 7.
-- Sections: 41; in the chain: 0; not cited yet: 41.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 10 ready to fold in, 29 need a label first, 2 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Files: 7; cited by the chain: 3; not cited: 4.
+- Sections: 41; in the chain: 20; not cited yet: 21.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 0 need a label first, 19 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
 ## Files no chain line cites
 
 - `00-ai-rules.md`: What an AI may do in Mesa, FEX, DXVK and Dolphin
-- `01-stack-on-the-fold7.md`: How the four projects meet on the owner's phone
 - `CHANGELOG.md`: Changes to the expert files
-- `CONVENTIONS.md`: How the expert files are written
-- `README.md`: Expert notes on Mesa, FEX, DXVK and Dolphin
 - `REFRESH.md`: Keeping the expert files current
 - `pins.json`: JSON object: `_comment`, `verified_on`, `projects`
 
@@ -28,15 +25,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| Mesa | **not cited yet** |
-| FEX | **not cited yet** |
-| DXVK | **not cited yet** |
-| Dolphin | **not cited yet** |
-| This repository's own rules still apply | **not cited yet** |
-| Writing a patch here without breaking a rule there | **not cited yet** |
-| How to check | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | (by its parent section) |
+| Mesa | (by its parent section) |
+| FEX | (by its parent section) |
+| DXVK | (by its parent section) |
+| Dolphin | (by its parent section) |
+| This repository's own rules still apply | (by its parent section) |
+| Writing a patch here without breaking a rule there | (by its parent section) |
+| How to check | (by its parent section) |
+| Not covered | (by its parent section) |
 
 ### 01-stack-on-the-fold7.md
 
@@ -46,26 +43,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Who translates what on the Windows path | **not cited yet** |
-| 4. How a setting reaches each layer | **not cited yet** |
-| 5. FEX sets a Turnip option for you | **not cited yet** |
-| 6. The GPU, as each project sees it | **not cited yet** |
-| 7. What DXVK at the pin needs from the driver | **not cited yet** |
-| 8. Turnip's debug flags in the container | **not cited yet** |
-| 9. Which file to read for a symptom | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as QDD1 |
+| 2. Map | **not cited yet**; staged as expert-link14-01 |
+| 3. Who translates what on the Windows path | **not cited yet**; staged as QED1 |
+| 4. How a setting reaches each layer | D12.179, D12.180, D12.196 |
+| 5. FEX sets a Turnip option for you | D12.453, D13.299, D13.310 |
+| 6. The GPU, as each project sees it | D19.61 |
+| 7. What DXVK at the pin needs from the driver | D12.454, D14.343, D14.344, D17.67 |
+| 8. Turnip's debug flags in the container | D12.181 |
+| 9. Which file to read for a symptom | **not cited yet**; staged as expert-link12-01 |
+| Invariants | **not cited yet**; staged as QDD1 |
+| Pitfalls | **not cited yet**; staged as QDD1 |
+| How to check | D14.342 |
+| In flux at the pin | D12.452 |
+| Terms | **not cited yet**; staged as expert-link13-01 |
+| Not covered | **not cited yet**; staged as QFD11 |
 
 ### CHANGELOG.md
 
 - **Title:** Changes to the expert files
-- **Labels used:** none
+- **Labels used:** [F7] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 ### CONVENTIONS.md
@@ -76,14 +73,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Who reads these files | **not cited yet** |
-| 2. Rules of evidence | **not cited yet** |
-| 3. The shape of a file | **not cited yet** |
-| 4. Anchors, and the checker | **not cited yet** |
-| 5. Writing for an AI reader | **not cited yet** |
-| 6. Never in these files | **not cited yet** |
-| 7. Dolphin: one extra rule | **not cited yet** |
-| 8. Keeping the files current | **not cited yet** |
+| 1. Who reads these files | **not cited yet**; staged as expert-nolink |
+| 2. Rules of evidence | D4.49, D4.50 |
+| 3. The shape of a file | **not cited yet**; staged as QCD1 |
+| 4. Anchors, and the checker | D4.51 |
+| 5. Writing for an AI reader | **not cited yet**; staged as JKD1 |
+| 6. Never in these files | D4.52 |
+| 7. Dolphin: one extra rule | **not cited yet**; staged as QMD6 |
+| 8. Keeping the files current | **not cited yet**; staged as expert-nolink |
 
 ### README.md
 
@@ -93,9 +90,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| What Claude may do in each project | **not cited yet** |
-| How it stays correct | **not cited yet** |
-| For an AI session: start here | **not cited yet** |
+| What Claude may do in each project | **not cited yet**; staged as QFD1 |
+| How it stays correct | D4.53 |
+| For an AI session: start here | **not cited yet**; staged as QCD5 |
 
 ### REFRESH.md
 
@@ -105,10 +102,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Steps | **not cited yet** |
-| 3. What goes stale first | **not cited yet** |
-| 4. Doing a large refresh with several agents | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as expert-nolink |
+| 2. Steps | **not cited yet**; staged as expert-nolink |
+| 3. What goes stale first | **not cited yet**; staged as WMD1 |
+| 4. Doing a large refresh with several agents | **not cited yet**; staged as expert-nolink |
 | How to check | **not cited yet** |
 | Not covered | **not cited yet** |
 

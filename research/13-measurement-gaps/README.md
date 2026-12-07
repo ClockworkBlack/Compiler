@@ -6,7 +6,7 @@ Author: Claude (Anthropic), 4 December 2026. The request was expert-level knowle
 - the CPU side of the heat budget;
 - other ways to read the GPU clock, such as Perfetto, which was never tried.
 
-Status: **nothing in this folder was run on the phone.** It is reading (the phone's 1 December log, Android 16's source, Qualcomm's and Samsung's published kernel source for the same chip, Perfetto's source, the measurement literature) plus recalculation. Every command below is untested on the Fold 7. Labels are the FPS research ones: **[F7]**, **[8E]**, **[other]**, **[doc]**, **[vendor]**, **[report]**, **[inferred]**, **[lead]**.
+Status: **nothing in this folder was run on the phone.** It is reading (the phone's 1 December log, Android 16's source, Qualcomm's and Samsung's published kernel source for the same chip, Perfetto's source, the measurement literature) plus recalculation. Every command below is untested on the Fold 7. Labels are the FPS research ones: **[F7]**, **[F7-other]**, **[8E]**, **[other]**, **[doc]**, **[vendor]**, **[report]**, **[inferred]**, **[lead]**.
 
 How it was made, in the chain the repository already uses ([MERGE.md](MERGE.md) describes the chain and has the lines to paste):
 
@@ -17,7 +17,7 @@ How it was made, in the chain the repository already uses ([MERGE.md](MERGE.md) 
 ## 1. Bottom line
 
 1. **The GPU clock can very probably be read for every app, with no root, through Perfetto.** Android 16 opens the kernel's `power/gpu_frequency` event to adb on retail builds **[doc]**, and Qualcomm's driver for this chip sends it at every clock change (read in the Galaxy S25+ kernel source, not the Fold 7's) **[doc]**. It does not depend on the app, so it would cover GameNative and Dolphin, which have no clock log of their own. A 20-second test decides it (section 4).
-2. **That event gives the clock now, not the heat cap.** The cap has to come from the driver's own files. Banana Native reads two of them on this phone **[F7]**; whether adb may read them has never been tested. The kit's line "this firmware does not let adb read the GPU clock" comes from a test fixture, not from the phone.
+2. **That event gives the clock now, not the heat cap.** The cap has to come from the driver's own files. Banana Native reads two of them on this phone **[F7]**. adb cannot read the clock file: `f7 doctor` found `gpuclk` unreadable on 2 Dec (chain D11.12) and read it as Permission denied on 3 Dec, while `max_pwrlevel` and `thermal_pwrlevel` (both 0) were readable **[F7]** (`chain-inbox/2026-12-04-fold7-runs/data.md`, RD4). The kit's line "this firmware does not let adb read the GPU clock" comes from that live read (`kit/f7kit/doctor.py`), not from a test fixture.
 3. **Perfetto was ruled out once, for a different job.** FPS report 07 calls it "not usable for these games". That is true only of its frame-timing source. Its clock, heat and battery sources work for any app.
 4. **Report 12's "about 20 fps at full clock" is a lead, not a result.** The log's own check does not hold: the eleven heavy five-second windows marked 160 MHz read 210–305 ms and those marked 222 MHz read 209–346 ms **[F7]**. The clock in each line is one reading at the end of the window. The honest outer bound is 28–64 ms at 1,200 MHz (16–36 fps); if the clock label is simply one window late it is 38–47 ms, which is still 20 fps. So 20 is the likelier answer, and 30 is not excluded **[inferred]**.
 5. **The strict floor test is harder than it reads.** "No minute over 1 % late" passes reliably only when the true late share is about 0.5 % or less: at 0.6 % a 30-minute run fails by chance about one time in three **[inferred]**. In Banana Native one step-up (about 30 frames) fails a minute on its own, so count late events as well as late frames.
@@ -48,7 +48,7 @@ Rules for new text and for the kit (the full list is the note's Levers table):
 - A **min-to-max of sightings is not a bound**. Write "seen: 443–967 MHz (2 sessions)".
 - **Two digits at most** on anything uncertain (the GUM's rule, section 7.2.6) **[doc]**.
 - A number carried from **another device keeps its device label and gets no ± of its own**. Same-model phones differed by 10–12 % in one 2019 study on other chips **[other]**.
-- In the kit: add a Wilson interval and a late-event count to `floor_test()`; drop `low1_fps` from `compare()` and `repeatability()` under a cap; refuse to print "wins" below four runs per arm.
+- In the kit: add a Wilson interval and a late-event count to `floor_test()`; drop `low1_fps` from `compare()` and `repeatability()` under a cap; refuse to print "wins" below four runs per arm. *Done 5 Dec 2026 (`kit/f7kit/stats.py`; chain D7.54).*
 
 ## 3. The CPU side of the heat budget
 
@@ -103,7 +103,7 @@ Detail, the full 30-minute trace config and the SQL: [notes/gap-gpu-clock-reader
 | Method | Gives | Needs | Will it work here | 
 |---|---|---|---|
 | Perfetto, `power/gpu_frequency` | The clock now, at every change, for any app. 0 while the GPU sleeps | adb; no root, no debuggable app | Probably. Android 16 opens it to adb **[doc]** and the S25+ driver source sends it **[doc]**. Perfetto's maintainers only guarantee such events on Pixels, and one older Qualcomm phone lacked it, so test first |
-| The driver's files (`gpuclk`, `max_gpuclk`, `thermal_pwrlevel`, `gpubusy`) | Clock, cap, busy share | adb | Unknown. Banana Native, an ordinary app, reads the first two on this phone **[F7]**, so Samsung's rules are wider than Qualcomm's reference for apps. adb is a separate user and has never been tried |
+| The driver's files (`gpuclk`, `max_gpuclk`, `thermal_pwrlevel`, `gpubusy`) | Clock, cap, busy share | adb | Unknown. Banana Native, an ordinary app, reads the first two on this phone **[F7]**, so Samsung's rules are wider than Qualcomm's reference for apps. adb is a separate user: `f7 doctor` got Permission denied on `gpuclk` (2 and 3 Dec) but read `max_pwrlevel` and `thermal_pwrlevel` (0 and 0, 3 Dec) **[F7]** (chain D11.12; `chain-inbox/2026-12-04-fold7-runs/data.md`, RD4); `max_gpuclk` and `gpubusy` untried |
 | `/sys/kernel/gpu/gpu_clock`, `gpu_max_clock` | Clock and cap in MHz | adb | Unknown |
 | `dumpsys thermalservice`, cooling devices | A level number, not MHz | adb | May show nothing: on a Galaxy S25 the cooling devices read 0 while the GPU was capped **[8E]** |
 | A logging patch in the GameNative F7 build | Clock and cap in GameNative's own file | a fifth patch | Likely, since Banana Native F7 (target SDK 35) already reads both files **[F7]** |
@@ -146,7 +146,7 @@ Not applied to the older reports by this study; [MERGE.md](MERGE.md) lists each 
 |---|---|---|
 | The log's two clock steps give the same full-clock time, about 40 ms, about 20 fps | Report 12 | A lead: 28–64 ms outer bound, 38–47 ms if the clock label lags. 30 fps is not excluded |
 | Perfetto is not usable for these games | FPS 07 section 2; `cross-pacing-measurement.md` | Only its frame-timing source is not. Its GPU clock, CPU clock, heat and battery sources are, and were never tried |
-| This firmware does not let adb read the GPU clock | `kit/README.md`, `kit/f7kit/bench.py` | Unknown: never tested on the phone. The kit also reads `gpu_busy_percentage`; the file to try is `gpubusy` |
+| This firmware does not let adb read the GPU clock | `kit/README.md`, `kit/f7kit/bench.py` | True for the clock file: `f7 doctor` read `gpuclk` as unreadable on 2 Dec and Permission denied on 3 Dec **[F7]**; the cap step (`thermal_pwrlevel`) was readable (chain D11.12; `chain-inbox/2026-12-04-fold7-runs/data.md`, RD4). The kit also reads `gpu_busy_percentage`; the file to try is `gpubusy` |
 | For GameNative and Dolphin the GPU clock is invisible | implied throughout | Very probably readable through Perfetto; the cap is the open part |
 | Replay and encoder threads use little CPU | Report 12, evidence L4 | True at the 3–5 fps of the hot session. At 20 fps the same per-frame cost is about two full cores |
 | `DM_VK_AFF_ALL=63` is a late A/B | Report 12, proof plan item K | Worth an early A/B after run A, as an experiment with an unknown sign |

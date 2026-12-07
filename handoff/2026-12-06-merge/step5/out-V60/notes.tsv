@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QVD5	hold		D19.92, L19.31	the staged 'in release 2509': ec940e6a is first in tag 2506 (git tag --contains)	yes
+QVD6	hold		D19.63, D19.66, D19.67	none: the trigger table of section 6 matches VKGfx.cpp, VKBoundingBox.cpp and VKTexture.cpp at the pin	no: the list of waiting submits could instead be folded as refining D19.66
+QVD7	hold		D19.63	none (VKGfx.cpp lines 350-357 at the pin)	no: could be held as D19.63 if the ring-full submit is judged trivial, or folded as refining it
+QVD8	hold		D19.110, D19.9	none (report only for the layouts; section 7)	yes
+QVD9	hold		D19.63, L19.23	none	no: the discard and clear passes could be read as tiler facts worth folding
+QVD10	fold	19	D19.63, L19.12, L19.23, D19.36	the staged list omits the staging-texture readback copies and the perf-query reset, which the code shows; written from the code	yes
+QVD11	fold	19	D19.63, L19.23	none; the staged 'in release 2512' confirmed as the first tag	yes
+QVD12	hold		D19.116, D19.117, L19.29, S19.8, D19.136	none: Constants.h lines 88 and 95 and VKStreamBuffer.cpp line 54 at the pin match	no: the large-upload path could be read as a custom-texture fact worth folding
+QVD13	hold		D19.62, D19.14, D19.135	none: VKTexture.cpp lines 90-94 at the pin	yes
+QVD14	hold		D19.110	none (report only, section 10)	yes
+QVD15	hold		D19.133	none (section 11)	yes
+QVD16	fold	19	D19.60, D19.144, O19.14	none	yes
+QVD17	fold	19	D19.25, D19.21, D18.96, D14.287	none	yes
+QVD18	fold	19	D19.67, D19.21, D19.240	none	yes
+QVD19	fold	19	D19.21, D19.51, D18.96, D14.289	none	no: the fallback alone may be too small to fold; could be held as D19.21
+QVD20	fold	19	D19.142, L19.35	none	no: overlaps staged QUD14 (another batch), which names the SPIR-V files
+QVD21	fold	19	D19.142, L19.35, D19.14, D19.59, D3.21	none	no: overlaps staged QUD13, QUD14 and QUD35 (another batch)
+QVD22	fold	19	D19.92, D19.75, L19.31	none; the thread formulas are D19.75	yes
+QVD23	hold		D19.66, D19.55	none: GraphicsSettings.cpp lines 196 and 223; Data/Sys/GameSettings/GN7.ini read at the pin	yes
+QVD24	hold		D19.254, D19.67, D19.10, D19.61	none: git show -s and git merge-base --is-ancestor at the pin	yes
+QVD25	fold	19	D19.2, D19.3, D19.4, D19.137, D19.138	none	yes
+QVD26	fold	19	D19.144, O19.14, D19.60	none; the I1 clause left out	no: an inferred crash path; whether a fold ever raises the image count on this phone is unknown
+QVD27	hold		none in the chain	none (report only, Pitfalls P6)	yes
+QVD28	hold		O19.14, D19.144	none	yes
+QVD29	hold		D19.31, D19.35	none	yes
+QOD10	hold		D19.92, D19.60	none: EmulationFragment.kt line 259 names the thread at the pin	no: the thread name could instead refine D19.92's list of thread names
+QOD11	fold	19	D19.60, D19.144, O19.14	none	yes
+QOD12	fold	19	D19.60, D19.144, D19.51	the staged 'no posture or hinge handling': the code offers a 'Hinge Angle' sensor input (DolphinSensorEventListener.kt line 223); written from the code	yes
+QOD13	fold	19	D19.51, D19.60	none	yes
+QOD14	fold	19	D19.60, D19.81, D19.175	none; the staged 'Jul 2025' is 26 Jul 2025	no: overlaps staged QZD8 (another batch)
+QOD15	fold	19	D19.67, D19.12, L19.25	none	yes
+QOD16	fold	19	D19.67, D19.12, D19.10, L19.25	none	yes
+QOD17	hold		D19.129, D19.90	none: NativeConfig.cpp lines 101-103, BooleanSetting.kt line 20 and MainSettings.cpp line 65 at the pin	no: the Dual Core check could be folded as refining D19.129
+QOD18	fold	19	D19.79, D19.80, L19.27, D19.75, D19.63, B19.1	none	yes

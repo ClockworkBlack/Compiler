@@ -48,6 +48,7 @@ Full table and sources in [fps notes](../fps/notes/ocarina-adreno830-driver-mesh
 |---|---|---|---|
 | AYN Odin 3 | Kokiri, standing | Qualcomm system `0x80320048` / Turnip v27.0.0-R3 | about 38 ms / 46 ms GPU; about 24.5 / 20.5 fps **[8E]** |
 | POCO F7 Ultra | Kokiri, heaviest view | Qualcomm 891.14 / Turnip Gen8 V39 | 22.7–23.3 / 12.0–12.1 fps **[8E]** |
+| POCO F7 Ultra | Kokiri, 22 Nov, after the runner's shuffle rewrite | Turnip Gen8 V39 (891.14 not rerun) | 19.4–20.8 fps, GPU 40.1–40.7 ms **[8E]** (*added 4 Dec 2026; chain D18.13*) |
 | POCO F7 Ultra | Hyrule Field, grass high | Qualcomm 891.14 / Turnip Gen8 V39 | 25.6 / 22.5 fps **[8E]** |
 | POCO F7 Ultra | Castle Town | Swap2-Turnip 0.1.0 → 0.1.1 (faster shuffles) | 10.3 → 12.6–13.1 fps **[8E]** |
 

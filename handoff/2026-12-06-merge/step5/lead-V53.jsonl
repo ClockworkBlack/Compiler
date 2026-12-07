@@ -1,0 +1,3 @@
+{"staged": "TYD1", "fix": [["source", "\"Verdict table\" (framegen-upscaling-20)", "\"Claims\", row framegen-upscaling-20"]], "why": "the verification file has no 'Verdict table' heading; its rows are under 'Claims'"}
+{"staged": "TQD24", "fix": [["source", "\"Verdict table\" (row 32)", "row 32"]], "why": "the verification file's rows are under no heading of their own (as the chain cites its row 27)"}
+{"staged": "TQD17", "fix": [["source", "\"Verdict table\" (row 43)", "row 43"]], "why": "the verification file's rows are under no heading of their own (as the chain cites its row 27)"}

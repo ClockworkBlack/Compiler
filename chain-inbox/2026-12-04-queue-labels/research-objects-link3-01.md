@@ -1,0 +1,43 @@
+# research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
+
+> **Slice:** `research-objects-link3-01` · **Prefix:** `KR` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 12 of 20) (marked `src` or `repo`)
+
+The most important finding is upstream's own measurement of the cold-cache cost on an AYN Odin 3, re-read in PR #660: stock v0.3.51 skipped 6,109–22,634 draws on a fresh start and ran 41.2–51.2 ms a frame against 37.7–38.0 warm; the 200 ms waits cut the skips to 1,655–3,531 (KRD4). Ocarina's 3,587 effect compute programs are too many to prewarm, so a first effect costs up to 150 ms and may then be skipped; Qualcomm compiles of these took 1–4.5 s (KRD6–KRD8). Release v0.3.13 claimed about 26–30 fps in Kokiri Forest on Qualcomm's own driver, device unnamed (KRD18). Already held or staged: the Fold 7 Prepare of 35,045 shaders (THD8), the memory-map arena (D7.23, YPD4), the Lon Lon Ranch kills (D7.11, TWD2), the compile slots by available memory (TKD1). Not traced: the Galaxy S25 log at 58,437 maps and the 0 of 762 runs for #267.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 2.1 Shaders built while you play | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.1 | KRD1, KRD2, KRD3; the Fold 7 Prepare: nothing new, staged as THD8 | D18.34 (42,848 shaders) |
+| 2.2 Draws skipped while pipelines compile | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.2 | KRD4, KRD5; compile slots: nothing new, staged as TKD1 | D6.22, D6.30, D6.11 |
+| 2.3 Effects missing or frozen the first time (compute) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.3 | KRD6, KRD7, KRD8 | — |
+| 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.3 | KRD9 (the first report and the phone's logs are staged in slice research-objects-link6-02) | D6.16 |
+| 3.10 Candidates found by other runners of the same game | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.10 | KRD10, KRD11, KRD12 | — |
+| 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2 | KRD13, KRD14, KRD15 | — (RAM saver's caps: staged as XED9, YED7) |
+| 4.3 Long sessions: memory maps and low-memory kills | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.3 | KRD16, KRD17 | D7.23 and YPD4 staged (the arena, 45,498 maps after 185,000 frames); D7.11 (Lon Lon Ranch kills); D3.11 |
+| 4.5 Smaller texture, terrain and HUD reports | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.5 | KRD19, KRD20; the phone's damaged-file stand-in line is staged in slice research-objects-link6-02 | — |
+| 6. Fixed problems (history) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 6 | KRD18 | D6.2 (the compute mesh path since v0.3.12), D6.27 (#772) |
+| 4.6 Candidates from other runners, not yet seen on Banana | [objects/02](../../research/objects/02-gold-flash.md), section 4.6 | KRD10, KRD11, KRD12 (the same candidates as 01 section 3.10, plus the one-frame-in-70 sun figure in KRD12) | — |
+| 7. Reporting upstream | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 7 | nothing new: where to post and what a report holds (method) | D6.1 (no report from this phone is posted) |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| KRD7 | On an Adreno 840 phone with Qualcomm 891.14 (15 Nov 2026), the Deku Seed shot's effect compute shader compiled for 3.5–4.4 s on the replay thread, three more of 3.5–4.4 s came at about frame 6,000; the picture and input stopped for that time (`rendering.md`, "A new compute pipeline stopped the frame for seconds") | [other] (an Adreno 840 phone) | src | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.3 | link 3 |
+| KRD16 | A Galaxy S25 log on v0.3.20 used 58,437 of 65,530 memory maps 32 s into Ocarina. Not found in #248 (no log) or #338 (54,322–57,807 at its counts); needs the issue that holds it | [lead] | report | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.3 | link 10; adds to D3.11 |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| KRL1 | A cold cache costs this game more than pop-in: on an Odin 3 stock v0.3.51 ran 3.2–13.5 ms a frame slower than warm for the rest of the run (41.2–51.2 against 37.7–38.0 ms), and still 0.4–2.3 ms slower with the 200 ms waits (38.4–40.0 ms). A test run on a cache that is not warm measures the warm-up, as C18.3 says, and its frame times run slower too | KRD4, KRD8, C18.3 | link 18 (C18.3) |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None.

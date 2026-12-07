@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UCD1	fold	18	L7.39, D7.33, D18.20, D18.140, D3.14	none (the note's table says only 'games that follow their measured rate'; the code's opt-in row confirms the staged text)	yes
+UCD4	fold	18	D3.14, D18.22, L3.26, L3.10	none; the switch name and restart are added from game.tsv line 209	yes
+TWD6	fold	18	D3.71, D6.96, D18.117, D18.130	none	yes
+TWD7	fold	18	D3.75, D12.465	none	yes
+TWD13	fold	18	D5.36, D5.364, D7.4	none	yes
+TWD18	fold	18	D3.11, D7.11	the staged 'Hyrule Field and Dodongo's Cavern' is the report's 'Hyrule and Dodongo crashes' (written as the report gives it)	yes
+TWD19	held	18	D3.62, D3.8, D18.12	none	yes
+TPD1	fold	18	D7.2, D18.22, D3.62, D3.8	none; the verification row is added to the source	yes
+TPD4	fold	18	D18.22, D18.94, D18.20, S18.8, O18.11, C18.3	the wiki sentence names no phone; the staged 'maintainers' Adreno 840 phone' is the note's reading, said so	yes
+TXD3	fold	18	D18.107, D18.122, D3.11, D10.166	the staged 'read on the maintainers' phone' : line 252 names no phone (the note's test phone is an Adreno 840), said so in the label	yes
+TXD5	held	18	KBD17 (staged, V51), D18.122, D18.107	none	yes
+TXD7	held	18	D2.71, D3.13, D17.62	the staged line says the replay lacks all three inputs; report 07 says only motion vectors	yes
+TXD11	fold	18	D3.12, D18.34, D3.57	the staged 'game note line 377' is lines 293 and 309 at v0.3.54	yes
+TXD13	fold	18	D3.12, D4.5	the staged 'multi-core Prepare' is report 06's 'multi-core post-processing' of a PC/Mac desktop packer	yes
+TXD15	hold	18	D4.39	none	yes
+TXD19	fold	18	D3.29, D18.25, D5.287, D11.95	none; the commits are added from frame-rate.md line 425	yes
+TXD29	fold	18	D3.21, D18.44, D18.32	none	yes
+TXD30	fold	18	D3.66, D3.67, D18.23, D5.3	none; the CPU figures are D3.66's and are left out	yes
+TXD31	fold	18	D4.32, D4.66, D3.73, D6.80	none	yes
+UBD5	fold	18	D7.73, D18.238, D12.46, D7.23	the staged text credits the 17.7–19.4 ms p95 to one prewarm build at a time; memory.md line 513 credits it to the remembered-shader hold, one at a time came later (written as the source gives it)	yes
+UBD10	fold	18	D18.190, D16.87, D18.127, D7.137	none	yes
+UBD11	fold	18	D3.78, D18.16, D7.137, D18.127	none; its Banana Native half is D3.78's and is left out	no: the line is about GameNative's tracker, so link 16 may fit better than 18; the rule allows only a later link
+UBD12	fold	18	D18.4, D18.125, B18.8, D18.3	none	yes
+YPD5	fold	18	D18.99, D18.85, D18.174, D18.112	none	yes
+YRD2	fold	18	D7.23, D18.238, D18.132	none	yes
+YRD6	fold	18	D7.23, D18.99, D11.258	none	yes
+YRD9	held	18	D18.133, D18.132, D18.134, D7.23	none	yes
+YRD10	fold	18	D18.99, D11.258, D18.161, D7.23	none	yes
+KTD1	fold	18	D6.5, S18.6, D6.29, D6.13	the staged '#210', 'it slowed some phones' and v0.3.40's '16 Nov' are not in section 1.1 and the release notes could not be reached: left out; v0.3.54's switch table gives the reason as 2.3x GPU time on an Adreno 840	no: the release-note quote and #210 could not be checked here; the line keeps only what section 1.1 and the v0.3.54 files show
+KTD14	fold	18	D6.70, D6.74, D6.52, O9.36, KQD10 (staged)	none	yes
+KVD2	fold	18	D3.62, D18.124, D18.12, D7.3	the staged 'n = 2 against 3' and 'both 95 % intervals cross zero' could not be read at the game note (unreachable); written as the notes give it ('not separable')	yes
+KVD3	fold	18	D18.12, D3.62, S18.5	none (read at v0.3.54 rather than f885e9e7; the same text)	yes
+KUD1	fold	18	D18.189, D18.4, D18.44, C5.9	the staged details beyond the dossier (screen from 1 s, slot cuts on memory, RAM saver Strong 1, Turnip keeps 1, the 90 s and 200 s runs) could not be read here and are left out; the dossier's 204 s for 177 compiles is added	yes
+KUD2	fold	18	C18.3, D18.44, D3.21, KQD7 (staged)	none against the report (1.5 s = 1,466 ms); the log could not be re-read	no: the log's figures (4,250 of 4,389, 3.6 s, 616 compute) could not be re-read here; only the 3,634, about 1.5 s and one skip are in the report

@@ -288,7 +288,7 @@ Host-side only, by a human who discloses AI help. Never instruction handlers.
 
 ## How to check
 
-- Build the unit tests for Android and run `Tools/run-unit-tests-android.sh` from the test binaries folder; pass is `Total failed tests: 0`.
+- Build the unit tests for Android and run `Tools/run-unit-tests-android.sh` from the test binaries folder; a pass is gtest's `[  PASSED  ]` line with no `[  FAILED  ]` line, not the script's "Total failed tests" total, which sums every entry's exit status, the pushed Sys/ folder included ([09, section 5](09-testing-debugging-tools.md#5-running-the-tests)).
 - `MovI2R` tests compare emitted constants against expected values (`MovI2R_32BitValues`, `MovI2R_Rand`, `MovI2R_LogImm`, `MovI2R_ADP`, `MovI2R_ADRP`); `Arm64Emitter` tests check `ABI_CallFunction()` argument shuffling including cycles (`CallFunction_TwoRegistersCycle`, `CallFunction_EightRegistersMixed`).
 - On the phone: compare the same scene with the JIT and with Config › Advanced › CPU Options › CPU Core set to "Cached Interpreter (slower)" to separate JIT problems from emulation problems ([03](03-jit-infrastructure.md#12-the-cached-interpreter)).
 

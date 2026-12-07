@@ -1,0 +1,1 @@
+{"staged": "TVD1", "fix": [["source", "section 2", "section 2; tarikbc/gtav-android, `docs/how-it-works/PERFORMANCE.md` on `main` (read 7 Dec 2026), 'What moved the numbers', rows 'Same with TSO on' and 'Same, TSO on, ... (libcef patch 4)'"]], "why": "the 19.2 ms median and the TSO-on rows are read in the upstream file, which the source cell must name (lead read it, 7 Dec)"}

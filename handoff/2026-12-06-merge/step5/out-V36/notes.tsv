@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+YZD3	fold	13	D13.375, D14.20, D14.67, D14.68	none	yes
+YZD7	fold	13	D17.17, D14.69, D14.34	none (one short clause of the source added)	yes
+YZD8	fold	13	D14.21, D17.3, D15.26	none	yes
+YZD9	fold	13	D17.65, D14.34	none	yes
+YZD12	hold	13	D2.22, D15.43, D13.375; pool PD223-PD230 (staged)	the report's 2 Dec reading vs the pool's tags of 4-6 Dec	no: the tags may be new after 2 Dec, so the dated fact may still be literally true; held so it folds beside the pool's lines
+NHD1	fold	13	D13.15, D13.16, D13.270, D15.26	the cited section 6 holds only 'later this year (2026), per Valve'; the delay, chip and stack are in vulkan/07 section 4 (added to the source)	yes
+NLD1	fold	13	D13.16, D13.270, D13.15	none; Lepton's role is from vulkan/07 section 4, added to the source	yes
+JML1	hold	14	D15.41, L14.24, D14.73, L14.29, C14.4	none at its grounds; the step it prescribes is already in D15.41	yes
+UUL2	fold	14	L14.25, D14.56, D14.166, D16.22, L16.18, O14.3	none	yes
+JHL1	fold	14	L14.25, D14.56, D14.166, C14.1, C14.3, C14.4, O14.11	none	yes
+VEL1	fold	14	L14.29, D14.73, D14.15, D14.31, S14.1, O14.2	none	yes
+VEL2	fold	14	D14.30, D14.159, L14.16, C14.8	none	yes
+VEL3	fold	14	D14.18, D14.83, D14.121, L14.8	none	yes
+VHL1	fold	14	L14.6, D14.19, D14.75, D14.86, L14.30	none	no: 'a switch of driver starts the cache over' holds only where the two drivers differ in a shader-option bit (VHD14), likely for V30 against Qualcomm's driver but not read
+VHL2	fold	14	L14.5, L14.31, L14.42, D14.66, D14.147, C14.3	none	yes
+VHL3	fold	14	D14.85, S14.6, D14.33, C14.8	none	no: 'the one DXVK switch' that trades compile heat for GPU time is the slice's judgement, not shown at a source
+VIL1	fold	14	L14.42, D14.147, D14.184, D14.185, L14.5	none	yes
+VIL2	fold	14	D14.186, D14.187, C12.2, C14.3	none	yes
+VIL3	fold	14	L14.28, D14.32, S14.6, O14.3	none	yes
+VIL4	fold	14	L14.6, D14.19, D14.75, L14.30, D14.25	none	yes
+VJL1	fold	14	L14.18, L15.23, L14.4, C14.2, D14.5	none	yes
+VJL2	hold	14	L14.34, L14.15, D14.22, O14.6	state-object freeing (5c68150f) is for the sampler limit, not a dxvk-cs saving	yes
+VJL3	fold	14	S14.6, C14.8, C7.3	none	yes
+VKL1	held	14	D14.61, D14.41, L14.14, D14.22	none: the D14.41 slip it names is already fixed	yes
+VKL2	fold	14	D14.108, O14.2, O14.4	the stub line is an error-level line, not info-only (the text still holds)	yes
+VKL3	hold	14	D14.108, D14.61, L14.14	v2.4.1's dxvk_queue.cpp line 33 bounds the queue at 32 command buffers	yes
+VLL1	fold	14	D14.108, D14.26, L14.11, O14.2	none	yes
+VLL2	hold	14	D14.26, S14.7, D14.157	the HUD's latency item is Reflex-only (expert/dxvk/08 line 200)	yes
+VLL3	hold	14	D14.177	none	no: a scope call; the facts are true at their sources
+VML1	fold	14	D14.62, D14.167, L7.21, C7.3, C14.4	none	yes
+VML2	fold	14	D14.62, D14.167, D14.26, S14.3	none	yes
+VML3	fold	14	C14.5, B14.4, S14.3, D7.17, D7.64	none	yes
+VML4	fold	14	L14.32, D14.176, D14.88, D14.28, C14.6	none	yes
+VML5	fold	14	D14.36, D14.157, D14.124, S14.2	none	yes

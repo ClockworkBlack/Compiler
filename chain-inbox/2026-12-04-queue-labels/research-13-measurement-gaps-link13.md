@@ -1,0 +1,31 @@
+# research/13-measurement-gaps, link 13: the CPU-heat levers in watts
+
+> **Slice:** `research-13-measurement-gaps-link13` · **Prefix:** `JF` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 4) (marked `src` or `repo`)
+
+The CPU-heat note ranks eight no-root levers by estimated CPU watts saved. Four of them are already staged with their figures (finishing compiles XHD2, keeping busy threads off the prime cores XGL4 and YBD6, the encoder spin TAL3, the Sleep(0) throttle's measured effect YBD8); new here are the note's watt estimates for capping from the first minute, for cutting draws outdoors, for the throttle and for TSO. All four are the note's arithmetic on a standard-8 Elite tuner table (XGD12), not measurements; the one surprise is how cheap TSO is at a 30 cap (about 0.1 W), which supports the standing decision to keep it on.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| Levers | [research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), "Levers" | JFD1–JFD4; ranks 1, 2 and 8 staged as XHD2, XGL4 (with YBD6) and TAL3; rank 4's Samsung report as THD15 | D1.9, D7.7, C7.3, D5.31, L13.20, S13.3 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| JFL1 | Of the CPU levers, the cap and finishing compiles each save about half a watt or more, keeping threads off the prime cores up to about 0.8 W outdoors, while TSO, the Sleep(0) throttle and the spin switch save a tenth of a watt or less; so a heat A/B slot is worth spending on the affinity mask before any of the small switches, and TSO stays on [inferred; every figure an estimate from one tuner's table]. | JFD1, JFD3, JFD4, D1.9, C7.3 | link 13 (and 5) |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None.

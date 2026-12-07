@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QJD8	hold		D19.81, D19.79	none: CoreTiming.cpp lines 158-165 at the pin reset EmulationSpeed in (0, 1) to 1.0 and add the on-screen message	no: could be folded as refining D19.81 with the message text
+QJD9	hold		D19.79, L19.27	the staged 'emulated CPU overclock factor' is the product of the CPU and VI overclocks (CoreTiming.cpp lines 138-141), not the CPU's alone	yes
+QJD10	hold		D19.77	none (CoreTiming.cpp: state-changed callback line 115, save-state load line 231)	no: the slice's fold note calls it chain D19.77; could be held as D19.77 instead
+QJD11	hold		D19.125	none (AudioCommon.cpp lines 89-92)	no: the slice's fold note says held by D19.125; could be held instead
+QND22	hold		D19.101, D19.215, D19.204	none	yes
+QND23	hold		D19.192, D19.193, L19.44	none (JitBase.h line 207; 31ba2af9 dated 18 Sep 2025, in tag 2512)	no: the slice's fold note says held by D19.192 and D19.193; could be held as D19.192 instead of kept staged
+QND25	hold		D19.99, D19.100	not checked at the source (a code recipe)	yes
+QND41	fold	19	D19.122, D19.121	none; added the merge (3fd8d072, 22 Nov 2025) and the tags from git, which the staged line lacks	yes
+QND43	hold		D19.75	not checked at the source (a code recipe)	yes
+QND44	hold		D19.75, L19.26	not checked at the source (a test recipe)	yes
+QGD2	hold		D19.73	none (ShaderCache.h priorities 100, 200, 300)	yes
+QGD5	fold	19	D19.75, D19.18, L19.26	the staged 'otherwise the compiler thread count is used' is not in section 8.3; read in VideoConfig.cpp and added to the source	yes
+QGD6	hold		D19.75, QUD37 (staged)	section 8.3 does not say it; true in the code	no: could be folded with the code added to the source, if QUD37 is not folded
+QGD8	hold		L19.26, QOD18 (staged)	section 8.3 does not say it; true in the code and in expert/dolphin/07 line 172	no: L19.26 says the menu was not read; if QOD18 is not folded, this should fold to answer that
+QOD1	fold	19	D19.244, D19.241	none	yes
+QOD2	fold	19	S19.4, L19.30, D19.110	the note's 'Synchronous' is the code's name; the app shows 'Specialized (Default)'	yes
+QTD1	fold	19	D10.173, D13.226, D19.94	none	no: a JIT detail; in scope only through the phone's AFP (D10.173)
+QTD2	fold	19	D10.173, L13.48	the staged 'not read' is out of date: the 5 Dec cpu log lists afp	no: whether Dolphin 2609b's Android build defines HWCAP2_AFP is not read, hence [inferred]
+QTD3	hold		D19.90	none	yes
+QTD4	hold		D19.204, D19.101, L19.42	none (Jit.cpp lines 1085, 1148, 1150, 1466, 1468)	no: could be folded as refining D19.204 with the four strings to search a log for
+QTD5	fold	19	D19.104, D19.204	none	no: crash internals, folded as what a JIT crash looks like on the phone
+QTD6	hold		none	none (git log since 2025-01-01: 100 commits)	yes
+QTD7	hold		D19.215	not checked at the source	yes
+QTD8	fold	19	D19.100, D19.109, D19.220, O19.3	none	yes
+QTD9	hold		none	not checked at the source	yes
+QTD10	held	19	D19.96	none	yes
+QTD11	hold		D19.73	none (VideoConfig.cpp line 232: CheckForConfigChanges() on after_frame_event)	no: could be folded as the rule that a graphics change applies at the next frame
+QTD12	hold		D19.73, D19.110	none	yes
+QTD13	hold		D19.115	VertexLoaderARM64.cpp is in tag 2609; TextureDecoder_ARM64.cpp is not (git cat-file at tag 2609)	yes
+QTD14	hold		D19.16, D19.141, D19.143	none: master lists Vulkan then OpenGL and moves OpenGL to the front on Android; 2609 pushes OpenGL before Vulkan; f708ac2b is not an ancestor of tag 2609	no: could be folded as refining D19.141 with 'not in tag 2609' and the 31 Aug date
+QTD15	fold	19	D19.16, D19.17, D19.143, L19.3	none	yes
+QTD16	fold	19	D19.163	the staged 'falls back silently' is so for MSAA only; stereo gets an on-screen message	yes
+QTD17	hold		D19.90, D19.66	none (MainSettings.cpp lines 59-65)	no: the earlier wave (QTL2) treated it as D19.90; could be held as D19.90 instead
+QTD18	hold		D19.90	none (Fifo.cpp GPU_TIME_SLOT_SIZE)	yes

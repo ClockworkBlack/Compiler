@@ -7,7 +7,7 @@
 **Status (3 December 2026):**
 - The logging run is done: two sessions on the evening of 2 December, official GameNative, F7 Wine 7013.
 - Steam does not crash. It waits on a download it cannot authorise, so it never starts the game.
-- GameNative patch 0005 removes the need for that download. Its APK, `GameNative-F7-51f07a6` (all five patches, side by side as `app.gamenative.f7`), built on 3 Dec (workflow run 47017894477) and is on `refs/builds/gamenative-f7` for signing. Not yet run on the phone. *Corrected 3 Dec 2026 ([README](README.md), "How they were checked"):* 0005 is written to remove that download; whether Valve's client accepts its manifest and skips the download is untested.
+- GameNative patch 0005 removes the need for that download. Its APK, `GameNative-F7-51f07a6` (all five patches, side by side as `app.gamenative.f7`), built on 3 Dec (workflow run 47017894477); on 3 Dec `GameNative-F7-c0115b2` (0001–0004 and 0006, not 0005) took its place on `refs/builds/gamenative-f7` ([README](README.md), "Build"; chain D16.38). Not yet run on the phone. *Corrected 3 Dec 2026 ([README](README.md), "How they were checked"):* 0005 is written to remove that download; whether Valve's client accepts its manifest and skips the download is untested.
 
 ## Be clear about the odds first
 

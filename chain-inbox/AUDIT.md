@@ -2,63 +2,370 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 378; pass: 378; fail: 0.
-- Lines that touch an existing chain line (compare them first): 14.
+- Staged lines: 1140; pass: 1140; fail: 0.
+- Lines that touch an existing chain line (compare them first): 188.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
+- Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
 ## Touches the chain
 
 | ID | Where | Notes |
 |---|---|---|
-| MD1 | `chain-inbox/2026-12-04-merged-branches/README.md:11` | touches B8.2, D16.34, D8.46: compare before folding in |
-| MD2 | `chain-inbox/2026-12-04-merged-branches/README.md:12` | touches C8.6: compare before folding in |
-| MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5: compare before folding in |
-| MD11 | `chain-inbox/2026-12-04-merged-branches/README.md:21` | touches D5.5, D7.2: compare before folding in |
-| MD12 | `chain-inbox/2026-12-04-merged-branches/README.md:22` | touches C7.6: compare before folding in |
-| XD4 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:10` | touches D7.33: compare before folding in |
-| XD6 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:12` | touches D7.33: compare before folding in |
-| XD7 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:13` | touches D18.27: compare before folding in |
-| XD11 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:17` | touches C5.13: compare before folding in |
-| XD16 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:22` | touches D10.51: compare before folding in |
-| XD24 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:30` | touches D7.37: compare before folding in |
-| XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
-| XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
-| XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
+| RD39 | `chain-inbox/2026-12-04-fold7-runs/data.md:38` | touches S5.1: compare before folding in |
+| RD40 | `chain-inbox/2026-12-04-fold7-runs/data.md:39` | touches S5.1: compare before folding in |
+| QAD38 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25` | touches S5.1: compare before folding in |
+| QGD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:20` | touches S19.2: compare before folding in |
+| QKD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:26` | touches D19.4: compare before folding in |
+| QKD22 | `chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:27` | touches D19.13: compare before folding in |
+| QND8 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:36` | touches S19.1: compare before folding in |
+| QOD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:34` | touches D19.10: compare before folding in |
+| QOD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:35` | touches D19.35: compare before folding in |
+| QPD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:34` | touches D19.16: compare before folding in |
+| QPD18 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38` | touches D19.37: compare before folding in |
+| QTD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:41` | touches S19.4: compare before folding in |
+| QTD14 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:43` | touches D19.16: compare before folding in |
+| QUD22 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:41` | touches D19.14: compare before folding in |
+| QUD23 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:42` | touches D19.9: compare before folding in |
+| QUD27 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:44` | touches D19.7: compare before folding in |
+| QUD32 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:48` | touches D19.31: compare before folding in |
+| QUD36 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:50` | touches D19.10: compare before folding in |
+| QUD39 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:52` | touches D19.14: compare before folding in |
+| QVD1 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:35` | touches D19.4: compare before folding in |
+| QVD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:42` | touches S19.8: compare before folding in |
+| QVD13 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:43` | touches D19.14: compare before folding in |
+| QVD24 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:47` | touches D19.10: compare before folding in |
+| QVD29 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:50` | touches D19.31: compare before folding in |
+| QWD21 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:36` | touches D19.31: compare before folding in |
+| QWD29 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:38` | touches S19.7: compare before folding in |
+| QYD2 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:35` | touches D19.7: compare before folding in |
+| QYD3 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:36` | touches D19.31: compare before folding in |
+| QZD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:37` | touches D19.31: compare before folding in |
+| QZD16 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43` | touches D19.14: compare before folding in |
+| VCD12 | `chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:28` | touches D14.22: compare before folding in |
+| VDD4 | `chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:18` | touches D2.34: compare before folding in |
+| VED1 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:36` | touches D14.39: compare before folding in |
+| VED3 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:37` | touches B14.5: compare before folding in |
+| VED14 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:43` | touches D14.31: compare before folding in |
+| VED16 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:44` | touches L14.16: compare before folding in |
+| VED20 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:46` | touches D14.30: compare before folding in |
+| VED22 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:47` | touches B14.5: compare before folding in |
+| VFD9 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-02.md:38` | touches D14.16: compare before folding in |
+| VFD24 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-02.md:39` | touches D14.6: compare before folding in |
+| VHD7 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:37` | touches D14.19: compare before folding in |
+| VHD15 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:39` | touches D14.1, D14.3: compare before folding in |
+| VID14 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:37` | touches D14.38: compare before folding in |
+| VJD3 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-06.md:36` | touches L14.18: compare before folding in |
+| VKD18 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:37` | touches D14.15: compare before folding in |
+| VLD8 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:43` | touches D14.32: compare before folding in |
+| VMD22 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:37` | touches D14.4: compare before folding in |
+| VND5 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:36` | touches C14.4: compare before folding in |
+| VND12 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:37` | touches D14.30: compare before folding in |
+| VND20 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:38` | touches D14.19, L14.13: compare before folding in |
+| VND28 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:39` | touches D14.37, S14.6: compare before folding in |
+| VOD1 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:36` | touches C14.4: compare before folding in |
+| VOD3 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:37` | touches D14.34: compare before folding in |
+| VOD10 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:39` | touches D14.4, D14.6: compare before folding in |
+| VOD11 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:40` | touches D14.37, D14.6: compare before folding in |
+| VOD13 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:41` | touches D14.21, D14.29: compare before folding in |
+| VOD16 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:42` | names lines that no longer stand: B14.9; touches B14.9, D14.7: compare before folding in |
+| VOD19 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:43` | touches B14.5: compare before folding in |
+| VQD4 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-13.md:32` | touches C14.4: compare before folding in |
+| VTD1 | `chain-inbox/2026-12-04-queue/expert-fex-link11.md:17` | touches D13.23: compare before folding in |
+| VUD16 | `chain-inbox/2026-12-04-queue/expert-fex-link13-01.md:38` | touches D13.18: compare before folding in |
+| VVD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:35` | touches D2.9: compare before folding in |
+| VVD6 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:38` | touches D8.17: compare before folding in |
+| VVD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:41` | names lines that no longer stand: L13.17; touches L13.17: compare before folding in |
+| VVD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:42` | touches D8.16: compare before folding in |
+| VWD3 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:35` | touches C13.5, C4.2: compare before folding in |
+| VXD4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:37` | touches D13.57: compare before folding in |
+| VXD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:38` | touches D13.18: compare before folding in |
+| VXD23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:43` | touches D13.23, D2.9: compare before folding in |
+| VXD28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:46` | touches D13.17: compare before folding in |
+| VXD30 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:47` | touches D13.23: compare before folding in |
+| VZD18 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:37` | touches D13.51: compare before folding in |
+| VZD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:38` | touches D13.51: compare before folding in |
+| VZD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:39` | touches D13.29: compare before folding in |
+| WFD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:38` | touches D13.23: compare before folding in |
+| WGD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:35` | touches D8.16, L8.9: compare before folding in |
+| QFD6 | `chain-inbox/2026-12-04-queue/expert-link14.md:20` | touches D14.1, D14.2: compare before folding in |
+| WJD8 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:29` | touches D12.9: compare before folding in |
+| WLD3 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:36` | touches C3.5: compare before folding in |
+| WLD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:41` | names lines that no longer stand: B12.5; touches B12.5: compare before folding in |
+| WLD12 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:44` | touches D12.66, D12.67: compare before folding in |
+| WLD17 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:48` | touches D12.46: compare before folding in |
+| WLD19 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:50` | touches C12.12: compare before folding in |
+| WMD2 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:36` | touches D12.46: compare before folding in |
+| WMD4 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:37` | touches D12.60: compare before folding in |
+| WMD6 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:39` | touches D12.15, D12.63, D12.64: compare before folding in |
+| WMD12 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-03.md:44` | touches D12.46: compare before folding in |
+| WND1 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:35` | touches D12.24: compare before folding in |
+| WND6 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:40` | touches D12.44: compare before folding in |
+| WND17 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:44` | touches D12.55: compare before folding in |
+| WND18 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-04.md:45` | touches C12.7: compare before folding in |
+| WUD3 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:35` | touches D12.3: compare before folding in |
+| WUD17 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:36` | touches D12.63: compare before folding in |
+| WWD2 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:36` | touches L12.8: compare before folding in |
+| WWD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:37` | touches L12.3: compare before folding in |
+| WWD10 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:38` | touches L12.8: compare before folding in |
+| XGD3 | `chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link5.md:23` | touches D7.14: compare before folding in |
+| YBD16 | `chain-inbox/2026-12-04-queue/research-fps-link13.md:23` | touches S17.29: compare before folding in |
+| YVD2 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:28` | touches D11.36, D12.16, D15.8, D8.27: compare before folding in |
+| YVD3 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:29` | touches D12.30: compare before folding in |
+| YVD4 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:30` | touches D12.30: compare before folding in |
+| YVD6 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:32` | touches D12.2: compare before folding in |
+| YZD12 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:22` | touches D15.43, D2.22: compare before folding in |
+| ZAD2 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:36` | touches D14.21: compare before folding in |
+| ZAD3 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:37` | touches D14.34: compare before folding in |
+| ZAD4 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:38` | touches D14.15, D15.40: compare before folding in |
+| ZAD10 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:41` | touches B14.2, D14.2: compare before folding in |
+| ZAD12 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:42` | touches D14.16: compare before folding in |
+| ZAD13 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:43` | touches L14.7: compare before folding in |
+| ZAD24 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:45` | touches D14.23: compare before folding in |
+| ZAD25 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:46` | touches D14.14: compare before folding in |
+| ZBD4 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:36` | touches D14.14: compare before folding in |
+| ZBD13 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:37` | touches D12.46: compare before folding in |
+| ZBD15 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:38` | touches D14.20: compare before folding in |
+| ZDD7 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:36` | touches D14.33: compare before folding in |
+| ZDD16 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:37` | touches D14.6: compare before folding in |
+| ZED6 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:43` | touches D14.9: compare before folding in |
+| ZED19 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:48` | touches B14.5, D14.42: compare before folding in |
+| ZED21 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:49` | touches D14.42: compare before folding in |
+| ZFD7 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:33` | touches D14.22: compare before folding in |
+| ZFD17 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:34` | touches D14.35: compare before folding in |
+| ZFD18 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:35` | touches D14.21, D14.38: compare before folding in |
+| ZFD19 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:36` | touches D14.23: compare before folding in |
+| YXD7 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link4.md:22` | touches D11.51: compare before folding in |
+| ZLD2 | `chain-inbox/2026-12-04-queue/research-vulkan-link12.md:19` | touches D12.54: compare before folding in |
+| TAD27 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36` | names lines that no longer stand: C5.13; touches C5.13, D5.16: compare before folding in |
+| TCD11 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37` | names lines that no longer stand: B18.7; touches B18.7: compare before folding in |
+| TDD4 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:36` | touches D4.2, D5.25: compare before folding in |
+| TGD12 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23` | names lines that no longer stand: B18.7; touches B18.7, D18.47, D5.27: compare before folding in |
+| NND15 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24` | touches D19.47, D19.48: compare before folding in |
+| KZD31 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29` | names lines that no longer stand: O7.1; touches O7.1: compare before folding in |
+| KZD54 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30` | touches D7.15: compare before folding in |
+| JED2 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:18` | touches C7.1: compare before folding in |
+| ULD1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:36` | touches D15.26, O15.3: compare before folding in |
+| UED14 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:34` | touches D11.43: compare before folding in |
+| UED15 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:35` | touches D11.43: compare before folding in |
+| UJD11 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:34` | touches D12.15: compare before folding in |
+| UND1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md:30` | touches D8.27: compare before folding in |
+| UND6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md:31` | touches D12.15, D12.74: compare before folding in |
+| UPD7 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:24` | touches D18.29, D19.56: compare before folding in |
+| TUD6 | `chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:36` | touches D17.33: compare before folding in |
+| TVD7 | `chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:24` | touches D7.25: compare before folding in |
+| TWD10 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:27` | touches D3.8: compare before folding in |
+| TXD12 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28` | touches D12.46: compare before folding in |
+| TXD14 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29` | touches D3.10: compare before folding in |
+| TXD17 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32` | touches D10.14: compare before folding in |
+| TND16 | `chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:31` | touches L7.13: compare before folding in |
+| TND30 | `chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:32` | touches D7.37: compare before folding in |
+| TQD29 | `chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36` | touches D18.23: compare before folding in |
+| NED1 | `chain-inbox/2026-12-04-queue-labels/research-gamenative-link12-01.md:17` | touches D12.26: compare before folding in |
+| NED2 | `chain-inbox/2026-12-04-queue-labels/research-gamenative-link12-01.md:18` | touches D12.26, D12.35, D12.64: compare before folding in |
+| NED3 | `chain-inbox/2026-12-04-queue-labels/research-gamenative-link12-01.md:19` | touches D12.29: compare before folding in |
+| KBD9 | `chain-inbox/2026-12-04-queue-labels/research-link10.md:26` | touches D3.11: compare before folding in |
+| KBD16 | `chain-inbox/2026-12-04-queue-labels/research-link10.md:27` | touches D12.46: compare before folding in |
+| KBD23 | `chain-inbox/2026-12-04-queue-labels/research-link10.md:28` | touches D10.38: compare before folding in |
+| KCD7 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:24` | touches D16.23: compare before folding in |
+| KCD15 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25` | touches C10.1: compare before folding in |
+| KCD16 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26` | touches D3.9: compare before folding in |
+| KCD18 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27` | touches D7.23: compare before folding in |
+| KCD19 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28` | touches D18.37: compare before folding in |
+| KCD20 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29` | touches D12.10, D12.12: compare before folding in |
+| KCD21 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30` | touches D12.46: compare before folding in |
+| KED5 | `chain-inbox/2026-12-04-queue-labels/research-link12.md:25` | touches L12.9: compare before folding in |
+| KED8 | `chain-inbox/2026-12-04-queue-labels/research-link12.md:26` | touches L3.15: compare before folding in |
+| UYD2 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:28` | touches D10.20, D13.23: compare before folding in |
+| UYD3 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:29` | touches D13.42: compare before folding in |
+| UYD5 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:31` | touches D13.35: compare before folding in |
+| UYD7 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:33` | touches D1.14: compare before folding in |
+| KDD18 | `chain-inbox/2026-12-04-queue-labels/research-link18.md:24` | touches D18.25: compare before folding in |
+| KDD23 | `chain-inbox/2026-12-04-queue-labels/research-link18.md:25` | names lines that no longer stand: B4.10; touches B4.10: compare before folding in |
+| KDD25 | `chain-inbox/2026-12-04-queue-labels/research-link18.md:27` | touches D3.12: compare before folding in |
+| KDD26 | `chain-inbox/2026-12-04-queue-labels/research-link18.md:28` | touches D7.33: compare before folding in |
+| KLD2 | `chain-inbox/2026-12-04-queue-labels/research-link5-01.md:19` | touches D3.10, D3.20: compare before folding in |
+| KLD3 | `chain-inbox/2026-12-04-queue-labels/research-link5-01.md:20` | no link named; touches D11.7: compare before folding in |
+| KTD7 | `chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:27` | touches D6.2: compare before folding in |
+| KUD4 | `chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:21` | touches C18.3: compare before folding in |
+| KRD16 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:28` | touches D3.11: compare before folding in |
+| KSD4 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:26` | touches D7.11: compare before folding in |
+| KQD14 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:28` | touches D18.3: compare before folding in |
+| KYD2 | `chain-inbox/2026-12-04-queue-labels/research-objects-link7.md:17` | touches L3.25: compare before folding in |
+| NSD2 | `chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:17` | touches D8.10, D8.24, D8.9: compare before folding in |
+| NSD6 | `chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:21` | touches D19.26: compare before folding in |
+| JXD1 | `chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link12-01.md:23` | touches L12.6: compare before folding in |
+| JXD2 | `chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link12-01.md:24` | touches D12.72, D15.22: compare before folding in |
+| JGD2 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:27` | names lines that no longer stand: B14.9; touches B14.9, D14.7: compare before folding in |
+| JGD8 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:33` | touches D14.30: compare before folding in |
+| JGD9 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:34` | touches D14.30: compare before folding in |
+| FRD19 | `chain-inbox/2026-12-05-fold7-reads/data.md:25` | no link named; touches D11.12: compare before folding in |
+
+## The judge's verdicts (AI, beside the checks above)
+
+A language model graded 132 staged data lines on four questions (label, one fact, faithful to its source, against the chain), in runs where it first passed its golden set ([judge/REPORT.md](judge/REPORT.md)). 69 pass on all four; the 63 below have a fail or a 'cannot tell'. A verdict is advice for the owner's reading, not a check that blocks.
+
+| ID | Where | Label | One fact | Faithful | Chain | Why (fails first) |
+|---|---|---|---|---|---|---|
+| RD39 | `chain-inbox/2026-12-04-fold7-runs/data.md:38` | cannot tell | fail | cannot tell | pass | one fact: It combines install-time permission grants with the separate finding about runtime grants.; label: No source text identifies where the permission findings came from.; faithful: No source text was available to verify the permissions. |
+| RD40 | `chain-inbox/2026-12-04-fold7-runs/data.md:39` | cannot tell | fail | cannot tell | pass | one fact: It combines operating modes, button functions, a charger requirement, and mounting instructions.; label: No source text is available to establish that these are the maker's claims.; faithful: No source text was available to verify the manual's details. |
+| RD43 | `chain-inbox/2026-12-04-fold7-runs/data.md:40` | pass | fail | cannot tell | pass | one fact: It lists several distinct missing measurements.; faithful: No source text is available to verify the missing-data statement. |
+| MD9 | `chain-inbox/2026-12-04-merged-branches/README.md:11` | pass | fail | pass | pass | one fact: It combines pool coverage and commit behavior with separate activation requirements. |
+| SBD3 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:10` | pass | fail | pass | pass | one fact: The dependency list and the LLVM and CL compiler exclusions are distinct findings. |
+| SBD6 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:11` | pass | fail | pass | pass | one fact: It combines two independent claims: CI file inclusion and the merge pipeline. |
+| SBD22 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:23` | pass | fail | pass | pass | one fact: It combines two separately stateable claims: the build wraps Meson and is not the NDK route. |
+| SBD23 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:24` | pass | fail | fail | pass | one fact: It combines multiple separately stateable descriptions of scripts and their functions.; faithful: The excerpt names pick-ui.sh but does not identify it as a release-selection script. |
+| SBD26 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:27` | pass | fail | pass | pass | one fact: It lists several distinct kinds of documentation that could each stand as separate claims. |
+| SBD28 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:29` | pass | fail | pass | pass | one fact: It combines the directory order with a separate claim about generated-header dependencies. |
+| SBD29 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:30` | pass | fail | pass | pass | one fact: It combines inclusion conditions for several distinct subdirectories and tools. |
+| SBD30 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:31` | pass | fail | pass | pass | one fact: It combines register locations with the separate claim about generation-specific XML files. |
+| SBD31 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:32` | pass | fail | pass | pass | one fact: It combines distinct directory contents that could each stand as separate claims. |
+| SBD32 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:33` | pass | fail | pass | pass | one fact: It combines the instruction-set description with separate encoder and disassembler contents. |
+| SBD33 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:34` | pass | fail | pass | pass | one fact: It combines multiple compiler functions that could stand as separate claims. |
+| SBD34 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:35` | pass | fail | pass | pass | one fact: It makes separate claims about the disassembler and Turnip usage. |
+| SBD35 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:36` | pass | fail | pass | pass | one fact: It combines several directory contents with a separate claim about Turnip usage. |
+| SBD36 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:37` | pass | fail | pass | pass | one fact: It makes separate claims about Gallium's DRM layer and Turnip's kernel backends. |
+| SBD37 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:38` | pass | fail | pass | pass | one fact: It separately claims the directory has counter tables and provides the fdperf tool. |
+| SBD51 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:46` | pass | fail | pass | pass | one fact: It combines the default platform selection with a separate Android compatibility constraint. |
+| SBD52 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:47` | pass | fail | pass | pass | one fact: It combines address-sanitizer behavior with separate thread-sanitizer behavior. |
+| SBD53 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:48` | pass | fail | pass | pass | one fact: It combines default enablement, compression requirements, and a Windows restriction. |
+| SBD59 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:49` | pass | fail | pass | pass | one fact: It combines the manifest API version with development-manifest environment setup. |
+| SBD65 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:52` | pass | fail | pass | pass | one fact: It combines job execution behavior with the separate claim that manual jobs are not created. |
+| SBD66 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:53` | pass | fail | pass | pass | one fact: It combines separate pre-merge and fork-push job behaviors. |
+| SBD75 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:62` | pass | fail | pass | pass | one fact: It combines the input's pin with a separate claim about when hardware jobs run. |
+| SBD77 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:64` | pass | fail | pass | pass | one fact: It combines the parallel-job count and merge-blocking status, which could be separate claims. |
+| SBD78 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:65` | pass | fail | pass | pass | one fact: It combines two independently stated configuration facts: timeout and concurrency. |
+| SBD80 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:67` | pass | fail | pass | pass | one fact: It combines the parallel setting and DEQP_FRACTION, which could be separate claims. |
+| SBD88 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:71` | pass | pass | fail | fail | faithful: The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate.; chain: D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then. |
+| SBD89 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:72` | pass | fail | pass | pass | one fact: It combines release cadence, branch timing, and candidate count, each independently stateable. |
+| SBD91 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:74` | pass | fail | pass | pass | one fact: Who pushes and how picks are staged are separate claims that could each stand alone. |
+| SBD93 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:75` | pass | fail | pass | pass | one fact: The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone. |
+| SBD94 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:76` | pass | fail | pass | pass | one fact: The line combines multiple independent acceptance criteria. |
+| SBD95 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:77` | pass | fail | pass | pass | one fact: The build condition and subdirectory ordering are separate claims. |
+| SBD101 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:82` | pass | fail | pass | pass | one fact: It combines driver selection and their LLVM/compiler requirements as separate claims. |
+| SBD106 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:84` | pass | fail | pass | pass | one fact: It combines warning settings with a separate claim about which compilers CI uses. |
+| SBD111 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:88` | pass | fail | pass | pass | one fact: It combines two independently reportable claims: Fixes nomination and Backport-to handling. |
+| SBD2 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:9` | pass | fail | pass | pass | one fact: The Mako, PyYAML, and packaging requirements could each stand alone. |
+| SBD116 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:92` | pass | fail | pass | pass | one fact: It combines the options rework and the new form of the generator option. |
+| PD7 | `chain-inbox/pool/README.md:13` | pass | pass | fail | pass | faithful: The excerpt identifies slickdaddyy as the owner, not gamehublite. |
+| PD13 | `chain-inbox/pool/README.md:19` | pass | pass | fail | pass | faithful: The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come. |
+| PD14 | `chain-inbox/pool/README.md:20` | pass | pass | fail | pass | faithful: The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come. |
+| PD17 | `chain-inbox/pool/README.md:23` | pass | fail | fail | pass | one fact: It combines the repository’s 404 status with a separate citation count.; faithful: The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line. |
+| PD18 | `chain-inbox/pool/README.md:24` | pass | fail | cannot tell | pass | one fact: It combines repository disappearance, HTTP status, and research citation count.; faithful: The 404 matches, but the citation count and date are absent. |
+| PD19 | `chain-inbox/pool/README.md:25` | pass | fail | cannot tell | pass | one fact: It combines repository disappearance, HTTP status, and research citation count.; faithful: The 404 matches, but the citation count and date are absent. |
+| PD20 | `chain-inbox/pool/README.md:26` | pass | fail | cannot tell | pass | one fact: It combines repository disappearance, HTTP status, and research citation count.; faithful: The 404 matches, but the citation count and date are absent. |
+| PD21 | `chain-inbox/pool/README.md:27` | pass | fail | cannot tell | pass | one fact: It combines repository disappearance, HTTP status, and research citation count.; faithful: The 404 matches, but the citation count and date are absent. |
+| PD22 | `chain-inbox/pool/README.md:28` | pass | fail | cannot tell | pass | one fact: It combines repository disappearance, HTTP status, and research citation count.; faithful: The 404 matches, but the citation count and date are absent. |
+| PD29 | `chain-inbox/pool/README.md:35` | pass | pass | cannot tell | fail | chain: Candidate D16.2 gives 2 December, while the line and source give 3 December.; faithful: The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count. |
+| PD30 | `chain-inbox/pool/README.md:36` | pass | fail | cannot tell | pass | one fact: It reports a count and five separate release tags and dates.; faithful: The excerpt confirms only the 3 December release, not the other four releases. |
+| SBD49 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:45` | pass | pass | pass | cannot tell | chain: A candidate discusses GLES on another device, not this build setting. |
+| SBD115 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:91` | pass | pass | cannot tell | pass | faithful: The excerpt ends at an open shell fence, so later content is unknown. |
+| PD15 | `chain-inbox/pool/README.md:21` | pass | pass | cannot tell | pass | faithful: No source text is available to verify the listing. |
+| PD16 | `chain-inbox/pool/README.md:22` | pass | pass | cannot tell | pass | faithful: No source text is available to verify the listing. |
+| PD23 | `chain-inbox/pool/README.md:29` | pass | pass | cannot tell | pass | faithful: The excerpt identifies the new repository but does not establish that the old URL moved there. |
+| PD24 | `chain-inbox/pool/README.md:30` | pass | pass | cannot tell | pass | faithful: The excerpt identifies the new repository but does not establish that the old URL moved there. |
+| PD25 | `chain-inbox/pool/README.md:31` | pass | pass | cannot tell | pass | faithful: The excerpt identifies the new repository but does not establish that the old URL moved there. |
+| PD26 | `chain-inbox/pool/README.md:32` | pass | pass | cannot tell | pass | faithful: The excerpt identifies the new repository but does not establish that the old URL moved there. |
+| PD27 | `chain-inbox/pool/README.md:33` | pass | pass | cannot tell | pass | faithful: The excerpt identifies the new repository but does not establish that the old URL moved there. |
+| PD28 | `chain-inbox/pool/README.md:34` | pass | pass | cannot tell | pass | faithful: The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count. |
+| PD1 | `chain-inbox/pool/README.md:7` | pass | pass | cannot tell | pass | faithful: The excerpt confirms archived status but does not state that releases or fixes will cease. |
+| PD2 | `chain-inbox/pool/README.md:8` | pass | pass | cannot tell | pass | faithful: The excerpt confirms archived status but does not state that releases or fixes will cease. |
+
+## Checks against the evidence (`chain verify`)
+
+Each check reads the evidence itself (the phone's stored logs and dumps, the probe's result, the kit's code, the patch folders) and recomputes what the lines it guards say. 23 checks: 20 pass, 0 fail, 3 skipped (the build refs need `chain verify --refs`).
+
+Guards: the lines the evidence must keep true. Contradicts: the lines it shows wrong as written, while the check passes; those a fold has already marked (replaced, partly replaced, answered, withdrawn) are named apart.
+
+| Check | Result | Guards | Contradicts | What it found |
+|---|---|---|---|---|
+| V1 | pass | D5.105, D5.106, L5.37 | - (marked in the chain: C5.13, L7.22) | medians as stated |
+| V2 | pass | D11.60, L11.29, D5.94, D5.95, D5.96, L11.27, grading of 4 Dec: README item 1 | - (marked in the chain: C11.6, L11.3) | as stated: line 12958 at status 1; 188 dense lines, 11.9 fps at status 0, 1 and 2, recording 83.85 ms against 48.6 ms of GPU |
+| V3 | pass | D5.107, D5.108, L5.36, grading of 4 Dec: README items 3 and 4; file 03, H1 | - (marked in the chain: D5.9) | A title 2.1-4.1 W; A play 6.0-6.8 W; E 8.1-8.9 W; run E 0.83 points a minute, 8.5 W |
+| V4 | pass | D5.84, L5.38 | - | as stated |
+| V5 | pass | L5.6, L5.9, C5.3, D5.18, STATE: The phone (SEVERE 45.0 °C; read on 3 Dec: the heat table) | - (marked in the chain: D5.38, O9.1) | the same table in all three dumps |
+| V6 | pass | D5.16, D5.3, STATE: The phone (CPU cap 1,996 / 1,958) | - | 26 lines at status 4; GPU caps [160, 222] |
+| V7 | pass | D18.44, C6.6, STATE: Ocarina (its row: the warm-up's end line) | - | prewarm: 3286 of 3476 in 4.7 s |
+| V8 | pass | D8.27, D14.15, C15.1, STATE: GTA V Enhanced (its row: 12_0, shader model 6.6), STATE: DXVK on this phone | - | as stated |
+| V10 | pass | L5.9, S18.12, D5.115, D5.192, C5.14, C5.29, STATE: Open items (1: start at 0.55; battery 35 °C) | - (marked in the chain: C5.7, D5.43) | --headroom 0.55, judge() alone 0.7; 13 readings judged as stated |
+| V11 | pass | C7.6, L7.11, D7.14, L7.19, STATE: Decisions (an interval over 1 s fails a floor verdict), STATE: Open items (5: a verdict needs 21 minutes, the default) | - | freeze in minute 2 fail, freeze in minute 1 strict, 21 minutes strict, 20 minutes void, the default strict |
+| V12 | pass | D7.50, STATE: Decisions (`f7 ab` runs four an arm by default) | - (marked in the chain: D7.42) | B's spread twice A's: three runs an arm 'A ahead, no winner: fewer than 4 runs per arm (three cannot get below p = 0.10)'; four 'A wins'; ab --runs defaults to 4 |
+| V13 | pass | D7.43 | - | cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra |
+| V14 | pass | D7.44 | - | _now() wrote the offset +14:00 in a zone 14 hours ahead |
+| V15 | pass | D15.49, L15.23, O12.1, D15.50, STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped) | - (marked in the chain: C15.1, L14.18) | 2 Dec run: no tile test; the probe maps tiles 3 times and reads an unmapped one |
+| V16 | pass | C5.3, D16.32, STATE: GameNative F7 patches (0001's heat step at 0.80, 13 Kotlin tests) | - | THERMAL_STEP_HEADROOM 0.80; 13 tests |
+| V17 | pass | C6.4, L5.11, D6.23, STATE: Banana Native F7 build 4 (0.85; Automatic settings off by default) | - | as stated |
+| V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
+| V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
+| V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
+| V30 | pass | STATE: Kit (the number of tests) | - | 378 tests, 58 in test_chain, test_search and test_verify; STATE.md says 378 and 58 |
+| V40 | skip | D16.38, L16.22, D16.54, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
+| V41 | skip | D18.63, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
+| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 5 plus patch 0016) | - | needs the network (--refs) |
+
+Staged lines, by what the evidence says of them:
+- wrong as written (fold in the correction, not the line): none;
+- held: none;
+- unproven while their check fails or cannot run: none.
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
-RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`)
+FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 
 ## The queue (sections no chain line cites yet)
 
-| Folder | Ready | Needs a label | Nothing |
-|---|---|---|---|
-| research | 7 | 123 | 21 |
-| kit/wine | 0 | 3 | 0 |
-| kit/gamenative | 0 | 3 | 0 |
-| kit/manifests | 0 | 0 | 0 |
-| research/pool | 1 | 5 | 0 |
-| expert | 10 | 29 | 2 |
-| research/12-fold7-heat-fix | 2 | 128 | 16 |
-| research/13-banana-native | 9 | 15 | 8 |
-| research/13-fold7-firmware-and-android | 10 | 8 | 3 |
-| research/13-measurement-gaps | 9 | 56 | 10 |
-| research/13-wine-proton | 9 | 6 | 3 |
-| research/14-expert-measurement-gaps | 8 | 10 | 4 |
-| research/adreno-830 | 39 | 179 | 54 |
-| research/fps | 99 | 207 | 42 |
-| research/gamenative | 25 | 9 | 2 |
-| research/memory-maps | 25 | 9 | 3 |
-| research/objects | 1 | 68 | 9 |
-| research/turnip-adreno830 | 16 | 12 | 2 |
-| research/upstream-dxvk | 128 | 22 | 8 |
-| research/vulkan | 80 | 9 | 2 |
-| expert/dolphin | 255 | 0 | 12 |
-| expert/dxvk | 269 | 0 | 11 |
-| expert/fex | 247 | 0 | 8 |
-| expert/mesa | 294 | 0 | 2 |
-| chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
-| chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
-| chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
-| chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| Folder | Ready | Needs a label | Staged | Nothing |
+|---|---|---|---|---|
+| research | 0 | 2 | 37 | 6 |
+| kit/wine | 0 | 0 | 0 | 0 |
+| kit/gamenative | 0 | 0 | 1 | 0 |
+| kit/manifests | 0 | 0 | 0 | 0 |
+| research/pool | 0 | 0 | 0 | 0 |
+| expert | 0 | 0 | 19 | 2 |
+| research/12-fold7-heat-fix | 0 | 0 | 33 | 5 |
+| research/13-banana-native | 0 | 0 | 10 | 8 |
+| research/13-fold7-firmware-and-android | 0 | 0 | 6 | 3 |
+| research/13-measurement-gaps | 0 | 0 | 21 | 3 |
+| research/13-wine-proton | 0 | 0 | 5 | 3 |
+| research/14-expert-measurement-gaps | 0 | 0 | 0 | 0 |
+| research/14-gemini-measurement-gaps | 0 | 0 | 21 | 1 |
+| research/adreno-830 | 0 | 0 | 35 | 4 |
+| research/fps | 0 | 0 | 84 | 10 |
+| research/gamenative | 0 | 0 | 8 | 1 |
+| research/memory-maps | 0 | 0 | 5 | 3 |
+| research/objects | 0 | 0 | 17 | 5 |
+| research/turnip-adreno830 | 0 | 0 | 20 | 2 |
+| research/upstream-dxvk | 0 | 0 | 58 | 4 |
+| research/vulkan | 0 | 0 | 52 | 2 |
+| expert/dolphin | 0 | 0 | 62 | 1 |
+| expert/dxvk | 0 | 0 | 125 | 0 |
+| expert/fex | 0 | 0 | 65 | 0 |
+| expert/mesa | 0 | 0 | 123 | 0 |
+| chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
+| chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-04-gemini-research | 0 | 0 | 0 | 25 |
+| chain-inbox/2026-12-04-gemini-research-2 | 0 | 0 | 0 | 31 |
+| chain-inbox/2026-12-04-grading | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-04-merged-branches | 0 | 0 | 1 | 1 |
+| chain-inbox/2026-12-04-queue | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2 | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-04-queue-labels | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-04-queue-mesa-link12 | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-04-sonnet-max-research-village-encoder | 0 | 0 | 0 | 8 |
+| chain-inbox/2026-12-04-upstream-check-and-fixes | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-05-exam | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-05-expert-measurement-gaps | 0 | 0 | 0 | 6 |
+| chain-inbox/2026-12-05-fold7-kernel-source | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-05-fold7-reads | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-05-gemini-b-c-checked | 0 | 0 | 0 | 52 |
+| chain-inbox/2026-12-05-kit-caps | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-05-predictive-models | 0 | 0 | 0 | 13 |
+| chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 0 | 1 |
+| chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
+| chain-inbox/2026-12-07-desk-answers | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-07-step6 | 0 | 0 | 0 | 0 |
+| chain-inbox/pool | 0 | 0 | 0 | 0 |
+| all | 0 | 2 | 808 | 243 |

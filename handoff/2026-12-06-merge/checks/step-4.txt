@@ -1,0 +1,4 @@
+# Step 4's check, on the tree of commit cd6fcd5 (2026-12-06T20:05Z)
+
+$ every staged ID in chain-inbox/FOLDED.tsv is gone from chain-inbox/STAGED.json
+2405 folded; 2787 still staged; 0 in both

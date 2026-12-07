@@ -1,0 +1,519 @@
+D13.23  data  chain/13-wine-proton-fex.md:55  (partly replaced: see D10.173)
+  Fact: **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, atomics, lrcpc, ilrcpc (LRCPC2), uscat (LSE2) and afp, and lack sve, sve2, sme, lrcpc3 and mte. The Fold 7's own line is unread."
+  Label: [8E] (SM8750 entries)
+  Source: [firmware 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.2
+  Rests on it in all: 28 lines (f7 chain uses D13.23)
+
+D13.230  data  chain/13-wine-proton-fex.3.md:71  (live)
+  Fact: FEX's CPUID leaf 0 (main `efe2bb7`) returns "GenuineIntel" and maximum leaf 0x16 ("Let's say we are a Skylake", `FEXCore/Source/Interface/Core/CPUID.cpp`); the brand string is the host core's name from its product table (Qualcomm part 0x001 "Oryon-1", 0x002 "Oryon-3").
+  Label: [doc]
+  Source: [expert/fex/05](../expert/fex/05-flags-x87-and-vectors.md), section 9
+
+D13.231  data  chain/13-wine-proton-fex.3.md:72  (live)
+  Fact: FEX option `HideHybrid` (default true, `8bfa6b817`, 1 Feb 2026, in FEX-2611) makes every core report the first core's product name and clears the hybrid flag; option `HideHypervisorBit` (default false, Hacks section) leaves CPUID leaf 1 ECX bit 31 (hypervisor present) set. Read at FEX main `efe2bb7`. Refined by D13.298.
+  Label: [doc]
+  Source: [expert/fex/05](../expert/fex/05-flags-x87-and-vectors.md), section 9
+
+D13.232  data  chain/13-wine-proton-fex.3.md:73  (live)
+  Fact: In FEX's CPUID (main `efe2bb7`) one test, `SupportsAVX()`, sets `fma`, `xsave`, `osxsave`, `avx` and `f16c` (leaf 1) and `bmi1`, `avx2` and `bmi2` (leaf 7) together; every AVX-512 bit is 0.
+  Label: [doc]
+  Source: [expert/fex/05](../expert/fex/05-flags-x87-and-vectors.md), section 9
+
+D13.235  data  chain/13-wine-proton-fex.3.md:76  (live)
+  Fact: FEX's `HostFeatures=disableavx` hides `fma`, `f16c`, `bmi1` and `bmi2` as well as `avx` and `avx2`, since one test, `SupportsAVX()`, sets them all; the report adds that some games refuse to start without BMI or FMA.
+  Label: [doc] (one switch); [inferred] (the report's games)
+  Source: [expert/fex/05](../expert/fex/05-flags-x87-and-vectors.md), "Pitfalls"
+
+D13.237  data  chain/13-wine-proton-fex.3.md:78  (live)
+  Fact: FEX's TSO-related options, Hacks section of `Config.json.in` at FEX main `efe2bb7`: `TSOEnabled` true, `VectorTSOEnabled` false, `MemcpySetTSOEnabled` false, `HalfBarrierTSOEnabled` true, `StrictInProcessSplitLocks` false, `KernelUnalignedAtomicBackpatching` true, `VolatileMetadata` true, `MonoHacks` true; `ExtendedVolatileMetadata` (Misc section) empty.
+  Label: [doc]
+  Source: [expert/fex/06](../expert/fex/06-memory-model-tso-smc-signals.md), section 3
+
+D13.238  data  chain/13-wine-proton-fex.3.md:79  (live)
+  Fact: FEX derives its TSO flags in `ContextImpl::UpdateAtomicTSOEmulationConfig()` (`FEXCore/Source/Interface/Context/Context.h`, main `efe2bb7`): with hardware TSO all three are off; otherwise general-register TSO = `TSOEnabled`, vector TSO = `TSOEnabled && VectorTSOEnabled`, memcpy TSO = `TSOEnabled && MemcpySetTSOEnabled`.
+  Label: [doc]
+  Source: [expert/fex/06](../expert/fex/06-memory-model-tso-smc-signals.md), section 3
+
+D13.242  data  chain/13-wine-proton-fex.3.md:83  (live)
+  Fact: FEX's TSO loads (main `efe2bb7`, `DEF_OP(LoadMemTSO)` in `FEXCore/Source/Interface/Core/JIT/MemoryOps.cpp`) use, in order of preference, `ldapur*` with a folded 9-bit offset (LRCPC2, `SupportsTSOImm9`), `ldapr*` (LRCPC), else `ldar*`; its stores use `stlur*` with LRCPC2, else `stlr*`. Every 16-, 32- and 64-bit TSO access has a `nop` next to it (after a load, before a store): "Half-barrier once back-patched".
+  Label: [doc]
+  Source: [expert/fex/06](../expert/fex/06-memory-model-tso-smc-signals.md), section 4
+
+D13.243  data  chain/13-wine-proton-fex.3.md:84  (live)
+  Fact: FEX's `HandleErrata()` (`Source/Common/HostFeatures.cpp`, main `efe2bb7`) turns LRCPC2's offset loads off (`SupportsTSOImm9 = false`) for Arm erratum 3877900 ("LDAPUR instructions execute with full Load-Acquire ordering", a performance issue) when any core is an Arm Ltd V2, V3, V3AE, X3, X4, X925, C1-Ultra or C1-Premium; Qualcomm Oryon is not on the list.
+  Label: [doc]
+  Source: [expert/fex/06](../expert/fex/06-memory-model-tso-smc-signals.md), section 4
+
+D13.246  data  chain/13-wine-proton-fex.3.md:87  (live)
+  Fact: FEX patches per instruction, not per access (main `efe2bb7`): after one unaligned access every later run of that translated instruction is a plain access plus a barrier (ordered, no longer single-copy atomic); with `HalfBarrierTSOEnabled` off it is patched to a plain access with no barrier (`UnalignedHandlerType::NonAtomic`), and the option's text warns: "Can be dangerous due to aligned loadstores through the same code now become non-atomic."
+  Label: [doc]
+  Source: [expert/fex/06](../expert/fex/06-memory-model-tso-smc-signals.md), section 5
+
+D13.249  data  chain/13-wine-proton-fex.3.md:90  (live)
+  Fact: FEX option `SMCChecks` defaults to `mtrack` (`CONFIG_SMC_MTRACK`, `Config.json.in`, FEX main `efe2bb7`): pages holding translated code are made read-only, and a write faults and invalidates that page; `full` checks each instruction's bytes before it runs ("Validate code before every run (slow)"); `none` does no checks; in FEX's Linux mode even `mmap`, `munmap`, `mprotect` and `shmat` then do not invalidate translated code (`InvalidateCodeRangeIfNecessary` checks the mode). Refined by D13.284.
+  Label: [doc]
+  Source: [expert/fex/06](../expert/fex/06-memory-model-tso-smc-signals.md), section 7
+
+D13.25  data  chain/13-wine-proton-fex.md:57  (live)
+  Fact: FEX's finding that aligned LRCPC loads cost the same as plain loads, with cheap unaligned atomics inside one 64-byte line, was measured on third-generation Oryon (Snapdragon X2 Elite), not on the Fold 7's chip.
+  Label: [other] (Snapdragon X2 Elite)
+  Source: [firmware 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.2; [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 6
+  Rests on it in all: 15 lines (f7 chain uses D13.25)
+
+D13.259  data  chain/13-wine-proton-fex.3.md:100  (live)
+  Fact: ntsync is not in the Android common kernels the Fold 7's line comes from: Linux 6.10 merged a stub behind `depends on BROKEN` and the working driver arrived in 6.14; android16-6.12 carried the 247-line stub, still `depends on BROKEN` (GitHub mirror, head of 19 Nov 2025), and android15-6.6 has no ntsync.c at all. So the Fold 7's 6.6.57 kernel most likely has no `/dev/ntsync`, unless Samsung added it. Refines D13.33: the Android common kernels: android16-6.12 the BROKEN stub, android15-6.6 none.
+  Label: [doc] (Linux, Android common kernel); [inferred] (the Fold 7's kernel)
+  Source: torvalds/linux v6.9–v6.14 (ntsync.c and Kconfig); aosp-mirror kernel_common android16-6.12 Kconfig lines 526–528, android15-6.6 (404); checked by [verify-V5](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V5.md), S16, N7
+
+D13.261  data  chain/13-wine-proton-fex.4.md:10  (partly replaced: see D10.173)
+  Fact: **Partly replaced by D10.173.** Was: "FEX's HandleErrata() turns LRCPC2's LDAPUR off (SupportsTSOImm9 false) when any core is an Arm Neoverse V2, V3, V3AE, Cortex-X3, X4, X925, C1-Ultra or C1-Premium (Arm erratum 3877900: LDAPUR runs with full acquire ordering, a large slowdown). Qualcomm Oryon is not on the list, and the check also runs under Wine, so on the Fold 7 (the probe's CPU name 'Oryon-1') FEX's TSO loads use ldapur if its cores report LRCPC2, as the Snapdragon 8 Elite entries do (D13.23) [inferred; the phone's host features are unread]."
+  Label: [doc]; the CPU name [F7] (the probe)
+  Source: [expert/fex/01-tree-build-config.md](../expert/fex/01-tree-build-config.md) line 359; [expert/fex/06-memory-model-tso-smc-signals.md](../expert/fex/06-memory-model-tso-smc-signals.md) line 96; [expert/fex/05-flags-x87-and-vectors.md](../expert/fex/05-flags-x87-and-vectors.md) line 218 (HandleErrata on the Wine path); [expert/fex/07-code-cache-and-performance.md](../expert/fex/07-code-cache-and-performance.md) line 287; [kit/wine/results/2026-12-02-d3d12-probe-1.txt](../kit/wine/results/2026-12-02-d3d12-probe-1.txt) line 9
+
+D13.262  data  chain/13-wine-proton-fex.4.md:11  (live)
+  Fact: FEX 2611-gn-8 (22 Nov) already holds patches 0001–0013 of GameNative's FEX series (gn-7 of 15 Nov, v1.4.1's default for new containers, D16.7, stops at 0012), among them fixes for protected launchers and anti-tamper stepping, volatile code regions made opt-in (FEX_EXP_VOLATILE=1), a load fence next to volatile metadata that fixed a Counter-Strike 2 crash, and WoW64 exception fixes. 0013, 'Windows: honor ExtendedVolatileMetadata ranges and whole-module entries', in every tag from gn-8 to gn-13, translates a block lying wholly inside a FEX_EXTENDEDVOLATILEMETADATA range or named module without TSO for its integer loads and stores; listed instructions and Unity's displacement accesses keep TSO, vector accesses follow the global vector setting, and a block crossing the boundary keeps TSO. Upstream FEX since FEX-2608, the pin included, and so gn-7, relaxes a block only if it also holds an instruction listed by the image's own PE volatile metadata or by the entry, so there a range-only or module-only entry changes nothing in an image without PE volatile metadata; FEX PR #6150 (open on 3 Dec) would bring 0013's logic upstream. Refines D13.17: which gn tag holds which patch, and what 0013 does.
+  Label: [doc]
+  Source: [research/13-wine-proton/02-open-questions-answered.md](../research/13-wine-proton/02-open-questions-answered.md), section 2 ('honouring FEX_EXTENDEDVOLATILEMETADATA ranges' among the patches in gn-8); [expert/fex/09-wine-arm64ec-and-wow64.md](../expert/fex/09-wine-arm64ec-and-wow64.md), section 7, 'Extended volatile metadata' and 'In flight' (lines 235–243); [expert/fex/11-bleeding-edge-2026.md](../expert/fex/11-bleeding-edge-2026.md), section 9, item 1 (line 557); chain D16.7; github.com/GameNative/FEX, gamenative/series at tags gn-7, gn-8, gn-9, gn-10, gn-11 and gn-13 and patch 0013's commit message, read 5 Dec 2026
+
+D13.266  data  chain/13-wine-proton-fex.4.md:15  (live)
+  Fact: FEX reads every boolean option as a number (`strtoull`): a value written `true` reads as off; only `1` turns an option on. With `EnableCodeCachingWIP` set, FEX starts each process with the 128 MiB code buffer instead of 16 MiB (D13.71). FEX's `DiskCache` defaults to false; only its Steam template turns it on. Refines D13.71. Refines D13.75. Refines D13.60.
+  Label: [doc]
+  Source: [expert/fex/README](../expert/fex/README.md), "By symptom on the phone"; [expert/fex/07](../expert/fex/07-code-cache-and-performance.md), section 5; [Wine 01](../research/13-wine-proton/01-deep-research-report.md), section 4
+
+D13.27  data  chain/13-wine-proton-fex.md:59  (live)
+  Fact: The Linux interface that switches a thread to TSO, `PR_SET_MEM_MODEL` (proposed in 2024), was written for Apple chips and lives in the Asahi kernel.
+  Label: [doc]
+  Source: [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 6
+  Rests on it in all: 19 lines (f7 chain uses D13.27)
+
+D13.271  data  chain/13-wine-proton-fex.4.md:20  (live)
+  Fact: FEX's `Scripts/ClassifyCPU.py` reads `/proc/cpuinfo` and stops at ARMv8.4 ("We don't care beyond 8.4 right now"), so a Snapdragon 8 Elite takes FEX's ARMv8.4 known-failure and disabled-test lists (read in the note's text, not rechecked at the pin). Refines D13.164.
+  Label: [doc]; [inferred]
+  Source: [expert/fex/10](../expert/fex/10-testing-and-debugging.md), section 7
+
+D13.273  data  chain/13-wine-proton-fex.4.md:22  (live)
+  Fact: In FEX's Linux mode (pin `efe2bb7`) `LoadVDSOThunks()` maps `<ThunkGuestLibs>[_32]/libVDSO-guest.so` and resolves the host vDSO's `time`, `gettimeofday`, `clock_gettime`, `clock_getres`, `getcpu` and `getrandom`, so a guest `clock_gettime` runs without a system call; without that guest library glibc falls back to system calls. `8afda92a6` (7 May 2026, FEX-2605) fixed a code-cache crash when the guest wrappers are missing. Refines D13.89.
+  Label: [doc]; [inferred] (the fallback)
+  Source: [expert/fex/08](../expert/fex/08-linux-usermode.md), section 11
+  Open items that would move it: O13.27
+
+D13.275  data  chain/13-wine-proton-fex.4.md:24  (live)
+  Fact: GameNative (`BionicProgramLauncherComponent.java`, `GlibcProgramLauncherComponent.java`, `EmulationTab.kt` at `14c5905` and `f674209`) starts an x86-64 Wine as `box64 <wine command>` in Bionic and Glibc containers, and in a Bionic container the Emulation tab locks both Emulator fields to Box64; FEX runs a whole x86-64 Wine only for the anti-cheat switch's programs, through its Linux front end (read in STALE-FIXED, not in the code again). Refines D13.42.
+  Label: [doc]
+  Source: [STALE-FIXED](../research/STALE-FIXED.md), "Stale statements fixed on 3 December 2026 by the chain's source check"
+
+D13.276  data  chain/13-wine-proton-fex.4.md:25  (live)
+  Fact: Kernel-level anti-cheat stays impossible: this stack has no Windows kernel (a guide of 16 Nov 2026). Only games whose developers enabled the Proton versions of EAC or BattlEye can use the mode. Refines D1.4.
+  Label: [report]; [doc] (the opt-in)
+  Source: [gamenative/05](../research/gamenative/05-anti-cheat-mode.md), section 4
+
+D13.282  data  chain/13-wine-proton-fex.4.md:31  (live)
+  Fact: FEX merges its configuration layers in the `LoadOrder` array, later wins: global then user `Config.json`, the global Steam-app and app files, the local Steam-app and app files, arguments, the file named by `FEX_APP_CONFIG`, every `FEX_*` environment variable, a top layer. Variables beat all files; `LoadOrder` differs from the `LayerType` enum's order. This confirms D8.16's ranking. Refines D13.119.
+  Label: [doc]
+  Source: [expert/fex/01](../expert/fex/01-tree-build-config.md), section 5.2; FEX at `efe2bb7`
+
+D13.283  data  chain/13-wine-proton-fex.4.md:32  (live)
+  Fact: Booleans and integers in FEX's JSON files and variables go through `strtoull`/`strtoll` with base 0 (`StrConv::Conv()`): `"1"`, `"0"` and `"0x10"` work and `"true"` reads as false (D13.266 holds the boolean rule). A `strenum` number is kept only from an environment variable; a number in a JSON file leaves it unset
+  Label: [doc]
+  Source: [expert/fex/01](../expert/fex/01-tree-build-config.md), section 5.4; FEX at `efe2bb7`
+
+D13.284  data  chain/13-wine-proton-fex.4.md:33  (live)
+  Fact: `FEX_SMCCHECKS` accepts only lower-case `none`, `mtrack` or `full` (`SMCCheckHandler()` in `Config.h`) and gives 0, no self-modifying-code checks, for anything else; a JSON file needs the number 0, 1 or 2. Denuvo's `FEX_SMCCHECKS=full` (D8.16, D8.17) is spelled right. Refines D13.249.
+  Label: [doc]
+  Source: [expert/fex/01](../expert/fex/01-tree-build-config.md), section 5.4; FEX at `efe2bb7`
+
+D13.33  data  chain/13-wine-proton-fex.md:65  (live)
+  Fact: The kernel's ntsync driver was merged in Linux 6.10 marked broken and finished in Linux 6.14 (early 2025); hobbyist custom kernels backport it for rooted phones. Refined by D13.259.
+  Label: [report] (Phoronix; the backports)
+  Source: [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 3
+  Rests on it in all: 14 lines (f7 chain uses D13.33)
+
+D13.51  data  chain/13-wine-proton-fex.md:83  (live)
+  Fact: In GameNative's code at `645da3f` and `f674209` the mode's x86-64 side is two downloads, each fetched once: `x64-guest-runtime-20261201.tzst` (FEX, an x86-64 root file system, the Vulkan bridge and x86-64 DLLs; hash-pinned) and `x64-guest-wine-<commit>.tzst`, the x86-64 Wine for the container's Proton build. Their sizes were not read.
+  Label: [doc]
+  Source: GameNative, `app/src/main/java/app/gamenative/utils/launchdependencies/HybridX64FilesDependency.kt` (`install`, `installRuntime`, `installWine`) and `LinuxFexHybrid.java` (`RUNTIME_ARCHIVE`, `wineArchive`) at both commits, read 3 Dec 2026
+  Rests on it in all: 7 lines (f7 chain uses D13.51)
+
+D13.53  data  chain/13-wine-proton-fex.md:85  (live)
+  Fact: At each launch GameNative 1.4.1 sets `FEX_ENABLECODECACHINGWIP=1`, FEX's code-map capture, whatever the container says, when Settings › Emulation › Upload FEX code maps is on (its default) and the container's FEX pack ships `system32/FEXOfflineCompiler64.exe` (gn-6 and later). `f674209` does the same. Refined by D13.71.
+  Label: [doc]
+  Source: GameNative at `14c5905` (v1.4.1), `app/src/main/java/`: `com/winlator/xenvironment/components/BionicProgramLauncherComponent.java` lines 478–484, `app/gamenative/utils/FexCodeMaps.kt` (`captureEnabled`, `packSupportsCodeCaches`), `app/gamenative/PrefManager.kt` (`fexCodeMapUploadEnabled`); the same at `f674209`; read 3 Dec 2026
+  Rests on it in all: 17 lines (f7 chain uses D13.53)
+
+D13.57  data  chain/13-wine-proton-fex.md:89  (live)
+  Fact: FEX-2404 on TSO emulation: even with LSE, LRCPC and LRCPC2 it "can have near a 10x performance hit", most in games, which use vector instructions heavily, for lack of LRCPC3; vector TSO's cost is "HUGE"; TSO off gains speed but is "unstable". FEX's `TSOEnabled`: "Highly likely to break any multithreaded application if disabled." No game figure.
+  Label: [doc]
+  Source: github.com/FEX-Emu/fex-emu.com at `5f627eb`, `_posts/2024-04-05-FEX-2404.md` lines 10–31; FEX main (`efe2bb7`), `FEXCore/Source/Interface/Config/Config.json.in`; read 3 Dec 2026; [FPS note, translation stack](../research/fps/notes/gtav-translation-stack.md), "Verbatim quotes"
+  Rests on it in all: 32 lines (f7 chain uses D13.57)
+
+D13.60  data  chain/13-wine-proton-fex.2.md:11  (live)
+  Fact: FEX's disk cache (option `DiskCache`, default false) came in `561c32b45` ("Disk Cache initial implementation", 9 Aug 2026) and is in FEX-2609; its `FormatVersion` is 19 at FEX-2609, 30 at FEX-2610, 42 at FEX-2611, 43 at FEX-2611.1 and 52 at `efe2bb7` (`DiskCache.h` at each tag). The AOT code cache (`EnableCodeCachingWIP`, default false) is older and still "WIP". Refined by D13.266. Refined by D13.307.
+  Label: [doc]
+  Source: [expert/fex/07](../expert/fex/07-code-cache-and-performance.md), section 1
+
+D13.75  data  chain/13-wine-proton-fex.2.md:26  (live)
+  Fact: FEX's accuracy-for-speed defaults: `TSOEnabled` true, `VectorTSOEnabled` false, `MemcpySetTSOEnabled` false, `HalfBarrierTSOEnabled` true, `X87ReducedPrecision` false, `SMCChecks` mtrack, `MonoHacks` true, `Multiblock` true, `MaxInst` 5000, `DisableL2Cache` true, `DynamicL1Cache` true, `DiskCache` false, `EnableCodeCachingWIP` false; `SmallTSCScale` (default true) raises a guest cycle-counter frequency below 1 GHz to at least 1 GHz. Refined by D13.266. Refined by D13.294, D13.295. Refined by D13.301.
+  Label: [doc]
+  Source: [expert/fex/07](../expert/fex/07-code-cache-and-performance.md), section 9
+
+D13.88  data  chain/13-wine-proton-fex.2.md:39  (live)
+  Fact: FEX's Linux tools (the `FEX` loader, FEXServer, the Linux system-call layer and the thunks) are built only `if (NOT MINGW)` (`Source/Tools/CMakeLists.txt`), so FEX's Windows DLLs, which Wine loads as ARM64EC and WoW64 emulators, contain none of them.
+  Label: [doc]
+  Source: [expert/fex/08](../expert/fex/08-linux-usermode.md), section 1
+
+D15.28  data  chain/15-vkd3d-proton.md:55  (live)
+  Fact: GTA V Enhanced hooks Direct3D 12 vtable entries as part of its anti-tamper checks; when they are ARM64EC or ARM64X code, the x86 game writes x86 instructions into ARM64 code and crashes. VKD3D-Proton PR #3217 (commit 20c0ab2, 19 Aug 2026, by a FEX developer) gives each command-queue vtable entry a small x86 trampoline the game can patch safely, the only vtable the commit says Enhanced needs. It is in tag v3.1 (4522cc1, 28 Oct 2026), and no commit up to 2 Dec 2026 extends it; its author reports the game in-game 'on ARM hosts', no device named. The FEX wiki's page, last edited 18 May 2026, three months before the fix, rates the game Unplayable and marks 'x86 WINE-Proton' red: the game 'hooks dxgi vtable functions ... Which makes it not work in arm64ec Wine. Fully emulating Wine can work around the problem'; its one test (FEX-2603-93, an AmpereOne server) reads 'Crashes before the launcher'.
+  Label: [doc]; [other] (the wiki's test)
+  Source: [Wine and Proton 02](../research/13-wine-proton/02-open-questions-answered.md), section 1; [Enhanced note](../research/fps/notes/gap-gtav-enhanced.md), "Claims" (gtav-enhanced-01); wiki.fex-emu.com, Grand_Theft_Auto_V_Enhanced and its history, read 3 Dec 2026 (research fetch tool)
+  Rests on it in all: 25 lines (f7 chain uses D15.28)
+
+D15.42  data  chain/15-vkd3d-proton.md:69  (live)
+  Fact: ENHANCED.md's key to the logs: msgbox.show with ERR_GFX_D3D_NOD3D12, the game got no DirectX 12 device (the dll.load lines then show whether d3d12.dll was native or Wine's own, and when d3d12core.dll loaded); a dll.load of d3d12.dll with "kind":"builtin" (Wine's own), the container is not on VKD3D (Graphics › DX Wrapper); exception.unhandled in libvkd3d, d3d12 or the driver, a crash in the DirectX 12 path.
+  Label: [doc]
+  Source: [ENHANCED.md](../kit/wine/ENHANCED.md), "What to send after a run"; patch 0011's f7diag_module (kit/wine/patches/); read 3 Dec 2026
+  Rests on it in all: 6 lines (f7 chain uses D15.42)
+
+D17.21  data  chain/17-gamenative-settings.md:48  (live)
+  Fact: FEXCore Preset: Stability, every TSO setting on and Multiblock off; Compatibility, the same with Multiblock on; Intermediate (the default), TSO and half-barrier TSO on, vector and memcpy TSO off, Multiblock on; Performance, all four TSO settings off; Extreme and Denuvo build on Performance. FEX 2404 advises Intermediate's TSO choice for CPUs with LRCPC and LRCPC2. Refined by D17.50.
+  Label: [doc]
+  Source: [GameNative 03](../research/gamenative/03-components-for-the-adreno-830.md), section 3; [firmware 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.2
+  Rests on it in all: 39 lines (f7 chain uses D17.21)
+
+D17.50  data  chain/17-gamenative-settings.2.md:13  (live)
+  Fact: GameNative's `FEXCorePresetManager.getEnvVars` (v1.4.1, the same at f674209) sets TSO / VectorTSO / MemcpySetTSO / HalfBarrierTSO / X87ReducedPrecision / Multiblock as: Stability 1/1/1/1/0/0; Compatibility 1/1/1/1/0/1; Intermediate 1/0/0/1/1/1; Performance 0/0/0/0/1/1; Extreme is Performance plus `FEX_SMALLTSCSCALE=1` and `FEX_VOLATILEMETADATA=1`; Denuvo is Extreme plus `FEX_SMCCHECKS=full` and `FEX_HIDEHYPERVISORBIT=1`. Refines D17.21: Intermediate also sets x87 reduced precision; the Extreme and Denuvo extras: D17.50.
+  Label: [doc]
+  Source: utkarshdalal/GameNative at 14c5905, `app/src/main/java/com/winlator/fexcore/FEXCorePresetManager.java` L19–90; same blob at f674209; read 5 Dec 2026 at the source
+
+D2.9  data  chain/02-recompiled-ports.md:29  (partly replaced: see D10.173)
+  Fact: **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so FEX and Box64 split each 256-bit operation into two 128-bit NEON ones. A 128-bit AVX instruction maps to one NEON instruction. No hardware mode for x86 memory ordering (TSO) was found. On the owner's phone, the DirectX 12 probe ran as x86-64 code under FEX, which presented the CPU as GenuineIntel "Oryon-1" with SSE4.1, SSE4.2, AVX, AVX2, FMA, BMI1 and BMI2 but no AVX-512, so a program that checks for SSE4.1 or AVX2 finds it Refined by D13.222."
+  Label: [doc]; [F7] (the owner's phone, 2 Dec 2026) for what FEX presents
+  Source: 03, section 2.3 and B5; 04, Key Findings 1 and 2; [the probe's result](../kit/wine/results/2026-12-02-d3d12-probe-1.txt), lines 6–11
+  Rests on it in all: 28 lines (f7 chain uses D2.9)
+
+D4.14  data  chain/04-what-to-build.md:36  (live)
+  Fact: What Gemini's document got right: FEX 2611.1, `FEX_DISKCACHE`, DXVK 3.2, VKD3D-Proton 3.1 and ntsync-android layout v10 are real. K1r0h's lazy-AFP patch (in "FEX 2611.1 (xla)", a pre-release of 28 Nov 2026 for XIVLauncher-Android, now under K1r0h/FEX-xla) cut FPCR writes from 7.3% to 0.75% of the process's CPU time, measured in FFXIV on "a Snapdragon 8 Elite" whose model is not named: a share of CPU time, not a frame rate, and not in GTA V. It is in neither upstream FEX nor GameNative, and the release stays a pre-release "until this build is tested on device". `NTSYNC_SPIN_ITERS=250` as a default contradicts the library's own advice. Its README (v0.2.0): "0 remains the correct default"; per game, 300 for Persona 5 Royal (spin win rate 60–76 % in bursts), 0 for Dishonored, Lies of P and Hades II, no GTA V row; to decide, 5 minutes of the busiest play with `NTSYNC_DEBUG=1` and 300, kept only above about a 20 % win rate. The "~98% fewer context switches" Gemini cites is the README's host benchmark of pure hand-offs; on a mixed load of long waits the spin cost about 5 % more CPU Refined by D13.367.
+  Label: [doc]; [8E] (a Snapdragon 8 Elite device; the model is not named) for the lazy-AFP figure; [other] (a "Snapdragon-class" device it does not name; the author's host) for the spin figures
+  Source: 11, section 1 items 3 and 4; 11, claims D3c, D11b, D12a, D12b, D12d and D13a; the release page on GitHub, read 3 Dec 2026; tag `FEX-2611.1-xla` (`56435ea`, made 28 Nov 2026 03:36 UTC) and its `README-XLA.md`, read with git 3 Dec 2026; GameNative/ntsync-android `README.md` at v0.2.0 (`56447e0`), read 3 Dec 2026
+  Rests on it in all: 4 lines (f7 chain uses D4.14)
+
+D7.7  data  chain/07-thirty-fps-floor.md:29  (live)
+  Fact: On the same Xiaomi 17T Pro, built-in benchmark, single runs: ntsync off (`PROTON_NO_NTSYNC=1`) 18.7 against 49.9 fps, 62% lower; FEX **Multiblock** off 33.4 against 48.5, 31% lower; **TSO** off crashed after about 90 s. Its Wine, `proton-11.0-2-arm64ec-1` under GameNative 1.3.0, had no esync (no 11.0-2 release has, D13.56) and no `WINEFSYNC`, so ntsync off meant the wineserver, not esync. On the AYN Thor TSO off ran 57.1 against 52.5 fps, inside its 10% run-to-run spread, and the game exited once in about ten runs Refined by D7.46.
+  Label: [other] (Xiaomi 17T Pro; AYN Thor); [inferred] (the fallback)
+  Source: FPS 04, section 5; [gtav-measurements.verify.md](../research/fps/notes/verification/gtav-measurements.verify.md) (gtav-measurements-26); the corrections log in [README.md](../README.md); GameNative discussion #2173 ("Container"); GameNative/proton-wine's 26 `proton-11.0-2-*` tags (no esync files) and GameNative `c78519c` (the post's 1.3.0), `Container.java` line 38; read 3 Dec 2026
+  Rests on it in all: 71 lines (f7 chain uses D7.7)
+
+D8.15  data  chain/08-gta-v-on-the-phone.md:35  (live)
+  Fact: In package 7006, with the service's system calls traced, the service took about 215 ms to check the launcher's signature, then about 450 ms per message, most of it in thousands of self-modifying-code write faults (about 4,000 per message by the patch table), and the launcher logged *Handshake with service timed out* about 500 ms after connecting. The service's start events showed none of the container's variables and only three FEX ones. The raw trace is not in the repository
+  Label: [F7] (the owner's phone)
+  Source: wine README, "Seventh run" and the paragraph after it, patch 0006; upstream report, issue A, item 1
+  Rests on it in all: 26 lines (f7 chain uses D8.15)
+
+D8.16  data  chain/08-gta-v-on-the-phone.md:36  (live)
+  Fact: Wine's `services.exe` starts a service with a fresh environment and keeps exactly three FEX variables, `FEX_APP_DATA_LOCATION`, `FEX_APP_CONFIG_LOCATION` and `FEX_APP_CONFIG`, which say where FEX's configuration files are. GameNative 1.4.1 writes a per-program FEX file for `RockstarService.exe` (none for `Launcher.exe`) with Stability's values: the four TSO settings on, x87 full precision, Multiblock off. With an arm64ec Wine it puts the preset's own TSO, x87 and Multiblock options in the container's FEX `Config.json` instead of variables, so that those files apply; its comment says FEX ranks `FEX_*` variables above the files. Denuvo's `FEX_SMCCHECKS` stays a variable Refined by D8.52.
+  Label: [doc]
+  Source: `programs/services/services.c` in GameNative/proton-wine at `a23e5548d1`; GameNative `FEXCoreManager.java` and `BionicProgramLauncherComponent.java` at v1.4.1 (read 3 Dec 2026)
+  Rests on it in all: 28 lines (f7 chain uses D8.16)
+
+D8.17  data  chain/08-gta-v-on-the-phone.md:37  (live)
+  Fact: On 7011 (with 0006, which passed Denuvo's `FEX_SMCCHECKS=full` on to the service) the handshake arrived with the Stability preset and failed with Denuvo and with Performance plus `FEX_MULTIBLOCK=0`. On 7012, with the service on Stability's values through 0008 and the container on Performance, it failed with `FEX_X87REDUCEDPRECISION=0` or `FEX_MULTIBLOCK=0` for every program and arrived with the four TSO settings for every program. TSO for every program made the launcher's browser window time out (once on 7011; after 30 s on 7012). No run gave the launcher TSO while the service was left without it
+  Label: [F7] (the owner's phone)
+  Source: wine README, "Runs on package 7011", "Runs on package 7012"; patches 0006, 0008
+  Rests on it in all: 33 lines (f7 chain uses D8.17)
+
+D8.18  data  chain/08-gta-v-on-the-phone.md:38  (live)
+  Fact: The run that worked (7013): Headless Steam; `STEAMHOST_LAUNCH_PARAMS` as in D8.2; `WINEDLLOVERRIDES` as in D8.4; FEXCore preset Performance; no `FEX_*` container variables; Wine debug logs off. Patch 0009 gave `Launcher.exe` and `RockstarService.exe` the four TSO settings (`fex_tso` 1 for those two and for nothing they started), and the Social Club window finished loading after about 40 s, inside its limit
+  Label: [F7] (the owner's phone)
+  Source: wine README, "Install" step 3, "Run on package 7013"
+  Rests on it in all: 64 lines (f7 chain uses D8.18)
+
+D8.24  data  chain/08-gta-v-on-the-phone.md:44  (live)
+  Fact: ENHANCED.md's plan for the first start: its own container on Wine 7014 with Headless Steam, VKD3D 3.1 at feature level 12_0 and the driver the probe used, 1280x720, FEXCore Intermediate, `-nobattleye`, no container variables (GameNative's stand-in signs in). Stop rules: at most three launches; stop at a launcher or activation failure that no setting fixes, at two crashes or kills in one session, or when five minutes of uncapped city driving from a cool start stay under about 43 fps (30 / 0.7)
+  Label: [doc]
+  Source: ENHANCED.md, steps 4 and 5
+  Rests on it in all: 28 lines (f7 chain uses D8.24)
+
+D8.41  data  chain/08-gta-v-on-the-phone.md:61  (live)
+  Fact: Package 7014 adds patches 0010 to 0012. 0010 gives `Launcher.exe` Wine's own Direct3D by itself, so the container should no longer need `WINEDLLOVERRIDES` (not yet tried with the launcher). 0011 logs every graphics library a program loads (`dll.load`), writes DXVK's and vkd3d-proton's warnings for `GTA5.exe` and `GTA5_Enhanced.exe` to `Download/F7`, and adds the `prog.exe:tso` form of `WINE_F7_FEX_EXACT` (`FEX_TSOENABLED=1` only), which ENHANCED.md keeps for random crashes as `GTA5_Enhanced.exe:tso` (untested). 0012 logs message boxes, GTA V's way of reporting fatal errors Refined by D13.339.
+  Label: [doc]
+  Source: [ENHANCED.md](../kit/wine/ENHANCED.md), "What this kit adds for it"; [kit/wine README](../kit/wine/README.md), "Package 7014"; its patch table, rows 0009 to 0012
+  Rests on it in all: 16 lines (f7 chain uses D8.41)
+
+L13.13  logic  chain/13-wine-proton-fex.md:107  (partly replaced: see D10.173)
+  From: D13.23, D13.25, D13.26, D13.27
+  Therefore: **Partly replaced by D10.173.** Was: "No hardware TSO mode is in reach: none is known on Oryon, and Android kernels lack the Asahi interface [inferred]. FEX emulates x86 ordering with LRCPC and LRCPC2, which the 8 Elite has (the Fold 7's own flags are unread); the low cost FEX measured on Oryon 3 cannot be assumed for it. Refined by L13.52."
+  Rests on it in all: 14 lines (f7 chain uses L13.13)
+
+L13.14  logic  chain/13-wine-proton-fex.md:108  (live)
+  From: L13.13, D17.21, D13.23, D13.57, D7.7, D8.18, D8.17
+  Therefore: Intermediate, GameNative's default preset, keeps TSO and half-barrier TSO on and vector and memcpy TSO off, FEX 2404's advice for CPUs with LRCPC and LRCPC2 (D17.21), which the 8 Elite has, without LRCPC3 (D13.23); TSO off crashed GTA V on another phone (D7.7). That fits D8.17 and FEX's words (D13.57): TSO for every program, vector TSO included, timed the launcher's window out; without TSO, which FEX expects to break multithreaded programs, its handshake failed [inferred]. Patch 0009 gives the launcher and its service all four whatever the preset (D8.18). So: Intermediate for play; Performance only for a launcher run under 0009.
+  Rests on it in all: 6 lines (f7 chain uses L13.14)
+
+L13.15  logic  chain/13-wine-proton-fex.md:109  (live)
+  From: D13.17, D17.22, D13.53, D17.28, D16.7
+  Therefore: A container keeps the FEX step it was made with. gn-9 to gn-13 translate as gn-8 while code maps are off, but 1.4.1 turns capture on at launch while Upload FEX code maps is on, its default (D13.53, D17.28), so a default container on them records more, at an unmeasured cost [inferred]. No speed reason to move a working container; its step and that switch belong in each baseline's record. Refined by L13.25.
+  Rests on it in all: 11 lines (f7 chain uses L13.15)
+  Open items that would move it: O13.5
+
+L13.16  logic  chain/13-wine-proton-fex.md:110  (live)
+  From: D13.18, D13.19, D16.7
+  Therefore: FEX-2612 reaches GameNative only once its gn series is rebased onto it, and lazy AFP only as a package someone makes: both are watch items [inferred].
+
+L13.21  logic  chain/13-wine-proton-fex.md:115  (live)
+  From: D1.10, L1.7, D13.22, D13.42
+  Therefore: FEX stays the translator for GTA V: no 8 Elite comparison favours Box64; Rockstar's launcher has started only under FEX with ARM64EC (on this phone, and on an AYN Thor, where Box64 did not start the game); and the x86-64 builds put all of Wine under the emulator, the highest CPU cost [inferred]. Refined by L13.62.
+  Rests on it in all: 5 lines (f7 chain uses L13.21)
+
+L13.23  logic  chain/13-wine-proton-fex.md:117  (live)
+  From: D13.43, D13.49, D13.50, D13.56, D7.7
+  Therefore: The anti-cheat mode runs the game's programs as x86-64 Wine under FEX, esync and fsync off. The release APKs of 3 Dec (`f674209`, D13.50) keep userspace ntsync, which the x86-64 processes join (D13.49). Only master's code of 1–2 Dec, the tag's target of 2 Dec included, set `PROTON_NO_NTSYNC=1` for the whole container, leaving server-side sync (D13.56): no release has it, but GameNative's CI APKs of those days do (D13.50); ntsync off cost 62 % on another phone (D7.7). Either way, a slower fallback for Enhanced, in a container of its own, never GTA V's main one; how much slower is unmeasured [inferred].
+  Rests on it in all: 10 lines (f7 chain uses L13.23)
+
+L13.25  logic  chain/13-wine-proton-fex.2.md:124  (live)
+  From: D13.69, D13.71, D13.53, L13.15, D17.28
+  Therefore: GameNative 1.4.1's default (Upload FEX code maps on, a gn-6 or later FEX pack) turns on FEX's code-map capture at every launch, and with it FEX starts each process with a 128 MiB code buffer and appends every file-backed block to a code map; the game's translated code is the same, but its memory and file I/O differ from a container with the upload off. L13.15's "records more, at an unmeasured cost" has this memory part as a known cost [inferred]. Refines L13.15: the capture's known memory side: a 128 MiB code buffer per FEX process from the start. Refined by L13.58.
+
+L13.29  logic  chain/13-wine-proton-fex.2.md:128  (live)
+  From: D13.88, D13.111, D13.145, D13.16
+  Therefore: In the normal GTA V container none of FEX's Linux frontend runs. FEXServer logs, `FEX_OUTPUTLOG=server`, seccomp and the Linux thunks are irrelevant there, and FEX's messages come through Wine's side (file 09) [inferred].
+
+L13.30  logic  chain/13-wine-proton-fex.2.md:129  (live)
+  From: D13.112, D13.119, D13.150, D8.16, S13.6
+  Therefore: A process on the phone runs on the FEX settings of its own start: the files named for its executable and the `FEX_*` variables of its creation-time environment, variables ranking above files. GameNative 1.4.1 puts the preset into `Config.json` and Stability's values into the service's own file, so a container `FEX_*` variable overrides both for every process that inherits it; patch 0009 works by editing the child's environment at creation [inferred]. Refined by L13.64.
+
+L13.31  logic  chain/13-wine-proton-fex.2.md:130  (live)
+  From: D13.119, D13.125, D13.151, D8.16, D8.18, B8.3
+  Therefore: A `Launcher.exe.json` in the container's FEX `AppConfig` folder with the four TSO keys should give the launcher exact ordering under the Performance preset without patch 0009, since a per-program file outranks `Config.json` where GameNative 1.4.1 puts the preset; a container `FEX_TSOENABLED` variable would defeat it. A malformed file would kill every process reading it, silently. Untested [inferred]. Refined by L13.68.
+
+L13.32  logic  chain/13-wine-proton-fex.2.md:131  (live)
+  From: D13.126, D13.127, D13.128, L13.13, D13.27
+  Therefore: The phone has no hardware TSO path in FEX: the TSO prctl is an Asahi interface and nothing shows the Android kernel accepting it or the unaligned-atomic one, so FEX keeps software TSO and its own unaligned handler; under the Performance preset, only images with PE volatile metadata keep forced ordering for their listed instructions [inferred].
+  Open items that would move it: O13.14, O13.15
+
+L13.33  logic  chain/13-wine-proton-fex.2.md:132  (live)
+  From: D13.136, D13.139, D8.15, D8.17
+  Therefore: Denuvo's `FEX_SMCCHECKS=full` cannot have removed the service's write faults: under Wine upstream FEX keeps page protection with it and adds per-instruction checks. D8.17's failure with Denuvo therefore says nothing about write faults; the handshake was decided by the launcher's ordering (L8.9), and an SMC A/B for speed must compare mtrack with none, not with full [inferred]. GameNative's own FEX may differ in its SMC code, which is unread (O13.16).
+  Rests on it in all: 23 lines (f7 chain uses L13.33)
+  Open items that would move it: O13.16
+
+L13.34  logic  chain/13-wine-proton-fex.2.md:133  (live)
+  From: D13.118, D13.133, D13.144, D13.134, D13.15, D13.18, L13.16
+  Therefore: GameNative's FEX builds start from FEX-2611.1 (D13.15), so they lack every main-only change listed here: WoW64 syscall-result truncation, the termination-race fix, WoW64 AVX and WoW64 fault-free synchronous signals; a 32-bit helper's garbage results or a hang at exit on the phone can come from these and would be cured only by a gn series rebased on FEX-2612 (4 Dec, D13.18) or later [inferred].
+
+L13.35  logic  chain/13-wine-proton-fex.3.md:106  (live)
+  From: D13.159, D13.162, D13.178, D8.18, L13.15
+  Therefore: A FEX release, GameNative's 2611-gn builds included, carries no run-time test of the ARM64EC or WoW64 module and no assembly test with TSO on, so its fitness for GTA V's launcher and game is shown only by runs like D8.18: each new FEX step in the GTA V container needs its own launcher run, not a release note [inferred].
+
+L13.36  logic  chain/13-wine-proton-fex.3.md:107  (live)
+  From: D13.60, D13.174, D13.18, D13.15, L13.16
+  Therefore: A GameNative FEX move from a 2611.1 base to FEX-2612 crosses disk-cache formats 43 → 52 or later and translates 149+ commits of main that 2611.1 lacks, so the first session on it is a cache warm-up and cannot be compared with one on the old step [inferred]. Refined by L13.69.
+  Open items that would move it: O13.31
+
+L13.37  logic  chain/13-wine-proton-fex.3.md:108  (live)
+  From: D13.168, D13.176, O13.5
+  Therefore: Which FEX actually ran in the GTA V container can be read from inside it: a small x86 program querying CPUID 0x40000000 and 0x40000001 prints "FEXIFEXIEMU" and the build's `git describe` string, which FEX-2611.1-based builds already return (D13.168) and which a FEX bug report also needs [inferred].
+
+L13.38  logic  chain/13-wine-proton-fex.3.md:109  (live)
+  From: D13.179, D13.180, D17.21, D7.7
+  Therefore: Switching GameNative's FEXCore Preset between Stability (Multiblock off) and any other preset changes a FEX option marked `AffectsCodeGen`, so the two arms of a preset A/B translate GTA V into different code, and their first minutes also differ in compile work (longer units with Multiblock on, which FEX itself says can stutter). An A/B on Multiblock must discard each arm's first minute or compare warm runs [inferred].
+
+L13.39  logic  chain/13-wine-proton-fex.3.md:110  (live)
+  From: D13.183, D13.189, D13.192, D13.193, D13.17, D13.18
+  Therefore: The decoder's fault ordering, the system-call exit, the guest-load fix and the x87 tag-word fixes are all in both FEX-2611 and FEX-2611.1, so GameNative's 2611-gn FEX builds have them whichever of the two they start from; none is a reason to move a container's FEX step [inferred].
+
+L13.40  logic  chain/13-wine-proton-fex.3.md:111  (live)
+  From: D13.187, D13.194, D13.195
+  Therefore: To see what FEX makes of a block on the phone, `DumpIR` with a folder is the one switch (it implies `afteropt`); and a release FEX prints no IR validation or "Unhandled IR Op" errors, so a silent miscompile cannot be told from a game bug by FEX's log alone [inferred]. Setting it through a GameNative container variable (`FEX_DUMPIR`) is untested; whether GameNative's FEX is a release build is O13.18.
+
+L13.41  logic  chain/13-wine-proton-fex.3.md:112  (live)
+  From: D13.202, D13.203, D13.20, D13.51
+  Therefore: On this phone RDTSCP and RDPID get no slow path under GameNative's FEX: its Wine (ARM64EC and WoW64) side asks the kernel with a `prctl` that Android kernels are not known to answer [inferred], and without it CPUID hides both instructions and FEX treats them as unimplemented, so GTA V and its launcher see a CPU without them and must use their own fallback, such as RDTSC or a system call [inferred]. The `getcpu` slow path exists only in FEX's Linux build, as run by the anti-cheat mode's x86-64 Wine (D13.51). Whether the phone's FEX reports them is unread (O13.20). Replaces L13.17: FEX's Wine build hides RDTSCP and RDPID without the kernel's CPU index; the slow path is Linux-only.
+  Rests on it in all: 3 lines (f7 chain uses L13.41)
+  Open items that would move it: O13.20, O13.21
+
+L13.42  logic  chain/13-wine-proton-fex.3.md:113  (live)
+  From: D13.201, D13.211, D13.212, D13.17, D13.18
+  Therefore: Three back-end fixes of November 2026 (the trap flag after a system call, the host-stack leak on CPUID exits, fault-free synchronous signals for WoW64 and Linux) are in neither FEX-2611 nor FEX-2611.1, so GameNative's 2611-gn FEX lacks them unless its patch series carries them (O13.19); a protected launcher that single-steps, calls CPUID in a loop or raises many SIGILL or SIGTRAP is where GameNative's FEX and upstream main differ [inferred]. It is a watch item for FEX-2612, not a reason to build FEX ourselves (C4.2).
+  Open items that would move it: O13.19
+
+L13.43  logic  chain/13-wine-proton-fex.3.md:114  (live)
+  From: D13.197, D13.204, D13.205, D13.207
+  Therefore: FEX's defaults favour memory over lookup speed (L2 off, L1 sized by load), and a full code buffer makes every thread compile its hot blocks again; both show as stutter, not as a lower average frame rate. Stutter in GTA V under GameNative after the first minutes is therefore not only shader compilation: `FEX_DYNAMICL1CACHE=0` and `FEX_DISABLEL2CACHE=0` are FEX-side A/B arms, untested on the phone [inferred].
+
+L13.44  logic  chain/13-wine-proton-fex.3.md:115  (live)
+  From: D13.198, D13.199, D13.200, D13.12, D13.16
+  Therefore: GTA V's 64-bit code runs on FEX's ARM64EC register table, which leaves the register allocator 6 general registers against 7 in FEX's Linux build and 14 for 32-bit guests, and every call out of generated code spills all guest registers; FEX's cost per instruction for this game is therefore somewhat higher than for the same code in FEX's Linux build, by an amount nobody has measured [inferred].
+
+L13.45  logic  chain/13-wine-proton-fex.3.md:116  (live)
+  From: D13.222, D13.223, D2.9, D13.12
+  Therefore: Under GameNative's Wine FEX the Fold 7 runs every 256-bit AVX instruction as two 128-bit NEON operations, with the upper halves in memory, because FEX turns SVE off under Wine in its own code; whether the cores have SVE (D2.9's open point) cannot change that until FEX's Windows side enables SVE [inferred].
+
+L13.46  logic  chain/13-wine-proton-fex.3.md:117  (live)
+  From: D13.223, D13.232, D13.235
+  Therefore: An A/B that hides AVX from GTA V (`HostFeatures=disableavx`) is not a clean AVX test: it also removes `fma`, `f16c`, `bmi1` and `bmi2`, and GTA V Enhanced may need some of them; it belongs, if ever, after a game runs, as one arm of a cool-start pair [inferred].
+
+L13.47  logic  chain/13-wine-proton-fex.3.md:118  (live)
+  From: D13.228, D13.229, D13.230, D13.231, D13.232, L13.41, D13.12
+  Therefore: What GTA V and its launcher should see in CPUID under GameNative's FEX: GenuineIntel with Skylake-level leaves, brand "Oryon-1" (D13.12), identical cores (HideHybrid), the hypervisor bit set, AVX, `avx2`, FMA and BMI on, AVX-512 off, RDRAND and RDSEED off (the Oryon erratum), RDTSCP and RDPID off unless the kernel reports the CPU index (L13.41), 3DNow! on. A game or launcher that refuses this CPU will say so at start, before any graphics [inferred].
+
+L13.48  logic  chain/13-wine-proton-fex.3.md:119  (partly replaced: see D10.173)
+  From: D13.226, D13.23, D13.19, D4.14
+  Therefore: **Partly replaced by D10.173.** Was: "If the phone's cores report AFP, as the Snapdragon 8 Elite entries do (D13.23), FEX runs with FPCR.NEP and AH set, honours DAZ through FPCR.FIZ and gets x86-like `fmax`/`fmin` in one instruction; switching these bits around each call into host code is the cost lazy AFP removes (D13.19, D4.14) [inferred]. The phone's own AFP flag is unread (O13.23)."
+
+L13.49  logic  chain/13-wine-proton-fex.3.md:120  (live)
+  From: D13.237, D13.238, D13.246, D17.21
+  Therefore: In memory ordering, GameNative's Intermediate preset is FEX's own default set (TSO and half-barrier on, vector and memcpy off), so a GTA V container on Intermediate orders memory as FEX's developers ship it; Stability and Compatibility add vector and memcpy TSO (a barrier on every SSE and AVX access and element-wise REP MOVS), and Performance drops ordering and, with `HalfBarrierTSOEnabled` off, leaves every patched unaligned access unordered. C13.8's choice is the one with FEX's own defaults behind it [inferred].
+
+L13.50  logic  chain/13-wine-proton-fex.3.md:121  (live)
+  From: D13.238, D13.242, S13.6, D8.18
+  Therefore: Patch 0009 gives the launcher and its service all four TSO settings; under FEX that means a barrier around each vector access and element-wise REP MOVS/STOS in those two programs only, affordable because they are not the game, which keeps Intermediate (S13.6) [inferred].
+
+L13.51  logic  chain/13-wine-proton-fex.3.md:122  (live)
+  From: D13.249, D8.17
+  Therefore: The Denuvo preset's `FEX_SMCCHECKS=full` (D8.17) checks every translated instruction's bytes before it runs, FEX's slowest code-change mode; it should never be the mode for GTA V play unless a protected program fails under `mtrack` [inferred]. Refined by L13.67.
+
+L13.52  logic  chain/13-wine-proton-fex.3.md:123  (partly replaced: see D10.173)
+  From: D13.242, D13.243, D13.23, D13.25, L13.13
+  Therefore: **Partly replaced by D10.173.** Was: "On the phone FEX should use `ldapur`/`stlur` with folded offsets for TSO, since Oryon is not on FEX's LDAPUR erratum list and the Snapdragon 8 Elite entries list LRCPC2 (D13.23; the phone's own flags are unread); the cost per TSO access on Oryon-1 is unmeasured, and D13.25's low cost is the X2 Elite's [inferred]. Refines L13.13: which TSO instructions FEX picks on Oryon, and that no erratum switches LRCPC2 off there."
+
+L13.53  logic  chain/13-wine-proton-fex.3.md:124  (live)
+  From: D13.259, D13.33
+  Therefore: ntsync is out for this phone on its 6.6 kernel, and would be on 6.12 too: it needs a 6.14 or later kernel, a future GKI rather than a One UI update [inferred]
+
+L13.54  logic  chain/13-wine-proton-fex.4.md:102  (live)
+  From: B13.2, D8.41, D15.42, C15.7, L15.10, S15.12, S17.14, L8.11
+  Therefore: The lean build (B13.2) is for Legacy's play, not for Enhanced's first start: it drops 0011's dll.load events (d3d12.dll native or Wine's own, and when d3d12core.dll loads) and its DXVK and vkd3d-proton warnings, and 0012's message boxes, both written through 0002's event log (D8.41, D15.42), and Enhanced's first start is read from exactly those logs (C15.7, L15.10). So that start stays on 7014 (S15.12, S17.14) even once a lean build exists, and Enhanced moves to a lean build only after it has started [inferred].
+
+L13.55  logic  chain/13-wine-proton-fex.4.md:103  (live)
+  From: D13.261, D1.29, D13.23, L13.13, L13.14
+  Therefore: The AYN Thor's Snapdragon 8 Gen 2 has Arm Ltd cores on FEX's erratum list (D13.261), so its FEX either had no LDAPUR (an extra address step on every offset load) or ran it at full acquire cost; Oryon keeps it. So TSO should cost the Fold 7 less than the Thor's +3 to +9 % for TSO off (D1.29): that range is an upper bound to test with one Intermediate-against-Performance A/B on late frames, not an estimate, and gives no reason to leave Intermediate [inferred].
+
+L13.56  logic  chain/13-wine-proton-fex.4.md:104  (live)
+  From: D13.262, D1.10, D7.7, D13.57, L13.14, C7.3
+  Therefore: FEX_EXTENDEDVOLATILEMETADATA=GTA5.exe is no narrower TSO: on GameNative's FEX gn-8 or later it turns integer TSO off for nearly every block of the game's own image (D13.262), while TSO off crashed GTA V on two devices (D1.10, D7.7) and FEX expects it to break multithreaded programs (D13.57); on gn-7 it most likely does nothing, as Legacy's GTA5.exe most likely carries no PE volatile metadata (its load config is unread: llvm-readobj --coff-load-config). Keep it out of play; at most one A/B after a floor exists on Intermediate, judged on crashes and late frames [inferred].
+
+L13.57  logic  chain/13-wine-proton-fex.4.md:105  (live)
+  From: D17.50, D13.75, D13.242, D13.23, D13.57
+  Therefore: On the Fold 7's CPU (LRCPC and LRCPC2, no LRCPC3: D13.23) Intermediate's TSO costs acquire/release forms of scalar loads and stores (`ldapur`/`stlur`) and no barriers on vector work, since VectorTSO and MemcpySetTSO are off; Performance removes the scalar ordering too, which FEX's own text says is "Highly likely to break any multithreaded application". So TSO off is not a safe speed-up here, and Intermediate already skips the costliest (vector) part [inferred; that the Oryon cores are off the ARM-core erratum list is inferred from their implementer]
+
+L13.58  logic  chain/13-wine-proton-fex.4.md:106  (live)
+  From: D13.266, D13.53, L13.15
+  Therefore: GameNative's code-map upload also costs each FEX process 112 MiB more code buffer. Whether its FEX options take effect depends on whether it writes `1` or `true` (O13.25). Refines L13.25.
+  Open items that would move it: O13.25
+
+L13.60  logic  chain/13-wine-proton-fex.4.md:108  (live)
+  From: D13.271, D13.23, D13.22
+  Therefore: FEX's CI and lists say nothing specific about the 8 Elite: its class stops at ARMv8.4, so a passing FEX release is not evidence for this phone's CPU beyond that class; only runs on the phone are
+
+L13.61  logic  chain/13-wine-proton-fex.4.md:109  (live)
+  From: D13.273, D13.51, D13.16, L13.23
+  Therefore: In GameNative's anti-cheat mode x86-64 Wine's time calls cost a system call each unless the mode's guest runtime installs FEX's vDSO guest library; GTA V's ARM64EC route is unaffected, as Wine's own code runs natively there
+  Open items that would move it: O13.27
+
+L13.62  logic  chain/13-wine-proton-fex.4.md:110  (live)
+  From: D13.275, D1.10, D13.51
+  Therefore: An x86-64 Proton in a Bionic container on the Fold 7 means Box64 for all of Wine, the route on which Rockstar's launcher failed on the Thor; the only x86-64 Wine under FEX is the anti-cheat switch's. Refines L13.21.
+
+L13.63  logic  chain/13-wine-proton-fex.4.md:111  (live)
+  From: D13.276, D1.4, D15.28, D8.24
+  Therefore: The anti-cheat mode is no route to GTA Online: Rockstar has not opted BattlEye in for Proton (D1.4) and the mode serves only opted-in games. Its other use, Enhanced's own program as x86-64 Wine, stays a fallback behind the normal container that passed the Direct3D 12 probe (D15.28, D8.24). Refines L15.11.
+
+L13.64  logic  chain/13-wine-proton-fex.4.md:112  (live)
+  From: D13.282, D13.283, D13.284, D8.16
+  Therefore: A FEX value set as a variable on a program beats anything GameNative writes into FEX's files for it, and a file value written as `"true"` is silently false. When a preset seems not to take effect, read the values as numbers in the container's FEX `Config.json` and in the variables the program starts with before blaming FEX. Whether GameNative writes `1` or `true` is O13.25. Refines L13.30.
+
+L13.67  logic  chain/13-wine-proton-fex.4.md:115  (live)
+  From: D13.249, D8.17
+  Therefore: The Denuvo preset's `FEX_SMCCHECKS=full` puts a CRC32 check before every translated instruction, the slowest SMC mode; it must not be the mode for GTA V gameplay unless a protected executable fails under `mtrack` [inferred]. Refines L13.51.
+
+L13.68  logic  chain/13-wine-proton-fex.4.md:116  (live)
+  From: D13.119, D13.154, D13.151, D8.16, D8.18, B8.3
+  Therefore: A `Launcher.exe.json` in the container's FEX `AppConfig` folder with the four TSO keys should give the launcher exact ordering under the Performance preset without patch 0009, since a per-program file outranks `Config.json`; a container `FEX_TSOENABLED` variable would defeat it, and a malformed file would kill every process reading it, silently. Untested; a candidate for the lean build (L8.11) that drops 0009 [inferred]. Refines L13.31.
+
+L13.69  logic  chain/13-wine-proton-fex.4.md:117  (live)
+  From: D13.320, D13.321, D13.317, D13.60, L13.16, L13.36, C13.5
+  Therefore: Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred]. Refines L13.36: CPUID, WOW64 behaviour and the context-flag contract change too, so the move needs its own launcher run.
+
+L15.10  logic  chain/15-vkd3d-proton.md:86  (live)
+  From: D15.31, D15.5, D15.30, D8.23, D8.41, D15.42
+  Therefore: After the hook, two start-up risks remain, each known from a single report on another stack: d3d12core.dll loaded only with the first device, and NVAPI paths when the game is shown an NVIDIA GPU. The second should not arise while the GPU is reported as it is (Adreno, vendor 0x5143, as in the probe). A passing probe clears neither: only the game's first start, with wine-events.log's dll.load lines, shows the first.
+  Rests on it in all: 4 lines (f7 chain uses L15.10)
+
+L15.11  logic  chain/15-vkd3d-proton.md:87  (live)
+  From: L15.9, D15.35, D15.36, D17.24, D13.49, D13.50, D7.7, D13.42
+  Therefore: If Enhanced still crashes in Direct3D 12 before its first frame, the raw report's first fallback, x86-64 dxgi and d3d12 for the game alone, is already GameNative's normal container (L15.9), so two remain, by expected CPU cost: Enable Anti-Cheat (the game's programs as x86-64 Wine under FEX, esync and fsync off; the release APK, f674209, keeps userspace ntsync; master's code of 1–2 Dec (645da3f, nightly APKs only) turned it off too, which alone cost 62 % on another phone); then a fully x86-64 container, all of Wine emulated. Both stay slower fallbacks, unmeasured with GTA V; in Hades II on an 8 Elite device the x64 and ARM64EC builds used about the same CPU. Refined by L13.63.
+  Rests on it in all: 3 lines (f7 chain uses L15.11)
+
+L8.11  logic  chain/08-gta-v-on-the-phone.md:84  (live)
+  From: D8.18, D8.19, D8.25, D8.40
+  Therefore: A lean build is a new combination and needs its own launcher run: the run that worked also had 0003 and 0005, and with 0005 in, 0001's code no longer runs; 0008, 0009, 0011 and 0012 are built on the diagnostic patches 0002 and 0004, so they must be remade, not just left out
+  Rests on it in all: 11 lines (f7 chain uses L8.11)
+  Open items that would move it: O9.10
+
+L8.9  logic  chain/08-gta-v-on-the-phone.md:82  (live)
+  From: D8.15, D8.16, D8.17, D8.18, D8.40, D13.57, L13.33
+  Therefore: The service did not run on FEX's defaults: Wine keeps the variables that point FEX at its files, and GameNative's file for the service holds Stability's values, so it most likely had TSO all along [inferred]. Its write faults were not the blocker either: the run that worked (D8.18) left the service on FEX's default memory tracking, and Denuvo's `full`, which 0006 passed on, keeps the write faults too (L13.33) [inferred]. What the runs separate is the launcher: without the four TSO settings the handshake fails, with them it arrives, as FEX's own description of TSO warns: off, it is "Highly likely to break any multithreaded application" (D13.57). So 0006 and 0008 sit in the working build without being shown to be needed
+  Rests on it in all: 22 lines (f7 chain uses L8.9)
+
+O13.16  open item  chain/13-wine-proton-fex.3.md:145  (live)
+  The missing data: What GameNative's FEX fork (2611-gn-8 to gn-13) changes against FEX-2611.1 in the Windows modules: SMC tracking (`InvalidationTracker.cpp`), the volatile-metadata fence, build flags (VIXL, Zydis, TUNE_CPU)
+  How to get it: Read GameNative's FEX repository and build script at the gn tags, diffed against `FEX-2611.1`
+  Needs: desk
+  We expect: [inferred] The gn series adds launcher, anti-tamper and volatile-metadata fixes (D13.17) and leaves the SMC tracking and the build's disassembler options as upstream's, so D13.136 and D13.166 hold for the phone's FEX.
+  It decides: L13.33
+
+O13.18  open item  chain/13-wine-proton-fex.3.md:147  (live)
+  The missing data: Whether GameNative's FEX packages (2611-gn-6 to gn-13) are built with assertions
+  How to get it: Read the build flags (`ENABLE_ASSERTIONS`, `CMAKE_BUILD_TYPE`) in GameNative's FEX build workflow or a gn tag's CMake cache
+  Needs: desk
+  We expect: No: FEX's CMake has `ENABLE_ASSERTIONS` off by default and turns it on only for a Debug build, and a release package would be built as Release [inferred].
+  It decides: D13.187, D13.194
+
+O13.19  open item  chain/13-wine-proton-fex.3.md:148  (live)
+  The missing data: Whether GameNative's FEX series (2611-gn-8 to gn-13) carries `26d8ec55f`, `dbbda7b2b`, `5b5ac681f` or `065ea01e1`
+  How to get it: Read the patch list (`series`) of GameNative's FEX fork at each gn tag (report 13's Wine 02, section 2 lists patches 0001-0024) and search it for the four commit subjects
+  Needs: desk
+  We expect: No: the series holds GameNative's own fixes on top of an upstream tag (D13.17), and these four landed upstream after FEX-2611.1 [inferred].
+  It decides: L13.42
+
+O13.23  open item  chain/13-wine-proton-fex.3.md:152  (live)
+  The missing data: **Partly answered by D10.173 (the kernel's Features line lists FlagM, FlagM2, RPRES and AFP and no CSSC; what FEX sees under Wine is unread).** The phone's FlagM, FlagM2, CSSC, RPRES and AFP features as FEX sees them
+  How to get it: Read the `Features` line of `/proc/cpuinfo` over adb (with O10.1), or Wine's processor registry key that `CPUFeatures.cpp` reads
+  Needs: phone
+  We expect: AFP present, as the Snapdragon 8 Elite entries list it (D13.23); FlagM and FlagM2 likely, as Armv8.5 features of an Armv8.6 core (D10.20); CSSC, an Armv8.9 feature, absent; RPRES unknown [inferred].
+  It decides: D13.216, D13.217, D13.224, D13.226
+
+O13.25  open item  chain/13-wine-proton-fex.4.md:141  (live)
+  The missing data: Whether GameNative writes FEX values as `1` or `true`
+  How to get it: Read `FEXCoreManager.java` at v1.4.1, or the container's FEX files
+  Needs: desk
+  We expect: `1` (its presets are known to work)
+  It decides: L13.58
+
+O13.5  open item  chain/13-wine-proton-fex.md:174  (live)
+  The missing data: The GTA V container's FEXCore Version, and whether an app update moves it
+  How to get it: Read the game's menu › Edit container › Emulation › FEXCore Version now and after each GameNative update, and whether Settings › Emulation › Upload FEX code maps is on (it turns capture on, D13.53).
+  Needs: phone
+  We expect: It stays as made: GameNative's code keeps an existing container's FEX version (D16.7).
+  It decides: L13.15, C13.5
+
+S13.6  setting  chain/13-wine-proton-fex.md:144  (live)
+  Setting: Exact TSO per program: `WINE_F7_FEX_EXACT` (F7 Wine, patch 0009)
+  Where: As S13.2; default `Launcher.exe,RockstarService.exe`; `prog.exe:tso` gives one program only TSO; `off`
+  Effect: The named programs get FEX's four TSO settings whatever the FEXCore Preset, and the programs they start get the preset back: exact x86 ordering per program, where Stability and Compatibility give it to every program (D17.21).
+  State: in use since 7013 for the launcher and its service (D8.18); for the game, untested (D8.41)
+  From: L13.13, D8.18, D8.41, D17.21
+
+S15.12  setting  chain/15-vkd3d-proton.md:127  (live)
+  Setting: Wine Version proton-11.0-2-arm64ec-7014 (F7 Wine)
+  Where: the game's menu › Edit container › General › Wine Version
+  Effect: The F7 Wine that ran the probe. It writes every graphics-library load and message box to Download/F7/wine-events.log, and VKD3D-Proton's warnings to vkd3d-GTA5_Enhanced.log. It lacks GameNative's semaphore recycling (PR #142).
+  State: in use for the probe; untested with the game (O9.4)
+  From: D8.24, D8.27, D8.41, L13.1
+
+S17.14  setting  chain/17-gamenative-settings.md:125  (live)
+  Setting: Wine Version: F7 Wine 7013 (Legacy), 7014 (Enhanced)
+  Where: Edit container › General › Wine Version; an import: Settings › Emulation › Wine/Proton Manager › Import .wcp Package
+  Effect: F7 Wine gives the launcher exact TSO and writes the logs; both builds lack GameNative's semaphore recycling (D17.36, C13.2).
+  State: in use: 7013 for Legacy's launcher, 7014 for the probe and Enhanced's plan
+  From: D17.36, S13.1, C13.2, D8.18
+  Open items that would move it: O17.8

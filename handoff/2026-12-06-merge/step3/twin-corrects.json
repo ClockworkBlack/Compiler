@@ -1,0 +1,23 @@
+[
+ {
+  "edit": "D13.241",
+  "column": "fact",
+  "old": "forces TSO on the listed instructions and turns it off for the rest of the range it covers.",
+  "new": "forces TSO on the listed instructions and off for all others, but only in a block that lies wholly in a covered range and holds a listed instruction; other blocks follow the global options and the Mono hack (D13.128).",
+  "why": "FEX decides per decoded block, not per range (expert/fex/02, section 4.4; FEX's `Core.cpp` at `efe2bb7`, lines 582–588 and 680–688)"
+ },
+ {
+  "edit": "D13.185",
+  "column": "fact",
+  "old": "an instruction inside a range given by volatile metadata (from the PE file, read on Wine's ARM64EC and WoW64 side) is forced on if listed and off if not, and outside such ranges the Mono hack's flag forces it on.",
+  "new": "in a decoded block that lies wholly inside a range given by volatile metadata (from the PE file, read on Wine's ARM64EC and WoW64 side) and holds a listed instruction, an instruction is forced on if listed and off if not; in every other block an instruction the Mono hack flags is forced on, and the rest follow the global options.",
+  "why": "FEX decides per decoded block, not per range (expert/fex/02, section 4.4; FEX's `Core.cpp` at `efe2bb7`, lines 582–588 and 680–688)"
+ },
+ {
+  "edit": "D12.67",
+  "column": "fact",
+  "old": "**Qualified by D22.19: two released fixes carry trailers too.**",
+  "new": "**Qualified by MTD1: two fixes carry trailers too.**",
+  "why": "of the two fixes only `5b2db4b8e3e` is released (26.3.0); `baa85bd0782` is on the 26.3 staging branch"
+ }
+]

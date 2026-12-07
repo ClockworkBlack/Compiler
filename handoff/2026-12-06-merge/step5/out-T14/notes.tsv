@@ -1,0 +1,42 @@
+staged	action	link	compared_with	discrepancy	sure
+TTD31	fold	7	D7.27, D7.28, D5.47, D10.168	none	yes
+TSD26	held	7	TTD31 (folded in this run), D7.28	none: the lead is superseded by the opened thread	yes
+TSD40	fold	7	D7.21, D7.55, D5.245	none	yes
+TSD41	fold	7	D7.21, D7.55	none (dates added from the note's source table)	yes
+TSD42	fold	7	D7.21	staged 'UK hot weather': the note says 'UK heatwave period', ambient not stated (row 12)	yes
+TSD48	fold	7	D7.28, S11.6, D10.35	staged 'is not adb-writable' is the note's inference ('expected to be refused'); written so	yes
+TSD51	fold	7	D7.27, D7.28	none	yes
+TSD52	fold	7	D7.28, O11.4, S11.6	none	yes
+TTD4	fold	7	D7.13, D8.59, D1.8	none (rows added from the cited table)	yes
+TZD10	held	7	TTD4 (folded in this run), D7.13, D8.59	none	yes
+TTD5	fold	7	D7.13, D7.38, D8.59	none (two rows added from the cited table)	yes
+TUD15	held	7	TTD5 (folded in this run), TTD4, D7.13	none	yes
+TTD6	fold	7	D7.38, D7.13, D1.8	none (S25+ pair added from the cited table)	yes
+TTD13	fold	7	D7.29, D10.150, D18.127, D7.75	none	yes
+TTD14	fold	7	D7.29, D7.75, D18.127	none	yes
+TTD17	fold	7	D7.29, D10.150	none	yes
+TUD14	fold	7	D7.38, D1.8, D7.13	none (Odin 3's Legacy 36 added from the note's table)	yes
+TUD16	fold	7	D7.25, D7.55	staged reading 'most likely the same relay' left out: the note says only 'matches'	yes
+TUD17	fold	7	D7.25, D7.55	none	no: it names report 10's unverified figure only to record that it has no source; the lead may prefer to hold it
+TUD18	fold	7	D7.13, D7.25	none	yes
+TUD19	fold	7	D4.34, D7.13	none	yes
+TUD20	fold	7	D7.25, D7.13	none	yes
+TUD22	fold	7	D7.71, D7.25, D7.7	none	yes
+TUD24	fold	7	D7.69, D7.70, D16.26, D10.46	staged 'GameNative's own source was not read': read now at master and v1.4.1	yes
+TUD26	fold	7	D7.38, D1.8	none	yes
+TVD5	fold	7	D7.13, D1.8	none (the full quote is report 01's, line 219)	yes
+TZD9	fold	7	D1.8, D7.13, D8.59	none	yes
+TZD12	fold	7	D7.13, D7.70	none	yes
+TXD1	fold	7	D18.100, D10.166, D7.23, D3.11	none; '66,085 maps' written 'counted maps' after D10.166	yes
+TXD2	fold	7	D7.23, D10.166, D18.100	none; phone named from memory.md (nubia NP06J)	yes
+TXD18	fold	7	D7.10, D3.27, D18.139	none	yes
+TXD24	fold	7	D7.2, D3.19, D3.34	none	yes
+TXD25	fold	7	D3.19, L11.7	none	yes
+TXD27	fold	7	D3.4, D7.23, D10.166	none	yes
+UBD6	fold	7	D7.11, D7.62, D18.4, D18.125	none	yes
+UBD7	fold	7	D7.29, D10.150, D18.127	none	yes
+TSL1	fold	7	D7.28, S11.6, C7.9, L7.26	staged 'only route' softened; TSD25 dropped from From	yes
+TTL1	fold	7	D7.13, D7.38, L8.23, L1.15	TTD7 replaced by TUD14 in From (same figures)	yes
+TTL2	fold	7	D7.29, D18.107, D3.11, D7.75	staged premise 'about 9–10 GB' is D3.11's replaced part; rewritten on D18.107	no: rewritten from the staged text; the lead should read the new comparison
+UCL1	fold	7	L7.39, D20.36, D7.33, C7.1	staged 'runs of 3-4 Dec' made 'runs A and E of 4 Dec' (D20.36)	no: rests on UCD1, staged in another batch and not folded yet
+TWL1	fold	7	C7.1, D6.8, D11.5, C5.16	none	no: rests on TWD5, staged in another batch and not folded yet

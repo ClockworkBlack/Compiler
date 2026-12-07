@@ -1,0 +1,10 @@
+# research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| UMD5 | In Android 17's release configuration (`cp2a`, GrapheneOS `platform_build_release` branch `17`, commit ae3ffb8 of 17 Nov 2026), the `com.android.graphics.libvulkan.flags` behind the loader's new extensions read "state: ENABLED permission: READ_ONLY": `khr_swapchain_maintenance1`, `present_id2_khr`, `present_mode_fifo_latest_ready_ext2`, `present_timing_ext` and `vk_khr_present_wait2_gpu`. `swapchain_mutable_format_ext` is already enabled in Android 16's `bp2a`. | [doc] | report | [adreno-830/notes/verification/platform-vendor-features.verify](../../../../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 1 | link 11; adds the flags to D11.29 (the loader's six); Samsung's own flag values are unread |
+| UMD2 | Qualcomm's KGSL (`adreno-gpulist.h`, qualcomm-linux/kgsl `master`, opened 4 Dec 2026) gives both Adreno 830 entries, gen8_0_0 and gen8_0_1, the same features: APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX and GMU_THERMAL_MITIGATION, plus GMU_AB. Samsung's SM8750 tree (`72b1dfe`, the same file) has the 14 without GMU_AB. Both load `gen80000_sqe.fw` and `gen80000_aqe.fw`. | [doc] | src | [adreno-830/notes/silicon-architecture](../../../../../research/adreno-830/notes/silicon-architecture.md), "3. Command processor, AQE, GMU and power features", under Takeaway | link 11; adds the full list to D11.36 (the AQE) and D11.9 (the GMU takes the host's clock); overlaps UHD25 (the `gen8_0_1` feature list on KGSL master) and UGD10 (the same list in Samsung's Galaxy S25+ tree) |

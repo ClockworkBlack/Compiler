@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KGD3	fold	1	D1.18, D1.20, D1.2	staged "memory gain"; the source says "VRAM gain"; label [vendor] lowered to [report]	yes
+UZD1	fold	1	D1.2, D1.3, D1.18	none	yes
+UZD2	fold	1	D1.17, D2.11	none	yes
+UZD3	fold	1	D1.2, D13.21	none	yes
+KMD2	fold	1	D1.12	"(Steam, Nov 2026)" dated the storage row, not the specs	yes
+KMD3	fold	1	D1.16	none	yes
+KMD6	fold	1	D1.3	none	yes
+TDD12	fold	1	D1.11, D5.8	staged "syndicated copy gone"; the source names the aol.com copy and a 404	yes
+JWD2	fold	1	D1.18, D2.2	none	yes
+JTD1	fold	1	D1.6, D7.25, D7.143	the staged line reads the headline only; the verification shows the three games ran on an 8 Elite Gen 5 phone	yes
+TZD11	fold	1	C1.8, C7.3, D7.13	none	yes
+TRD19	fold	1	D1.8, D7.38, D7.132	none	yes
+TVD1	fold	1	D1.29, D1.31, D1.9, D1.10	the staged line lacks the TSO-on GPU run's 19.2 ms median; added from the source	yes
+TVD2	held	8	D8.55, D1.10	none	yes
+TVD10	fold	1	D1.12	raw report 10's 93-105 GB dropped (unchecked Gemini figure)	yes
+TTD3	fold	7	D1.8, D7.38, D7.13, D7.132, D7.133	none	yes
+TTD7	fold	7	D7.138, D1.8, D7.134	the Thor and Odin 3 rows are already D7.138; not repeated	yes
+UZD4	fold	2	D2.2, D2.8, D2.11	none	yes
+UZD5	fold	2	D1.17	none	yes
+UZD7	fold	2	D2.11, D2.2	none	yes
+UZD8	fold	2	D2.1, L2.1, D2.8	none	yes
+UZD9	fold	2	C2.1, D2.13	none	yes
+UZD10	fold	2	D2.11, D2.8	none	yes
+UZD11	fold	2	D2.8, D2.11	none	yes
+UZD12	fold	2	D2.2, D10.53	none	yes
+UZD14	fold	2	D2.2, D2.8	none	yes
+UZD17	fold	2	D2.21, D1.18	none	yes
+KFD1	fold	2	D3.5, D2.15	none	yes
+KFD2	fold	2	D2.15, D3.5	staged "tested on NVIDIA RTX cards only"; the README of 7 Dec adds an AMD card on Linux	yes
+UXD9	fold	2	D2.2, D2.12	none	yes
+UXD10	fold	2	D2.3, D2.22, D2.13	none	yes
+UXD11	fold	2	D2.2	none	yes
+UZL1	fold	2	C2.1, D2.12	none	no: rests on UZD31 and UZD34, decided in other batches
+ZEL1	hold	14	D14.9, D14.22	none	yes

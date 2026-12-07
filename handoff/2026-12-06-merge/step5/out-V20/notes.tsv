@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UGD34	fold	11	D11.44, L11.24 (grep Neural Fusion, libanf: none)	none (the HEAD is the verify file's)	yes
+UGD35	fold	19	L19.7, D11.20, D12.106, D12.356	none	yes
+UGD37	fold	11	D10.111, B11.6, O11.12, D5.330	staged line numbers 353-355 and 384-386; the file has 352-355 and 383-386	yes
+UQD3	held		UGD25 (V19), D11.44, L11.24	none	yes
+UQD4	held		UGD26 (V19), S11.4	none	yes
+UQD5	held		UGD27 (V19), S11.4	UGD27 lacks the 2.0x input size 630x1,400	no: held although UGD27 lacks the input size 630x1,400; the lead may add it there
+UMD2	fold	11	D11.46, D11.88, D11.36, D11.67, UGD10 (V19)	none	yes
+UHD25	fold	11	UMD2 (this file), D11.46, D11.88	none	yes
+UHD27	fold	11	D11.36, D11.35, UMD3 (this file)	none	yes
+UMD3	held		UHD27 (this file), D11.36	none	yes
+UMD4	fold	11	D11.36, UHD28 (this file)	none	yes
+UHD28	held		UMD4 (this file)	none	yes
+UHD26	fold	11	D11.35, D11.36	none (the note's list lacks TSENSE_DYNAMIC_PERIOD; the staged line has it)	yes
+UHD29	fold	11	D11.36, L11.23	none	yes
+UHD34	fold	11	D11.35, D11.52	none	yes
+UHD18	fold	11	D11.58, D12.168, D11.35	none	yes
+UHD32	fold	11	D12.3, D11.36	none	yes
+UHD33	fold	11	D11.50, B11.1, D11.88	none	yes
+UHD36	fold	11	D11.39, D12.166, D12.317, UJD1 (V21)	none	yes
+UHD4	fold	11	D11.52, D11.53, D12.61	none	yes
+UHD5	fold	11	(grep TFLOP, 1,536: none); XOD15, UJD17 (V21)	the 3.38 is in section 7, not the Summary; source added	yes
+UHD6	fold	11	L11.20, D12.280	none	yes
+UHD7	fold	11	D11.37, L11.20, D12.237, D12.244	none	yes
+UHD8	fold	11	D11.27, D11.35, B11.5	none	yes
+UHD9	fold	11	D11.40, D11.41	none	yes
+UHD10	fold	11	D11.2, UJD16 (V21)	none	yes
+UHD11	fold	11	D11.35, D11.3	none	yes
+UHD13	fold	11	D12.168, D12.371, D11.35	none	yes
+UHD14	fold	11	D11.7, D11.52	none	yes
+UHD15	fold	11	D11.1, D11.46, D12.168	none	yes
+UHD16	fold	11	D11.2, D11.3	none	yes
+UHD21	fold	11	D11.24, D11.27	none	yes
+UHD24	fold	11	D11.58, D12.168	staged label [vendor]; the brief and Notebookcheck were seen only as search snippets, so [lead]	yes
+UHD35	fold	11	D11.37, D11.58	none	yes

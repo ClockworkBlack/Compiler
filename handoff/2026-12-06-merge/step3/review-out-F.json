@@ -1,0 +1,1178 @@
+[
+ {
+  "id": "D30.41",
+  "link": 12,
+  "link_why": "a Turnip drirc option; its twins D12.273 and D12.198 are on link 12",
+  "verdict": "adds",
+  "other": "D12.273",
+  "adds": "that the No Man's Sky banding came from a GPU whose 128-wide subgroups are real (the game on an A7xx, not the A830), from silicon-architecture.verify.md line 91",
+  "why": "D12.273 (with D12.198) holds the option, its default and purpose, the game, the banding and the commit 4c03db9ec8 of 27 May 2026. Ours says the conf text and the commit are not in the repository's notes, and that holds: no file under expert/ or research/ names 4c03db9, No Man's Sky appears only in silicon-architecture.verify.md:91, and expert/mesa/05:277 holds only the option's name. So D12.198 and D12.273 cite sections (expert/mesa/05 section 8, expert/mesa/09 section 10) that do not hold their commit and date: a sourcing gap in the standing lines, not a contest of the fact. Ours's own wording is muddled (it gives the commit and date in parentheses, then says no date is given); fold only the A7xx qualifier."
+ },
+ {
+  "id": "D30.79",
+  "link": 12,
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "No standing line names 712e23c1b30, but the hold reason is right: the rename touched only drm/msm's fuse-less ID; under KGSL, the phone's kernel, the name was always 'Adreno (TM) 830' (expert/mesa/13-recipes.md:138; expert/mesa/15-turnip-on-android.md:258-259), as D12.18, D12.72 and D12.167 already cover. The row itself says it has no effect under KGSL."
+ },
+ {
+  "id": "D30.87",
+  "link": 14,
+  "link_why": "DXVK's Direct3D 9 options are DXVK's (link 14), not Turnip's",
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "Direct3D 9 only: no game of this project runs on Direct3D 9 (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin), so the hold reason stands. Note for the lead: the same subject staged from link 38 (D38.66, D38.67, D38.68, L38.10, in this batch) was not held; treat the two alike."
+ },
+ {
+  "id": "D30.88",
+  "link": 14,
+  "link_why": "DXVK's Direct3D 9 constant buffers, link 14",
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "Direct3D 9 only: no game of this project runs on Direct3D 9 (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin), so the hold reason stands. Note for the lead: the same subject staged from link 38 (D38.66, D38.67, D38.68, L38.10, in this batch) was not held; treat the two alike. Its one general fact, that Turnip reports an integrated GPU, also comes with D38.34 in this batch."
+ },
+ {
+  "id": "D30.89",
+  "link": 14,
+  "link_why": "DXVK's Direct3D 9 ProcessVertices path, link 14",
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "Direct3D 9 only: no game of this project runs on Direct3D 9 (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin), so the hold reason stands. Note for the lead: the same subject staged from link 38 (D38.66, D38.67, D38.68, L38.10, in this batch) was not held; treat the two alike."
+ },
+ {
+  "id": "D30.93",
+  "link": 14,
+  "link_why": "a DXVK issue about its tiler mode on Qualcomm's driver, link 14 (beside D14.5 and S14.5)",
+  "verdict": "new",
+  "held_decision": "fold",
+  "why": "The hold reason misreads the source: expert/dxvk/11-bleeding-edge-2026.md:232 names the driver (Qualcomm 842.xx), the device (Adreno 840), the fault (The Witcher 3 and GTA V freeze) and the work-around (tiler mode off), closed 14 Sep 2026. No standing line names #5899 or #6022. It bears on GTA V: Qualcomm's driver is DXVK's Direct3D 11 fallback (C14.3) and DXVK 2.6 and later switch tiler mode on by themselves on it (D14.5, S14.5, L14.4). Fold with the device labelled as another chip (Adreno 840, not the A830) and the note's own open point kept: whether the A830 driver's version scheme matches '842.xx' is a lead (expert/dxvk/11:419)."
+ },
+ {
+  "id": "D30.95",
+  "link": 14,
+  "link_why": "DXVK's Direct3D 9 vendor masking, link 14",
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "Direct3D 9 only: no game of this project runs on Direct3D 9 (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin), so the hold reason stands. Note for the lead: the same subject staged from link 38 (D38.66, D38.67, D38.68, L38.10, in this batch) was not held; treat the two alike. It does not touch DXGI's vendor ID, which D14.15 holds."
+ },
+ {
+  "id": "D34.1",
+  "link": 1,
+  "link_why": "the AYN Thor GTA V test is link 1's (D1.9, D1.10, D1.29), not Wine's",
+  "verdict": "adds",
+  "other": "D1.10",
+  "adds": "the Thor container's full set-up from report 02 section 3.2: Wrapper with turnip_v26.0.0_R6, DXVK 2.4.1 gplasync, FEXCore 2605 on INTERMEDIATE, Power Control GPU level min/max 8/8 with the CPU free, WINEESYNC=1, and the Epic copy's 1.0.3889.0 on GameNative 1.3.0",
+  "why": "D1.10 holds the bionic container's proton-11.0-1-arm64ec and esync; D1.9 holds 720p borderless with VSync off and the GPU at its top clock. The driver, DXVK, FEX version and preset and the Power Control levels are in no standing line."
+ },
+ {
+  "id": "D34.2",
+  "link": 1,
+  "link_why": "the Thor's benchmark runs are link 1's (D1.9, D1.29); L34.1 carries the A/B lesson to link 7",
+  "verdict": "adds",
+  "other": "D1.9",
+  "adds": "the same runs' overall-FPS column: base 38.6, GPU at top clock 47.0, plus pin and parking 46.2, plus FEX_TSOENABLED=0 48.9, and at 1920x1080 pass 4 50.1, overall 46.6",
+  "why": "D1.9 (partly replaced by D1.29) holds pass 4 (42.1, 48.6, 56.4), the 1080p cost and the author's TSO correction; D1.29 the like-for-like pass-4 figures. No standing line has the overall column."
+ },
+ {
+  "id": "D34.3",
+  "link": 5,
+  "verdict": "adds",
+  "other": "L5.11",
+  "adds": "that HeatStart.HEADROOM_WARM = 0.85f is compiled into patch 0014, that warm() is true at thermal status 2 or more or headroom 0.85 or more, that DM_START_HOT (default on) only switches the notice, and that no F7 build has DM_VK_THERMAL_CAP, DM_VK_THERMAL_HEADROOM or DM_VK_TEST_THERMAL",
+  "why": "L5.11 and S18.12 hold the notice from status 2 or headroom 0.85 and that DM_START_HOT=0 drops it; the compiled constant and the absent DM_VK_THERMAL_* variables are in no standing line (STALE-FIXED.md:642 records the latter)."
+ },
+ {
+  "id": "D34.4",
+  "link": 6,
+  "verdict": "adds",
+  "other": "D6.23",
+  "adds": "that the warm state ends after VKAD_CALM_NS (30 s) of readings below 0.85 minus the 0.05 band, so below 0.80, and that a thermal status of -1 or a NaN headroom starts nothing",
+  "why": "D6.23 holds every other constant of patch 0015 and says only that the warm state ends after 30 s 'below'."
+ },
+ {
+  "id": "D34.5",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.170",
+  "adds": "the two typos' values (sysmem_vpc_pos_buf_size 65 for 64 KiB, the medium bucket 48*102 for 48*1024), the pin's corrected 64 and 48 KiB, and MR !46551 for 901c006e67",
+  "why": "D12.170 holds the bug, its origin and the fix commit; D1.25 holds that V30's cache sizes equal Mesa main's, so V30 never had the typo."
+ },
+ {
+  "id": "D34.6",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.168",
+  "adds": "the name each chip ID carries ('Adreno (TM) 830' for 0xffff44050000, 0xffff44050001 and 0x44050001, 'Adreno (TM) 831' for 0x44050100) and the entry's place, lines 1569-1589 of freedreno_devices.py at the pin",
+  "why": "D12.168 holds the entry's IDs, cache, GMEM, slices and compute shared memory. Ours's closing clause 'the 831 ID is in no chain line' is stale: D12.168 names 0x44050100 as the 831. Drop that clause when folding."
+ },
+ {
+  "id": "D34.7",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.42",
+  "adds": "that GameNative starts an x86-64 Wine as 'box64 <wine command>' in Glibc containers too, that a Bionic container's Emulation tab locks both Emulator fields to Box64, and that FEX runs a whole x86-64 Wine only for the anti-cheat switch's programs, through its Linux front end",
+  "why": "D13.42 holds that every x86-64 Proton build runs under Box64 with all of Wine emulated; D17.24 that the anti-cheat mode runs x86-64 Wine under FEX. The Glibc case, the tab's lock and the 'only' are new (read in STALE-FIXED, as the row says)."
+ },
+ {
+  "id": "D34.8",
+  "link": 16,
+  "verdict": "new",
+  "why": "No standing line names GameNative's unmerged branches dotnet-framework-install-step, xbox-store or power-control-gpu-floor; D13.49 holds #2555."
+ },
+ {
+  "id": "D34.9",
+  "link": 17,
+  "verdict": "adds",
+  "other": "S8.1",
+  "adds": "that Exec Arguments is a field on Edit container › General (GeneralTab.kt line 316) and that the bin icon on an Environment row is 'Delete variable' (EnvironmentTab.kt line 72), in v1.4.1",
+  "why": "S8.1 already spells the setting 'Steam Type' as the app does; the other two menu facts are in no standing line."
+ },
+ {
+  "id": "D34.10",
+  "link": 17,
+  "verdict": "adds",
+  "other": "D17.43",
+  "adds": "the Quick Menu's full tab order in v1.4.1 and at f674209: Performance HUD, Power Control, Gamescope (Gamescope sessions only), LSFG-VK and Invite (when available), Screen Effects (outside Gamescope only), Controller, Task Manager; 1.4.2 adds Upscaler (NeuralScale)",
+  "why": "D17.43 holds the Gamescope tab, the missing Screen Effects tab under Gamescope and f674209's NeuralScale upscaler; D17.26 and D17.27 name single tabs."
+ },
+ {
+  "id": "D34.11",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.48",
+  "adds": "the 800.51 package's date (13 Sep 2025), the repository the packages come from (eden-emulator/GameHub-8Elite-Drivers), and that report 02 section 2.3 dated them a year late (25 Aug and 27 Sep 2026)",
+  "why": "D12.48 holds the 842.6 and 842.8 date of 27 Oct 2025; D1.26 the packages' origin and licence."
+ },
+ {
+  "id": "D34.12",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.149",
+  "adds": "GameNative's FAQ: every Turnip driver option can be set as a container environment variable of the same name (a [doc] source for L12.45's [inferred] route), and heap_memory_percent's driconf text ('Percentage of total system memory to report as gpu heap memory (0 = driver default)', src/util/driconf.h line 512)",
+  "why": "D12.149 holds the option, its range and that V30 lacks it; D12.196 and D12.301 hold that driconf takes any option from a variable of its name."
+ },
+ {
+  "id": "D34.13",
+  "link": 16,
+  "verdict": "new",
+  "why": "No standing line holds GameNative's WebView route for Chromium-based games (#1570) or 1.4.2's fixes #2543-#2545."
+ },
+ {
+  "id": "D34.14",
+  "link": 17,
+  "link_why": "the Enable Anti-Cheat setting is link 17's (D17.24, S17.17)",
+  "verdict": "adds",
+  "other": "D17.24",
+  "adds": "the mode's purpose (Steam games whose developers allowed Easy Anti-Cheat or BattlEye under Proton, using Valve's Proton anti-cheat runtimes), GameNative's disclaimer that it takes no responsibility, and that its author tried it on one Odin 3 with no game named",
+  "why": "D17.24 holds the switch, its requirements (Steam game, Bionic, ARM64EC Wine, 1.4.2 prerelease), what it runs and the ban warning."
+ },
+ {
+  "id": "D34.15",
+  "link": 13,
+  "link_why": "the anti-cheat mode's x86-64 Wine under FEX is link 13's; the GTA Online fact is D1.4's",
+  "verdict": "adds",
+  "other": "D1.4",
+  "adds": "that kernel-level anti-cheat stays impossible on this stack, which has no Windows kernel (a guide of 16 Nov 2026), and that only games whose developers enabled the Proton versions of EAC or BattlEye can use GameNative's mode",
+  "why": "D1.4 holds the BattlEye opt-in rule and that Rockstar has not opted in."
+ },
+ {
+  "id": "D34.16",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.15",
+  "adds": "a [doc] source for D13.15's [lead] FEX 2610: Valve's Proton 11.0-3 changelog (24 Nov 2026) says 'Updated FEX to 2610', as GamingOnLinux reports it; and that Proton 12 is not out (GamingOnLinux expects it after Wine 12, next year)",
+  "why": "D13.15 holds the FEX 2610 bundling only as a lead from the raw report; D13.14 holds Proton 11.0-3's date."
+ },
+ {
+  "id": "D34.17",
+  "link": 13,
+  "verdict": "new",
+  "why": "No standing line names The412Banner's bionic layers v19 or its Proton packs; D13.10 holds GameNative's own Proton 11.0-3 test builds."
+ },
+ {
+  "id": "D34.18",
+  "link": 13,
+  "verdict": "same",
+  "other": "L13.29",
+  "why": "L13.29 holds that none of FEX's Linux front end runs in the normal GTA V container; D13.111 that Wine loads libarm64ecfex.dll as the ARM64EC emulator; D13.88 that the Windows DLLs contain none of the Linux tools; D17.24 that the anti-cheat mode runs x86-64 Wine under FEX. Ours adds nothing to them together."
+ },
+ {
+  "id": "D34.19",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.149",
+  "adds": "that FEX's build needs Python 3.9 or newer, that TUNE_CPU defaults to native (a private build for the phone must set it), and that the ARM64EC module is built with the arm64ec-w64-mingw32 triple",
+  "why": "D13.149 holds the Clang-only build and the workflow's TUNE flags; D13.228 already holds that ARCHITECTURE_arm64 code such as the Oryon erratum is in an ARM64EC build."
+ },
+ {
+  "id": "D34.20",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.70",
+  "adds": "the [inferred] consequence that every FEX pack update starts the ahead-of-time code cache cold, as the build writes its git hash into the binary (FEXVersion in CodeCache.cpp)",
+  "why": "D13.70 holds that LoadCache() rejects a cache from a different commit."
+ },
+ {
+  "id": "D34.21",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.62",
+  "adds": "that TSOEnabled is also an AffectsCodeGen option (D13.180 holds Multiblock), so a disk cache made under one TSO or Multiblock setting is not reused under another, which CheckConfigMatches() enforces",
+  "why": "D13.62 holds that the disk cache's key covers every AffectsCodeGen option and skips string enums and lists; D13.75 that DiskCache is off by default, so this matters only with the disk cache on."
+ },
+ {
+  "id": "D34.22",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.119",
+  "adds": "an arguments layer (after the local app files, before the file named by FEX_APP_CONFIG) and a top layer after the variables, and that LoadOrder differs from the LayerType enum's order",
+  "why": "D13.119 holds the rest of the order and that variables win over files."
+ },
+ {
+  "id": "D34.23",
+  "link": 13,
+  "verdict": "same",
+  "other": "D13.125",
+  "why": "D13.125 holds that an AppConfig file named after the executable applies to it and that GameNative uses this for RockstarService.exe; D13.112 holds that ProcessInit reads the JSON files chosen by the executable's base name."
+ },
+ {
+  "id": "D34.24",
+  "link": 13,
+  "verdict": "same",
+  "other": "D13.121",
+  "why": "D13.121 holds every rule here: the home (WINEHOMEDIR, else LOCALAPPDATA), the config directory (FEX_APP_CONFIG_LOCATION, else ~/.fex-emu, else the XDG path) and the cache directory. Ours's two extras do not hold up: 'a relative path goes after the interpreter's path' is not in its cited source, whose table says only the global directory of a portable install is relative to the interpreter (expert/fex/01-tree-build-config.md:241-245); and 'these are the variables D8.16 says a service keeps' is loose, as D8.16 names FEX_APP_DATA_LOCATION, FEX_APP_CONFIG_LOCATION and FEX_APP_CONFIG, of which only FEX_APP_CONFIG_LOCATION is here."
+ },
+ {
+  "id": "D34.25",
+  "link": 13,
+  "verdict": "new",
+  "why": "No standing line of links 1-20 holds FEX's base-0 strtoull parsing or the strenum rule; the boolean rule it cites is D22.8, in retired link 22, which moves separately."
+ },
+ {
+  "id": "D34.26",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.249",
+  "adds": "that FEX_SMCCHECKS takes only lower-case none, mtrack or full (SMCCheckHandler() in Config.h) and silently means no checks for anything else, that a JSON file needs the number 0, 1 or 2, and that the Denuvo preset's FEX_SMCCHECKS=full is spelled right",
+  "why": "D13.249 holds the three modes and the default."
+ },
+ {
+  "id": "D34.27",
+  "link": 13,
+  "verdict": "same",
+  "other": "D13.75",
+  "why": "D13.75 holds the TSO, x87, SMC, Multiblock, MaxInst, DiskCache and SmallTSCScale defaults; the rest are in D13.123 (VolatileMetadata true, HideHypervisorBit false), D13.231 (HideHybrid true) and D13.92 and D13.124 (SilentLog true: nothing is logged unless it is 0)."
+ },
+ {
+  "id": "D34.28",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.222",
+  "adds": "the commit that forces SVE off in the Windows modules (f44a7c95f, 28 Jul 2025), that it acts after detection and overrides, and that FEX derives SVE128 from SVE2, not SVE",
+  "why": "D13.222 holds that SVE128 and SVE256 are forced off under Wine with the same quoted reason."
+ },
+ {
+  "id": "D34.29",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.228",
+  "adds": "the erratum's reason (an x86 RDSEED loop must eventually succeed), 856fb1e63 (19 Apr 2026: Oryon-1 and Oryon-2 both report part 1), that the phone's own part 0x001 (D45.9) makes it apply, and that overrides run after errata, so enablerng would turn RNDRRS back on",
+  "why": "D13.228 holds the erratum's parts and quoted reason and the SoftwareRNG option."
+ },
+ {
+  "id": "D34.30",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.174",
+  "adds": "that the pinned tree describes itself as FEX-2611-149-gefe2bb7 and that a build without git reports FEX-Unknown",
+  "why": "D13.174 holds the 2026 tags, the missing 2602 and 2606 and that 2609.1 and 2611.1 are side branches."
+ },
+ {
+  "id": "D34.46",
+  "link": 13,
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "The hold reason stands: fault exactness at x86-instruction granularity and the REP and SVE256 gaps are FEX internals with no setting, behaviour or version fact for running the games on this phone (SVE is off under Wine, D13.222). No standing line holds it."
+ },
+ {
+  "id": "D34.51",
+  "link": 13,
+  "verdict": "new",
+  "held_decision": "hold",
+  "why": "The hold reason stands: an invariant of FEX's back-patching, for FEX's own code. What users see of unaligned TSO accesses is in D13.246 and D13.260."
+ },
+ {
+  "id": "D34.62",
+  "link": 8,
+  "verdict": "contests",
+  "other": "D8.49",
+  "right": "theirs",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:196 ('In the working build, need untested'; commit 312ec05 of 4 Dec 2026 corrected the table)",
+  "held_decision": "hold",
+  "why": "Ours says expert note 09's table still calls patch 0006 'Needed' and says the service 'ran at FEX defaults'. D8.49 records that 312ec05 corrected those lines (189, 196, 429), and line 196 now reads 'In the working build, need untested'. The substance (0006's need untested) is already in D8.16, L8.9, C8.5 and D8.49, so folding would add a stale line."
+ },
+ {
+  "id": "L34.1",
+  "link": 7,
+  "link_why": "how to judge a pin or parking A/B on the phone, by whole-run late frames, is link 7's late-frame test",
+  "verdict": "new",
+  "why": "D1.9 and D1.29 hold the Thor figures and the author's correction; no standing line draws the rule that a pin or parking A/B on the Fold 7 is judged on whole-run late frames, not one pass."
+ },
+ {
+  "id": "L34.2",
+  "link": 5,
+  "link_why": "the phone's heat marks are link 5's (C5.27)",
+  "verdict": "same",
+  "other": "C5.27",
+  "why": "C5.27 holds the coexisting marks (GameNative F7 patch 0001 at 0.80; Banana Native F7 patches 0014 and 0015 at 0.85) and more. Ours's extras do not stand: 'once the Fold 7's thresholds are read' is stale (read on 3 Dec, D5.56, D5.57), and its split (Banana's mark needs a rebuild, GameNative's a patch edit) has no basis, as GameNative's 0.80 is also a compiled constant (kit/gamenative/patches/0001-Power-control-pace-adaptive-caps-on-refresh-divisors.patch:205, 'const val THERMAL_STEP_HEADROOM = 0.80f'), so either moves only by a patch edit and a rebuild."
+ },
+ {
+  "id": "L34.3",
+  "link": 13,
+  "link_why": "which translator runs Wine (Box64 or FEX) is link 13's (L13.21)",
+  "verdict": "adds",
+  "other": "L13.21",
+  "adds": "that the anti-cheat switch's is the only x86-64 Wine under FEX: any other x86-64 Proton in a Bionic container runs all of Wine under Box64, since the Emulation tab locks it (from D34.7)",
+  "why": "L13.21 holds that the x86-64 builds put all of Wine under the emulator and that on the Thor Box64 did not start the game."
+ },
+ {
+  "id": "L34.4",
+  "link": 13,
+  "link_why": "the anti-cheat mode as a route is link 13's (C13.10, L13.23)",
+  "verdict": "adds",
+  "other": "L15.11",
+  "adds": "that the anti-cheat mode is no route to GTA Online: Rockstar has not opted BattlEye in for Proton (D1.4) and the mode serves only opted-in games",
+  "why": "L15.11 and C13.10 hold the mode as a slower fallback behind the normal container for Enhanced."
+ },
+ {
+  "id": "L34.5",
+  "link": 13,
+  "link_why": "FEX's configuration, link 13",
+  "verdict": "adds",
+  "other": "L13.30",
+  "adds": "that a file value written as \"true\" is silently false, so when a preset seems not to take effect the values are read as numbers in the container's FEX Config.json and in the program's start-up variables before blaming FEX (whether GameNative writes 1 or true is O22.2)",
+  "why": "L13.30 holds that a program's FEX_* variables rank above its files and that a container variable overrides GameNative's files."
+ },
+ {
+  "id": "L34.6",
+  "link": 13,
+  "link_why": "FEX's code caches, link 13",
+  "verdict": "contests",
+  "other": "D13.70",
+  "right": "theirs",
+  "evidence": "expert/fex/07-code-cache-and-performance.md:160 ('So a cache built with one set of TSO, SMC, multiblock or host-feature options is loaded under another'); expert/fex/01-tree-build-config.md:273 (DiskCache false)",
+  "why": "Ours says a preset change (TSO, Multiblock, x87) starts FEX's code cache cold. The ahead-of-time cache is keyed by FEX's commit only (config id 0), so it loads across presets (D13.70); the disk cache, keyed by AffectsCodeGen options, is off by default (D13.75). True statement: a FEX pack update starts the AOT cache cold (D13.70, D34.20); a preset change alone does not, though its arms compile different code from their first minute (L13.38, which already says to discard each arm's first minute or compare warm runs)."
+ },
+ {
+  "id": "L34.7",
+  "link": 13,
+  "link_why": "FEX's host features under Wine, link 13",
+  "verdict": "contests",
+  "other": "D13.167",
+  "right": "theirs",
+  "evidence": "expert/fex/01-tree-build-config.md:396 (I4: HandleErrata() runs before OverrideFeatures(), so 'enablerng' can turn an erratum's feature back on); :405 (P4: enablesve has no effect in the Windows modules)",
+  "why": "Ours says no container setting changes FEX's SVE, RNDRRS or AVX choices. D13.167 holds that FEX_HOSTFEATURES takes enable and disable for rng and avx, among others, and it is a container variable: enablerng re-enables RNDRRS despite the Oryon erratum (ours's own D34.29 says so) and disableavx removes AVX (D13.223). Only SVE is beyond any setting under Wine (D13.222). True statement: FEX on the phone emits no SVE whatever is set; it avoids RNDRRS and splits 256-bit AVX into two NEON halves by default, and FEX_HOSTFEATURES=enablerng or disableavx would change those."
+ },
+ {
+  "id": "L34.8",
+  "link": 13,
+  "link_why": "FEX's TSO presets, link 13",
+  "verdict": "same",
+  "other": "L13.49",
+  "why": "Word for word the same logic and conclusion (Intermediate is FEX's own default set; Stability and Compatibility add vector and memcpy TSO; Performance with HalfBarrierTSOEnabled off leaves unaligned accesses unordered; C13.8 has FEX's defaults behind it)."
+ },
+ {
+  "id": "L34.9",
+  "link": 13,
+  "link_why": "FEX's TSO under patch 0009, link 13",
+  "verdict": "same",
+  "other": "L13.50",
+  "why": "The same logic: 0009 gives the launcher and its service all four TSO settings, affordable as they are not the game, which keeps Intermediate."
+ },
+ {
+  "id": "L34.10",
+  "link": 13,
+  "link_why": "FEX's self-modifying-code modes, link 13",
+  "verdict": "adds",
+  "other": "L13.51",
+  "adds": "the full mode's mechanism, a CRC32 check of each instruction's bytes before it runs (expert/fex/06 section 7, _ValidateCode)",
+  "why": "L13.51 holds the same conclusion: the slowest mode, never for GTA V play unless a protected program fails under mtrack."
+ },
+ {
+  "id": "L34.11",
+  "link": 13,
+  "link_why": "FEX's TSO instructions on Oryon, link 13",
+  "verdict": "same",
+  "other": "L13.52",
+  "why": "L13.52 holds the same reasoning (ldapur/stlur with folded offsets, Oryon not on the LDAPUR erratum list, LRCPC2, the X2 Elite's cost unmeasured on Oryon). Note: L13.52's '(the phone's own flags are unread)' and D13.23's 'The Fold 7's own line is unread' are stale since the 5 Dec read (D45.9: LRCPC and LRCPC2, no LRCPC3, SVE, SME or MTE); a mark for the lead, not for this row."
+ },
+ {
+  "id": "L34.12",
+  "link": 13,
+  "link_why": "FEX's configuration under Wine, link 13",
+  "verdict": "same",
+  "other": "L13.30",
+  "why": "Identical text."
+ },
+ {
+  "id": "L34.13",
+  "link": 13,
+  "link_why": "FEX's per-program files, link 13",
+  "verdict": "adds",
+  "other": "L13.31",
+  "adds": "that the Launcher.exe.json route is a candidate for the lean build (L8.11) to drop patch 0009",
+  "why": "L13.31 holds the rest word for word (the per-program file outranks Config.json; a container FEX_TSOENABLED would defeat it; a malformed file kills every reader; untested)."
+ },
+ {
+  "id": "L34.14",
+  "link": 13,
+  "link_why": "FEX's TSO path on the phone, link 13",
+  "verdict": "same",
+  "other": "L13.32",
+  "why": "The same text; ours's '(adds to C13.8)' adds no fact."
+ },
+ {
+  "id": "L34.15",
+  "link": 13,
+  "link_why": "FEX's SMC checks under Wine, link 13",
+  "verdict": "same",
+  "other": "L13.33",
+  "why": "The same reasoning and conclusion; L13.33 also notes that GameNative's own FEX SMC code is unread (O13.16)."
+ },
+ {
+  "id": "L34.16",
+  "link": 13,
+  "link_why": "GameNative's FEX base, link 13",
+  "verdict": "same",
+  "other": "L13.34",
+  "why": "The same reasoning: GameNative's FEX starts from FEX-2611.1, so it lacks the main-only WOW64 and termination fixes, cured only by a gn series rebased on FEX-2612 or later. Ours cites D13.18 for the 2611.1 base, but D13.18 says only that tags stopped at 2611.1; the base is D13.15's (a lead), as L13.34 cites."
+ },
+ {
+  "id": "O34.1",
+  "link": 16,
+  "link_why": "an open item on GameNative's own branches and releases, link 16",
+  "verdict": "new",
+  "why": "No standing open item asks about the power-control-gpu-floor branch (D34.8 is its data)."
+ },
+ {
+  "id": "O34.2",
+  "link": 13,
+  "link_why": "third-party Proton builds for GameNative are link 13's Wine layer, beside D13.10 and its data line D34.17",
+  "verdict": "new",
+  "why": "No standing open item asks whether a bionic-layers Proton imports and starts a game on the Fold 7; O14.7 asks the like for a DXVK .wcp."
+ },
+ {
+  "id": "O34.3",
+  "link": 13,
+  "link_why": "FEX's version in the phone's container, link 13",
+  "verdict": "contests",
+  "other": "D13.168",
+  "right": "theirs",
+  "evidence": "expert/fex/10-testing-and-debugging.md:223 (the version only through CPUID leaf 0x40000001: 'the Windows modules log no version')",
+  "why": "Ours's first way to get the version, FEX's log line with FEX_SILENTLOG=0, cannot work in the phone's ARM64EC module: D13.168 holds that FEX's Windows modules log no version (the source marks it inferred). The ways that work are the pack's name in Edit container › Emulation › FEXCore Version (O13.5 asks the same by the menu) or a program reading CPUID leaf 0x40000001 (D13.168). Fold, if at all, as an addition to O13.5 (the git hash and what it decides) with the log route removed."
+ },
+ {
+  "id": "D38.1",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.16",
+  "adds": "that there is one dxvk-cs thread per Direct3D 11 immediate context and per Direct3D 9 device, so GTA V Legacy has one whatever its deferred contexts do, and that the front ends hand it lambdas and never record rendering commands themselves",
+  "why": "D14.16 holds the split between the game thread's chunks and the one dxvk-cs thread that records the Vulkan commands."
+ },
+ {
+  "id": "D38.2",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line names DXVK's five command buffers or its init and SDMA buffers."
+ },
+ {
+  "id": "D38.3",
+  "link": 14,
+  "link_why": "DXVK's own loader, link 14 (staged also for 12)",
+  "verdict": "new",
+  "why": "No standing line holds DXVK's loader order (winevulkan.dll before vulkan-1.dll)."
+ },
+ {
+  "id": "D38.4",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's adapter filter. The 'pinned device name' of L22.5 and C22.3 is dxgi.customDeviceDesc (S14.8), which renames the adapter; this filter selects one, a different option."
+ },
+ {
+  "id": "D38.5",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's safe-mode retry of device creation."
+ },
+ {
+  "id": "D38.6",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.37",
+  "adds": "DXVK_DEBUG's other modes (validation, markers, capture); that with it unset ENABLE_VULKAN_RENDERDOC_CAPTURE=1 or a non-empty MESA_VK_TRACE turns capture on; that dxvk.enableDebugUtils = True turns hang mode into plain capture; and that without a debug mode VK_EXT_debug_utils is not enabled",
+  "why": "D14.37 holds hang mode, its 3.0.2 start, its cost and the extensions it uses; S14.6 lists DXVK_DEBUG=hang."
+ },
+ {
+  "id": "D38.7",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.32",
+  "adds": "that DXVK queries VK_EXT_memory_budget as a passive extension and never enables it (s_passiveExtensions, dxvk_device_info.cpp line 669), so 'Enabled extensions:' never shows it, and that a live budget shows as a 'Budget:' line under each heap in the 'Memory:' block",
+  "why": "D14.32 names the device block's lines and D14.13 the budget a game reads; neither says where a live budget shows in the log."
+ },
+ {
+  "id": "D38.8",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.16",
+  "adds": "the chunk's exact size (16,384 bytes, DxvkCsChunkSize, dxvk_cs.h line 15), that a command must fit in one chunk, and that on the Direct3D 11 immediate context each chunk that fills asks for a flush with ImplicitWeakHint",
+  "why": "D14.16 holds the 16 KiB chunks."
+ },
+ {
+  "id": "D38.9",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds 3.2's brake on the game thread at 256 queued chunks (508ad04f)."
+ },
+ {
+  "id": "D38.10",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.36",
+  "adds": "that dxvk-cs runs high-priority chunks between ordered chunks, never inside one, and the counters behind the HUD's cs item (CsSyncCount and CsSyncTicks for the game thread's waits, CsIdleTicks for CS idle time)",
+  "why": "D14.36 holds what the cs item's busy time and CS syncs mean."
+ },
+ {
+  "id": "D38.11",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds 7e03c549's notify_all fix or the 'Exception on CS thread!' line."
+ },
+ {
+  "id": "D38.12",
+  "link": 14,
+  "verdict": "new",
+  "why": "D14.6 holds only that tiler mode skips most automatic flushes; the heuristic's thresholds (3 and 6 chunks, min(20, 3 x pending), the 1,500 cost) are in no standing line."
+ },
+ {
+  "id": "D38.13",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.6",
+  "adds": "how tiler mode skips flushes on the Direct3D 11 immediate context: flushes capped at ImplicitStrongHint, so weak hints are ignored (80fb7e22, 5 Feb 2025, first in 2.6); a rejected request run at each render-pass boundary (a1456344, 10 Apr 2025, first in 2.7); the cap ExplicitFlush with d3d11.reproducibleCommandStream; and that GameNative's 2.4.1-gplasync has neither rule",
+  "why": "D14.6 says only that most automatic flushes are skipped in tiler mode; D14.33 names reproducibleCommandStream."
+ },
+ {
+  "id": "D38.14",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds c276b56b's ignored Flush() on tilers or d3d11.ignoreExplicitFlush."
+ },
+ {
+  "id": "D38.15",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds ExecuteFlush()'s wait at 32 outstanding submissions (f8637768)."
+ },
+ {
+  "id": "D38.16",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's reset of dirty state at each command list and render pass."
+ },
+ {
+  "id": "D38.17",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's unsynchronized render passes."
+ },
+ {
+  "id": "D38.18",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.4",
+  "adds": "that DXVK batches multi-draws into vkCmdDrawMultiEXT calls of up to 256 only when maxMultiDrawCount is 256 or more, else draws one by one, so Turnip's gain needs that limit, unread on the phone",
+  "why": "D14.4 holds that only Qualcomm's driver gets VK_EXT_multi_draw switched off and that Turnip keeps it."
+ },
+ {
+  "id": "D38.19",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.6",
+  "adds": "the commits and dates: 00299b26 (5 Feb 2025, first for tilers in 2.6), 8b751b0b (4 Jul 2026, 3.0.1: off for desktop drivers) and d92226b6 (7 Aug 2026, every render pass on tilers from 3.1, to trim trivial passes' render area)",
+  "why": "D14.6 holds secondary command buffers for every pass since 3.1 in tiler mode, D14.21 tiler mode from 2.6, C14.2 that 2.4.1-gplasync has none of it. Only the commits and the desktop step are new; nothing changes for the phone."
+ },
+ {
+  "id": "D38.20",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D12.231",
+  "adds": "DXVK's other load and store rules: an untouched attachment gets LOAD_OP_NONE and STORE_OP_NONE, a read-only one STORE_OP_NONE, and without maintenance7's separateDepthStencilAttachmentAccess any depth or stencil access counts as access to both (unifyDepthStencilAccess())",
+  "why": "D12.231 holds the render-area trim to the drawn region when a pass has no clear or resolve."
+ },
+ {
+  "id": "D38.21",
+  "link": 12,
+  "link_why": "a property of Turnip, read in Mesa's source (staged for 12 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds Turnip's separateDepthStencilAttachmentAccess = false."
+ },
+ {
+  "id": "D38.22",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.6",
+  "adds": "that on tilers only (3321d331, 1 Jun 2026, first in 3.0) DXVK resolves a full subresource whose destination is in use into new storage instead of waiting; that generateMipmaps() always ends the pass, with its compute path only on RADV at the pin; and copyImageInline() (ec9111c0, 3.0), which keeps a 2D colour copy from a bound attachment inside the pass",
+  "why": "D14.6 holds that MSAA resolves run inside the pass in tiler mode. D14.48 holds ec9111c0's in-pass copy with its condition, dynamicRenderingLocalRead and maintenance10, which Turnip lacks: fold the copyImageInline clause with that condition, or it reads as happening on Turnip."
+ },
+ {
+  "id": "D38.23",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds prepareOutOfOrderTransfer()'s rules."
+ },
+ {
+  "id": "D38.24",
+  "link": 14,
+  "link_why": "DXVK's use of queues, link 14; Turnip's queue families are its input (staged for 12 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds DXVK's SDMA submission rule or Turnip's queue families at d6cc2dc; D11.22 holds one compute-only family in the One UI 9 build's profile of Qualcomm's driver (other phones and another owner's Fold 7), not 512.800.39."
+ },
+ {
+  "id": "D38.25",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds that a mid-frame GPU event or event query ends DXVK's render pass."
+ },
+ {
+  "id": "D38.26",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.37",
+  "adds": "that from 3.2 (852d454f, 8 Oct 2026) dxvk-queue treats a 5 s wait as device loss outside hang mode too and logs 'DxvkSubmissionQueue: Timeout occured, GPU likely hung.', that submit() blocks while over 32 command lists are submitted or unfinished, and that dxvk-submit runs the allocator's timed tasks",
+  "why": "D14.37 holds hang mode's report after 5 s."
+ },
+ {
+  "id": "D38.27",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.33",
+  "adds": "that d3d11.reproducibleCommandStream or d3d9.reproducibleCommandStream also sets DXVK's submission timeout to infinite (d3d11_device.cpp line 58, d3d9_device.cpp line 68), and that nothing more is submitted after VK_ERROR_DEVICE_LOST",
+  "why": "D14.33 holds reproducibleCommandStream as an A/B aid."
+ },
+ {
+  "id": "D38.28",
+  "link": 14,
+  "link_why": "DXVK's hang mode on Turnip, beside D14.37 (staged for 12 and 14)",
+  "verdict": "adds",
+  "other": "D14.37",
+  "adds": "the Mesa source's reading at d6cc2dc: Turnip offers VK_AMD_buffer_marker unconditionally (for Graphics Flight Recorder) and neither VK_NV_device_diagnostic_checkpoints nor VK_KHR_device_fault, so on Turnip hang mode locates a hang by AMD markers with no device-fault report; and DXVK's 'Cannot determine hang location.' when neither marker extension is there",
+  "why": "D14.37 holds, from FauxVkDB's lists, that every Turnip build has AMD buffer markers and Qualcomm's builds only VK_EXT_device_fault, which DXVK does not use."
+ },
+ {
+  "id": "D38.29",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.18",
+  "adds": "how the workers split by priority (with 8 cores: 2 take every priority, 3 more high and normal, 3 only high), that the core count is clamped to 1-64 while dxvk.numCompilerThreads is not, and the log line 'DXVK: Using 8 compiler threads'",
+  "why": "D14.18 holds 8 workers at the lowest priority by the same formula in 2.4.1 and 3.2."
+ },
+ {
+  "id": "D38.30",
+  "link": 14,
+  "link_why": "DXVK's threads and atomics, link 14 (staged for 13 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds the dxvk-descriptor worker or 3d0ac2e7's sequentially consistent atomics; D14.7 holds the legacy model it rests on."
+ },
+ {
+  "id": "D38.31",
+  "link": 14,
+  "link_why": "a DXVK bug, beside D14.48 (staged for 12 and 14)",
+  "verdict": "adds",
+  "other": "D14.48",
+  "adds": "a51d9bfc (23 Apr 2026, first in 3.0), which sets VK_RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR for input-attachment passes only with maintenance10 and dynamicRenderingLocalRead, and the bug that on tilers the secondary-buffer line overwrote those flags until 94c9033e (30 Nov 2026, in no release), so 3.0 to 3.2 have it; it cannot fire on Turnip, which lacks maintenance10",
+  "why": "D14.48 holds the input-attachment path's condition and that Turnip lacks maintenance10."
+ },
+ {
+  "id": "D38.32",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.36",
+  "adds": "the HUD items submissions (command lists per frame and GPU synchronisation time), drawcalls and pipelines, with the example DXVK_HUD=submissions,cs,drawcalls",
+  "why": "D14.36 and S14.2 hold cs, gpuload, compiler and memory."
+ },
+ {
+  "id": "D38.33",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line dates DXVK's late-2026 tiler and submission commits; it confirms D14.37's 3.0.2 for hang debugging."
+ },
+ {
+  "id": "D38.34",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.14",
+  "adds": "the code's condition (a heap's enforceBudget is set only when the device is not UMA and is a discrete GPU, and evictResources() returns at once without it) and that Turnip at d6cc2dc reports one device-local heap and an integrated GPU",
+  "why": "D14.14 holds the conclusion, a budget and eviction only on discrete GPUs and none on a phone with either driver; D11.21 holds Qualcomm's heap from the phone's log."
+ },
+ {
+  "id": "D38.35",
+  "link": 14,
+  "verdict": "contests",
+  "other": "D14.6",
+  "right": "ours",
+  "evidence": "expert/dxvk/03-memory-and-resources.md:60 ('If no type is host-visible, coherent and cached, the cached entry falls back to the coherent one'); research/upstream-dxvk/05-memory-resources-and-synchronization.md:38",
+  "why": "D14.6 says CPU-mapped memory 'always uses cached types (3.0)'. DXVK's own rule has a fallback: with no host-visible, coherent and cached type the cached entry is plain coherent memory, so D14.6's 'always' needs that qualifier. On the Fold 7 the fallback most likely never fires: Qualcomm's driver lists such a type (D11.21, type 6, 0xf), and Turnip offers one when KGSL reports I/O-coherent memory (D38.36), which the A830's KGSL entries list (IOCOHERENT, research/adreno-830/notes/silicon-architecture.md:110). Ours also adds the commit e3d3f69f (23 Apr 2026)."
+ },
+ {
+  "id": "D38.36",
+  "link": 12,
+  "link_why": "how Turnip's KGSL backend offers memory types, a Turnip fact read in Mesa's source (staged for 12 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds Turnip's cached coherent type or its KGSL condition. The kernel side is likely met: the A830's KGSL entries gen8_0_0 and gen8_0_1 list IOCOHERENT (research/adreno-830/notes/silicon-architecture.md:110), a pointer worth adding to ours's 'depends on the phone's kernel'."
+ },
+ {
+  "id": "D38.37",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds dxvk.zeroMappedMemory."
+ },
+ {
+  "id": "D38.38",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.14",
+  "adds": "64 KiB pages; mappable chunks a quarter of the maximum on 64-bit (64 MiB), halved until 7 fit in the heap; a pool allocator for requests up to 32 KiB; and the phone's sizes on Turnip's 11,327 MiB heap, 256 MiB device chunks and 64 MiB mapped chunks [inferred]",
+  "why": "D14.14 holds chunks of 4 to 256 MiB."
+ },
+ {
+  "id": "D38.39",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's final out-of-memory path or its log lines."
+ },
+ {
+  "id": "D38.40",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds the Direct3D 11 contexts' local caches of mappable allocations."
+ },
+ {
+  "id": "D38.41",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.14",
+  "adds": "the four freeing rules: an empty chunk smaller than the pool's current chunk size when a real allocation is pending (534f0a12, 27 Oct 2026, first in 3.2); a pending allocation that would exceed the heap budget; unused memory over one maximum chunk (four for mapped pools); and 20 s unused, one chunk per pass",
+  "why": "D14.14 holds only that DXVK frees idle chunks."
+ },
+ {
+  "id": "D38.42",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.14",
+  "adds": "the budget arithmetic: the driver's internal use subtracted and 1 % of the heap kept in reserve, clamped to 4-256 MiB (about 113 MiB on Turnip's 11,327 MiB heap [inferred]); dxvk.maxMemoryBudget in MiB, default 0, capping device-local heaps; Turnip's budget as 90 % of available system memory plus the heap's own use, capped at the heap size (tu_get_budget_memory()); and that the budget never stops an allocation",
+  "why": "D14.14 holds that no budget is enforced on a phone and that dxvk.maxMemoryBudget is a debug cap; D15.7 gives Turnip's budget as about 90 % of free memory, which ours refines."
+ },
+ {
+  "id": "D38.43",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's memory timed tasks or its defragmentation default."
+ },
+ {
+  "id": "D38.44",
+  "link": 14,
+  "verdict": "new",
+  "why": "Its relocation rules are in no standing line; its eviction half repeats D14.14 (eviction only on discrete GPUs), adding the 3.2 states and commit f4c74339."
+ },
+ {
+  "id": "D38.45",
+  "link": 14,
+  "link_why": "DXVK's views and a DXVK fix, link 14; the FEX remark is an inference (staged for 13 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds DXVK's view rebuilds or 8dc04230's decRef ordering fix."
+ },
+ {
+  "id": "D38.46",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's buffer suballocation from one global VkBuffer per chunk; D14.2 holds bufferDeviceAddress among the required rows and D11.18 that the phone's driver lists it."
+ },
+ {
+  "id": "D38.47",
+  "link": 14,
+  "link_why": "DXVK's image-layout path, link 14; Turnip's extension list is its input (staged for 12 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds DXVK's unified-image-layouts path; D14.51 (DXVK chains feedback-loop info when unifiedImageLayouts is exposed) is consistent with it."
+ },
+ {
+  "id": "D38.48",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds ensureImageCompatibility()."
+ },
+ {
+  "id": "D38.49",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's Map wait or the GpuSyncCount and GpuSyncTicks counters."
+ },
+ {
+  "id": "D38.50",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.41",
+  "adds": "the staging buffer's sizes (256 KiB per Direct3D 11 context, 4 MiB for Direct3D 9, in 256-byte steps; a request over half of it gets its own buffer) and the throttle's 12 MiB per submission on 32-bit (d3d11_initializer.h line 30); GTA V is 64-bit, so its 48 MiB applies",
+  "why": "D14.41 holds the 48 MiB throttle per submission and the in-flight multiple."
+ },
+ {
+  "id": "D38.51",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.2",
+  "adds": "why nullDescriptor is required: DXVK binds every unbound shader resource as a null descriptor (updateDescriptorSetsBindings()), its zeroed 64 KiB dummy buffer serving only unbound transform-feedback buffers at the pin [inferred]",
+  "why": "D14.2 lists robustness2's nullDescriptor among the required rows; D11.18 and L14.2 that the phone's driver has null descriptors."
+ },
+ {
+  "id": "D38.52",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.46",
+  "adds": "the sampler pool's size (2,048 slots, MaxSamplerCount, dxvk_sampler.h line 375), deduplication with released samplers kept in an LRU list, and that the default sampler used on failure is a linear clamp sampler: wrong filtering, not a crash",
+  "why": "D14.46 holds the 'Failed to allocate sampler, using default one.' line and that it explains wrong filtering. D38.62 restates the pool; fold the two together."
+ },
+ {
+  "id": "D38.53",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds the legacy path's global set of 2,048 update-after-bind sampler descriptors."
+ },
+ {
+  "id": "D38.54",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.11",
+  "adds": "the kinds of pipeline objects (a complete compute pipeline, a pre-rasterization library, a fragment library, and small vertex-input and fragment-output libraries) and that a DxvkGraphicsPipeline holds one instance per distinct state vector, each with a base handle, an optimised handle or both",
+  "why": "D14.11 holds compile-on-create into libraries, the fast first link and the later optimised pipeline."
+ },
+ {
+  "id": "D38.55",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.10",
+  "adds": "what DXVK's state vector packs (input assembly, input layout, rasterizer, multisample, depth-stencil, blend, render-target formats, specialization constants, output swizzles) and what dynamic state leaves out of it: the mechanism behind 'more pipeline variants' without extended dynamic state 3",
+  "why": "D14.10 holds that without extended dynamic state 3 there are more variants and late compiles; D14.9 that the stock A830 builds lack it."
+ },
+ {
+  "id": "D38.56",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.11",
+  "adds": "the cases in which canCreateBasePipeline() refuses the fast link and forces a full compile at draw time even with pipeline libraries (non-fill polygon mode, conservative rasterization or a non-default line mode, depth clip off without dynamic depth clip, mismatched shader inputs or patch sizes, dual-source blending, flat-shading cases, sample-rate cases or sample locations, an output swizzle)",
+  "why": "D14.11 holds the fast link with libraries and L14.5 that on V30 shaders compile ahead into libraries; neither names the exceptions."
+ },
+ {
+  "id": "D38.57",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.36",
+  "adds": "the HUD's pipelines item beside compiler (DXVK_HUD=compiler,pipelines), the reading that stutter only on a first pass with the compiler lit is late shader creation, which only an async fork or a warmed driver cache helps, and the advice to keep driver caches persistent (MESA_SHADER_CACHE_DIR) [inferred]",
+  "why": "D14.36 holds that compiler lights up in a compile hitch; S14.2's string lacks pipelines; D14.12 holds that an async fork helps; D12.141 and D12.299 hold Mesa's shader cache under GameNative."
+ },
+ {
+  "id": "D38.58",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds dxvk_limits.h's slot counts."
+ },
+ {
+  "id": "D38.59",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.38",
+  "adds": "a fifth slip beside D14.38's four (dxvk.enableDescriptorUpdateTemplates reads with default false in dxvk_options.cpp line 12 while dxvk_options.h line 87 initialises it to 32-bit only, and dxvk.conf does not list it), and how the legacy model allocates descriptor sets (per command list, from a per-context pool recycled when the GPU finishes, written with vkUpdateDescriptorSets)",
+  "why": "D14.38 (refined by D14.55) holds four slips; D14.7 the legacy model."
+ },
+ {
+  "id": "D38.60",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.7",
+  "adds": "the descriptor buffers' history (2.7, deprecated by 3.0) and the desktop exceptions: off on Pascal and older NVIDIA and on RDNA2 and older AMD with AMDVLK or Windows drivers, forced on for Intel Alchemist as 3.0.1's ANV work-around",
+  "why": "D14.7 holds that descriptor buffers are on only for some desktop drivers, so neither Adreno driver gets them, which ours repeats; B14.9 is the rejected build. Only the history and the desktop exceptions are new, none of which changes anything on the phone."
+ },
+ {
+  "id": "D38.61",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.1",
+  "adds": "the push data's layout (256 bytes: 32 shared, 40 per stage, 16 reserved; MaxTotalPushDataSize) and what it carries (16-bit sampler indices, some buffer addresses, per-draw constants), so rebinding a sampler only dirties push data",
+  "why": "D14.1 holds the 256-byte push-constant gate; D14.3 that three A830 dumps give exactly 256 bytes."
+ },
+ {
+  "id": "D38.62",
+  "link": 14,
+  "link_why": "DXVK's sampler pool, beside D14.46 (staged for 11 and 14)",
+  "verdict": "adds",
+  "other": "D14.46",
+  "adds": "that the global sampler pool shipped in 2.7, replacing Direct3D 9's own and keeping exact LOD bias, so GameNative's 2.4.1-gplasync predates it; and the border-colour extensions (VK_EXT_custom_border_color, and from 3.0 VK_EXT_border_color_swizzle for emulated Direct3D 9 formats)",
+  "why": "D14.46 holds the failure line; D14.52 that DXVK enables customBorderColorWithoutFormat when offered. The pool's size, deduplication and LRU repeat D38.52; fold the two together."
+ },
+ {
+  "id": "D38.63",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.26",
+  "adds": "the d3d9.maxFrameRate variant, DXVK_FRAME_RATE's removal commit (dae35be7, 17 Nov 2025, first in 3.0) and the old limiter class's removal in 3.2 (e7162359, 2 Nov 2026)",
+  "why": "D14.26 holds the limiter options and that without present timing it sleeps to each target time; D14.21 that 3.0 removed DXVK_FRAME_RATE; L14.13 that GameNative removes DXVK_FRAME_RATE anyway."
+ },
+ {
+  "id": "D38.64",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.27",
+  "adds": "the VSync-on case (with dxvk.tearFree = False DXVK asks for FIFO_RELAXED before FIFO), that with VSync off IMMEDIATE is asked only when tearFree is not True, and that HDR is opt-in (DXVK_HDR=1 or dxgi.enableHDR)",
+  "why": "D14.27 holds the VSync-off order and FIFO with VSync on. Android 16's loader never offers FIFO_RELAXED (D11.28), so on the phone the new case falls back to FIFO."
+ },
+ {
+  "id": "D38.65",
+  "link": 14,
+  "link_why": "DXVK's presenter, link 14 (staged for 11 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds that every DXVK present is a full-screen blit, or that DXVK, not Android, scales a game rendered below the swapchain size."
+ },
+ {
+  "id": "D38.66",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds it. It concerns Direct3D 9 and 8, which no game of this project uses (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin); the other line of work held the same subject's staged lines (VCD4-VCD6, VCD12: D30.87-D30.89, D30.95 in this batch) as out of scope, so the lead should treat both alike."
+ },
+ {
+  "id": "D38.67",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds it. It concerns Direct3D 9 and 8, which no game of this project uses (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin); the other line of work held the same subject's staged lines (VCD4-VCD6, VCD12: D30.87-D30.89, D30.95 in this batch) as out of scope, so the lead should treat both alike."
+ },
+ {
+  "id": "D38.68",
+  "link": 14,
+  "link_why": "DXVK's Direct3D 9 paths, link 14 (staged for 11 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds it. It concerns Direct3D 9 and 8, which no game of this project uses (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin); the other line of work held the same subject's staged lines (VCD4-VCD6, VCD12: D30.87-D30.89, D30.95 in this batch) as out of scope, so the lead should treat both alike."
+ },
+ {
+  "id": "D38.69",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.36",
+  "adds": "the full HUD item list (devinfo, fps, frametimes as GPU-computed, submissions, drawcalls, pipelines, descriptors, memory, allocations, gpuload 'may be inaccurate', version, api, cs, compiler, latency, swvp, scale=, opacity=, 1 and full) and the commit that removed samplers (5afe6881, 13 Jun 2025, in 2.7)",
+  "why": "D14.36 and S14.2 hold cs, gpuload, compiler and memory; D14.38 the README's stale samplers item."
+ },
+ {
+  "id": "D38.70",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.32",
+  "adds": "the log line 'Found built-in config:' with the profile's options, the profile counts (7 Direct3D 12, 90 Direct3D 11, 121 Direct3D 9, 39 Direct3D 8, plus 1 Steam Deck profile) and that 41 set a frame-rate limit of -60",
+  "why": "D14.32 names 'Found config env:' and 'Effective configuration:'; D14.30 that a user's dxvk.conf or DXVK_CONFIG beats a profile. Ours's '258 general profiles' does not add up: 7 + 90 + 121 + 39 is 257, and research/upstream-dxvk/14-app-profiles.md:7 counts 258 with the Deck profile; write 257 general plus 1 Steam Deck when folding."
+ },
+ {
+  "id": "D38.71",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.30",
+  "adds": "how a profile is matched (Config::getAppConfig()): each key a case-insensitive POSIX extended regular expression searched in the full executable path; with SteamDeck=1 the Deck list (only Fallout 4) first, a match skipping the general list; otherwise the first general match wins, with no merging; a bad expression logs 'Failed to parse regular expression'",
+  "why": "D14.30 holds GTA V's profile, which executables it covers and that a user's configuration beats it."
+ },
+ {
+  "id": "D38.72",
+  "link": 14,
+  "verdict": "same",
+  "other": "D14.30",
+  "why": "D14.30 holds that the profile applies to a path ending in GTA5.exe and that Enhanced's executable has none; the key \\\\GTA5\\.exe$ is that rule written out."
+ },
+ {
+  "id": "D38.73",
+  "link": 14,
+  "link_why": "DXVK's own build, link 14; the FEX remark is an inference (staged for 13 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds that DXVK's release builds are plain SSE to SSE3 code, so none needs FEX's AVX path; D14.18 holds that an x86-64 DXVK's code is emulated under FEX."
+ },
+ {
+  "id": "D38.74",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's build requirements (B14.5's inputs)."
+ },
+ {
+  "id": "D38.75",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line holds DXVK's version string or how a CI artifact's differs from a release's in a log."
+ },
+ {
+  "id": "D38.76",
+  "link": 17,
+  "link_why": "how GameNative's DXVK_CONFIG reaches DXVK is D17.17's subject, on link 17",
+  "verdict": "adds",
+  "other": "D17.17",
+  "adds": "DXVK's side of the parse (config.cpp lines 1781-1783, after logging 'Found config env:') and GameNative's fix, PR #2170 ('Pass DXVK_CONFIG in the format DXVK parses'), open since 17 Oct 2026 (the pool, 5 Dec)",
+  "why": "D17.17 holds the split on ';' only, GameNative's unreadable quoted, newline-separated value and that a typed value replaces it. Ours's closing 'Only a typed DXVK_CONFIG line reaches DXVK' is said of GameNative's memory value in its source (research/fps/06-memory-and-platform-stability.md:157); D17.17's exception, options Optimize writes in DXVK's form, stands, so fold the sentence with that scope."
+ },
+ {
+  "id": "D38.77",
+  "link": 14,
+  "verdict": "adds",
+  "other": "S14.4",
+  "adds": "the basis of S14.4's first value: the one Adreno set-up on record for GTA V's DXVK memory (AYN Thor, Adreno 740, Turnip) lists a device-memory value of 2,048; nothing is measured on an Adreno 830",
+  "why": "S14.4 holds 2048 then 1024 and the Mali phone's result (D14.43), not where 2,048 came from."
+ },
+ {
+  "id": "D38.78",
+  "link": 14,
+  "link_why": "DXVK's use of an extension in its presenter, link 14 (staged for 10 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds VK_KHR_incremental_present or DXVK's identity-transform condition for it."
+ },
+ {
+  "id": "D38.79",
+  "link": 12,
+  "link_why": "beside D12.178, Turnip's memory extensions (staged for 12 and 14)",
+  "verdict": "adds",
+  "other": "D12.178",
+  "adds": "that Turnip at d6cc2dc lists VK_EXT_map_memory_placed, so on Turnip DXVK has a budget and placed maps but cannot rank allocations, while the stock driver has none of the three",
+  "why": "D12.178 holds that Turnip lacks VK_EXT_memory_priority; D15.13 and D11.19 that the stock driver lacks the budget and placed maps."
+ },
+ {
+  "id": "D38.80",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.34",
+  "adds": "the wiki's own words as a source, 'We do not provide first-party support for Android or mobile graphics drivers.', and that the README at the pin has no such line",
+  "why": "D14.34 holds that upstream supports no Android driver and the rule to report phone faults to GameNative or the Turnip builder (C14.11)."
+ },
+ {
+  "id": "D38.81",
+  "link": 11,
+  "link_why": "the stock driver's memory types (another owner's One UI 9 build), link 11 (staged for 11 and 14)",
+  "verdict": "new",
+  "why": "No standing line lists the One UI 9 build's memory types (D11.21 has the phone's own type 6 on 512.800.39; D11.22 the One UI 9 profile's other limits). It supports O14.12's expectation but does not answer it, being another owner's One UI 9 list, not the phone's 512.800.39."
+ },
+ {
+  "id": "L38.1",
+  "link": 14,
+  "verdict": "adds",
+  "other": "L14.15",
+  "adds": "what each version step brings besides the async model (2.6 tiler mode and ignored weak flushes, 2.7 the render-pass-boundary flush, 3.0 the dropped-Flush heuristic and tiler-only resolves, 3.1 secondary command buffers for every pass, 3.2 the 256-chunk brake), so a difference between DXVK arms cannot be put on the async model alone",
+  "why": "L14.15 holds that a jump from 2.4.1-gplasync to 3.x changes the version and the async model at once; D14.21 and L14.23 what 2.5 and later bring."
+ },
+ {
+  "id": "L38.2",
+  "link": 14,
+  "link_why": "DXVK's queue use on Turnip, link 14 (staged for 12 and 14)",
+  "verdict": "new",
+  "why": "No standing line draws that on Turnip DXVK's SDMA work shares the graphics queue."
+ },
+ {
+  "id": "L38.3",
+  "link": 14,
+  "verdict": "new",
+  "why": "D14.37 holds the facts (AMD markers on every Turnip build, only VK_EXT_device_fault on Qualcomm's) and O14.1 asks which driver has which; no standing line draws the rule for a hang hunt (hang mode useful on Turnip only, dxvk.enableDebugUtils left off)."
+ },
+ {
+  "id": "L38.4",
+  "link": 14,
+  "verdict": "adds",
+  "other": "O14.4",
+  "adds": "that the HUD's submissions item, read beside cs, separates two DXVK costs: game-thread time waiting for dxvk-cs (cs sync time) and extra submissions or render-pass splits (submissions per frame)",
+  "why": "O14.4 reads cs and gpuload to tell which thread limits GTA V; L14.7 holds that this is unmeasured on the phone."
+ },
+ {
+  "id": "L38.5",
+  "link": 14,
+  "link_why": "how DXVK maps memory on each Adreno driver, beside L14.4 (staged for 11 and 14)",
+  "verdict": "adds",
+  "other": "L14.4",
+  "adds": "the per-driver condition: with Qualcomm's stock driver DXVK 3.x maps memory cached and coherent through the type the phone's log lists (D11.21); with Turnip that type exists only when the phone's KGSL reports I/O-coherent memory, else DXVK falls back to uncached coherent memory, slow for CPU writes",
+  "why": "L14.4 holds cached mapped memory from 3.0 on the default driver without the condition (see D38.35 against D14.6). The uncached branch is unlikely on the Fold 7: the A830's KGSL entries list IOCOHERENT (research/adreno-830/notes/silicon-architecture.md:110); O38.3 would show it."
+ },
+ {
+  "id": "L38.6",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line draws that a DXVK out-of-memory leaves a log line while a low-memory-killer death leaves none; L14.10 holds that the low-memory killer is the limit."
+ },
+ {
+  "id": "L38.7",
+  "link": 14,
+  "verdict": "new",
+  "why": "No standing line draws chunk freeing per driver. Its 'freed only by the 20 s and excess rules' on Qualcomm's driver leaves out D38.41's small-chunk rule (an empty chunk smaller than the pool's current chunk size when a real allocation is pending, 3.2), which needs no budget; fold it as 'by the 20 s, excess and small-chunk rules'."
+ },
+ {
+  "id": "L38.8",
+  "link": 14,
+  "verdict": "contests",
+  "other": "D14.14",
+  "right": "theirs",
+  "evidence": "expert/dxvk/03-memory-and-resources.md:100 (534f0a12 limits only the small-chunk rule to real allocations; the budget, excess and 20-second rules stand); also :245",
+  "why": "Ours's third change, 'chunk freeing only on real allocations (3.2)', says 3.2 frees chunks only when an allocation is made. 534f0a12 limits one of the four rules (an empty chunk smaller than the pool's current chunk size); idle chunks are still freed, as D14.14 ('frees idle chunks') and D38.41 say. The rest of ours (cached mapped memory on tilers from 3.0, unified image layouts where listed from 3.0, so a memory or CPU difference between DXVK arms is not the async model alone) adds to L14.15 and stands; fold it with the third change written as 'small empty chunks freed only for real allocations (3.2)'."
+ },
+ {
+  "id": "L38.9",
+  "link": 14,
+  "verdict": "adds",
+  "other": "L14.5",
+  "adds": "that pipeline libraries remove first-draw stutter only for draws that pass canCreateBasePipeline(); that the refusals tied to extended dynamic state 3 (dynamic depth clip, sample-rate and sample-mask cases) apply on every driver without it, which is every stock A830 build (D14.9); and that GTA V's share of refused draws is unknown until a HUD pipelines reading",
+  "why": "L14.5 holds that on V30 shaders compile ahead into libraries while on Qualcomm's driver every new state compiles at its first draw."
+ },
+ {
+  "id": "L38.10",
+  "link": 14,
+  "link_why": "DXVK's Direct3D 9 and 8 paths, link 14 (staged for 2 and 14)",
+  "verdict": "new",
+  "why": "No standing line holds it. It concerns Direct3D 9 and 8, which no game of this project uses (GTA V is Direct3D 11 and 12, NFL Street runs in Dolphin); the other line of work held the same subject's staged lines (VCD4-VCD6, VCD12: D30.87-D30.89, D30.95 in this batch) as out of scope, so the lead should treat both alike."
+ },
+ {
+  "id": "O38.1",
+  "link": 14,
+  "link_why": "what DXVK gets from Qualcomm's driver, link 14's open items",
+  "verdict": "adds",
+  "other": "O14.1",
+  "adds": "two more reads from the same capability report of 512.800.39: whether it exposes a transfer-only queue family and maintenance10, which decide whether DXVK's SDMA work gets a second queue (D38.24) and whether D38.31's flag bug can fire on that driver",
+  "why": "O14.1 asks for each driver's capability report (or an info-level run) against DXVK's required rows; O11.1 asks for the driver's full Vulkan profile. D11.22's compute-only family is from the One UI 9 build's profile (other phones and another owner's Fold 7), not 512.800.39."
+ },
+ {
+  "id": "O38.2",
+  "link": 14,
+  "link_why": "a DXVK A/B reading, link 14's open items",
+  "verdict": "adds",
+  "other": "O14.6",
+  "adds": "the reading per arm: DXVK_HUD's submissions and cs items added to S14.2's string, to see whether the tiler flush rules of 2.6 to 3.0 change anything measurable for GTA V (L38.1)",
+  "why": "O14.6 holds the A/B of 2.5 and later against 2.4.1-gplasync on an A830, with its runs and order; O14.4 reads cs and gpuload for which thread limits."
+ },
+ {
+  "id": "O38.3",
+  "link": 14,
+  "link_why": "what DXVK decided on the phone, link 14's open items",
+  "verdict": "adds",
+  "other": "O14.2",
+  "adds": "two more things to read in the same info-level run: the memory types each driver gives DXVK (the 'Memory:' block's 'Type NN:' lines: is there a host-visible, coherent and cached type on V30?) and whether VK_KHR_unified_image_layouts is listed, which decide L38.5 and D38.47",
+  "why": "O14.2 asks what DXVK decided in one info-level run (driver, extensions, libraries, binding model, present mode); O14.12 asks whether the System driver's heaps are all device-local."
+ },
+ {
+  "id": "O38.4",
+  "link": 14,
+  "link_why": "DXVK's compile path on V30, link 14's open items",
+  "verdict": "adds",
+  "other": "O14.5",
+  "adds": "counting base (fast-linked) against full compiles at draw time with DXVK_HUD=compiler,pipelines through a first pass, which decides whether pipeline libraries are a real gain for GTA V on V30 (L38.9)",
+  "why": "O14.5 asks how much compile stutter 2.4.1-gplasync shows on V30, read with the compiler item through a first pass and a second."
+ },
+ {
+  "id": "O38.5",
+  "link": 16,
+  "link_why": "what GameNative's own code sets in a container's environment is link 16's",
+  "verdict": "new",
+  "why": "No standing line asks whether GameNative sets SteamDeck=1."
+ }
+]

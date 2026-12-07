@@ -201,7 +201,7 @@ Distortions to control:
 
 ## Claims
 
-Grades: MF7 measured-fold7, MSS measured-same-soc, MOD measured-other-device, DOC read-in-source-or-docs, VS vendor-statement, CR community-report, INF inferred, UL unverified-lead. Dates are the source's own; "read 2 Dec 2026" means undated.
+Grades: MF7 measured-fold7, MF7O measured-fold7-other, MSS measured-same-soc, MOD measured-other-device, DOC read-in-source-or-docs, VS vendor-statement, CR community-report, INF inferred, UL unverified-lead. Dates are the source's own; "read 2 Dec 2026" means undated.
 
 | id | Statement | Value | Grade | Source | Source date | Device / conditions |
 |---|---|---|---|---|---|---|
@@ -292,7 +292,7 @@ Grades: MF7 measured-fold7, MSS measured-same-soc, MOD measured-other-device, DO
 - Report 07 (pacing) proposed a 24 fps step for the Switch 2 runner as a better fallback than 20. Banana Native's frame-rate reference says a frame-step game takes whole 60 Hz vsyncs only (60, 30, 20) and holds any limit between them at the rate below. A 24 fps step is not available to Ocarina without changing game speed.
 - Digest and `kit/manifests/oot-switch2.json` list valid caps 60/30/20/15 (from Swap2-Native's README). In Banana Native's wiki of 22 Nov 2026 Ocarina's list is 60/45/40/30/20, where 45 and 40 are held at 30; 15 belongs to other games' lists.
 - Reports 01 and 02 and the GTA manifest say "VSync Half locks 30 fps". That was measured before gamescope on a Snapdragon 8 Gen 2. Half means half the refresh rate the game sees; under gamescope on a 120 Hz panel that is probably 60 fps (inferred, unverified).
-- Reports 03, 06 and 11 list `dumpsys gfxinfo` beside SurfaceFlinger as a frame source. gfxinfo covers HWUI frames; for these Vulkan games only SurfaceFlinger's per-layer data applies (inferred from the docs). The kit already uses `--latency`.
+- Reports 03, 06 and 11 list `dumpsys gfxinfo` beside SurfaceFlinger as a frame source. gfxinfo covers HWUI frames; for these Vulkan games it gives none, and SurfaceFlinger's per-layer data is one source beside the apps' own (Banana Native's `fps:` lines, GameNative's run metrics) (inferred; the docs page says only that the tool does not work with NDK apps; corrected 5 Dec 2026). The kit already uses `--latency`.
 - Report 11, row 6, uses "Keep GPU clock up" only while thermal headroom is below a threshold. Banana Native documents it as a per-game switch against a menu-induced GPU cap, default off, with a heat cost; it is not tied to headroom.
 - Report 08 (from Linuxiac) on DXVK 3.2: confirmed from DXVK's own release notes, no contradiction. Addition: it is not GameNative's default DXVK.
 - The kit's pass rule (report 03 section 4.2) is too loose for a capped floor (claim 08).

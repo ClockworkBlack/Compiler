@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UUD6	fold	11	D15.10, D15.53, D11.24	none; 'without clustered' is read from the bit mask (the note lists the eight operations only)	yes
+UUD7	fold	11	D15.10, D11.24, D12.44, D14.10	none	yes
+XOD4	fold	11	D11.41, D11.169, D5.134	none	yes
+XOD5	fold	11	D11.40, D11.147, D11.148, D11.92	staged text names D11.40 in the fact; reworded	yes
+XOD7	fold	11	D10.218, D11.136, L10.48, D11.107, O11.2	staged joins two leads; the traced_probes half is held by D10.218 and left out	yes
+UMD5	fold	11	D11.28, D11.29, D11.30	the source lists three more enabled flags (left out); none in the part kept	yes
+UMD6	fold	11	D11.238, D11.25, D11.27, D11.31, D12.47	label [doc] in the slice; [8E] used, as the lists are other phones' reports	yes
+UKD14	fold	11	D11.28, D11.29, D10.257	none	yes
+UKD15	held		D10.257, D7.29, C11.9	none	yes
+TMD4	fold	11	D18.23, L11.5, D10.57, D11.86, D18.185	staged adds three details (a few seconds after start, with or without a session, thermal_pwrlevel 0) not in the note; left out, as the mirror cannot be reached	no: the three left-out details may be in the mirror; the lead can add them if it reads frame-rate.md
+TXD6	held		D11.118, D11.183, D11.142, D11.44	none	no: held although the blog's month (Sep 2026) is not in D11.118; it dates the citation, not the fact
+TXD8	held		D11.120, D11.121, D11.177, L3.6, L11.24, S11.4	none	yes
+TXD16	hold		D11.197, D11.223, D11.224	none; the ledger itself marks it unchecked Gemini output	yes
+YQD2	fold	11	D18.109, D10.293, D18.173, D18.174, D4.40	none; staged joins four families, scudo left out as held	yes
+YQD3	fold	11	D18.157, D18.158, D18.174, D18.176, L18.39	none	yes
+YQD4	fold	11	D18.157, D18.158, D18.112, D18.109	none in the part kept	yes
+YRD1	fold	11	D18.110, D18.159, D18.101, D18.112, D7.23	none	yes
+YRD7	fold	11	D18.109, D18.174, D18.175, D18.15	none	yes
+KTD8	fold	11	D18.97, D6.69, D12.346, D18.79, D3.1	staged cites rendering.md at f885e9e7; read at 41b24b42ee (v0.3.54), same text	yes
+KTD19	fold	11	D18.113, D6.16, D6.99	none; the shader IDs and compile times added from the game note	yes
+KPD20	fold	11	D6.54, D6.99, D6.103, D18.131	staged read at f885e9e7, checked at 41b24b42ee; same text	yes
+KWD1	fold	11	D5.494, D11.14, D11.13, D3.19, L11.7	staged compiler, Vulkan version and app version not in the cited section; left out	yes
+KWD6	fold	11	D3.18, D6.4, L3.13, D11.124	staged 'ran on Turnip or names no driver' is not in the source; left out	no: an absence in Banana's records; the lead may prefer to hold it as close to D3.18
+YYD1	fold	11	D14.1, D14.173, D14.152, D14.172	none	yes
+YYD3	fold	11	D14.97, D14.1, D14.92	staged puts the filter's clearing in DxvkInstance; it is in DxvkDeviceFilter's constructor	yes
+YYD2	held		D14.92, D14.97, D14.1, YYD3	none	yes
+ZBD5	fold	11	D14.138, D14.139, D12.354, O14.19	the report's opportunistic paths without the extension are RADV RDNA1/2 only at the pin	yes
+ZBD19	fold	11	D14.4, D14.59, D12.208, ZBO1 (staged)	the report says dxvk.useRawSsbo overrides; at the pin it is read but unused	yes
+ZED6	hold		D14.9, D14.22 (its retired twin was not moved)	none	yes
+ZID11	fold	11	D12.351, D11.110, D12.78	none	yes
+ZLD2	hold		D12.54, D14.7	none	yes
+ZKD1	fold	11	D12.109, D12.352, D12.358, D15.56, D11.24	none; ray_tracing_maintenance1 added from the source	yes
+ZKD2	fold	11	D11.97, D11.110, D14.151, D14.7	none	no: a registry fact with no effect on the phone; the lead may judge it out of scope
+NMD1	fold	11	D11.110, D11.26, D12.351	none	yes

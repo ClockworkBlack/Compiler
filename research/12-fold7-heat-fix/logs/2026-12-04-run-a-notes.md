@@ -4,7 +4,7 @@ The owner's notes and readings for [2026-12-04-013335-fold7-oot-run-a.log](2026-
 
 ## Set-up
 
-- Phone charged to 57 %, unplugged, restarted; heat check READY after 2.5 min (skin 35.6 °C, headroom 0.69, battery 33.3 °C; 4,706 MiB still in compressed swap after the restart).
+- Phone charged to 57 %, unplugged, restarted; heat check READY after 2.5 min (skin 35.6 °C, headroom 0.69, battery 33.3 °C; 4,706 MiB in compressed swap minutes after the restart; *corrected 5 Dec 2026:* this said "still", but zram starts empty at boot, so the swap had refilled [inferred]).
 - Open, on a stand, out of its case, no cooler. Room 70 °F (21.1 °C) at 21:18, 69 °F (20.6 °C) at the end.
 
 ## Times (local)
@@ -25,16 +25,18 @@ The owner's notes and readings for [2026-12-04-013335-fold7-oot-run-a.log](2026-
 
 | Log time | Thermal | Headroom | What |
 |---|---|---|---|
-| 01:44:13 | 0 | 0.71 | Save loads: GPU to 1,200 MHz, CPU caps at the top clocks, floor 100 % |
+| 01:44:13 | 0 | 0.71 | Save loads: GPU to 1,200 MHz, CPU caps one step under the top (3,321 / 4,089), falling to 2,227 / 2,246 over the next 10 s, floor 100 % (corrected 5 Dec 2026) |
 | 01:44:23 | 1 | 0.84 | 10 s later |
 | 01:44:48 | 2 | 0.92 | 35 s after the load |
 | 01:47:08 | 3 | 1.00 | 3 min after the load |
 | 01:47 to 02:14 | 3 | 0.96–1.00 | Held at the severe line for 27 min: GPU cap 607–900 MHz, CPU caps 1,785–2,745 MHz |
 
-| View, at thermal status 3 | Draws | fps | GPU ms (at cap) | Host CPU ms | GPU cap |
+| View, at thermal status 3 | Draws | fps | GPU ms (at cap) | Replay thread's CPU ms | GPU cap |
 |---|---|---|---|---|---|
 | Inside Link's house, cap 30 | about 1,055 | 21.9 | 36.0 | 33.0 | 660 MHz |
 | Link's porch facing the village, cap 20 | about 3,250 | 12.2 | 76.0 | 40.8 | 734 MHz |
+
+*Corrected 4 Dec 2026:* the fifth column was headed "Host CPU ms". It is only the replay thread's own CPU time ("its CPU" on the pace line). The host's frame, the replay's recording, was 45.5 ms in the house and 82.1 ms on the porch, of which 11.3 and 39.2 ms were spent waiting for the encoder thread ("encoder drain"); the encoder thread was on a core 22.1 and 58.1 ms a frame (medians; [timeline.tsv](../../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)). On the porch both sides were near the frame (82 ms at 12.2 fps): the host's 82 ms and the GPU's 76 ms.
 
 Scaled by clock to 1,200 MHz the porch view needs about 46 ms of GPU a frame, the house about 20 ms.
 

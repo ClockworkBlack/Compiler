@@ -1,0 +1,20 @@
+later_staged	its_batch	twin_of	folded_as	note
+TYD1	V53	UCD2, KCD10	D3.62	Full vegetation off 42.7 to 41.0 ms on the Adreno 840 phone
+TKD12 Odin 3 pass counts	V07	used by TKL3 and TKL4	(folded in V07)	TKL3 and TKL4 were folded without the Odin 3 clause; nothing to do unless a later line needs it
+JAD7	V18	JCD11	(V13)	named by V13's agent
+JBD7	V18	JCD18	(V13)	named by V13's agent: JBD7 can be held as JCD18's line
+JAD12	V13	KZD1	(V12)	V12 is checked first: JAD12 then held or cut to what is new
+UGD36	V53	ULD16	(V14)	the automatic-timing sentence overlaps; named by V14's agent
+UJD17	V21	UHD5	(V20)	named by V20's agent
+UJD16	V21	UHD10	(V20)	named by V20's agent
+UJD1	V21	UHD36	(V20)	named by V20's agent
+UQD5	V20	UGD27	(V19)	UGD27 lacks the 2.0x input size 630x1,400 (sgsr/v2/README.md line 237): fold UQD5's extra or add it to UGD27
+UGD34	V20	UEL2, UED19	(staged)	same subject (Neural Fusion), not compared by V20's agent
+TSD6	batch-V53.tsv	KPD8	(V16)	both give the 54,975 map count; keep one
+UGD21	V19	ULD7	(V18)	overlap named by V18's agent; fold only one
+UGD1	V19	ULD8	(V18)	overlap named by V18's agent; fold only one
+VND1	V42	VHD9, VID16	D14.249	the LowerFtoI and LowerF32toF16 flags; named by V38's agent
+ZBD18	V45	VHD9, VID16	D14.249	the same flags; named by V38's agent
+VND23	V42	VHD2	D14.266	enableDescriptorUpdateTemplates' commits and defaults; named by V38's agent
+YZD10	V47	VED17, QFD3	D14.263	DXVK's bug-form tick box; named by V37's and V38's agents
+YZD11	V47	QFD1	(V37)	DXVK's AGENTS.md; named by V37's agent

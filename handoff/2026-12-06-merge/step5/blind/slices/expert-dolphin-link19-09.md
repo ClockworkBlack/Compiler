@@ -1,0 +1,13 @@
+# expert/dolphin, link 19: the end of the testing note, and Dolphin in 2026: releases, the Android app's year, the JIT, video, core threads, build, security, policy and open pull requests
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| QYD10 | Dolphin commit `847ac88a` (27 Nov 2026, master only) removed the custom-driver vendor check and the unused JNI functions `supportsForceMaxGpuClocks` and `forceMaxGpuClocks` (which called `adrenotools_set_turbo()`); at tag 2069 Kotlin declares `forceMaxGpuClocks` but nothing calls it, so no Dolphin release offers GPU-clock control. | [doc] | src | [expert/dolphin/10](../../../../../expert/dolphin/10-bleeding-edge-2026.md), section 4.1 | link 19; new: unlike Banana Native's Keep GPU clock up (link 18), Dolphin has no such switch |
+| QYD6 | Dolphin cuts a release as 'ScmRevGen: Bump version to NNNN' on a `release-prep-NNNN` branch (2609's tag commit is `f84df020`, merged back by `0d93fc03` on 23 Oct 2026); hotfixes are cherry-picks with new hashes, so a fix must be searched by subject across a release branch, never by hash. | [doc] | src | [expert/dolphin/10](../../../../../expert/dolphin/10-bleeding-edge-2026.md), section 3 | link 19; new |
+| QYD2 | Dolphin's logging was made cheaper in November 2026 (`d02fc5f4`, `05576739`, `43c95acd`, `5c3b7f75`), `SPSCQueue` changed shape (`17d24c62`, 12 Nov 2026) and FIFO-log bounds were added (`a95137ad`); all are after tag 2609, so 2609b has none of them. | [doc] | src | [expert/dolphin/09](../../../../../expert/dolphin/09-testing-debugging-tools.md), "In flux at the pin" | link 19; refines D19.7 |
+| QYD1 | Dolphin's unit tests pass when gtest prints `[  PASSED  ]` with no `[  FAILED  ]` line; on Android that output, not the script's 'Total failed tests' line, is the verdict. | [F7] | report | [expert/dolphin/09](../../../../../expert/dolphin/09-testing-debugging-tools.md), "How to check" | link 19; agrees with QXD9 (staged in `expert-dolphin-link19-08`) |
+| QYD14 | Dolphin's presentation settings Rush Frame Presentation (`16260040`) and Smooth Early Presentation (`c2a1dce2`) arrived in Nov 2025 and have no Android UI entry at the pin, like `PrecisionFrameTiming`; the ARM64 texture decoder (`6103e4f5`, merge `97b33a25`, 31 Oct 2026) is master-only. | [doc] | src | [expert/dolphin/10](../../../../../expert/dolphin/10-bleeding-edge-2026.md), section 4.4 | link 19; agrees with QUD25 and QWD14 |

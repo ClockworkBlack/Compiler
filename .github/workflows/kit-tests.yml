@@ -1,10 +1,12 @@
 name: Kit tests
 
 on:
+  # chain-inbox/ feeds `chain find` (its staged lines) and banana/patches/ is evidence `chain verify` reads
   push:
-    paths: ["kit/**", "chain/**", "research/**", "CLAUDE.md", ".github/workflows/kit-tests.yml"]
+    paths: ["kit/**", "chain/**", "chain-inbox/**", "research/**", "banana/patches/**", "CLAUDE.md",
+            ".github/workflows/kit-tests.yml"]
   pull_request:
-    paths: ["kit/**", "chain/**", "research/**", "CLAUDE.md"]
+    paths: ["kit/**", "chain/**", "chain-inbox/**", "research/**", "banana/patches/**", "CLAUDE.md"]
   workflow_dispatch:
 
 permissions:

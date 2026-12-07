@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QPD13	fold	19	D19.2, D19.137, D19.84, D19.153	the staged '1 Oct 2026' for 4ba37f1d is its author date (committed 4 Oct); section 5 gives no dates for either hash, the 13 Jul merge date is from git	yes
+QTD4	fold	19	D19.204, D19.195, D19.217, D19.101	none	yes
+QUD29	fold	19	chain find for the four hashes: none; D19 lines on VideoCommon	staged says ec36fce7 first in 2509; git at the pin: first tag holding it is 2506 (merged 3 Apr 2025); folded 2506	yes
+VMD12	fold	14	D14.70, D14.69, L14.28, staged ZCD20	the Adreno clause is not in the source; left out	yes
+WID8	fold	12	D12.195, D12.306, staged WIL1	the staged citation ('KGSL in depth') lacks the check_status-after-waits fact and the 'KGSL timestamp wait failed' string, which are in section 6; added section 6 to the source	yes
+WID21	fold	12	D12.285, D17.15, S17.21, D12.252	staged: top-level gmem_size/num_ccu 'can be overridden'; source and code: they cannot. Folded the source's version	yes
+WMD1	hold		B12.5, D12.182, L12.39	not checked against git: held as out of scope	yes
+THD9	fold	18	D3.18, D12.3, D18.10, D3.33	the cited section L5 does not hold the quote; read at the mirror page itself, added to the source	yes
+TBD14	fold	5	D5.122, D5.120, D5.152, D5.35, D10.86, D20.9	the frozen row says LRP 'is a sensor the driver reads'; the header and code show it is a value written from SSRM, not read by the driver: folded the source's version; the report section holds none of the detail (read at the kernel mirror)	yes
+TED9	fold	5	D5.237, D5.224, S5.2	staged adds 'the stress test' and 'one run each', not in the cited bullet; folded the source's words	yes
+TED8	fold	5	D10.24, L17.9, D5.237	none (the cm² figures are the stager's arithmetic, recomputed: 205.3 and 98.7)	yes
+JWD1	fold	19	D1.16, D19.26, D1.5	none	yes
+JCD15	fold	20	D20.59, D7.37, D5.258, staged JAD8	staged: power rails documented as on 'most Google Pixel smartphones'; Perfetto's doc says that of the battery counters (rails: 'not yet available on most production phones'); folded the doc's version	yes
+JAD15	fold	10	D10.102, D20.65, D5.123, D10.107, D10.18	none	yes
+JAD28	fold	5	D5.6, D5.56, D5.59, C5.22	the staged label is [doc] alone; the Fold 7 consequence is an inference, labelled [inferred]	yes
+JAO2	fold	20	L20.24, D20.57, D20.79, D7.15, O20.6, C20.12	staged row has no 'we expect' and decides staged JAD21 (not folded): written from D20.57 and pointed at L20.24 and D7.15	no: 'we expect' and 'it decides' are mine, written from D20.57, L20.24 and D7.15, not from the staged row
+ULD20	fold	10	D5.45, S5.3	none	yes
+ULD11	fold	11	D5.9, D11.41	none	yes
+UMD2	fold	11	D11.88, D11.87, D11.36, D11.67, staged UHD25, UGD10	none	yes
+UFD15	hold		D10.34, D10.171, D10.68, M10.15	none	yes
+UJD2	fold	11	D11.39, D11.37, L11.20, C11.12	none of substance (the note gives the date as '22 Sep 2026', not 'last published')	yes
+UUD3	fold	15	D15.34, D12.60, D12.164, D12.165, D15.23, staged UUL1	staged reads HEAD with 'later commits may differ'; checked at V30's own commit d185f62a24 too (same file)	yes
+TVD1	fold	1	D1.29, D1.10, D1.30, D1.9, staged TPD9, TVL1	the cited note section lacks the figures; read in the upstream PERFORMANCE.md and README, added to the source	yes
+YBD3	fold	13	D7.5, D7.6, D7.22, D7.25, D1.29	none	yes
+UCD3	fold	3	D3.8, D18.26, D6.9, staged UCD2	the cited note section does not name Max performance; read in the game note at v0.3.54 and added to the source	yes
+TXD30	fold	18	D7.4, D5.234, D3.33, D18.23	none	yes
+TRD7	fold	7	D7.17, D7.33, staged TND21, TRL2	none	yes
+KMD2	fold	1	D1.12, D15.55	staged attributes the specs to Steam (Nov 2026); in the report that attribution is only on the storage row; labelled [report]	yes
+KTD9	fold	6	D12.346, D18.79, D6.2, L3.15	none	yes
+KQD11	fold	6	D6.11, D6.22, D18.44, D20.57	the clause on 'three stand-ins the profile serves on a .nup' is not in the cited section or log; left out	yes
+YYD4	fold	14	D14.161, D13.1	none (the 7.1 predecessor and v3.0 are from git)	yes
+ZAD9	fold	14	D14.97, D14.69	frozen row: UUID filter 'since 2.7.2'; report and git: since 2.6.2 (no v2.7.2 tag exists)	yes
+YAL3	held		L18.32, D18.133, D18.135, D7.23	none	yes

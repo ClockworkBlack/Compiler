@@ -277,7 +277,7 @@ Driver Branch:
 [dm] MapMemory 0x42150c6000 <- 0x429e2c5000 +0x10000
 [dm] MapMemory 0x421ff74000 <- 0x429ee58000 +0x8000
 [dm] MapMemory 0x42189f5000 <- 0x429ee96000 +0x8000
-[dm] fs NUP: 256 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 256 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x421ba9f000 <- 0x429f56c000 +0x1000
 [dm] fs mount save: → /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000.work (transactional save: work directory, swapped in atomically on Commit)
 [dm] MapMemory 0x421f44a000 <- 0x429f56e000 +0x8000
@@ -305,7 +305,7 @@ Driver Branch:
 [dm] [vk] placed memory: 768 placements: allocation 32 ms, protections read 20 ms (52 lines of /proc/self/maps a read), copy 9 ms, maps 3 ms, prefault 0 ms, protections back 0 ms; -1 memory maps of 0 at the last count
 [dm] [vk] placed memory: 136.2 MiB faulted in so far, 1.0 ms
 [dm] [vk] placed memory: 1024 placements: allocation 52 ms, protections read 30 ms (49 lines of /proc/self/maps a read), copy 15 ms, maps 4 ms, prefault 1 ms, protections back 1 ms; -1 memory maps of 0 at the last count
-[dm] fs NUP: 512 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 512 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x421be59000 <- 0x439b565000 +0x80000
 [dm] MapMemory 0x421c48b000 <- 0x439b6b3000 +0x80000
 [dm] [mem] alias region mapped 0.49 GB (application pool 9.00 GB)
@@ -382,7 +382,7 @@ Driver Branch:
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
-[dm] fs NUP: 768 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 768 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] nfp::Initialize: the host has one NFC device and finds no amiibo tag
 [dm] MapMemory 0x421e588000 <- 0x427a5df000 +0x40000
@@ -2458,7 +2458,7 @@ Driver Branch:
 [dm] [mem] alias region mapped up to +2.75 GB (alias region 8.00 GB)
 [dm] [mem] alias region mapped 2.00 GB (application pool 9.00 GB)
 [dm] [vk] file-backed pools: pool 0x407c0af000+0.0 MiB (shader code): 0.0 MiB of data moved to the file (0.2 ms); 183 pieces, 338.6 MiB file-backed; moved 341.0 MiB in 192 pools, read back 0.6 MiB, 2.1 MiB cut by placements or releases; file blocks 339.0 MiB (reserved at each move, written or not); process write_bytes 626.3 MiB since the first; 0 failures
-[dm] fs NUP: 1024 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 1024 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] [vk] pace up to frame 18975 (5.0 s): interval 2 100 %; 29.8 fps; GPU busy p50/p90 1.1/1.7 ms, recording start to GPU end p50/p90 2.3/3.6 ms; replay recording 0.9 ms a frame (its CPU 0.9), 5 draws; GPU clock floor KGSL 0 % (0); ADPF present period against 33.3 ms; window 30 fps, panel 120.04 Hz; thermal 0, headroom 0.70; CPU MHz 2227/3532 1017/4473; GPU MHz 160/1200
 [dm] [vk] pace cost up to frame 18975, a frame: recording 0.9 ms = draws 0.1 + texture prepare 0.0 + submission start 0.2 (waiting for a command buffer slot's GPU work 0.0, segment joins 0.0 (queue idle 0.0), the rest 0.2) + commit 0.6 (encoder drain 0.3, uploads 0.0, queue submit 0.2) + other records 0.1; all queue submits 6.0 a frame: their lock 0.0 ms, the driver 0.2 ms; the lock held by the present 0.2 ms (its submit 0.0, vkQueuePresentKHR 0.2) and the GPU clock floor 0.0; replay thread on a core 1.0 ms, waited for a core 0.1 ms, 5 blocked / 0 preempted switches; encoder on a core 1.0 ms, waited for a core 0.1 ms, 2 blocked / 0 preempted switches; encoder calls ms (count): push descriptors 0.02 (5), draws 0.02 (5), pipelines 0.00 (4), vertex/index buffers 0.00 (8), dynamic state 0.00 (26), passes 0.13 (5), barriers 0.01 (23), copies/clears 0.04 (2), part submits 0.00 (5); draw path 12.20 us a draw (1 in 16 timed: resolve 0.65, layout 0.30, images+pass+key 3.83, vertex input 0.28, pipeline 1.37, sets 3.75, vertex buffers+dynamic 1.61, draw 0.31; sets: walk 0.77, writes 2.73 (0.7 images 0.97, driver segments 0.90), push 0.86); vertex input kept 0 % (DM_VK_VIN_SKIP), vertex buffers kept 0 %, driver segments 0 % by their inputs (DM_VK_DRV_STAMP) of 0 % bound again
 [dm] [vk] memory maps: 22568 of 65530 (vm.max_map_count, 34 %): placed memory 3058 in 3021 segments (2 split, 37 pieces more than one each), guest block anonymous 9438, outside the guest block 10072 (1738 of them kgsl); dirty tracking by pages of 4 KiB; read in 15.4 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0

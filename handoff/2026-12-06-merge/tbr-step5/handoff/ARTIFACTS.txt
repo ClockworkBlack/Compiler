@@ -1,0 +1,17 @@
+handoff/context/request.md
+/home/user/Compiler/handoff/2026-12-06-merge/step5/batch-S.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/sample/planted-rows.md
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SO/notes.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SS/decisions.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step5/out-SS/notes.tsv
+/home/user/Compiler/handoff/2026-12-06-merge/step5/sample-key.json
+/home/user/Compiler/handoff/2026-12-06-merge/step5/gold-S.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step5/score-S.txt
+handoff/checks/step-4.txt
+/home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-1.md
+/home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
+handoff/handovers.json
+/home/user/Compiler/research/STATE.md
+handoff/HANDOFF.md
+/home/user/Compiler/chain/18-banana-native.6.md

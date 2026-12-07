@@ -4,8 +4,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 11; cited by the chain: 5; not cited: 6.
 - Sections: 0; in the chain: 0; not cited yet: 0.
-- The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
@@ -33,8 +33,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### oot-switch2.json
 
 - **Title:** JSON object: `schema`, `id`, `title`, `category`, `status`, `user_supplied`, `paths`, `ab_tests`, `targets`, `known_issues`, `observability`, `evidence` …
-- **Labels used:** none
-- **Cited as a whole by:** D5.40, D5.41, D5.42, D5.55, D6.25, M6.1, D7.31, D10.15, D11.4, D11.5, D18.31, D18.32, D18.34, D18.42
+- **Labels used:** [inferred]
+- **Cited as a whole by:** D5.40, D5.41, D5.42, D5.55, D6.25, M6.1, D7.31, D10.15, D11.4, D11.5, D18.31, D18.32, D18.34, D18.42, D18.80, D18.397
 
 ### soh-oot-n64.json
 

@@ -1,0 +1,896 @@
+C5.11  conclusion  chain/05-heat.md:129  (live)
+  From: L5.19
+  Conclusion: No setting is known to lift Samsung's heat limits without root. Thermal Guardian moves only Samsung's own threshold, by 2 °C at most, and nobody has measured what it does to the clocks: it is no substitute for a cool start. Make less heat, shed more and start cool
+  Status: Holds; reopen if a logged session shows a setting lifting the caps. Thermal Guardian's slider stays at 0 meanwhile (S5.5)
+  Named as grounds by: L5.100
+  Open items that would move it: O9.27
+
+C5.14  conclusion  chain/05-heat.2.md:126  (partly replaced: see C5.29, D5.192)
+  From: D5.115, D5.105, D5.106, L5.37, C5.7, D5.56, D5.57
+  Conclusion: The start check, before every session: thermal 0, headroom 0.70 or less and the battery at 35 °C or less, and, with the game closed, every CPU cluster at 85 % of its top clock or more and the GPU cap at its top. With the game open no CPU pair and no GPU cap says heat or no heat: in run E the caps sat low in Link's house at status 0 and at their top on the porch at status 2. Replaces C5.13: the caps follow the app's load as well as heat (L5.37): no fixed 2.0 GHz ceiling at status 0. Partly replaces C5.7: no CPU first number is a test with the game open; the CPU and GPU caps are checked with the game closed. Refined by L5.66.
+  Status: **Partly replaced by C5.29: the headroom mark, 0.55 (D5.192).** Was: "Holds for the code; the 0.70 and 35 °C marks still wait on rested values (O9.15), and what drives the caps is open (O9.21)"
+  Named as grounds by: L5.83, L5.90, C5.15
+  Open items that would move it: O9.15, O9.21
+
+D10.123  data  chain/10-phone-platform.2.md:75  (live)
+  Fact: In the SM-F966U kernel source of 27 Aug 2025 (from a mirror), the Fold 7's board files hold Samsung's CPU limiter node (`cpufreq_limit`, `limit,perf_first = 0`, `limit,prime_first = 6`) with a `limit,max_table` of 23 rows (virtual frequency, prime-cluster cap, performance-cluster cap, in kHz): the top row 4,473.6 MHz prime and 3,532.8 MHz performance, the bottom row 1,017.6 MHz prime and 748.8 MHz performance. Its three tables (max, min, ab_low) are identical across the nine board revisions r00-r08. Refines D10.51: the Fold 7's own table, from a mirror of the SM-F966U package: D10.123.
+  Label: [doc] (SM-F966U kernel source of 27 Aug 2025, from a mirror)
+  Source: `q7q_usa_singlew_w00_r08.dts` lines 875–886 and the same node in r00–r07; `drivers/cpufreq/cpufreq_limit.c` lines 45–49 and 728–744 (struct and `vtable_show`); full max table in [cpu-limiter-q7q.tsv](../chain-inbox/2026-12-05-fold7-kernel-source/cpu-limiter-q7q.tsv)
+  Named as grounds by: L5.55, L5.95
+  Rests on it in all: 3 lines (f7 chain uses D10.123)
+  Open items that would move it: O10.18
+
+D10.169  data  chain/10-phone-platform.3.md:47  (live)
+  Fact: Android 16 (AOSP `android16-release`): `atrace.rc` sets mode 0666 at every boot, on every build type, on the enable switches of `power/gpu_frequency`, `gpu_work_period`, `cpu_frequency`, `cpu_frequency_limits` and `clock_set_rate`; `genfs_contexts` labels those and two thermal events `debugfs_tracing`, which adb's `shell` and Perfetto may read and write on user builds (`debugfs_tracing_debug` only on userdebug and eng). Why D10.32's trace should work without root, unless Samsung relabels. Refines D11.66.
+  Label: [doc]
+  Source: [13/gaps](../research/13-measurement-gaps/claims-ledger.md), "Other ways to read the GPU clock"
+  Named as grounds by: L5.110, L10.49, L11.42
+
+D10.18  data  chain/10-phone-platform.md:50  (live)
+  Fact: `f7 doctor`, 2 Dec 2026: cpufreq policy0 is cpu0–5, up to 3,532 MHz; policy6 is cpu6–7, up to 4,473 MHz
+  Label: [F7]
+  Source: [STATE.md](../research/STATE.md), "The phone (from its own logs)"
+  Named as grounds by: L5.83, L10.11, L10.35, L18.35
+  Rests on it in all: 9 lines (f7 chain uses D10.18)
+
+D10.238  data  chain/10-phone-platform.4.md:29  (live)
+  Fact: Linux 6.6's `cpufreq_set_policy()` sets each CPU policy's limits from the aggregated PM QoS minimum and maximum, then emits `power/cpu_frequency_limits` with `min_freq`, `max_freq` and `cpu_id` (`drivers/cpufreq/cpufreq.c` line 2619); a QoS maximum change reaches it through `refresh_frequency_limits()`. So ftrace can record the CPU cap, not only the clock; whether the Fold 7's kernel (6.6.57-android15-8) emits the event is untested
+  Label: [doc]
+  Source: [research/14-gemini-measurement-gaps/01-gemini-report-as-received](../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), "T1. Perfetto trace config and SQL"
+  Named as grounds by: L5.110
+
+D11.19  data  chain/11-gpu-and-qualcomm-driver.md:52  (live)
+  Fact: What .39 lacks in the log: placed memory maps (line 144); VK_QCOM_queue_perf_hint, 'not on this device' (146), while KGSL offers 'highest clock only' (147); a memory budget: 'budget 0 MiB … no VK_EXT_memory_budget' (368).
+  Label: [F7]
+  Source: [the 1 Dec log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), "lines 144–147, 368"
+  Named as grounds by: L5.78, L11.9, L11.10, L11.11, L14.9, L14.40, L15.4
+  Rests on it in all: 23 lines (f7 chain uses D11.19)
+
+D11.3  data  chain/11-gpu-and-qualcomm-driver.md:36  (live)
+  Fact: Samsung's SM8750 kernel tree (the Galaxy S25+ source; two S25 releases agree, D11.46) gives 15 GPU steps: 1,200, 1,100, 1,050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222 and 160 MHz, starting at 222. Other bins top at 900–1,150 MHz, the standard 8 Elite at 1,100. Not read on a Fold 7. Refined by D11.122, D11.123. Refined by D11.165.
+  Label: [doc] (Galaxy S25 and S25+ kernel sources)
+  Source: [Adreno 830](../research/adreno-830/README.md), "Clock steps and memory bus"; [Silicon note](../research/adreno-830/notes/silicon-architecture.md), "Table 2"
+  Named as grounds by: L5.104, L10.22, L10.42, L11.1, L11.3, L11.51, L11.56, L11.62
+  Rests on it in all: 11 lines (f7 chain uses D11.3)
+  Open items that would move it: O10.9
+
+D11.40  data  chain/11-gpu-and-qualcomm-driver.md:73  (live)
+  Fact: Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'. Refined by D5.207. Refined by D11.92. Refined by L5.77. Refined by D5.386. Refined by D11.147. Refined by D11.148. Refined by D11.250.
+  Label: [F7-other]
+  Source: [Adreno 830](../research/adreno-830/README.md), "How fast it is"
+  Named as grounds by: L5.77, L5.102, L5.105, L11.18
+  Rests on it in all: 10 lines (f7 chain uses D11.40)
+
+D11.62  data  chain/11-gpu-and-qualcomm-driver.2.md:18  (live)
+  Fact: Run E (4 Dec, cooler), the village view at thermal status 0 with every cap at its top (the pace window ending at frame 38011): 11.5 fps; GPU busy 48.7 ms median; recording 86.6 ms a frame, of which "encoder drain" (the replay thread waiting for its encoder thread) 41.8 ms; the replay thread on a core 45.0 ms; the encoder thread on a core 62.4 ms, with 34.51 ms in 1,818 render-pass calls ("passes") and 12.57 ms in 46 part submits; query calls 0.45 ms (4,952 calls). Keep cave walls' occlusion split closed 797.8 passes a frame Refined by D6.49, D6.50, D6.51.
+  Label: [F7]
+  Source: [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) line 13344: "11.5 fps; GPU busy p50/p90 48.7/61.0 ms … replay recording 86.6 ms a frame (its CPU 44.9), 3088 draws"; line 13345: "commit 43.8 (encoder drain 41.8 …) … replay thread on a core 45.0 ms … encoder on a core 62.4 ms … passes 34.51 (1818) … queries 0.45 (4952), part submits 12.57 (46)"; line 13343: "797.8 passes closed by the split a frame" (re-read); fact-check: [verify-T3](../chain-inbox/2026-12-04-gemini-research/verification/verify-T3.md), Intro (corrected), new 1
+  Named as grounds by: L5.83
+
+D11.92  data  chain/11-gpu-and-qualcomm-driver.2.md:48  (live)
+  Fact: Notebookcheck lists the Fold 7 review unit's 5,575 under 3DMark Wild Life Extreme Unlimited (offscreen): range 5,575–6,955, n = 5 "for Galaxy" phones, average 6,651 (+19 %); its on-screen Wild Life Extreme is 6,126 against 6,722 (+10 %). Report 12's W1 calls 5,575 on-screen. The review page was not re-opened. Refines D11.40.
+  Label: [other] (the reviewer's Fold 7, review of 21 Aug 2025)
+  Source: [adreno-830/performance-power-observability](../research/adreno-830/notes/performance-power-observability.md), "Contradictions with the repository"
+  Named as grounds by: L5.77, L11.54
+
+D11.94  data  chain/11-gpu-and-qualcomm-driver.2.md:50  (live)
+  Fact: Mesa main (`d6cc2dc`) `include/vulkan/vulkan_core.h` defines `VK_QCOM_queue_perf_hint` (spec version 1, `vkQueueSetPerfHintQCOM`), which entered with commit `eff4c00112`, "vulkan: update spec to 1.4.348" (3 Apr 2026), so it is newer than the .39 driver's Vulkan 1.3.284 base
+  Label: [doc]
+  Source: [vulkan/09](../research/vulkan/09-performance-playbook.md), section 7; read in the pinned tree 6 Dec
+  Named as grounds by: L5.78
+
+D12.355  data  chain/12-turnip-and-driver-loading.4.md:65  (live)
+  Fact: Turnip at main lists none of `VK_QCOM_tile_shading`, `VK_QCOM_tile_memory_heap`, `VK_QCOM_queue_perf_hint`, `VK_EXT_multisampled_render_to_swapchain` or `VK_EXT_texture_compression_astc_3d`; it lists `VK_EXT_fragment_density_map_offset` and, with hardware multiview, `VK_VALVE_fragment_density_map_layered` (lines 353, 444). Holds B11.5's rejection for Turnip too: the tile extensions would need Qualcomm's own newer driver
+  Label: [doc]
+  Source: [vulkan/02](../research/vulkan/02-new-extensions-2025-2026.md), section 5; Mesa at `d6cc2dc`
+  Named as grounds by: L5.78
+
+D18.151  data  chain/18-banana-native.3.md:22  (live)
+  Fact: Banana Native F7 patch 0014's start line (`[nxlaunch] heat at start: …`) is in every stored build-4 log of the owner's Fold 7. Its notice showed once, on 2 Dec 2026 at thermal status 2; at four starts at status 0 it stayed silent and wrote `cool enough, no notice`: 3 Dec at a forecast headroom of 0.77 with the battery at 35 °C, runs A and E on 4 Dec (0.73, 0.60) and run A2 on 5 Dec (0.67). The 1 Dec log, from a build before the patch, has no such line
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(a) At start: a notice, never a block"
+  Named as grounds by: L5.91
+
+D18.156  data  chain/18-banana-native.3.md:27  (live)
+  Fact: Cost of Banana Native's log probes, owner's Fold 7, fourth Ocarina session of 1 Dec 2026 (test build `775548b`): the thread sampler `dm-lfthreads` 0.10 s of CPU in 4.1 s, 2.4 % of a core (line 1236); the `DM_MEM_RSSLOG` memory line 535, 338 and 316 ms to read (lines 384, 1124, 1487); the six `memory maps:` lines 15.6–99.0 ms each
+  Label: [F7]
+  Source: [12-fold7-heat-fix/03-runner-cool-profile](../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4; [1 Dec log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), lines 301–1488
+  Named as grounds by: L5.86
+
+D18.185  data  chain/18-banana-native.3.md:56  (live)
+  Fact: DroidPlay Core, the sibling runner, tested a top-clock floor as a setting ("Keep the GPU clock up", `DM_VK_GPU_FLOOR=100`) in Ocarina's Kokiri Forest and left it off (its game note, `dm/games/0400486024DEC000/README.md` line 109, and pull request 404, merged 12 Nov 2026): on a Galaxy S25 Edge no gain, 25 fps with the floor against 26.5 without (single 15-minute runs, the battery 0.6 °C warmer); on a cool Galaxy Z Fold 8 26–29.5 fps against 21 over 15 minutes, the battery about 2 °C warmer; on the same Fold warm (battery 33 °C) 17.6–17.8 fps against 19.9, "as the thermal engine held the GPU at 461 MHz for most of each run". Refines D18.23: the sibling runner's figures for its floor switch.
+  Label: [8E] (Galaxy S25 Edge); [other] (Galaxy Z Fold 8)
+  Source: [research/12-fold7-heat-fix/sources](../research/12-fold7-heat-fix/sources.md), "W8: What the emulation community does about heat"
+  Named as grounds by: L5.84
+
+D18.187  data  chain/18-banana-native.3.md:58  (live)
+  Fact: `DM_VK_ENC_SPIN` (live, default 200 µs) is how long Banana Native F7's (v0.3.54 base) command encoder and replay threads wait for each other on WFE before sleeping; a thread on WFE counts as CPU time and keeps its core. Setting it to 0 would save about 3 % of one core in menus: on 1 Dec the encoder was on a core 1.5 ms a frame with 0.57 ms busy at 30 fps, so about 0.9 ms a frame was that wait; in heavy scenes almost nothing. Untested
+  Label: [doc]; [inferred] (the saving)
+  Source: [12-fold7-heat-fix/03-runner-cool-profile](../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4
+  Named as grounds by: L5.86
+
+D18.188  data  chain/18-banana-native.3.md:59  (live)
+  Fact: The fourth Ocarina session of 1 Dec 2026 on the owner's Fold 7 (Banana Native F7) rewrote the pipeline cache file 8 times in about 150 s, growing it from 66,505,497 to 77,277,694 bytes (564.5 MB written in all); the 8 saves took 2,173 ms on the saver thread (206, 395, 83, 339, 715, 165, 77 and 193 ms). The v0.3.54 base saves at most every 20 s while new pipelines are made (`DM_VK_PCACHE_SAVE_S`, live, default 20)
+  Label: [F7]; [doc] (the interval)
+  Source: [12-fold7-heat-fix/03-runner-cool-profile](../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4
+  Named as grounds by: L5.86
+
+D18.23  data  chain/18-banana-native.md:52  (live)
+  Fact: Since v0.3.51 (22 Nov) the cap also sets the GPU's minimum clock and the power hint ('less heat'; report 13 credits PR #548); no floor-only heat or power figure is published (PR #548's 4.10 → 2.75 W on an Odin 3 came with an ADPF fix). Keep GPU clock up (off by default) cured an Odin 3 stuck at 20 fps after a menu (1 of 6 starts, floor on, under a cap that ADPF reports moved; 6 of 6 at 30 with it) but 'runs warmer'; in DroidPlay Core a like switch gave nothing on an S25 Edge, and on a Fold 8 more frames cool but fewer warm. Refined by D18.182, D18.183. Refined by D18.185. Refined by D11.255. Refined by D18.263.
+  Label: [doc]; [8E] (Odin 3, S25 Edge); [other] (Fold 8); [lead] (PR #548, the heat figure)
+  Source: [FPS 03](../research/fps/03-ocarina-of-time-in-banana-native.md), section 7; [13/01](../research/13-banana-native/01-identity-and-history.md), section 1.2; [study 01](../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), "P6"; [L2](../research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md), row L2-9; build 3's `dossiers.json` (patch 0005's checks)
+  Named as grounds by: L5.69, L5.84, L18.7, L18.8, S18.3, S18.7
+  Rests on it in all: 15 lines (f7 chain uses D18.23)
+
+D18.29  data  chain/18-banana-native.md:58  (live)
+  Fact: cmd game refuses any app without the game category. GameNative and Banana Native declare it (android:appCategory="game"), Dolphin only the old isGame; no F7 pick or patch touches the manifest, so the F7 build should too, as the repository's parse of its APK found (corrected 3 Dec: it said the official manifest was not read). `adb shell cmd game list-modes <package>` confirms each. Refined by D10.259. Refined by D16.102. Refined by D18.387.
+  Label: [doc]; [inferred] (the F7 build)
+  Source: [Adreno 830](../research/adreno-830/README.md), section 5.2; v0.3.54: `AndroidManifest.xml` line 24, read 3 Dec 2026; [pacing check](../research/fps/notes/verification/cross-pacing-measurement.verify.md), new finding 2
+  Named as grounds by: L5.82, L5.83, L7.26, L10.20, L10.29, L18.10, L18.17, S18.11, B18.5, L19.16, L19.64
+  Rests on it in all: 19 lines (f7 chain uses D18.29)
+
+D18.46  data  chain/18-banana-native.md:75  (live)
+  Fact: Patch 0005 (builds 3, 4; out 4 Dec for PR #710: chain-inbox; host DCVS, Keep GPU clock up off): the floor drops to the governor after 30–60 light frames (p90 < 28.3 ms), takes the top clock above 32.3 ms with a back-off; DM_VK_GPU_FLOOR_AUTO=0 (live) ends it. Proof, cool start: 'KGSL 0 % (0)' and MHz under the cap in menus, 'KGSL 100 % (0)' in play, an interior at ≥ 29.5 fps, no more drops than without it. Refined by D18.78.
+  Label: [doc]
+  Source: [patch 0005](../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch), header; [build 3](../banana/research/2026-12-02-build3/README.md), section 4
+  Named as grounds by: L5.84, L18.7, L18.23
+  Rests on it in all: 13 lines (f7 chain uses D18.46)
+
+D20.39  data  chain/20-measurement.md:60  (live)
+  Fact: GPU cycles a frame (GPU ms × the GPU cap in MHz; the floor read 100 % in every play window, so the cap is the clock) change far less with the clock than GPU ms does: Link's house 25.3 k at 1,200 MHz (18 windows) against 24.3 k at 900 MHz (92) in run E and 23.6–24.5 k at 607–1,100 MHz in run A; the porch 58.3 k at 1,200 MHz (run E, 169 windows) against 55.1 k at 734 and 53.7 k at 660 MHz (run A, 92 and 76), while GPU ms nearly doubles. Cycles a frame isolate the work from the cap the cooler changes; they are not quite clock-free (about 5–8 % lower at the lower clocks)
+  Label: [F7] (the windows); [inferred] (the reading)
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv); D5.81, D5.101, D5.102; computed by checker V3; checked by [verify-V3](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V3.md), N
+  Named as grounds by: L5.104, L11.34, L18.25, L20.10
+  Rests on it in all: 5 lines (f7 chain uses D20.39)
+
+D5.10  data  chain/05-heat.md:35  (partly replaced: see L5.36)
+  Fact: **Partly replaced by L5.36.** Was: "Estimated whole-phone draw: menus, title and movie at 30 fps 1.6–2.1 W; outdoors capped at 20 (GPU 660–734 MHz) 3.6–5.6 W, or 3.0–4.3 W with 40% less GPU work a frame; outdoors at 30 as rendered today about 10 W or more. Light 3D rooms have no estimate. Each figure is good to about a factor of 1.5" Refined by D5.228. Refined by D5.352, D5.353. Refined by D5.365, D5.366. Refined by D5.479.
+  Label: [inferred]
+  Source: 12/07, section 4; 12, section 5
+  Named as grounds by: L5.4, L5.24, L5.27, L5.36, L5.68, L5.73, L5.104, L5.108
+  Rests on it in all: 39 lines (f7 chain uses D5.10)
+  Open items that would move it: O9.22
+
+D5.105  data  chain/05-heat.2.md:58  (live)
+  Fact: In run E (4 Dec 2026: as run A, with the Black Shark Magnetic Cooler 6 Pro), medians of the five-second lines by thermal status and frame cap: status 2 on the porch (20 cap, 89 lines) headroom 0.89, GPU cap 1,200 MHz, CPU caps 3,532 / 4,473, 11.9 fps; status 0 in Link's house in play (30 cap, 167 lines) headroom 0.77, GPU cap 900 MHz (900 on 92, 1,200 on 25, 967 on 21), CPU caps 2,400 / 2,438, 28.8 fps; status 0 on the porch (20 cap, 80 lines) headroom 0.70, every cap at its top, 12.0 fps
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)
+  Named as grounds by: L5.29, L5.37, L5.53, L5.83, C5.14, L10.33, L20.37
+  Rests on it in all: 12 lines (f7 chain uses D5.105)
+
+D5.11  data  chain/05-heat.md:36  (live)
+  Fact: At 23:30 one compile thread, `vk-prewarm`, had used 51.98 of the app's 178.09 CPU-seconds (29%) by the first pause, about 85 s in, more than any game thread, and took 98–99% of a core in the steady scene. It ran one compile at a time, because under 4,608 MiB was free (4,374 MiB when it began). 1,930 pipelines were made this run, against 3,469 on its list, and the list never finished. Compressed swap in use grew from 625 to 8,443 MiB (7.6 GiB more) between the first frame and about 131 s Refined by D5.260. Refined by D5.262.
+  Label: [F7] (the owner's phone)
+  Source: 12/01, section 6; log 365, 380, 384, 1229, 1487, 1521, 1533 and 1585
+  Named as grounds by: L5.5, L5.12, L5.86, L5.97, L10.32
+  Rests on it in all: 41 lines (f7 chain uses D5.11)
+
+D5.159  data  chain/05-heat.3.md:20  (live)
+  Fact: Run A's cool-down (4 Dec), read every 30 s from the start of the wait: skin 42.0, 40.2, 39.9, 38.3, 37.4, 36.7, 36.0 °C. One exponential fits within 0.24–0.26 °C RMS; its time constant depends on the floor assumed: about 9.1 min toward the room (20.6 °C), about 4.9 min toward a rested 29 °C, and a free fit gives a floor of 30.3 °C with τ about 4.2 min (± 2.5: seven points cannot pin it). No fast collapse shows inside the logged wait; any fast part lies in the unlogged seconds between the stop (44.7 °C at the last pace line) and the first 42.0 reading
+  Label: [F7] (the readings); [inferred] (the fits)
+  Source: [readings.tsv](../chain-inbox/2026-12-04-fold7-runs/readings.tsv) RR4, RR5; fits by checkers V2 and V3, which agree; checked by [verify-V2](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V2.md), K-model-f, N4; checked by [verify-V3](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V3.md), P10
+  Named as grounds by: L5.47, L5.88, L20.9
+
+D5.16  data  chain/05-heat.md:41  (live)
+  Fact: A Galaxy S25+ (SM-S936U, Android 17) running this runner logged its CPU caps at 1,996 / 1,958 MHz at thermal status 0 (headroom about 0.8): 57% and 44% of the two clusters' top clocks. On the owner's phone the 22:23 overlay read 2,227 / 2,246 MHz at status 2, and at 23:30 the 1,996 / 1,958 pair appeared at status 4 Refined by D5.206.
+  Label: [8E] (Galaxy S25+, upstream issue #145); [F7] (the owner's phone)
+  Source: 12/01, section 8 (after the ladder); W12-3; log 1444–1574
+  Named as grounds by: L5.10, L5.20, L5.65, L5.83, L7.9, L7.22, L10.3, L10.33, L18.35
+  Rests on it in all: 50 lines (f7 chain uses D5.16)
+
+D5.161  data  chain/05-heat.3.md:22  (live)
+  Fact: CPU caps against headroom in the three Fold 7 logs of 3–4 Dec (every five-second line with caps): below the top pair (3,532 / 4,473 MHz) on 198 of 200 lines at headroom 0.75–0.80 and on 23 of 28 at 0.74, on only some lines from 0.64 to 0.73 (13 of 53 at 0.73, 4 of 54 at 0.70, 1 of 5 at 0.64), and never below 0.64. In run E the caps went back to the top pair at status 1 (headroom 0.81–0.85), so the caps follow more than headroom
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv); re-derived; checked by [verify-V2](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V2.md), K-model-i
+  Named as grounds by: L5.44, L5.90
+
+D5.166  data  chain/05-heat.3.md:27  (live)
+  Fact: On the way down, the Fold 7's status clears about one threshold late. Run E (4 Dec): both drops from 2 to 1 came with the pace line reading headroom 0.83 (39.9 °C), after windows at 0.86 and 0.83, and status 2 was still held at 0.83–0.84; the drop from 1 to 0 came between 0.78 (38.4 °C, still 1) and 0.74 (37.2 °C). After run A, status 3 was still set at a current SKIN of 42.0 °C. So SEVERE clears at about 42, MODERATE at about 40, LIGHT at about 38 °C: the next threshold down. A uniform 3 °C hysteresis would clear MODERATE at 39 °C, about 0.9 °C lower than measured. Not yet timed to 0.1 °C: SEVERE's and LIGHT's clear points, and whether a timer is involved
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) run E status changes and per-status headroom ranges; [the dump after run A](../research/12-fold7-heat-fix/logs/2026-12-04-0214-thermalservice-after-run-a.txt) line 27 (`mValue=42.0 … mName=SKIN, mStatus=3`); re-derived; checked by [verify-V2](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V2.md), K12, K-hold-d, K-hold-e, N3
+  Named as grounds by: L5.46, L5.85
+  Rests on it in all: 3 lines (f7 chain uses D5.166)
+
+D5.18  data  chain/05-heat.md:43  (live)
+  Fact: Android computes headroom from the skin sensor on a 30-degree scale: 1.0 is the severe threshold and 0.1 is 3 °C. The five-second lines give headroom now; the overlay's line at the start gives a forecast 10 s ahead. That Samsung keeps this scale is assumed Refined by D5.229. Refined by D5.330, D5.331.
+  Label: [doc] (AOSP's source); [inferred] (Samsung's copy)
+  Source: 12/01, sections 2 and 7; 12, section 4; W4-1
+  Named as grounds by: L5.3, L5.6, L5.9, L5.22, L5.38, L5.109
+  Rests on it in all: 72 lines (f7 chain uses D5.18)
+
+D5.180  data  chain/05-heat.3.md:41  (live)
+  Fact: Cool-down measured on this phone, open, screen off, unplugged, room 20.6 °C: after run A the skin estimate fell 42.0 to 36.0 °C in 3.0 min (READY) while the battery fell only 36.4 to 33.1 °C; after a charge the battery fell 34.1 to 25.2 °C in 13.6 min (02:43:47–02:57:21), a time constant of about 13 min (12.6–14). So there is a fast node (the skin and chip estimate) and a slow one (body and battery): the model's 4-minute half-time open fits only the fast one (a 13-minute time constant is a half-time of about 9 minutes), and a READY soon after play reads it. Run A's start check passed at battery 33.3 °C (headroom 0.69); before run E the phone read 26.1 °C (headroom 0.47): the two runs differed in stored heat as well as in headroom. Partly replaces D5.34: the cool-down is now measured once, and its 4-minute half-time fits the skin estimate, not the battery. Refined by D5.220.
+  Label: [F7] (the readings); [inferred] (the time constant)
+  Source: [chain-inbox/2026-12-04-fold7-runs/charging-events.tsv](../chain-inbox/2026-12-04-fold7-runs/charging-events.tsv) rows 02:43:47–02:57:21; [chain-inbox/2026-12-04-fold7-runs/readings.tsv](../chain-inbox/2026-12-04-fold7-runs/readings.tsv) RR3, RR5, RR6; [audit/2026-12-04-grading/03-platform-heat-measurement.md](../audit/2026-12-04-grading/03-platform-heat-measurement.md) H3
+  Named as grounds by: L5.88
+
+D5.190  data  chain/05-heat.3.md:51  (live)
+  Fact: Across all 976 five-second windows of Ocarina's 3-4 Dec logs on the owner's Fold 7 (warm-up, run A, run E), every CPU cap pair is a row of the Fold 7's limiter table (from a mirror of the SM-F966U source; 17 rows used, 0 to 16, none off it), and every GPU cap is a step of bin 5 (states 0 to 10 used).
+  Label: [F7] (the caps); [doc] (the tables, from a mirror)
+  Source: `chain-inbox/2026-12-04-fold7-runs/timeline.tsv`, columns `cpu0_cap_mhz`, `cpu6_cap_mhz`, `gpu_mhz_cap`; [cpu-limiter-q7q.tsv](../chain-inbox/2026-12-05-fold7-kernel-source/cpu-limiter-q7q.tsv)
+  Named as grounds by: L5.49, L5.55, L5.95, L10.30
+  Rests on it in all: 6 lines (f7 chain uses D5.190)
+  Open items that would move it: O10.18
+
+D5.2  data  chain/05-heat.md:27  (live)
+  Fact: The four sessions of 1 Dec all started hot: 08:05 (official v0.3.54) at thermal status 2, five seconds after launch; 22:23 (F7 build) at 2, headroom 0.89; 23:20 (F7 build) at 3, headroom 1.00; 23:30 (F7 build) at 4, headroom 1.16. None started at 0
+  Label: [F7] (the owner's phone)
+  Source: 12/01, section 8 (first table); 12, section 2; log 123 for 23:30
+  Named as grounds by: L5.1, L5.11, L5.89
+  Rests on it in all: 46 lines (f7 chain uses D5.2)
+
+D5.207  data  chain/05-heat.4.md:13  (live)
+  Fact: Notebookcheck's Fold 7 Wild Life stress run: best loop 129.7, lowest 66.8 and mean 77.4 fps, so the mean is only 16 % above the lowest loop: the phone spends most of the 20 minutes near its floor. GSMArena: CPU and GPU "start to throttle shortly after the stress tests have started"; Android Authority: it "slowly tapers from start to finish". The time course behind D5.8 and L7.13. Refines D11.40. Refined by D5.391. Refined by D5.393.
+  Label: [F7-other] (a reviewer's Fold 7)
+  Source: [fps/02](../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.4
+  Named as grounds by: L5.102, L5.105
+
+D5.209  data  chain/05-heat.4.md:15  (live)
+  Fact: A throttled Fold 7 reads cool on reviewers' instruments: 39.2 °C peak (Android Authority, sensor not named), 30–40 °C in 3DMark's readout, 39.7 °C after a 15-minute CPU test (Mobilissimo), 42.5–43.4 °C at the hottest surface point (Notebookcheck at 22 °C; Android Headlines); other phones of this chip family peaked at 42.3–55.8 °C by Android Authority's method. Fits the phone's own table (D5.251: light 40, severe 45 °C skin): a phone throttling hard never feels hot. Refines D5.113. Refined by D5.300. Refined by D5.305. Refined by D5.394. Refined by D5.435. Refined by D5.441.
+  Label: [F7-other] (reviewers' Fold 7s); [8E] (other phones)
+  Source: [fps/02](../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.5
+  Named as grounds by: L5.100
+
+D5.21  data  chain/05-heat.md:46  (live)
+  Fact: GPU work a frame (busy time times clock): the throttled 3D scene at 23:30 about 46 million cycles (209 ms at 222 MHz); outside Kokiri Forest on a fan-cooled AYN Odin 3 about 29 million (28 ms at 1,050 MHz, settings not stated); menus, movie and title under 1.3 million Refined by D5.239. Refined by D5.312, D5.313, D5.314.
+  Label: [F7] (the 23:30 log); [8E] (AYN Odin 3, the runner's notes)
+  Source: 12/07, section 3; 12/01, section 5; log 1444 and 1464
+  Named as grounds by: L5.14, L5.94, L5.104
+  Rests on it in all: 5 lines (f7 chain uses D5.21)
+
+D5.216  data  chain/05-heat.4.md:22  (live)
+  Fact: At Banana Native F7 build 4's title screen, with the GPU clock floor at 0 % (`KGSL 0 % (0)`), the GPU ran 160 of 1,200 MHz in all three logged sessions; the floor read `KGSL 100 % (0)` on every five-second line of play in runs A and E (366 of 492 and 360 of 400 rows; the rest are title and menu lines of 77 draws or fewer). Refines D5.81. Refines D5.64.
+  Label: [F7]
+  Source: [timeline](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), floor column; [runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/data.md), "The clocks against headroom, at thermal status 0"
+  Named as grounds by: L5.108, L18.36
+
+D5.224  data  chain/05-heat.4.md:30  (live)
+  Fact: Run E used the battery from 51 % to 24 % in 34 minutes (27 points), the cooler on its own charger. Refines D20.40.
+  Label: [F7]
+  Source: [run E's log, line 244](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) (51 %); [readings](../chain-inbox/2026-12-04-fold7-runs/readings.tsv), RR7 and RR8 (24 % at 03:42–03:43; the log's last overlay line, 03:36, reads 28 %); [runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/data.md), "Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro"
+  Named as grounds by: L5.73, L5.108
+
+D5.225  data  chain/05-heat.4.md:31  (live)
+  Fact: In the 1 Dec 23:30 log eleven five-second windows are heavy (GPU busy over 200 ms, lines 1297–1590): the seven read at 160 MHz 304.8, 303.5, 303.4, 221.4, 210.1, 284.8 and 288.6 ms; the four at 222 MHz 346.3, 209.0, 210.7 and 255.7; draws 2,409–3,134. D5.5 has only a subset. Refines D5.5. Refines L5.54. Refined by D5.271. Refined by D5.272.
+  Label: [F7]
+  Source: [1 Dec log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log); [13/claims-ledger](../research/13-measurement-gaps/claims-ledger.md), "Error bars on derived numbers"
+  Named as grounds by: L5.96
+
+D5.226  data  chain/05-heat.4.md:32  (live)
+  Fact: If each of those windows ran between 160 and 222 MHz and time went with 1/clock, the heavy scene at 1,200 MHz needs 28–64 ms (16–36 fps); with the clock label one window late, 38–47 ms. No source gives time as exactly 1/clock over a 5.4–7.5 times step. Refines D5.112. Refines L5.54.
+  Label: [inferred]
+  Source: [13](../research/13-measurement-gaps/README.md), section 2
+  Named as grounds by: L5.96
+  Open items that would move it: O18.12
+
+D5.239  data  chain/05-heat.4.md:45  (live)
+  Fact: In the 1 Dec sessions dense Kokiri village frames (2,400–3,430 draws) needed 45–63 million GPU cycles against the 15–20 million that 30 fps allows at 443–607 MHz; only the 23:30 log is stored, and its eleven windows (D5.225) give 34–77 million by busy ms times the labelled clock [inferred]. Refines D6.12. Refines D5.21.
+  Label: [F7]
+  Source: [fps/03](../research/fps/03-ocarina-of-time-in-banana-native.md), section 3.1
+  Named as grounds by: L5.94
+
+D5.251  data  chain/05-heat.4.md:57  (live)
+  Fact: Skin thresholds 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C; headroom thresholds NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5: light 40 °C, moderate 42, severe 45, critical 47, so headroom = (skin − 15) / 30. The same on 3 and 5 Dec. Run A's log moved to status 1 at 0.84, 2 at 0.92 and 3 at 1.00. Refines D5.56. Refines D5.57.
+  Label: [F7]
+  Source: [thermalservice, 3 Dec](../research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt); [thermalservice, 5 Dec](../research/12-fold7-heat-fix/logs/2026-12-05-1447-thermalservice.txt); [run A's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md), "Read from the log"
+  Named as grounds by: L5.63, L5.71, L5.109
+  Rests on it in all: 12 lines (f7 chain uses D5.251)
+
+D5.253  data  chain/05-heat.4.md:59  (partly replaced: see D5.75, D5.76)
+  Fact: **Partly replaced by D5.75, D5.76: over its 331 status-3 lines the log has headroom 0.94–1.03, the GPU cap 525–1,100 MHz (607–734 on 287 lines) and the CPU caps 960–2,918 / 1,017–3,283 MHz.** Was: "Run A (4 Dec, bare, open, Automatic settings off): heat check READY at headroom 0.69 after a restart; the save loaded at 0.71; status 1 after 10 s, 2 after 35 s, 3 after 3 min, then 0.96–1.00 for 27 min with the GPU cap at 607–900 MHz and CPU caps 1,785–2,745. Link's house at cap 30: 21.9 fps (GPU 36.0 ms at 660 MHz); the porch at cap 20: 12.2 fps (GPU 76.0 ms at 734 MHz). After it: skin 42.0 °C, status 3"
+  Label: [F7]
+  Source: [run A's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md)
+  Named as grounds by: L5.79, L5.80, L11.43
+  Rests on it in all: 11 lines (f7 chain uses D5.253)
+
+D5.254  data  chain/05-heat.4.md:60  (live)
+  Fact: Run E (4 Dec, the Black Shark cooler on its own sheet, own charger, Intelligent mode; headroom 0.47 and skin 29.1 °C at 03:01, before the cooler went on (D5.69)): the house at 0.73–0.80 (D5.91), status 0, 28.8 fps median, 29–30 from 3:16; the porch at status 2 (0.85–0.94) while the cooler slid, then status 0 with GPU 1,200 MHz and CPU 3.5 / 4.5 GHz, still about 12 fps: GPU 48.5 ms, the host's frame (the replay thread's recording) 84 ms: 43 of its own CPU work and 41 waiting for the encoder thread. After it: skin 29.9–31.7 °C, status 0, dry glass. The room's AC blew on the phone for 4–5 minutes on the porch
+  Label: [F7]
+  Source: [run E's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md)
+  Named as grounds by: L5.64, L5.68, L5.69, L5.74, L5.79, L5.80, L7.39, L11.43
+  Rests on it in all: 19 lines (f7 chain uses D5.254)
+
+D5.255  data  chain/05-heat.4.md:61  (partly replaced: see D5.194)
+  Fact: **Partly replaced by D5.194.** Was: "Run A2 (5 Dec, run A again, not restarted before): start status 0, headroom 0.67, battery 31 °C, 1,481 s. The save loaded at about 120 s; status 2 first at 169 s (about 50 s after the load), status 3 first at 424 s (about 5 minutes after it); status 2 or worse in 262 of 294 windows, 3 in 211. GPU cap under 1,020 MHz in 246 windows (443–967); CPU caps down to 960 / 1,017. Light scenes 21.5 fps (20.0 at status 3), open 11.7. MemAvailable down to 995 MiB; swap 3,106 to 9,092 MiB". Refines D5.194.
+  Label: [F7]
+  Source: [run A2's log](../research/12-fold7-heat-fix/logs/2026-12-05-140215-fold7-oot-run-a2.log), read with `f7 heat log`
+  Named as grounds by: L5.79, L5.80
+  Rests on it in all: 8 lines (f7 chain uses D5.255)
+
+D5.256  data  chain/05-heat.4.md:62  (live)
+  Fact: Cool-down after run A2, open and bare, posture and screen not recorded: stopped at 14:27 at headroom 0.98 (about 44 °C); skin 34.0 °C at 14:35; 31.1–31.3 °C, headroom 0.54, at 14:47, when `heat wait --headroom 0.55` passed at once. Refines D10.134.
+  Label: [F7]
+  Source: [heat wait, 5 Dec](../research/12-fold7-heat-fix/logs/2026-12-05-1447-heat-wait.txt); [chain-inbox: reads of 5 Dec](../chain-inbox/2026-12-05-fold7-reads/data.md), the row of the first cool-down times
+  Named as grounds by: L5.81
+
+D5.262  data  chain/05-heat.4.md:68  (live)
+  Fact: In the owner's Fold 7's 1 Dec 2026 23:30 Ocarina session the load of the first 3D scene (frames 1,612–1,701, 66.3–92.0 s) kept 2.58 CPU cores busy on average over its 60 long frames (56.1 s of process CPU in 21.7 s), 3.36 without the 7.0 s frame that spans the trip to the background, and 4.3–5.5 in its first five frames; those frames read 563 MB of files, uploaded 660 MB of textures and took 130,230 major page faults (stored log, lines 1000–1275). Refines D5.11: the scene load kept 2.58 cores busy, a heat source beside the compile thread.
+  Label: [F7]
+  Source: [12-fold7-heat-fix/01-log-analysis](../research/12-fold7-heat-fix/01-log-analysis.md), section 4; the same figures stand in section 6
+  Named as grounds by: L5.86
+
+D5.269  data  chain/05-heat.4.md:75  (live)
+  Fact: In the stored log of the owner's Fold 7's 2 Dec 2026 16:24 Ocarina session (Banana Native F7 build 4, on battery) all 14 five-second lines read thermal status 2 while headroom rose from 0.91 to 0.99 and the caps walked down: GPU cap 1,200 → 734 → 660 → 525 → 443 → 389 MHz; CPU caps (cpu0–5 / cpu6–7) 3,072 / 3,840 MHz on the overlay's first line (forecast 0.89), then 2,400 / 2,438 (0.91), 1,996 / 1,958 (0.93), 1,363 / 1,401 to 1,555 / 1,689 (0.95–0.99) and 960 / 1,017 MHz (0.98–0.99). Refines D5.103: that session's caps, all at status 2.
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/README](../research/12-fold7-heat-fix/README.md), section 3; `research/12-fold7-heat-fix/logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log` lines 236 and 502–1293
+  Named as grounds by: L5.90
+
+D5.27  data  chain/05-heat.md:52  (partly replaced: see D5.40)
+  Fact: **Partly replaced by D5.40.** Was: the state of F7 builds 3 and 4 on 2 Dec before any log (floor, hold, Prepare pause, governor, log lines; full text in git history before 5 Dec). Build 4 has since run once, from a warm start; build 3 has no log. Its "under 20 fps" at status 3 holds for 23:20, not 08:05 (20.7, D5.4)
+  Label: [doc]
+  Source: 12/04, "State on 2 December"; [banana/README.md](../banana/README.md), "What this build adds to v0.3.54" and "Left out on purpose"
+  Named as grounds by: L5.11, L5.13, L5.23, L5.103, C5.9, B5.1, B5.4, L18.7, B18.8
+  Rests on it in all: 42 lines (f7 chain uses D5.27)
+
+D5.275  data  chain/05-heat.4.md:81  (live)
+  Fact: Samsung US (support answer ANS10002534, 11 Sep 2025): "The Light performance profile does not affect or apply to game performance"; Samsung Canada's page (updated 2 Jun 2026): "The Light performance profile does not affect game performance." So Settings › Device care › Performance profile › Light can cool Banana Native F7 on the Fold 7 only if One UI does not class it as a game, which has not been read.
+  Label: [vendor]; [inferred] (what it means for the runner)
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 4
+  Named as grounds by: L5.82, L5.83
+
+D5.276  data  chain/05-heat.4.md:82  (live)
+  Fact: Samsung Canada (2 Jun 2026) on the Light performance profile (Settings › Device care › Performance profile › Light): the phone "slightly reduces its maximum processing speed to limit heat generation and improve battery efficiency". An older Samsung Levant page for the Galaxy S23 (18 Aug 2023; not read again at report 12's re-check) says "Light performance mode is automatically disabled while playing games." How Samsung decides which app is a game is not documented.
+  Label: [vendor]
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 6
+  Named as grounds by: L5.82, L5.83
+
+D5.277  data  chain/05-heat.4.md:83  (live)
+  Fact: The only published measurement of Samsung's Light performance profile is from a Galaxy S23 Ultra (Snapdragon 8 Gen 2): its prime core went from 3.36 to 2.84 GHz and that core's power from 4.90 to 2.97 W, about 15 % less clock for 39 % less power (Notebookcheck, 10 Feb 2023, citing Golden Reviewer). Nothing was measured for the GPU, and no figure exists for a Snapdragon 8 Elite.
+  Label: [other] (Galaxy S23 Ultra); [inferred] (the percentages)
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 6
+  Named as grounds by: L5.83
+
+D5.278  data  chain/05-heat.4.md:84  (live)
+  Fact: Samsung's Battery protection, Maximum mode: per Samsung's UK support page (26 May 2026) charging starts again "When the battery decreases by about 2% from the selected charging limit", and the page sets no condition on the app or the charger. GSMArena's Galaxy Z Fold 7 review lists the limits on that phone as 80, 85 or 90 % (Samsung's general text also has 95 %). Refines D5.246: the restart about 2 % under the limit, the Fold 7's 80, 85 or 90 %, and what the same-chip kernel does at the limit. Refined by D5.400.
+  Label: [vendor]; [report] (GSMArena)
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 5
+  Named as grounds by: L5.87
+
+D5.279  data  chain/05-heat.4.md:85  (live)
+  Fact: In Samsung's Galaxy S25+ kernel source (same SM8750 chip; `sb_full_soc.c` lines 502–514, mirror GoRhanHee/android_kernel_samsung_sm8750_pa2q, commit 72b1dfeb of 20 Sep 2026) Battery protection's limit sets the status to not charging and the charger off; with its high-charge event it votes instead for the phone to run from the battery while plugged in. Power at the limit comes through the switching charger, so some converter heat stays in the phone; nobody has measured temperatures in this state.
+  Label: [doc] (Galaxy S25+ kernel source, not the Fold 7's)
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 5; [evidence W6](../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), lines 25–30
+  Named as grounds by: L5.87
+
+D5.285  data  chain/05-heat.5.md:10  (live)
+  Fact: Samsung Game Booster's per-game settings on One UI 7 and later: game optimisation level, frames per second, screen resolution and frame booster (Samsung Australia, 27 Oct 2026); each game can be set to 20, 30, 40, 50 or 60 Hz (SamMobile, 7 Feb 2025); the modes are Performance, Standard and Battery saver (Samsung US, 14 Jan 2026), Standard shown as Balanced in a write-up of the One UI 8.5 beta (24 Nov 2025); the Labs performance mode is gone (Samsung UAE, 1 Mar 2025). Samsung does not say which mode runs cooler; none is measured on the Snapdragon 8 Elite. Refined by D5.489.
+  Label: [vendor]; [report] (SamMobile and the beta write-up)
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 6
+  Named as grounds by: L5.82
+  Open items that would move it: O10.30
+
+D5.297  data  chain/05-heat.5.md:22  (live)
+  Fact: Report 12's unbuilt heat governor patch for Banana Native F7 (`banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch`: 14 files, 498 lines added and 16 removed, about 130 of the added lines tests; its policy test has 36 checks) acts in steps: the GPU clock floor to 0 from thermal status 1; one background compile at a time from status 2; prewarm and the optimizer wait from status 3; the frame step holds 20 fps at full game speed from status 3 or headroom 1.0 and lets go below 0.95; each part ends 30 s after the reading falls back. It reads the status once a second and the headroom every 5 s; its header says "Not yet built for Android and not yet run on a phone."
+  Label: [doc]
+  Source: [12-fold7-heat-fix/04-build-changes](../research/12-fold7-heat-fix/04-build-changes.md), section 4; the patch and `banana-f7/thermal-governor-design.md`, line 191
+  Named as grounds by: L5.103, L18.36
+
+D5.300  data  chain/05-heat.5.md:25  (live)
+  Fact: Notebookcheck's surface grid of a reviewer's Fold 7 under full load in a 22 °C room (review of 21 Aug 2025): upper side at most 42.1 °C (average 35.1 °C), bottom at most 42.5 °C (average 35.3 °C); the hottest back cell is at the top on the hinge side, and the camera-island corner read 35.8 °C. The review does not state the fold state; by the grid's layout it was most likely folded, and then the cover glass over the chip gets about as hot as the back. Refines D5.209: the full grid: front 42.1 °C, the averages, the hot cell's place.
+  Label: [F7-other] (a reviewer's Fold 7); [inferred] (the fold state)
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1
+  Named as grounds by: L5.106
+
+D5.306  data  chain/05-heat.5.md:31  (live)
+  Fact: Report 12's surface model of a Fold 7 in still air (0.027 m² folded, 0.024 m² for the hot half when open, about 10 W per m² per degree, the 13.2-degree average surface rise Notebookcheck measured): folded it sheds near 3.3 W, open 3 to 4 W, with an error of a third or more, because little heat crosses the hinge in ten minutes. The listed inputs multiply to 3.6 W folded, the figure report 12's power budget gives, and to 3.2 W for the open hot half alone, so 3.3 W is not their product. Neither posture's sustained power has been measured. Refines D5.9: the 3 to 4 W split by posture: unfolding probably does not double it.
+  Label: [inferred]
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 3
+  Named as grounds by: L5.106
+
+D5.31  data  chain/05-heat.md:56  (live)
+  Fact: The proof plan's runs, each changing one thing from a cool start: A, a cool start alone, with the 1 December settings; B, the GPU clock floor; C, the cool profile outdoors; D, folded against open; E, still air, a desk fan, a Peltier cooler; F, Keep cave walls outdoors; G, charging; H, Samsung classing the app as a game; I, the Light performance profile; J, cool-down time; K, hot threads off the prime cores (`DM_VK_AFF_ALL=63`). A to C test settings and habits, D and E physical cooling; the rest tune
+  Label: [doc]
+  Source: 12/08, section 4
+  Named as grounds by: L5.15, L5.21, L5.28, L5.75, L5.83, L5.87, C5.6, S5.1, S5.2, L10.11, L18.35, L20.35, L20.36
+  Rests on it in all: 57 lines (f7 chain uses D5.31)
+  Open items that would move it: O18.14, O20.25
+
+D5.315  data  chain/05-heat.5.md:40  (live)
+  Fact: Report 12's lumped heat model of the Fold 7: 215 g holding about 183 J per degree and shedding 0.27 W per degree when folded gives a time constant of about 11 minutes folded and, with 1.76 times the area in the air for the same mass, about 6 minutes open. A model, not a measurement. Refines D5.34: the model's heat capacity, loss and time constants.
+  Label: [inferred]
+  Source: [research/12-fold7-heat-fix/07-power-budget](../research/12-fold7-heat-fix/07-power-budget.md), section 5; [W10](../research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md), W10-4 (re-check)
+  Named as grounds by: L5.88
+
+D5.32  data  chain/05-heat.md:57  (live)
+  Fact: The 23:30 session started about 8 to 8.5 minutes after the 23:20 session ended at status 3, on a newer build (`775548bf` after `fa69b84`), and started at status 4. What heated the phone further is in neither log
+  Label: [F7] (the owner's phone)
+  Source: 12/01, sections 8 and 9; `kit/manifests/oot-switch2.json`, the fourth and fifth `results` entries; build 3 analysis, "User actions" ("about 8 minutes")
+  Named as grounds by: L5.17, L5.89
+  Rests on it in all: 46 lines (f7 chain uses D5.32)
+
+D5.323  data  chain/05-heat.5.md:48  (live)
+  Fact: In Samsung's Galaxy S25+ kernel source (mirror GoRhanHee/android_kernel_samsung_sm8750_pa2q, commit 72b1dfeb) only a USB PD charger that offers PPS gets the 25 W or 45 W LRP charge step, whose values are the same: with the screen on, 3.4 A from an LRP of 38.0 °C and 2.2 A from 40.0 °C. Not the Fold 7's own table. Refines D5.35: the Galaxy S25+ driver's charge steps per kind of charger.
+  Label: [doc] (Galaxy S25+ kernel source)
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6; [evidence W6](../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), lines 60–75 (the S25+ kernel mirror, commit 72b1dfeb)
+  Named as grounds by: L5.107
+
+D5.324  data  chain/05-heat.5.md:49  (live)
+  Fact: In the same Galaxy S25+ source (commit 72b1dfeb) any other PD or high-voltage charger gets the "normal" LRP row: screen on, 2.0 A from 38.0 °C and 1.8 A from 39.0 °C, each clearing 1.0 °C lower (the code's comments: 9 W and 6 W); a plain 5 V charger, screen on, is held to 1.8 A (1.2 A input) at either step. Not the Fold 7's table.
+  Label: [doc] (Galaxy S25+ kernel source)
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6; [evidence W6](../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), lines 60–75 (the S25+ kernel mirror, commit 72b1dfeb)
+  Named as grounds by: L5.107
+
+D5.325  data  chain/05-heat.5.md:50  (live)
+  Fact: Stock Android 16's job scheduler holds scheduled jobs back by thermal status (AOSP `ThermalStatusRestriction.java`, android16-release): at status 1 minimum-priority jobs and low-priority ones not yet running; at status 2 all but user-initiated jobs, expedited jobs on their first run and high-priority jobs already running.
+  Label: [doc]
+  Source: [research/12-fold7-heat-fix/README](../research/12-fold7-heat-fix/README.md), section 3
+  Named as grounds by: L5.89
+
+D5.326  data  chain/05-heat.5.md:51  (live)
+  Fact: From thermal status 3 stock Android 16's job scheduler holds every scheduled job except the front app's (with one build flag off, also apps with a foreground service; AOSP `ThermalStatusRestriction.java`, android16-release). Foreground services themselves are not held; Samsung's copy on the Fold 7 is unread.
+  Label: [doc]
+  Source: [research/12-fold7-heat-fix/README](../research/12-fold7-heat-fix/README.md), section 3
+  Named as grounds by: L5.89
+
+D5.327  data  chain/05-heat.5.md:52  (live)
+  Fact: After an APK is sideloaded on Android 16 the system's install work is short: verification gives up after 10 s (AOSP `VerificationUtils.java` line 43), Banana Native F7's native libraries are not unpacked (`useLegacyPackaging false`, `build.gradle` line 318), the install compile filter is `speed-profile`. Seconds of work is inferred; none was timed.
+  Label: [doc]; [inferred] (the seconds)
+  Source: [research/12-fold7-heat-fix/README](../research/12-fold7-heat-fix/README.md), section 3
+  Named as grounds by: L5.89
+
+D5.328  data  chain/05-heat.5.md:53  (live)
+  Fact: Android's daily background compile of apps (ART's `BackgroundDexoptJob`, LineageOS lineage-23.0, lines 140–143) runs only idle and charging, and AOSP counts a phone idle only after 31 minutes (1,860,000 ms, `config.xml` line 4516): not in a 15 to 30 minute rest or unplugged. Samsung's values on the Fold 7 are unread. Refines D5.44: why a rest of under 31 minutes, or unplugged, starts no background compile.
+  Label: [doc]
+  Source: [research/12-fold7-heat-fix/README](../research/12-fold7-heat-fix/README.md), section 3
+  Named as grounds by: L5.89
+
+D5.329  data  chain/05-heat.5.md:54  (live)
+  Fact: A phone left on its charger with the screen off meets Google Play's default conditions for app updates (charging, idle, Wi-Fi, app not in front), which Google's Managed Google Play help page says the system may relax if they are not met in a reasonable time; updates are queued and installed one at a time.
+  Label: [doc]
+  Source: [research/12-fold7-heat-fix/README](../research/12-fold7-heat-fix/README.md), section 3
+  Named as grounds by: L5.89
+
+D5.338  data  chain/05-heat.5.md:63  (live)
+  Fact: In Samsung's battery driver for the Galaxy S25+ (same chip; mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfe`) the charging pause starts only from a PPS charger (`sb_pass_through.c` line 135), with the battery status CHARGING (line 138) and the level above its minimum (line 147). Not the Fold 7's own source. Refines D5.53: why the pause and the charge limit exclude each other, read in a same-chip driver.
+  Label: [doc] (Galaxy S25+ source)
+  Source: [research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), "Found by the re-check"
+  Named as grounds by: L5.92
+
+D5.339  data  chain/05-heat.5.md:64  (live)
+  Fact: At or above the charge limit the Galaxy S25+ battery driver (same mirror and commit) sets NOT_CHARGING (`sb_full_soc.c` line 511) and votes "charging off", or "buck off" with the HIGHSOC event (lines 512–514), which `sec_charging_common.h` line 340 calls buck and charging both off: the phone then runs from its battery while plugged in. What sets HIGHSOC was not read.
+  Label: [doc] (Galaxy S25+ source)
+  Source: [research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), "Found by the re-check"
+  Named as grounds by: L5.92
+
+D5.34  data  chain/05-heat.md:59  (partly replaced: see D5.85, D5.180)
+  Fact: **Partly replaced by D5.85, D5.180.** Was: "How fast the Fold 7 cools with the game closed is unmeasured. A simple model gives half the excess gone in 8 minutes and nine tenths in 26 folded, 4 and 15 open; five older phones took 30–55 minutes for the battery reading to settle" Refined by D5.144. Refined by L20.30. Refined by D5.315. Refined by D5.375.
+  Label: [inferred] (the model); [other] (five older phones)
+  Source: 12/07, section 5; W11-1
+  Named as grounds by: L5.17, L5.88, C5.10, S5.2
+  Rests on it in all: 49 lines (f7 chain uses D5.34)
+
+D5.340  data  chain/05-heat.5.md:65  (live)
+  Fact: At the charge limit the Galaxy S25+ battery driver's "charging off" mode keeps the phone's own converter (the buck) feeding it, by the mode names in `sec_charging_common.h` lines 340–344 (mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfe`); that this is the switching charger and not the 2:1 direct charger, so that the converter's loss stays inside the phone, is report 12's re-check's inference. No source measures heat in this state against an unplugged phone. Refines D5.246: at the limit the phone's own converter feeds it, so its loss stays inside.
+  Label: [inferred]; [doc] (the mode names, Galaxy S25+ source)
+  Source: [research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), "Found by the re-check"
+  Named as grounds by: L5.92
+
+D5.346  data  chain/05-heat.5.md:71  (live)
+  Fact: Samsung documents (UK support page, 25 Aug 2026) that magnetic cases and stickers can make a Galaxy Z Flip "behave as if it were folded"; it says this for the Z Flip only, not for a Fold.
+  Label: [vendor] (Galaxy Z Flip)
+  Source: [research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), "Open questions"
+  Named as grounds by: L5.93
+
+D5.347  data  chain/05-heat.5.md:72  (live)
+  Fact: Run E's log (4 Dec 2026, the owner's Fold 7, the Black Shark cooler on its magnetic sheet on the camera-side back for about 31 minutes) has one swapchain line, `swapchain 2184x1968` at line 183, and none after it in 14,564 lines; on 1 Dec an unfold wrote new swapchain lines at once. So the game stayed on the inner screen for the whole session: the magnet did not make the phone act as folded at that spot. Refines S5.1: the magnet at that spot left the phone open for the whole run.
+  Label: [F7]; [inferred] (the reading)
+  Source: [research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), "Open questions"
+  Named as grounds by: L5.93
+
+D5.35  data  chain/05-heat.md:60  (live)
+  Fact: The chip's half of the phone also holds a battery cell, the USB-C port and the wireless-charging coil, and charging of either kind adds heat there. A Galaxy S25 Ultra's battery peaked at 35.3 °C in a full fast charge, so a phone just off the charger is already at the start mark. Battery protection's 80% limit runs the phone on charger power but is unmeasured; wireless charging is the worst case Refined by D5.246. Refined by D5.309. Refined by D5.323, D5.324. Refined by D5.341, D5.342.
+  Label: [doc] (teardowns, Samsung); [8E] (Galaxy S25 Ultra)
+  Source: 12/06, section 6; W1-12, W6-1, W6-8, W6-12
+  Named as grounds by: L5.18, L5.92
+  Rests on it in all: 67 lines (f7 chain uses D5.35)
+  Open items that would move it: O10.32
+
+D5.352  data  chain/05-heat.5.md:77  (live)
+  Fact: Report 12 priced the Fold 7's GPU watts (evidence note W5-3) by scaling down one top-step figure, a Galaxy S25 Ultra's 15.9 W as a whole phone in a GPU benchmark (Notebookcheck), with the CPU curve's exponent of about 2.45, as no per-step Adreno 830 power table is published; its CPU watts come from one tuner's table (3.7 W at 1,996,800 kHz, 7.2 W at 2,918,400 kHz, six threads). Refines D5.10: how the GPU watts were priced, and the re-check's 3.6-4.5 W for the 20-cap case.
+  Label: [inferred]; [8E] (Galaxy S25 Ultra); [report] (the tuner's table)
+  Source: [research/12-fold7-heat-fix/07-power-budget](../research/12-fold7-heat-fix/07-power-budget.md), section 4
+  Named as grounds by: L5.108
+
+D5.353  data  chain/05-heat.5.md:78  (live)
+  Fact: The re-check of report 12's evidence note W5-3 put the Fold 7's 20-cap outdoor case "nearer 3.6-4.5 W" by the one two-point power curve for this GPU (a reviewer's Fold 7 at about 3.6 W and a Galaxy S25 Ultra at 7.6 W in the same 20-minute stress test), and called its "does not fit folded" "not established".
+  Label: [inferred]; [8E] (Galaxy S25 Ultra); [F7-other] (a reviewer's Fold 7)
+  Source: [research/12-fold7-heat-fix/07-power-budget](../research/12-fold7-heat-fix/07-power-budget.md), section 4
+  Named as grounds by: L5.108
+
+D5.362  data  chain/05-heat.5.md:87  (live)
+  Fact: Qualcomm's reference thermal tree for the SM8750 (`sun-thermal.dtsi`, LineageOS lineage-22.2, zone `cpu-0-0-0`, lines 319–366) sets a CPU sensor's trips at 95 °C (thermal HAL), 108 °C (pause that core), 110 °C (take it offline) and 115 °C (reset monitor), with a 135 °C thermal-engine entry; the Fold 7's own CPU trips are unread
+  Label: [doc]
+  Source: [research/13-measurement-gaps/notes/gap-cpu-heat-budget](../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), "Claims"
+  Named as grounds by: L5.95
+  Open items that would move it: O10.35
+
+D5.393  data  chain/05-heat.6.md:39  (live)
+  Fact: A fit of an exponential fall to Notebookcheck's best, lowest and mean loops gives its Fold 7 a time constant of 2.8 loops in Wild Life and 2.6 in Steel Nomad Light (Galaxy S25 Ultra 4.3-5.9 by test), and a modelled Wild Life curve of 97.9, 77.6, 69.5 and 66.9 fps at loops 3, 6, 10 and 20. The fit is unstable (Magic7 Pro 7.9 loops in Wild Life, 3.6 in Steel Nomad Light), shows no curve shape and cannot rank phones. Refines D5.207: a fitted time constant near 3 loops, unstable across tests. Refined by D5.436. Refined by D5.460.
+  Label: [inferred]
+  Source: [fps/notes/device-fold7-thermal-envelope](../research/fps/notes/device-fold7-thermal-envelope.md), "Claims"; [fps/notes/verification/device-fold7-thermal-envelope.verify](../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), claim 28 and new finding 5
+  Named as grounds by: L5.105
+
+D5.421  data  chain/05-heat.6.md:67  (live)
+  Fact: Swap2-Native's Ocarina note (POCO F7 Ultra, 16 GB, Qualcomm 891.11, Link's house, 8 Nov 2026): below about 0.5 GB free, major page faults rose from under 1,000 to 8,000–30,000 per 10 s, the kernel took up to 411 % of 800 % CPU, the game fell to 1–15 fps, CPU zones sat at 95–99 °C; the note blames its 98 °C peaks and 0.6–1.7 s frames on it. Refines D7.74: the note puts the 98 °C peaks and long frames down to paging below about 0.5 GB free.
+  Label: [8E] (POCO F7 Ultra)
+  Source: [fps/notes/verification/ocarina-measurements.verify](../research/fps/notes/verification/ocarina-measurements.verify.md), "New findings the researcher missed"
+  Named as grounds by: L5.97
+
+D5.423  data  chain/05-heat.6.md:69  (live)
+  Fact: The Galaxy S24 FE behind the ×1.43 cooler gain (Cooler Master Cryo, lowest Wild Life Extreme loop 1,963 → 2,807) is an Exynos 2400e phone with an Xclipse 940 GPU (UL's device list, updated 12 Mar 2026), so the one large clean cooler gain has no Snapdragon or Adreno behind it. Refines D5.51: the S24 FE is an Exynos 2400e and Xclipse 940 phone, not an Adreno.
+  Label: [other] (Galaxy S24 FE, Exynos 2400e)
+  Source: [fps/notes/device-cooling-charging](../research/fps/notes/device-cooling-charging.md), "Claims"; [its verification](../research/fps/notes/verification/device-cooling-charging.verify.md), cooling-charging-05 and new finding 8
+  Named as grounds by: L5.98
+
+D5.424  data  chain/05-heat.6.md:70  (live)
+  Fact: Clip-on coolers do not span the open Galaxy Z Fold 7: the Cooler Master Cryo takes phones "up to 90mm wide" and the KryoZon S9 "phones up to 92mm", while the Fold 7 is 143.2 mm wide open and 72.8 mm folded (8.9 mm thick); folded, a clip fits by size only, with no fit or pressure check. Refines S5.1: clip-on coolers are too narrow for the open phone. Refined by D5.453.
+  Label: [vendor] (the clip limits); [report] (the Fold 7's size, Notebookcheck and TechRadar)
+  Source: [fps/notes/device-cooling-charging](../research/fps/notes/device-cooling-charging.md), "Claims"; [its verification](../research/fps/notes/verification/device-cooling-charging.verify.md), cooling-charging-12
+  Named as grounds by: L5.99
+
+D5.427  data  chain/05-heat.6.md:73  (live)
+  Fact: Samsung's precautions for Galaxy foldables (Samsung UK, 11 Oct 2021) say of the folding screen "Do not apply excessive pressure to it" and warn against adding films or stickers to it: a limit on clamps across the folded phone and on a heavy cooler hanging on its 4.2 mm half
+  Label: [vendor]
+  Source: [fps/notes/device-cooling-charging](../research/fps/notes/device-cooling-charging.md), "Claims"
+  Named as grounds by: L5.99
+
+D5.43  data  chain/05-heat.md:68  (partly replaced: see D5.115, D5.192, D11.89)
+  Fact: **Partly replaced by D5.115, D5.192, D11.89.** Was: "`f7 heat check`, as the kit's code reads: a pass needs a whole reading with thermal status 0, headroom 0.70 or less, the battery at 35 °C or less, each CPU cluster at 1,996 / 1,958 MHz or 85% of its top clock, the GPU cap at its top step, 8,000 MiB available and at most 4,000 MiB in swap. A wall charger (charging, full or unknown) or a wireless pad is a fix; a USB port only a note ("it charges slowly and adds a little heat"). An unreadable GPU cap is left to "the runner's own pace line". `f7 heat wait` polls until the heat reasons alone pass" Refined by D20.77. Refined by D5.248.
+  Label: [doc] (the kit's code)
+  Source: [heat.py](../kit/f7kit/heat.py); [README.md](../kit/README.md), "Commands"
+  Named as grounds by: L5.17, L5.21, L5.23, L5.71, L5.87, C5.7, C5.26, C5.27, L10.13, S10.8, L18.30, S18.12
+  Rests on it in all: 62 lines (f7 chain uses D5.43)
+
+D5.431  data  chain/05-heat.6.md:77  (live)
+  Fact: A Nubia Z70 Ultra (Snapdragon 8 Elite, 24 GB) with two desktop CPU coolers on its front and back kept 99 % in Wild Life Extreme's stress test (best 6,641, lowest 6,575) and 99.2 % in Solar Bay Extreme (1,083 / 1,074); relayed by Wccftech (1 Aug 2026) from a deleted Reddit post. Refines D5.51: with extreme cooling an 8 Elite phone kept 99 %, the upper bound.
+  Label: [8E] (Nubia Z70 Ultra)
+  Source: [fps/notes/device-cooling-charging](../research/fps/notes/device-cooling-charging.md), "Cooler against no cooler (3DMark stress tests)"
+  Named as grounds by: L5.98
+
+D5.435  data  chain/05-heat.6.md:81  (live)
+  Fact: Android Authority (17 Jan 2025), Snapdragon 8 Elite phones under 3DMark stress: a ROG Phone 9 peaked at 55.8 °C in X-Mode and "kept performance steady", but at 34.9 °C in default mode with "considerable performance throttling"; an Honor Magic 7 Pro peaked at 50.1 °C, keeping 46.8 %; a OnePlus 13 reached 45.8 °C, a realme GT7 Pro 47.7 °C. Refines D5.209: one ROG Phone 9 throttles at 34.9 °C in its default mode and runs steady at 55.8 °C in X-Mode.
+  Label: [8E] (ROG Phone 9, Honor Magic 7 Pro, OnePlus 13, realme GT7 Pro)
+  Source: [fps/notes/device-fold7-thermal-envelope](../research/fps/notes/device-fold7-thermal-envelope.md), "Temperature ceilings under 3DMark stress"
+  Named as grounds by: L5.100
+
+D5.436  data  chain/05-heat.6.md:82  (live)
+  Fact: Notebookcheck's three-number decay fit is unstable beyond the Magic7 Pro: it gives an Oppo Find N5 4.6 loops in Wild Life and 6.5 in Steel Nomad Light, and a sharp drop after loop 1 then a straight taper fits the reviewer's Fold 7's numbers too. With no model, if that run fell steadily from loop 1, loop 6 was at most 96.6 fps and loop 10 at most 83.4. Refines D5.393: the Oppo Find N5's fits, another curve that fits, and the bounds with no model. Refined by L5.105.
+  Label: [inferred] (from [F7-other] a reviewer's Fold 7 and [8E] other phones)
+  Source: [fps/notes/device-fold7-thermal-envelope](../research/fps/notes/device-fold7-thermal-envelope.md), "Working for the derived figures (all inferred)"; [its verification](../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), claim 28 and new finding 5
+  Named as grounds by: L5.105
+
+D5.437  data  chain/05-heat.6.md:83  (live)
+  Fact: Notebookcheck's "Load" watts for phones are read on the mains side of the charger (charger losses included), at maximum brightness, under the Burnout Benchmark: Galaxy S25 Ultra 13.81 / 16.69 W average / maximum, S25 Edge 14.72 / 16.57 W, S25 13.33 / 16.38 W; cold short-term values; nothing of the kind is published for a Galaxy Z Fold 7. Refines D5.9: the flat-out watts are read at the charger's mains side at full brightness, near a Samsung-wide 16.5 W ceiling.
+  Label: [8E] (Galaxy S25, S25 Edge, S25 Ultra)
+  Source: [fps/notes/gap-power-budget](../research/fps/notes/gap-power-budget.md), "Claims"; [its verification](../research/fps/notes/verification/gap-power-budget.verify.md), power-budget-07 and new finding 2
+  Named as grounds by: L5.101
+
+D5.438  data  chain/05-heat.6.md:84  (live)
+  Fact: Samsung phones on other chips reach about the same Notebookcheck mains-side Load maximum as the Snapdragon 8 Elite for Galaxy phones' 16.4-16.7 W: Galaxy S24 Ultra 16.52 / 16.58 W, S24 15.43 / 16.51 W, Galaxy Z Fold 6 13.57 / 16.03 W, so about 16.5 W looks like a Samsung-wide ceiling at the plug, not this chip's own draw
+  Label: [other] (Galaxy S24, S24 Ultra, Z Fold 6); [inferred] (the ceiling)
+  Source: [fps/notes/gap-power-budget](../research/fps/notes/gap-power-budget.md), "Claims"; [its verification](../research/fps/notes/verification/gap-power-budget.verify.md), power-budget-07
+  Named as grounds by: L5.101
+
+D5.439  data  chain/05-heat.6.md:85  (live)
+  Fact: Notebookcheck's maximum-brightness Burnout battery runs (Galaxy S25 Ultra 3 h 43 min on 5,000 mAh, S25 Edge 3 h 37 min on 3,900 mAh, S25 3 h 02 min on 4,000 mAh, CPU-only after it overheated) give run-average battery draws of about 5.22, 4.18 and 5.12 W at an assumed 3.88 V: a quarter to a third of the 16.4-16.7 W peak, which is read at the charger. Refines D5.211: battery-side run means of the same phones under Burnout are 4.2-5.2 W.
+  Label: [8E] (Galaxy S25, S25 Edge, S25 Ultra); [inferred] (the watts)
+  Source: [fps/notes/gap-power-budget](../research/fps/notes/gap-power-budget.md), "Claims"; [its verification](../research/fps/notes/verification/gap-power-budget.verify.md), power-budget-11
+  Named as grounds by: L5.101
+
+D5.44  data  chain/05-heat.md:69  (live)
+  Fact: Report 12's checklist. Before a session: "Charge earlier, then unplug", "Take the phone out of its case", "Restart the phone, wait two minutes, and open nothing else", "Let it rest until it is cool: screen off, unfolded, standing on a hard surface or a stand". Between runs: "Stop the game, unfold the phone, stand it up, screen off" and "Go by the start check, not by the clock". With a PC: "Use wireless debugging and play unplugged. A USB cable charges the phone, and battery power readings are only valid on battery" Refined by D5.328, D5.329.
+  Label: [doc] (report 12)
+  Source: [12/02](../research/12-fold7-heat-fix/02-start-cool-checklist.md), "Before a session"; [12/02](../research/12-fold7-heat-fix/02-start-cool-checklist.md), "After a session, and between test runs"; [12/08](../research/12-fold7-heat-fix/08-proof-plan.md), section 5
+  Named as grounds by: L5.89, C5.1, C5.10, C5.12, S5.2, S10.8
+  Rests on it in all: 44 lines (f7 chain uses D5.44)
+
+D5.441  data  chain/05-heat.6.md:87  (live)
+  Fact: Notebookcheck's Galaxy Z Fold 6 (Snapdragon 8 Gen 3, vapour chamber; review of 19 Aug 2024) reached 50.8 / 51 °C at its hottest surface points and 43.8 / 43.3 °C on average at full load in a 22 °C room, against a reviewer's Fold 7's 42.1 / 42.5 and 35.1 / 35.3 °C in the same lab: a mean rise of 13.2 against 21.6 K. Refines D5.209: the Fold 6 in the same lab ran its shell to 51 °C, the Fold 7 to 42.5 °C.
+  Label: [other] (Galaxy Z Fold 6); [F7-other] (a reviewer's Fold 7)
+  Source: [fps/notes/gap-power-budget](../research/fps/notes/gap-power-budget.md), "Claims"
+  Named as grounds by: L5.100
+
+D5.456  data  chain/05-heat.7.md:12  (live)
+  Fact: Notebookcheck's Galaxy Z Fold 8 review (Snapdragon 8 Elite Gen 5 for Galaxy, Adreno 840; 9 Sep 2026, 22 °C room): 60.2 % stability in Wild Life (mean 100.6, 91.1–151.4 fps) and 60.8 % in Wild Life Extreme, hottest surface 51.1 °C, against 42.5 °C for its Fold 7 at the same room temperature: about 9 °C more allowed
+  Label: [other] (Galaxy Z Fold 8); [F7-other] (Notebookcheck's Fold 7); [inferred] (the 9 °C)
+  Source: [fps/notes/verification/device-fold7-thermal-envelope.verify](../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), "Claims"; the figures: "New findings the researcher missed", item 8
+  Named as grounds by: L5.100
+
+D5.459  data  chain/05-heat.7.md:15  (live)
+  Fact: In Notebookcheck's 20-loop Wild Life stress test the mean loop was 74.0 % of the best on an Honor Magic7 Pro, 67.1 % on an Oppo Find N5 and 65.8 % on a Galaxy S25 Ultra, against 59.7 % (77.4 of 129.7 fps) on a reviewer's Galaxy Z Fold 7. Refines D5.391: the mean as a share of the best loop.
+  Label: [8E] (Honor Magic7 Pro, Oppo Find N5, Galaxy S25 Ultra); [F7-other] (a reviewer's Fold 7); [inferred] (the shares)
+  Source: [fps/notes/device-fold7-thermal-envelope](../research/fps/notes/device-fold7-thermal-envelope.md), "Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)"; [its verification](../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), row 23
+  Named as grounds by: L5.102
+
+D5.475  data  chain/05-heat.7.md:31  (live)
+  Fact: Tom's Guide (4 Aug 2026) filmed a reviewer's Fold 7 beside a Galaxy Z Fold 8 Ultra with a thermal camera in a stress test of about ten minutes. Open, the heat on both began at the camera bar and stayed mostly on that side ("the heat struggled to bypass the hinge") before "slowly spreading out over both halves". Folded, the cover screens read 30 °C at 4 minutes and 35–37 °C near 10, front face only, with no scores. Refines D5.462: the heat spreads over both halves late in the ten minutes, and the folded readings.
+  Label: [F7-other] (a reviewer's Fold 7); [other] (Galaxy Z Fold 8 Ultra)
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1
+  Named as grounds by: L5.106
+
+D5.476  data  chain/05-heat.7.md:32  (live)
+  Fact: In Samsung's battery driver for the Galaxy S25+ (same chip; mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfeb`) the "LRP" temperature that the charge-current steps follow is "Linear Regression for Predicting Surface Temperature, this value is from SSRM" (`sec_battery.h` line 1083), written through the battery device's `lrp` attribute, which takes −20.0 to 90.0 °C (`sec_battery_sysfs.c` lines 323, 4832–4838). Refines D5.341: what the LRP temperature is and who writes it.
+  Label: [doc] (Galaxy S25+ kernel source)
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6
+  Named as grounds by: L5.107
+  Open items that would move it: O9.42
+
+D5.477  data  chain/05-heat.7.md:33  (live)
+  Fact: The Galaxy S25+ battery driver (commit `72b1dfeb`) starts LRP at 0 and copies the battery temperature into it only on a board that sets `battery,lrpts_by_batts` (`sec_battery.c` lines 3789–3790, 10324); the S25+ board file `pa2q_kor_singlex_w00_r10.dts` does not, so its charge steps follow the surface estimate Samsung's service writes, not the battery sensor. Not the Fold 7's own source
+  Label: [doc] (Galaxy S25+ kernel source)
+  Source: [research/12-fold7-heat-fix/06-cooling-and-charging](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6
+  Named as grounds by: L5.107
+
+D5.479  data  chain/05-heat.7.md:35  (live)
+  Fact: Report 12's watt estimate for Ocarina on the Fold 7, split: a fixed 0.9 W (screen at moderate brightness, radios, audio, memory), then GPU with memory and CPU. Menus at 30 fps: under 0.2 W and 0.5–1.0 W. Outdoors at 30 fps (GPU near 1,050 MHz, two threads near 3 GHz): 6–8 and 2.6–3.6 W. Outdoors at a 20 cap (GPU 660–734 MHz, threads near 2 GHz): 1.4–2.7 and 1.3–2.0 W; with 40 % less GPU work (443–525 MHz): 0.8–1.4 and 1.3–2.0 W. Refines D5.10: the GPU and CPU shares of each case.
+  Label: [inferred] (report 12's estimate)
+  Source: [research/12-fold7-heat-fix/07-power-budget](../research/12-fold7-heat-fix/07-power-budget.md), section 4
+  Named as grounds by: L5.108
+
+D5.486  data  chain/05-heat.7.md:42  (live)
+  Fact: Android's PowerManager reference says of real-time thermal headroom that "it's always guaranteed that the device won't be throttled heavier than the unmet threshold's state", so a real-time headroom under 1.0, the severe threshold, should not come with thermal status 3. The Fold 7's status 3 at headroom 0.97 in the 1 Dec 2026 morning session therefore means the 0.97 was a forecast or another sensor set the status: report 13's error-bars note (claim 14) said it fits, its fact-check says it does not. Refines D5.6: its status 3 at headroom 0.97 against Android's guarantee.
+  Label: [doc] (Android's reference); [inferred] (what it means for the 0.97)
+  Source: [research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3; [research/13-measurement-gaps/notes/README](../research/13-measurement-gaps/notes/README.md), "Read with the fact-check"
+  Named as grounds by: L5.109
+
+D5.49  data  chain/05-heat.md:74  (live)
+  Fact: Samsung's `cpufreq_limit` driver (Galaxy S25+ kernel source): one number written to `cpufreq_max_limit` picks a row of a 23-row `limit,max_table`, set as both clusters' maximum through `freq_qos`; -1 releases it. The file does not say who writes it. The S25's board tree has the same table (D10.51). All seven pairs this phone has logged are rows, odd pairings included: 23:30's six (W3-2) and 2,227 / 2,246 (D5.42). A Galaxy S25 at status 2 (about 42 °C) read CPU caps of 0.96–1.40 GHz with every CPU and kgsl cooling device at 0 Refined by D5.188.
+  Label: [doc] (Galaxy S25 and S25+ kernel source); [F7] (the seven pairs); [report] (one Galaxy S25 user)
+  Source: W3-1; W3-2 and its note of 3 Dec 2026
+  Named as grounds by: L5.26, L5.44, L5.110, L10.22
+  Rests on it in all: 36 lines (f7 chain uses D5.49)
+
+D5.51  data  chain/05-heat.md:76  (live)
+  Fact: Cooler gains measured elsewhere, one run each, none on a foldable: a clip-on Peltier raised the lowest Wild Life Extreme loop ×1.43 on a Galaxy S24 FE (48.6 → 71.4%), ×1.13 and ×1.03 on two iPhones; a RedMagic 10S Pro's fan (the Fold 7's clocks) stayed within the margin of error. The ROG Phone 9 Pro's 98.5% is unusable: its cooler also turns on X Mode+. A Galaxy A54 owner's cooler held status 3, not 4. Never pre-chill an idle phone or charge a chilled one Refined by D7.55. Refined by D5.274. Refined by D5.335, D5.336. Refined by D5.387. Refined by D5.414. Refined by D5.423. Refined by D5.431.
+  Label: [other] (S24 FE, iPhones); [8E] (RedMagic, ROG); [report] (A54); [doc] (the risk)
+  Source: [FPS 02](../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 5; [12/06](../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 5
+  Named as grounds by: L5.27, L5.98, L5.100, S5.1
+  Rests on it in all: 9 lines (f7 chain uses D5.51)
+  Open items that would move it: O9.8
+
+D5.53  data  chain/05-heat.md:78  (live)
+  Fact: Pause USB PD charging when gaming (bypass charging; Gaming Hub › More › Game Booster) needs a PPS charger of 25 W or more, the battery at 20% or more, an app Samsung classes as a game and a phone not overheating; a sideloaded app added to Gaming Hub by hand is reportedly told it "isn't a game" (Game Booster+ › Game category settings classes it, untried for the pause); no Samsung page names the Fold 7. The phone keeps saying "charging" with the battery current near zero, and the pause cannot be combined with the charge limit Refined by D5.238. Refined by D5.247. Refined by D5.338, D5.339. Refined by D5.345. Refined by D5.425. Refined by D10.188, D10.189. Refined by D10.279.
+  Label: [vendor]; [report]
+  Source: 12/06, section 6; FPS 02, section 6
+  Named as grounds by: L5.18, L5.82, L5.92, L20.29
+  Rests on it in all: 69 lines (f7 chain uses D5.53)
+  Open items that would move it: O9.43, O9.50
+
+D5.56  data  chain/05-heat.2.md:9  (live)
+  Fact: The Fold 7's own skin thresholds (`dumpsys thermalservice`, 3 Dec 2026, `mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0 and 90.0 °C, so light 40 °C, moderate 42, severe 45, critical 47, emergency 60 and shutdown 90; the dumps after runs A and E (4 Dec) hold the same table. Partly replaces D5.38: the light, moderate and critical lines are read now: 40, 42 and 47 °C. Partly replaces D5.14: this phone's own table is the S25 Ultra's. Answers O9.1: light 40, moderate 42, critical 47 °C (headroom 0.83, 0.90, 1.07), as O9.1 expected; the rested values move to O9.15. Refined by D5.251.
+  Label: [F7]
+  Source: [2026-12-03-thermalservice.txt](../research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt) lines 33–35; the same in both later dumps
+  Named as grounds by: L5.6, L5.9, L5.22, L5.29, L5.91, L5.95, C5.14, C5.26, C5.27
+  Rests on it in all: 28 lines (f7 chain uses D5.56)
+
+D5.57  data  chain/05-heat.2.md:10  (live)
+  Fact: The Fold 7's headroom thresholds (`dumpsys thermalservice`, 3 Dec 2026): NaN, 0.8333333, 0.9, 1.0, 1.0666667, 1.5 and 2.5, which is headroom = (skin − 15) / 30 against its skin thresholds: light 0.83, moderate 0.90, severe 1.00, critical 1.07 Refined by D5.251.
+  Label: [F7]
+  Source: [2026-12-03-thermalservice.txt](../research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt) lines 33–35
+  Named as grounds by: L5.6, L5.9, L5.22, L5.29, L5.85, L5.91, L5.109, C5.14, C5.26, C5.27
+  Rests on it in all: 29 lines (f7 chain uses D5.57)
+
+D5.6  data  chain/05-heat.md:31  (live)
+  Fact: The 08:05 session launched at status 2 and was at status 1–2 for its first 4.7 minutes of play, then at status 3 (headroom 0.97–1.03) for its last 80 s. Status 3 came about 17.5 minutes after launch: about 10.5 minutes in front, 4.7 of them in play. The GPU read 1,200 MHz as play began Refined by D5.486.
+  Label: [F7] (the owner's phone)
+  Source: 12, section 2 (first row); 12/01, section 8; L6-2
+  Named as grounds by: L5.3, L5.16, L5.109
+  Rests on it in all: 61 lines (f7 chain uses D5.6)
+
+D5.67  data  chain/05-heat.2.md:20  (live)
+  Fact: Unplugged at 02:43:47 on 4 Dec 2026, screen off and open on a stand, the Fold 7's battery cooled from 34.1 to 25.2 °C by 02:57:21 (room 20.6 °C)
+  Label: [F7]
+  Source: [charging-events.tsv](../chain-inbox/2026-12-04-fold7-runs/charging-events.tsv)
+  Named as grounds by: L5.32, L5.42, L5.88
+  Rests on it in all: 5 lines (f7 chain uses D5.67)
+
+D5.7  data  chain/05-heat.md:32  (live)
+  Fact: At 23:30 the phone was at status 4 on all 26 five-second lines (17–149 s). Headroom fell from 1.13 to 1.05 between 17 s and 123 s, rising by 0.02 during the scene load, then held 1.04–1.05 for the last 26 s, when the phone was also unfolded. About two and a half minutes of throttled running, the last 80 s in the scene load and the 3D scene, did not bring it out of status 4 Refined by D5.273.
+  Label: [F7] (the owner's phone)
+  Source: 12/01, sections 1 and 7; L1-3; log 484–1590
+  Named as grounds by: L5.3, L5.65, L5.85
+  Rests on it in all: 55 lines (f7 chain uses D5.7)
+
+D5.74  data  chain/05-heat.2.md:27  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged) the save loaded at 01:44:13 from headroom 0.71: thermal status 1 came 10 s later (headroom 0.84), status 2 at +35 s (0.92) and status 3 at +2 min 55 s (1.00). Answers O9.2: run A ran on 4 Dec from headroom 0.70 after a restart, with Draw distance Auto, not the 08:05 settings. Refined by D5.243.
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-a rows 01:44:13–01:47:08)
+  Named as grounds by: L5.30, L5.38, L5.103, L7.36, L18.36
+  Rests on it in all: 51 lines (f7 chain uses D5.74)
+
+D5.75  data  chain/05-heat.2.md:28  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged) thermal status 3 held from 01:47 to the end of the log at 02:14, at headroom 0.94–1.03 (331 five-second lines)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)
+  Named as grounds by: L5.103, L11.28, L18.36
+  Rests on it in all: 13 lines (f7 chain uses D5.75)
+
+D5.77  data  chain/05-heat.2.md:30  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged), Link's house at the 30 cap, about 1,055 draws, at thermal status 3 (126 five-second lines): 21.9 fps median, GPU busy 36.0 ms a frame at a GPU cap of mostly 607–660 MHz (107 lines; 660 on 65)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-a rows with 1,000–1,100 draws; medians)
+  Named as grounds by: L5.31, L5.103, L11.28, L18.36, L20.5, L20.12, L20.35
+  Rests on it in all: 20 lines (f7 chain uses D5.77)
+
+D5.8  data  chain/05-heat.md:33  (live)
+  Fact: The Fold 7 has no vapour chamber: Samsung replaced it with a graphene sheet. In ten published Wild Life stress runs of about 20 minutes on reviewers' phones (every stated one a 12 GB model on One UI 8), the lowest 3DMark loop was 45.4–66.9% of the best (median 51.75%, about 52%); one run in warmer air fell to 22%. Only one review states its room (22 °C). In the same lab a Galaxy S25 Ultra, with a vapour chamber, kept 54.9% and 50.6%. Solar Bay's 98% (D5.9) is a different test Refined by D5.137. Refined by D5.177. Refined by D7.56. Refined by D5.299. Refined by D5.301. Refined by D5.302. Refined by D5.303. Refined by D5.384. Refined by D5.385. Refined by D5.395. Refined by D5.413.
+  Label: [vendor] (no vapour chamber); [F7-other] (reviewers' Fold 7s); [8E] (Galaxy S25 Ultra)
+  Source: [FPS 02](../research/fps/02-fold-7-heat-power-and-samsung-limits.md), sections 1.1 and 1.2
+  Named as grounds by: L5.4, L5.27, L5.100, L5.102, L7.2, L11.18, L19.9, L19.49, L20.28
+  Rests on it in all: 73 lines (f7 chain uses D5.8)
+
+D5.85  data  chain/05-heat.2.md:38  (live)
+  Fact: After run A (4 Dec 2026, 02:15–02:18), the Fold 7 open, screen off and unplugged: the skin fell from 42.0 to 36.0 °C (headroom 0.90 to 0.70) and the battery from 36.4 to 33.1 °C; `f7 heat wait` said READY after 3.0 minutes. Partly replaces D5.34: the skin's excess over the room fell 28 % in 3.0 minutes, where the open model gives 40 %; the battery and the full rest are still unmeasured (O9.15).
+  Label: [F7]
+  Source: [readings.tsv](../chain-inbox/2026-12-04-fold7-runs/readings.tsv), RR5
+  Named as grounds by: L5.17, L5.30, L5.43, L5.88
+  Rests on it in all: 49 lines (f7 chain uses D5.85)
+
+D5.9  data  chain/05-heat.md:34  (partly replaced: see L5.36)
+  Fact: **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's 20-minute Solar Bay stress test held 98% of its score on 7% of a Fold 7's 17.1 Wh: about 3.6 W), a surface-cooling check and published work; each degree of room above 22 °C takes about 0.2 W off. Flat out, a Galaxy S25 Ultra with the same chip drew 13.8 W on average and 16.7 W at peak, as a whole phone" Refined by D5.227. Refined by D5.306. Refined by D5.337. Refined by D5.437, D5.438.
+  Label: [inferred] (the budget); [F7-other] (a reviewer's Fold 7); [8E] (Galaxy S25 Ultra, Notebookcheck)
+  Source: [12/07](../research/12-fold7-heat-fix/07-power-budget.md), sections 1 and 2
+  Named as grounds by: L5.4, L5.27, L5.36, L5.73, L5.101, L5.108
+  Rests on it in all: 39 lines (f7 chain uses D5.9)
+  Open items that would move it: O9.22, O20.4, O20.15
+
+D5.91  data  chain/05-heat.2.md:44  (live)
+  Fact: In run E (4 Dec 2026: as run A, with the Black Shark Magnetic Cooler 6 Pro), Link's house at the 30 cap, about 1,025 draws, 03:11:29–03:24:54 (162 five-second lines): thermal status 0 throughout, headroom 0.73–0.80; GPU cap 1,050–1,200 MHz to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12); CPU caps 2.0–2.7 GHz (policy 0)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:11–03:24 at cap 30)
+  Named as grounds by: L5.31, L5.34, L5.98, L5.108, L7.32, L11.28, L18.38, L20.5, L20.6, L20.12, L20.35, L20.37, L20.38
+  Rests on it in all: 29 lines (f7 chain uses D5.91)
+
+D5.96  data  chain/05-heat.2.md:49  (live)
+  Fact: In run E's status-0 porch stretch (4 Dec 2026, 78 lines, medians) GPU busy was 48.6 ms a frame; the replay's recording 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 pass calls (909 render passes); recording start to GPU end 94.0 ms
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:34–03:41)
+  Named as grounds by: L5.44, L5.108, L11.27, L11.28, L20.7
+  Rests on it in all: 17 lines (f7 chain uses D5.96)
+
+D6.23  data  chain/06-ocarina-picture-and-build.md:43  (live)
+  Fact: **Its warm rule misreads this phone (L6.14): keep it off (C6.7).** Patch 0015 (build 4), Settings › Display › Automatic settings (corrected 3 Dec: the switch sits under Display, D18.21), off by default (`DM_VK_ADAPT`). Every 5 s the pace line decides. Open area: 1,800 draws a frame or a GPU busy median of 28 ms, two windows in a row; it ends after 30 s under 1,300 draws and 22 ms. Warm phone: thermal status 2 or more, headroom 0.85 or more, or the GPU cap under 85 % of the highest seen; it ends after 30 s below. Either holds the frame step at 20 fps without changing the player's cap; in Ocarina an open area also sets Draw distance 150 (80 while warm) and Fog at the cut Light, never longer or lighter than the player's own, which comes back when the state ends Refined by D6.41. Refined by D6.44. Refined by D18.221.
+  Label: [doc] (patch 0015)
+  Source: patch 0015 header (`vka_adapt.h`); banana/README.md, "Automatic settings (build 4)"
+  Named as grounds by: L5.13, L5.63, L5.103, C5.26, C5.27, L6.6, L6.11, C6.4, L7.49, L18.38, L18.51, S18.10, B18.6
+  Rests on it in all: 31 lines (f7 chain uses D6.23)
+  Open items that would move it: O9.34
+
+D7.12  data  chain/07-thirty-fps-floor.md:34  (live)
+  Fact: On a Galaxy Tab S8 Ultra (SM8450, Adreno 730, One UI 8), Samsung's SSRM service (`com.sec.android.sdhms`) held a sideloaded launcher's (DroidDeck) CPU ceiling at 62% and its GPU at 492 of 818 MHz from about 14 s after launch, at thermal status 0 and a skin of 37.6–40.5 °C; full ceilings came back when the app closed; that launcher version itself asked for Android's sustained-performance mode [other]. A warm Galaxy S25 (Android 17) sat at 222 of 1,200 MHz while 96–98% busy, at thermal status MODERATE, and went back to 832 MHz within seconds of closing the app [8E]. On the owner's phone, with Banana Native, the GPU cap read 1,200 MHz as play began and then fell with the thermal status (in play: 607–967 MHz at status 2, 389–607 at status 3, 160–222 at status 4): heat, not a clamp [F7] Refined by D5.124. Refined by D5.234. Refined by D5.402. Refined by D5.416.
+  Label: [other] (Galaxy Tab S8 Ultra), [8E] (Galaxy S25), [F7] (the owner's phone)
+  Source: FPS 02, sections 1.3 and 3.1; FPS 03, section 7
+  Named as grounds by: L5.107, L7.9, L7.16, L7.22
+  Rests on it in all: 8 lines (f7 chain uses D7.12)
+  Open items that would move it: O10.29
+
+D7.74  data  chain/07-thirty-fps-floor.2.md:43  (live)
+  Fact: A POCO F7 Ultra (Snapdragon 8 Elite) in Swap2-Native, 7-minute runs (8 Nov 2026): 3 of 9 launches killed for low memory and 2 more paged for most of the scene, with frames of 0.6–1.7 s; one setting gave 30.7 fps in one run and 13.8 in another Refined by D5.421.
+  Label: [8E] (POCO F7 Ultra)
+  Source: [fps/06](../research/fps/06-memory-and-platform-stability.md), section 1
+  Named as grounds by: L5.97, L7.42
+
+D7.87  data  chain/07-thirty-fps-floor.2.md:56  (live)
+  Fact: Run A (owner's Fold 7, 4 Dec 2026, F7 build 4, bare, status 3), porch view over the village at the 20 cap (Draw distance Auto, about 3,250 draws): six `frame step: game time` lines of 90.00 s game time (1,800 presents of 3 vsyncs) took 140.9–153.6 s, 0.586–0.639 of real time; every frame late, none paid back, 3,054–3,817 vsyncs dropped a line. Refines L7.39: the game speed measured on the phone's game-time lines.
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 8; [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log), lines 14102–17327
+  Named as grounds by: L5.103, L7.48
+
+D7.88  data  chain/07-thirty-fps-floor.2.md:57  (live)
+  Fact: Run E (owner's Fold 7, 4 Dec 2026, F7 build 4, cooler), same porch view at the 20 cap (about 3,080 draws): six game-time lines of 90.00 s took 145.7–151.0 s, 0.596–0.618 of real time; the last two (0.602, 0.596) at thermal status 0 throughout, the GPU cap 1,200 MHz in 58 of their 60 five-second windows (1,100 and 1,050 in one each)
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 8; [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), lines 10862–14470
+  Named as grounds by: L5.103, L7.48
+
+D7.95  data  chain/07-thirty-fps-floor.2.md:64  (live)
+  Fact: Run A (the owner's Fold 7, 4 Dec 2026, bare, F7 build 4, status 3), Link's house at the 30 cap (about 1,054 draws, 21–22 fps): seven `frame step: game time` lines in a row read 0.978–1.000 of real time, each 1,800 presents in 80.4–84.3 s; the step paid back 1,223–1,441 vsyncs a line, so the game kept real speed. Refines D7.85: run A's house: how the step paid back late frames, and the frame rates under the lowest readings.
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(b) Cap"; run A's log (`research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log`), lines 6430–13470
+  Named as grounds by: L5.103, L7.48
+
+D7.96  data  chain/07-thirty-fps-floor.2.md:65  (live)
+  Fact: The lowest `frame step: game time` readings at the 30 cap on the owner's Fold 7 (4 Dec 2026, F7 build 4) came with five-second lines under 20 fps: in run A 0.899 (lines down to 12.2 fps, around the save load) and 0.974 (down to 15.5 fps); in run E 0.950 (down to 10.1 fps).
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(b) Cap"; run A's log, lines 2314–2962 and 3728–4464; run E's log (`research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`), lines 989–1915
+  Named as grounds by: L5.103, L7.48
+
+D7.97  data  chain/07-thirty-fps-floor.2.md:66  (live)
+  Fact: Banana Native v0.3.54 (no F7 patch touches it) writes the `frame step: game time` line when the present count is a multiple of 1,800, from the second such mark on (`dm/gfx/nvn/hle_nvn.c` lines 2478–2483), so the owner's stored 1 Dec log, which ends near frame 1,910, has none.
+  Label: [doc]
+  Source: [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(b) Cap"
+  Named as grounds by: L5.103, L7.48
+
+L10.29  logic  chain/10-phone-platform.2.md:93  (live)
+  From: D10.99, D10.100, D18.29
+  Therefore: Whether One UI treats the runner as a game can be read two ways without root: `cmd game list-modes dev.nxnative.android.f7` (it answers only if the manifest declares `appCategory="game"`, which D18.29 expects), and Samsung's SGM lines in a streamed logcat [inferred]
+  Named as grounds by: L5.82
+
+L11.27  logic  chain/11-gpu-and-qualcomm-driver.2.md:71  (live)
+  From: D5.79, D5.80, D5.94, D5.95, D5.96, D11.60
+  Therefore: The village view on the Fold 7 is limited by work, not heat: in run E at status 0 with every cap at its top it still ran 12 fps, an 84 ms frame. The GPU was busy 48.6 ms of it; the host's frame, the replay thread's recording, took 84 ms: 43 ms of its own CPU work and 41 ms waiting for the encoder thread, which ran 61 ms a frame on a core of its own. So the host, not the GPU, set the frame (L11.28). Run A's GPU time on the porch fell less than its clock rose: 81.4 ms at 660 MHz, 75.2 at 734, 64.5 at 900 (medians at each clock); scaled by the clock alone to 1,200 MHz those give 44.8–48.3 ms against the cool run's 48.6, so the clock explains most of the GPU's time a frame, not all: its cycles a frame (time × clock) rose from about 54 million at 660 MHz to 58 million at 900 and 1,200. Partly replaces L11.3: measured on the cool porch: 48.6 ms at 1,200 MHz, over the 38–45 forecast, and the host, not the GPU, set the frame at 12 fps.
+  Named as grounds by: L5.94, L5.96, C5.17
+  Rests on it in all: 4 lines (f7 chain uses L11.27)
+
+L11.34  logic  chain/11-gpu-and-qualcomm-driver.2.md:78  (live)
+  From: D20.39, D20.63, L20.14
+  Therefore: Since GPU cycles a frame change only 4–8 % across the steps, the fps the GPU alone allows at a step is the step over the cycles measured at it: Link's house 28 / 37 / 47 fps at 660 / 900 / 1,200 MHz (23.7, 24.3, 25.3 M cycles); the porch 12 at 660 MHz (run A, 3,238 draws), 19.1 at 1,100 and 20.6 at 1,200 (run E, 3,083 draws). 30 in the house needs about 720 MHz; 20 at the porch the top step; 30 at the porch about 1,750 MHz, beyond the top. Against L11.3: its scaled dense figure (38–45 ms) falls 3.6 ms (8 %) short of the 48.6 ms measured at 1,200 MHz, as clock-only scaling leaves out the rise in cycles; its "only 20 in dense ones" holds as the GPU's own limit, but the frame ran 12 fps, set by the CPU side [inferred]
+  Named as grounds by: L5.104, L18.25
+  Open items that would move it: O18.12
+
+L5.11  logic  chain/05-heat.md:96  (live)
+  From: D5.2, D5.25, D5.27
+  Therefore: Nothing warned at a hot start before patch 0014, and every start on 1 Dec was hot. Builds 3 and 4 show a notice from status 2 or headroom 0.85; it catches a hot phone, not a cool-enough one, so the start check stays Refined by D5.250. Refined by L5.91.
+  Named as grounds by: L5.91, C5.9, B5.1, B5.4, C6.1, S18.12
+  Rests on it in all: 9 lines (f7 chain uses L5.11)
+
+L5.14  logic  chain/05-heat.md:99  (live)
+  From: D5.5, D5.21, D11.4, D11.6, D5.52
+  Therefore: The throttled scene took about 46 million GPU cycles a frame against about 29 million on a fan-cooled Odin 3. On the two lowest steps the memory bus also runs at its lowest, so throttled frames may cost more than cool ones; then a cool Fold 7 would beat L5.2's 20 fps, and 30 fps might just fit at the top clock. Even so, a GPU held near its top clock is more than the body sheds for 30 minutes (L5.4). Only a log from a cool phone settles it (O9.8): near 29 million, cooling plus a 20 cap; near 46 million, fewer passes first (D5.52) Refined by L5.94.
+  Named as grounds by: L5.94, C5.4
+  Rests on it in all: 3 lines (f7 chain uses L5.14)
+
+L5.26  logic  chain/05-heat.md:111  (live)
+  From: D5.48, D5.49, D5.42, D5.19, D11.10
+  Therefore: The CPU caps follow the temperature, with some load, not the status: they moved within status 4, and one headroom gave three pairs. Every pair is a row of Samsung's table, so one vote sets both clusters, most likely from Samsung's heat manager in user space, not a kernel cooling device (the S25's read 0) [inferred]; the Fold 7's own table is unread. The S25's 222 MHz GPU cap most likely came through PM QoS, which the second `GPU MHz` number shows (D5.19); unread here Refined by L5.55.
+  Named as grounds by: L5.20, L5.39, L5.56, L5.90, L5.107, C5.13
+  Rests on it in all: 32 lines (f7 chain uses L5.26)
+  Open items that would move it: O11.16, O11.23
+
+L5.27  logic  chain/05-heat.md:112  (live)
+  From: D5.51, D5.8, D5.9, D5.10, C5.13 (replaced), L5.31, L11.28
+  Therefore: A cooler's gain here is unknown: clean gains elsewhere run ×1.0 to ×1.43. At ×1.43 the share kept would rise from about 0.52 to 0.74, so a 30 cap would need about 40 fps cold, not 58; at ×1.0 nothing changes. No measured gain comes near 30 outdoors (about 10 W against 3–4 W), and in run E it held Link's house at 29–30 fps at status 0 (L5.31) but left the village view at 12 fps, which the host's work sets (L11.28). Use it from a cool start, never to pre-chill Refined by L5.98.
+  Named as grounds by: L5.98, S5.1
+  Rests on it in all: 7 lines (f7 chain uses L5.27)
+  Open items that would move it: O9.8
+
+L5.37  logic  chain/05-heat.2.md:114  (live)
+  From: D5.105, D5.106, D11.60, C5.13 (replaced)
+  Therefore: The Fold 7's clock caps for Banana Native follow the app's load against its frame target as well as heat: in run E, at status 2 and missing its 20 target on the porch, every cap was at its top, and at status 0 too while it missed it; at status 0 in Link's house, near its 30 target, the caps were lower (GPU 900, CPU 2,400 / 2,438 MHz); in run A at status 3 they were low (1,996 / 1,958). A governor fed by the app's performance hints (the pace line reports an ADPF present period) fits; a skin-step table or a fixed policy does not [inferred; mechanism open]. Partly replaces L5.20: the 1,996 / 1,958 pair is no ceiling for the app: the caps follow its load as well as heat. Partly replaces L7.22: the status-0 ceiling is not a fixed policy: the caps rose to the top when the app missed its target.
+  Named as grounds by: L5.53, L5.90, C5.14, L10.33, L18.35, L20.37
+  Rests on it in all: 10 lines (f7 chain uses L5.37)
+  Open items that would move it: O9.21, O10.34
+
+L5.54  logic  chain/05-heat.3.md:79  (live)
+  From: L5.2, D5.5, D7.33, D11.60
+  Therefore: L5.2's 'at both clock steps its work comes to 38-41 ms a frame at 1,200 MHz' rests on 7 of the 23:30 log's 11 heavy windows (D5.5 names them): all 11 read 210-305 ms where the line says 160 MHz and 209-346 ms where it says 222, sorting by view (about 2,400 draws against 2,700-3,100), not by clock, so the log holds no check that GPU time follows the clock. Scaled, they give 28-64 ms at 1,200 MHz (16-36 fps), or 38-47 ms if the clock reading lags one window: a lead, not a measurement. The one reading at full clock, the village view of 4 Dec (48.5 ms of GPU at about 3,090 draws, D11.60), lies inside the outer bound, and there the CPU-side recording, not the GPU, set the frame [inferred] Partly replaces L5.2: its 38-41 ms rests on 7 of 11 windows; all 11 give 28-64 ms. Refines D5.5: its windows are 7 of the 11 heavy ones. Refined by D5.225. Refined by D5.226. Refined by L5.67. Refined by L5.96.
+  Named as grounds by: L5.67, L5.96
+  Rests on it in all: 3 lines (f7 chain uses L5.54)
+  Open items that would move it: O18.12
+
+L5.60  logic  chain/05-heat.3.md:85  (live)
+  From: D5.188, D11.86, D5.191, D11.84
+  Therefore: One controller most likely sets both the CPU row and the GPU cap on the Fold 7: they step together (D5.191), Samsung's limiter takes a user-space row (D5.188) and the GPU a user-space maximum (D11.86). The kernel's own trips cannot give run A's GPU states 6-8 at status 3 unless `sys-therm-0` passed 78 °C (which would also have paused cpu6-7) or a PMIC reached 95 °C, which nothing logged shows. So Samsung's closed heat manager, not the kernel's maps, is the likely writer [inferred]
+  Named as grounds by: L5.95
+  Open items that would move it: O10.17, O10.20
+
+L5.63  logic  chain/05-heat.3.md:88  (live)
+  From: D5.251, D5.192, D16.32, D6.23
+  Therefore: The kit's marks in degrees of skin, as the kit's code reads after the merge of 6 Dec 2026: the start check's (`heat check`, `heat wait`) 0.55 is 31.5 °C; `heat log`'s warm-start mark 0.70 is 36 °C; GameNative F7 patch 0001's 0.80 is 39 °C; Banana Native F7's 0.85 is 40.5 °C (just past light). A degree is 0.033 of headroom. Replaces L5.63: the start check's mark.
+  Named as grounds by: L5.70, L5.79, L5.81, L5.91
+  Rests on it in all: 9 lines (f7 chain uses L5.63)
+
+O9.5  open item  chain/09-next-data.md:15  (live)
+  The missing data: What the GPU clock floor costs on a cool phone. Answered in part: Samsung holds the app's CPU at 1,996 / 1,958 MHz at thermal status 0 (C5.13, a warm phone on 2 Dec); run A's rested start checks it Refined by O9.16.
+  How to get it: The first two minutes of run A's log (O9.2): the `GPU clock floor` line, the first `GPU MHz` number and the CPU caps. Then run B of [the proof plan](../research/12-fold7-heat-fix/08-proof-plan.md), section 4: `DM_VK_GPU_FLOOR_AUTO=0` (the old fixed floor) against no line, 10 minutes each in the light scene; watch for 20 fps sticking after a menu. The log's "KGSL_CONTEXT_PWR_CONSTRAINT added to 0" does not show that a floor took effect; only a one-second read of `min_pwrlevel` can, if the shell can read it (O11.2)
+  Needs: phone, cool start, game running: run A's log, then run B; adb only for a one-second floor read, if O11.2 finds the files readable
+  We expect: Same fps with either floor, but a lower first GPU MHz number in menus and a gentler headroom slope with the floor that follows the frame: on a REDMAGIC Astra (Adreno 830, Turnip, 30 cap) the floor held 832 MHz against 342–443 without it, at 30.1 fps both ways (D5.13) [inferred for this phone]. Builds 3 and 4: `KGSL 0 % (0)` in menus and loading, `KGSL 100 % (0)` in play (D5.30). The rested CPU pair: 1,996 / 1,958 again (C5.13)
+  It decides: C5.2, C5.13, L7.22: whether Keep GPU clock up stays off and the floor that follows the frame stays the default, and the rested CPU pair; O18.5's gpu-clock A/B asks the same of Keep GPU clock up
+  Named as grounds by: L5.84, L18.36
+
+S5.1  setting  chain/05-heat.md:137  (live)
+  Setting: The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec Refined by D5.141. Refined by L5.66. Refined by D5.347. Refined by D5.424.
+  Where: On its own magnetic sheet on the camera-side back, case off; powered from its own 40 W charger; Intelligent mode, lights off (D5.87); a colder mode only after O9.20 (condensation); never to pre-chill the phone
+  Effect: A Peltier plate cools only what it touches: on the rugged case it would cool the case. Retailer listings claim a drop of up to 50 °C; on this phone it turned status 3 and 22 fps into status 0 and 29–30 fps in Link's house (L5.31), and clean gains elsewhere run ×1.0 to ×1.43 (L5.27). The outdoor target needs moving air or a cooler for 30 minutes
+  State: in use: run E (4 Dec, D5.91, D5.92, D5.93), its mount slid (D5.89, D5.90); the clean A/B is O9.14
+  From: L5.4, L5.16, D5.31, D5.51, L5.27, L5.31, L5.35
+  Named as grounds by: L5.66, L5.72, L5.99, L5.106, S18.16
+  Open items that would move it: O9.8, O9.20, O9.26
+
+S5.2  setting  chain/05-heat.md:138  (live)
+  Setting: Play and rest with the phone open Refined by L5.88. Refined by D5.462.
+  Where: Unfold it and play on the inner screen; between runs rest it unfolded and standing
+  Effect: The 2 Dec session ran folded on the cover screen. The cooling model gives open about twice the folded rate (half the excess gone in 4 minutes against 8); folded against open is unmeasured
+  State: untested: run D (O9.8)
+  From: D5.34, D5.31, D5.40, D5.44
+  Named as grounds by: L5.88, L5.99, L5.106
+  Open items that would move it: O9.8, O9.44, O9.48

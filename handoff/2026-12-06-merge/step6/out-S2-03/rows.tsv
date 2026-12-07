@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D2.69	ok	research/06 sec 4 table row g (L230) and sec 1 table (L64); report dated 30 Nov 2026 (L11)	none	none
+D2.70	ok	research/06 sec 1 corrections table (L56); D3.5 shown	none	none
+D2.71	ok	research/07 sec 3.6 (L335) and sec 2 row (L103)	none	none
+D2.72	partly	research/06 sec 1 (L57); research/05 L91	"continuation of Hookshot" is not in report 06 section 1 (it says only that Longshot's changes are being merged into Hookshot); the wording comes from report 05's table row (L91), which the Source cell does not cite; report 07 calls Longshot a fork	Add "05, section 2 (table row Longshot: continuation of Hookshot)" to the Source cell
+D2.73	ok	research/06 sec 1 (L58)	none	none
+D2.74	ok	research/06 sec 1 (L64), sec 2.2 (L140)	none	none
+D2.75	partly	research/07 sec 7 (L506), sec 3.7 (L371)	Hookshot v3.0.1, forks Longshot, Mako, HeyListen, x86-64 and the README claim are in section 7; the GPL-3.0-or-later licence is in section 3.7 (L371: "its GitHub mirror's licence field; the HeyListen README"), not section 7, and is not stated in the line as secondhand	Source cell: "section 7; section 3.7 (licence)"
+D2.76	ok	research/fps/notes/prior-ocarina.md ledger prior-ocarina-12 (section 1); research/06 sec 4 row f (L229)	none	none
+D2.77	ok	research/fps/notes/prior-ocarina.md prior-ocarina-36 (section 3), L251; research/06 sec 2.2 (OoT Native); D3.48, D2.16 shown	none (Was-quote matches the ledger; the mark names D3.48, which does replace it)	none
+D2.78	ok	README of XDanfr/RaymanOriginsRecomp main fetched live 7 Dec (L59: stock XenonAnalyse finds 0, resolves all 173); research/10 heading L126, L130	none	none
+D2.79	ok	same README (L11, L31, L40, L41, L51: S23 Android 16 60 fps 19.5:9; A56 Xclipse 60 fps; Redmi 10C Adreno 610 runs, "Next: measure it")	none	none
+D3.4	ok	research/06 L117-119, L147 (sec 2.3), sec 2.1; research/07 L43, L90, L47 (sec 1, sec 2 row A)	none	none
+D3.5	ok	research/06 sec 1 corrections table L56-57, sec 4 rows d and f (L228-229), sec 2.2 L140; research/07 sec 7 L506	none	none
+D3.7	ok	Banana v0.3.54 41b24b42ee fetched: dm/games/0400486024DEC000/game.tsv L98-102, its README.md L67-69, Recommend.java L13-18, L94-114, L129-133; research/06 L59, sec 3.1; research/07 sec 3.2 (decode of 0x80320000 = 512.800.0 checked)	none	none
+D3.8	ok	research/07 sec 3.1 "Where the cost actually sits" (L134-140), research/06 L158-160	none	none
+D3.9	ok	research/06 L162, L90 (sec 3.1/3.2); research/07 L48-51 (driver facts), sec 3.2	none	none
+D3.11	partly	research/06 L132, L165; research/07 L68, L101; D18.100 (issue #357 is on an AYN Odin 3, Android 15)	Was-quote text matches the sources, but the label does not name the device behind the 66,085-map figure (#357 is an AYN Odin 3 per D18.100, an 8 Elite device), so a [8E] tag names only the S25 kills	Label: "[doc]; [8E] (12 GB Galaxy S25) for the kills; [8E] (AYN Odin 3) for the 66,085 map lines"
+D3.12	ok	research/06 L91, L104, L121, L164; research/07 L97-98	none	none
+D3.13	wrong	research/06 sec 3.3 (L187); research/07 sec 3.6 (L339); research/fps/notes/cross-framegen-upscaling.md L47 (M154FF, Android 17, Adreno "850"); research/STALE-FIXED.md L269; issues #97/#98 on git.eden-emu.dev: unreadable here (host blocked by the proxy)	Source cell names "00, section 3.6": there is no report 00 (research/ starts at 01); the frame-generation table with the 21-26 -> 14.7 figure is report 07, section 3.6. The "eager textures off" and "14.7 -> 26 fps without it" quotes from the issues could not be opened here	Source cell: "06, section 3.3; 07, section 3.6; Banana issues #97 (a comment) and #98, read 3 Dec 2026"
+D3.14	unsure	research/06 L166 (51 -> 62-64 C), research/07 L102, L303-311; Banana game README fetched at 41b24b42ee (L9: 30 fps in Link's house, 51 -> 62-64 C, uncapped 37-38 fps, 50 -> 74 C); Anka's current game note has changed	Banana half checks (51 -> 62-64 C, uncapped 37-38 fps, 50 -> 74 C, the frame step and its 28.3 ms return). Anka half: 0.61-0.62x at 13 fps, 1.00-1.02x with the stand-in, POCO F8 Pro, 14 Nov are in report 07 L304; "Deku Tree", "each run from 33.9 C" and "13.0-13.6 fps" appear in no report and in neither the live Anka README nor its current game note, so I could not settle them	Confirm "Deku Tree", "33.9 C" and "13.0-13.6" against Anka's game note of 14 Nov, or drop them to "at 13 fps"
+D3.18	unsure	research/07 L25, L91, L104; research/06 L123; D5.1 (0x80320027)	Checks: no Fold 7 data (L104), source pass web-search only (L25), #16 POCO F7 on Turnip Gen8 V38, readiness passed, maintainer reads game-code crash, link to #12 HONOR Magic7 Pro Turnip v32, both open (L91, 06 L123). Not found in any local source and the GitHub issue pages are blocked here: "Android 16", "about a second after start", "asked for a retry on Anka Turnip", "every number is from one POCO F8 Pro" (README)	Re-read Anka issues #16 and #12 for those four details
+D3.19	ok	research/fps/notes/ocarina-measurements.md claims 08 (L38), 09 (L39), M1 (L136-137); research/12-fold7-heat-fix/evidence/W12 L146-147 (SM-S931W Android 17, 0.3.13, 47.9); adreno-830 horizon.verify.md L169 (f61dec9117 = 512.800.64, 26 Mar 2026)	none	none
+D3.20	ok	research/fps/03 L104, L106; fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md rows 21, 24, 25 (L21-25)	none	none
+D3.22	ok	Banana v0.3.54 41b24b42ee fetched: GameSettings.java L45-48, 325-330, 353, 427, 1031-1046; MainActivity.java L827-828, 893-894, 1539, 1793; Prefs.java L260-271; GpuDriver.java L93-101, 206-235; strings.xml L294, 304, 368, 1051, 1114-1115, 1136, 1138, 1185-1186	none	none
+D3.24	ok	research/07 sec 2 row A (L90)	none	none
+D3.25	ok	research/07 sec 2 L93, L397	none	none
+D3.26	ok	research/07 L99; research/06 L121 (3 + 35 + 42,346/5/60 = about 141 min, total about 179 min)	none	none
+D3.27	ok	research/fps/05 L192 (Orbitals 19 to 15 fps; 1.75-2.5 ms); D3.13 shown	none	none
+D3.28	wrong	research/fps/01-action-plan.md sec 2.2 L105: "Hyrule Field walk 2,600 -> 1,445 draws and 21.6 -> 26.5 fps at 150; market 33.4 -> 24.7 ms at 50"; research/fps/03 L132 (21.6 fps at Auto against 26.5 at 150)	The fps before is 21.6, not 26.6: "26.6 to 26.5 fps" would show no gain	"at Medium (150) a Hyrule Field walk went from 2,600 to 1,445 draws and 21.6 to 26.5 fps"
+D3.29	partly	research/fps/notes/cross-pacing-measurement.md L156-159 (table "Banana Native (Ocarina)"), L252, L270	Figures match. Label: the 25,000-draw scene is "an Adreno 830", game and device not named in the source, so it is not an [8E] line naming a device	Label: "[other]; [other] (the 25,000-draw scene: an Adreno 830, device and game not named)"
+D3.30	ok	research/fps/03 L83 (25.1-25.3 fps, about 14.5 fps, last sentence); D3.20, D7.191 shown (D7.191 does refine it)	none	none
+D3.31	ok	research/fps/03 L258	none	none
+D3.32	ok	research/fps/notes/cross-framegen-upscaling.md rows 15-17 (L47-49); D7.79, D7.81 shown (21-26 fps = 38-48 ms, 14.7 = 68 ms checked)	none	none
+D3.33	ok	research/fps/notes/cross-framegen-upscaling.md rows 26-28 (L58-60)	none	none

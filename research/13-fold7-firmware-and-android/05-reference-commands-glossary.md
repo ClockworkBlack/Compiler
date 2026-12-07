@@ -10,31 +10,31 @@
 
 | Layer | Command | Expected on the owner's phone |
 |---|---|---|
-| Build ★ | `adb shell getprop ro.build.display.id` | `BP2A.250605.031.A3.F966U1UES…` (an SM-F966U on One UI 8.0 shows `BP2A.250605.031.A3.F966USQS8AZB6`) [F7: property dump] |
-| Build ID ★ | `getprop ro.build.id; getprop ro.build.version.incremental` | `BP2A.250605.031.A3` / `F966U1UES…` (One UI 8.5 is `BP4A.251205.006`, One UI 9 `CP2A.260605.016`) [F7; report: samfrew] |
-| Binary ★ | `getprop ro.boot.rp` | a number from 2 to 9 [F7: property dump, where it matched the build string]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* expect 5: `f7 doctor` read the build F966U1UES5AYJ3 on 2 Dec, which carries binary 5 [F7]; `ro.boot.rp` itself was not read |
+| Build ★ | `adb shell getprop ro.build.display.id` | `BP2A.250605.031.A3.F966U1UES…` (an SM-F966U on One UI 8.0 shows `BP2A.250605.031.A3.F966USQS8AZB6`) [F7-other: property dump] |
+| Build ID ★ | `getprop ro.build.id; getprop ro.build.version.incremental` | `BP2A.250605.031.A3` / `F966U1UES…` (One UI 8.5 is `BP4A.251205.006`, One UI 9 `CP2A.260605.016`) [F7-other: property dump; report: samfrew] |
+| Binary ★ | `getprop ro.boot.rp` | a number from 2 to 9 [F7-other: property dump, where it matched the build string]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* expect 5: `f7 doctor` read the build F966U1UES5AYJ3 on 2 Dec, which carries binary 5 [F7]; `ro.boot.rp` itself was not read |
 | Boot loader ★ | `getprop ro.bootloader` | the BL build string, `F966U1UES…` |
 | Baseband ★ | `getprop gsm.version.baseband` | the CP build string |
-| One UI ★ | `getprop ro.build.version.oneui` | `80000` (One UI 8.0) [F7: property dump] |
+| One UI ★ | `getprop ro.build.version.oneui` | `80000` (One UI 8.0) [F7-other: property dump] |
 | Patch, SDK ★ | `getprop ro.build.version.security_patch; getprop ro.build.version.sdk` | a 2025 or 2026 date / `36` [F7: the 1 December log] |
-| Codenames ★ | `getprop ro.product.board; getprop ro.product.device; getprop ro.board.platform` | `sun` / `q7q` / `sun` [F7: property dump] |
-| System image ★ | `getprop ro.build.product` | `qssi_64` [F7: property dump] |
-| Vendor ★ | `getprop ro.vendor.api_level; getprop ro.board.api_level; getprop ro.vendor.build.version.release` | `202404` / `202404` / `15` [F7: property dump]. Not "35", as the first draft had it |
-| A/B ★ | `getprop ro.build.ab_update; getprop ro.boot.slot_suffix; getprop ro.virtual_ab.enabled` | `true` / `_a` or `_b` [F7: property dump] / `true` [inferred] |
-| Lock state ★ | `getprop ro.boot.verifiedbootstate; getprop ro.boot.flash.locked; getprop ro.boot.other.locked; getprop ro.boot.warranty_bit` | `green` / `1` / `1` / `0` [F7: property dump] |
-| Hypervisor | `getprop ro.boot.hypervisor.protected_vm.supported; ls -l /dev/gunyah` | `true` [F7: property dump]; the device node is probably hidden from the shell [inferred] |
+| Codenames ★ | `getprop ro.product.board; getprop ro.product.device; getprop ro.board.platform` | `sun` / `q7q` / `sun` [F7-other: property dump] |
+| System image ★ | `getprop ro.build.product` | `qssi_64` [F7-other: property dump] |
+| Vendor ★ | `getprop ro.vendor.api_level; getprop ro.board.api_level; getprop ro.vendor.build.version.release` | `202404` / `202404` / `15` [F7-other: property dump]. Not "35", as the first draft had it |
+| A/B ★ | `getprop ro.build.ab_update; getprop ro.boot.slot_suffix; getprop ro.virtual_ab.enabled` | `true` / `_a` or `_b` [F7-other: property dump] / `true` [inferred] |
+| Lock state ★ | `getprop ro.boot.verifiedbootstate; getprop ro.boot.flash.locked; getprop ro.boot.other.locked; getprop ro.boot.warranty_bit` | `green` / `1` / `1` / `0` [F7-other: property dump] |
+| Hypervisor | `getprop ro.boot.hypervisor.protected_vm.supported; ls -l /dev/gunyah` | `true` [F7-other: property dump]; the device node is probably hidden from the shell [inferred] |
 | Kernel ★ | `adb shell uname -r` | `6.6.57-android15-8-…-4k` [report: samfrew] |
-| Page size ★ | `adb shell getconf PAGE_SIZE` (`PAGESIZE` also works) | `4096` [F7: property dump] |
-| CPU ★ | `adb shell cat /proc/cpuinfo` | `CPU implementer : 0x51`, `CPU part : 0x001`, and the `Features` line (open question 4) [F7: Geekbench] |
+| Page size ★ | `adb shell getconf PAGE_SIZE` (`PAGESIZE` also works) | `4096` [F7-other: property dump] |
+| CPU ★ | `adb shell cat /proc/cpuinfo` | `CPU implementer : 0x51`, `CPU part : 0x001`, and the `Features` line (open question 4) [F7-other: Geekbench] |
 | CPU clusters | `adb shell ls /sys/devices/system/cpu/cpufreq` | `policy0 policy6` [8E: upstream device tree; inferred]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* read on 2 Dec by `f7 doctor`: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] |
-| GPU driver ★ | `adb shell dumpsys SurfaceFlinger \| grep -i GLES` | `Qualcomm, Adreno (TM) 830, OpenGL ES 3.2 V@0800.39 …` [F7: W12] |
+| GPU driver ★ | `adb shell dumpsys SurfaceFlinger \| grep -i GLES` | `Qualcomm, Adreno (TM) 830, OpenGL ES 3.2 V@0800.39 …` [F7-other: W12, other owners' Fold 7 logs] |
 | Vulkan ★ | `adb shell cmd gpu vkjson` | `apiVersion` 1.3.284, driver version 0x80320027 [F7: the 1 December log] |
-| Driver packages ★ | `getprop ro.gfx.driver.0; getprop ro.gfx.driver.1` and `adb shell pm list packages -f \| grep -i -e gamedriver -e gpudrivers` | `com.samsung.gamedriver.sm8750` / `com.qualcomm.qti.gpudrivers.sun.api35` [F7: property dump]; paths for both (open question 16) |
+| Driver packages ★ | `getprop ro.gfx.driver.0; getprop ro.gfx.driver.1` and `adb shell pm list packages -f \| grep -i -e gamedriver -e gpudrivers` | `com.samsung.gamedriver.sm8750` / `com.qualcomm.qti.gpudrivers.sun.api35` [F7-other: property dump]; paths for both (open question 16) |
 | Driver choice | `adb shell dumpsys gpu --gpudriverinfo`; `adb shell settings get global updatable_driver_all_apps` | the system driver; `null` or `0` |
-| EGL ★ | `getprop ro.hardware.egl; getprop persist.graphics.egl` | `adreno` / empty (so system GLES is Qualcomm's, not ANGLE) [F7: property dump] |
+| EGL ★ | `getprop ro.hardware.egl; getprop persist.graphics.egl` | `adreno` / empty (so system GLES is Qualcomm's, not ANGLE) [F7-other: property dump] |
 | GPU clocks | `adb shell cat /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/kgsl/kgsl-3d0/max_gpuclk` | Hz. An app can read them on this phone [F7: Banana Native, 1 Dec]; whether adb's shell can is open question 13. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* it cannot read `gpuclk` on this firmware (`f7 doctor`, 2 Dec) [F7]; `max_gpuclk` was not tried |
 | ART ★ | `adb shell pm list packages --apex-only --show-versioncode` | `com.google.android.art` with its version code (changes monthly) |
-| ART settings | `getprop dalvik.vm.isa.arm64.variant` | `oryon` [F7: property dump] |
+| ART settings | `getprop dalvik.vm.isa.arm64.variant` | `oryon` [F7-other: property dump] |
 | Play system update ★ | Settings › About phone › Software information › Google Play system update | a date |
 | Display | `adb shell dumpsys display \| grep -i -e mode -e refresh` | modes for both panels, 1–120 Hz [vendor] |
 | Fold state | `adb shell cmd device_state print-states` and `print-state` | the list of states (open question 11) |

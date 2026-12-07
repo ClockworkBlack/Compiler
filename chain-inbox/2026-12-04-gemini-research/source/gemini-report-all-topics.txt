@@ -1,0 +1,2072 @@
+Unrooted Galaxy Z Fold 7 Thermal,
+Profiling, Power, Memory, and
+Benchmark Reference Report
+Because the session topic selector ([FILL IN]) at the end of your prompt was left open, this
+report covers all seven topics organized into your three planned session groups (Session 1:
+Topics 1–2; Session 2: Topics 3–4; Session 3: Topics 5–7) using your exact line-by-line audit
+structure. Every entry in each Findings table is restricted to a single verifiable claim, assigned
+strictly one scope label ([F7], [8E], [Samsung] with device name, [other], [doc], or [inferred] with
+explicit premises), and paired with its full URL, date where shown, repository/file/symbol path for
+code, and short verbatim quote so your Claude verification session can check each lead
+cheaply at its source.
+Three cross-cutting mechanisms explain your December 4, 2026 measurements on the Galaxy
+Z Fold 7 (SM-F966U1, codename q7q, sm8750/sun). First, One UI 8 runs two largely
+independent thermal loops: Android's ThermalManagerService computes normalized
+headroom via DEGREES_BETWEEN_ZERO_AND_ONE = 30.0f anchored to Status 3
+(SEVERE, 45 °C on your device), yielding (SKIN - 15) / 30, while Samsung's userspace daemon
+com.sec.android.sdhms (SSRM/SIOP) computes front and back Linear Regression Prediction
+(LRP) virtual skin estimates (SKINF, SKINB) heavily weighted toward the PCB processor
+thermistor (AP) and clamps your 19.2 MHz-multiple Oryon CPU and Adreno 830 clocks via
+Qualcomm Perf HAL locks starting around 37 °C (headroom ~0.73), while kernel cooling_device
+states and KGSL thermal_pwrlevel remain at 0. Second, hardware teardowns report that
+Samsung removed the Fold 6's vapor chamber on the 4.2 mm Fold 7, leaving only graphite
+film, thermal paste, a small pad, and a reported mid-frame air gap over the
+processor—explaining why your magnetic Peltier cooler over the lower battery bay chills that
+cell to 16 °C while cooling the top-mounted SoC only laterally. Third, your 20 GiB swap space
+and 4.7 GiB post-restart swap usage do not persist across reboots on flash: /data/per_boot is
+wiped with a new ephemeral encryption key on every boot, and Android 14–16's
+CachedAppOptimizer freezes and compacts newly started One UI 8 background processes into
+/dev/block/zram0 shortly after sys.boot_completed=1.
+The main evidentiary limitation in public sources is that Samsung's SM-F966U1 (q7q)
+open-source kernel archive is not mirrored on public GitHub repositories as of December 2026,
+and Samsung's exact LRP sensor weights and paired (policy0, policy6) SIOP clock tables
+reside inside proprietary userspace (com.sec.android.sdhms) rather than GPL kernel code.
+Fortunately, SDHMS prints its live SIOP:: sensor and SKINF/SKINB/LRP values to unrooted
+logcat, and /system APKs can be pulled over adb without root, allowing direct empirical
+verification on your handset.
+
+Session 1, Topic 1: Samsung SKIN Temperature
+Virtual Sensor and Headroom Math
+Samsung's SKIN channel in dumpsys thermalservice is not a raw glass-mounted NTC
+thermistor; it is a userspace virtual surface-temperature estimate maintained by
+com.sec.android.sdhms and exposed through the Qualcomm/Samsung vendor Thermal HAL to
+Android's ThermalManagerService. Because the main-board processor thermistor (AP) sits
+millimeters from the SM8750 package and carries substantial positive weight in the regression,
+SKIN reacts within 10 seconds to a scene load and drops 9 °C within 3 minutes of stopping,
+even while the battery cells (BAT, SUBBAT) move much more slowly.
+
+A. Findings
+ID                     Claim                   Label                   Source (URL, date,
+                                                                       quote)
+T1-01                  The US Unlocked         [F7]                    Lead (device model
+                       Galaxy Z Fold 7                                 index): Repo
+                       (SM-F966U1) uses                                KHwang9883/MobileM
+                       Samsung device                                  odels, file
+                       codename q7q.                                   brands/samsung_globa
+                                                                       l_en.md
+                                                                       (https://github.com/KH
+                                                                       wang9883/MobileModel
+                                                                       s/blob/master/brands/s
+                                                                       amsung_global_en.md,
+                                                                       Oct 2026 / "2 months
+                                                                       ago"): "Galaxy Z Fold7
+                                                                       ( q7q ): ... SM-F966U1 :
+                                                                       Galaxy Z Fold7 US
+                                                                       Unlocked.".
+T1-02                  The Galaxy Z Fold 7     [F7]                    Lead (XDA system
+                       (SM-F966) runs on                               property dump):
+                       Qualcomm's sm8750                               https://xdaforums.com/t
+                       (sun) platform.                                 /request-galaxy-z-fold-7
+                                                                       -system-props-dump-n
+                                                                       o-root-needed.4781263
+                                                                       / (date not shown):
+                                                                       "[ro.gfx.driver.0]:
+                                                                       [com.samsung.gamedri
+                                                                       ver.sm8750]".
+T1-03                  AOSP's                 [doc]                    Repo
+                       ThermalManagerServic                            platform/frameworks/ba
+                       e                                               se, file
+                       (TemperatureWatcher.u                           services/core/java/com/
+                       pdateTemperatureThre                            android/server/power/T
+                       sholdLocked) maps                               hermalManagerService
+                       ThrottlingSeverity.SEV                          .java, method
+                       ERE (thermal status 3)                          updateTemperatureThr
+                       to a fixed normalized                           esholdLocked
+                       headroom threshold of                           (https://android.googles
+                       1.0f.                                           ource.com/platform/fra
+                                                                       meworks/base/+/maste
+ID      Claim                   Label                   Source (URL, date,
+                                                        quote)
+                                                        r/services/core/java/co
+                                                        m/android/server/power
+                                                        /ThermalManagerServi
+                                                        ce.java, date not
+                                                        shown): "if (severity ==
+                                                        ThrottlingSeverity.SEV
+                                                        ERE) {
+                                                        mHeadroomThresholds
+                                                        [severity] = 1.0f;
+                                                        continue; }".
+T1-04   ThermalManagerServic [doc]                      Repo
+        e defines                                       platform/frameworks/ba
+        DEGREES_BETWEEN                                 se, file
+        _ZERO_AND_ONE =                                 services/core/java/com/
+        30.0f, establishing a                           android/server/power/T
+        linear scale of 0.1                             hermalManagerService
+        headroom units per 3.0                          .java, constant
+        °C below the SEVERE                             DEGREES_BETWEEN
+        threshold.                                      _ZERO_AND_ONE
+                                                        (https://android.googles
+                                                        ource.com/platform/fra
+                                                        meworks/base/+/maste
+                                                        r/services/core/java/co
+                                                        m/android/server/power
+                                                        /ThermalManagerServi
+                                                        ce.java, date not
+                                                        shown): "private static
+                                                        final float
+                                                        DEGREES_BETWEEN
+                                                        _ZERO_AND_ONE =
+                                                        30.0f;" and "//
+                                                        headroom to
+                                                        temperature
+                                                        conversion: 3C every
+                                                        0.1 headroom
+                                                        difference".
+T1-05   Given your Fold 7's     [inferred] (from T1-03, Repo
+        SEVERE (status 3)       T1-04, and measured platform/frameworks/ba
+        threshold of 45.0 °C,   45 °C status-3          se, file
+        TemperatureWatcher.n threshold)                 services/core/java/com/
+        ormalizeTemperature                             android/server/power/T
+        produces the exact 0 s                          hermalManagerService
+        headroom relation                               .java, method
+        \text{headroom} = 1.0 -                         normalizeTemperature
+        \frac{45.0 -                                    (https://android.googles
+ID      Claim                      Label           Source (URL, date,
+                                                   quote)
+        T_{\text{SKIN}}}{30.0} =                   ource.com/platform/fra
+        \frac{T_{\text{SKIN}} -                    meworks/base/+/284ec
+        15.0}{30.0}.                               c71fda8/services/core/j
+                                                   ava/com/android/server
+                                                   /power/ThermalManage
+                                                   rService.java?autodive
+                                                   =0%2F%2F%2F, date
+                                                   not shown): "float
+                                                   normalizeTemperature(f
+                                                   loat temperature, float
+                                                   severeThreshold) {".
+T1-06   ThermalManagerServic [doc]                 Repo
+        e supports linear slope                    platform/frameworks/ba
+        forecasting from 0 to 60                   se, file
+        seconds                                    services/core/java/com/
+        (DEFAULT_FORECAS                           android/server/power/T
+        T_SECONDS = 10),                           hermalManagerService
+        computing both 0 s                         .java, constants
+        current headroom and                       DEFAULT_FORECAST
+        10 s forecasted                            _SECONDS and
+        headroom in callback                       HEADROOM_CALLBA
+        snapshots rate-limited                     CK_MIN_INTERVAL_M
+        to 5000 ms                                 ILLIS
+        (HEADROOM_CALLB                            (https://android.googles
+        ACK_MIN_INTERVAL_                          ource.com/platform/fra
+        MILLIS) or 0.03f (0.9                      meworks/base/+/maste
+        °C) changes.                               r/services/core/java/co
+                                                   m/android/server/power
+                                                   /ThermalManagerServi
+                                                   ce.java, date not
+                                                   shown): "public static
+                                                   final int
+                                                   DEFAULT_FORECAST
+                                                   _SECONDS = 10;" and
+                                                   "public static final int
+                                                   HEADROOM_CALLBA
+                                                   CK_MIN_INTERVAL_M
+                                                   ILLIS = 5000;".
+T1-07   Samsung kernels        [Samsung] (Galaxy   Repo ianmacd/d2s, file
+        expose PCB NTC         Note 10             arch/arm64/boot/dts/sa
+        thermistors—including SM-N970F/N975F)      msung/exynos9820-d2
+        sec-ap-thermistor near                     _common.dtsi, node
+        the application                            sec_thermistor
+        processor—via                              (https://github.com/ian
+        drivers/hwmon/sec_the                      macd/d2s/blob/master/
+ID      Claim                   Label                   Source (URL, date,
+                                                        quote)
+        rmistor.c, mapping ADC                          arch/arm64/boot/dts/sa
+        values to temperature                           msung/exynos9820-d2
+        via device-tree                                 _common.dtsi, date not
+        adc_array lookup                                shown):
+        tables.                                         "samsung,sec-thermist
+                                                        or"; status = "okay";
+                                                        thermistor_name =
+                                                        "sec-ap-thermistor";.
+T1-08   Samsung Device           [Samsung] (One UI test Lead (forensic analysis
+        Health Management        device)                blog):
+        Service                                         https://bebinary4n6.blo
+        (com.sec.android.sdhm                           gspot.com/2026/01/insi
+        s) logs device                                  de-android-samsung-d
+        thermistors in tenths of                        hms-extracting.html
+        a degree Celsius (°C ×                          (Jan 10, 2026):
+        10) into its thermal_log                        "Temperatures are
+        SQLite                                          stored in degrees
+        TEMPERATURE table                               Celsius × 10, so divide
+        (skin_temp, ap_temp,                            by 10 to get °C." and
+        bat_temp, usb_temp,                             "some columns may
+        chg_temp, pa_temp,                              aggregate readings
+        wifi_temp), aggregating                         from multiple sensors
+        multiple physical                               depending on the
+        sensors into composite                          Hardware.".
+        readings depending on
+        hardware.
+T1-09   One UI SDHMS SIOP:: [Samsung] (Galaxy A25 Lead (Samsung
+        logcat records show      5G & One UI devices) community & logcat
+        Samsung computing                               dumps):
+        front (SKINF / LRF) and                         https://community.sams
+        back (SKINB / LRB)                              ung.com/de/conversati
+        Linear Regression                               ons/galaxy-a-serie/gala
+        Prediction (LRP, plus                           xy-a25-5g-wlan-extrem-
+        secondary                                       instabil/eu_11197370
+        LRP2/LRF2/LRB2                                  (date not shown):
+        channels on multi-zone                          "SIOP:: AP:294
+        devices) from AP, BAT,                          BAT:271 USB:269
+        SUBBAT, USB, CHG,                               CHG:300 PA:283
+        PA, CP, and WIFI, with                          CP:283 WIFI:289
+        SKIN normally                                   BLK:0 SUBBAT:0
+        matching LRP and                                SKIN:293 SKINF:288
+        max(SKINF, SKINB)                               SKINB:293 LRP:293"
+        (occasionally differing                         and
+        by 0.2–0.6 °C on                                https://gist.github.com/
+        devices with a CF                               OswaldoMobreyAzur/cf
+ID      Claim                   Label                    Source (URL, date,
+                                                         quote)
+        channel).                                        3453bae0fd5c5398bcb
+                                                         78a4084c1b9
+                                                         ("SKIN:391 SKINF:385
+                                                         SKINB:387").
+T1-10   Earlier Samsung SSRM [Samsung] (Galaxy S8) Lead (developer
+        SIOP:: logs print an                             logcat):
+        explicit window                                  https://stackoverflow.co
+        parameter (W:15)                                 m/questions/51250568/
+        beside Predicted                                 samsung-galaxy-s8-an
+        Surface Temperature                              droid-7-0-and-up-stoppi
+        (PST), indicating                                ng-network-traffic (date
+        short-window                                     not shown):
+        smoothing on the                                 "D/SSRM:y: SIOP:: AP
+        surface-temperature                              = 270, PST = 270
+        estimator.                                       (W:15), CP = 266, CUR
+                                                         = -92, LCD = 0".
+T1-11   Because AP carries a [inferred] (from T1-07, Lead (One UI logcat):
+        large weight in             T1-09, One UI SIOP:: https://www.scribd.com/
+        SKINF/SKINB (in One log, and user Fold 7 10 document/646256076/
+        UI SIOP:: logs, AP:553 s / 3 min                 mff (date not shown):
+        [55.3 °C] pulls SKIN to measurements)            "SIOP:: AP:553
+        351 [35.1 °C] while                              BAT:301 USB:295
+        BAT:301 [30.1 °C] and                            CHG:420 PA:425.
+        USB:295 [29.5 °C]                                WIFI:405 CF:333
+        remain cool), a sudden                           BLK:0 SUBBAT:0
+        AP transient during                              SKIN:351 SKINF:351
+        heavy scene load pulls                           SKINB:345 LRP:351".
+        virtual SKIN up by ~4
+        °C in 10 s and lets it fall
+        9 °C (45 °C to 36 °C)
+        within 3 min of
+        stopping—far faster
+        than bulk chassis glass
+        or battery mass
+        equilibrates.
+T1-12   Qualcomm's AIDL             [doc]                Repo
+        Thermal HAL                                      LineageOS/android_ha
+        (android.hardware.ther                           rdware_qcom_thermal,
+        mal-service.qti,                                 file thermalConfig.cpp,
+        thermalConfig.cpp)                               commit 3fe1e59
+        defines                                          (https://github.com/Line
+        TemperatureType::SKI                             ageOS/android_hardwa
+        N sensor mappings and                            re_qcom_thermal/com
+        hotThrottlingThresholds                          mits?after=181d4d6259
+        specifically for sun                             b1eb9f822bc38234cb0
+ID                        Claim                   Label                 Source (URL, date,
+                                                                        quote)
+                          (SM8750).                                     1becb952363+69,
+                                                                        2025–2026):
+                                                                        "thermal-hal: Update
+                                                                        hal thresholds for skin
+                                                                        type for sun".
+T1-13                     Qualcomm-based          [Samsung] (Galaxy S23 Repo
+                          Samsung flagships ship series SM8550)         LineageOS/android_de
+                          both Qualcomm's                               vice_samsung_sm8550
+                          vendor/bin/thermal-engi                       -common, file
+                          ne-v2 daemon and                              proprietary-files.txt
+                          Samsung's vendor                              (https://github.com/Line
+                          thermal HAL                                   ageOS/android_device
+                          (vendor.samsung.hard                          _samsung_sm8550-co
+                          ware.thermal) in                              mmon/blob/lineage-24.
+                          /vendor.                                      0/proprietary-files.txt,
+                                                                        2026):
+                                                                        "vendor/bin/thermal-en
+                                                                        gine-v2
+                                                                        vendor/etc/init/init_ther
+                                                                        mal-engine-v2.rc
+                                                                        vendor/etc/init/vendor.s
+                                                                        amsung.hardware.ther
+                                                                        mal@1.0-service.rc".
+B. What This Suggests We Test on Our Phone
+     1.​ Stream live SDHMS SIOP:: regression inputs and sub-models over wireless adb:
+         Run adb logcat -v time -s SDHMS:* SSRM:* across a 3-minute heavy-load ramp and
+         3-minute cooldown (once bare, once with the BR62 cooler). Expect periodic SIOP:: lines
+         printing AP, BAT, SUBBAT, USB, CHG, PA, WIFI, SKIN, SKINF, SKINB, and LRP (plus
+         foldable secondary wing channels such as LRP2, LRF2, LRB2, AP2 if present) in °C × 10.
+         Fitting ordinary least squares across ~50 logged samples will recover your Fold 7's
+         empirical LRP sensor weights without root and show whether SKINF (front/inner screen)
+         stays elevated when the BR62 chills BAT/SKINB on the rear glass.
+     2.​ Verify 0 s vs 10 s forecast argument in Banana Native's headroom logger: Check the
+         forecastSeconds argument Banana Native passes to
+         PowerManager.getThermalHeadroom(int) (or whether it reads onHeadroomChange's 10 s
+         forecastHeadroom) and compare its 5-second log against (T_{\text{SKIN}} - 15)/30 from
+         simultaneous adb shell dumpsys thermalservice snapshots. If Banana Native uses 0,
+         logged headroom will match (T_{\text{SKIN}} - 15)/30 identically; if it uses the 10 s
+         forecast, headroom will lead (T_{\text{SKIN}} - 15)/30 by roughly +0.13 during a +4 °C /
+         10 s ramp.
+     3.​ Pull the world-readable SDHMS APK and check system properties without root: Run
+         adb shell getprop | grep -iE 'sdhms|ssr[span_1](start_span)[span_1](end_span)m|siop|lrp',
+         then locate and pull the system package via adb shell pm path com.sec.android.sdhms
+         and adb pull <apk_path> ./sdhms.apk. Even on a locked user build, /system APKs are
+        readable by shell, allowing offline inspection of com.sec.android.sdhms.thermal.siop for
+        q7q LRP constants.
+
+C. Not Found and Uncertain
+Exact SM-F966U1 (q7q) LRP regression weights, time-filter constants, and
+/vendor/etc/thermal-engine* configuration files were not found in public web or source
+repositories. Searches across GitHub (WildKernels/Samsung_Kernels,
+WildKernels/Samsung_KernelSU_SUSFS, Samsung-QTI/android_hardware_qcom_thermal,
+LineageOS/android_hardware_qcom_thermal, BuSung-dev repositories), XDA Forums, and
+AOSP confirmed that no public GitHub mirror of Samsung's SM-F966U1 open-source kernel
+archive (opensource.samsung.com) or q7q device tree exists as of December 2026, and
+Samsung's LRP surface-temperature coefficients live in proprietary userspace
+(com.sec.android.sdhms / /vendor/etc/) rather than the GPL kernel. Reading /vendor/etc/
+directly on-device if blocked by SELinux requires root (or unpacking an official
+F966U1UES5AYJ3 firmware archive offline), whereas adb logcat -s SDHMS:* and adb pull on
+sdhms.apk require no root.
+
+Session 1, Topic 2: Samsung Throttling Rules, Clock
+Steps, and Status Hysteresis
+On One UI 8, clock stepping during gameplay is governed by com.sec.android.sdhms
+(SSRM/SIOP) through Qualcomm Perf HAL locks rather than Linux kernel thermal_zone cooling
+states or Android Thermal Status. Because SDHMS begins stepping ceilings down around SKIN
+≈ 37 °C (headroom ≈ 0.73), CPU and GPU caps move substantially while Android Thermal
+Status is still 0 (NONE, <38 °C), and at three mid-tier steps Samsung caps the power-dense
+2-core Oryon Prime cluster (policy6) slightly below the 6-core Mid cluster (policy0).
+
+A. Findings
+ID                        Claim                   Label                Source (URL, date,
+                                                                       quote)
+T2-01                     On One UI 8,           [Samsung] (Galaxy Tab Lead (empirical GitHub
+                          com.sec.android.sdhms S8 Ultra, One UI 8)    issue):
+                          (SSRM) enforces CPU                          https://github.com/Droid
+                          and GPU clock ceilings                       -Deck/DroidDeck/issue
+                          by holding Qualcomm                          s/64 (2026): "the
+                          Perf HAL                                     persistent process
+                          (vendor.perfservice)                         keeps running and
+                          locks (0x40ce0000 and                        keeps its locks, and the
+                          0x40ce0200), and pm                          package is back to
+                          disable-user                                 enabled within about a
+                          com.sec.android.sdhms                        minute. So SSRM can't
+                          does not remove the                          be removed without
+                          clamp because the                            root.".
+                          persistent uid=1000
+ID      Claim                 Label                 Source (URL, date,
+                                                    quote)
+        daemon keeps its locks
+        and re-enables its
+        package within ~1
+        minute.
+T2-02   On a One UI 8            [Samsung] (Galaxy Lead (empirical GitHub
+        Snapdragon 8 Elite       S25, One UI 8)    issue):
+        phone (Galaxy S25)                         https://github.com/Droid
+        clamped to 0.96–1.36                       -Deck/DroidDeck/issue
+        GHz (policy0), 1.40                        s/64 (2026): "thermal
+        GHz (policy6), and 222                     status MODERATE,
+        MHz GPU at SKIN ~42                        SKIN ~42 C, and every
+        °C (MODERATE),                             /sys/class/thermal/cooli
+        every                                      ng_device*/cur_state at
+        /sys/class/thermal/cooli                   0 for kgsl and the cpu
+        ng_device*/cur_state                       policies — the kernel
+        node for kgsl and CPU                      thermal framework was
+        policies read 0,                           not applying it.".
+        confirming the clock
+        steps were applied by
+        userspace sdhms
+        rather than the Linux
+        kernel thermal
+        framework.
+T2-03   Samsung Qualcomm [Samsung] (Galaxy Tab Repo
+        kernels ship the vendor S9 Ultra Wi-Fi)    samsung-gts9u/android
+        module cpufreq_limit.ko                    _device_samsung_gts9
+        (drivers/cpufreq/cpufreq                   uwifi, file modules.load
+        _limit.c) to arbitrate                     (https://github.com/sam
+        userspace CPU                              sung-gts9u/android_de
+        frequency ceiling                          vice_samsung_gts9uwi
+        requests above                             fi/blob/lineage-23.2/mo
+        standard cpufreq                           dules.load, date not
+        governors.                                 shown):
+                                                   "cpufreq_limit.ko
+                                                   qcom_lpm.ko".
+T2-04   Qualcomm's Adreno        [doc]             Repo kernel/msm, file
+        KGSL driver                                drivers/gpu/msm/kgsl_p
+        (drivers/gpu/msm/kgsl_                     wrctrl.c
+        pwrctrl.c) enforces                        (https://android.googles
+        /sys/class/kgsl/kgsl-3d0                   ource.com/kernel/msm/
+        /thermal_pwrlevel as a                     +/android-msm-mako-3
+        kernel/hardware GPU                        .4-jb-mr1-kgsl/drivers/g
+        power-level floor                          pu/msm/kgsl_pwrctrl.c,
+        (pwr->pwrlevels[pwr->t                     date not shown):
+        hermal_pwrlevel].gpu_f                     "pwr->pwrlevels[pwr->t
+ID      Claim                  Label                   Source (URL, date,
+                                                       quote)
+        req) that caps whatever                        hermal_pwrlevel].gpu_f
+        clock userspace                                req);".
+        governors request.
+T2-05   On recent Galaxy        [Samsung] (Galaxy S25 Lead (developer
+        flagships, KGSL         Ultra / S26)          benchmark doc): Repo
+        thermal_pwrlevel stays                        john-rocky/LiteRT-Mod
+        at 0 during ordinary                          els, file
+        SKIN-based SDHMS                              docs/LITERT_CONVE
+        throttling and steps                          RSION_GUIDE.md
+        upward (0 -> 7 ... 10)                        (https://github.com/john
+        only when on-die GPU                          -rocky/LiteRT-Models/bl
+        temperature (kgsl                             ob/main/docs/LITERT_
+        temp) approaches                              CONVERSION_GUIDE
+        ~96–104 °C.                                   .md, date not shown):
+                                                      "the S26 GPU reached
+                                                      ~104 °C (kgsl temp )
+                                                      after about 8 s with the
+                                                      screen on,
+                                                      thermal_pwrlevel went
+                                                      0 → 7 … 10".
+T2-06   On One UI 8, sdhms      [Samsung] (Galaxy Tab Lead (empirical GitHub
+        provides a ~14 s        S8 Ultra, One UI 8)   issue):
+        launch boost upon app                         https://github.com/Droid
+        foregrounding during                          -Deck/DroidDeck/issue
+        which CPU and GPU                             s/64 (2026): "Launch
+        ceilings open fully                           boost: for ~14 s after
+        before dropping to the                        an app launch the
+        sustained SIOP clamp.                         ceilings open fully (2.50
+                                                      / 3.00 GHz, GPU 818
+                                                      MHz), then drop back
+                                                      to the clamp.".
+T2-07   On tested One UI 8      [Samsung] (Galaxy Tab Lead (empirical GitHub
+        firmware                S8 Ultra, One UI 8)   issue):
+        (X900XXSBEZH3),                               https://github.com/Droid
+        d[span_72](start_span)[                       -Deck/DroidDeck/issue
+        span_72](end_span)um                          s/64 (2026): "dumpsys
+        psys performance_hint                         performance_hint
+        reports Hint Session                          reports Hint Session
+        Support: false (making                        Support: false on this
+        ADPF hint sessions a                          firmware.".
+        no-op), and disabling
+        Game Optimizing
+        Service
+        (com.samsung.android.
+        game.gos), enabling
+ID      Claim                     Label              Source (URL, date,
+                                                     quote)
+        Game Booster
+        Performance mode, or
+        spoofing benchmark
+        package names
+        (com.antutu.benchmark
+        .full, com.tencent.ig) did
+        not alter sdhms's
+        sustained clamp.
+T2-08   Qualcomm SM8750            [8E]              Lead (verified SM8750
+        (sun) uses a 2-cluster                       daemon): Repo
+        Oryon CPU topology                           mayusi/Calibrate-SoC,
+        (policy0 = 6                                 file README.md
+        secondary/Mid cores at                       (https://github.com/may
+        3532800 kHz factory                          usi/Calibrate-SoC,
+        ceiling; policy6 = 2                         2026): "SM8750 ( sun
+        Prime cores at                               ), Adreno 830 ... with
+        4320000 kHz standard                         sysfs back to exact
+        factory ceiling, raised to                   factory ( 4320000 /
+        4473600 kHz on "for                          3532800 / 1100000000
+        Galaxy" silicon).                            )".
+T2-09   Oryon-L Prime cores [8E]                     Lead (die analysis
+        (2.1 mm²) occupy                             summary):
+        2.47× the die area of                        https://www.reddit.com/
+        Oryon-M Mid cores                            r/hardware/comments/1
+        (0.85 mm²).                                  h1xk2x/geekerwan_%E
+                                                     9%AB%98%E9%80%9
+                                                     Ax_elite%E6%B7%B1
+                                                     %E5%BA%A6%E5%88
+                                                     %86%E6%9E%90%E5
+                                                     %B9%B4%E5%BA%A
+                                                     6%E6%9C%80%E8%8
+                                                     7%AA%E4%BF%A1cp
+                                                     u_qualcomm_x_elite/
+                                                     (2024): "Snapdragon 8
+                                                     Elite. N3E. 124 mm²
+                                                     Oryon-L = 2.1 mm²,
+                                                     Oryon-M = 0.85 mm²".
+T2-10   Every number in your [inferred] (from T2-01, Calculated from 19,200
+        Fold 7's 12 CPU cap    T2-02, T2-08, T2-09, kHz XO multipliers
+        pairs (960/1017 up to and user Fold 7 cap    (50×–184× on policy0,
+        3072/3513 and full     pairs)                53×–233× on policy6)
+        3532/4473 MHz) is an                         combined with T2-01
+        exact integer multiple                       and T2-08.
+        (50× to 233×) of
+        Qualcomm's 19.2 MHz
+ID      Claim                   Label                   Source (URL, date,
+                                                        quote)
+        (19,200 kHz) XO clock
+        across (policy0,
+        policy6) truncated to
+        MHz (960000/1017600
+        through
+        3532800/4473600
+        kHz); at three middle
+        steps (1785/1689,
+        1996/1958, 2745/2649
+        MHz) SDHMS caps
+        policy6 Prime below
+        policy0 Mid to curb
+        Prime dynamic power,
+        and this paired
+        schedule resides in
+        proprietary userspace
+        sdhms rather than
+        public kernel source.
+T2-11   Because SDHMS            [inferred] (from T1-05, Inferred from
+        (SIOP) steps clock       T1-06, T2-01, and user ThermalManagerServic
+        caps on its own          Fold 7 headroom/cap e.java
+        SKIN/LRP schedule        measurements)           (https://android.googles
+        starting around 37.0 °C                          ource.com/platform/fra
+        (headroom = 0.733)                               meworks/base/+/maste
+        while Android Thermal                            r/services/core/java/co
+        Status 1 (LIGHT) does                            m/android/server/power
+        not trip until 38.0 °C                           /ThermalManagerServi
+        (headroom = 0.767, or                            ce.java) and
+        10 s forecasted                                  DroidDeck#64
+        headroom 0.80 during                             ("Thermal status stayed
+        a ramp), CPU and GPU                             0 throughout.").
+        caps step down inside
+        Thermal Status 0.
+T2-12   In Qualcomm's AIDL       [doc]                   Repo
+        Thermal HAL                                      LineageOS/android_ha
+        (thermalUtilsNetlink.cpp                         rdware_qcom_thermal,
+        , functions                                      file
+        ThermalUtils::Notify                             thermalUtilsNetlink.cpp,
+        and                                              functions Notify and
+        VirturalSensorEventPar                           VirturalSensorEventPar
+        se), a tripped severity                          se
+        level does not clear                             (https://github.com/Line
+        downward during                                  ageOS/android_hardwa
+        cooling until                                    re_qcom_thermal/blob/l
+        temperature drops                                ineage-24.0/thermalUtil
+ID      Claim                   Label                   Source (URL, date,
+                                                        quote)
+        strictly below a                                sNetlink.cpp, commit
+        separate clear                                  5f80c22, 2025): "int
+        threshold (temp <                               severity =
+        sens.trip_sensor_thres                          cmnInst.estimateSeveri
+        holds_clr).                                     ty(sens);" and "temp <
+                                                        sens.trip_sensor_thres
+                                                        holds_clr".
+T2-13   In                       [doc]                  Repo
+        ThermalManagerServic                            platform/frameworks/ba
+        e.java                                          se, file
+        (ThermalHalAidlWrapp                            services/core/java/com/
+        er.notifyThrottling and                         android/server/power/T
+        setStatusLocked),                               hermalManagerService
+        global thermal status                           .java, methods
+        (mStatus) tracks the                            notifyThrottling and
+        highest throttlingStatus                        setStatusLocked
+        reported across all HAL                         (https://android.googles
+        sensors.                                        ource.com/platform/fra
+                                                        meworks/base/+/maste
+                                                        r/services/core/java/co
+                                                        m/android/server/power
+                                                        /ThermalManagerServi
+                                                        ce.java, date not
+                                                        shown): "Temperature
+                                                        svcTemperature = new
+                                                        Temperature(temperatu
+                                                        re.value,
+                                                        temperature.type,
+                                                        temperature.name,
+                                                        temperature.throttlingSt
+                                                        atus);" and
+                                                        "setStatusLocked(new
+                                                        Status);".
+T2-14   Global Thermal Status [infer[span_37](start_sp Inferred from T2-12
+        remains 3 (SEVERE) an)[span_37](end_span (thermalUtilsNetlink.cpp
+        while SKIN already       )red] (from T2-12,     ) and T2-13
+        reads 42 °C during       T2-13, and user Fold 7 (ThermalManagerServi
+        cooldown either          cooldown               ce.java).
+        because SKIN's           measurement)
+        SEVERE hysteresis
+        clear threshold
+        (trip_sensor_thresholds
+        _clr) sits ≥3.0 °C below
+        45.0 °C (clearing at or
+        just below 42.0 °C) or
+ID                        Claim                    Label                 Source (URL, date,
+                                                                         quote)
+                          because a
+                          slower-cooling sensor
+                          (BAT, SUBBAT, or PA)
+                          has not yet dropped
+                          below its own status-3
+                          clear threshold.
+B. What This Suggests We Test on Our Phone
+     1.​ Isolate hysteresis vs multi-sensor hold during Status 3 cooldown: Heat the bare Fold
+         7 to Status 3 (SKIN ≥ 45 °C), close Banana Native, and run adb shell dumpsys
+         thermalservice every 5 s until Thermal Status returns to 0. Inspect each sensor's
+         individual mStatus= field (SKIN, AP, BAT, SUBBAT, USB, CP, PA) inside Current
+         temperatures from HAL:. If mName=SKIN still reports mStatus=3 at mValue=42.0 while all
+         other sensors report 0–2, the lag is SKIN's own trip_sensor_thresholds_clr deadband; if
+         SKIN already reports mStatus=2 while BAT or PA reports mStatus=3, the lag is
+         multi-sensor max-aggregation.
+     2.​ Verify Perf HAL locks, kernel cooling states, hardware OPPs, and ADPF status
+         without root: While throttled in-session, run adb shell dumpsys
+         v[span_38](start_span)[span_38](end_span)endor.perfservice, adb shell "head -n 1
+         /sys/class/thermal/cooling_device*/type /sys/class/thermal/cooling_device*/cur_state",
+         adb shell "cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies
+         /sys/devices/system/cpu/cpufreq/policy6/scaling_available_frequencies", and adb shell
+         dumpsys performance_hint. Expect cooling_device*/cur_state and thermal_pwrlevel to
+         read 0 (confirming sdhms userspace clamping), scaling_available_frequencies to list
+         exact 19,200 kHz steps up to 3532800 and 4473600 kHz, and dumpsys performance_hint
+         to settle whether Fold 7 One UI 8 also reports Hint Session Support: false.
+     3.​ Test Galaxy Store Thermal Guardian (+2 °C threshold) and Game Booster Labs
+         without root: Toggle Thermal Guardian's threshold slider to +2 °C and test Game
+         Booster's "Alternate game performance management" across a 5-minute ramp. Expect
+         Thermal Guardian to shift SDHMS's SKIN step boundary upward by ~1–2 °C (holding
+         3.53/4.47 GHz above headroom = 0.73), whereas DroidDeck#64 suggests Game Booster
+         / GOS toggles may leave non-whitelisted emulators unchanged on One UI 8.
+
+C. Not Found and Uncertain
+Samsung's exact SDHMS hold timers (in seconds) and raw trip_sensor_thresholds_clr numbers
+for SM-F966U1 were not found in public repositories
+(Samsung-QTI/android_hardware_qcom_thermal,
+LineageOS/android_hardware_qcom_thermal, AOSP ThermalManagerService.java, and
+Samsung kernel mirrors). Note that TemperatureThreshold.aidl only passes
+hotThrottlingThresholds and coldThrottlingThresholds (sub-zero ambient limits, not hot-throttling
+hysteresis clear points) to framework dumpsys. Polling dumpsys thermalservice every 5
+seconds on cooldown measures your phone's exact empirical clear temperatures without root,
+whereas reading /vendor/etc/ thermal configs directly requires root or firmware image extraction.
+Session 2, Topic 3: Profiling GPU and CPU Frame
+Time Without Root on Android 16
+In your 12 fps (83.3 ms/frame) outdoor scene at Status 0 and full clocks, 48.5 ms GPU busy
+plus 43 ms host CPU sums to 91.5 ms ≈ 83.3 ms, pointing to near-total CPU–GPU
+serialization (e.g., the host render thread stalling on synchronous occlusion-query readbacks
+instead of pipelining frame N+1 while Adreno renders frame N) alongside potential
+GMEM-to-system-RAM thrashing from "split pass" across ~3,100 draws. Because you build
+Banana Native yourself, you can separate release-speed profiling (<profileable
+android:shell="true" /> + developerdriver.enable) from heavyweight frame-debugger builds
+(android:debuggable="true").
+
+A. Findings
+ID                      Claim                   Label                  Source (URL, date,
+                                                                       quote)
+T3-01                   Qualcomm's              [doc]                  https://www.qualcomm.
+                        Snapdragon Profiler                            com/developer/blog/20
+                        (Windows/Linux via                             25/08/optimize-perform
+                        Qualcomm Package                               ance-and-graphics-for-
+                        Manager 3, QPM3)                               adreno-gpu-low-power-
+                        supports Snapdragon 8                          gaming (Aug 2025):
+                        Elite / Adreno 830                             "Access over 150
+                        (SM8750) and exposes                           hardware performance
+                        150+ hardware                                  counters across the
+                        counters across                                CPU, GPU, and
+                        Realtime, Trace                                memory subsystems.".
+                        Capture, and
+                        draw-by-draw Snapshot
+                        Capture modes for
+                        Vulkan and OpenGL
+                        ES.
+T3-02                   Snapdragon Profiler     [doc]                  https://docs.qualcomm.
+                        release notes                                  com/bundle/publicresou
+                        (v2018.2+) state Vulkan                        rce/topics/80-71528-1/p
+                        Trace works on                                 rofiler_release_notes_a
+                        non-rooted devices                             rchive.html?product=16
+                        (when launching a                              01111740010426
+                        debuggable app),                               (v2018.2): "Improved
+                        though Qualcomm's                              Vulkan Trace
+                        older FAQ warns some                           functionality to work on
+                        Vulkan hardware                                non-rooted devices."
+                        metrics may require                            and
+                        adb root if blocked by                         https://docs.qualcomm.
+                        commercial driver                              com/bundle/publicresou
+                        permissions.                                   rce/topics/80-71528-1/p
+ID      Claim                     Label    Source (URL, date,
+                                           quote)
+                                           rofiler_faq.html?product
+                                           =1601111740010426:
+                                           "Why don't I see Vulkan
+                                           metrics? * On Android,
+                                           make sure you have
+                                           ADB root access.".
+T3-03   Snapdragon Profiler's [doc]        https://docs.qualcomm.
+        Rendering Stages trace             com/bundle/publicresou
+        track shows                        rce/topics/80-78185-2/
+        per-surface whether                mobile_best_practices.
+        Adreno renders in tiled            html (date not shown):
+        on-chip Binning mode               "Snapdragon Profiler
+        or slow Direct                     'Rendering Stages'
+        system-memory mode                 metric in Trace capture
+        and whether subpasses              identifies the mode
+        merged, while                      these surfaces are
+        shader/stall counters              being rendered with,
+        separate % Time                    and if proper merging
+        Compute from % Time                has been done." and
+        Shading Fragments, %               https://docs.qualcomm.
+        Time Shading Vertices,             com/nav/home/sdp.htm
+        % Stalled on System                l?product=1601111740
+        Memory (target <2%),               035277: "% Time
+        and % Vertex Fetch                 Compute ... % Stalled
+        Stall.                             on System Memory".
+T3-04   Known Snapdragon           [doc]   https://docs.qualcomm.
+        Profiler issues include            com/bundle/publicresou
+        app OOM crashes if                 rce/topics/80-71528-1/p
+        hardware metrics are               rofiler_release_notes_a
+        enabled during a                   rchive.html?product=16
+        Vulkan Snapshot on                 01111740010426
+        memory-constrained                 (v2020.1): "The app
+        runs, qprof single-client          may still crash if
+        errors (This capability            metrics are selected
+        does not allow                     with the snapshot,
+        concurent clients), high           however." and Lead
+        overhead on (Slow To               (Qualcomm forum on 8
+        Trace) counters, and               Elite):
+        leftover Vulkan debug              https://mysupport.qualc
+        settings if Profiler exits         omm.com/supportforum
+        abnormally.                        s/s/question/0D5dK000
+                                           009elccSAA/may-i-ask-
+                                           how-to-download-snap
+                                           dragon-profiler-i-have-a
+                                           lready-registered-but-i-
+ID      Claim                   Label    Source (URL, date,
+                                         quote)
+                                         cannot-find-the-downlo
+                                         ad-link (2025): "This
+                                         capability does not
+                                         allow concurent
+                                         clients.".
+T3-05   Adreno Offline          [doc]    https://www.qualcomm.
+        Compiler (AOC)                   com/developer/blog/20
+        (available standalone            25/08/optimize-perform
+        via QPM3 and inside              ance-and-graphics-for-
+        Snapdragon Profiler)             adreno-gpu-low-power-
+        compiles SPIR-V,                 gaming (Aug 2025):
+        HLSL, and GLSL                   "AOC accepts compiled
+        shaders offline without          SPIR-V shaders, and
+        root, reporting ALU              will also directly accept
+        instruction counts,              shader code written in
+        register footprint, and          HLSL (High-Level
+        memory stall estimates.          Shading Language)
+                                         and GLSL (OpenGL
+                                         Shading Language).".
+T3-06   Android GPU              [doc]   https://developer.androi
+        Inspector (AGI,                  d.com/agi/supported-de
+        v2025-3.3.3) mandates            vices (Feb 26, 2026):
+        a physical USB cable,            `"Samsung Galaxy S21
+        debuggable or                    series
+        <meta-data
+        android:name="com.an
+        droid.graphics.develop
+        erdriver.enable"
+        android:value="true" />,
+        and zero
+        VK_LAYER_KHRONO
+        S_validation errors;
+        while one AGI doc
+        states Android 12+
+        devices are expected to
+        pass validation, its
+        supported-device table
+        stops at Galaxy S21
+        (Adreno 660), its
+        quickstart warns
+        unlisted drivers are
+        "most likely
+        incompatible with AGI",
+        and Google now
+        designates Android
+ID      Claim                  Label   Source (URL, date,
+                                       quote)
+        Performance Analyzer
+        as its replacement for
+        system profiling.
+T3-07   Perfetto (traced on    [doc]   https://perfetto.dev/doc
+        Android 16) defines            s/data-sources/gpu
+        gpu.counters,                  (date not shown): "GPU
+        gpu.renderstages               producers commonly
+        (graphics and compute          register data sources
+        slices with                    with a
+        event_wait_ids),               hardware-specific
+        vulkan.memory_tracker          suffix, e.g.
+        , and ftrace                   gpu.counters.adreno or
+        power/gpu_frequency +          gpu.renderstages.mali.
+        gpu_mem/gpu_mem_to             The tracing service
+        tal, requiring exact           uses exact name
+        hardware-suffixed              matching, so the trace
+        producer names (e.g.,          config must use the
+        gpu.counters.adreno),          same suffixed name."
+        though Perfetto's docs         and
+        note standalone                https://perfetto.dev/doc
+        Android GPU                    s/: "We have some
+        stage/counter support          support for GPU render
+        is limited outside             stages and GPU
+        vendor/AGI producers.          counters recording on
+                                       Android, but these
+                                       features are better
+                                       supported by Android
+                                       GPU Inspector".
+T3-08   RenderDoc captures [doc]       https://developer.androi
+        Vulkan frames on               d.com/games/develop/v
+        unrooted Android when          ulkan/tools-and-advanc
+        android:debuggable="tr         ed-features (date not
+        ue" is                         shown): "It supports
+        enabled—providing              Vulkan on Android well
+        pass/dispatch                  although your
+        inspection, mesh/buffer        application has to be
+        views,                         set as debuggable for it
+        overdraw/framebuffer           to work." and "One of
+        inspection, -gVS               the main advantages of
+        SPIR-V shader                  GFXReconstruct is that
+        debugging, and replay          it lets you use it on your
+        draw timers—whereas            released application
+        GFXReconstruct                 (when you have turned
+        records Vulkan API             off
+        traces even when               android:debuggable).".
+ID      Claim                  Label                  Source (URL, date,
+                                                      quote)
+        android:debuggable is
+        turned off.
+T3-09   On Android 16           [Samsung] (Galaxy A54 Lead (RenderDoc
+        (confirmed on           5G, Android 16)       GitHub issue #3825
+        Samsung Galaxy A54                            with maintainer
+        5G with RenderDoc                             diagnosis):
+        1.43), Android Vulkan                         https://github.com/bald
+        loader bug                                    urk/renderdoc/issues/3
+        issuetracker.google.co                        825 (Apr 15, 2026):
+        m/issues/422817344                            "You're suffering from
+        causes vkCreateDevice                         this bug in the Android
+        to fail with                                  loader:
+        VK_ERROR_INITIALIZ                            https://issuetracker.goo
+        ATION_FAILED under                            gle.com/issues/422817
+        RenderDoc unless the                          344. The workaround is
+        app requests Vulkan                           to request a Vulkan 1.1
+        API version 1.1 or                            API version when
+        higher when creating                          creating the instance.".
+        its VkInstance (and
+        multi-surface apps
+        must select the Vulkan
+        window via Cycle
+        Active Window).
+T3-10   Unrooted Android 11+ [doc]                    https://developer.androi
+        apps can load external                        d.com/ndk/guides/grap
+        Vulkan layers either                          hics/validation-layer
+        via                                           (Dec 3, 2026): "The
+        android:debuggable="tr                        target app is
+        ue" (allowing run-as                          debuggable. This
+        <pkg> file staging, at                        option results in more
+        the cost of slower                            debug information, but
+        debuggable runtime) or                        might negatively affect
+        via <meta-data                                the performance of
+        android:name="com.an                          your app." and
+        droid.graphics.develop                        "Because the settings
+        erdriver.enable"                              you apply persist
+        android:value="true" />                       across device reboots,
+        on API 30+ builds,                            you may want to clear
+        controlled by settings                        the settings after the
+        put global keys                               layers are loaded:".
+        (enable_gpu_debug_la
+        yers, gpu_debug_app,
+        gpu_debug_layers,
+        gpu_debug_layer_app)
+        that persist across
+ID                         Claim                   Label                   Source (URL, date,
+                                                                           quote)
+                           reboots until deleted.
+T3-11                      AOSP simpleperf         [doc]                   Repo
+                           profiles C++ and                                platform/system/extras,
+                           Java/ART CPU                                    file
+                           callstacks on unrooted                          simpleperf/doc/READM
+                           Android 10–16 at full                           E.md
+                           release speed when                              (https://android.googles
+                           <profileable                                    ource.com/platform/sys
+                           android:shell="true" />                         tem/extras/+/master/si
+                           is in                                           mpleperf/doc/README
+                           AndroidManifest.xml                             .md, date not shown):
+                           and adb shell setprop                           "On Android >= Q, we
+                           security.perf_harden 0                          can used simpleperf
+                           is set, supporting                              shipped on device to
+                           on-device DWARF                                 profile released Android
+                           stack unwinding (-g)                            apps, with <profileable
+                           and --trace-offcpu to                           android:shell=\"true\"
+                           capture off-CPU                                 />." and "Support
+                           blocking stacks (futex,                         tracing both on CPU
+                           fence waits, page                               time and off CPU time
+                           faults).                                        with --trace-offcpu
+                                                                           option.";
+                                                                           prebuilts/simpleperf/RE
+                                                                           ADME.md: "$adb shell
+                                                                           setprop
+                                                                           security.perf_harden 0".
+B. What This Suggests We Test on Our Phone
+     1.​ Maintain two distinct Banana Native APK build variants: Configure a "Profileable
+         Release" build (-O3/LTO, android:debuggable="false", <profileable android:shell="true" />,
+         and <meta-data android:name="com.android.graphics.developerdriver.enable"
+         android:value="true" />) for accurate simpleperf, Perfetto, and Vulkan timestamp timing,
+         and a separate "Debuggable" build (android:debuggable="true", ensuring
+         VkApplicationInfo::apiVersion >= VK_API_VERSION_1_1 for Android 16 compatibility)
+         strictly for RenderDoc and Snapdragon Profiler attachment.
+     2.​ Profile the 43 ms host CPU frame time over wireless adb with simpleperf
+         --trace-offcpu: With the BR62 cooler keeping clocks at 3.53/4.47 GHz in the 12 fps
+         outdoor view, run adb shell setprop security.perf_harden 0 and execute NDK
+         app_profiler.py -p <banana_pkg> -r "-e task-clock -g --trace-offcpu --duration 10 -f 4000".
+         Expect the on-CPU vs off-CPU flamegraphs (report_html.py) to show immediately how
+         much of the 43 ms is active command recording / guest JIT / zram page-fault
+         decompression versus off-CPU thread stalls (vkWaitForFences / vkGetQueryPoolResults
+         waiting on "split pass" occlusion queries).
+     3.​ Isolate "split pass" GMEM resolves vs compute-mesh emulation on the 48.5 ms
+         GPU side: First, toggle Banana Native's occlusion-query "split pass" setting OFF in that
+        exact view while emitting vkCmdWriteTimestamp + vkCmdBeginDebugUtilsLabelEXT
+        around compute mesh-emulation dispatches and render passes. Second, run adb shell
+        perfetto --query | grep -iE 'gpu|adreno|vulkan' to inspect what Perfetto producers driver
+        512.800.39 registers. Third, connect via USB-C and capture a 2-second Snapdragon
+        Profiler Trace (Rendering Stages, % Time Compute, % Time Shading Fragments, %
+        Stalled on System Memory) plus a metrics-off RenderDoc frame capture. Expect
+        Rendering Stages and % Stalled on System Memory to jump dramatically when "split
+        pass" splits tiling passes across ~3,100 draws, and always clear
+        enable_gpu_debug_layers via adb shell settings delete global afterward.
+
+C. Not Found and Uncertain
+The exact perfetto --query GPU producer strings exposed by Qualcomm's 512.800.39 system
+driver on commercial One UI 8.0 (SM-F966U1), whether Android Performance Analyzer beta
+validates Adreno 830, and which specific Vulkan hardware counters inside Snapdragon Profiler
+still require adb root on One UI 8 were not found in public documentation (perfetto.dev/docs,
+developer.android.com/agi, docs.qualcomm.com). Running adb shell perfetto --query and
+attaching Snapdragon Profiler in Trace mode settles the first and third items without root;
+resolving kernel-space C symbols (kallsyms) inside simpleperf callchains requires root.
+
+Session 2, Topic 4: Measuring Whole-Phone Power
+Without Root
+Unrooted power telemetry on Samsung phones requires careful unit and topology checks
+because Samsung's sec_battery driver departs from AOSP's microampere standard in dumpsys
+battery, and the Galaxy Z Fold 7 uses a dual-cell battery architecture (2,210 mAh + 2,226 mAh).
+Cross-validating current now against Charge counter over a 15-minute unplugged
+discharge—and against a hardware USB-C PD wattmeter using One UI's "Pause USB PD
+Charging When Gaming" bypass mode—anchors your software readings to physical watts.
+
+A. Findings
+ID                        Claim                    Label                   Source (URL, date,
+                                                                           quote)
+T4-01                     AOSP's                  [doc]                    https://developer.androi
+                          BatteryManager                                   d.com/reference/androi
+                          specifies                                        d/os/BatteryManager.ht
+                          BATTERY_PROPERTY                                 ml#BATTERY_PROPE
+                          _CURRENT_NOW and                                 RTY_CURRENT_NOW
+                          BATTERY_PROPERTY                                 (date not shown):
+                          _CURRENT_AVERAG                                  "Instantaneous battery
+                          E in microamperes                                current in
+                          (µA) (positive = net                             microamperes, as an
+                          current entering                                 integer." and Repo
+                          battery; negative = net                          platform/frameworks/ba
+                          current discharging)                             se, file
+ID      Claim                  Label                 Source (URL, date,
+                                                     quote)
+        and                                          core/java/android/os/Ba
+        BATTERY_PROPERTY                             tteryManager.java
+        _ENERGY_COUNTER                              (https://android.googles
+        in nanowatt-hours                            ource.com/platform/fra
+        (nWh), with the                              meworks/base/+/androi
+        averaging window set                         d10-release/core/java/a
+        by fuel-gauge hardware                       ndroid/os/BatteryMana
+        configuration.                               ger.java): "negative
+                                                     values indicate net
+                                                     current discharging
+                                                     from the battery. The
+                                                     time period over which
+                                                     the average is
+                                                     computed may depend
+                                                     on the fuel gauge
+                                                     hardware and its
+                                                     configuration.".
+T4-02   Departing from AOSP [Samsung] (Galaxy S21 Lead (community
+        healthd's µA output,     FE / Galaxy Watch / dumps & Samsung
+        Samsung's sec_battery One UI devices)        kernel source):
+        stack                                        https://www.reddit.com/
+        (drivers/battery_v2/sec                      r/GalaxyWatch/comme
+        _battery.c) and                              nts/1b4nmx0/any_simil
+        dumpsys battery report                       ar_feature_to_view_bat
+        current now in                               tery_health/ (2024):
+        milliamperes (mA)                            "voltage: 3747 (bat.
+        (positive = charging,                        voltage in mV, ie.
+        negative =                                   3.747V) temperature:
+        discharging), voltage in                     319 (31.9°C) current
+        millivolts (mV),                             now: -552 (current flow
+        temperature in °C × 10,                      in milliAmps (mA), will
+        and Charge counter in                        go positive while on a
+        microampere-hours                            charger)",
+        (µAh).                                       https://community.e.fou
+                                                     ndation/t/how-to-find-re
+                                                     al-baterry-health-capaci
+                                                     ty-on-samsung-phones/
+                                                     77583 ("Charge
+                                                     counter: 4459500 ...
+                                                     voltage: 4313 ... current
+                                                     now: 307"), and Repo
+                                                     ianmacd/d2s, file
+                                                     drivers/battery_v2/sec_
+                                                     battery.c
+                                                     (https://github.com/ian
+ID      Claim                     Label                    Source (URL, date,
+                                                           quote)
+                                                           macd/d2s/blob/master/
+                                                           drivers/battery_v2/sec_
+                                                           battery.c:
+                                                           "POWER_SUPPLY_PR
+                                                           OP_CURRENT_NOW,
+                                                           POWER_SUPPLY_PR
+                                                           OP_CURRENT_AVG,")
+                                                           .
+T4-03   The Galaxy Z Fold 7     [F7]                       Lead (teardown report):
+        splits its battery into                            https://www.phonerepai
+        two separate cells: a                              rguru.com/news/samsu
+        2,210 mAh main                                     ng-galaxy-z-fold-7-tear
+        battery and a 2,226                                down-amp-eu-repairabil
+        mAh secondary battery                              ity-score-is-it-really-a-c
+        (4,436 mAh combined).                              (Jul 30, 2025):
+                                                           "Samsung split the Z
+                                                           Fold 7’s battery into two
+                                                           separate cells: Main
+                                                           battery: 2,210 mAh
+                                                           (long and slim)
+                                                           Secondary battery:
+                                                           2,226 mAh".
+T4-04   Unplugged                  I_{\text{now, mA}}(t)   \times V_{\text{mV}}(t)
+        motherboard input                                  \times 10^{-6}\text{
+        power from                                         W}$, and integrating $
+        dum[span_153](start_s
+        pan)[span_153](end_sp
+        an)psys battery is
+        $P_{\text{bat}}(t) =
+T4-05   Published smartphone I                             $ measures power
+        battery models report                              delivered into the
+        pack/cell internal                                 phone's PMIC,
+        resistance of                                      excluding internal cell
+        0.060–0.160 Ω at 25 °C                             I^2 R_{\text{int}}
+        governed by Arrhenius                              heating (which rises
+        temperature sensitivity                            when the BR62 chills a
+        (6500 J/mol); terminal                             cell to 16 °C).
+        $V \times
+T4-06   On a dummy battery         [8E]                    https://geekerwanbenc
+        with the display off (idle                         hmark.com/cpu-single-
+        = 0.05–0.1 W),                                     core-efficiency-curve/
+        Geekerwan measured                                 (2026): "Whole-board
+        a single Snapdragon 8                              power measured with a
+        Elite Oryon Prime core                             dummy battery and the
+        (policy6) drawing 8.34                             screen off. The test
+ID      Claim                     Label           Source (URL, date,
+                                                  quote)
+        W board power at peak                     environment is clean:
+        clock in SPEC CPU                         idle board draw is only
+        2026 float (Peak Score:                   0.05–0.1W" (table row
+        8.31), and an Oryon                       Snapdragon 8 Elite
+        Mid core (policy0)                        (Qualcomm): Prime
+        scoring 2.16 in SPECint                   Float Peak Power: 8.34
+        at 1.0 W board power.                     W, Mid Integer at 1W
+                                                  2.16).
+T4-07   Under full 8-core CPU [8E]                https://www.notebookch
+        load, Notebookcheck                       eck.net/Qualcomm-Sna
+        measured the                              pdragon-8-Elite-Gen-5-
+        Snapdragon 8 Elite                        vs-Dimensity-9500-and
+        consuming 17 W, while                     -Apple-A19-Pro-in-effici
+        Geekerwan reported                        ency-analysis.1123883.
+        that capping                              0.html (Sep 25, 2025;
+        Snapdragon 8 Elite                        updated Oct 5, 2026):
+        multi-core CPU power                      "...compared to the 12
+        to ~6 W matches the                       watts of the Apple A19
+        full 11 W multi-core                      Pro or the 17 watts of
+        performance of                            the Snapdragon 8
+        Snapdragon 8 Gen 3.                       Elite." and Lead
+                                                  (Geekerwan review
+                                                  transcript):
+                                                  https://filmot.com/sideb
+                                                  yside/GkJCWncZbJc/e
+                                                  n/en/English/English/%
+                                                  E9%AA%81%E9%BE
+                                                  %998+Elite%E9%A6%
+                                                  96%E5%8F%91%E8%
+                                                  AF%84%E6%B5%8B%
+                                                  EF%BC%9A%E8%83
+                                                  %BD%E6%95%88%E6
+                                                  %9C%89%E5%A4%9A
+                                                  %E5%A5%BD%EF%B
+                                                  C%9F/%E6%9E%81%
+                                                  E5%AE%A2%E6%B9
+                                                  %BEGeekerwan ("8
+                                                  Elite only needs more
+                                                  than 6W ... to achieve
+                                                  the performance of
+                                                  8Gen3 at full power of
+                                                  11W.").
+T4-08   Whole-device Metrahit [Samsung] (Galaxy   https://www.notebookch
+        Energy measurements S25)                  eck.net/index.php?id=1
+        on Samsung Galaxy                         27065&specs[]=344751
+ID      Claim                  Label                  Source (URL, date,
+                                                      quote)
+        S25 (Snapdragon 8                             (Mar 28, 2025): "Power
+        Elite for Galaxy) record                      Consumption Idle
+        0.02 / 0.14 W                                 150cd/m2: 0.697 Watt*
+        Off/Standby, 0.697 W                          Power Consumption
+        Idle (150 cd/m²), 7.3 W                       Aztec Ruins Normal
+        in Geekbench 5.5 (150                         Offscreen: 14.1 Watt*
+        cd/m²), 14.1 W in                             Power Consumption
+        GFXBench Aztec Ruins                          Geekbench 5.5 Power
+        Normal Offscreen, and                         Consumption 150cd:
+        13.33 / 16.38 W                               7.3 Watt*" and `"Load
+        sustained/max Load.
+T4-09   In demanding 3D          [Samsung] (Galaxy S25 https://www.notebookch
+        gameplay (Wuthering Ultra)                     eck.net/Apple-iPhone-1
+        Waves / Genshin                                6-Pro-Max-outshines-G
+        Impact), Samsung                               alaxy-S25-Ultra-in-gami
+        Galaxy S25 Ultra                               ng-efficiency-and-therm
+        (Snapdragon 8 Elite for                        als-with-Wuthering-Wav
+        Galaxy) drew 7.2 W                             es-and-Genshin-Impact
+        whole-phone power.                             .957565.0.html (2025):
+                                                       "The iPhone continued
+                                                       to be more efficient,
+                                                       drawing only 5.4 watts
+                                                       compared to the S25
+                                                       Ultra's 7.2 watts".
+T4-10   One UI's "Pause USB [Samsung] (Galaxy S25 Lead (Samsung
+        PD Charging When         series / One UI)      community & settings
+        Gaming" toggle                                 guide):
+        (requiring a USB-PD                            https://www.youtube.co
+        PPS charger and                                m/watch?v=fx1VHG1_a
+        enabled via Battery /                          6k (date not shown):
+        Game Booster settings)                         "Find and tap Pause
+        routes power directly                          USB PD Charging
+        from USB-C to the                              When Gaming." and
+        motherboard while                              https://community.sams
+        bypassing battery                              ung.com/in/conversatio
+        charging (I_bat ≈ 0                            ns/Tech-Talk/Gaming-in
+        mA).                                           -Summer-Why-quot-By
+                                                       pass-Charging-quot-is-
+                                                       a-Lifesaver-%EF%B8%
+                                                       8F/r2_22240345 ("It
+                                                       sends power directly to
+                                                       the motherboard,
+                                                       bypassing the
+                                                       battery.").
+B. What This Suggests We Test on Our Phone
+  1.​ Determine fuel-gauge polling cadence and validate dual-cell current now scaling
+      unplugged: Poll adb shell dumpsys battery at 1 Hz for 60 s across an idle-to-game
+      transition to observe the exact register update interval of current now versus current_avg
+      (and verify units from your 0.3 W rest draw: ~ -75 confirms mA), then continue logging
+      every 5 s for 15 min (900 s). Compare integrated coulombs \frac{1}{3600}\sum
+      |I_{\text{now, mA}}(t_k)| \Delta t_k (in mAh) against \Delta(\text{Charge counter}) / 1000
+      (mAh). Agreement within ±5% confirms current now sums both 2,210 mAh and 2,226
+      mAh cells; a ~0.50 ratio indicates single-cell current reporting.
+  2.​ Cross-calibrate unplugged dumpsys battery watts with an inline USB-C PD meter
+      using "Pause USB PD Charging When Gaming": Even when normal sessions require
+      unplugged play, run a fixed 5-minute save-state checkpoint twice with the BR62 cooler
+      ON and manual screen brightness locked—once unplugged logging P_{\text{bat}} =
+      |I_{\text{now, mA}}| \times V_{\text{mV}} \times 10^{-6}, and once plugged into a PPS
+      supply through a USB-C PD wattmeter with "Pause USB PD Charging When Gaming"
+      enabled (confirming dumpsys battery shows current now near 0 mA). The ratio
+      P_{\text{USB}} / P_{\text{bat}} (~1.03–1.07 from DC-DC path efficiency) calibrates all
+      future unplugged runs to external meter accuracy.
+  3.​ Move battery sampling inside Banana Native's 5-second logger: Read
+      BatteryManager.getIntProperty(BATTERY_PROPERTY_CURRENT_NOW),
+      BATTERY_PROPERTY_CHARGE_COUNTER, and EXTRA_VOLTAGE directly in-app so
+      unplugged power runs can execute with Wi-Fi / wireless adb off, eliminating ~0.15–0.4 W
+      of wireless debugging radio overhead.
+
+C. Not Found and Uncertain
+Exact tabular (MHz -> Watts) step curves for every discrete SM8750 Oryon CPU and Adreno
+830 clock step were not found in public sources (geekerwanbenchmark.com, socpk.com
+threads, Notebookcheck, Qualcomm docs). While Geekerwan sweeps per-step frequencies on
+a dummy battery to plot continuous curves (8.34 W peak single Prime core, >15 W multi-core
+Geekbench 6, 4.6–7.0 W gaming), community reviewers note that Geekerwan publishes chart
+curves without raw per-MHz CSV tables. Subsystem PMIC rail counters (ODPM) are not
+exposed without root on Samsung Qualcomm hardware.
+
+Session 3, Topic 5: Thermal Mass, Heat Spreading in
+the Fold 7, Peltier Watts, and Dew Point
+Disassembly reports of the 4.2 mm-thin Galaxy Z Fold 7 (SM-F966U1) highlight a critical
+thermal trade-off compared with the Fold 6: to hit its ultra-thin profile, Samsung eliminated the
+copper vapor chamber and relied on pyrolytic graphite film, paste, and the aluminum
+frame—with Zack Nelson's teardown noting an air gap between the aluminum mid-frame and
+the graphite pad over the processor. Because the SM8750 main PBA sits at the top beside the
+triple-camera bump while your magnetic Peltier cooler (BR62) attaches lower on the rear Gorilla
+Glass Victus 2 directly over a battery cell, the cooler chills that cell to 16 °C while drawing
+processor heat laterally along thin graphite.
+Through-thickness heat extraction across the rear glass (0.33 K/W over 16 cm²) and adhesive
+magnetic plate (0.48 K/W, totaling 0.80 K/W ideal external resistance) is highly sensitive to
+flatness: even a 0.10 mm air gap caused by dust, warped PSA tape, or riding onto the
+camera-ring bezel adds 2.40 K/W (3.21 K/W total), quadrupling external interface resistance.
+Simultaneously, evaluating the Magnus–Tetens dew-point equation at your 20.6 °C room
+temperature shows that while the 16.0 °C internal battery cell stays above the dew point up to
+74.8% relative humidity, the 6–10 °C outer cold-plate rim crosses dew point above 40–50%
+RH—and leaving the Peltier powered when gameplay stops rapidly chills internal surfaces
+below ambient dew point.
+
+A. Findings
+ID                      Claim                   Label                   Source (URL, date,
+                                                                        quote)
+T5-01                   The Galaxy Z Fold 7    [F7]                     https://news.samsung.c
+                        (SM-F966) uses                                  om/global/samsung-gal
+                        Corning Gorilla Glass                           axy-z-fold7-raising-the-
+                        Victus 2 on the rear                            bar-for-smartphones
+                        cover, Corning Gorilla                          (Jul 2025): "Corning®
+                        Glass Ceramic 2 on the                          Gorilla® Glass Ceramic
+                        cover screen, and an                            2 is applied to the front
+                        Advanced Armor                                  of the device and
+                        Aluminum frame,                                 Corning® Gorilla®
+                        measuring 4.2 mm                                Glass Victus® 2 is
+                        thick unfolded (8.9 mm                          applied to the rear.",
+                        folded; note iFixit's                           https://www.sammobile.
+                        spec table transposed                           com/2025/07/09/samsu
+                        the folded/unfolded                             ng-ups-the-galaxy-z-fol
+                        labels) and weighing                            d-7s-durability-with-gori
+                        215 g.                                          lla-glass-ceramic-2/ (Jul
+                                                                        9, 2025): "coming in at
+                                                                        just 4.2mm when
+                                                                        unfolded", and
+                                                                        https://www.ifixit.com/D
+                                                                        evice/Samsug_Galaxy_
+                                                                        Z_Fold_7 ("Weighs 215
+                                                                        grams.").
+T5-02                   On the Galaxy Z Fold [F7]                       Lead (teardown report):
+                        7, Samsung replaced                             https://www.gizmochina
+                        the Carbon Fiber                                .com/2025/09/04/galax
+                        Reinforced Plastic                              y-z-fold-7-teardown-a-l
+                        (CFRP) display support                          ook-at-the-titanium-sup
+                        plate used from Fold 3                          port-structure-under-the
+                        through Fold 6 with a                           -display/ (Sep 4, 2025):
+                        thinner titanium back                           "Samsung’s use of a
+                        plate under the inner                           titanium back plate
+                        folding display.                                under the display".
+T5-03                   Samsung's official     [Samsung] (Galaxy Z      https://www.hardwarez
+ID      Claim                   Label      Source (URL, date,
+                                           quote)
+        Galaxy Z Fold 6          Fold 6)   one.com.sg/mobile/sma
+        teardown documented                rtphones/tech-news-sa
+        a copper vapor                     msung-galaxy-z-fold6-t
+        chamber 1.6× larger                eardown (Jul 25, 2024;
+        than the Fold 5's                  citing Samsung
+        alongside a single-layer           Newsroom): "What you
+        main PBA.                          do get to see, however,
+                                           is the 1.6x larger
+                                           vapour chamber for
+                                           better thermal
+                                           management.".
+T5-04   Independent Galaxy Z [F7]          Lead (teardown
+        Fold 7 teardowns report            reports):
+        that Samsung                       https://www.phonerepai
+        removed the vapor                  rguru.com/news/samsu
+        chamber, leaving only              ng-galaxy-z-fold-7-tear
+        graphite film, thermal             down-amp-eu-repairabil
+        paste, and a small                 ity-score-is-it-really-a-c
+        thermal pad, with Zack             (Jul 30, 2025): "Here’s
+        Nelson's disassembly               the real curveball:
+        highlighting an air gap            Samsung removed the
+        between the aluminum               vapor chamber cooling
+        mid-frame and the                  system. There’s only
+        graphite cooling pad               graphite film and a
+        over the processor                 small thermal pad." and
+        (though one unverified             https://www.gizmochina
+        forum comment                      .com/2025/09/04/galax
+        claimed a video                    y-z-fold-7-teardown-a-l
+        mentioned a vapor                  ook-at-the-titanium-sup
+        chamber, teardown                  port-structure-under-the
+        outlets and GSMArena               -display/ (Sep 4, 2025):
+        summaries corroborate              "Nelson highlighted a
+        graphite-only cooling).            clear air gap between
+                                           the aluminum
+                                           mid-frame and the
+                                           graphite cooling pad
+                                           over the processor.".
+T5-05   Synthetic Pyrolytic    [doc]       https://www.mouser.co
+        Graphite Sheets (PGS,              m/datasheet/2/315/AYA
+        Panasonic EYG                      0000CE2-64434.pdf
+        datasheet) achieve                 (Nov 2015): "Excellent
+        in-plane (a-b) thermal             thermal conductivity :
+        conductivity of 700                700 to 1950 W/(m·K) (2
+        W/(m·K) (100 µm thick)             to 5 times as high as
+        to 1950 W/(m·K) (10                copper, 3 to 8 time as
+ID      Claim                   Label                    Source (URL, date,
+                                                         quote)
+        µm thick)—2–5×                                   high as aluminum)" and
+        copper—but thinness                              https://industrial.panaso
+        (0.01–0.10 mm) limits                            nic.com/cdbs/www-data
+        total cross-sectional                            /pdf/AYA0000/AYA0000
+        conductance (k \cdot t                           C27.pdf: "A stripe,
+        \approx                                          folding line, etc.,
+        0.02\text{–}0.07\text{                           formed on the graphite
+        W/K}), and creases or                            sheet may affect its
+        fold lines degrade                               heat conductivity.".
+        conductivity.
+T5-06   Published smartphone [other]                      https://pmc.ncbi.nlm.nih
+        thermal models report                             .gov/articles/PMC1345
+        Li-ion battery specific                           6260/ (`"1100
+        heat of 1100 J/(kg·K),
+        ambient
+        convective/radiative
+        heat-transfer
+        coefficients (HTC) of
+        7.5–17.5 W/(m²·K), and
+        SoC thermal RC
+        parameters of τ = 30 s
+        (>10 s slow thermal
+        modes) and R_th = 2.0
+        °C/W.
+T5-07   Applying 850–950          [inferred] (from T5-01, Derived from 215 g split
+        J/(kg·K) composite        T5-04, T5-05, T5-06, across two 4.2 mm
+        specific heat to the Fold and user 3 min / 16 °C wings (0.215 kg × 900
+        7's 215 g mass gives Fold 7 measurements) J/(kg·K) = 193.5 J/K,
+        whole-phone heat                                  half-wing ~97 J/K) and
+        capacity 183–204 J/K,                             T5-04–T5-06.
+        but hinge isolation
+        restricts the active
+        SoC+battery wing to
+        ~90–105 J/K (matching
+        your 3-minute
+        bare-phone Status-3
+        trip); through-glass Biot
+        number is tiny
+        (\text{Bi}_z = \frac{h
+        L_{\text{glass}}}{k_{\tex
+        t{glass}}} \approx 0.005
+        \ll 0.1), whereas lateral
+        fin Biot number along
+        the vapor-chamber-less
+        158 mm wing exceeds
+ID      Claim                   Label                    Source (URL, date,
+                                                         quote)
+        0.1 (\text{Bi}_{xy} \sim
+        1\text{–}2), sustaining a
+        15–25 °C lateral
+        temperature drop
+        between the top SoC
+        and the 16 °C cooled
+        battery cell.
+T5-08   Thermoelectric cooler [inferred] (from BR62 https://www.ebay.com/it
+        (TEC) 35–40 W ratings specs, Analog Devices m/198708686345
+        (BR62: Ø 60.5 × 34.2 TEC derating physics, ("Model · BR62 ...
+        mm, 104 g) specify        and T4-08/T4-09        Dimensions · φ60.5 ×
+        electrical input power gaming watts)             34.2 mm ; Weight · 104
+        (P_{\text{in}}), not                             g"),
+        cooling power (Q_c);                             https://www.kryozon.co
+        because hot-side                                 m/blogs/cooling-hub/ph
+        rejection Q_h = Q_c +                            one-cooler-explained-w
+        P_{\text{in}} drives a                           hen-you-need-tec-cooli
+        small air-cooled                                 ng ("Electrical input
+        heatsink to ~45–55 °C                            rating, not measured
+        (\Delta T_{\text{TEC}}                           cooling power"), and
+        \approx                                          https://www.analog.com
+        35\text{–}45\text{ K}                            /en/resources/technical
+        against single-stage                             -articles/what-to-do-for-
+        \Delta T_{\max} \approx                          higher-power-thermoel
+        65\text{–}75\text{ K})                           ectric-cooling-using-a-p
+        where Q_c falls linearly                         eltier-device.html:
+        toward zero, real heat                           "However, it will
+        pumped through phone                             decrease linearly as the
+        back glass is ~5–10 W                            Delta T increases until,
+        (matching your Fold 7's                          at some point, Qc =
+        ~7–9 W gaming load                               zero.".
+        minus ~2 W screen
+        convection).
+T5-09   Corning's Gorilla Glass [inferred] (from Corning https://www.corning.co
+        Victus 2 Product          Victus 2 PI sheet      m/microsites/csm/gorill
+        Information sheet         thickness range and 1D aglass/PI_Sheets/Gorill
+        specifies cover glass Fourier conduction)        a_Glass_Victus_2_PI_
+        thicknesses of 0.4 mm                            Sheet.pdf (date not
+        – 1.2 mm; by 1D                                  shown): "0.4 mm – 1.2
+        Fourier conduction R =                           mm." and
+        \frac{L}{k A} over a 16                          https://ranvoo.com/blog
+        cm² (40 × 40 mm)                                 s/neck-air-conditioner/p
+        contact zone, 0.55 mm                            eltier-cooler-wearable-a
+        glass (k ≈ 1.05                                  ir-conditioner ("A plate
+        W/(m·K)) adds 0.33                               that only touches at
+ID                         Claim                   Label                   Source (URL, date,
+                                                                           quote)
+                           K/W and a 0.15 mm                               one edge has more
+                           PSA adhesive (k ≈                               thermal resistance than
+                           0.20) + 0.30 mm steel                           a plate that sits
+                           sticker adds 0.48 K/W                           evenly").
+                           (0.80 K/W ideal
+                           external stack),
+                           whereas a 0.10 mm air
+                           gap (k = 0.026
+                           W/(m·K)) from tilt or
+                           edge lift adds 2.40 K/W
+                           (3.21 K/W total, cutting
+                           heat transfer by more
+                           than half).
+T5-10                      Evaluating the           [inferred] (from     https://journals.ametsoc
+                           Magnus–Tetens            Lawrence 2005        .org/view/journals/bams
+                           dew-point equation       Magnus coefficients  /86/2/bams-86-2-225.x
+                           (T_{\text{dp}} = \frac{b evaluated at 20.6 °C ml (Feb 1, 2005): "The
+                           \gamma}{a - \gamma}, and 16 °C cell reading) correct value for
+                           \gamma =                                      coefficient A1 is
+                           \ln(\text{RH}/100) +                          17.625." and Lead:
+                           \frac{a T}{b + T}, with                       https://andro-news.com
+                           Lawrence 2005 BAMS                            /en/why-phone-gets-hot
+                           coefficient a = 17.625,                       -45c-charging-camera-
+                           b = 243.04\text{ °C}) at                      cooling-2026/ (2026):
+                           your 20.6 °C room                             "Overdriven 15-27W
+                           temperature yields                            Peltier coolers risk
+                           dew points of 2.4 °C                          internal moisture:
+                           (30% RH), 6.5 °C                              chilling back glass
+                           (40%), 9.8 °C (50%),                          below room dew point
+                           12.6 °C (60%), 14.9 °C                        on an idle screen forms
+                           (70%), and 16.0 °C at                         condensation inside.".
+                           74.8% RH; running an
+                           overdriven TEC on an
+                           idle/paused phone
+                           chills internal pads
+                           below ambient dew
+                           point and risks internal
+                           condensation.
+B. What This Suggests We Test on Our Phone
+     1.​ Map cross-hinge isolation (BAT vs SUBBAT) and estimate BR62 cooling watts
+         calorimetrically: Poll adb shell dumpsys thermalservice every 5 s during a 10-minute
+         cooled game run. Expect the battery cell on the camera/PBA wing to drop to 16 °C while
+         the opposite wing's cell (SUBBAT or BAT) stays near 21–24 °C, demonstrating minimal
+         cross-hinge heat transfer. You can also estimate net cooler extraction Q_c directly on your
+         phone by recording the initial cooling slope \frac{\mathrm{d}T_{\text{BAT}}}{\mathrm{d}t}
+         over 45 s on an idle (0.3 W) phone using Q_c \approx C_{\text{wing}}
+         \left|\frac{\mathrm{d}T}{\mathrm{d}t}\right|.
+     2.​ Eliminate camera-bump tilt and test upper-PBA thermal pad coupling: Inspect the
+         60.5 mm BR62 shroud side-on to verify zero overlap with the Fold 7's raised camera ring
+         (which creates a 0.1–0.2 mm air wedge worth 2.4–4.8 K/W), and test placing a removable
+         0.5 mm silicone thermal pad (6–12 W/(m·K)) higher beside/below the camera island
+         closer to the SM8750 PBA. Expect lower AP and SKINF readings without over-chilling the
+         Li-ion cell to 16 °C (avoid fast-charging while any cell sits near 15–16 °C to prevent anode
+         lithium plating).
+     3.​ Follow a strict hygrometer + auto-mode condensation rule: At 20.6 °C room
+         temperature, keep desk relative humidity below 55–60% (T_dp ≤ 12.6 °C), use the BR62's
+         auto/regulated mode rather than maximum overdrive when RH exceeds 45% (BAT ≈
+         20–24 °C is already plenty cool to hold SKIN < 36 °C and full 3.53/4.47 GHz clocks), and
+         power off the BR62 immediately whenever you pause or close the game.
+
+C. Not Found and Uncertain
+A peer-reviewed finite-element thermal model specifically parameterized for the Galaxy Z Fold 7
+(SM-F966), Samsung's exact rear Victus 2 glass thickness in millimeters on SM-F966, Corning's
+exact thermal conductivity value on the Victus 2 PI sheet, and independent calorimeter bench
+tests of the Black Shark BR62 specifically were not found in public sources (arxiv.org,
+corning.com PI sheets, techinsights.com paywalled summary, gsmarena.com blocked
+stress-test page).
+
+Session 3, Topic 6: zram, RAM Plus on One UI 8,
+Energy Cost, and Post-Reboot Swap
+Your memory telemetry (~5 GiB of Banana Native swapped per session, MemAvailable ≈ 1.1
+GiB, SwapTotal = 20 GiB, and 4.7 GiB already in swap right after a restart) reflects how One UI
+8 combines a large /dev/block/zram0 virtual disk (RAM Plus) with Android 14–16's aggressive
+cached-app freezer and anonymous memory compaction. Because /data/per_boot is destroyed
+and re-keyed on every boot, zero bytes of swap survive a restart; instead, One UI 8's
+boot-spawned apps and services are compacted into fresh ZRAM shortly after boot completes.
+
+A. Findings
+ID                         Claim                   Label                    Source (URL, date,
+                                                                            quote)
+T6-01                      Empirical Android       [other]                  https://arxiv.org/html/25
+                           measurements                                     02.12826v1 (Feb
+                           (Ariadne, CMU                                    2025): "The results
+                           SAFARI, Feb 2025)                                show that ZRAM
+                           show that standard                               increases energy
+                           ZRAM compression,                                consumption by 12.2%
+                           decompression, and                               under light workloads
+ID      Claim                  Label                   Source (URL, date,
+                                                       quote)
+        zpool data movement                            and 19.5% under heavy
+        increase energy                                workloads, compared
+        consumption by                                 to DRAM." and
+        12.2% under light                              "compression ratio
+        workloads and 19.5%                            increases from 1.7 to
+        under heavy                                    3.9 as compression
+        workloads compared                             chunk size increases
+        to uncompressed                                from 128B to 128KB.".
+        DRAM, with
+        compression ratios
+        scaling from 1.7 (128 B
+        chunks) to 3.9 (128 KB
+        chunks).
+T6-02   Linux kernel zram          [doc]               https://docs.kernel.org/
+        (CONFIG_ZRAM_WRI                               admin-guide/blockdev/z
+        TEBACK) stores                                 ram.html (date not
+        compressed pages in                            shown): "With
+        RAM and writes idle,                           CONFIG_ZRAM_WRIT
+        huge, or                                       EBACK, zram can write
+        incompressible pages                           idle/incompressible
+        to a flash backing_dev                         page to backing
+        only when triggered via                        storage rather than
+        /sys/block/zramX/writeb                        keeping it in memory."
+        ack, exposing RAM                              and "The bd_stat file
+        compression totals in                          represents a device’s
+        mm_stat and 4 KB                               backing device
+        flash I/O counts in                            statistics.".
+        bd_stat (bd_count,
+        bd_reads, bd_writes).
+T6-03   Samsung's RAM Plus [Samsung] (Galaxy Z         Lead (vendor config
+        (/vendor/etc/init/init.ram Fold 3 SM-F926N &   dump):
+        plus.rc +                  Exynos/Snapdragon   https://gist.github.com/g
+        /vendor/etc/fstab.rampl One UI trees)          anadist/059c1c651474
+        us) runs swapon_all                            971d383fc4bcda2801d
+        /vendor/etc/fstab.rampl                        0 (date not shown): "on
+        us on                                          property:sys.boot_com
+        sys.boot_completed=1                           pleted=1 swapon_all
+        to configure                                   /vendor/etc/fstab.rampl
+        /dev/block/zram0 with                          us" and
+        auto_configure (paired                         "/dev/block/zram0 none
+        on modern One UI                               swap defaults
+        kernels with zRAM                              zramsize=2147483648,
+        Writeback/LRU rather                           auto_configure";
+        than raw                                       https://github.com/anan
+        uncompressed disk                              jaser1211/Apollo/releas
+ID      Claim                  Label   Source (URL, date,
+                                       quote)
+        swap).                         es ("Backport
+                                       Samsung's zRAM
+                                       Writeback/LRU and
+                                       ramplus features.").
+T6-04   AOSP's fs_mgr places [doc]     Repo
+        the zram writeback             platform/system/core,
+        backing file at                file fs_mgr/fs_mgr.cpp
+        /data/per_boot/zram_s          (https://chromium.googl
+        wap, and rootdir/init.rc       esource.com/aosp/platf
+        recreates                      orm/system/core/+/upst
+        /data/per_boot on every        ream/fs_mgr/fs_mgr.cp
+        boot with an ephemeral         p): "constexpr const
+        per-boot encryption key        char* file_path =
+        (key=per_boot_ref),            \"/data/per_boot/zram_
+        confirming that no             swap\";" and file
+        swap or writeback              rootdir/init.rc
+        data can persist               (https://android.googles
+        across a device                ource.com/platform/sys
+        restart.                       tem/core/+/master/root
+                                       dir/init.rc): "mkdir
+                                       /data/per_boot 0700
+                                       system system
+                                       encryption=Require
+                                       key=per_boot_ref.".
+T6-05   Starting in Android 14 [doc]   https://source.android.c
+        and active by default          om/docs/core/perf/cach
+        (DEFAULT_USE_COM               ed-apps-freezer (date
+        PACTION = true),               not shown): "When an
+        CachedAppOptimizer             app process is frozen,
+        freezes cached                 additional memory
+        background apps and            compaction steps might
+        immediately compacts           occur, such as writing
+        their anonymous                dirty pages to backing
+        memory pages into              storage and swapping
+        ZRAM.                          anonymous pages to
+                                       ZRAM." and Repo
+                                       platform/frameworks/ba
+                                       se, file
+                                       services/core/java/com/
+                                       android/server/am/Cac
+                                       hedAppOptimizer.java
+                                       (https://android.googles
+                                       ource.com/platform/fra
+                                       meworks/base/+/maste
+                                       r/services/core/java/co
+ID      Claim                   Label                  Source (URL, date,
+                                                       quote)
+                                                       m/android/server/am/C
+                                                       achedAppOptimizer.jav
+                                                       a): "static final boolean
+                                                       DEFAULT_USE_COM
+                                                       PACTION = true;".
+T6-06   One UI 8 introduced up [Samsung] (Galaxy Z Lead (news report):
+        to a 12 GB RAM Plus Flip 6, One UI 8 build) https://www.androidaut
+        option alongside Off, 2,                       hority.com/samsung-ra
+        4, and 8 GB.                                   m-plus-limit-one-ui-8-35
+                                                       50309/ (May 2, 2025):
+                                                       "The feature currently
+                                                       lets users assign up to
+                                                       8GB of virtual memory,
+                                                       but a leaked One UI 8
+                                                       build for the Galaxy Z
+                                                       Flip 6 includes a new
+                                                       12GB option.".
+T6-07   On your 16 GB Fold 7, [inferred] (from T6-03, Inferred from
+        SwapTotal = 20 GiB       T6-04, T6-05, T6-06, T6-03–T6-06;
+        represents the           and user 20 GiB / 4.7 community verification
+        uncompressed             GiB measurements)     on One UI confirms
+        /dev/block/zram0 disk                          dumpsys meminfo
+        capacity configured by                         maps SwapTotal
+        fstab.ramplus                                  directly to ZRAM
+        (auto_configure +                              (https://www.reddit.com
+        ram_expand_size), and                          /r/oneui/comments/1ge
+        the 4.7 GiB present in                         uzag/a_guide_to_ram_
+        swap shortly after a                           plus/).
+        restart results from
+        CachedAppOptimizer
+        and kernel reclaim
+        compacting newly
+        spawned One UI 8 /
+        Google / Galaxy AI
+        boot processes into
+        zram0 after
+        sys.boot_completed=1.
+T6-08   Without root, users can [doc]                  https://source.android.c
+        read physical vs                               om/docs/core/perf/cach
+        uncompressed ZRAM                              ed-apps-freezer (`"adb
+        totals via adb shell                           shell dumpsys activity
+        dumpsys meminfo
+        (working around
+        unreadable
+        /proc/swaps), adjust
+ID                        Claim                     Label               Source (URL, date,
+                                                                        quote)
+                          RAM Plus via Settings
+                          > Battery and device
+                          care > Memory > RAM
+                          Plus or adb shell
+                          settings get/put global
+                          ram_expand_size
+                          (reboot required; Off
+                          reduces zram0 to
+                          Samsung's base floor
+                          rather than 0), and
+                          inspect
+                          frozen/compacted
+                          processes via adb shell
+                          dumpsys activity (Apps
+                          frozen:).
+B. What This Suggests We Test on Our Phone
+     1.​ Read physical zpool RAM usage and per-process SwapPss via dumpsys meminfo
+         (no /proc/swaps needed): During an active Ocarina of Time session, run adb shell
+         dumpsys meminfo, adb shell dumpsys meminfo <banana_pkg>, adb shell settings get
+         global ram_expand_size, adb shell settings get global ram_expand_size_list, and check
+         whether adb shell "cat /sys/block/zram0/mm_stat /sys/block/zram0/bd_stat
+         /sys/block/zram0/comp_algorithm" is readable. The ZRAM: summary line at the bottom of
+         dumpsys meminfo will reveal exact physical DRAM consumed by compressed swap
+         (~3.0–3.8 GiB of your 16 GB RAM for ~9.7 GiB swapped) and identify which background
+         processes own the 4.7 GiB boot swap footprint, while <banana_pkg>'s dump will separate
+         cold anonymous allocations from active heap/mmap thrashing.
+     2.​ Watch the 0 -> 4.7 GiB post-reboot compaction curve live: Reboot the phone and
+         immediately run adb wait-for-device && adb shell "for i in $(seq 1 36); do date
+         +%H:%M:%S; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo; sleep 5;
+         done". Expect SwapFree to start near 20 GiB (SwapUsed ≈ 0) right at
+         sys.boot_completed=1 and drop by ~4.7 GiB over the first 1–3 minutes as
+         CachedAppOptimizer freezes and compacts boot-started cached processes.
+     3.​ Run an A/B comparison of RAM Plus = Off and 4 GB against your current 20 GiB
+         setup: Toggle RAM Plus to Off (and separately 4 GB) in Settings > Battery and device
+         care > Memory > RAM Plus (restarting each time), record the new SwapTotal in dumpsys
+         meminfo, and run your Ocarina of Time benchmark. If Banana Native does not hit lmkd
+         OOM kills with smaller zram0, forcing lmkd to evict bloated background apps rather than
+         holding 4.7 GiB of them in zpool frees ~1.5 GiB of uncompressed physical RAM, shrinking
+         Banana Native's 5 GiB swap spill and cutting page-fault CPU/energy overhead.
+
+C. Not Found and Uncertain
+The exact zram0 baseline size when RAM Plus = Off on 16 GB One UI 8.0 (SM-F966U1), the
+active compression algorithm (lz4 vs lzo-rle vs zstd), and kernel vm.swappiness on
+F966U1UES5AYJ3 were not found in public Fold 7 dumps (ganadist/fstab.ramplus,
+LineageOS/android_device_samsung_sm8550-common, XDA, Reddit). Checking dumpsys
+meminfo after toggling RAM Plus settles SwapTotal without root; if SELinux blocks
+/sys/block/zram0/comp_algorithm and /proc/sys/vm/swappiness, reading or tuning those two
+kernel parameters requires root.
+
+Session 3, Topic 7: Statistics and Experimental Design
+for Small Benchmark Campaigns
+Mobile benchmark standards (3DMark, GameBench, MLPerf Mobile, Android Macrobenchmark)
+and peer-reviewed thermal control studies show that sustained phone benchmarks suffer severe
+variance unless initial temperatures, ambient air (±0.2 °C), screen brightness, and warm-up vs
+steady-state windows are tightly controlled. Separating cooler-locked Status-0 sprints (for
+testing code, Vulkan, and zram changes at fixed maximum clocks) from bare-phone
+thermal-soak runs—and pairing runs in counterbalanced ABBA blocks—cuts the total runs
+required to detect a 5% effect by up to half.
+
+A. Findings
+ID                     Claim                   Label                  Source (URL, date,
+                                                                      quote)
+T7-01                  UL's 3DMark Wild Life / [doc]                  https://s3.amazonaws.c
+                       Wild Life Extreme                              om/download-aws.futur
+                       Stress Test executes                           emark.com/3dmark-ios-
+                       20 one-minute loops                            technical-guide.pdf
+                       (20 min), recommends                           (date not shown): "To
+                       a 15-minute cooldown                           reduce this effect, we
+                       before and after runs,                         recommended waiting
+                       and reports Best loop                          15 minutes before and
+                       (S_{\max}), Lowest                             after 3DMark runs to
+                       loop (S_{\min}),                               allow the device to cool
+                       Stability 100 \times                           down." and
+                       (S_{\min}/S_{\max}),                           https://www.kryozon.co
+                       and the per-loop                               m/blogs/cooling-hub/3d
+                       trajectory—noting that                         mark-stress-test-stabilit
+                       Stability % alone is                           y-read-the-best-and-wo
+                       misleading because an                          rst-loops: "Higher
+                       already-warm run can                           stability can
+                       show higher stability at                       accompany lower
+                       lower absolute scores.                         absolute scores in a
+                                                                      comparison.".
+T7-02                  GameBench's mobile [doc]                       https://quality.gameben
+                       game testing                                   ch.net/gamebench-mob
+                       methodology isolates                           ile-game-testing-metho
+                       steady-state thermal                           dology (date not
+                       throttling by requiring                        shown): "15 minutes of
+ID      Claim                   Label    Source (URL, date,
+                                         quote)
+        15 minutes of                    warm-up time ... profile
+        warm-up gameplay                 the next 8 minutes with
+        followed by 8 minutes            GameBench" and
+        of profiled gameplay             "Median frame rate -
+        (excluding menus and             the typical frame rate
+        loading screens) at              during a gaming
+        fixed 60% brightness             experience;".
+        with background apps
+        stopped, reporting
+        median frame rate,
+        worst drops, frame-rate
+        jump variability, and
+        refresh-sync
+        percentage.
+T7-03   MLPerf Mobile            [doc]   https://proceedings.mls
+        Inference includes an            ys.org/paper_files/pape
+        optional 5-minute                r/2022/file/a2b2702ea7
+        Cooldown pause                   e682c5ea2c20e8f71efb
+        between short burst              0c-Paper.pdf (2022):
+        benchmarks to avoid              "“Cooldown” can be
+        thermal carry-over,              enabled to add to
+        while Android Jetpack            include a 5 minute
+        Macrobenchmark                   pause betweeen
+        (Dec 3, 2026) requires           benchmarks to avoid
+        fixed screen brightness,         thermal throttling." and
+        stable device                    https://developer.androi
+        temperature, and                 d.com/topic/performanc
+        background-process               e/benchmarking/macro
+        removal, reporting               benchmark-metrics
+        median (P50) plus                (Dec 3, 2026): "To
+        P90, P95, P99                    prevent erratic data
+        frame-duration                   spikes on the hardware
+        percentiles rather than          rails during a run, lock
+        means.                           screen brightness to a
+                                         fixed value, maintain a
+                                         stable device
+                                         temperature, and close
+                                         competing background
+                                         processes before
+                                         starting the
+                                         Macrobenchmark
+                                         loop.".
+T7-04   Peer-reviewed mobile [other]     https://ces.itec.kit.edu/i
+        gaming thermal studies           mg/Improving_Mobile_
+        (Prakash et al., DAC             Gaming_Performance_
+ID      Claim                   Label                   Source (URL, date,
+                                                        quote)
+        2016) hold ambient                              through_Cooperative_
+        room air to 25 ± 0.2 °C                         CPU_GPU_Thermal_M
+        because uncoordinated                           anagement.pdf (Jun
+        thermal governors                               2016): "special care is
+        induce 11 °C                                    also taken to ensure
+        chip-temperature                                the room temperature
+        oscillations (68–79                             to always be
+        °C) and large FPS jitter;                       approximately at 25 ±
+        mobile swap/energy                              0.2 ◦ C during
+        studies (Ariadne, 2025)                         experimentation." and
+        repeat each workload 5                          "temperature
+        times.                                          continuously oscillates
+                                                        between 68 ◦ C and 79
+                                                        ◦ C";
+                                                        https://arxiv.org/html/25
+                                                        02.12826v1 ("The test
+                                                        is repeated five times").
+T7-05   Field Adreno 830          [Samsung] (Galaxy S25 Lead (developer
+        benchmarking on           Ultra)                benchmark protocol):
+        Galaxy S25 Ultra                                Repo
+        (santiquiroz) gates                             santiquiroz/gears-of-wa
+        cool-start runs on                              r-2-pc-port, file
+        thermal status == 0,                            docs/ANDROID_EXPE
+        SKIN ≤ 33 °C, battery ≤                         RIMENTS.md
+        30.0 °C, and                                    (https://github.com/sant
+        thermal_pwrlevel == 0,                          iquiroz/gears-of-war-2-
+        normalizing GPU work                            pc-port/blob/master/doc
+        across clock steps via                          s/ANDROID_EXPERIM
+        \text{Mcycles/frame} =                          ENTS.md, 2026):
+        \frac{\text{capped                              "kgsl/kgsl-3d0/thermal_
+        clock} \times                                   pwrlevel. Gate: thermal
+        \text{busy}}{\text{fps}}                        status 0, SKIN".
+        (which remains
+        constant within ~15%
+        across throttling steps
+        when GPU-bound at
+        busy ≥ 95%).
+T7-06   Systems benchmarking [doc]                      https://www.scilit.com/p
+        methodology (Kalibera                           ublications/4c5a702445
+        & Jones, ISMM 2013 /                            7cea46b39402d71e9fd
+        arXiv:2007.10899)                               86d (2013): "We
+        recommends reporting                            als[span_215](start_sp
+        effect-size confidence                          an)[span_215](end_spa
+        intervals on                                    n)o show how to
+        log-transformed                                 present results with an
+ID                         Claim                     Label                  Source (URL, date,
+                                                                            quote)
+                           performance ratios                               effect size confidence
+                           \ln(Y_B / Y_A)                                   interval.".
+                           exponentiated back to
+                           geometric-mean
+                           percentage change,
+                           rather than raw
+                           p-values or arithmetic
+                           means of ratios.
+T7-07                      By exact two-sided        [inferred] (exact      Exact non-central
+                           non-central Student-t non-central                t-distribution evaluation
+                           power (α = 0.05, Δ =      t-distribution         (scipy.stats.nct and
+                           5%), an unpaired test calculation)               statsmodels
+                           requires n = 3, 4, 6, 7,                         TTestIndPower/TTestP
+                           12, 17 runs per group                            ower at α = 0.05
+                           (6, 8, 12, 14, 24, 34                            two-sided, δ = 0.05).
+                           total runs) at run-to-run
+                           SD = 1.5%, 2.0%,
+                           2.5%, 3.0%, 4.0%,
+                           5.0% for 80% power (4,
+                           5, 7, 9, 15, 23 per
+                           group for 90% power),
+                           whereas a paired
+                           counterbalanced
+                           (ABBA) design needs
+                           4 pairs (8 runs) at
+                           within-pair \sigma_d =
+                           2.0\% (80% power) and
+                           5 pairs (10 runs) for
+                           90% power up to
+                           \sigma_d = 2.5\% (6
+                           pairs = 12 runs for 80%
+                           power and 7 pairs = 14
+                           runs for 90% power at
+                           \sigma_d = 3.0\%).
+B. What This Suggests We Test on Our Phone
+     1.​ Calibrate your baseline noise (σ) first with 6 identical cooled runs (AAAAAA): Lock
+         manual brightness (adb shell settings put system screen_brightness_mode 0 && adb
+         shell settings put system screen_brightness 50), attach the BR62 cooler, load a stationary
+         Ocarina of Time save state with zero controller input, discard the first 20 s (4 log ticks,
+         clearing Samsung's 14 s launch boost and pipeline warm-up), and log 12 five-second
+         samples (60 s) six times in a row. Compute the empirical SD of run-median GPU busy ms
+         and host CPU ms (typically 1.0–2.0% on a static camera) to lock in your exact sample
+         size from T7-07.
+     2.​ Use 4–5 counterbalanced pairs (8–10 runs, ~20 min total) with the BR62 ON for all
+      code, Vulkan, and zram A/B tests: Gate every run on Thermal Status == 0, SKIN ≤ 34.0
+      °C (headroom ≤ 0.63, safely below SDHMS's 0.73 clamp onset), and thermal_pwrlevel ==
+      0. Run ABBA BAAB (plus AB for a 5th pair = 10 runs, df = 4, 90% power up to σ_d =
+      2.5%), summarize each 60-second steady window by median GPU busy ms, median
+      host CPU ms, median FPS, and GPU Mcycles/frame, and compute the 95% confidence
+      interval on paired log-ratios \bar{d} \pm t_{0.975, n-1}\frac{s_d}{\sqrt{n}} where d_i =
+      \ln(Y_{B,i}/Y_{A,i}).
+  3.​ Reserve bare-phone runs (5 alternating AB/BA pairs = 10 runs of 20 min) strictly for
+      power-envelope changes: When testing whether a change reduces SoC watts enough
+      to raise sustained bare-phone clocks, verify desk ambient within ±0.3 °C and enforce a
+      pre-run start gate of SKIN ≤ 25.0 °C, BAT ≤ 24.0 °C, SUBBAT ≤ 24.0 °C, Status == 0
+      (using 2 minutes of BR62 cooling + 5 minutes passive equilibration between runs so you
+      neither wait 25 minutes nor start with a 16 °C cold-soaked battery). Discard minutes 0–12
+      (thermal ramp) and evaluate median FPS, P10 FPS, median clock cap, and mean
+      watts over minutes 12–20 (96 five-second log samples).
+
+C. Not Found and Uncertain
+Published run-to-run CV% variance tables specifically measuring Vulkan console emulators on
+Snapdragon 8 Elite foldables were not found in academic papers or commercial lab standards
+(MLPerf Mobile, GameBench, 3DMark, Macrobenchmark, DAC 2016). Running Step 1 (6
+identical stationary save-state sprints) measures your exact Fold 7 CV% directly in 15 minutes.
+
+Ten Claims We Are Least Sure Of
+  1.​ T6-07 (Exact split of your
+      20[span_260](start_span)[span_260](end_span)[span_262](start_span)[span_262](e
+      nd_span)[span_264](start_span)[span_264](end_span)[span_266](start_span)[span
+      _266](end_span) GiB SwapTotal between base zram0 and RAM Plus on 16 GB One
+      UI 8.0): While fstab.ramplus (auto_configure) and One UI 8's 12 GB RAM Plus option are
+      documented, no public Fold 7 dump shows whether 20 GiB equals 12 GiB base + 8 GiB
+      RAM Plus or 16 GiB base + 4 GiB RAM Plus; check adb shell settings get global
+      ram_expand_size and adb shell dumpsys meminfo.
+  2.​ T6-07 (Whether post-boot CachedAppOptimizer compaction accounts for all 4.7 GiB
+      of post-restart swap): While init.rc confirms /data/per_boot is wiped with a new key on
+      every boot and CachedAppOptimizer defaults to DEFAULT_USE_COMPACTION = true,
+      checking dumpsys meminfo right after boot is needed to see which exact processes hold
+      that 4.7 GiB SwapPss.
+  3.​ T2-07 (Whether Fold 7 firmware F966U1UES5AYJ3 also sets Hint Session Support:
+      false in dumpsys performance_hint and ignores GOS/Game Booster overrides):
+      Verified empirically on One UI 8 on Galaxy Tab S8 Ultra (X900XXSBEZH3) and Galaxy
+      S25 in DroidDeck#64, but not yet checked on SM-F966U1; run adb shell dumpsys
+      per[span_234](start_span)[span_234](end_span)[span_236](start_span)[span_236](end_
+      span)formance_hint.
+  4.​ T5-09 (Assumed 0.55 mm Victus 2 thickness, k ≈ 1.05 W/(m·K), and 0.15 mm PSA
+      sticker thickness in the 0.80 K/W interface stack): Corning's Victus 2 PI sheet gives a
+      0.4–1.2 mm range without OEM thickness or k, making 0.80 K/W an engineering model
+      estimate (though the 2.40 K/W penalty of a 0.10 mm air gap holds regardless).
+  5.​ T5-08 (Estimated 5–10 W real heat removal Q_c through phone back glass by the
+      Black Shark BR62): Inferred from thermoelectric Q_h = Q_c + P_{\text{in}} derating and
+      7.2–14.1 W Galaxy 8 Elite gaming/GPU power, as no independent calorimeter test of the
+      BR62 was found.
+  6.​ T2-14 (Whether Status 3 persisting at SKIN = 42 °C on cooldown comes from SKIN's
+      own trip_sensor_thresholds_clr deadband vs another slower-cooling sensor like
+      BAT or PA): Both mechanisms exist in the source code (thermalUtilsNetlink.cpp and
+      ThermalManagerService.java); polling per-sensor mStatus= in dumpsys thermalservice
+      during cooldown settles which one holds Status 3 on your Fold 7.
+  7.​ T1-09 / T1-11 (Exact SKINF / SKINB / LRP2 channel structure on SM-F966U1): Drawn
+      from One UI SDHMS SIOP:: logcat dumps on other Samsung models (Galaxy A25 5G
+      and multi-zone One UI devices, including minor 0.2–0.6 °C CF offsets in); run adb logcat
+      -s SDHMS:* to see q7q's exact channels.
+  8.​ T4-04 (Whether dumpsys battery current now on the dual-cell Fold 7 sums both
+      2,210 mAh and 2,226 mAh cells): Your 0.3 W rest draw matches full-phone idle (~75
+      mA), but dual-cell foldables require the 15-minute \int
+      |I|\,\mathrm{d}t[span_76](start_span)[span_76](end_span) vs \Delta(\text{Charge
+      counter}) check in Topic 4.B to verify full dual-cell summation.
+  9.​ T5-04 (Unit-to-unit consistency of the reported internal air gap above the Fold 7
+      processor's graphite pad): While vapor-chamber removal is a model-wide Fold 7 design
+      change reported across teardowns, the mid-frame air gap comes from Zack Nelson's
+      single-unit disassembly video (Gizmochina, Sep 4, 2025) and could vary slightly with
+      assembly tolerance.
+  10.​T3-02 / T3-07 (Which GPU counter/render-stage tracks work without root on driver
+      512.800.39 in standalone Perfetto vs Snapdragon Profiler): Qualcomm's v2018.2+
+      release notes support non-root Vulkan Trace while Qualcomm's older FAQ and Perfetto's
+      docs note root/producer caveats; test adb shell perfetto --query and Snapdragon Profiler
+      Trace directly on SM-F966U1.
+
+Works cited
+
+1. ThermalManagerService.java - Android GoogleSource,
+https://android.googlesource.com/platform/frameworks/base/+/master/services/core/java/com/a
+ndroid/server/power/ThermalManagerService.java 2. Galaxy Tab S8 Ultra (One UI 8): Samsung
+SSRM clamps CPU/GPU, https://github.com/Droid-Deck/DroidDeck/issues/64 3. Galaxy A25
+5G: WLAN extrem instabil - Samsung Community,
+https://community.samsung.com/de/conversations/galaxy-a-serie/galaxy-a25-5g-wlan-extrem-in
+stabil/eu_11197370 4. Samsung Galaxy Z Fold 7 Teardown - Phone Repair Guru,
+https://www.phonerepairguru.com/news/samsung-galaxy-z-fold-7-teardown-amp-eu-repairability
+-score-is-it-really-a-c 5. Galaxy Z Fold 7 teardown: a look at the titanium support structure,
+https://www.gizmochina.com/2025/09/04/galaxy-z-fold-7-teardown-a-look-at-the-titanium-suppor
+t-structure-under-the-display/ 6. Samsung publishes teardown of the Galaxy Z Fold6 -
+HardwareZone,
+https://www.hardwarezone.com.sg/mobile/smartphones/tech-news-samsung-galaxy-z-fold6-tear
+down 7. Samsung ups the Galaxy Z Fold 7's durability with Gorilla Glass,
+https://www.sammobile.com/2025/07/09/samsung-ups-the-galaxy-z-fold-7s-durability-with-gorilla
+-glass-ceramic-2/ 8. rootdir/init.rc - platform/system/core - Git at Google,
+https://android.googlesource.com/platform/system/core/+/master/rootdir/init.rc 9.
+fs_mgr/fs_mgr.cpp - aosp/platform/system/core - Git at Google,
+https://chromium.googlesource.com/aosp/platform/system/core/+/upstream/fs_mgr/fs_mgr.cpp
+10. Ram-Plus implementation from Galaxy Fold 3 (SM-F926N) · GitHub,
+https://gist.github.com/ganadist/059c1c651474971d383fc4bcda2801d0 11.
+services/core/java/com/android/server/am/CachedAppOptimizer.java,
+https://android.googlesource.com/platform/frameworks/base/+/master/services/core/java/com/a
+ndroid/server/am/CachedAppOptimizer.java 12. Cached apps freezer | Android OS core topics,
+https://source.android.com/docs/core/perf/cached-apps-freezer 13. Samsung Galaxy -
+fynks/awesome-temporary-root - GitHub,
+https://github.com/fynks/awesome-temporary-root/blob/main/docs/devices/samsung.md 14.
+Extracting Device Health, Thermal, and App-Control Data from Android,
+https://bebinary4n6.blogspot.com/2026/01/inside-android-samsung-dhms-extracting.html 15.
+Android Install Staging Log Analysis | PDF | System Software - Scribd,
+https://www.scribd.com/document/968365595/logcat 16. android_device_samsung_sm85,
+https://github.com/LineageOS/android_device_samsung_sm8550-common/blob/lineage-24.0/pr
+oprietary-files.txt 17. Commits · LineageOS/android_hardware_qcom_thermal · GitHub,
+https://github.com/LineageOS/android_hardware_qcom_thermal/commits?after=181d4d6259b1
+eb9f822bc38234cb01becb952363+69 18.
+d2s/arch/arm64/boot/dts/samsung/exynos9820-d2_common.dtsi at,
+https://github.com/ianmacd/d2s/blob/master/arch/arm64/boot/dts/samsung/exynos9820-d2_com
+mon.dtsi 19. Samsung Alpha Popup Window Logs | PDF - Scribd,
+https://www.scribd.com/document/646256076/mff 20. Android folder open dialog returning
+unusable URI · Issue #4499, https://github.com/fyne-io/fyne/issues/4499 21. t2s - Android
+Internals, https://newandroidbook.com/ddb/S21/ 22. adb shell getprop - GitHub Gist,
+https://gist.github.com/abhisada/25c0bc679c8e90bd8f52310ceb841ae2 23. USB disconnects
+on Samsung Galaxy A51,
+https://android.stackexchange.com/questions/225795/usb-disconnects-on-samsung-galaxy-a51
+24. Root-My-Galaxy-Payloads/support/targets-v3.json at main - GitHub,
+https://github.com/BuSung-dev/Root-My-Galaxy-Payloads/blob/main/support/targets-v3.json 25.
+Activity · LineageOS/android_hardware_qcom_thermal - GitHub,
+https://github.com/LineageOS/android_hardware_qcom_thermal/activity 26. Geekerwan: "高通X
+Elite深度分析：年度最自信CPU [Qualcomm X,
+https://www.reddit.com/r/hardware/comments/1h1xk2x/geekerwan_%E9%AB%98%E9%80%9A
+x_elite%E6%B7%B1%E5%BA%A6%E5%88%86%E6%9E%90%E5%B9%B4%E5%BA%A6%E
+6%9C%80%E8%87%AA%E4%BF%A1cpu_qualcomm_x_elite/ 27. Question - My phone is
+getting hot! | XDA Forums, https://xdaforums.com/t/my-phone-is-getting-hot.4805390/ 28.
+gears-of-war-2-pc-port/docs/ANDROID_EXPERIMENTS.md at master,
+https://github.com/santiquiroz/gears-of-war-2-pc-port/blob/master/docs/ANDROID_EXPERIMEN
+TS.md 29. thermalUtilsNetlink.cpp - LineageOS - GitHub,
+https://github.com/LineageOS/android_hardware_qcom_thermal/blob/lineage-24.0/thermalUtils
+Netlink.cpp 30. Samsung's hidden throttling is killing emulation performance and,
+https://www.reddit.com/r/EmulationOnAndroid/comments/1ml5ug8/samsungs_hidden_throttling_
+is_killing_emulation/ 31. Diff - platform/hardware/interfaces - Git at Google,
+https://android.googlesource.com/platform/hardware/interfaces/+/11bd25c78e639a31db71da18
+8e606f379c611697%5E2..11bd25c78e639a31db71da188e606f379c611697/ 32. Android GPU
+Inspector quickstart - Android Developers, https://developer.android.com/agi/start 33. App can't
+init Vulkan device on Android when launched through UI,
+https://github.com/baldurk/renderdoc/issues/3825 34. Vulkan validation layers on Android |
+Android NDK, https://developer.android.com/ndk/guides/graphics/validation-layer 35. Simpleperf
+- Android GoogleSource,
+https://android.googlesource.com/platform/system/extras/+/master/simpleperf/doc/README.md
+36. Simpleperf Introduction,
+https://android.googlesource.com/platform/prebuilts/simpleperf/+/782cdf2ea6e33f2414b538847
+42d59fe11f01ebe/README.md 37. Android platform profiling,
+https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/andr
+oid_platform_profiling.md 38. Debugging Vulkan using RenderDoc - Scthe's blog,
+https://www.sctheblog.com/blog/debugging-vulkan-using-renderdoc/ 39. GPU - Perfetto Tracing
+Docs, https://perfetto.dev/docs/data-sources/gpu 40. Archive - Snapdragon Profiler - Qualcomm
+Docs,
+https://docs.qualcomm.com/bundle/publicresource/topics/80-71528-1/profiler_release_notes_ar
+chive.html?product=1601111740010426 41. Snapdragon Profiler - Game Developer Guide -
+Qualcomm Docs, https://docs.qualcomm.com/nav/home/sdp.html?product=1601111740035277
+42. Adreno GPU on Mobile: Best Practices - Game Developer Guide,
+https://docs.qualcomm.com/bundle/publicresource/topics/80-78185-2/mobile_best_practices.ht
+ml 43. Troubleshooting AGI - Android Developers,
+https://developer.android.com/agi/troubleshooting 44. FAQ - Snapdragon Profiler - Qualcomm
+Docs,
+https://docs.qualcomm.com/bundle/publicresource/topics/80-71528-1/profiler_faq.html?product=
+1601111740010426 45. GPU performance counters - Android Developers,
+https://developer.android.com/agi/sys-trace/counters 46. Any similar feature to view battery
+health available for our watches? I,
+https://www.reddit.com/r/GalaxyWatch/comments/1b4nmx0/any_similar_feature_to_view_batter
+y_health/ 47. How to Enable/Disable Pause USB PD Charging When Gaming on,
+
+                        ❄️
+https://www.youtube.com/watch?v=fx1VHG1_a6k 48. Gaming in Summer: Why "Bypass
+Charging" is a Lifesaver!    ,
+https://community.samsung.com/in/conversations/Tech-Talk/Gaming-in-Summer-Why-quot-Bypa
+ss-Charging-quot-is-a-Lifesaver-%EF%B8%8F/r2_22240345 49. How to find real baterry health
+/ capacity on Samsung phones?,
+https://community.e.foundation/t/how-to-find-real-baterry-health-capacity-on-samsung-phones/7
+7583 50. Collect Android Battery Usage - GitHub Gist,
+https://gist.github.com/sungitly/b006a2656555202bf53087b290bb6521 51. Geekerwan:
+Snapdragon 8 Elite Extreme Gen 6: Early Hands On,
+https://www.reddit.com/r/hardware/comments/1wnpaap/geekerwan_snapdragon_8_elite_extrem
+e_gen_6_early/ 52. 骁龙8 Elite首发评测：能效有多好？ 极客湾Geekerwan English English,
+https://filmot.com/sidebyside/GkJCWncZbJc/en/en/English/English/%E9%AA%81%E9%BE%99
+8+Elite%E9%A6%96%E5%8F%91%E8%AF%84%E6%B5%8B%EF%BC%9A%E8%83%BD%
+E6%95%88%E6%9C%89%E5%A4%9A%E5%A5%BD%EF%BC%9F/%E6%9E%81%E5%AE
+%A2%E6%B9%BEGeekerwan 53. Power data sources - Perfetto Tracing Docs,
+https://perfetto.dev/docs/data-sources/battery-counters 54. How Peltier Coolers Work in
+Wearable Air Conditioners - RANVOO,
+https://ranvoo.com/blogs/neck-air-conditioner/peltier-cooler-wearable-air-conditioner 55.
+Corning® Gorilla® Glass Victus® 2,
+https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/Gorilla_Glass_Victus_2_PI_She
+et.pdf 56. Why your phone hits 45°C in 2026: normal heat vs damage,
+https://andro-news.com/en/why-phone-gets-hot-45c-charging-camera-cooling-2026/ 57. The
+Relationship between Relative Humidity and the Dewpoint,
+https://journals.ametsoc.org/view/journals/bams/86/2/bams-86-2-225.xml 58. Black Shark
+Mobile Phone Cooler 6 Pro Magnetic Radiator Ice-Cool,
+https://www.ebay.com/itm/198708686345 59. Samsung Galaxy Z Fold7 (SM-F966B) Deep Dive
+Teardown,
+https://www.techinsights.com/blog/summary-samsung-galaxy-z-fold7-sm-f966b-deep-dive-teard
+own 60. One UI 8 could let you push the limits on RAM Plus virtual memory to,
+https://www.androidauthority.com/samsung-ram-plus-limit-one-ui-8-3550309/ 61. zram:
+Compressed RAM-based block devices, https://docs.kernel.org/admin-guide/blockdev/zram.html
+62. A guide to RAM Plus. : r/oneui - Reddit,
+https://www.reddit.com/r/oneui/comments/1geuzag/a_guide_to_ram_plus/ 63. [GUIDE] How to
+use Ram Plus on A10 / A10s Without Root!,
+https://xdaforums.com/t/guide-how-to-use-ram-plus-on-a10-a10s-without-root.4696491/ 64.
+What is RAM Plus and How to Use It? - Samsung,
+https://www.samsung.com/sg/support/mobile-devices/what-is-ram-plus-and-how-to-use-it/ 65.
+Ariadne: A Hotness-Aware and Size-Adaptive Compressed Swap,
+https://arxiv.org/html/2502.12826v1 66. Releases · FlopKernel-Series/flop_s5e8825_kernel -
+GitHub, https://github.com/FlopKernel-Series/flop_s5e8825_kernel/releases 67. Technical Guide
+- Amazon S3,
+https://s3.amazonaws.com/download-aws.futuremark.com/3dmark-ios-technical-guide.pdf 68.
+MLPerf Mobile Inference Benchmark - MLSys Proceedings,
+https://proceedings.mlsys.org/paper_files/paper/2022/file/a2b2702ea7e682c5ea2c20e8f71efb0c
+-Paper.pdf 69. Improving Mobile Gaming Performance through Cooperative CPU,
+https://ces.itec.kit.edu/img/Improving_Mobile_Gaming_Performance_through_Cooperative_CP
+U_GPU_Thermal_Management.pdf 70. GameBench Mobile Game Testing Methodology,
+https://quality.gamebench.net/gamebench-mobile-game-testing-methodology 71. Quantifying
+Performance Changes with Effect Size Confidence, https://www.cs.kent.ac.uk/pubs/2012/3233/
+72. What to Do for Higher Power Thermoelectric Cooling Using a Peltier,
+https://www.analog.com/en/resources/technical-articles/what-to-do-for-higher-power-thermoelect
+ric-cooling-using-a-peltier-device.html 73. Laptop, Smartphone and Tablet Comparison -
+Notebookcheck, https://www.notebookcheck.net/index.php?id=127065&specs[]=344751 74.
+Apple iPhone 16 Pro Max outshines Galaxy S25 Ultra in gaming,
+https://www.notebookcheck.net/Apple-iPhone-16-Pro-Max-outshines-Galaxy-S25-Ultra-in-gamin
+g-efficiency-and-thermals-with-Wuthering-Waves-and-Genshin-Impact.957565.0.html 75.
+gist:cf3453bae0fd5c5398bcb78a4084c1b9 · GitHub,
+https://gist.github.com/OswaldoMobreyAzur/cf3453bae0fd5c5398bcb78a4084c1b9 76. Полные
+логи с запуска + покупка - GitHub Gist,
+https://gist.github.com/ShironosovAzur/ef4f25f4a660bb6201adf9b6511a9446 77. What is
+Perfetto? - Perfetto Tracing Docs, https://perfetto.dev/docs/
+

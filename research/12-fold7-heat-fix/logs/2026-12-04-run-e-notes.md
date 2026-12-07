@@ -35,18 +35,22 @@ The owner's notes and readings for [2026-12-04-030731-fold7-oot-run-e-cooler.log
 | 03:34 | 1 | 0.83 | 1,200 | 3.5 / 4.5 GHz | 12 | porch |
 | 03:35–03:41 | 0 | 0.69–0.74 | **1,200** | **3.5 / 4.5 GHz** | **12** | porch |
 
+*Checked at the log, 5 Dec 2026 (the audit):* the porch's first minute, 03:25:04–03:26:04, read 15.0–19.9 fps with cpu6–7 at their cap; 03:26–03:33 read 10.7–15.3 (median 11.9).
+
 | View | Run A (no cooler) | Run E (cooler) |
 |---|---|---|
 | Inside Link's house, cap 30 (about 1,025 draws) | 21.9 fps at status 3, GPU cap 660 MHz | **28.8 fps** median at status 0, GPU cap 900–1,200 MHz; 29–30 fps from 3:16 |
-| Porch facing the village, cap 20 (about 3,090 draws) | 12.2 fps at status 3, GPU 76 ms at 734 MHz | **about 12 fps** even at status 0 with every clock at its top: GPU 48.5 ms at 1,200 MHz, host CPU about 43 ms a frame |
+| Porch facing the village, cap 20 (about 3,090 draws) | 12.2 fps at status 3, GPU 76 ms at 734 MHz | **about 12 fps** even at status 0 with every cap at its top: GPU 48.5 ms at 1,200 MHz; the host's frame (the replay thread's recording) 84 ms a frame, 43 of its own CPU work and 41 waiting for the encoder thread, which ran 61 ms a frame |
 | Worst thermal status | 3 from minute 3, held for 27 min | 2 for 9 min on the porch (while the cooler was slipping), then 0 |
 | After stopping | skin 42.0 °C, status 3, battery 36.4 °C | skin 29.9–31.7 °C, status 0, battery 16.1–21.1 °C |
 
-Also in this log: the GPU clock floor read `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB, 5,167 MiB of the game in compressed swap, swap in use 2,898 to 8,829 MiB.
+*Corrected 4 Dec 2026:* the porch row gave "host CPU about 43 ms a frame". That figure is the replay thread's own CPU time only ("its CPU" on the pace line). The host's frame was 84 ms: 43 ms of work plus 41 ms waiting for the encoder thread to drain ("encoder drain" on the pace cost line), and the encoder thread was on a core 61 ms a frame, 33 ms of it in 1,822 pass calls (about 909 render passes; *corrected 5 Dec 2026:* the cost line's "passes" counts begin, end and clear calls) (medians of the status-0 windows, 03:35–03:41; [timeline.tsv](../../../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)). At 11.9 fps a frame lasts 84 ms, the recording's length: the host, not the GPU's 48.5 ms, set the frame.
+
+Also in this log: the GPU clock floor read `KGSL 100 % (0)` in every play window; MemAvailable fell to 922 MiB (line 1244; 1,289 in the `[mem]` lines; *corrected 5 Dec 2026* from 1,289), 5,167 MiB of the game in compressed swap, swap in use 2,898 to 8,829 MiB.
 
 ## After
 
-`2026-12-04-0342-thermalservice-after-run-e.txt` (its "Cached temperatures" block repeats run A's values and is stale; the "Current" block is this run): status 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C. The cool-down check at 3:43 read READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C.
+`2026-12-04-0342-thermalservice-after-run-e.txt` (its "Cached temperatures" block repeats run A's values except the skin, 37.6 °C at status 0 against run A's 45.0 °C at status 3, and is stale; the "Current" block is this run): status 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C. The cool-down check at 3:43 read READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C.
 
 ## Also stored
 

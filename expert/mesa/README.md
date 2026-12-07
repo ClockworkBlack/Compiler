@@ -35,7 +35,7 @@ The path of a Vulkan call: the runtime dispatches it ([04](04-vulkan-runtime.md)
 | GPU hang or device lost | [11](11-debugging-and-testing.md), [06](06-turnip-command-stream-and-state.md) |
 | A shader effect is wrong | [09](09-ir3-compiler.md), [03](03-nir.md) |
 | A driver package fails to load, or DXVK says a feature is missing | [15](15-turnip-on-android.md) (android-strict hides extensions on an SDK-34 build), [04](04-vulkan-runtime.md) |
-| A `TU_DEBUG` flag seems to do nothing | [11](11-debugging-and-testing.md): unknown names are ignored silently, and the container's `noconform` was removed in April 2026 |
+| A `TU_DEBUG` flag seems to do nothing | [11](11-debugging-and-testing.md): unknown names are ignored silently, and the container's `noconform` was removed from main on 23 Sep 2026 (first in 26.3; V30, from main of April, still accepts it) |
 | A patch from another month will not apply or build | [12](12-bleeding-edge-2026.md) |
 
 ## Facts that hold across the folder

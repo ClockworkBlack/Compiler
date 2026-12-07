@@ -1,0 +1,735 @@
+B14.1  build  chain/14-dxvk.md:139  (live)
+  Build: Kit: read DXVK's info log after a run and print what DXVK decided: driver, gate, pipeline libraries, binding model, present mode, limiter, effective configuration. Refined by L14.49.
+  Rests on: D14.32, D14.31
+  Proof: On the first info-level log the kit prints what a person reads in the two files.
+  Status: idea
+  Open items that would move it: O14.37
+
+B14.2  build  chain/14-dxvk.md:140  (live)
+  Build: Kit: check a saved Vulkan capability report of each driver against DXVK's 53 required rows (data/vulkan-features.tsv), and keep the phone's own extension list. Refined by L14.51.
+  Rests on: D14.1, D14.2
+  Proof: Its verdict matches the 'Skipping:' or device lines of an info-level log on the same driver.
+  Status: idea
+
+B14.4  build  chain/14-dxvk.md:142  (live)
+  Build: A cap recipe: DXVK's own limiter (S14.3) against GameNative's limiter at 30, with the same DXVK, one arm each.
+  Rests on: D14.26, L14.13
+  Proof: f7 bench's late-frame verdict and DXVK_HUD frame times per arm; the limiter line in the DXVK arm's log.
+  Status: idea
+  Open items that would move it: O14.3, O14.33
+
+C7.3  conclusion  chain/07-thirty-fps-floor.md:102  (live)
+  From: L7.20, L7.23, L7.21, L7.5, L7.13, L7.15
+  Conclusion: GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on
+  Status: A standing decision; unmeasured: neither edition has reached gameplay on the phone (C8.3, C8.4). Cap from the first minute (L7.13); 40 only as the cap A/B (O17.4), on a panel read at 120 Hz (L7.20), judged by L7.28. Its cap route is settled in code: `DXVK_FRAME_RATE` reaches no DXVK version (D17.8, D17.42) and DXVK 3.2's pacing is out of reach, so GameNative's limiter is the cap, `DXVK_CONFIG` only a fallback (L7.21). TSO on means the Intermediate preset for play (L13.14); keep 1.4.2's **Enable Anti-Cheat** (the game's menu › Edit container › General) off in GTA V's container: a slower, unmeasured fallback for a container of its own; only CI builds of the 1–2 Dec code also turn ntsync off with it, not the prerelease APK (L13.23)
+  Rests on it in all: 24 lines (f7 chain uses C7.3)
+  Open items that would move it: O7.3, O9.4, O17.2, O17.11
+
+C14.3  conclusion  chain/14-dxvk.md:111  (live)
+  From: L14.3, L14.5, L14.18
+  Conclusion: Turnip, GameNative's default V30, stays the driver for DXVK, for pipeline libraries and a live memory budget; Qualcomm's driver is the Direct3D 11 fallback for black screens, with more first-draw stutter.
+  Status: Holds from the code and other phones' lists; V30's library property is unread (O14.2)
+  Open items that would move it: O14.1, O14.2, O14.5, O14.13
+
+C14.4  conclusion  chain/14-dxvk.md:112  (live)
+  From: L14.14, L14.15, L14.6, L14.21, L14.23
+  Conclusion: Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at least equal. If 2.7.1-1 loses, stay on 2.4.1-gplasync and repeat the pair on a Banners-AIO of 24 Nov 2026 or later before blaming DXVK (L14.23). Refined by L14.27.
+  Status: A plan; nothing run (O14.6)
+  Open items that would move it: O14.4, O14.6, O14.14, O14.40
+
+C14.5  conclusion  chain/14-dxvk.md:113  (live)
+  From: L14.13, L14.11
+  Conclusion: The cap stays GameNative's FPS limiter at 30. DXVK's own limiter is reached only through DXVK_CONFIG, as a fallback: GameNative 1.4.1 has no DXVK frame-rate field, and no DXVK_FRAME_RATE reaches the game, whatever sets it.
+  Status: Holds (its field clause corrected 3 Dec, L14.13); whether DXVK_CONFIG arrives is unread (O14.3)
+  Open items that would move it: O14.3, O14.10
+
+C14.8  conclusion  chain/14-dxvk.md:116  (live)
+  From: L14.4, L14.8, L14.16, D14.33, D14.26
+  Conclusion: Leave DXVK's internals at their defaults (tiler mode, compiler threads, frame latency, binding model) and GTA V's profile alone; each switch is for chasing one fault at a time.
+  Status: Holds; no measurement asks for a change
+
+D7.64  data  chain/07-thirty-fps-floor.2.md:33  (live)
+  Fact: Under Gamescope, GameNative's limiter holds a cap below the panel's rate "on the real vblank grid" (payload 20261103.1, PR #2327); a regression that let a 20 cap run at 40–50 fps on 120 Hz was fixed in payload 20261103.7; v1.4.1 (25 Nov 2026) carries one more fps-limit fix (PR #2484). Refines D17.26. Refined by D14.368.
+  Label: [doc]
+  Source: [fps/notes/cross-pacing-measurement](../research/fps/notes/cross-pacing-measurement.md), "Summary" and the gamescope paragraph
+
+D11.19  data  chain/11-gpu-and-qualcomm-driver.md:52  (live)
+  Fact: What .39 lacks in the log: placed memory maps (line 144); VK_QCOM_queue_perf_hint, 'not on this device' (146), while KGSL offers 'highest clock only' (147); a memory budget: 'budget 0 MiB … no VK_EXT_memory_budget' (368).
+  Label: [F7]
+  Source: [the 1 Dec log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), "lines 144–147, 368"
+  Rests on it in all: 23 lines (f7 chain uses D11.19)
+
+D11.21  data  chain/11-gpu-and-qualcomm-driver.md:54  (live)
+  Fact: Memory and limits on .39: an image heap of 15,103 MiB, equal to MemTotal (line 368); guest memory type 6 (0xf: device local, host visible, coherent and cached) and a largest allocation of 1,024 MiB (163); uniform alignment 256 B, storage 64 B, 32 vertex attributes (164); timestamps of 52.08 ns (241). Refined by D11.239.
+  Label: [F7]
+  Source: [Stock note](../research/adreno-830/notes/stock-driver.md), "Limits" and "Memory"
+  Rests on it in all: 18 lines (f7 chain uses D11.21)
+
+D11.267  data  chain/11-gpu-and-qualcomm-driver.4.md:97  (live)
+  Fact: DXVK master (`736e80b`) `DxvkDeviceCapabilities::checkDeviceCompatibility()` (`src/dxvk/dxvk_device_info.cpp`) tests in order Vulkan 1.3, a graphics queue (one queue family with both graphics and compute bits, `enableQueues()`), each required feature, then 256 of push data, and returns at the first failure: an info-level log names one missing item a run. Refines D14.173: the queue test's compute bit and that only the first failure is reported.
+  Label: [doc]
+  Source: [upstream-dxvk/03](../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1
+
+D12.366  data  chain/12-turnip-and-driver-loading.4.md:76  (live)
+  Fact: Turnip on Android at `d6cc2dc` offers its cached coherent memory type only when the kgsl kernel reports I/O-coherent write-back memory (`has_cached_coherent_memory = kgsl_is_memory_type_supported(...)`, `tu_knl_kgsl.cc` line 2205); its cached non-coherent type is never offered on ARM. Whether it exists on the Fold 7 depends on the phone's kernel Refined by D12.396.
+  Label: [doc]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 3.2
+
+D14.3  data  chain/14-dxvk.md:36  (live)
+  Fact: Qualcomm's side of the gate, from other phones: Vulkan 1.3.284 passes, every required extension is listed (maintenance5 and 6, load/store-op-none, robustness2, depth-clip enable), and three 512.800 dumps give 256 bytes of push constants and BC textures. Robustness2's feature bits are not in the dumps, and not every required core feature was checked. Turnip's source has them all; its builds report Vulkan 1.4, but through GameNative's Wrapper the probe saw 1.3.284.
+  Label: [8E] (FauxVkDB, three dumps); [F7-other] (another owner's Fold 7, One UI 9); Turnip [doc]; the unchecked rows [lead]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 2; [Adreno 830 notes](../research/adreno-830/notes/translation-layers.md), "Requirements: what each layer needs"
+  Rests on it in all: 6 lines (f7 chain uses D14.3)
+
+D14.5  data  chain/14-dxvk.md:38  (live)
+  Fact: DXVK switches on its tiler mode by itself for Turnip and for Qualcomm's own driver (and for Arm, Imagination, Broadcom and Apple-silicon drivers); dxvk.tilerMode forces it either way. It sets two hints, preferRenderPassOps and preferCachedMemory.
+  Label: [doc]
+  Source: [DXVK 03](../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 7; [DXVK claims ledger](../research/upstream-dxvk/claims-ledger.md), "Core behaviour"
+  Rests on it in all: 14 lines (f7 chain uses D14.5)
+
+D14.6  data  chain/14-dxvk.md:39  (live)
+  Fact: In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations (every pass since 3.1); discards become 'don't care' stores; most automatic flushes are skipped, so a render pass is not split across submissions; image barriers stay image barriers instead of being folded into one global memory barrier when no layout changes (3.0, fd704f4); MSAA resolves run inside the pass when a whole image is written; CPU-mapped memory always uses cached types (3.0), as uncached writes are slow on ARM. Refined by D14.64. Refined by D14.106. Refined by D14.112. Refined by D14.114. Refined by D14.127. Refined by L14.27. Refined by D14.373.
+  Label: [doc]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 3
+  Rests on it in all: 13 lines (f7 chain uses D14.6)
+
+D14.8  data  chain/14-dxvk.md:41  (live)
+  Fact: On the phone, Banana Native's log of 1 Dec 2026 says of the system driver 512.800.39: 'graphics pipeline libraries: not on this device' (line 154).
+  Label: [F7]
+  Source: [Banana Native log, 1 Dec](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), "line 154"
+  Rests on it in all: 53 lines (f7 chain uses D14.8)
+
+D14.9  data  chain/14-dxvk.md:42  (live)
+  Fact: In FauxVkDB's A830 lists, neither Samsung stock build of Qualcomm's driver (Android 16, from S25 phones; One UI 9, also from another owner's Fold 7) lists pipeline libraries, memory budget or extended dynamic state 3; every Turnip build lists all three; the app-loaded Qualcomm 891.14 lists pipeline libraries and fragment-shader interlock. No driver lists descriptor heaps; all list descriptor buffers. DXVK's libraries also need a driver property ('independent interpolation decoration') not read for V30. Refined by D14.66. Refined by D14.184, D14.185.
+  Label: [8E] (FauxVkDB); [F7-other] (another owner's Fold 7); the V30 property [lead]
+  Source: [A830 lists](../research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv); [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 2
+  Rests on it in all: 40 lines (f7 chain uses D14.9)
+
+D14.10  data  chain/14-dxvk.md:43  (live)
+  Fact: A missing optional feature costs only its use: without extended dynamic state 3, more pipeline variants and late compiles; without present wait, latency is read at GPU completion; DXVK turns all sparse support off unless binding, buffer and 2D-image residency and aliasing are all there, which keeps Direct3D 11 below feature level 12_0; 12_1 also needs interlock and conservative rasterization. Refined by D14.146. Refined by D14.256. Refined by D14.316. Refined by D14.347, D14.348.
+  Label: [doc]
+  Source: [DXVK 03](../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 3; [DXVK 03](../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 4
+  Rests on it in all: 6 lines (f7 chain uses D14.10)
+
+D14.13  data  chain/14-dxvk.md:46  (live)
+  Fact: **The two options lower only the adapter description, not the budget (D14.63).** DXGI reports the largest device-local heap as video memory and, when there is no non-local heap (a phone), the same figure again as shared memory. The budget a game reads comes from VK_EXT_memory_budget, which follows free memory, or is the whole heap without it. dxgi.maxDeviceMemory and dxgi.maxSharedMemory change only what games are told. Refined by D14.63.
+  Label: [doc]
+  Source: [DXVK 11](../research/upstream-dxvk/11-dxgi.md), section 3; [DXVK claims ledger](../research/upstream-dxvk/claims-ledger.md), "Core behaviour"
+  Rests on it in all: 28 lines (f7 chain uses D14.13)
+
+D14.14  data  chain/14-dxvk.md:47  (live)
+  Fact: DXVK enforces a memory budget and evicts only on discrete GPUs without unified memory. On a phone, with either driver, it allocates in chunks of 4 to 256 MiB, frees idle chunks and never evicts; dxvk.maxMemoryBudget is a debug cap: as `enforceBudget` is false on unified memory, it affects only when empty chunks are freed and when defragmentation starts, and does not stop allocations. File 20 concludes that Android's low-memory killer is the real limit. Refined by D14.71. Refined by D14.126. Refined by D14.129. Refined by D14.132. Refined by D14.133.
+  Label: [doc]; the low-memory killer [inferred]
+  Source: [DXVK 05](../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 4; [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 6; [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), "Pitfalls" (P8)
+  Rests on it in all: 16 lines (f7 chain uses D14.14)
+
+D14.15  data  chain/14-dxvk.md:48  (live)
+  Fact: The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the phone. It reported vendor 0x5143 (Qualcomm; DXVK hides only NVIDIA, AMD or Intel IDs) and 11,327 MB as both video and shared memory, beside D8.23's 4,805 MB budget; the file also shows the container's WRAPPER_VK_VERSION=1.3.284. It names no DXVK version: by D15.40 the container's DXVK Version, the default 2.4.1-gplasync (D17.3) unless changed, an x86-64 build (D15.41). Refined by D14.73.
+  Label: [F7]; DXVK's, by GameNative's code [doc]; the hide rule [doc]; the version [inferred]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 1; [probe result](../kit/wine/results/2026-12-02-d3d12-probe-1.txt)
+  Rests on it in all: 15 lines (f7 chain uses D14.15)
+
+D14.18  data  chain/14-dxvk.md:51  (live)
+  Fact: Wine reports 8 processors on the phone, so DXVK runs 8 compile workers at the lowest thread priority, by the same formula in 2.4.1 and 3.2. Under FEX, an x86-64 DXVK's own code (every DXVK GameNative lists is one, D15.41) is emulated while the driver's shader compiler runs natively. Refined by D14.83. Refined by D14.121. Refined by D14.255. Refined by D14.260.
+  Label: [F7] (8 processors); [doc] (workers); [inferred] (emulated and native)
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 5; [DXVK 07](../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 4
+  Rests on it in all: 8 lines (f7 chain uses D14.18)
+  Open items that would move it: O14.15
+
+D14.19  data  chain/14-dxvk.md:52  (live)
+  Fact: DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 added a disk cache of its own shader code in the prefix's %LOCALAPPDATA%\dxvk, thrown away by another DXVK version; pipelines still rely on the driver's own disk cache. The first run of any new version fills the caches, so only its second run counts. Refined by D14.75. Refined by D14.86. Refined by D14.239. Refined by D14.273.
+  Label: [doc]; the second-run rule [inferred]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 5; [DXVK 06](../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 4
+  Rests on it in all: 15 lines (f7 chain uses D14.19)
+
+D14.21  data  chain/14-dxvk.md:54  (live)
+  Fact: Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timeline semaphores, new allocator); 2.6, 13 Mar 2025 (tiler mode); 2.7, 5 Jul 2025 (no state cache); 3.0, 25 Jun 2026 (dxbc-spirv, heaps, shader cache, DXVK_FRAME_RATE removed); 3.1.1, 15 Sep 2026; 3.2, 26 Nov 2026 (present timing). Release-page dates differ by up to four days (3.1.1: 19 Sep). Refined by D14.65. Refined by D14.68. Refined by D14.389.
+  Label: [doc]
+  Source: [DXVK releases.tsv](../research/upstream-dxvk/data/releases.tsv); [DXVK 01](../research/upstream-dxvk/01-what-dxvk-is-and-history.md), section 3; [Adreno 830 report](../research/adreno-830/README.md), section 10.2
+  Rests on it in all: 23 lines (f7 chain uses D14.21)
+
+D14.22  data  chain/14-dxvk.md:55  (live)
+  Fact: GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, and it is the only DXVK build with GTA V numbers on a Snapdragon (an AYN Thor, 8 Gen 2). Refined by D14.68.
+  Label: [doc]; the GTA V numbers [other] (AYN Thor)
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 7
+  Rests on it in all: 26 lines (f7 chain uses D14.22)
+
+D14.25  data  chain/14-dxvk.md:58  (live)
+  Fact: File 20's order for GTA V: keep 2.4.1-gplasync until a first baseline exists; then one change per session, from a cool start, judged by f7 bench's late-frame verdict: DXVK-GPLASYNC 2.7.1-1 (same async model, newer DXVK, no state cache), then DXVK 3.1.1 (libraries only, the cap still GameNative's limiter), then 3.2 from the hub only if 3.1.1 is at least equal. Read each run's DXVK log; never change the driver in the same test. Refined by L14.27.
+  Label: [inferred]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 7
+  Rests on it in all: 24 lines (f7 chain uses D14.25)
+
+D14.26  data  chain/14-dxvk.md:59  (live)
+  Fact: **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate wins. n caps at n, -n only while the game runs clearly faster, -1 never limits. Without present timing the dxvk-frame thread sleeps to each target time before releasing the frame. DXGI keeps up to 3 frames in flight. Refined by D14.62. Refined by D14.70. Refined by D14.154. Refined by D14.277, D14.278. Refined by D14.290. Refined by D14.293.
+  Label: [doc]
+  Source: [DXVK 09](../research/upstream-dxvk/09-presentation-pacing-latency-hdr.md), section 4; [DXVK 09](../research/upstream-dxvk/09-presentation-pacing-latency-hdr.md), section 3
+  Rests on it in all: 13 lines (f7 chain uses D14.26)
+
+D14.28  data  chain/14-dxvk.md:61  (live)
+  Fact: DXVK 3.2's present timing needs VSync on, VK_EXT_present_timing with present_id2 and calibrated timestamps, and a window system that implements it: Gamescope's Vulkan layer (ENABLE_GAMESCOPE_WSI=1) or Wayland with commit timing. Android 17's Vulkan loader adds the extension for any driver: one Qualcomm build lists it on an Android 17 phone but not on two Android 16 phones, and another owner's Fold 7 on One UI 9 lists it too. GameNative's Gamescope is not shown to provide the layer. DXVK trusts Turnip's clock calibration, not Qualcomm's. DXVK has no path for Android 16's VK_GOOGLE_display_timing (none in 3.2's source). Refined by D14.88. Refined by D11.100. Refined by D14.176. Refined by D14.298.
+  Label: [doc]; the lists [8E] (FauxVkDB); [F7-other] (another owner's Fold 7); the layer [lead]
+  Source: [DXVK 09](../research/upstream-dxvk/09-presentation-pacing-latency-hdr.md), section 5; [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 4; [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 2; [Adreno 830 report](../research/adreno-830/README.md), section 7; DXVK at v3.2 (1011dd9), src/ (git grep: VK_EXT_present_timing only), read 3 Dec 2026
+  Rests on it in all: 31 lines (f7 chain uses D14.28)
+
+D14.30  data  chain/14-dxvk.md:63  (live)
+  Fact: DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There is none for Enhanced's executable or Rockstar's launcher. A user's dxvk.conf or DXVK_CONFIG always beats a built-in profile. Such cached-memory profiles matter little in tiler mode, which caches all mapped memory already. Refined by D14.159. Refined by D14.205, D14.206. Refined by D14.262. Refined by D14.331.
+  Label: [doc]; the tiler reading [inferred]
+  Source: [DXVK 14a](../research/upstream-dxvk/14a-app-profile-list.md), "D3D11"; [DXVK 14](../research/upstream-dxvk/14-app-profiles.md), section 3; [DXVK 14](../research/upstream-dxvk/14-app-profiles.md), section 4
+  Rests on it in all: 5 lines (f7 chain uses D14.30)
+
+D14.32  data  chain/14-dxvk.md:65  (live)
+  Fact: The log lines that answer this link, in today's code: 'Found config env:' and 'Effective configuration:' (what DXVK_CONFIG delivered); the device block ('Driver :', 'Memory:', 'Enabled extensions:'), which names the driver that ran; 'Skipping: …'; 'Graphics pipeline libraries supported' or 'not supported'; 'Binding model: Legacy'; 'Presenter: Actual swapchain properties:' with 'Present mode:' and 'Timing:'; and 'Enabling frame rate limiter (30.0 FPS)' only when DXVK's own limiter is set. Refined by D14.73. Refined by D14.89. Refined by D14.100. Refined by D14.158. Refined by D14.227. Refined by D14.242. Refined by D14.309. Refined by D14.338. Refined by D14.339.
+  Label: [doc]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 9
+  Rests on it in all: 25 lines (f7 chain uses D14.32)
+
+D14.33  data  chain/14-dxvk.md:66  (live)
+  Fact: For A/B runs DXVK offers d3d11.reproducibleCommandStream (identical submissions run to run; it can break games that misuse queries), DXVK_SHADER_CACHE=0 and one-subsystem switches to localise a fault. The track's advice, from the code: do not raise dxvk.numCompilerThreads on a phone (heat, competition with dxvk-cs), leave tilerMode on Auto, and treat relaxed barriers as a correctness gamble and forced descriptor heaps or buffers as a known GPU or stability cost. Refined by D14.69. Refined by D14.119. Refined by D14.240.
+  Label: [doc]; the advice [inferred]
+  Source: [DXVK 17](../research/upstream-dxvk/17-debugging-and-profiling.md), section 6; [DXVK 18](../research/upstream-dxvk/18-performance-guide.md), section 1
+  Rests on it in all: 11 lines (f7 chain uses D14.33)
+
+D14.36  data  chain/14-dxvk.md:69  (live)
+  Fact: DXVK_HUD draws DXVK's own counters: high 'cs' busy time or many CS syncs with low 'gpuload' marks a CPU-bound game; 'compiler' lights up during a compile hitch; 'memory' shows memory pressure. A HUD on screen shows that DXVK, not Wine's own Direct3D, is drawing. StevenMXZ's notes for V30 say to turn it off if black artefacts appear. Refined by D14.103. Refined by D14.124. Refined by D14.148. Refined by D14.157. Refined by D14.234. Refined by D14.305.
+  Label: [doc]; the CPU-bound reading [inferred]
+  Source: [DXVK 17](../research/upstream-dxvk/17-debugging-and-profiling.md), section 2; [DXVK 16](../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 6; [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 5
+
+D14.37  data  chain/14-dxvk.md:70  (live)
+  Fact: DXVK_DEBUG=hang (3.0.2) records checkpoints in every command buffer and, when a submission is still running after 5 s or the device is lost, prints the commands around the hang; like every DXVK_DEBUG mode it costs speed. It uses VK_KHR_device_fault, VK_NV_device_diagnostic_checkpoints or VK_AMD_buffer_marker. In the A830 lists every Turnip build has AMD buffer markers; Qualcomm's builds only VK_EXT_device_fault, which DXVK does not use. Refined by D14.99. Refined by D14.118. Refined by D14.120.
+  Label: [doc]; the lists [8E] (FauxVkDB); [F7-other] (another owner's Fold 7)
+  Source: [DXVK 17](../research/upstream-dxvk/17-debugging-and-profiling.md), section 4; [DXVK 17](../research/upstream-dxvk/17-debugging-and-profiling.md), section 3; [A830 lists](../research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv)
+  Rests on it in all: 4 lines (f7 chain uses D14.37)
+
+D14.43  data  chain/14-dxvk.md:76  (live)
+  Fact: On a Mali phone with no native BC textures (Xiaomi 17T Pro, DXVK-Sarek 1.14.0), GTA V's GPU memory grew to 5.4 GB without a working DXVK budget, and the game died after about 8 minutes. With dxgi.maxDeviceMemory=1024;dxgi.maxSharedMemory=1024 and three wrapper patches of the author's, it held about 2.5 GB through two 45-minute soaks; budgets of 512 and 2048 'both run into the memory wall again'. The growth came from textures a Mali GPU must decode, so it is not shown on an Adreno. FPS 04's order for an Adreno: 2048, then 1024. Refined by D14.367. Refined by D14.390, D14.391.
+  Label: [other] (Xiaomi 17T Pro, Mali); the order [inferred]
+  Source: https://github.com/utkarshdalal/GameNative/discussions/2173 (17 Oct 2026), "Container", "What it took", "Levers that did nothing or hurt", read 3 Dec 2026; [FPS 04](../research/fps/04-gta-v-in-gamenative.md), section 7; [Measurements check](../research/fps/notes/verification/gtav-measurements.verify.md), row gtav-measurements-28
+  Rests on it in all: 12 lines (f7 chain uses D14.43)
+
+D14.49  data  chain/14-dxvk.2.md:13  (live)
+  Fact: DXVK `02e2028c` (21 Oct 2026, first in 3.2) makes DXGI's QueryVideoMemoryInfo report the device-local budget for the non-local segment too on unified-memory devices, because Unreal Engine treats a missing non-local heap as a very old Intel GPU and switches effects off. Before it (2.4.1 to 3.1.1) the non-local segment counts only heaps that are not device-local, which a phone's driver does not have, so it reads 0. Refined by D14.219.
+  Label: [doc]; [inferred] (0 on a phone before 3.2)
+  Source: [expert/dxvk/11](../expert/dxvk/11-bleeding-edge-2026.md), section 9
+
+D14.63  data  chain/14-dxvk.2.md:27  (live)
+  Fact: `dxgi.maxDeviceMemory` and `maxSharedMemory` only lower DXVK's adapter description; `QueryVideoMemoryInfo`'s budget is unchanged. `DXVK_LOG_LEVEL` also takes `trace`. Both hold at 2.4.1 and at the pin. Refines D14.13. Refines D14.31. Refined by D14.332.
+  Label: [doc]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), sections 6 and 7
+
+D14.66  data  chain/14-dxvk.2.md:30  (live)
+  Fact: DXVK at the pin (`736e80b`): `DxvkDevice::canUseGraphicsPipelineLibrary()` (`dxvk_device.cpp`, lines 113–120) needs the pipeline-library feature, the `graphicsPipelineLibraryIndependentInterpolationDecoration` property and `dxvk.enableGraphicsPipelineLibrary` not False. Turnip at Mesa `d6cc2dc` sets that property true (`tu_device.cc`, line 1472), so D14.11's stutter rule holds on Turnip at the code level; whether GameNative's V30 sets it too is not read. Without pipeline libraries (Qualcomm's stock driver, D11.24) every new state compiles in full at its first draw. Refines D14.9. Refines D14.11.
+  Label: [doc]
+  Source: [vulkan/05](../research/vulkan/05-shaders-spirv-slang-hlsl.md), section 6
+
+D14.92  data  chain/14-dxvk.2.md:56  (live)
+  Fact: DXVK master (`736e80b`) logs "Found device: <name> (<driver name> <version>)" (`dxvk_device_filter.cpp`) with `decodeDriverVersion()`, which decodes NVIDIA and Intel's Windows driver specially and every other driver with `VK_API_VERSION_MAJOR/MINOR/PATCH` (`dxvk_device_info.cpp` lines 1159–1163); those macros mask the major number to 7 bits (`vulkan_core.h` line 77). For `0x80320027` they give 0.800.39 (the 10/10/12 packing gives 512.800.39, D5.1) Refined by D14.180.
+  Label: [doc]
+  Source: [vulkan/06](../research/vulkan/06-drivers-2026.md), section 5; DXVK at `736e80b`
+  Rests on it in all: 3 lines (f7 chain uses D14.92)
+
+D14.95  data  chain/14-dxvk.2.md:59  (live)
+  Fact: A DXVK command list has five command buffers: `ExecBuffer` (main stream), `InitBuffer` and `InitBarriers` (run before it in the same submission), `SdmaBuffer` and `SdmaBarriers` (for a dedicated transfer queue). Copies and uploads that do not depend on the current list go to the init or SDMA buffers so that they do not end the render pass
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 1; section 6.5
+
+D14.97  data  chain/14-dxvk.2.md:61  (live)
+  Fact: DXVK's adapter filter reads `DXVK_FILTER_DEVICE_NAME` (or `dxvk.deviceFilter`) and `DXVK_FILTER_DEVICE_UUID`, both substring matches that log 'Skipping: Device filter' or 'Skipping: UUID filter'. Software (CPU) devices are skipped unless a filter is set. The phone has one GPU, so a filter that matches nothing would hide it Refined by D11.268. Refined by D14.319.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 3
+
+D14.98  data  chain/14-dxvk.2.md:62  (live)
+  Fact: `DxvkAdapter::createDevice()` tries once normally and once in 'safe mode' (log: ', retrying 'safe mode'.'), then throws 'Failed to initialize DXVK device.'. Safe mode only switches off `VK_NVX_binary_import` and `VK_NVX_image_view_handle`, which no Adreno driver offers, so a device-creation failure in a log on the phone is a real refusal Refined by D14.174.
+  Label: [doc]; [inferred] (Adreno)
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 3
+
+D14.99  data  chain/14-dxvk.2.md:63  (live)
+  Fact: `DXVK_DEBUG` takes `validation`, `markers`, `capture` or `hang`. With it unset, `ENABLE_VULKAN_RENDERDOC_CAPTURE=1` or any non-empty `MESA_VK_TRACE` also turns capture on. `dxvk.enableDebugUtils = True` is tested before `hang`, so it turns hang mode into plain capture. With no debug mode `VK_EXT_debug_utils` is not enabled. Refines D14.37. Refined by D14.215, D14.216. Refined by D14.369. Refined by D14.372. Refined by D14.383.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 3
+
+D14.102  data  chain/14-dxvk.2.md:66  (live)
+  Fact: Commit 508ad04f (31 Oct 2026, first in DXVK 3.2) makes `DxvkCsThread::dispatchChunk()` wait once the game thread is 256 chunks (`MaxQueuedCsChunks`, `dxvk_cs.h` line 514) ahead of `dxvk-cs`, about 4 MiB of commands. DXVK 3.1.1 and older, GameNative's 2.4.1-gplasync included, have no such brake
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), "Dispatch and execution"
+
+D14.103  data  chain/14-dxvk.2.md:67  (live)
+  Fact: `dxvk-cs` runs high-priority chunks (resource initialisation from other threads, some Direct3D 11 operations, Direct3D 9) between ordered chunks, never inside one. Game-thread time waiting in `synchronize()` is counted in `CsSyncCount` and `CsSyncTicks`, CS idle time in `CsIdleTicks`; these feed DXVK_HUD's `cs` item. Refines D14.36. Refined by D14.208, D14.209.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), "Dispatch and execution"
+
+D14.106  data  chain/14-dxvk.2.md:70  (live)
+  Fact: On tilers (`preferRenderPassOps`, so both Adreno drivers) the Direct3D 11 immediate context caps flushes at `ImplicitStrongHint` (`GetMaxFlushType()`), so weak hints are ignored (80fb7e22, 5 Feb 2025, first in 2.6). At each render-pass boundary a rejected request is run (a1456344, 10 Apr 2025, first in 2.7). With `d3d11.reproducibleCommandStream` the cap is `ExplicitFlush`. GameNative's 2.4.1-gplasync has neither rule. Refines D14.6. Refined by D14.201.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 5; refines D14.6, D14.33
+  Open items that would move it: O14.18
+
+D14.107  data  chain/14-dxvk.2.md:71  (partly replaced: see D14.210, D14.211)
+  Fact: **Partly replaced by D14.210, D14.211.** Was: "Commit c276b56b (16 Apr 2026, first in 3.0): a Direct3D 11 `Flush()` without an event is ignored on tilers while a multisampled pass is unresolved, or always with `d3d11.ignoreExplicitFlush`. The code calls it 'a very dirty heuristic to work around some Unity Engine performance issues'; the commit warns it 'May or may not cause deadlocks in some cases'. A 3.x-only behaviour on both Adreno drivers"
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 5
+  Open items that would move it: O14.18
+
+D14.112  data  chain/14-dxvk.2.md:76  (live)
+  Fact: DXVK's secondary command buffers on tilers: first for tiling GPUs in 2.6 (00299b26, 5 Feb 2025); off for desktop drivers in 3.0.1 (8b751b0b, 4 Jul 2026, 'Tired of getting undebuggable GPU hangs'); used for every render pass on tilers since 3.1 (d92226b6, 7 Aug 2026) to trim the render area of trivial passes. 2.4.1-gplasync has none of it. Refines D14.6.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 6.3; confirms D14.6 and D14.64
+
+D14.114  data  chain/14-dxvk.2.md:78  (live)
+  Fact: On a tiler DXVK resolves a full subresource whose destination is in use into new backing storage instead of waiting (`flushRenderPassResolves()`); 3321d331 (1 Jun 2026, first in 3.0) limits this to tilers, 'on desktop there's no real point in allocating extra memory'. `generateMipmaps()` always ends the pass and uses its single-pass compute shader only where `preferComputeMipGen` is set, which at the pin is RADV with minimum subgroup size 32, else `vkCmdBlitImage` or draws. `copyImageInline()` (ec9111c0, 21 Feb 2026, first in 3.0) keeps a 2D colour copy from a bound attachment in the pass, only where the device has `dynamicRenderingLocalRead` and `maintenance10` (D14.48), which Turnip lacks. Refines D14.6.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 6.3
+
+D14.115  data  chain/14-dxvk.2.md:79  (live)
+  Fact: `prepareOutOfOrderTransfer()` moves a copy ahead of the main command buffer only when the resource is unused in the current list, only read, or discardable: a full write of a relocatable buffer up to 16 KiB (`MaxDiscardSize`), or 256 KiB (`MaxDiscardSizeInRp`) while a pass is open. Otherwise the copy goes into `ExecBuffer` and ends the pass, which on a tiler costs a store and a load
+  Label: [doc]; the tiler cost [inferred]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 6.5
+
+D14.116  data  chain/14-dxvk.2.md:80  (live)
+  Fact: DXVK submits the SDMA buffers on a transfer queue only if `hasDedicatedTransferQueue()`; otherwise they run first on the graphics queue in the same submission. Turnip at `d6cc2dc` exposes one graphics, compute and transfer family and, with sparse, a sparse-only family, so on Turnip the transfer queue is the graphics queue. Qualcomm's own driver is unread Refined by D12.469. Refined by D14.371.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 6.5
+  Open items that would move it: O14.17
+
+D14.120  data  chain/14-dxvk.2.md:84  (live)
+  Fact: Turnip at `d6cc2dc` offers `VK_AMD_buffer_marker` unconditionally (for Graphics Flight Recorder) and neither `VK_NV_device_diagnostic_checkpoints` nor `VK_KHR_device_fault`, so `DXVK_DEBUG=hang` on Turnip locates a hang by AMD markers and gives no device-fault report. Without either marker extension DXVK logs 'Cannot determine hang location.' Refines D14.37.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), section 7
+
+D14.124  data  chain/14-dxvk.2.md:88  (live)
+  Fact: DXVK_HUD items that show the core's mechanisms: `submissions` (command lists per frame and GPU synchronisation time, `HudSubmissionStatsItem`), `cs` (chunks and CS synchronisation), `drawcalls`, `pipelines`, `gpuload` (from `dxvk-queue`'s GPU-idle time). Example string: `DXVK_HUD=submissions,cs,drawcalls`. Refines D14.36.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), "How to check"; adds `submissions` to S14.2
+
+D14.125  data  chain/14-dxvk.2.md:89  (live)
+  Fact: DXVK's late-2026 tiler render-pass work: 815ca35f, 57b2a7c1 (25 Nov 2026) and 9fff8aee (26 Nov) are in the 3.2 tag; 94c9033e (30 Nov) and the queue-thread start order 736e80be (2 Dec) are in no release. The submission-sync rework 1cad6cd1 (9 Oct) and removal of the latency trackers a248e216 (2 Nov) are in 3.2; hang debugging (c8117237, 2994d58a, 40198cdd, 11 Jul) is in 3.0.2 Refined by D14.302. Refined by D14.433.
+  Label: [doc]
+  Source: [expert/dxvk/02](../expert/dxvk/02-device-context-and-cs-thread.md), "In flux at the pin"; confirms D14.37's 3.0.2
+
+D14.126  data  chain/14-dxvk.2.md:90  (live)
+  Fact: DXVK sets a heap's `enforceBudget` only when the device is not UMA and is a discrete GPU, and `evictResources()` returns at once without it. Turnip at `d6cc2dc` reports one device-local heap and an integrated GPU; Qualcomm's driver shows one device-local heap in the phone's log (D11.21). So neither driver gets a budget or eviction. Refines D14.14.
+  Label: [doc]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 3.1; confirms D14.14 with its condition
+
+D14.127  data  chain/14-dxvk.2.md:91  (live)
+  Fact: On tilers (`preferCachedMemory`, both Adreno drivers) DXVK reroutes coherent and host-visible-VRAM requests to the cached entry, because 'uncached stores are expected to be very slow' on ARM (e3d3f69f, 23 Apr 2026, first in 3.0). If no type is host-visible, coherent and cached, the cached entry falls back to the plain coherent type. Refines D14.6: with no host-visible, coherent and cached type the cached entry falls back to plain coherent memory, which most likely never happens on this phone. Refined by D14.404.
+  Label: [doc]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 3.2; adds the fallback to D14.6
+
+D14.130  data  chain/14-dxvk.2.md:94  (live)
+  Fact: When a device-local allocation fails DXVK retries without the device-local bit; on a phone every type is device-local, so the failure is final and logged by `logMemoryError()` and `logMemoryStats()` ('DxvkMemoryAllocator: Memory allocation failed'). Since d9387510 (14 Nov 2026, first in 3.2) the log also names the resource's properties
+  Label: [doc]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 3.3
+
+D14.132  data  chain/14-dxvk.2.md:96  (live)
+  Fact: DXVK frees an empty chunk when it is smaller than the pool's current chunk size and a real allocation is pending (534f0a12, 27 Oct 2026, first in 3.2), when the pending allocation would exceed the heap budget, when unused memory in a pool exceeds one maximum chunk (four for mapped pools), or after 20 s unused, one chunk per pass. Refines D14.14.
+  Label: [doc]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 3.5; refines D14.14
+
+D14.133  data  chain/14-dxvk.2.md:97  (live)
+  Fact: DXVK subtracts the driver's internal use from each heap budget and keeps 1 % of the heap in reserve, clamped to 4–256 MiB (`updateMemoryHeapBudgets()`), about 113 MiB on Turnip's 11,327 MiB heap. `dxvk.maxMemoryBudget` (MiB, default 0) caps device-local heaps. Turnip's budget is 90 % of available system memory plus the heap's use, capped at the heap size (`tu_get_budget_memory()`). The budget never stops an allocation. Refines D14.14.
+  Label: [doc]; the 113 MiB [inferred]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 3.5; refines D14.14, D15.7
+
+D14.138  data  chain/14-dxvk.2.md:102  (live)
+  Fact: With `VK_KHR_unified_image_layouts` DXVK uses `VK_IMAGE_LAYOUT_GENERAL` for every image and its barriers carry no layout transitions (98937809, 18 Jan 2026, first in 3.0); `dxvk.enableUnifiedImageLayouts` (default true) turns it off. Turnip lists the extension at `d6cc2dc`. Without it out-of-order image copies are disabled (02c54022, 20 Feb 2026, first in 3.0). Whether V30 or Qualcomm's 512.800.39 lists it is unread Refined by D11.269.
+  Label: [doc]
+  Source: [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), section 6
+  Open items that would move it: O14.19
+
+D14.146  data  chain/14-dxvk.2.md:110  (live)
+  Fact: DXVK's state vector (`DxvkGraphicsPipelineStateInfo`) packs input assembly, input layout, rasterizer, multisample, depth-stencil, blend, render-target formats, specialization constants and output swizzles. Dynamic state (viewports, scissors, depth bias, stencil reference, blend constants, depth bounds, and with extended dynamic state 3 several rasterizer and multisample fields) is left out. The stock A830 builds lack extended dynamic state 3 (D14.9), so more variants. Refines D14.10. Refined by D14.229.
+  Label: [doc]
+  Source: [upstream-dxvk/07](../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 1; adds the mechanism to D14.10
+
+D14.147  data  chain/14-dxvk.3.md:9  (live)
+  Fact: DXVK's `canCreateBasePipeline()` refuses the fast link, forcing a full compile at draw time, when: libraries are unusable; polygon mode is not fill, or conservative rasterization or a non-default line mode is on; depth clip is off without dynamic depth-clip; the vertex shader reads inputs the layout lacks; a geometry shader's input type or a hull shader's patch size mismatches; the pixel shader reads unwritten inputs; dual-source blending; flat shading with flat-able inputs; sample-rate cases the driver cannot set dynamically, or sample locations; a render target needs an output swizzle. Refines D14.11. Refined by D14.232.
+  Label: [doc]
+  Source: [upstream-dxvk/07](../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 3; refines D14.11, L14.5
+
+D14.158  data  chain/14-dxvk.3.md:20  (partly replaced: see D14.330)
+  Fact: **Partly replaced by D14.330.** Was: "DXVK's `config.cpp` has 258 profiles by the report's count: 257 general (7 Direct3D 12, 90 Direct3D 11, 121 Direct3D 9, 39 Direct3D 8; a raw count here confirmed 7 and 90) and 1 Steam Deck profile; 41 set a frame-rate limit of `-60`; anything in `dxvk.conf` or `DXVK_CONFIG` overrides a profile, and the log prints 'Found built-in config:' with its options. Refines D14.32."
+  Label: [doc]
+  Source: [upstream-dxvk/14](../research/upstream-dxvk/14-app-profiles.md), "The short version"; adds the log line to D14.32
+
+D14.167  data  chain/14-dxvk.3.md:29  (live)
+  Fact: In DXVK at the pin (736e80b, v3.2 + 16) every frame-rate limit ends in `Presenter::setFrameRateLimit()`, and both it and `Presenter::updateTimingMode()` take `std::abs` of the limit, so -30 and 30 give the same cap (`src/dxvk/dxvk_presenter.cpp`). The "engage only if exceeded" heuristic lived in `src/util/util_fps_limiter.cpp`, deleted by `e7162359` ("Remove legacy frame rate limiter", 2 Nov 2026, first in v3.2); v2.4.1 and v3.1.1 still have it. Refines D14.62: the functions, the deleted file and the commit's date.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 8
+
+D14.174  data  chain/14-dxvk.3.md:36  (live)
+  Fact: DXVK's 'safe mode' retry (logged 'Failed to create Vulkan device: <result>, retrying 'safe mode'.') came with `60978eb9` (14 May 2026, 'Re-add workaround for failed device creation with NVX extensions'), first in v3.0. DXVK 2.4.1, GameNative's default, retried only where it had enabled the NVX extensions (Nvidia), so on an Adreno driver it tries once. Refines D14.98: when the retry came, and what 2.4.1 does instead.
+  Label: [doc]; [inferred] (Adreno)
+  Source: [expert/dxvk/09](../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 3; DXVK v2.4.1 `src/dxvk/dxvk_adapter.cpp` (`createDevice`) and commit `60978eb9`, read in the pinned clone
+
+D14.180  data  chain/14-dxvk.3.md:42  (live)
+  Fact: DXVK 2.4.1, GameNative's default, decodes driver versions as the pin does (`DxvkAdapter::decodeDriverVersion`: Nvidia's and Intel's Windows drivers specially, all others with `VK_API_VERSION_MAJOR/MINOR/PATCH`), so its 'Driver:' log lines also show the phone's 0x80320027 as 0.800.39, as the pin's 'Found device:' and 'Driver :' lines do; a cut-off written as 512.x could never match, and none at the pin names Qualcomm's driver. Refines D14.92: DXVK 2.4.1 decodes the same, and no cut-off names Qualcomm's driver.
+  Label: [doc]; [inferred] (0.800.39, from the macro)
+  Source: [expert/dxvk/09](../expert/dxvk/09-vulkan-requirements-and-drivers.md), "Qualcomm and Turnip, in one list"; DXVK v2.4.1 `src/dxvk/dxvk_adapter.cpp` (`decodeDriverVersion`), read in the pinned clone
+
+D14.184  data  chain/14-dxvk.3.md:46  (live)
+  Fact: Upstream Turnip (Mesa pin d6cc2dc2e495, `tu_device.cc`) offers the four extended-dynamic-state-3 states DXVK checks (depth-clip enable, sample mask, rasterization samples, alpha-to-coverage), so the EDS3 cases that stop DXVK's fast link do not arise there, and also `pipelineCreationCacheControl` and `shaderModuleIdentifier`. Refines D14.9: upstream Turnip's four dynamic states DXVK uses, and its module identifiers.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 12
+
+D14.185  data  chain/14-dxvk.3.md:47  (live)
+  Fact: When a driver offers `pipelineCreationCacheControl` and `shaderModuleIdentifier`, DXVK (pin 736e80bedeb4, `dxvk_shader.cpp`) first rebuilds a pipeline library from the shader's module identifier with `VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT`, skipping SPIR-V generation when the driver's cache has it.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 12
+
+D14.193  data  chain/14-dxvk.3.md:55  (live)
+  Fact: DXVK's Windows builds load `winevulkan.dll` first and `vulkan-1.dll` second (`4d0d4558`, 18 Jan 2023, first in 2.1), logging 'Vulkan: Found vkGetInstanceProcAddr in <dll> @ 0x…'; under Wine this skips the Windows Vulkan loader, so Vulkan layers set up on the Windows side do not load (`dxvk_instance.cpp`: winevulkan "does not support layers"). Refines D14.96: the commit and release, the log line, and that Windows-side layers do not load.
+  Label: [doc]
+  Source: [expert/dxvk/01](../expert/dxvk/01-tree-build-contributing.md), "Installing into a Wine prefix"
+
+D14.203  data  chain/14-dxvk.3.md:65  (live)
+  Fact: DXVK's Direct3D 11 sampler options (pin 736e80be): `d3d11.samplerAnisotropy` (default −1, off) replaces a sampler's anisotropy only when its min filter is linear; `d3d11.samplerLodBias` (default 0, clamped to −2…1) is added, and `d3d11.clampNegativeLodBias` (default false) clamps the result at 0, only when both min and mag filters are linear.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 6
+
+D14.207  data  chain/14-dxvk.3.md:69  (live)
+  Fact: DXVK's Direct3D 11 `Map` with write access and no flags on a buffer up to `MaxMemoryPerSubmission` (48 MiB in a 64-bit process) that the GPU only reads, in host-cached memory, becomes a discard plus a CPU copy of the old contents ('Uncached reads can be so slow that a GPU sync may actually be faster'); otherwise DXVK waits for the GPU. With `D3D11_MAP_FLAG_DO_NOT_WAIT` it considers a synchronisation flush and returns `DXGI_ERROR_WAS_STILL_DRAWING`. Refines D14.131: what a map without discard does to a buffer the GPU only reads.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 7
+  Open items that would move it: O14.31
+
+D14.210  data  chain/14-dxvk.3.md:72  (live)
+  Fact: DXVK's Direct3D 11 `GetData()` returning S_FALSE considers a synchronisation flush even with `D3D11_ASYNC_GETDATA_DONOTFLUSH` ('some games will spin on queries without ever flushing'); an event, timestamp or disjoint query that was spun on (without DONOTFLUSH) after 16 of its last 32 ends is flushed at once at every later `End()` (pin 736e80be). Partly replaces D14.107: the `d3d11.ignoreExplicitFlush` option came with 3.2's 6fd968e9, not with c276b56b; the 3.0 heuristic stands.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 8
+  Open items that would move it: O14.31
+
+D14.211  data  chain/14-dxvk.3.md:73  (live)
+  Fact: DXVK's `d3d11.ignoreExplicitFlush` (default false) came with 6fd968e9 (5 Oct 2026, first in 3.2): it drops every Direct3D 11 `Flush()` given no event, unless the device is 11-on-12; the same commit stopped the 3.0 tiler heuristic from dropping a flush that carries an event.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 8
+
+D14.213  data  chain/14-dxvk.3.md:75  (live)
+  Fact: Direct3D 11 predication is a stub in DXVK (pin 736e80be): `SetPredication()` stores the predicate and logs 'D3D11DeviceContext::SetPredication: Stub' once, at error level; draws are never skipped.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 9
+  Open items that would move it: O14.31
+
+D14.227  data  chain/14-dxvk.3.md:89  (live)
+  Fact: DXVK's Direct3D 11 log lines for device creation (pin 736e80be, info level): 'D3D11InternalCreateDevice: Maximum supported feature level: …' and 'D3D11InternalCreateDevice: Using feature level …'; DXGI's 'DXGI: Hiding actual GPU, reporting:' (never printed for Qualcomm). With `DXVK_DEBUG=capture` each submission carries its flush reason ('Explicit Flush', 'Query read-back', 'Map <name> (MAP_READ_WRITE)' and others). Refines D14.32: the feature-level lines and the capture mode's flush reasons. Refined by D14.322.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), "How to check"
+
+D14.230  data  chain/14-dxvk.3.md:92  (live)
+  Fact: DXVK's `dxvk.enableGraphicsPipelineLibrary` (pin 736e80bedeb4; Tristate, default Auto): False turns GPL off; True keeps GPL but builds no optimised pipelines in the background, though a state that refuses a fast link is still compiled on the CS thread; `dxvk.conf` warns that changing it 'will likely result in increased stutter or degraded performance'. Refines D14.85: the CS-thread compile that True keeps and the dxvk.conf warning.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 6
+
+D14.232  data  chain/14-dxvk.3.md:94  (live)
+  Fact: Two of the cases in which DXVK's `canCreateBasePipeline()` (pin 736e80bedeb4) refuses a fast link, so the first draw compiles a full pipeline on the CS thread even with GPL: a written render target whose view needs a non-identity swizzle (format emulation, from the view's `unpackSwizzle()`), and alpha-to-coverage with a sample-rate-shading pixel shader that does not export the sample mask, when the driver lacks dynamic alpha-to-coverage (EDS3). Refines D14.147: the alpha-to-coverage case and the swizzle's origin in format emulation.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 7
+
+D14.233  data  chain/14-dxvk.3.md:95  (live)
+  Fact: DXVK (pin 736e80bedeb4) does not queue the pre-rasterisation library of a vertex shader combined with a geometry or tessellation shader ('it should be compiled on demand anyway', `dxvk_pipemanager.cpp`), so it compiles on the CS thread at the first draw that uses it; a shader bound before its worker job ran is compiled on the calling thread at that draw, and the bind-time `requestCompileShader()` raises it to High priority to shorten that window. Refines D14.80: the CS-thread compile at the first draw and the source comment.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 7
+
+D14.234  data  chain/14-dxvk.3.md:96  (live)
+  Fact: DXVK (pin 736e80bedeb4) without GPL, as on Qualcomm's stock A830 driver: every new shader-and-state combination is compiled whole on the CS thread, while workers still convert shaders to IR in the background. DXVK_HUD's 'Compiling shaders...' counts library, high-priority and optimised-pipeline jobs (`PipeTasksDone` against `PipeTasksTotal`), so it can show while no draw waits. Refines D14.36: the compiler item also counts background optimised compiles.
+  Label: [doc]; IR in the background [inferred]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 7
+
+D14.237  data  chain/14-dxvk.3.md:99  (live)
+  Fact: A DXVK compute pipeline (pin 736e80bedeb4) without spec constants takes its library's handle at first use, compiling on the calling thread if no worker has, and is lock-free afterwards ('always pre-compiled'). Without GPL, or with spec constants (which deny it a library), it compiles one pipeline per spec-constant state under a mutex on the CS thread at the first dispatch.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 10
+
+D14.238  data  chain/14-dxvk.3.md:100  (live)
+  Fact: DXVK (pin 736e80bedeb4): `stopWorkers()` runs from the `DxvkDevice` destructor and drops the compile workers' pending jobs ('exiting early is more important'), so optimised pipelines still queued when the game exits are never built; in a 32-bit process the workers are capped at 8 (660d3822, 16 Jun 2026, first in 3.0). Refines D14.121: pending jobs dropped at exit and the 32-bit cap of 8.
+  Label: [doc]; never built [inferred]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 11
+
+D14.239  data  chain/14-dxvk.3.md:101  (live)
+  Fact: DXVK at the pin (736e80bedeb4, 3.2 + 16) keeps no pipeline cache of its own, so a GPU driver update, or anything that clears the app's cache directory, makes every pipeline a cold compile; DXVK 3.x's IR shader cache survives that and is emptied by a DXVK version change. Refines D14.19: a driver update or a cleared cache directory empties only the driver's pipelines.
+  Label: [inferred]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 12
+
+D14.240  data  chain/14-dxvk.4.md:9  (live)
+  Fact: DXVK 3.x's shader cache is keyed on `DXVK_VERSION`, which `meson.build` takes from `git describe --dirty=+`, so every DXVK build from another commit, a dxbc-spirv submodule bump included, starts with an empty cache. `dxvk.numCompilerThreads` only sizes the worker pool, so without GPL it cannot speed the compiles that stall draws, which run on the CS thread. Refines D14.33: numCompilerThreads cannot speed the stalling compiles without GPL. Refines D14.75: every build from another commit, a dxbc-spirv bump included, is another version.
+  Label: [doc]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), "Pitfalls"
+
+D14.245  data  chain/14-dxvk.4.md:14  (live)
+  Fact: DXVK 3.0 removed the options `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d11.invariantPosition`, `d3d11.floatControls` (34a37f3c), `d3d9.strictConstantCopies`, `d3d9.strictPow` and `d3d9.invariantPosition` (0b600963); a `dxvk.conf` or DXVK_CONFIG that sets them is ignored for those keys without a warning, yet they still show under 'Effective configuration'. `d3d11.forceVolatileTgsmAccess` became `d3d11.forceComputeLdsBarriers` (54746cea, default false). Refines S14.6: keys removed in 3.0 still listed under Effective configuration. Refined by D14.335.
+  Label: [doc]
+  Source: [expert/dxvk/05](../expert/dxvk/05-dxbc-spirv-compiler.md), section 3
+
+D14.252  data  chain/14-dxvk.4.md:21  (live)
+  Fact: Upstream Turnip (Mesa pin d6cc2dc2e495) reports `maxTessellationGenerationLevel` 64, so under DXVK (pin 736e80bedeb4) a Direct3D 11 game's tessellation factors are capped at 64 unless `d3d11.maxTessFactor` sets less; DXVK hands the cap to hull shaders through push data (`d3d11_context.cpp`), and `dxvk.conf` offers the option to 'improve performance in titles which overuse tessellation'. Refines D14.223: Turnip's limit of 64, the push-data path and the option's stated purpose.
+  Label: [doc]
+  Source: [expert/dxvk/05](../expert/dxvk/05-dxbc-spirv-compiler.md), "Tessellation and geometry"
+
+D14.256  data  chain/14-dxvk.4.md:25  (live)
+  Fact: DXVK's `D3D11InternalCreateDevice()` (pin 736e80bedeb4) creates the Vulkan device before it chooses the feature level, then takes the first level of the game's list that is at most the device's maximum; a game that passes no list gets the default 11_0, 10_1, 10_0, 9_3, 9_2, 9_1, so it never gets 11_1 or 12_x. Refines D14.10: how DXVK picks a Direct3D 11 game's level from its list.
+  Label: [doc]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 3
+
+D14.257  data  chain/14-dxvk.4.md:26  (live)
+  Fact: DXVK's Direct3D 11 feature data (pin 736e80bedeb4, `d3d11_features.cpp`) always reports `TileBasedDeferredRenderer` FALSE and `UnifiedMemoryArchitecture` FALSE, on Turnip too, so a game cannot learn through DXVK that the Adreno 830 is a tiler with unified memory; `DriverConcurrentCreates` is TRUE, `DriverCommandLists` follows `d3d11.exposeDriverCommandLists` (default true), and the GPU virtual address bits are 32 per resource and 40 per process. Refined by D14.320.
+  Label: [doc]; the Adreno 830 consequence [inferred]
+  Source: [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 3
+
+D14.258  data  chain/14-dxvk.4.md:27  (live)
+  Fact: DXVK (pin 736e80be) writes its 'Game: <exe>', 'DXVK: <version>' and 'Build: …' lines at info level (`Logger::info()` in `DxvkInstance::DxvkInstance()`, `dxvk_instance.cpp` lines 26–28), with `DXVK_VERSION` from `version.h`, made by `git describe --dirty=+`; so a log at warn level has no version line. Refines D14.73: the version line is written at info level, so a warn-level log lacks it.
+  Label: [doc]
+  Source: [expert/dxvk/01](../expert/dxvk/01-tree-build-contributing.md), "What is generated"
+
+D14.260  data  chain/14-dxvk.4.md:29  (live)
+  Fact: In DXVK's Windows builds (pin 736e80be, `thread.cpp`) `ThreadPriority::Lowest`, the priority the compile workers get, is Win32's `THREAD_PRIORITY_LOWEST` set with `SetThreadPriority()`; only native Linux builds map it to `SCHED_IDLE`. Under Wine on the phone the workers run at whatever Wine makes of that Win32 priority. Refines D14.18: the lowest priority is Win32's THREAD_PRIORITY_LOWEST, not Linux's idle class.
+  Label: [doc]; under Wine [inferred]
+  Source: [expert/dxvk/01](../expert/dxvk/01-tree-build-contributing.md), "Threads and locks"
+
+D14.261  data  chain/14-dxvk.4.md:30  (live)
+  Fact: Each line DXVK logs starts with its level: 'trace: ', 'debug: ', 'info: ', 'warn: ' or 'err: ' (`Logger::emitMsg()`, `src/util/log/log.cpp`, pin 736e80be); a `DXVK_LOG_LEVEL` other than trace, debug, info, warn, error or none counts as info (`Logger::getMinLogLevel()`). Refines D14.31: each line's level prefix, and that an unknown level counts as info.
+  Label: [doc]
+  Source: [expert/dxvk/01](../expert/dxvk/01-tree-build-contributing.md), "Logging"
+
+D14.262  data  chain/14-dxvk.4.md:31  (live)
+  Fact: DXVK (pin 736e80be, `Config::getUserConfig()`) reads user options from the file `DXVK_CONFIG_FILE` names, else `dxvk.conf` in the working directory, then from `DXVK_CONFIG` split on ';'; a `DXVK_CONFIG` entry overrides the same option from the file. Refines D14.30: where DXVK looks for the user's dxvk.conf, and that DXVK_CONFIG wins over it.
+  Label: [doc]
+  Source: [expert/dxvk/01](../expert/dxvk/01-tree-build-contributing.md), "The config store"
+
+D14.265  data  chain/14-dxvk.4.md:34  (live)
+  Fact: The DXVK note's run-time check: a `DXVK_LOG_LEVEL=info` log filtered for lines starting 'info: DXVK' or 'info: Vulkan' shows the DXVK version that ran and the DLL DXVK found Vulkan in ('Vulkan: Found vkGetInstanceProcAddr in <dll>'). Refines S14.1: the two lines to filter for.
+  Label: [doc]
+  Source: [expert/dxvk/01](../expert/dxvk/01-tree-build-contributing.md), "How to check"
+
+D14.275  data  chain/14-dxvk.4.md:44  (live)
+  Fact: DXVK's shader-cache writer `dxvk-cache` (`runWriter()`, pin 736e80be) writes and flushes converted shaders only 32 at a time or at shutdown; the timeout flush `9fbbc689` (in 3.0) was reverted by `788b37e1` (28 Jun 2026, first in 3.0.1). A killed process loses up to 31 converted shaders plus any still queued.
+  Label: [doc]; the loss [inferred]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 4
+
+D14.276  data  chain/14-dxvk.4.md:45  (live)
+  Fact: DXVK 3.x uses its shader cache only if `DXVK_SHADER_CACHE` is not `0` and `DXVK_SHADER_DUMP_PATH` is empty (`dxvk_device.cpp`, pin 736e80be). Entry keys hold the device-derived shader options, so a driver switch flipping one (Turnip to Qualcomm's: constant-array lowering) misses every old entry; the files only grow. Refines D14.75: the two variables that turn the cache off, and that a driver switch misses every old entry.
+  Label: [doc]; the driver switch and no pruning [inferred]
+  Source: [expert/dxvk/04](../expert/dxvk/04-pipelines-and-shaders.md), section 4
+
+D14.279  data  chain/14-dxvk.4.md:48  (live)
+  Fact: DXVK's DXGI (pin 736e80b, `DxgiSwapChain::PresentBase()`) rejects a sync interval above 4 with `DXGI_ERROR_INVALID_CALL`.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 3
+
+D14.280  data  chain/14-dxvk.4.md:49  (live)
+  Fact: DXVK's Direct3D 11 `Present` (pin 736e80b) waits in `Presenter::acquireNextImage()` until the previous frame's present has run on `dxvk-submit`; `dxvk-submit`, holding the submission queue's lock, acquires the next image right after `vkQueuePresentKHR` with an infinite timeout, 'to hide potential delays from the application thread'.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 3
+
+D14.281  data  chain/14-dxvk.4.md:50  (live)
+  Fact: While DXVK's `dxvk-submit` (pin 736e80b) blocks in that acquire it submits nothing, so the next frames' command lists queue up until the CS thread blocks at `MaxNumQueuedCommandBuffers` (32, `src/dxvk/dxvk_limits.h`); a slow acquire (FIFO with few images, or a limiter that gates acquire) therefore looks like a GPU stall in the HUD. Refines D14.118: what a blocked acquire does to the 32-list cap and to the HUD.
+  Label: [doc]; [inferred] (the HUD reading, by the report from `submitCmdLists()` and `finishCmdLists()`)
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 3
+
+D14.290  data  chain/14-dxvk.4.md:59  (live)
+  Fact: DXVK's Direct3D 11 frame latency (pin 736e80b, `D3D11SwapChain::GetActualFrameLatency()`) starts at `DefaultFrameLatency` 3, or 16 for a waitable swap chain, and is capped by `dxgi.maxFrameLatency` (default 0, no cap) and by `BufferCount`; Direct3D 9's starts at 3, at most 20, capped by `d3d9.maxFrameLatency` and `BackBufferCount + 1`. Direct3D 11 frame IDs start at 16, so the subtraction never wraps. Refines D14.26: the frame latency's caps: a game with two buffers gets at most 2 frames.
+  Label: [doc]; [inferred] (why the IDs start at 16, by the report)
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), "Frame latency, the brake on the app thread"
+
+D14.292  data  chain/14-dxvk.4.md:61  (live)
+  Fact: DXVK at the pin (736e80b) still documents the old sign rule of its frame-rate limit in two places: the comment in `DxgiSwapChain::UpdateTargetFrameRate()` (`src/dxgi/dxgi_swapchain.cpp`: 'Use a negative number to indicate that the limiter should only be engaged if the target frame rate is actually exceeded') and dxvk.conf's '-n' entry, while the code ignores the sign: an upstream slip. Refines D14.38: one more slip: the frame-rate limit's sign is still documented.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 8
+
+D14.293  data  chain/14-dxvk.4.md:62  (live)
+  Fact: DXVK's `dxgi.maxFrameRate` and `d3d9.maxFrameRate` are integer options, default 0, and `dxvk.maxFrameRate` overrides both (pin 736e80b, `dxgi_options.cpp`, `d3d9_options.cpp`). With the option at 0, a windowed sync interval above 1, or fullscreen at any interval, sets the limit to refresh / interval; at -1 the interval never sets a limit (`DxgiSwapChain::UpdateTargetFrameRate()`). Refines D14.26: the game's own sync interval can engage DXVK's limiter with the option at 0.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 8
+
+D14.294  data  chain/14-dxvk.4.md:63  (live)
+  Fact: The windowed refresh rate DXVK divides by comes from `wsi::getCurrentDisplayMode()` on the window's monitor, read only when the sync interval changes; under Wine that is the Win32 back end (`EnumDisplaySettingsW`, `ENUM_CURRENT_SETTINGS`), so whatever Wine reports, not the panel's rate. The interval-derived limit came with 89ebabd8 (2 Oct 2024, first in v2.5). Refines D14.62: the refresh rate halved is the one Wine reports. Refined by D14.364.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 8
+
+D14.295  data  chain/14-dxvk.4.md:64  (live)
+  Fact: DXVK's limiter without present timing (pin 736e80b, `computeFrameTargetTime()`) gives frame N the target reference + (N − reference ID) × 1e9/\|limit\| ns and a deadline one interval later; a frame whose feedback comes after its deadline becomes the new reference (`commitTimingFeedback()`), so a late frame shifts the grid instead of causing catch-up frames. Refines D14.154: how the sleeping limiter's grid is computed and re-anchored.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 8
+
+D14.306  data  chain/14-dxvk.4.md:75  (live)
+  Fact: By the DXVK expert file's reasoning for a phone, with `dxgi.maxFrameRate=30` DXVK presents about 33.3 ms apart on its host-clock grid, but each present reaches Android's compositor whenever rendering finishes: at 60 Hz composition jitter across a vblank shows as 16.7 and 50 ms frames, at 120 Hz as one 8.3 ms refresh.
+  Label: [inferred]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 13
+
+D14.307  data  chain/14-dxvk.4.md:76  (live)
+  Fact: DXVK 2.4.1 presented each frame twice at the game's VSync Half (sync interval 2, windowed); c678e8c8 ('Remove additional swap chain context', 2 Oct 2024, first in v2.5: 'only present once regardless of sync interval') removed that, and 89ebabd8 (2 Oct 2024, v2.5) put a limit of refresh / interval in its place, so from 2.5 VSync Half is FIFO plus a limit at half the refresh rate Wine reports. Refines D14.62: the two 2.5 commits that changed VSync Half.
+  Label: [doc]
+  Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 13
+
+D14.311  data  chain/14-dxvk.4.md:80  (live)
+  Fact: DXVK's required list grew after GameNative's 2.4.1-gplasync: 2.7 required maintenance5 (`5fa2adc9`), `shaderInt64` (`e54ae1d4`) and `shaderZeroInitializeWorkgroupMemory` (`2013193a`); 3.0 required `scalarBlockLayout` (`0bf468ba`), `depthClipEnable` (`36563ac5`), maintenance6 (`9ca8f647`), the descriptor-indexing features (`d16a0c89`), load_store_op_none (`a26f90e2`), `fragmentStoresAndAtomics`, `shaderInt16`/`shaderInt8`, `samplerAnisotropy`, `inlineUniformBlock` (`8c14cb8a`) and 16- and 8-bit storage buffer access (`701579e6`), and made VK_KHR_pipeline_library not required (`3a57d414`). Refines D14.2: the release in which each required row arrived.
+  Label: [doc]
+  Source: [expert/dxvk/09](../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 4
+
+D14.312  data  chain/14-dxvk.4.md:81  (live)
+  Fact: DXVK 2.4.1 (GameNative's default) marks only two device extensions Required, VK_EXT_robustness2 and VK_KHR_swapchain (`DxvkExtMode::Required` in `src/dxvk/dxvk_extensions.h` at v2.4.1); VK_EXT_depth_clip_enable and maintenance5 are Optional there, and its required core features were chosen per API and feature level. A driver that runs 2.4.1 can still fail 3.0 and later, which require depth clip. Refines D14.58: depth clip and maintenance5 were optional in 2.4.1.
+  Label: [doc]
+  Source: [expert/dxvk/09](../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 4
+
+D14.326  data  chain/14-dxvk.4.md:95  (live)
+  Fact: DXVK (pin 736e80b) reads its configuration once, in the `DxvkInstance` constructor; DXGI and D3D9 keep one instance per DLL in a singleton, so changing dxvk.conf mid-game does nothing. Nothing validates keys or values: an unknown, misspelt or ill-typed one is ignored without a message and the default applies, yet it is still listed under 'Effective configuration:'. Refines D14.70: an ill-typed value fails silently too, and the effective block lists it all the same.
+  Label: [doc]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), section 1
+
+D14.327  data  chain/14-dxvk.4.md:96  (live)
+  Fact: On Windows builds, which is what runs under Wine, DXVK's `env::getEnvVar()` reads into a `MAX_PATH` buffer and returns an empty string when the value is 260 characters or longer (`len >= MAX_PATH`, `src/util/util_env.cpp`), in v2.4.1 as at the pin (736e80b): a long `DXVK_CONFIG` is dropped whole, without a message. Refines D17.17: a DXVK_CONFIG of 260 characters or more is dropped whole.
+  Label: [doc]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), section 3
+
+D14.329  data  chain/14-dxvk.4.md:98  (live)
+  Fact: DXVK config syntax (pin 736e80b, `parseUserConfigLine()`, `config.cpp`): keys are `0-9 A-Z a-z . _`, case-sensitive; a value ends at the first blank outside double quotes, so `dxvk.hud = fps, memory` sets `fps,`; a `bool` takes only `true`/`false` in any case (not `1`, `0`, `yes`), a `Tristate` `true`/`false`/`auto`; an `int32_t` an optional `-` and digits (no `+`, no hex); a `float` fails on `.5`, `5.` or `1e3`. A value that fails to parse leaves the default, silently. Refines D17.17: the value syntax: one word per value and true or false for switches.
+  Label: [doc]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), section 4
+
+D14.336  data  chain/14-dxvk.4.md:105  (live)
+  Fact: Each DXVK DLL has its own logger with its own base name (`dxgi.log`, `d3d11.log`, `d3d9.log`, `d3d8.log`; `Logger::s_instance` in each DLL's main file, pin 736e80b), and the core is a static library linked into each DLL. Under Wine every line also goes to Wine's debug output (`__wine_dbg_output`) in pieces of at most 1,018 characters (`MaxDebugBufferLength`, `src/util/log/log.cpp`). Refines D14.31: one logger per DLL, which lines land in which file, and Wine's 1,018-character pieces.
+  Label: [doc]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), section 8
+
+D14.337  data  chain/14-dxvk.4.md:106  (live)
+  Fact: For a Direct3D 11 game under DXVK (pin 736e80b), the instance, configuration and adapter lines most likely go to the DXGI log, as DXGI's factory creates the instance, and the device and feature-level lines to the Direct3D 11 log, so a run's `<exe>_dxgi.log` and `<exe>_d3d11.log` must both be read.
+  Label: [inferred]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), section 8
+
+D14.338  data  chain/14-dxvk.4.md:107  (live)
+  Fact: From DXVK 2.7 (`5a4d8921`) to the pin (736e80b), the device log's 'Memory:' block prints heap and budget sizes of 1 GiB and more as `size / 100` '.' `size % 100` GiB with no zero padding (`dxvk_device_info.cpp`), so 1.05 GiB prints as '1.5 GiB'; smaller sizes print in MiB. DXVK 2.4.1, GameNative's default, prints heap sizes in MiB only. Refines D14.32: the GiB figures in 2.7 and later logs lose a leading zero in the hundredths.
+  Label: [doc]
+  Source: [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), section 8
+
+D15.7  data  chain/15-vkd3d-proton.md:34  (live)
+  Fact: The probe's memory figures (D8.23) follow two rules of Turnip's source: its heap is three quarters of the phone's memory when there is more than 4 GiB (3/4 of 15,103 MiB is 11,327), and the budget it reports is about 90 % of the memory free at that moment (5,334 MB free gave 4,805 MB). Refined by D12.400.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), section 4.1; [Translation check](../research/adreno-830/notes/verification/translation-layers.verify.md), "Verdicts"
+  Rests on it in all: 9 lines (f7 chain uses D15.7)
+  Open items that would move it: O12.21
+
+D17.17  data  chain/17-gamenative-settings.md:44  (live)
+  Fact: DXVK_CONFIG is DXVK's strongest configuration source, split on ';' only: a line break or a leading quote kills an entry. GameNative sets its own value only with a DXVK wrapper, as one quoted, newline-separated string DXVK cannot read, so a value typed under Environment replaces it and loses nothing, unless Optimize wrote its options there in DXVK's form (name=value, joined by ';'). DXVK's own limiter is DXVK_CONFIG=dxgi.maxFrameRate=30. Refined by D17.66. Refined by D14.327. Refined by D14.329.
+  Label: [doc]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 4; [DXVK 13](../research/upstream-dxvk/13-configuration-reference.md), section 1; [Adreno 830](../research/adreno-830/README.md), section 4.2; GameNative 14c5905, OptimizeApplier.kt 435-447, 593-595, read 3 Dec 2026
+  Rests on it in all: 32 lines (f7 chain uses D17.17)
+
+L7.21  logic  chain/07-thirty-fps-floor.md:87  (live)
+  From: D7.8, D14.27, D17.26, D7.32, D16.15, D17.17, D14.28, D7.28
+  Therefore: **Holds for DXVK 2.4.1 only; from 2.5 VSync Half is FIFO plus a limit (D14.62).** VSync Half presents each frame twice, so it gives 30 only on a 60 Hz path, may give 60 under Gamescope, and a crash can reset it; with VSync off DXVK asks for IMMEDIATE, then MAILBOX, then FIFO (D14.27). Turn the game's VSync off and cap with GameNative's FPS limiter (D17.26), on at 60 until changed (D7.32), so set 30 in every new container; it works whatever the game's settings file says. The other caps are shut or fallbacks: GameNative removes `DXVK_FRAME_RATE` before launch (D16.15), so DXVK's own limiter is left only through `DXVK_CONFIG` (D17.17); DXVK 3.2's pacing needs VSync on and Android 17 (D14.28); Game Mode's override is a vote (D7.28). Use one limiter Refined by D14.62. Refined by L14.65.
+  Rests on it in all: 25 lines (f7 chain uses L7.21)
+
+L14.2  logic  chain/14-dxvk.md:84  (live)
+  From: D14.3, D11.18, D14.15, D14.2
+  Therefore: Both drivers most likely pass: other phones' lists show every required extension, and the phone's own log shows null descriptors. Neither is proven here: the probe's DXGI came from the container's DXVK, most likely the default 2.4.1-gplasync (D14.15), which predates today's gate (maintenance5 became required in 2.7), so a pass under it says nothing for 3.x. Refined by D14.344. Refined by L14.46.
+
+L14.4  logic  chain/14-dxvk.md:86  (live)
+  From: D15.15, D14.5, D14.6, D14.21
+  Therefore: Turnip itself prefers to draw DXVK games straight to memory rather than in tiles (prefer_sysmem, in Mesa and in V30's tree). So on the default driver DXVK's tiler mode (2.6 on; kept image barriers and cached mapped memory from 3.0) pays through fewer split submissions, narrower barriers and cached memory, not tile savings; it stays on Auto, and off is only a fault test. Refined by L14.38.
+  Rests on it in all: 7 lines (f7 chain uses L14.4)
+
+L14.5  logic  chain/14-dxvk.md:87  (live)
+  From: D14.11, D14.12, D14.9, D17.3, D14.32
+  Therefore: Stutter by driver: on V30, if its interpolation property is there, shaders compile ahead into libraries and gplasync skips what is not ready; on Qualcomm's driver every new state compiles whole at its first draw. One log line says which case applies. Refined by L14.31. Refined by L14.42. Refined by L14.56.
+  Rests on it in all: 6 lines (f7 chain uses L14.5)
+  Open items that would move it: O14.5
+
+L14.6  logic  chain/14-dxvk.md:88  (live)
+  From: D14.19, D14.22
+  Therefore: Caches carry compiles to the next run only within one DXVK version and one driver (2.4.1-gplasync's state cache, 3.x's shader cache, the driver's own), so every version or driver change is judged on its second run. Refined by L14.55.
+  Rests on it in all: 14 lines (f7 chain uses L14.6)
+  Open items that would move it: O14.26, O14.27
+
+L14.10  logic  chain/14-dxvk.md:92  (live)
+  From: D14.14, L7.8, D14.13, D14.43
+  Therefore: DXVK will not hold GTA V's memory down: it never evicts, so Android's low-memory killer is the limit (L7.8). Telling the game less through DXVK_CONFIG only makes it budget less, and no budget is shown to help by itself: on the Mali phone 512 and 2048 failed and 1024 held only beside three wrapper patches, against a growth from decoded textures not shown on an Adreno (D14.43). Use it only if memory keeps growing: 2048 first, then 1024. Refined by L14.47.
+  Rests on it in all: 8 lines (f7 chain uses L14.10)
+  Open items that would move it: O14.36
+
+L14.15  logic  chain/14-dxvk.md:97  (live)
+  From: D14.25, C7.8
+  Therefore: File 20's order changes one thing per step: gplasync 2.7.1-1 keeps async, 3.1.1 drops it, then 3.2. A jump from 2.4.1-gplasync straight to 3.x would change the version and the async model at once. Each arm needs three runs (C7.8). Refined by L14.34. Refined by L14.70.
+  Rests on it in all: 15 lines (f7 chain uses L14.15)
+
+L14.16  logic  chain/14-dxvk.md:98  (live)
+  From: D14.30, D14.6
+  Therefore: GTA V's built-in profile needs no action: it applies by itself to Legacy's GTA5.exe (and from 3.0 tiler mode caches mapped memory anyway), Enhanced and the launcher have none, and a user DXVK_CONFIG would override it. Refined by L14.53.
+  Rests on it in all: 4 lines (f7 chain uses L14.16)
+
+L14.18  logic  chain/14-dxvk.md:100  (partly replaced: see L15.23)
+  From: D14.10, D14.9, D15.8, D8.27
+  Therefore: **Partly replaced by L15.23.** Was: "Direct3D 11 feature levels under DXVK: Qualcomm's stock driver, with no sparse aliasing, stays below 12_0 (at most 11_1); Turnip, whose tiled resources work, can reach 12_0; neither has interlock for 12_1 (891.14 aside)."
+  Rests on it in all: 5 lines (f7 chain uses L14.18)
+
+L14.26  logic  chain/14-dxvk.2.md:120  (live)
+  From: D14.49, D14.59, D14.15
+  Therefore: GameNative's default DXVK 2.4.1-gplasync gets neither the device-local budget fix (3.2 only) nor DXVK-side constant-array lowering (3.0 on). On a device whose heaps are all device-local, a game asking DXGI for its NON_LOCAL budget sees 0 before 3.2; on the Fold 7 with Turnip V30 the probe's DXGI reported shared = video = 11,327 MB, DXVK's one-heap case (D14.15); the System driver's heaps are unread
+  Open items that would move it: O14.12
+
+L14.29  logic  chain/14-dxvk.3.md:109  (live)
+  From: D14.73, D14.15, O14.2
+  Therefore: The "DXVK:" first line of any DXVK log on the phone names the version that ran, which turns D14.15's [inferred] 2.4.1-gplasync into a reading and tells whether GameNative's build is a fork tag Refined by L14.52.
+
+L14.33  logic  chain/14-dxvk.3.md:113  (live)
+  From: D14.92, D14.4, D5.1
+  Therefore: When the owner reads a DXVK log from GameNative, '0.800.39' after Qualcomm's driver name is the stock 512.800.39 (the macros keep 7 bits of the major number), not another build; a Turnip line shows Mesa's own version. Which driver ran is told by the driver name and ID (D14.4), not by the number
+
+O14.1  open item  chain/14-dxvk.md:155  (live)
+  The missing data: Does each driver pass DXVK's 53 required rows, and which of hang mode's extensions (D14.37) has each? Refined by O14.17.
+  How to get it: A Vulkan Hardware Capability Viewer report of each driver checked against data/vulkan-features.tsv (B14.2), or an info-level run on each: from 2.7, 'Skipping: …' names a missing row.
+  Needs: phone, adb; a Direct3D 11 program for DXVK's own check
+  We expect: Both pass: other phones' lists have every required extension, and the phone's log shows null descriptors. For hang mode, AMD buffer markers on Turnip only, as in those lists.
+  It decides: C14.1, C14.3, S14.6
+
+O14.3  open item  chain/14-dxvk.md:157  (live)
+  The missing data: Does DXVK_CONFIG reach DXVK through GameNative, and does dxgi.maxFrameRate=30 pace evenly? Refined by L14.48.
+  How to get it: S14.3 with GameNative's limiter off, for one info-level run: 'Found config env:' and the limiter line; then B14.4 from cool starts.
+  Needs: phone, a Direct3D 11 game running; cool starts for the pacing
+  We expect: It arrives: GameNative removes the FRAME_RATE variables, not DXVK_CONFIG, and a typed value replaces its own (D17.17); even pacing is unproven.
+  It decides: C14.5, B14.4
+
+O14.4  open item  chain/14-dxvk.md:158  (live)
+  The missing data: Which thread limits GTA V on the phone: its main thread or dxvk-cs. Refined by L14.37.
+  How to get it: S14.2's cs and gpuload counters during a run.
+  Needs: phone, game running
+  We expect: The main thread, as on the Thor (D7.5).
+  It decides: L14.7, C14.4
+
+O14.6  open item  chain/14-dxvk.md:160  (live)
+  The missing data: DXVK 2.5 and later against 2.4.1-gplasync with Turnip on an Adreno 830: never measured. Refined by O14.18. Refined by L14.50.
+  How to get it: B14.3's arms, one change per session from cool starts: a new version's first run only fills caches (D14.19), then four runs per arm, or six pairs, in A B B A or randomised order (C7.8), the log read each time.
+  Needs: phone, a GTA V edition in gameplay, cool start, f7 bench; for 3.2 an imported .wcp
+  We expect: No basis: the hub's warning has no numbers. With no state cache (D14.19), 2.7.1-1 compiles more at first visits, less visibly if V30 has pipeline libraries (L14.5).
+  It decides: C14.4, L14.14, L14.21
+  Open items that would move it: O14.7
+
+S14.1  setting  chain/14-dxvk.md:125  (live)
+  Setting: DXVK_LOG_LEVEL=info, for one run Refined by D14.265.
+  Where: GameNative: the game's menu › Edit container › Environment › +; remove it after the run (the bin beside it)
+  Effect: DXVK writes its info lines to GTA5_d3d11.log and GTA5_dxgi.log in Download/F7 (F7 Wine 7014 sets the folder); without it patch 0011's warn level hides them. On other Wine builds they go to Wine's output, kept only with Settings › Debug › Enable Wine Debug Logs (D17.42).
+  State: untested: no Direct3D 11 program has run on DXVK on the phone
+  From: D14.31, D14.32, D17.42
+
+S14.3  setting  chain/14-dxvk.md:127  (live)
+  Setting: DXVK_CONFIG=dxgi.maxFrameRate=30 Refined by D14.297.
+  Where: Same place as S14.1: the variable DXVK_CONFIG, no quotes, options joined by ';' (D17.17)
+  Effect: DXVK's own limiter, with any version: it sleeps on dxvk-frame and logs 'Enabling frame rate limiter (30.0 FPS)'. A fallback to GameNative's limiter, never both in one test.
+  State: untested (O14.3)
+  From: D14.26, L14.13, D17.17
+  Open items that would move it: O14.10
+
+S14.4  setting  chain/14-dxvk.md:128  (live)
+  Setting: **Lowers only the adapter description (D14.63).** dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048, then 1024 Refined by D14.163.
+  Where: In DXVK_CONFIG, as S14.3
+  Effect: Games are told 2 GB (then 1 GB), so a streaming game budgets less; DXVK itself allocates as before. On the Mali phone 2048 failed and 1024 held only beside wrapper patches (D14.43).
+  State: untested on this phone; only if memory keeps growing (L14.10)
+  From: D14.13, L14.10, D14.43
+  Open items that would move it: O14.36
+
+S14.6  setting  chain/14-dxvk.md:130  (live)
+  Setting: One-subsystem switches: dxvk.enableGraphicsPipelineLibrary, enableDescriptorHeap/Buffer, d3d11.relaxedBarriers, reproducibleCommandStream, DXVK_SHADER_CACHE=0, DXVK_DEBUG=hang and others Refined by D14.69. Refined by L14.28. Refined by D14.245. Refined by D14.374.
+  Where: In DXVK_CONFIG, as S14.3; DXVK_SHADER_CACHE and DXVK_DEBUG as their own variables
+  Effect: Each changes one subsystem, to find a fault or repeat A/B runs exactly. Forced heaps have nothing to use (no A830 driver lists them), forced descriptor buffers have known costs, relaxed barriers risk rendering errors.
+  State: untested: one at a time, only to chase a fault; for hang mode only Turnip lists an extension DXVK uses (O14.1)
+  From: D14.33, D14.37, D14.7, D14.9
+  Open items that would move it: O14.1
+

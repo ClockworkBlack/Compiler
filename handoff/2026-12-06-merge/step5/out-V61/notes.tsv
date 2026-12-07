@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QOD19	fold	19	D19.99, D19.93, D19.10	none (report's section 9 table marks only two of the four; source has all four)	yes
+QOD20	fold	19	D19.11, D19.54, L19.37	the schema check is in DriverPackageMetadata.kt, not GpuDriverHelper.kt	yes
+QOD21	fold	19	D14.92, D14.180, L14.33, D19.10	the dialog shows name and version only; the driver ID is returned but not displayed	yes
+QOD22	fold	19	D19.60, D19.144, O19.14, D19.69	none in substance; resume also skipped while an alert shows (source)	yes
+QOD23	fold	19	D19.122, C19.4, D19.51	none	yes
+QWD11	held	19	QOD23 (this file), C19.4	none	yes
+QOD24	fold	19	D19.8, S19.2-S19.8, QOD22 (this file)	the running-game half left to QOD22's first part	yes
+QOD25	held	19	D19.65, D19.68	none	yes
+QOD26	held	19	D19.225, D19.65	none	yes
+QOD27	fold	19	D19.17, D19.37, D19.225, D19.163	staged lists 5 of the 10 mapped sections; fold writes all 10	yes
+QVD30	hold	19	D19.153, D19.159	none	yes
+QVD31	fold	19	D19.153, D19.154	none	yes
+QVD32	fold	19	D19.177, D19.154, D19.179	none	yes
+QVD33	hold	19	D19.153	none	no: build-only fact held as out of scope; a reader could call it a fact about the app
+QWD1	fold	19	D19.37, D19.154, B19.1	none	yes
+QWD2	fold	19	D19.1, C19.1	the cost in seconds is the code comment's, not measured	yes
+QWD3	fold	19	D19.162, D19.160	JNI attach half left out as an internal	yes
+QWD4	hold	19	D19.144	none	yes
+QWD5	fold	19	L19.31, D19.161, D19.144	staged omits that the 5 ms poll runs only while a hotkey is mapped and the screen resumed	yes
+QWD6	fold	19	D19.144	staged says 2609b polls every 5 ms; tag 2609 has no Android hotkey thread (98c229ef not in it)	no: 2609b's own tree is not in the clone; a cherry-pick of a feature into a hotfix is unlikely but unchecked
+QWD7	fold	19	D19.142, O19.3	none	yes
+QWD8	fold	19	none found	none; fold adds preserveLegacyExternalStorage	yes
+QWD9	fold	19	none found	none	yes
+QWD10	fold	19	none found	none	yes
+QWD12	fold	19	D19.56, D19.60, D19.128	isGame and preferMinimalPostProcessing already held; only profileable folded	yes
+QWD13	fold	19	C19.9, D19.144, L19.16	fold adds GameManager and setGameState to the names searched	yes
+QWD14	held	19	D19.80, D19.143	none	yes
+QWD15	fold	19	D19.40, D4.25, O18.7	none	yes
+QWD16	fold	19	none found	staged's 'start event only if enabled' not read in core code; left out	yes
+QWD17	fold	19	D19.229, D19.244	fold adds that Kotlin debug lines show only in debug builds	yes
+QWD18	fold	19	D19.229, D19.177	none	yes
+QWD19	fold	19	O19.14, O10.6, D19.144, D19.60	the check is the note's, not Dolphin's own	yes
+QWD20	fold	19	D19.254, D19.61	Kotlin/Compose conversion item left out as an internal	yes
+QWD21	hold	19	D19.31	none	yes

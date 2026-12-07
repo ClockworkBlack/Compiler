@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D5.27	ok	12/04 "State on 2 December" table and note on row 4; banana/README.md L7,L32; chain D5.4, D5.40	none	none
+D5.30	ok	12/08 section 3 (pass test table and notes); 12/01 section 10; chain L20.37 mark	none	none
+D5.32	ok	12/01 section 8; kit/manifests/oot-switch2.json results 4,5 (L291, L305: about 8.5 min); build3 README L55	none	none
+D5.33	ok	12/README section 5 and 7; 12/07 L72; 12/06 L32	none	none
+D5.34	partly	research/12-fold7-heat-fix/07-power-budget.md section 5; 02-start-cool-checklist.md L84	The model figures (8 and 26 minutes folded, 4 and 15 open) are in 12/07 section 5, but "five older phones took 30-55 minutes for the battery reading to settle" is not there: it is in 12/02, "After a session, and between test runs" (L84: "five older phones at rest took 30 to 55 minutes").	Source cell: "12/07, section 5; [12/02](../research/12-fold7-heat-fix/02-start-cool-checklist.md), 'After a session, and between test runs'; W11-1"
+D5.35	ok	12/06 section 6 and section 1 L17	none	none
+D5.37	ok	12/05 section 2; 12/README section 6; evidence W3-5,7,8,10,12	none	none
+D5.38	ok	STATE.md phone section; chain D5.56	none	none
+D5.39	ok	STATE.md phone section (2 Dec doctor); chain D11.107	none	none
+D5.42	ok	kit/manifests/oot-switch2.json results[6] observed; chain D5.61, D5.105	none	none
+D5.43	ok	kit/f7kit/heat.py and heatlog.py at 496071f5 (docstring, START_OK_*, CAP_FREE, MEM_OK_MIB, SWAP_BUSY_MIB) and now	none	none
+D5.44	ok	12/02 L29-32, L82, L84; 12/08 L83	none	none
+D5.46	ok	12/05 section 3	none	none
+D5.47	ok	fps/02 L165, L197; chain D5.473	none	none
+D5.48	ok	logs/2026-12-01-233021-fold7-oot-banana-f7.log L123,163,390,484-1590	none	none
+D5.49	ok	evidence W3-1, W3-2; chain D10.51	none	none
+D5.50	ok	build3 README L148, L334; 12/01 section 8	none	none
+D5.51	ok	fps/02 section 5 table; 12/06 section 5	none	none
+D5.52	ok	12/07 section 6 items 1-2; 07 section 3 table	none	none
+D5.53	ok	12/06 section 6; 12/05 section 4; fps/02	none	none
+D5.54	wrong	research/fps/07-proving-a-30-fps-floor.md section 7 table, row 7	Last sign says "23 fps from the first frame after a menu"; the table row reads "Ocarina at 20 fps from the first frame after a menu, phone cool" (menu-induced clock cap).	Replace "23 fps from the first frame after a menu on a cool phone" with "20 fps from the first frame after a menu on a cool phone"
+D5.56	ok	logs/2026-12-03-thermalservice.txt L33,L35; 2026-12-04-0214 and 0342 dumps L33,L35	none	none
+D5.57	wrong	research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt L35 (also run A and E dumps L35)	Headroom list read "NaN, 0.8333333, 0.9, 1.0, 1.0666667, 1.7 and 2.5"; the dump has [NaN, 0.8333333, 0.9, 1.0, 1.0666667, 1.5, 2.5] (and 1.5 = (60-15)/30, the emergency line).	Replace "1.7 and 2.5" with "1.5 and 2.5"
+D5.58	ok	logs/2026-12-03-thermalservice.txt L32	none	none
+D5.59	ok	logs/2026-12-03-thermalservice.txt L18,L27; run A log L2745 (first thermal 1, headroom 0.84)	none	none
+D5.60	ok	chain-inbox/2026-12-04-fold7-runs/readings.tsv RR3; run-a-notes L7	none	none
+D5.61	ok	warm-up log L244,L845; timeline.tsv warmup rows (84 lines, all status 0) recomputed	none	none
+D5.62	ok	timeline.tsv status-0 rows recomputed (500; 234 top pair 0.55-0.77; 32 other under 0.73; 29 and 25 in run E)	none	none
+D5.63	ok	timeline.tsv status-0 rows recomputed (355; 314 of 322; 19; 126)	none	none
+D5.64	ok	timeline.tsv KGSL 0 rows recomputed (245 of 250 at 160 MHz)	none	none
+D5.65	ok	charging-events.tsv rows 02:42-02:43	none	none
+D5.66	ok	charging-events.tsv 02:41:00 note	none	none
+D5.67	ok	charging-events.tsv 02:43:47-02:57:21; readings.tsv RR5 room 20.6	none	none
+D5.68	ok	charging-events.tsv 02:44-02:57	none	none

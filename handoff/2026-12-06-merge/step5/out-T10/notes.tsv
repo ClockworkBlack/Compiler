@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TTD32	fold	5	D5.246, D5.53, D5.35	none (wording close to the quoted page)	yes
+TTD34	fold	5	L7.20, D17.45, D4.4	staged says re-read 4 Dec 2026; the cited file says the pages were read 2 Dec 2026	yes
+TVD4	fold	5	D4.4, D7.12, chain/01-routes.md prose	staged omits 03 B8's 'Low' rating; added	yes
+TXD23	fold	5	D5.33, D5.208, D5.234, D7.4	staged 'frame step stayed at 3 vsyncs' -> source 'hold 3 (about 20.5 fps)'; run length not stated (left out for length)	yes
+TXD28	fold	5	D7.74, L7.42, D5.11, C5.18	none in figures; the note's quote is paraphrased for length	yes
+TMD1	fold	5	D5.18, D5.24, D5.229, D20.1, D20.2, D5.56	none	yes
+TMD6	fold	5	D5.51, L5.27, S5.1	none; the chip comes from the verification file, which is added to the source	yes
+TMD7	fold	5	S5.1, D5.138, D5.141	label [doc] for the Fold 7's size -> [report] (Notebookcheck, TechRadar)	yes
+TMD8	fold	5	D5.53, D5.247, D5.238	staged menu path 'Settings › Battery › Charging' is not the source's; written as Android Police and TechWiser give it	yes
+TMD11	fold	5	D5.274, D5.51, C5.19, D5.97, S5.1	the cited Summary does not hold the quote; it is in the verification's new finding 4, added to the source	yes
+TMD15	fold	5	S5.1, D5.138	none	yes
+TMD16	fold	5	S5.1, D5.141	staged joins two facts; folded as two parts with their own labels	yes
+TMD17	fold	5	D5.177, D5.236	staged 'in UK hot weather' not in the source: dropped; label [report] -> [F7-other]	yes
+TMD18	fold	5	D5.51, L5.27	none; adds claim 08's Solar Bay loop scores and 24 GB	yes
+TMD19	fold	5	L5.18, L20.29, D5.35, D5.244, D5.245	source says 'evidently cuts'; kept the staged 'most likely' as the line is an inference	yes
+TMD21	fold	5	D11.40, D1.11, D5.8	none	yes
+TND1	fold	5	D7.55, D5.207, D5.8	none	yes
+TND2	fold	5	D7.55, D5.51	the 10 Pro's 'throttled severely ... first few minutes' is unverified: left out	yes
+TND3	fold	5	D5.209, D5.8	none	yes
+TND4	fold	5	D5.209, D5.8	none	yes
+TND5	fold	5	D5.207, D11.40, D5.8	none; split into two parts	yes
+TMD20	held	5	TND5 (folded in this file), D5.207	none	yes
+TND6	fold	5	D5.9, D7.21, D5.177	staged adds D7.21's Genshin run from another source; left out	yes
+TND8	fold	5	D5.9, D5.134, D5.211, D5.133	none; split into two parts	yes
+TND9	fold	5	D5.211, D5.9, D5.134	none; uses the verification's recomputed 5.22, 4.18, 5.12 W	yes
+TND10	fold	5	D5.236, D5.9	the +0.43 and +0.14 W differences left out for length	yes
+TND11	fold	5	D5.209, D5.8, D5.137	'8.5 °C cooler at the hot spot' left out for length	yes
+TND12	fold	5	D5.9, L5.36	staged 'Qualcomm and Stanford authors' -> source 'engineers'; report 12/07 dates the article 2023 (wrong)	yes
+TND13	fold	5	D5.9	none	yes
+TND14	fold	5	D5.9	none	yes
+TND19	fold	5	D5.9, L7.13, D7.73	none	yes
+TXL1	fold	5	L7.42, C5.18, L5.33, C5.1	staged 'the 1 Dec sessions' -> D5.11 is one session's swap (23:30); written as 'the 1 Dec session'	yes
+TML1	fold	5	L5.27, D5.51, S5.1, D5.91, C5.16	staged 'no cooler figure ... from an Adreno 830 phone' contradicts its own TMD18 (Nubia, 8 Elite); reworded to 'no clean cooler gain'	yes
+TML2	fold	5	S5.1, S5.2	none	yes
