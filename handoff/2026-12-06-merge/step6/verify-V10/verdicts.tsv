@@ -1,0 +1,4 @@
+file	n	id	column	verdict	sources_read	why	new
+handoff/2026-12-06-merge/step6/fixout-G01/edits.jsonl	1	L3.28	therefore	accept	chain show L3.28, D2.45, D2.46, D2.75; research/05-day-one-system-for-new-recompilations.md section 2.3 (lines 86-104)	Report 05 section 2.3 lists HeyListen as 'Performance fork of Hookshot' and D2.46 as 'a performance fork of Hookshot'; nothing calls it the fastest	
+handoff/2026-12-06-merge/step6/fixout-G01/edits.jsonl	2	L3.28	therefore	accept	as edit 1	Same correction in the Refines note; 'its performance fork' reads right after Hookshot is named	
+handoff/2026-12-06-merge/step6/fixout-G01/edits.jsonl	3	D2.45	fact	accept	research/05-day-one-system-for-new-recompilations.md section 2.3 (line 98: 'These projects lift the remake's ARM64 code to C and compile it **to x86-64**'); chain show D2.45, L3.28	The clause is in the section D2.45 cites, and gives L3.28's 'x86-64 build (D2.45)' its ground; label [report] still fits	
