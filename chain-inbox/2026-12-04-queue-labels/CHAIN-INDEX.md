@@ -188,9 +188,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### kit-gamenative-link13.md
 
 - **Title:** kit/gamenative, link 13: Rockstar's launcher under the arm64ec Proton (issue A)
-- **Labels used:** [F7]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### kit-gamenative-link16.md
 
@@ -246,14 +246,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 9 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 7 data, 4 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link3.md
 
 - **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 20 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 19 data, 3 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-01.md
 
@@ -274,14 +274,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
 - **Labels used:** [F7] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 16 data, 7 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 15 data, 7 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 23 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 21 data, 4 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -435,14 +435,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/14-gemini-measurement-gaps, link 7: what the hand-staged GM lines left out of report 14's check
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 23 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 22 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
@@ -475,9 +475,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-04.md
 
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
-- **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred]
+- **Labels used:** [8E] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 37 data, 8 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 36 data, 8 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -839,9 +839,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link11.md
 
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
-- **Labels used:** [F7] [8E] [other] [doc] [report]
+- **Labels used:** [8E] [other] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 22 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -881,16 +881,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link6-01.md
 
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
-- **Labels used:** [F7] [8E] [other] [doc] [report] [lead]
+- **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 23 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 22 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 
 - **Title:** research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
 - **Labels used:** [F7] [8E] [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 14 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link7.md
 
@@ -967,7 +967,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14: Direct3D 8 profiles, the source map, how the track was made and its sources
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-vulkan-link10-01.md
 

@@ -142,6 +142,7 @@ SBD98	2026-12-05	out of scope: bears on no package on the phone or chain line: t
 SBD99	2026-12-05	out of scope: bears on no package on the phone or chain line: Marge tests only a series' tip (the hand slice: I5 bears on no phone fact)
 SC4	2026-12-05	Rests on SL4, overruled by KL6; its advice to read the thread's own clock first is KO1
 SL4	2026-12-05	Overruled by KL6 (newer, same logs): the porch's encoder does follow its cluster's clock inside each run; the cross-run 'ceilings left it unchanged' reflects the threads moving from cpu6-7 to cpu0-5
+TQD29	2026-12-07	cannot settle: the pacing note's claim 41 dates the cap-following GPU floor and power hint to v0.3.50 (21 Nov 2026), while 13-banana-native/01 section 1.2 (D18.23's source) lists them in the v0.3.51 hotfix (22 Nov); the release page was not reachable, and Banana Native v0.3.54's wiki/Updates.md lists no such change under 0.3.50, so the staged date is not confirmed
 TVD7	2026-12-07	"unchecked Gemini claim: its only origin is raw report 10 (""community tests"", 40–55 fps), whose videos were never opened and which no later track checked"
 UND1	2026-12-05	a search snippet of a Reddit post that was never opened (no date, device driver unknown); the phone's own probe (D8.27) already settles 12_0 on Turnip V30, so the lead adds nothing a line can rest on
 UND6	2026-12-05	out of scope: a third-party patch set (airidosas252's README, patch 0003, 32-wide subgroups) that no build for this phone carries; D12.15 holds that author's set and why it is not used; the README itself cannot be read here

@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 50; not cited: 16.
-- Sections: 175; in the chain: 79; not cited yet: 96.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 85 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
+- Files: 66; cited by the chain: 52; not cited: 14.
+- Sections: 175; in the chain: 83; not cited yet: 92.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 81 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -17,14 +17,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `evidence/README.md`: Evidence
 - `evidence/W10-folded-against-unfolded-and-display-power.md`: Evidence W10: Folded against unfolded, and display power
 - `evidence/W2-samsungs-settings-on-one-ui-8.md`: Evidence W2: Samsung's settings on One UI 8
-- `evidence/W4-android-thermal-and-performance-apis.md`: Evidence W4: Android thermal and performance APIs
 - `evidence/W6-charging-and-battery-heat.md`: Evidence W6: Charging and battery heat
 - `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - `logs/2026-12-05-1447-mainline.txt`: Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
 - `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
-- `sources.md`: Sources
 
 ## Files
 
@@ -74,7 +72,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | D18.156 |
-| 5. The one-off warm-up | D6.45, D18.152, D18.153 |
+| 5. The one-off warm-up | D6.45, D18.152, D18.153, D18.160, D18.161, D18.162 |
 | 6. Do not use these for cooling | **not cited yet**; staged as TGD2, TGD3, TGD4, TGD5 … |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
 | 8. Reading the result | D18.150 |
@@ -222,7 +220,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. The four parts | (inside it) |
 | · (a) At start: a notice, never a block | D18.151 |
 | · (b) In play: 30 to 20 fps through the frame step | **not cited yet**; staged as TAD23, TCD15 |
-| · (c) Background compiles | **not cited yet**; staged as TAD23, TCD16 |
+| · (c) Background compiles | D18.165, D18.166 |
 | · (d) GPU clock floor | **not cited yet**; staged as TAD23, TGD11 |
 | · The sampler | **not cited yet**; staged as GD7, TAD23, TCD17 |
 | 3. Files and functions | **not cited yet** |
@@ -285,7 +283,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | D18.146 |
-| Found by the re-check | D6.46, D6.47, D6.48, D18.154, D18.155 |
+| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D18.154, D18.155 |
 | Open questions | D5.260 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
@@ -399,8 +397,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet**; staged as QAD1, TDD19, TDD20, TDD21 … |
-| Open questions | **not cited yet**; staged as HD22, TDD23 |
+| Found by the re-check | D18.167 |
+| Open questions | D18.168 |
 
 ### evidence/W5-chip-power-and-the-thermal-budget.md
 
@@ -454,7 +452,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D11.13, D11.18, D11.19, D11.80, D11.112, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D11.13, D11.18, D11.19, D11.80, D11.112, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D18.174, D18.175, D18.176, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 
@@ -681,7 +679,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | L2: The runner's GPU clock floor | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | L3: What the runner does about heat on Android, and a heat governor for our build | **not cited yet** |
 | L4: Where the runner uses the CPU, and the cool profile | **not cited yet**; staged as research-12-fold7-heat-fix-link3 |
-| L5: The runner project's own guidance and device reports | **not cited yet**; staged as THD1, THD2, THD3, THD4 … |
+| L5: The runner project's own guidance and device reports | D18.163, D18.164 |
 | L6: What this repository already said and measured | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W1: The Fold 7 as hardware | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W2: Samsung's settings on One UI 8 | **not cited yet**; staged as TFD1 |

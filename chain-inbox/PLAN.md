@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**3,107 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 34 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**3,081 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 34 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -12,7 +12,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `01-routes.md` | 54,508 | 57,344 | 2,836 | **full** |
 | `01-routes.2.md` | 3,551 | 57,344 | 53,793 |  |
 | `02-recompiled-ports.md` | 40,812 | 57,344 | 16,532 |  |
-| `03-ocarina-runner.md` | 50,521 | 57,344 | 6,823 |  |
+| `03-ocarina-runner.md` | 50,550 | 57,344 | 6,794 |  |
 | `03-ocarina-runner.2.md` | 5,843 | 57,344 | 51,501 |  |
 | `04-what-to-build.md` | 57,418 | 57,344 | -74 | **full** |
 | `04-what-to-build.2.md` | 7,345 | 57,344 | 49,999 |  |
@@ -20,18 +20,18 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `05-heat.2.md` | 56,905 | 57,344 | 439 | **full** |
 | `05-heat.3.md` | 56,251 | 57,344 | 1,093 | **full** |
 | `05-heat.4.md` | 49,901 | 57,344 | 7,443 |  |
-| `06-ocarina-picture-and-build.md` | 56,337 | 57,344 | 1,007 | **full** |
-| `06-ocarina-picture-and-build.2.md` | 3,881 | 57,344 | 53,463 |  |
+| `06-ocarina-picture-and-build.md` | 56,373 | 57,344 | 971 | **full** |
+| `06-ocarina-picture-and-build.2.md` | 8,008 | 57,344 | 49,336 |  |
 | `07-thirty-fps-floor.md` | 59,211 | 57,344 | -1,867 | **full** |
 | `07-thirty-fps-floor.2.md` | 41,259 | 57,344 | 16,085 |  |
-| `08-gta-v-on-the-phone.md` | 57,762 | 57,344 | -418 | **full** |
+| `08-gta-v-on-the-phone.md` | 57,782 | 57,344 | -438 | **full** |
 | `08-gta-v-on-the-phone.2.md` | 16,274 | 57,344 | 41,070 |  |
 | `09-next-data.md` | 39,941 | 57,344 | 17,403 |  |
 | `10-phone-platform.md` | 58,736 | 57,344 | -1,392 | **full** |
 | `10-phone-platform.2.md` | 56,963 | 57,344 | 381 | **full** |
 | `10-phone-platform.3.md` | 33,648 | 57,344 | 23,696 |  |
 | `11-gpu-and-qualcomm-driver.md` | 59,010 | 57,344 | -1,666 | **full** |
-| `11-gpu-and-qualcomm-driver.2.md` | 56,412 | 57,344 | 932 | **full** |
+| `11-gpu-and-qualcomm-driver.2.md` | 56,444 | 57,344 | 900 | **full** |
 | `11-gpu-and-qualcomm-driver.3.md` | 6,775 | 57,344 | 50,569 |  |
 | `12-turnip-and-driver-loading.md` | 58,284 | 57,344 | -940 | **full** |
 | `12-turnip-and-driver-loading.2.md` | 59,275 | 57,344 | -1,931 | **full** |
@@ -41,19 +41,19 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `13-wine-proton-fex.md` | 58,359 | 57,344 | -1,015 | **full** |
 | `13-wine-proton-fex.2.md` | 57,519 | 57,344 | -175 | **full** |
 | `13-wine-proton-fex.3.md` | 57,007 | 57,344 | 337 | **full** |
-| `13-wine-proton-fex.4.md` | 26,059 | 57,344 | 31,285 |  |
+| `13-wine-proton-fex.4.md` | 26,963 | 57,344 | 30,381 |  |
 | `14-dxvk.md` | 59,768 | 57,344 | -2,424 | **full** |
-| `14-dxvk.2.md` | 56,173 | 57,344 | 1,171 | **full** |
-| `14-dxvk.3.md` | 19,531 | 57,344 | 37,813 |  |
+| `14-dxvk.2.md` | 56,213 | 57,344 | 1,131 | **full** |
+| `14-dxvk.3.md` | 21,540 | 57,344 | 35,804 |  |
 | `15-vkd3d-proton.md` | 58,209 | 57,344 | -865 | **full** |
 | `15-vkd3d-proton.2.md` | 16,761 | 57,344 | 40,583 |  |
 | `16-gamenative-app.md` | 57,762 | 57,344 | -418 | **full** |
 | `16-gamenative-app.2.md` | 17,688 | 57,344 | 39,656 |  |
-| `17-gamenative-settings.md` | 58,009 | 57,344 | -665 | **full** |
-| `17-gamenative-settings.2.md` | 13,690 | 57,344 | 43,654 |  |
-| `18-banana-native.md` | 58,311 | 57,344 | -967 | **full** |
-| `18-banana-native.2.md` | 56,500 | 57,344 | 844 | **full** |
-| `18-banana-native.3.md` | 17,264 | 57,344 | 40,080 |  |
+| `17-gamenative-settings.md` | 58,028 | 57,344 | -684 | **full** |
+| `17-gamenative-settings.2.md` | 14,177 | 57,344 | 43,167 |  |
+| `18-banana-native.md` | 58,428 | 57,344 | -1,084 | **full** |
+| `18-banana-native.2.md` | 56,596 | 57,344 | 748 | **full** |
+| `18-banana-native.3.md` | 27,577 | 57,344 | 29,767 |  |
 | `19-dolphin-and-native-ports.md` | 57,953 | 57,344 | -609 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 56,495 | 57,344 | 849 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 45,590 | 57,344 | 11,754 |  |
@@ -70,23 +70,23 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |
 |---|---|---|---|---|---|---|
 | 1 | 59 | 51 · 8 · 0 | 2026-12-04-queue-labels (55), 2026-12-04-queue (4) | 56,629 B | - | D1.1, D1.2, D1.3, D1.5, D1.6, D1.8, D1.9, D1.10 … |
-| 2 | 77 | 68 · 6 · 3 | 2026-12-04-queue-labels (59), 2026-12-04-queue (15), pool (3) | 16,532 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.8, D2.9, D2.11 … |
-| 3 | 132 | 110 · 17 · 5 | 2026-12-04-queue-labels (126), 2026-12-04-queue (6) | 58,324 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
+| 2 | 76 | 67 · 6 · 3 | 2026-12-04-queue-labels (59), 2026-12-04-queue (14), pool (3) | 16,532 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.8, D2.9, D2.11 … |
+| 3 | 130 | 108 · 17 · 5 | 2026-12-04-queue-labels (124), 2026-12-04-queue (6) | 58,295 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
 | 4 | 55 | 49 · 5 · 1 | 2026-12-04-queue-labels (41), 2026-12-04-queue (14) | 49,925 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.23, D4.24 … |
-| 5 | 401 | 297 · 76 · 26 | 2026-12-04-queue-labels (347), 2026-12-04-queue (35), 2026-12-04-gemini-research (7) | 7,593 B | 4 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
-| 6 | 104 | 84 · 17 · 3 | 2026-12-04-queue-labels (98), 2026-12-04-queue (6) | 54,470 B | 1 | D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.11, D6.13 … |
-| 7 | 299 | 224 · 53 · 22 | 2026-12-04-queue-labels (247), 2026-12-04-queue (49), 2026-12-05-expert-measurement-gaps (2) | 14,218 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
-| 8 | 54 | 39 · 13 · 2 | 2026-12-04-queue-labels (29), 2026-12-04-queue (24), pool (1) | 40,652 B | - | D8.1, D8.2, D8.9, D8.10, D8.14, D8.15, D8.16, D8.17 … |
-| 9 | 46 | 26 · 19 · 1 | 2026-12-04-queue-labels (32), 2026-12-04-queue (12), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | 1 | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8 |
-| 10 | 252 | 209 · 25 · 18 | 2026-12-04-queue-labels (221), 2026-12-04-queue (19), 2026-12-04-gemini-research (5) | 22,685 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
-| 11 | 307 | 242 · 46 · 19 | 2026-12-04-queue-labels (228), 2026-12-04-queue (70), 2026-12-05-fold7-reads (5) | 49,835 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
+| 5 | 400 | 296 · 76 · 26 | 2026-12-04-queue-labels (347), 2026-12-04-queue (34), 2026-12-04-gemini-research (7) | 7,593 B | 4 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
+| 6 | 97 | 77 · 17 · 3 | 2026-12-04-queue-labels (92), 2026-12-04-queue (5) | 50,307 B | 1 | D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.11, D6.13 … |
+| 7 | 298 | 223 · 53 · 22 | 2026-12-04-queue-labels (247), 2026-12-04-queue (48), 2026-12-05-expert-measurement-gaps (2) | 14,218 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
+| 8 | 53 | 38 · 13 · 2 | 2026-12-04-queue-labels (28), 2026-12-04-queue (24), pool (1) | 40,632 B | - | D8.1, D8.2, D8.9, D8.10, D8.14, D8.15, D8.16, D8.17 … |
+| 9 | 44 | 24 · 19 · 1 | 2026-12-04-queue-labels (31), 2026-12-04-queue (11), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | 1 | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8 |
+| 10 | 251 | 208 · 25 · 18 | 2026-12-04-queue-labels (220), 2026-12-04-queue (19), 2026-12-04-gemini-research (5) | 22,685 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
+| 11 | 307 | 242 · 46 · 19 | 2026-12-04-queue-labels (228), 2026-12-04-queue (70), 2026-12-05-fold7-reads (5) | 49,803 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
 | 12 | 375 | 342 · 26 · 7 | 2026-12-04-queue (186), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (83) | 50,506 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
-| 13 | 253 | 217 · 28 · 8 | 2026-12-04-queue (191), 2026-12-04-queue-labels (50), pool (12) | 30,432 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
-| 14 | 487 | 409 · 56 · 22 | 2026-12-04-queue (454), 2026-12-04-queue-labels (24), pool (8) | 36,560 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
+| 13 | 250 | 214 · 28 · 8 | 2026-12-04-queue (189), 2026-12-04-queue-labels (49), pool (12) | 29,528 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
+| 14 | 484 | 406 · 56 · 22 | 2026-12-04-queue (452), 2026-12-04-queue-labels (23), pool (8) | 34,511 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 58 | 45 · 10 · 3 | 2026-12-04-queue (29), 2026-12-04-queue-labels (28), pool (1) | 39,718 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
 | 16 | 51 | 45 · 6 · 0 | 2026-12-04-queue-labels (35), 2026-12-04-queue (12), pool (4) | 39,238 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
-| 17 | 75 | 65 · 10 · 0 | 2026-12-04-queue-labels (40), 2026-12-04-queue (34), pool (1) | 42,989 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.10, D17.15 … |
-| 18 | 325 | 268 · 42 · 15 | 2026-12-04-queue-labels (271), 2026-12-04-queue (44), pool (10) | 39,957 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
+| 17 | 73 | 63 · 10 · 0 | 2026-12-04-queue-labels (40), 2026-12-04-queue (32), pool (1) | 42,483 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.15, D17.16 … |
+| 18 | 312 | 255 · 42 · 15 | 2026-12-04-queue-labels (262), 2026-12-04-queue (40), pool (10) | 29,431 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 323 | 283 · 29 · 11 | 2026-12-04-queue (286), 2026-12-04-queue-labels (36), pool (1) | 11,994 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 9,205 B | - | - |
 
@@ -94,13 +94,12 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-39 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+35 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
 | D3.10 | live | TXD14 | Anka Native on Turnip: about 14 fps in Kokiri Forest (59.1 ms of GPU time; 20 fps is not reached), with about 10 of the phone's 10.9 GiB in use |
 | D3.12 | partly replaced | KDD25 | **Partly replaced by D3.21, D3.26.** Its "a driver change resets that cache" holds only for a driver with no cache of its own yet, or a new build of one: Banana |
-| D3.18 | live | THD8 | Neither runner has published a Fold 7 measurement: Banana's device pages list no Fold 7, and Anka's README says every number is from one POCO F8 Pro (read 3 Dec |
 | D5.8 | live | TTD24, TTD25 | The Fold 7 has no vapour chamber: Samsung replaced it with a graphene sheet. In ten published Wild Life stress runs of about 20 minutes on reviewers' phones (ev |
 | D5.9 | partly replaced | TMD19 | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
 | D5.30 | partly replaced | XXL2 | **Partly replaced by D5.193: on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew its CPU cap row, and `f7 heat log` judges heat by thermal sta |
@@ -124,15 +123,12 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | D11.21 | live | WID15 | Memory and limits on .39: an image heap of 15,103 MiB, equal to MemTotal (line 368); guest memory type 6 (0xf: device local, host visible, coherent and cached)  |
 | D11.47 | live | WIL4 | The DirectX 12 probe on this phone (Turnip, D8.27) printed 'Adreno (TM) 830 (), vendor 0x5143, device 0x0001', unexplained in the Adreno report (that 0x44050001 |
 | C12.2 | live | YWD1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
-| D13.18 | live | VUD16, WED2 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
+| D13.18 | live | VUD16 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | L13.17 | replaced | VVD12, VVL1 | **Replaced by L13.41.** Was: "Android kernels do not fill `TPIDRRO_EL0` [inferred], so on this phone RDTSCP and RDPID keep FEX's slow path." |
-| D14.1 | live | ZFD11 | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
-| D14.3 | live | JHD3 | Qualcomm's side of the gate, from other phones: Vulkan 1.3.284 passes, every required extension is listed (maintenance5 and 6, load/store-op-none, robustness2,  |
-| D14.26 | live | VMD1, VML2 | **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate |
+| D14.26 | live | VML2 | **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate |
 | D14.31 | live | VED13 | **Also `trace` (D14.63).** DXVK_LOG_LEVEL takes none, error, warn, info (the default) or debug. Under Wine DXVK writes to Wine's debug output (stderr only witho |
 | D14.41 | live | VKL1 | DXVK 2.5 also rewrote memory: a new allocator and, in Direct3D 11, a staging throttle: 48 MiB of staging or discard memory since the last flush forces a submiss |
 | O15.3 | live | ULD1 | The probe on the first VKD3D-Proton after 3.1 that GameNative offers (3.2, or a build with the flipped descriptor-heap default). |
-| D18.2 | live | LAD1 | Maintainer: the founder, moceure, handed the project to a team led by Wick3dPhant0m on 30 Nov 2026. Its home is git.eden-emu.dev/Wick3dPhant0m/BananaNative; its |
 | D18.12 | live | TYD1 | Recommended (a card on the game's page) sets for Ocarina the system driver only on Qualcomm's own driver (ID 8) from 0x80320000, the Performance preset and Full |
 | D18.23 | live | TQD29 | Since v0.3.51 (22 Nov) the cap also sets the GPU's minimum clock and the power hint ('less heat'; report 13 credits PR #548); no floor-only heat or power figure |
 | D19.10 | live | QOD5 | The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or  |
@@ -146,21 +142,20 @@ A line named by several staged lines is where the chain most likely moves. Compa
 |---|---|---|---|
 | D5.8 | live | TBD1, TBD2, TBD4, TBD5, TBD6, TDD12 … (35) | The Fold 7 has no vapour chamber: Samsung replaced it with a graphene sheet. In ten published Wild Life stress runs of about 20 minutes on reviewers' phones (ev |
 | D5.9 | partly replaced | KZD30, TBD10, TBD9, TBL1, TBO3, TGL1 … (30) | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
-| C14.4 | live | JHL1, JMD1, JML1, JMO1, QED6, QEO2 … (28) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
+| C14.4 | live | JHL1, JMD1, JML1, JMO1, QED6, QEO2 … (27) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
 | D5.31 | live | JAL4, KZD19, TBD13, TBD14, TBD31, TBL4 … (25) | The proof plan's runs, each changing one thing from a cool start: A, a cool start alone, with the 1 December settings; B, the GPU clock floor; C, the cool profi |
 | C7.1 | live | JED2, JEL1, KDL1, KFD4, KGD9, KJD4 … (23) | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) Refined by C20.6. |
 | D5.53 | live | KBD2, TBD13, TED1, TED10, TED3, TED5 … (22) | Pause USB PD charging when gaming (bypass charging; Gaming Hub › More › Game Booster) needs a PPS charger of 25 W or more, the battery at 20% or more, an app Sa |
 | D7.29 | live | NQD1, TQD2, TQD3, TQD5, TQL1, TRD24 … (22) | What an update to Android 17 would bring to a session, none of it before the update: a per-app memory limit (per process on One UI 9's base `CP2A.260605.016`, a |
-| D6.16 | live | KPD12, KPD13, KPD14, KPL1, KQD1, KQD12 … (21) | Report 02 ranks twelve possible causes of a gold-looking flash by mechanism, since none is documented on Qualcomm's driver; "gold" is an inference in every case |
 | C5.13 | replaced | JAO7, KWD2, KWL1, QAL2, TAD27, TAL1 … (20) | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
 | S5.1 | live | QAD38, TBD2, TBL3, TDD13, TED11, TED12 … (19) | The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec Refined by D5.141. Refined by L5.66. |
 | D11.35 | live | KCD12, UED18, UED19, UED20, UEL2, UHD11 … (19) | Only newer silicon has these: the Adreno 840's 18 MiB of GMEM (830: 12), reg_size_vec4 128 (830: 96), the GMU clock-control flag in Qualcomm's KGSL list, UBWC 6 |
 | D14.32 | live | JMD1, UUL2, VBD2, VBD8, VBL1, VED6 … (19) | The log lines that answer this link, in today's code: 'Found config env:' and 'Effective configuration:' (what DXVK_CONFIG delivered); the device block ('Driver |
 | D3.11 | partly replaced | KBD13, KBD14, KBD18, KBD9, KBL2, KCD14 … (18) | **Partly replaced by D18.107, D10.166.** Was: "Memory: the game reserves a 9 GiB pool (6.20 GiB startup heap) and holds about 9–10 GB on a 12 GB phone. Android' |
-| D18.27 | live | KBD20, KDD12, TAD25, TDD10, TDD15, TDD22 … (16) | The panel's refresh rate on 1 Dec (the 23:30 session, thermal status 4) moved between about 30 and 120 Hz: the cover panel fell to about 30 Hz after each 30 fps |
+| D6.16 | live | KPD12, KPD13, KPD14, KPL1, KQD1, KQD12 … (18) | Report 02 ranks twelve possible causes of a gold-looking flash by mechanism, since none is documented on Qualcomm's driver; "gold" is an inference in every case |
 | S5.2 | live | TBD10, TBD2, TBD20, TBD3, TBD9, TBL3 … (15) | Play and rest with the phone open |
-| D7.23 | partly replaced | KCD14, KCD18, THO1, TKD7, TSD6, TXD1 … (15) | **Partly replaced by D10.166.** Was: "The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blo |
 | D11.40 | live | TMD21, TPD16, TPL2, TPL3, TQD31, TSD33 … (15) | Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests |
+| D7.23 | partly replaced | KCD14, KCD18, THO1, TKD7, TSD6, TXD1 … (14) | **Partly replaced by D10.166.** Was: "The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blo |
 | C10.1 | live | KCD15, NSD1, QBD10, TDD17, TJD14, TJL3 … (14) | **Do not update the firmware yet.** It is one-way (binary 5 to 14 for good), gives the GPU almost nothing (no new clock control), likely keeps Samsung's CPU lim |
 | C7.3 | live | JED4, JEL1, JFD1, JFD4, JFL1, KGD9 … (13) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D10.32 | live | JAD6, JAD7, JBD8, JBD9, JBL2, JCD11 … (13) | A 60-second Perfetto trace needs no root: GPU frequency, GPU work periods, GPU memory, thermal temperatures and cooling-device changes, plus SurfaceFlinger's fr |
@@ -169,10 +164,10 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D5.35 | live | TBD14, TBD15, TBD31, TBL4, TBL6, TCD3 … (12) | The chip's half of the phone also holds a battery cell, the USB-C port and the wireless-charging coil, and charging of either kind adds heat there. A Galaxy S25 |
 | D7.33 | live | KDD26, TCD12, TCL6, TDD1, TDD5, TDL1 … (12) | Banana Native's frame step in the F7 builds, v0.3.54's own (no F7 patch touches it). The hold is 60 / cap vsyncs of 1/60 s, the menu's 45 and 40 counting as 30; |
 | O9.8 | live | KZD3, KZD59, TBD23, TBD3, TBD9, TBL3 … (12) | Cool-down time, folded against open, a fan or the Black Shark cooler, whether classing Banana Native as a game lifts Samsung's CPU ceiling, and the GPU work per |
-| D14.1 | live | QFD6, QFD8, QFL1, VBD1, VBD2, VBD9 … (12) | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
 | D14.7 | live | JGD2, VHD2, VHD4, VMD30, VND10, VND23 … (12) | On both Adreno drivers DXVK binds resources with legacy descriptor sets ('Binding model: Legacy'). Descriptor heaps are kept only on RADV, NVK, llvmpipe, ANV an |
 | S14.6 | live | JGD1, VHD18, VHD5, VID9, VIL3, VJD1 … (12) | One-subsystem switches: dxvk.enableGraphicsPipelineLibrary, enableDescriptorHeap/Buffer, d3d11.relaxedBarriers, reproducibleCommandStream, DXVK_SHADER_CACHE=0,  |
 | D18.23 | live | TAD16, TAO1, TDD19, TGD11, TGD2, THD10 … (12) | Since v0.3.51 (22 Nov) the cap also sets the GPU's minimum clock and the power hint ('less heat'; report 13 credits PR #548); no floor-only heat or power figure |
+| D18.27 | live | KBD20, KDD12, TAD25, TDD10, TDD15, TJD4 … (12) | The panel's refresh rate on 1 Dec (the 23:30 session, thermal status 4) moved between about 30 and 120 Hz: the cover panel fell to about 30 Hz after each 30 fps |
 | D3.5 | live | KDD1, KDD2, KDD5, KDD6, KFD1, KFD2 … (11) | The PC recompiles (Hookshot v3.0.1, Longshot v3.2.0) are Windows x64 and Linux x86-64 builds only. Under FEX they would need AVX2 (the Linux AppImage), mesh sha |
 | D5.27 | partly replaced | TAD19, TAD20, TAD21, TAD23, TAD24, TDD9 … (11) | **Partly replaced by D5.40.** Was: the state of F7 builds 3 and 4 on 2 Dec before any log (floor, hold, Prepare pause, governor, log lines; full text in git his |
 | D5.51 | live | TDD21, TMD11, TMD18, TMD6, TML1, TND2 … (11) | Cooler gains measured elsewhere, one run each, none on a foldable: a clip-on Peltier raised the lowest Wild Life Extreme loop ×1.43 on a Galaxy S24 FE (48.6 → 7 |
@@ -180,7 +175,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D7.13 | live | TRD21, TTD4, TTD5, TTD6, TTL1, TUD15 … (11) | No controlled GTA V measurement exists on a Fold 7. The only Fold 7 figures are GameNative's crowd telemetry (180 days to 1 Dec 2026; Legacy: 147 of 219 session |
 | D11.6 | live | UFD5, UFD6, UFL1, UGD13, UGD7, UGD8 … (11) | Memory (DDR) request per step, same files (D11.46), default (range) in MHz: 1,050–1,200 MHz 4,761 (fixed); 967 4,224 (to 4,761); 832–900 4,224 (from 2,736); 734 |
 | D11.36 | live | UGD10, UHD27, UHD28, UHD29, UHD31, UHL5 … (11) | The AQE, two helper cores for binning and low-priority compute, is on for the 830 in Qualcomm's and Samsung's kernel sources (gen80000_aqe.fw), and both define  |
-| D13.18 | live | UXD6, UXD8, UYL2, VTD2, VTD3, VUD16 … (11) | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
+| D14.1 | live | QFD6, QFD8, QFL1, VBD1, VBD2, VBD9 … (11) | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
 | D14.22 | live | VBD6, VCD12, VJD12, VJL2, VKL1, VKL3 … (11) | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | L14.18 | partly replaced | VHD6, VJD3, VJD8, VJL1, VKD13, VMD29 … (11) | **Partly replaced by L15.23.** Was: "Direct3D 11 feature levels under DXVK: Qualcomm's stock driver, with no sparse aliasing, stays below 12_0 (at most 11_1); T |
-| D18.28 | live | TAD25, TDD15, TDD23, TQD24, TSD23, TSO3 … (11) | Three untested routes to hold the panel at 30 Hz, one per cool session: DM_VK_FRAME_RATE_COMPAT=1 (a vote touch boost spares) or DM_VK_FRAME_RATE_TOUCH=0 (touch |
+| D1.9 | partly replaced | JFD4, JFL1, KMD5, KZD26, TPD9, TRD13 … (10) | **Partly replaced by D1.29.** Was: "The one controlled test (tarikbc/gtav-android: AYN Thor, 8 Gen 2, 16 GB, fan-cooled at 86–88 °C, GameNative 1.3.0, Legacy 1. |
+| D4.23 | live | JND1, KKD1, KKD2, KKL1, NXD3, UZD15 … (10) | Licences and keys, as corrected on 2 Dec 2026: GameNative GPL-3.0, Dolphin GPL-2.0-or-later, Wine LGPL-2.1+, FEX MIT. Banana Native's Android app is GPL-3.0-or- |

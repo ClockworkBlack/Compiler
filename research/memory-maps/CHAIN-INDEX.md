@@ -29,7 +29,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. When two neighbours merge | (the file as a whole) |
 | 3. The driver's host blocks: the 2.6 figure | (the file as a whole) |
 | 4. The fix the F7 build carries: the driver arena | D18.110, D18.111 |
-| 5. What fills the maps on the Fold 7 with the arena | D18.136, D18.157, D18.158, D18.159 |
+| 5. What fills the maps on the Fold 7 with the arena | D18.136, D18.157, D18.158, D18.159, D18.174, D18.175, D18.176 |
 | 6. What each part costs, and what removes it | D18.112 |
 
 ### 02-the-fold-7-limit.md

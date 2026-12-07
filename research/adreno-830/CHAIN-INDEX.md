@@ -319,11 +319,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
+| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | D18.170, D18.171 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | Q5d. The swapchain: present modes, pre-rotation, panel orientation, overlays, 10-bit and HDR | D19.25, D19.51 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -334,7 +334,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Claims table | (the file as a whole) |
+| Claims table | D18.169 |
 | Inventory table | (the file as a whole) |
 | What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | (the file as a whole) |
@@ -455,7 +455,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | D15.48, D17.46 |
 | Claims | **not cited yet**; staged as UUD1, UUD10, UUD11, UUD12 … |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
-| WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD11, XOD8, XOD9 |
+| WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD8, XOD9 |
 | What the Fold 7 can use | (inside it) |
 | · GTA V Enhanced (DirectX 12) | D15.61, D17.59 |
 | · GTA V Legacy (DirectX 11) | D14.64 |
@@ -547,7 +547,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Qualcomm, Samsung and Android GPU features on the Fold 7
 - **Labels used:** none
-- **Cited as a whole by:** D18.75
+- **Cited as a whole by:** D18.75, D18.170, D18.171
 
 | Section | Chain lines |
 |---|---|

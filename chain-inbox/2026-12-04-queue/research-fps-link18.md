@@ -1,6 +1,6 @@
 # research/fps, link 18: Banana Native's settings, memory on 12 and 16 GB, pacing and driver claims
 
-> **Slice:** `research-fps-link18` · **Prefix:** `YF` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines (as staged: 4 of 22)
+> **Slice:** `research-fps-link18` · **Prefix:** `YF` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 4 of 22)
 
 > **Folded into the chain on 6 Dec 2026:** YFD1 is chain D3.28, YFD2 D6.42, YFD3 D18.124; YFD4 is held by D6.33 (an estimate there: FPS 01's [F7] label overstates it) and D6.1; YFD5's rule is held by D6.22 and its reason is D6.43; YFD6 is D18.125, YFD7 D27.6, YFD8 D18.126, YFD9 D5.248, YFD10 D18.127; YFD11 was stale (the kit's `bench` samples MemAvailable and saves `exit-info` since 5 Dec) and is folded corrected as D7.75; YFD12 is D27.11, YFD13 D8.61, YFD14 D7.76, YFD15 D18.128, YFD16 D5.249, YFD17 D18.129, YFD18 D3.29, YFD19 D18.130; YFD20 is D18.131 (its reason is held by D3.7); YFD21 is D11.96 (D18.17 puts the test on an Adreno 840, not [8E]); YFD22 is D12.346; YFL1 is folded corrected as L7.43, YFL2 as L18.30; YFO1 is held by O18.4 (with O10.22), YFO2 by O9.40. Sections 2.1 and 3.3 staged nothing new and are cited from M27.1. Of the corrections below, prior-ocarina-106 is already marked corrected in the ledger.
 
@@ -25,9 +25,7 @@ Link 18 already holds the build, Recommended, the cap and frame step, Keep cave 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YFD4 | With Keep cave walls on, the owner's phone spent 36–42 ms of encoder CPU a frame in dense frames, and fences still flashed. | [F7] | report | [fps/01](../../research/fps/01-action-plan.md), section 2.2 | link 6; a CPU cost beside D6.5's GPU cost; input to the flicker A/B (O9.3) |
 | YFD7 | PR #700's Odin 2 runs (Turnip, 27 Nov 2026): MemAvailable 0.7–1.0 GiB at the Lon Lon Ranch arrival in the killed runs, 595 and 851 MiB lowest in the two passing ones; median fps after the first minute 20.7–26.0 killed, 21.8–23.6 passing; total PSS peak 7.8–8.2 GB in both. Qualcomm's system driver was "not checked"; the fix "removes the arrival spike, not the baseline". | [other] (AYN Odin 2) | report | [fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.1 | link 18; refines D7.11 |
-| YFD12 | On the owner's phone the game's memory in swap grew by 3.2 GiB across one minute that included about 7 s in the background (the log cannot say how much the switch caused). | [F7] | report | [fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.5 | link 18; with D7.23's background kill: stay in the game |
 
 ## Logic
 

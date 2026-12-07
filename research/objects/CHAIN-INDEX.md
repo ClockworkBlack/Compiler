@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 4; not cited: 3.
-- Sections: 93; in the chain: 18; not cited yet: 75.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 70 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 23; not cited yet: 70.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 65 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -41,7 +41,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
 | · 2.9 Items and effects | **not cited yet**; staged as KVD6, KVD7 |
 | 3. Objects turn gold, white, green or another wrong colour | (inside it) |
-| · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | **not cited yet**; staged as KQD10, KTD11, KTD12, KTD13 … |
+| · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | D6.52 |
 | · 3.2 Clothes change colour with distance (Qualcomm) | **not cited yet**; staged as KTD15, KTD16 |
 | · 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | **not cited yet**; staged as KRD9 |
 | · 3.4 The whole frame white and gold (lightmap layer carried as float bits) | **not cited yet**; staged as KPD12, KPD13, KPD14 |
@@ -52,8 +52,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.9 Black pond and wrong reflections (cube faces in the wrong layers) | **not cited yet**; staged as KPD17, KPD18 |
 | · 3.10 Candidates found by other runners of the same game | **not cited yet**; staged as KRD10, KRD11 |
 | · 3.11 Fixed colour faults (history) | **not cited yet**; staged as KQD3, KTD19 |
-| 4. Textures late, black or stale, and long sessions | **not cited yet**; staged as KPD19, KPD20, KPD21, KPD22 … |
-| · 4.1 Lit surfaces black for a frame or two after a load | **not cited yet**; staged as KPD19, KPD20, KPD21 |
+| 4. Textures late, black or stale, and long sessions | (inside it) |
+| · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54 |
 | · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | **not cited yet**; staged as KRD13, KRD14, KRD15 |
 | · 4.3 Long sessions: memory maps and low-memory kills | **not cited yet**; staged as KRD16, KRD17 |
 | · 4.4 Keep the shader library current | **not cited yet**; staged as KPD22, KPD23 |
@@ -77,8 +77,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.1 Rank 1: lit draws skipped while pipelines are built | D6.30 |
 | · 4.2 Rank 2: shaders missing from a code-only pack | **not cited yet**; staged as research-objects-link6-01 |
 | · 4.3 Rank 3: Qualcomm's push-descriptor fault (PR #661) | **not cited yet**; staged as KTD11 |
-| · 4.4 Rank 4: a 3D texture read as a 2D array (#267) | **not cited yet**; staged as KQD1, KQD2 |
-| · 4.5 Rank 5: the lightmap layer read as layer 0 | **not cited yet**; staged as KQD3, KQD4 |
+| · 4.4 Rank 4: a 3D texture read as a 2D array (#267) | D6.55 |
+| · 4.5 Rank 5: the lightmap layer read as layer 0 | D6.56 |
 | · 4.6 Candidates from other runners, not yet seen on Banana | **not cited yet**; staged as KRD10, KRD12 |
 | 5. Ruled out | **not cited yet**; staged as KQD3, KQD5 |
 | 6. What has to happen upstream | **not cited yet**; staged as research-objects-link6-02 |

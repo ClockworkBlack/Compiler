@@ -4,12 +4,12 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 2305,
+  "data": 2279,
   "logic": 285,
   "open": 147,
-  "checked_src": 981,
-  "checked_repo": 316,
-  "contradictions": 11
+  "checked_src": 977,
+  "checked_repo": 297,
+  "contradictions": 5
  },
  "slices": [
   {
@@ -482,37 +482,9 @@
      "contradicts": []
     },
     {
-     "id": "QBD6",
-     "kind": "D",
-     "line": 22,
-     "text": "The Fold 7's kernel (4 KiB pages) has Android's 16 KB page-size compatibility on: Banana Native's map table holds at least 631 `[page size compat]` lines (463 of 64 KiB or less, 168 of 4 KiB or less) that are not maps, so its \"N of 65530\" reads about 1 point high and the first refusal would come near 66,160 lines",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/memory-maps/02-the-fold-7-limit.md` (the 631 lines and `maps-pad-lines-fold7`)",
-     "belongs_to": "link 18: refines how the map percent is read (D5.11's half-limit pause)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D5.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QBD7",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %)",
      "label": "[F7]",
      "labels": [
@@ -536,35 +508,9 @@
      "contradicts": []
     },
     {
-     "id": "QBD8",
-     "kind": "D",
-     "line": 24,
-     "text": "\"About 2.6 host blocks a pipeline\" is an AYN Odin 3 figure (Qualcomm driver 512.800.72, `0x80320048`), not the Fold 7's: with the arena the Fold 7 (512.800.39) had 0.63–0.68 arena blocks per live pipeline during prewarm and 1.13–1.19 after an area load; `/kgsl-3d0` held 3,613 maps at 95 s, 2,878 of them 64 KiB or less",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/memory-maps/01-why-the-maps-fill.md`",
-     "belongs_to": "link 18: an [8E] figure was carried as the phone's; FPS 06 section 3.4 restates it",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QBD9",
      "kind": "D",
-     "line": 25,
+     "line": 23,
      "text": "Kit: `f7 maps log` reads a Banana Native log's map counts without the lines that are not maps; `f7 maps limit --probe f7-maplimit` (`kit/tools/maplimit/maplimit.c`) measures the real limit without root; the probe has not run on the phone",
      "label": "[doc]",
      "labels": [
@@ -590,7 +536,7 @@
     {
      "id": "QBD10",
      "kind": "D",
-     "line": 26,
+     "line": 24,
      "text": "Samsung's firmware server lists build `F966U1UESECZK2` (Android 17) for the SM-F966U1 (USC and XAA), read 3 Dec",
      "label": "[vendor]",
      "labels": [
@@ -619,7 +565,7 @@
     {
      "id": "QBD11",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) re-reads every cited project, pull request, page and feed and commits what changed; its daily run stays off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
      "label": "[doc]",
      "labels": [
@@ -645,7 +591,7 @@
     {
      "id": "QBD12",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "Report 13 (4 Dec) says whether adb can read the GPU clock or its cap \"has never been tested\" and that the kit's \"not readable\" line comes from a test fixture (`kit/tests/test_tools.py` line 138 holds that fixture). The 3 Dec doctor run on the phone did read `gpuclk` Permission denied and `max_pwrlevel` / `thermal_pwrlevel` readable (QAD4, from the owner's bundle, not stored)",
      "label": "[doc]",
      "labels": [
@@ -673,7 +619,7 @@
     {
      "id": "QBD13",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Report 13: Perfetto's `power/gpu_frequency` event is opened to adb on Android 16 retail builds and Qualcomm's driver (Galaxy S25+ kernel source, not the Fold 7's) emits it at every clock change; whether it exists on the Fold 7's kernel, and whether the phone reports measured energy, are unread",
      "label": "[doc]",
      "labels": [
@@ -702,7 +648,7 @@
     {
      "id": "QBD14",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "Report 13: report 12's \"about 20 fps at full clock\" is a lead, not a result: the 160 MHz windows read 210–305 ms and the 222 MHz windows 209–346 ms a frame, so the outer bound at 1,200 MHz is 28–64 ms (16–36 fps), 38–47 ms if the clock label lags a window; its 13 edits to reports 12, FPS 02 and FPS 07 are listed in `MERGE.md` section 3, not applied",
      "label": "[inferred]",
      "labels": [
@@ -731,7 +677,7 @@
     {
      "id": "QBD15",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "Report 13 for the kit: add a Wilson interval and a late-event count to `floor_test()`; drop the 1 % low from `compare()` and `repeatability()` under a cap; print no winner below four runs per arm (three per arm cannot reach p < 0.10)",
      "label": "[doc]",
      "labels": [
@@ -759,7 +705,7 @@
     {
      "id": "QBL1",
      "kind": "L",
-     "line": 37,
+     "line": 35,
      "text": "Show CD key cannot yet tell whether Steam holds a Legacy key: the request timed out rather than failed. Until a logged rerun gets `Fail` or a key, D8.10 (`steam-cdkey`'s `Fail`) is the only answer from Steam",
      "from_chain": [
       "D8.10"
@@ -776,7 +722,7 @@
     {
      "id": "QBL2",
      "kind": "L",
-     "line": 38,
+     "line": 36,
      "text": "Route C moves the GTA V Legacy blocker from the client version to Valve's web helper on this Wine: the update is not the fault",
      "from_chain": [
       "C8.6"
@@ -792,7 +738,7 @@
     {
      "id": "QBL3",
      "kind": "L",
-     "line": 39,
+     "line": 37,
      "text": "The GPU clock over adb is refused but the KGSL power levels are not; with Perfetto's event untested, a GameNative or Dolphin run still has no logged GPU clock",
      "from_chain": [
       "C11.5"
@@ -810,7 +756,7 @@
     {
      "id": "QBO1",
      "kind": "O",
-     "line": 45,
+     "line": 43,
      "text": "Why Steam did not answer Show CD key",
      "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
      "needs": "phone, adb",
@@ -819,7 +765,7 @@
     {
      "id": "QBO2",
      "kind": "O",
-     "line": 46,
+     "line": 44,
      "text": "Whether Valve's updated client gets past its web helper",
      "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
      "needs": "phone",
@@ -828,7 +774,7 @@
     {
      "id": "QBO3",
      "kind": "O",
-     "line": 47,
+     "line": 45,
      "text": "The Fold 7's real memory-map limit",
      "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
      "needs": "phone, adb",
@@ -837,7 +783,7 @@
     {
      "id": "QBO4",
      "kind": "O",
-     "line": 48,
+     "line": 46,
      "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
      "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
      "needs": "phone, adb",
@@ -20544,40 +20490,9 @@
    ],
    "lines": [
     {
-     "id": "VMD1",
-     "kind": "D",
-     "line": 36,
-     "text": "In DXVK at the pin (736e80b, v3.2 + 16), every frame-rate limit ends in `Presenter::setFrameRateLimit()`, and both it and `Presenter::updateTimingMode()` take `std::abs` of the limit, so -30 and 30 give the same cap (`src/dxvk/dxvk_presenter.cpp`). The \"engage only if exceeded\" heuristic lived in `src/util/util_fps_limiter.cpp`, deleted by `e7162359` (\"Remove legacy frame rate limiter\", 2 Nov 2026, first in v3.2); v2.4.1 and v3.1.1 still have it.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/08-presentation-and-frame-pacing.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-     "belongs_to": "link 14; contradicts D14.26 for 3.2 and later (D14.26 describes 2.x to 3.1.1); matters only for a DXVK 3.2 arm of C14.4 with a negative cap",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4",
-      "D14.26"
-     ],
-     "contradicts": [
-      "D14.26"
-     ]
-    },
-    {
      "id": "VMD2",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "DXVK at the pin still documents the old sign rule in two places: the comment in `DxgiSwapChain::UpdateTargetFrameRate()` (`src/dxgi/dxgi_swapchain.cpp`, \"Use a negative number to indicate that the limiter should only be engaged if the target frame rate is actually exceeded\") and dxvk.conf. The code ignores the sign.",
      "label": "[doc]",
      "labels": [
@@ -20606,7 +20521,7 @@
     {
      "id": "VMD3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "DXVK's `dxgi.maxFrameRate` and `d3d9.maxFrameRate` are integer options with default 0, and `dxvk.maxFrameRate` overrides both (`src/dxgi/dxgi_options.cpp`, `src/d3d9/d3d9_options.cpp`). With the option at 0, a windowed sync interval above 1, or fullscreen at any interval, sets the limit to refresh / interval; with the option at -1 the interval never sets a limit (`DxgiSwapChain::UpdateTargetFrameRate()`).",
      "label": "[doc]",
      "labels": [
@@ -20634,7 +20549,7 @@
     {
      "id": "VMD4",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "The windowed refresh rate that DXVK divides by comes from `wsi::getCurrentDisplayMode()` on the window's monitor, read only when the sync interval changes. Under Wine this is the Win32 back end (`EnumDisplaySettingsW` with `ENUM_CURRENT_SETTINGS`), so it is whatever Wine reports, not the panel's rate. This interval-derived limit arrived with `89ebabd8` (\"Enable frame rate limit for SyncInterval > 1 in windowed mode\"), first in v2.5.",
      "label": "[doc]",
      "labels": [
@@ -20662,7 +20577,7 @@
     {
      "id": "VMD5",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "DXVK's limiter (no present timing) computes frame N's target as reference + (N − reference ID) × 1e9/abs(limit) ns and a deadline one interval later; a frame whose feedback arrives after its deadline becomes the new reference, so a late frame shifts the grid instead of causing catch-up frames. The `dxvk-frame` thread sleeps to the target after the present, by design not aligned to vblank (`Presenter::runFrameThread()`, `computeFrameTargetTime()`, `commitTimingFeedback()`).",
      "label": "[doc]",
      "labels": [
@@ -20691,7 +20606,7 @@
     {
      "id": "VMD6",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "`waitUntilFrameTargetTime()` in DXVK skips any wait over 500 ms and logs \"Presenter: Target frame time is, N into the future, skipping wait.\"",
      "label": "[doc]",
      "labels": [
@@ -20719,7 +20634,7 @@
     {
      "id": "VMD7",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "DXVK's sleep (`src/util/util_sleep.cpp`) uses `NtDelayExecution` and busy-waits the last 4 × granularity + duration/6. Granularity comes from `NtQueryTimerResolution`/`NtSetTimerResolution` (logged \"Setting timer interval to N us\"); it defaults to 1 ms when ntdll is missing and 0.5 ms in native builds; a comment says Wine's timer functions were stubs as of Wine 6.10. (Labels: [doc]; the Wine stub [lead].)",
      "label": "[doc]",
      "labels": [
@@ -20747,7 +20662,7 @@
     {
      "id": "VMD8",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "DXVK present timing (new in v3.2) needs all of: the device features `presentTiming`, present_id2 and VK_KHR_calibrated_timestamps with `dxvk.enablePresentTiming` true (code default true in `src/dxvk/dxvk_options.cpp`); surface `presentTimingSupported` and `presentId2Supported` and a usable present stage; display timing and time domains; a good calibration; and a limit more than half a frame per second below the refresh rate (`updateTimingMode()`, threshold 1e9/(abs(limit)+0.5) ns, else \"Presenter: Present timing disabled\").",
      "label": "[doc]",
      "labels": [
@@ -20775,7 +20690,7 @@
     {
      "id": "VMD9",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Under Wine (`env::isWineVulkan()`), DXVK checks the driver's calibrated QPC against its own; past 2 × max(reported deviation, `MaxDeviation`) it trusts only Intel ANV, RADV, llvmpipe, Turnip, NVK and Nvidia; any other driver, Qualcomm's included, logs \"Presenter: Timestamp calibration inaccurate, skipping.\" and keeps present timing off until the swap chain is destroyed (`getCalibratedTimestamps()`, `ca53d543`, v3.2).",
      "label": "[doc]",
      "labels": [
@@ -20803,7 +20718,7 @@
     {
      "id": "VMD10",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "DXVK's `MaxDeviation` in `getCalibratedTimestamps()` is 1,500,000 (1.5 ms in the spec's nanoseconds), while the comment above it says \"reasonable precision (150us)\"; one of the two is wrong upstream.",
      "label": "[doc]",
      "labels": [
@@ -20831,7 +20746,7 @@
     {
      "id": "VMD11",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "DXVK sets the present-timing report queue to `FrameQueueSize` (64, `src/dxvk/dxvk_presenter.h`) and requests reports only in FIFO modes. `D3D11SwapChain::GetFrameStatistics()` returns the presenter's feedback; without present timing its time is when `dxvk-frame` finished present_wait or reached the frame, not a display time.",
      "label": "[doc]",
      "labels": [
@@ -20857,7 +20772,7 @@
     {
      "id": "VMD12",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "DXVK `a248e216` (\"Remove latency trackers\", 2 Nov 2026, v3.2) removed the built-in latency sleep and the options `dxvk.latencySleep` and `dxvk.latencyTolerance`; what remains is the frame latency and Nvidia Reflex, enabled only with VK_NV_low_latency2 on 64-bit builds (`dxvk.enableNvLowLatency2`, default Auto). No Adreno driver has VK_NV_low_latency2. (Labels: [doc]; the Adreno clause [inferred].)",
      "label": "[doc]",
      "labels": [
@@ -20883,7 +20798,7 @@
     {
      "id": "VMD13",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "DXVK picks its window-system back end by `DXVK_WSI_DRIVER` (`src/wsi/wsi_platform.cpp`); a Windows build, as under Wine, falls back to \"Win32\". The native Wayland and XCB back ends return a fixed 1920x1080 at 60 Hz for the current mode (\"TODO dummy\"), so a native build's interval-derived limit assumes 60 Hz.",
      "label": "[doc]",
      "labels": [
@@ -20909,7 +20824,7 @@
     {
      "id": "VMD14",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "`aabbf004` (DXVK v3.2) split the native external back end into XCB and Wayland and removed xlib; meson options `native_sdl3`, `native_sdl2`, `native_glfw`, `native_xcb`, `native_wayland`.",
      "label": "[doc]",
      "labels": [
@@ -20935,7 +20850,7 @@
     {
      "id": "VMD15",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "DXVK's HUD reads `DXVK_HUD`, or `dxvk.hud` when the variable is empty; `full` turns on every item, `1` means devinfo,fps; `scale` is clamped to 0.25–4 and `opacity` to 0.1–1 (`Hud::Hud()`); most items refresh every 500 ms; `frametimes` keeps 420 points and prints only min and max (`src/dxvk/hud/`).",
      "label": "[doc]",
      "labels": [
@@ -20964,7 +20879,7 @@
     {
      "id": "VMD16",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "DXVK's HUD `frametimes` is a GPU timestamp written once per frame in the present command list, so a steady graph proves even submission, not even display; `fps` counts frames over the presenter's feedback times; `gpuload` is 100 % minus the time `dxvk-queue` waited with nothing in flight, so a submit thread blocked in acquire counts as idle GPU.",
      "label": "[doc]",
      "labels": [
@@ -20992,7 +20907,7 @@
     {
      "id": "VMD17",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "The expert file's reasoning for a phone: with `dxgi.maxFrameRate=30` DXVK presents about 33.3 ms apart, but each present reaches the compositor whenever rendering finishes; at 60 Hz composition, jitter across a vblank shows as 16.7 and 50 ms frames, at 120 Hz as one 8.3 ms refresh; a cap of 40 cannot be even at 60 Hz (holds alternate 16.7 and 33.3 ms).",
      "label": "[inferred]",
      "labels": [
@@ -21021,7 +20936,7 @@
     {
      "id": "VMD18",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "The game's VSync Half (interval 2, windowed) is, from DXVK 2.5, FIFO plus a limit of half the refresh rate Wine reports; in 2.4.1 DXVK presented each frame twice. `c678e8c8` (\"Remove additional swap chain context\", v2.5) removed the double present and `89ebabd8` (v2.5) added the limit.",
      "label": "[doc]",
      "labels": [
@@ -21050,7 +20965,7 @@
     {
      "id": "VMD19",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Pitfall from DXVK history: before `99f11793` (\"Fix FPS limiter on non-timing path\", 2 Nov 2026, v3.2) the host-grid limiter re-anchored on every frame, so it followed the last frame instead of holding a cadence; `86a2a2ed` (6 Nov 2026, v3.2) restored a check so timed frames do not wait twice. Both bugs were inside the 3.2 development window only.",
      "label": "[doc]",
      "labels": [
@@ -21078,7 +20993,7 @@
     {
      "id": "VMD20",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "DXVK presenter log lines at the default info level: \"Presenter: Actual swapchain properties\", \"Changing present mode\", \"Got <result>, recreating swapchain\", \"Enabling frame rate limiter (X FPS)\" / \"Disabling frame rate limiter.\", \"Present timing disabled\", \"Absolute timing enabled (X FPS)\", \"Reported refresh rate\", and \"Setting timer interval to\".",
      "label": "[doc]",
      "labels": [
@@ -21107,7 +21022,7 @@
     {
      "id": "VMD21",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "DXVK's present timing (v3.2) was being fixed throughout October and November 2026 (`65883aa8`, `31cc010d`, `87d5a685`, `0b8460fb`, `0ac7e284`, `2b804afc`, `e58459d8`, `24ab05c2`, `99f11793`, `86a2a2ed`), Reflex was rebuilt on 2–4 Nov 2026, and the HUD's buffers moved to device-local memory in `e9524e7b` (24 Nov 2026).",
      "label": "[doc]",
      "labels": [
@@ -21133,7 +21048,7 @@
     {
      "id": "VMD22",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "DXVK identifies a driver by `VkPhysicalDeviceVulkan12Properties::driverID`, not the PCI vendor; nearly every workaround is `DxvkAdapter::matchesDriver(driver, minVer, maxVer)` with the minimum inclusive and the maximum exclusive (`src/dxvk/dxvk_adapter.cpp`). Device creation re-queries capabilities and, if `vkCreateDevice` fails, retries once in \"safe mode\", which only drops the NVX (CUDA interop) extensions.",
      "label": "[doc]",
      "labels": [
@@ -21161,7 +21076,7 @@
     {
      "id": "VMD23",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "DXVK's required list grew after GameNative's 2.4.1-gplasync: 2.7 required maintenance5 (`5fa2adc9`), `shaderInt64` and `shaderZeroInitializeWorkgroupMemory`; 3.0 required `scalarBlockLayout`, `depthClipEnable` (`36563ac5`), maintenance6 (`9ca8f647`), the descriptor-indexing features, load_store_op_none (`a26f90e2`), `fragmentStoresAndAtomics`, `shaderInt16`/`shaderInt8`, `samplerAnisotropy`, `inlineUniformBlock` and 16- and 8-bit storage access; 3.0 also made VK_KHR_pipeline_library not required (`3a57d414`).",
      "label": "[doc]",
      "labels": [
@@ -21191,7 +21106,7 @@
     {
      "id": "VMD24",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "DXVK 2.4.1 (GameNative's default) required only two device extensions, VK_EXT_robustness2 and VK_KHR_swapchain (`DxvkExtMode::Required` in `src/dxvk/dxvk_extensions.h` at v2.4.1); depth clip and maintenance5 were optional, and required core features were chosen per API and feature level.",
      "label": "[doc]",
      "labels": [
@@ -21219,7 +21134,7 @@
     {
      "id": "VMD25",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "DXVK's push-data limit: without a descriptor heap, `maxPushConstantsSize` must be at least `MaxTotalPushDataSize`, 256 bytes (`src/dxvk/dxvk_limits.h`), else \"Device does not support 256 of push data\".",
      "label": "[doc]",
      "labels": [
@@ -21247,7 +21162,7 @@
     {
      "id": "VMD26",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "DXVK's `VP_DXVK_requirements.json` (API 1.3.204; the d3d9 optimal profile 1.3.224; its history stops at revision 6, 2025-03-24) is read by no source file and disagrees with the code in ten places, for example it omits `scalarBlockLayout` and VK_KHR_swapchain and requires transform feedback for the D3D11 baseline. A driver must be checked against `getFeatureList()`, not the profile.",
      "label": "[doc]",
      "labels": [
@@ -21275,7 +21190,7 @@
     {
      "id": "VMD27",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "DXVK's VK_EXT_multi_draw path is used only when `maxMultiDrawCount` is at least `DirectMultiDrawBatchSize` (256, `src/dxvk/dxvk_context.h`); VK_EXT_vertex_attribute_divisor below spec 3 is turned off; unless both `wideLines` and `rectangularLines` exist, all line-rasterization modes go off (`disableUnusedFeatures()`).",
      "label": "[doc]",
      "labels": [
@@ -21303,7 +21218,7 @@
     {
      "id": "VMD28",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "In DXVK at the pin VK_EXT_memory_budget is the one passive extension (`s_passiveExtensions`): it is used but never enabled; without it the budget equals the heap size, and `dxvk.maxMemoryBudget` does nothing at all, because `DxvkMemoryAllocator::updateMemoryHeapBudgets()` (`src/dxvk/dxvk_memory.cpp`, its only reader) returns at once without the extension. VK_EXT_transform_feedback missing makes `CreateGeometryShaderWithStreamOutput` return `DXGI_ERROR_INVALID_CALL`.",
      "label": "[doc]",
      "labels": [
@@ -21333,7 +21248,7 @@
     {
      "id": "VMD29",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "DXVK's Direct3D 11 feature level (`D3D11DeviceFeatures::GetMaxFeatureLevel()`, `src/d3d11/d3d11_features.cpp`): 10_1 unless `drawIndirectFirstInstance`, `fragmentStoresAndAtomics`, `multiDrawIndirect` and `tessellationShader`; 11_0 unless logic op and `vertexPipelineStoresAndAtomics`; 11_1 unless tiled resources tier 2 and typed UAV loads of the additional formats; 12_0 unless conservative rasterization and ROVs.",
      "label": "[doc]",
      "labels": [
@@ -21361,7 +21276,7 @@
     {
      "id": "VMD30",
      "kind": "D",
-     "line": 65,
+     "line": 64,
      "text": "DXVK's descriptor-heap policy at the pin (`disableUnusedFeatures()`): on for RADV, NVK, llvmpipe and Intel ANV, Nvidia only at 595.84 or later, then `dxvk.enableDescriptorHeap` (a tristate) can force either way; heaps switch descriptor buffers off. Descriptor buffers: RADV, NVK, llvmpipe, Nvidia with mesh shaders, plus AMD and Intel cases; Qualcomm's driver also loses VK_EXT_multi_draw (`9c395fd6`, first in v2.6).",
      "label": "[doc]",
      "labels": [
@@ -21390,7 +21305,7 @@
     {
      "id": "VML1",
      "kind": "L",
-     "line": 71,
+     "line": 70,
      "text": "The game's VSync setting does not mean the same thing across C14.4's arms: on 2.4.1-gplasync VSync Half presents each frame twice, on 2.7.1-1, 3.1.1 and 3.2 it is FIFO plus DXVK's own limiter at half of Wine's reported refresh. Keeping the game's VSync off (C7.3) keeps the arms comparable; a VSync Half run on 2.5+ will log \"Enabling frame rate limiter\" with no DXVK_CONFIG at all.",
      "from_chain": [
       "C14.4",
@@ -21410,7 +21325,7 @@
     {
      "id": "VML2",
      "kind": "L",
-     "line": 72,
+     "line": 71,
      "text": "S14.3's `dxgi.maxFrameRate=30` behaves the same in every version (positive), but a negative value means \"only if exceeded\" up to 3.1.1 and a plain cap from 3.2; any snippet with a negative cap must name its DXVK version.",
      "from_chain": [
       "D14.26",
@@ -21428,7 +21343,7 @@
     {
      "id": "VML3",
      "kind": "L",
-     "line": 73,
+     "line": 72,
      "text": "DXVK's own cap is a host-clock grid not tied to vblank, so on a 60 Hz composition path its 30 fps holds can show as 16.7/50 ms frames; GameNative's limiter, which gates acquire on the vblank grid, is the better primary cap, and running both lets the lower one win with the worse pacing. This supports C14.5 and B14.4's single-limiter arms.",
      "from_chain": [
       "B14.4",
@@ -21446,7 +21361,7 @@
     {
      "id": "VML4",
      "kind": "L",
-     "line": 74,
+     "line": 73,
      "text": "Present timing is out of reach on Qualcomm's driver twice over: Android 16 lacks the extension (D14.28) and, under Wine, DXVK distrusts any non-listed driver's calibration on a QPC mismatch. On Turnip it would still need VSync on and a limit below the refresh rate. C14.6 stands.",
      "from_chain": [
       "C14.6",
@@ -21464,7 +21379,7 @@
     {
      "id": "VML5",
      "kind": "L",
-     "line": 75,
+     "line": 74,
      "text": "DXVK_HUD's `frametimes` cannot judge pacing on the phone (GPU timestamps, not display), and `gpuload` reads low when GameNative's limiter blocks acquire; f7 bench's late-frame verdict or SurfaceFlinger latency stays the judge, the HUD only a DXVK-side view.",
      "from_chain": [
       "D14.36",
@@ -21481,7 +21396,7 @@
     {
      "id": "VML6",
      "kind": "L",
-     "line": 76,
+     "line": 75,
      "text": "A first DXVK 2.7+ or 3.x run on either Adreno driver can fail at the gate where 2.4.1-gplasync passed, on maintenance5/6, depthClipEnable or load_store_op_none; the info log's \"Skipping:\" line (2.7+) names it. Other phones' lists show all four for Qualcomm's driver (D14.3), so a refusal is unlikely but must be read, not assumed.",
      "from_chain": [
       "D14.3",
@@ -21499,7 +21414,7 @@
     {
      "id": "VMO1",
      "kind": "O",
-     "line": 82,
+     "line": 81,
      "text": "The sleep granularity DXVK gets under F7 Wine (whether Wine's `NtQueryTimerResolution` still fails or returns a value), which sets how precise DXVK's limiter is",
      "how": "One info-level DXVK run with S14.1: look for \"Setting timer interval to\" (absent means the query failed and only the OS sleep's precision applies)",
      "needs": "phone, a Direct3D 11 program on DXVK 2.5+ (O14.2's run)",
@@ -21508,7 +21423,7 @@
     {
      "id": "VMO2",
      "kind": "O",
-     "line": 83,
+     "line": 82,
      "text": "The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+",
      "how": "An info-level run on a 2.5+ DXVK with the game's VSync Half: read \"Enabling frame rate limiter (X FPS)\"",
      "needs": "phone, a 2.5+ DXVK arm running a Direct3D 11 game",
@@ -21517,7 +21432,7 @@
     {
      "id": "VMO3",
      "kind": "O",
-     "line": 84,
+     "line": 83,
      "text": "Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork)",
      "how": "A Vulkan capability report of V30 (O14.1's report)",
      "needs": "phone or FauxVkDB",
@@ -30472,39 +30387,9 @@
      "contradicts": []
     },
     {
-     "id": "WED2",
-     "kind": "D",
-     "line": 36,
-     "text": "The pinned FEX `efe2bb7c6` (2 Dec 2026) is FEX-2611 plus 149 commits: 96 ordinary commits and 53 merges (`git rev-list --count --no-merges` / `--merges FEX-2611..HEAD`). FEX had 1,191 ordinary commits dated 2026 by the pin.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 1",
-     "belongs_to": "link 13; contradicts D13.18's 349 commits on main since FEX-2611.1 (the pinned count is newer and re-read)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.18"
-     ],
-     "contradicts": [
-      "D13.18"
-     ]
-    },
-    {
      "id": "WED3",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "FEX commits per release range in 2026 (ordinary, then merges): FEX-2609..2610 113 and 55; FEX-2610..2611 122 and 54; FEX-2611..pin 96 and 53. FEX-2610 was tagged 7 Oct, FEX-2611 5 Nov.",
      "label": "[doc]",
      "labels": [
@@ -30530,7 +30415,7 @@
     {
      "id": "WED4",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "FEX's `FEXOfflineCompiler` has targeted the WOW64 and ARM64EC modules since `08ed4fb98` (#5546, FEX-2607), compiling a Windows image's code ahead of time keyed per loaded image; the WOW64 part of the code cache is still open upstream as PR #6072 (opened 28 Oct 2026 by GameNative's author).",
      "label": "[doc]",
      "labels": [
@@ -30558,7 +30443,7 @@
     {
      "id": "WED5",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "FEX's disk cache (compiled blocks, including code in anonymous memory, stored by a low-priority thread and found by content key) is off by default in `Config.json.in` (`DiskCache` false) but on in FEX's Steam template (`Source/Steam/ConfigTemplate.json`, `\"DiskCache\": \"1\"`, from `0df84d384`, #5995, 28 Sep 2026, FEX-2610).",
      "label": "[doc]",
      "labels": [
@@ -30584,7 +30469,7 @@
     {
      "id": "WED6",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "FEX's Windows modules talk to Wine's unix side only through the FEX unix library since `51c241d1f` (#5881, 30 Aug 2026, FEX-2609) removed the old non-unixlib path; hardware TSO goes through it (`24da43f82`, #5613) and the legacy Proton path was fixed in `ebe7342d1` (#5677, FEX-2608).",
      "label": "[doc]",
      "labels": [
@@ -30610,7 +30495,7 @@
     {
      "id": "WED7",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "FEX `788959a98` (27 Apr 2026) makes FIST operations avoid TSO on general registers, and `38cbd2aeb` and `8a4982383` let `FEXGetConfig` print the host's TSO-relevant facts.",
      "label": "[doc]",
      "labels": [
@@ -30636,7 +30521,7 @@
     {
      "id": "WED8",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "FEX has two x87 engines: the default 80-bit soft-float engine, made more exact in 2026 (FXTRACT, FSCALE, FIST, FCOMI flags, tag word, full FXAM in FEX-2610), and the reduced-precision 64-bit engine, which gained inline JIT versions of sin, cos, tan, FSCALE, F2XM1, ATAN, FYL2X and FPREM (FEX-2604 to FEX-2607). The x87 last-instruction pointer (FIP, FEX-2611) is off by default.",
      "label": "[doc]",
      "labels": [
@@ -30665,7 +30550,7 @@
     {
      "id": "WED9",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "FEX replaced its own jemalloc allocator with rpmalloc in `57504f235` (#5236, 10 Feb 2026, FEX-2603), and `5285020de` (#6037, FEX-2611) commits rpmalloc memory on demand because of RLIMIT_DATA.",
      "label": "[doc]",
      "labels": [
@@ -30691,7 +30576,7 @@
     {
      "id": "WED10",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Since `957c1fc42` (#5357, 11 Mar 2026, FEX-2604) FEX's `DynamicL1Cache` and `DisableL2Cache` default to true (`Config.json.in`); their option texts say \"Saving memory\" and \"Can potentially introduce more stutters\". `aabddede8` (#5279, FEX-2603) disabled the 48-bit VA optimisation.",
      "label": "[doc]",
      "labels": [
@@ -30718,7 +30603,7 @@
     {
      "id": "WED11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "FEX issue #6073 (open, 28 Oct 2026) reports an ARM64EC process hanging under thread churn with the code-invalidation `WritePriorityMutex` stuck at \"1 waiting writer\"; that mutex type took over code invalidation in `51144c99a` (#5408, FEX-2604).",
      "label": "[doc]",
      "labels": [
@@ -30744,7 +30629,7 @@
     {
      "id": "WED12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "FEX `856fb1e63` (\"Snapdragon X2 Elite fixes\", 19 Apr 2026, FEX-2605) added Oryon product names to CPUID; its message says Oryon-1 and Oryon-2 both report CPU part 1 and Oryon-3 part 2. FEX's errata code disables RAND for Qualcomm parts 0x001 and 0x002 (`PartNum_Oryon1`, `PartNum_Oryon3` in `Source/Common/HostFeatures.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -30772,7 +30657,7 @@
     {
      "id": "WED13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "FEX's software fallback for RDRAND and RDSEED (`1405755a3`, #5968, 18 Sep 2026, FEX-2610) is behind `SoftwareRNG`, default false; open PR #6195 (1 Dec 2026) would use it on Oryon for RDSEED only.",
      "label": "[doc]",
      "labels": [
@@ -30798,7 +30683,7 @@
     {
      "id": "WED14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "FEX's `HideHybrid` option (`217d039bb`, #5277, 3 Feb 2026, FEX-2603) hides big.LITTLE from the guest and defaults to true at the pin (`Config.json.in`).",
      "label": "[doc]",
      "labels": [
@@ -30825,7 +30710,7 @@
     {
      "id": "WED15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "FEX removed its old non-unixlib Windows path (`51c241d1f`, Aug), the syscall optimisation (`a6e74cdbe`, Aug), the `FEXInterpreter` binary (`37265b109`, Jul) and, after FEX-2611, `CONTEXT_ARM64_FEX_YMMSTATE` (`15f30601b`, 11 Nov), `ExitOnHLT` and the backend synchronous-fault path (`065ea01e1`).",
      "label": "[doc]",
      "labels": [
@@ -30851,7 +30736,7 @@
     {
      "id": "WED16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
      "label": "[lead]",
      "labels": [
@@ -30879,7 +30764,7 @@
     {
      "id": "WED17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "FEX-2610 (7 Oct 2026) brought CHPEv2 for WOW64 suspension and exceptions, the disk cache on by default under Steam, the software RDRAND/RDSEED fallback and AVX-VNNI; FEX-2611 (5 Nov) brought faster synchronous faults on ARM64EC, a `CheckCall` bounds fix, SERIALIZE, the SHA256 peephole, inline 128-bit division and `46acbde3c` (#6074, guest loads with unused results kept, by GameNative's author).",
      "label": "[doc]",
      "labels": [
@@ -30907,7 +30792,7 @@
     {
      "id": "WED18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "`46acbde3c` (FEX #6074, merged 29 Oct 2026, in FEX-2611 and 2611.1) keeps guest loads whose only use was a dead flag calculation, because the load can fault and HotSpot relies on that fault for null checks (`4e1ad46b1`).",
      "label": "[doc]",
      "labels": [
@@ -30933,7 +30818,7 @@
     {
      "id": "WED19",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "FEX-2611.1 (`4f9c1f1e3`, 11 Nov 2026) is FEX-2611 plus 7 commits on a side branch: six cherry-picks from main (the disk-cache hash with SVE and AVX moved to the process hash, a CPUID crash and a forced assert on Windows, the volatile-metadata switch `0ec72ac1a`, a FEXRootFSFetcher fix) and its docs commit.",
      "label": "[doc]",
      "labels": [
@@ -30959,7 +30844,7 @@
     {
      "id": "WED20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Missing from any FEX-2611 or 2611.1 build, on the Windows path: WOW64 AVX (`5009290f7`), WOW64 fault-free synchronous signals (`5b5ac681f`), WOW64 syscall-result truncation (`07a51e7f6`, \"Fixes #6145\"), `int 0x81` on WOW64 (`63ff922e7`, 30 Nov), reserve-only allocations untracked (`ba800514b`) and the `NtTerminateProcess` race (`71444c94b`); none is in a release tag at the pin.",
      "label": "[doc]",
      "labels": [
@@ -30985,7 +30870,7 @@
     {
      "id": "WED21",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "FEX's disk-cache folder name hashes `FormatVersion` into its machine bucket (`MachineBucketData` in `DiskCache.cpp`), and the version is 42 in FEX-2611, 43 in FEX-2611.1 and 52 at the pin, so FEX-2611, 2611.1 and pin builds share no disk cache.",
      "label": "[doc]",
      "labels": [
@@ -31011,7 +30896,7 @@
     {
      "id": "WED22",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "Between FEX-2611 and the pin, what a guest reads from FEX's CPUID changed: CPUID faulting, a claimed FRED, CPU-count and APIC-ID fixes, leaf 4 hidden when emulating AMD, a moved AVX flag and exposed ARM ID registers (`05293166c`, `9e860a852`, `eb7a9f233`, `65da98d64`, `f00813de7`, `834c97656`, `505d2502e`).",
      "label": "[doc]",
      "labels": [
@@ -31037,7 +30922,7 @@
     {
      "id": "WED23",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "GameNative commit `c199d70` (PR #2552, 2 Dec 2026) changes `DefaultVersion.java`'s FEXCORE string and adds a manifest entry that downloads a `.wcp` from `downloads.gamenative.app`; the manifest names no source repository.",
      "label": "[doc]",
      "labels": [
@@ -31066,7 +30951,7 @@
     {
      "id": "WED24",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "GameNative's creator has a public fork, github.com/utkarshdalal/FEX, with branches `main`, `code-cache-wow64-fixes` (open PR #6072), `ir-keep-unused-guest-loads` (merged as #6074) and per-release branches such as `FEX-2609_1`; the list was last updated 28–29 Oct 2026 and has no 2611 branch (read 3 Dec). Whether GameNative's `.wcp` packages are built from it is unknown.",
      "label": "[lead]",
      "labels": [
@@ -31092,7 +30977,7 @@
     {
      "id": "WED25",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "On FEX PR #6150 (22 Nov 2026) GameNative's FEX author writes that their numbers come \"from our FEX-2611 based build carrying this same logic\" (extended-volatile-metadata ranges that take effect without listed instructions), that \"that build also carries a downstream patch that fences plain loads before metadata-forced TSO loads; upstream doesn't have that\", and that `ImageTracker.cpp` \"is only covered by our downstream CI on FEX-2611/2611.1\".",
      "label": "[doc]",
      "labels": [
@@ -31120,7 +31005,7 @@
     {
      "id": "WED26",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "FEX had 16 open pull requests and 272 open issues on 3 Dec 2026. Open on the phone's path: #6150 (TSO ranges), #6072 (WOW64 code cache), #6081 (compile a guest entry once when threads miss together), #6040 (lookup-cache memory on demand), #6195 (RDSEED on Oryon).",
      "label": "[doc]",
      "labels": [
@@ -31146,7 +31031,7 @@
     {
      "id": "WED27",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "FEX issue #6118 (10 Nov 2026), \"[gta v]: [scripthockvdotnet]\": ScriptHookVDotNet crashes on CLR start under Proton 11 ARM64EC, reported on a Snapdragon 7+ Gen 2 with a FEX-2610 build.",
      "label": "[other]",
      "labels": [
@@ -31173,7 +31058,7 @@
     {
      "id": "WED28",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "Open FEX issues on SMC under Wine at the pin: #6197 (execute access violation at a called block's entry with several threads in executable pages, `libwow64fex`, 2 Dec), #6185 (DIRT 5 crash: `NtReadFile` into a page write-protected for SMC tracking), #6107 (Dark Souls II stutter from invalidation on `VirtualProtect` of unchanged code, ARM64EC), #6023 (the SMC write trap visible through `NtQueryVirtualMemory`), #6022 (stepping through a rewritten RWX buffer costs a fault and recompile per step).",
      "label": "[doc]",
      "labels": [
@@ -31201,7 +31086,7 @@
     {
      "id": "WED29",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "Other open FEX issues on ARM64EC: #6015 (AION 2: misaligned x86 calls pass stack arguments one slot early), #6041 (Planet Zoo 2: recursive access violation in ntdll exception dispatch), #6098 (PGA TOUR 2K25: access violation or hang at course load, FEX-2607), #5946 (Wine leaks non-canonical pointers to x86-64 processes), #6164 (x64 hardware execute breakpoints disabled).",
      "label": "[doc]",
      "labels": [
@@ -31227,7 +31112,7 @@
     {
      "id": "WED30",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "FEX's Windows modules (`Source/Windows`) had 116 commits dated 2026, mostly by Ryan Houdek (51) and Jacek Caban (19, WOW64 and ARM64EC against Wine's interfaces); the disk cache is mostly Pierre-Loup A. Griffais's (27 of 35 commits to `DiskCache.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -31253,7 +31138,7 @@
     {
      "id": "WEL1",
      "kind": "L",
-     "line": 70,
+     "line": 69,
      "text": "Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred].",
      "from_chain": [
       "C13.5",
@@ -31273,7 +31158,7 @@
     {
      "id": "WEL2",
      "kind": "L",
-     "line": 71,
+     "line": 70,
      "text": "On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred].",
      "from_chain": [
       "D13.17"
@@ -31290,7 +31175,7 @@
     {
      "id": "WEL3",
      "kind": "L",
-     "line": 72,
+     "line": 71,
      "text": "The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred].",
      "from_chain": [
       "D8.15"
@@ -31309,7 +31194,7 @@
     {
      "id": "WEO1",
      "kind": "O",
-     "line": 78,
+     "line": 77,
      "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
      "how": "Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1",
      "needs": "desk; phone for the file",
@@ -31318,7 +31203,7 @@
     {
      "id": "WEO2",
      "kind": "O",
-     "line": 79,
+     "line": 78,
      "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
      "how": "Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log",
      "needs": "desk; phone for the probe",
@@ -33219,37 +33104,9 @@
      "contradicts": []
     },
     {
-     "id": "QED2",
-     "kind": "D",
-     "line": 19,
-     "text": "On the Fold 7 the DirectX 12 probe (2 Dec, Wine 7014) reported machine `0xaa64`, its own process as \"x86-64 code, run by the emulator on ARM64\", and the CPU as GenuineIntel \"Oryon-1\" with AVX and AVX2 yes and AVX-512F no",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 55
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3; `kit/wine/results/2026-12-02-d3d12-probe-1.txt`",
-     "belongs_to": "link 13: confirms the ARM64EC path; adds to D2.9 what FEX presents",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D2.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QED3",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "FEX under Wine never uses SVE: `Source/Windows/Common/CPUFeatures.cpp` sets `SupportsSVE128` and `SupportsSVE256` false \"until wine/windows gain support for SVE context save/restore\", so AVX runs on 128-bit Neon whatever the CPU offers",
      "label": "[doc]",
      "labels": [
@@ -33277,7 +33134,7 @@
     {
      "id": "QED4",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "On an AYN Thor (Snapdragon 8 Gen 2) GameNative's DXVK 2.4.1 package was an x86-64 build translated by FEX; a native ARM64EC build was about 4 % slower in GTA V's benchmark pass 4 (41.0 and 40.5 fps against 42.1) though `dxvk-cs` fell from 39 % to 33.5 % of a core; whether GameNative's newer DXVK packages are ARM64EC is open",
      "label": "[other]",
      "labels": [
@@ -33305,7 +33162,7 @@
     {
      "id": "QED5",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "FEX's defaults at the pin (`FEXCore/Source/Interface/Config/Config.json.in`): `TSOEnabled` true, `Multiblock` true, `VectorTSOEnabled` false, `MemcpySetTSOEnabled` false, `HalfBarrierTSOEnabled` true, `VolatileMetadata` true",
      "label": "[doc]",
      "labels": [
@@ -33333,7 +33190,7 @@
     {
      "id": "QED6",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "A DXVK A/B in GameNative can change two things at once, the DXVK version and whether DXVK's own code is translated by FEX, if one package is x86-64 and the other ARM64EC",
      "label": "[inferred]",
      "labels": [
@@ -33361,7 +33218,7 @@
     {
      "id": "QED7",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "FEX's `SetupEnvironmentVariableValues()` (`Source/Windows/Common/EnvironmentVariablesHandling.cpp`, called from both modules' process start) sets `tu_override_uncached_as_cache_coherent=true` through Wine's `__wine_set_unix_env` when that variable is unset; the variable therefore lives on the Unix side and is not in the Windows environment a probe prints",
      "label": "[doc]",
      "labels": [
@@ -33388,7 +33245,7 @@
     {
      "id": "QED8",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "In Mesa (pin `d6cc2dc2e495`) `tu_override_uncached_as_cache_coherent` is a drirc option, default false (\"Only useful under x86 emulation where memory accesses tend to be atomic\", `src/freedreno/vulkan/tu_drirc_gen.py`). When it is on and the device has cached-coherent memory, `tu_device.cc` records `preferred_uncached_as_cached_index`, and `tu_knl.cc` allocates each request whose flags are DEVICE_LOCAL, HOST_VISIBLE and HOST_COHERENT without HOST_CACHED as that cached-coherent type",
      "label": "[doc]",
      "labels": [
@@ -33414,7 +33271,7 @@
     {
      "id": "QED9",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "On KGSL, Turnip's `has_cached_coherent_memory` is probed with `kgsl_is_memory_type_supported()` using `KGSL_MEMFLAGS_IOCOHERENT` (`src/freedreno/vulkan/tu_knl_kgsl.cc`); if the kernel refuses, the option has no effect. It never affects Qualcomm's own driver",
      "label": "[doc]",
      "labels": [
@@ -33440,7 +33297,7 @@
     {
      "id": "QED10",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "The Mesa option came in commit `103887766cb` (authored 1 May 2026, committed 8 May 2026) and moved to the generated drirc in `aa26be6ea94` (committed 2 Jun 2026); both are in the 26.2 branch point. FEX began setting it in `b7bfbc3fc` (8 May 2026, \"Windows: Setup `tu_override_uncached_as_cache_coherent` inside of dlls\")",
      "label": "[doc]",
      "labels": [
@@ -33466,7 +33323,7 @@
     {
      "id": "QED11",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "FEX's comment gives the reason: on ARM, uncached memory has \"marked overhead due to atomic memory usage\" because translated x86 code uses load-acquire and store-release accesses; the cost is that the GPU may have to snoop CPU cache lines",
      "label": "[doc]",
      "labels": [
@@ -33492,7 +33349,7 @@
     {
      "id": "QEL1",
      "kind": "L",
-     "line": 34,
+     "line": 33,
      "text": "GameNative's default Turnip Gen8 V30 is Mesa main of 25 Apr 2026 plus 15 fork commits; the uncached override was committed on 8 May, so V30 most likely ignores FEX's `tu_override_uncached_as_cache_coherent` unless a fork commit carries it, while a Banners-AIO of late November or V38 on a newer base would honour it. A driver A/B in GameNative therefore also changes how DXVK's host-visible memory is mapped",
      "from_chain": [
       "D12.60"
@@ -33510,7 +33367,7 @@
     {
      "id": "QEL2",
      "kind": "L",
-     "line": 35,
+     "line": 34,
      "text": "Under Wine, FEX's AVX is always 128-bit Neon pairs, so no Fold 7 measurement can depend on whether the Oryon cores have SVE",
      "from_chain": [
       "D2.9"
@@ -33527,7 +33384,7 @@
     {
      "id": "QEO1",
      "kind": "O",
-     "line": 41,
+     "line": 40,
      "text": "Whether Turnip Gen8 V30's 15 fork commits include the uncached override",
      "how": "`git log` of StevenMXZ's mesa-tu8 at `d185f62a24` for `override_uncached` or `tu_drirc`",
      "needs": "a PC",
@@ -33536,7 +33393,7 @@
     {
      "id": "QEO2",
      "kind": "O",
-     "line": 42,
+     "line": 41,
      "text": "Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64",
      "how": "Read the PE machine field of `d3d11.dll` in each package (`file` or `objdump -f`)",
      "needs": "a PC",
@@ -33899,38 +33756,9 @@
      "contradicts": []
     },
     {
-     "id": "QFD11",
-     "kind": "D",
-     "line": 29,
-     "text": "GameNative's container on the Fold 7 sets `WRAPPER_VK_VERSION=1.3.284` and `WRAPPER_EMULATE_BCN=3`, with `WRAPPER_USE_BCN_CACHE=1`, `WRAPPER_BCN_GPU=0`, `WRAPPER_ASTC_BLOCK=8x8` and an empty `WRAPPER_EXTENSION_BLACKLIST` (DirectX 12 probe, 2 Dec); what the BCn variables do is not read in any source",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7; `kit/wine/results/2026-12-02-d3d12-probe-1.txt`",
-     "belongs_to": "link 17: adds the BCn and ASTC variables to D17.10 and S17.5",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.10",
-      "S17.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QFD12",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Whether GameNative's Wrapper hides extensions above the Vulkan version it reports (1.3.284) is unread; if it did, DXVK at the pin would refuse the device",
      "label": "[lead]",
      "labels": [
@@ -33958,7 +33786,7 @@
     {
      "id": "QFL1",
      "kind": "L",
-     "line": 36,
+     "line": 35,
      "text": "A DXVK newer than 2.6 in GameNative needs `VK_KHR_maintenance5` through the Wrapper; on a strict Turnip built for SDK 34 or lower it would refuse the Adreno 830 with a \"Skipping:\" line, whatever the GPU supports. The Turnip build's strict setting and SDK level belong in any DXVK version A/B",
      "from_chain": [
       "D14.1",
@@ -33977,7 +33805,7 @@
     {
      "id": "QFO1",
      "kind": "O",
-     "line": 42,
+     "line": 41,
      "text": "Whether vkd3d-proton's `AGENTS.md` carries the same rules",
      "how": "Read `AGENTS.md` in vkd3d-proton at v3.1 and at master",
      "needs": "a PC",
@@ -33986,7 +33814,7 @@
     {
      "id": "QFO2",
      "kind": "O",
-     "line": 43,
+     "line": 42,
      "text": "Whether GameNative's Wrapper filters device extensions by its reported 1.3.284",
      "how": "Read the Wrapper's source in GameNative, or a DXVK 2.7+ log on the phone (`Enabled extensions:` and any `Skipping:` line)",
      "needs": "a PC, or phone with GTA V",
@@ -44802,37 +44630,9 @@
      "contradicts": []
     },
     {
-     "id": "XOD11",
-     "kind": "D",
-     "line": 41,
-     "text": "The 2 Dec DirectX 12 probe's environment on the owner's phone shows the wrapper variables `WRAPPER_EXTENSION_BLACKLIST=` (empty), `WRAPPER_EMULATE_BCN=3`, `WRAPPER_USE_BCN_CACHE=1`, `WRAPPER_RESOURCE_TYPE=auto`, `WRAPPER_ASTC_BLOCK=8x8` and `WRAPPER_BCN_GPU=0`, beside the held `WRAPPER_VK_VERSION=1.3.284` and `WRAPPER_DISABLE_PRESENT_WAIT=0`.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "WRAPPER_ variables",
-       "found_at_line": 229
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-     "belongs_to": "link 17; adds to D17.10 (the probe file `kit/wine/results/2026-12-02-d3d12-probe-1.txt`)",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XOD12",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "GameNative's OpenGL defaults use Zink with `ZINK_DESCRIPTORS=lazy`, `ZINK_DEBUG=compact` and `mesa_glthread=true`; under Gamescope, Edit container › Graphics › OpenGL Driver picks Zink or Kopper.",
      "label": "[doc]",
      "labels": [
@@ -44858,7 +44658,7 @@
     {
      "id": "XOD13",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "Per GameNative's own text, Kopper lets the frame limiter and frame generation reach OpenGL games.",
      "label": "[vendor]",
      "labels": [
@@ -44884,7 +44684,7 @@
     {
      "id": "XOD14",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "DXVK (pinned tree v3.2-16-g736e80be), `src/dxvk/dxvk_shader_cache.cpp`, `getDefaultFilePaths()` (lines 612–668): the cache folder is `DXVK_SHADER_CACHE_PATH`, else `%LOCALAPPDATA%` (Windows builds, so under Wine), else `XDG_CACHE_HOME`, else `$HOME/.cache`, each with `dxvk` appended; the files are `<16-hex FNV-1a hash of the executable's path from its parent folder>.dxvk.lut` and `.dxvk.bin`. With no path at all it logs \"No path found for shader cache, consider setting DXVK_SHADER_CACHE_PATH.\"",
      "label": "[doc]",
      "labels": [
@@ -44913,7 +44713,7 @@
     {
      "id": "XOD15",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Three Adreno 830 facts rest on weak sources: its N3E process node on a TechInsights page title only; the SKU code `FC_AC` meaning part SM8750-AC on matching suffix and clock alone (no document); its 1,536 ALU count on no primary source.",
      "label": "[doc]",
      "labels": [
@@ -44941,7 +44741,7 @@
     {
      "id": "XOD16",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "libadrenotools falls back to the system driver silently when a custom driver fails to load, so a run can use Qualcomm's driver while GameNative's menu shows a Turnip name; Turnip Gen8 names the adapter \"Adreno (TM) 830 ()\". The worst reported failure is K11MCH1's Adreno 840 crash that \"left the default driver unrecoverable until a reboot\".",
      "label": "[inferred]",
      "labels": [
@@ -44969,7 +44769,7 @@
     {
      "id": "XOL1",
      "kind": "L",
-     "line": 52,
+     "line": 51,
      "text": "On the Fold 7, BCn emulation is off with either driver (Turnip, and Qualcomm 512.800.39 above 512.530 with native BC), so the BCn cache, ASTC block, Quality and Transcoder settings do nothing for GTA V; changing them is not an A/B.",
      "from_chain": [
       "D11.39"
@@ -44987,7 +44787,7 @@
     {
      "id": "XOL2",
      "kind": "L",
-     "line": 53,
+     "line": 52,
      "text": "DXVK 3.x's own shader cache sits in the prefix under the executable's hashed path, so a DXVK 3.x A/B on GTA V must keep the game's folder fixed and discard each version's first run, as D14.19 already asks.",
      "from_chain": [
       "D14.19"
@@ -45003,7 +44803,7 @@
     {
      "id": "XOL3",
      "kind": "L",
-     "line": 54,
+     "line": 53,
      "text": "Same-chip games at about 60 fps draw 5.3–6.2 W, against the Fold 7's estimated 3–4 W sustained, so a 30 cap (about 3.3–4.1 W by the reference-phone figures) is the only frame rate near the budget for long sessions [inferred].",
      "from_chain": [
       "D5.9"
@@ -45019,7 +44819,7 @@
     {
      "id": "XOO1",
      "kind": "O",
-     "line": 60,
+     "line": 59,
      "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
      "how": "vkpeak or clpeak once, cool, unplugged",
      "needs": "A Vulkan or OpenCL benchmark app on the phone",
@@ -45028,7 +44828,7 @@
     {
      "id": "XOO2",
      "kind": "O",
-     "line": 61,
+     "line": 60,
      "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
      "how": "A teardown or the phone's own memory properties",
      "needs": "A source not yet found",
@@ -48284,38 +48084,9 @@
    ],
    "lines": [
     {
-     "id": "YFD4",
-     "kind": "D",
-     "line": 28,
-     "text": "With Keep cave walls on, the owner's phone spent 36–42 ms of encoder CPU a frame in dense frames, and fences still flashed.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/01-action-plan.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 93
-      }
-     ],
-     "source_text": "[fps/01](../../research/fps/01-action-plan.md), section 2.2",
-     "belongs_to": "link 6; a CPU cost beside D6.5's GPU cost; input to the flicker A/B (O9.3)",
-     "links": [
-      6
-     ],
-     "chain_ids": [
-      "D6.5",
-      "O9.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YFD7",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "PR #700's Odin 2 runs (Turnip, 27 Nov 2026): MemAvailable 0.7–1.0 GiB at the Lon Lon Ranch arrival in the killed runs, 595 and 851 MiB lowest in the two passing ones; median fps after the first minute 20.7–26.0 killed, 21.8–23.6 passing; total PSS peak 7.8–8.2 GB in both. Qualcomm's system driver was \"not checked\"; the fix \"removes the arrival spike, not the baseline\".",
      "label": "[other]",
      "labels": [
@@ -48341,37 +48112,9 @@
      "contradicts": []
     },
     {
-     "id": "YFD12",
-     "kind": "D",
-     "line": 30,
-     "text": "On the owner's phone the game's memory in swap grew by 3.2 GiB across one minute that included about 7 s in the background (the log cannot say how much the switch caused).",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "3.5",
-       "heading": "",
-       "found_at_line": 142
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.5",
-     "belongs_to": "link 18; with D7.23's background kill: stay in the game",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YFO1",
      "kind": "O",
-     "line": 41,
+     "line": 39,
      "text": "Why each Banana Native session on the phone ended",
      "how": "`adb shell dumpsys activity exit-info dev.nxnative.android.f7` right after the exit (run A and every later run)",
      "needs": "Chromebook, wireless adb",
@@ -48380,7 +48123,7 @@
     {
      "id": "YFO2",
      "kind": "O",
-     "line": 42,
+     "line": 40,
      "text": "What Draw distance 150 and 80 give in fps on an Adreno 830 (only draw counts and Adreno 840 times exist)",
      "how": "Run A's settings, then the same route at Medium and Short, one per cool start, `f7 bench`",
      "needs": "Cool starts, build 4",
@@ -50681,7 +50424,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 655
+       "found_at_line": 656
       }
      ],
      "staged_as": [
@@ -50747,7 +50490,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 1040
+       "found_at_line": 1041
       }
      ],
      "staged_as": [
@@ -50827,7 +50570,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 862
+       "found_at_line": 863
       }
      ],
      "staged_as": [],
@@ -50893,7 +50636,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 1020
+       "found_at_line": 1021
       }
      ],
      "staged_as": [
@@ -50922,7 +50665,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 614
+       "found_at_line": 615
       }
      ],
      "staged_as": [
@@ -50998,7 +50741,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 614
+       "found_at_line": 615
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -51025,7 +50768,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 614
+       "found_at_line": 615
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -51866,35 +51609,9 @@
      "contradicts": []
     },
     {
-     "id": "YRD5",
-     "kind": "D",
-     "line": 27,
-     "text": "The Fold 7 at 95 s (line 1488, 31,694 lines, 631 not maps, so 31,063 real, 47 %): guest block 18,271 (4,188 placed maps in 4,052 segments and 14,083 anonymous pieces); dma-buf outside it at least 4,044 (3,174 of 64 KiB or less, 663 up to 1 MiB, 207 up to 16 MiB); `/kgsl-3d0` 3,613 (2,878 of 64 KiB or less, 78.3 MiB); files and libraries 1,771, unchanged from line 384; `---p` at least 1,682 (1,896 MiB reserved); `scudo:secondary` at least 310. The guest block grew most, +7,156 between lines 550 and 888.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/memory-maps/01-why-the-maps-fill.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 93
-      }
-     ],
-     "source_text": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `facts.json`, `maps-fold7-breakdown-end`, `maps-guest-block-largest`",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YRD6",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "Banana Native coarsens its write tracking by its own count: blocks of 64 KiB from 40 % of the limit, 256 KiB (and speculative compiles held) from 50 %, 1 MiB from 60 %, 4 MiB from 70 %, compaction past 75 %. The Fold 7's log shows the first step at 41 % (\"in blocks of 64 KiB from now on (684 regions protected so far)\").",
      "label": "[doc]",
      "labels": [
@@ -51921,7 +51638,7 @@
     {
      "id": "YRD7",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "At the end the log counts 4,172 live memory allocations, 4,188 placed maps in the guest block and at least 4,044 dma-buf maps outside it: each guest allocation is very likely mapped twice, once by Banana Native at its guest address and once by the driver. The driver does not advertise placed maps (line 144), so newer drivers may differ.",
      "label": "[inferred]",
      "labels": [
@@ -51951,7 +51668,7 @@
     {
      "id": "YRD9",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Other phones: the Odin 3 (512.800.72, a test build) with prewarm on and 7,563 keys was at 52,284 maps (80 %) two minutes after loading, outcome not stated; a Galaxy S25 (system driver, v0.3.25, Android 17, uncapped) logged 57,807 (88 %) last and aborted with `std::bad_alloc`.",
      "label": "[8E]",
      "labels": [
@@ -51979,7 +51696,7 @@
     {
      "id": "YRD10",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "At line 1488 the session had 34,467 real maps to spare (65,530 − 31,063): about 7 area loads like line 1077's (about 4,500 each), or 3 rises like the largest (8,955); the rest of the prewarm list (3,469 keys; 1,875 pipelines live) under 1,000 kgsl maps; the same play without the arena about +4,500 at line 1488, still under 75 %. From 14 s to 95 s the count rose about 250 maps a second, which would reach the limit within three minutes if it went on; it cannot, as prewarm ends and the guest block slowed after the 40 % step, by an amount not measured.",
      "label": "[inferred]",
      "labels": [
@@ -52006,7 +51723,7 @@
     {
      "id": "YRD11",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "`python3 kit/f7.py maps log <file>` prints OK, WATCH or DANGER from real maps against 65,530 (or the log's own limit, or `--limit N`): OK under 32,765 (50 %), WATCH 32,765 to 49,147, DANGER 49,148 or more (75 %), exiting with code 4 on DANGER; it takes out `[page size compat]` lines and says whether the arena refused blocks. At DANGER: save and restart the game, keep the log. In WATCH in the first minutes, prewarm is the likely cause: `DM_VK_PREWARM=0` under Extra environment.",
      "label": "[doc]",
      "labels": [
@@ -52033,7 +51750,7 @@
     {
      "id": "YRD12",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "Counting the maps costs Banana Native 16 ms at 6,000 maps and 63 to 99 ms at 27,000 to 32,000 (the `read in … ms` part of each line); its `vk-maps` thread was among the busiest threads of two long frames, 54 of 318 ms at frame 377 and 136 of 383 ms at frame 1662. It does not cause the long frames but competes with them when the phone is hot [inferred].",
      "label": "[inferred]",
      "labels": [
@@ -52061,7 +51778,7 @@
     {
      "id": "YRL1",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
      "from_chain": [
       "D7.23"
@@ -52080,7 +51797,7 @@
     {
      "id": "YRL2",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "On the Fold 7 with the arena, the driver's blocks and kgsl maps follow image views as well as pipelines (0.63 to 0.68 blocks a pipeline in prewarm, 1.13 to 1.19 after an area load), which fits the Odin 3's block jumps at area changes (YOD1). A single \"0.63 to 1.19 blocks a pipeline\" (FPS 06, 3.4) mixes the two phases.",
      "from_chain": [],
      "from_staged": [
@@ -52097,7 +51814,7 @@
     {
      "id": "YRL3",
      "kind": "L",
-     "line": 41,
+     "line": 40,
      "text": "The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
      "from_chain": [],
      "from_staged": [
@@ -52113,7 +51830,7 @@
     {
      "id": "YRO1",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
      "how": "One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran",
      "needs": "The phone, a cool start",
@@ -52122,7 +51839,7 @@
     {
      "id": "YRO2",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
      "how": "At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
      "needs": "The phone; a log with `DM_VK_MAPS_HIST` tables",
@@ -52131,7 +51848,7 @@
     {
      "id": "YRO3",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "What prewarm costs in maps on the Fold 7",
      "how": "One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
      "needs": "The phone",
@@ -52140,7 +51857,7 @@
     {
      "id": "YRO4",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
      "how": "Upstream only: the replay never destroys pipelines",
      "needs": "Banana Native upstream",
@@ -58680,39 +58397,9 @@
      "contradicts": []
     },
     {
-     "id": "ZFD11",
-     "kind": "D",
-     "line": 43,
-     "text": "D7VK (WinterSnowfall) puts a modified copy of DXVK's Direct3D 9 backend behind Wine's DirectDraw, immediate mode only, with Direct3D 7, 6, 5 and 3 (v1.5); v2.0 July 2026, maintenance mode from v2.3, v2.4 in late October 2026; it will not be upstreamed; DXVK's Direct3D 9 options (frame-rate limits among them) apply to it. DXVK 19 adds that it \"needs a current, Vulkan-1.4-class driver like DXVK itself\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/19-forks-and-ecosystem.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 5",
-     "belongs_to": "link 14; the \"Vulkan-1.4-class\" clause contradicts D14.1 (the chain line is newer, from DXVK's code): DXVK gates on 1.3 plus 53 features",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.1"
-     ],
-     "contradicts": [
-      "D14.1"
-     ]
-    },
-    {
      "id": "ZFD12",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Arihany's Winlator WCP Hub (read 2 Dec 2026) publishes DXVK 3.2, DXVK-gplasync 3.1.1-1, DXVK-Sarek 1.14.1 and VKD3D-Proton 3.1, each with a separate ARM64EC release, which it describes as letting FEX run more code natively; GameNative lists DXVK up to 3.1.1 and gplasync up to 2.7.1-1, all the hub's standard packages.",
      "label": "[report]",
      "labels": [
@@ -58742,7 +58429,7 @@
     {
      "id": "ZFD13",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "DXVK 19's choice rules: upstream for correctness, current fixes and the shader cache; gplasync or GPLALL when a game creates shaders late or the driver lacks pipeline libraries and brief pop-in beats stutter, never in online games with anti-cheat; Sarek only when the driver cannot meet DXVK 2.x's requirements; report problems to the project actually run.",
      "label": "[inferred]",
      "labels": [
@@ -58772,7 +58459,7 @@
     {
      "id": "ZFD14",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "DXVK's history to 736e80b: 8,522 commits (8,480 without merges), 232 authors; timeline semaphores by 27539fc8 (18 Oct 2024), first in v2.5; `d3d10.dll` and `d3d10_1.dll` removed by c72c6ec6 (29 Aug 2022), first in v2.0.",
      "label": "[doc]",
      "labels": [
@@ -58801,7 +58488,7 @@
     {
      "id": "ZFD15",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "The DXVK ledger dates Direct3D 10 to 0.70 (with `d3d10.dll`, `d3d10_1.dll`, `d3d10core.dll`), the frame limiter to 1.9, and notes that 3.0–3.0.2 release binaries carry 23 Jul 2026 upload dates though the tags are earlier.",
      "label": "[doc]",
      "labels": [
@@ -58829,7 +58516,7 @@
     {
      "id": "ZFD16",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "DXVK's ARM64X support landed on 17 Sep 2026 in three commits, 7dd5edc1 (cross file), 1015c599 (`package-release.sh`) and 0f5c295c (CI), each first in v3.2; gplasync dropped its state-cache option in v2.7-1 and had no 3.2 tag on 3 Dec.",
      "label": "[doc]",
      "labels": [
@@ -58858,7 +58545,7 @@
     {
      "id": "ZFD17",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "The DXVK track's phone readings come only from this repository's probe result (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`: DXGI adapter, memory, container variables), F7 Wine's patch 0011 and its README (log level and folder), and the FPS notes (GameNative's defaults, the ARM64EC measurement).",
      "label": "[doc]",
      "labels": [
@@ -58886,7 +58573,7 @@
     {
      "id": "ZFD18",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "The DXVK track's rule: where release notes, the wiki or `dxvk.conf` disagree with the code, the code at 736e80b is what the chapters state, and the difference goes to the claims ledger; release dates are git tag dates.",
      "label": "[doc]",
      "labels": [
@@ -58915,7 +58602,7 @@
     {
      "id": "ZFD19",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "The DXVK track labels fork READMEs [doc] for what the forks do and their speed claims [report].",
      "label": "[doc]",
      "labels": [
@@ -58943,7 +58630,7 @@
     {
      "id": "ZFL1",
      "kind": "L",
-     "line": 57,
+     "line": 56,
      "text": "An async arm on DXVK 3.x exists without leaving the hub: DXVK-gplasync 3.1.1-1 changes only the version against gplasync 2.7.1-1, and only the async model against DXVK 3.1.1. Added between D14.25's second and third steps it would separate \"3.x\" from \"no async\", which L14.15 says a direct jump conflates; it needs a .wcp import (O14.7's route), as GameNative lists only up to 2.7.1-1.",
      "from_chain": [
       "D14.25",
@@ -61567,37 +61254,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "NVD3",
-     "kind": "D",
-     "line": 17,
-     "text": "F7 Wine's patch 0007 (signer diagnostics: `crypt32` and `wintrust` log how `RockstarService.exe` inspects the launcher's signature) showed that the service uses only `WinVerifyTrust`'s result, which ruled out the signature theories. Re-read in the kit's Wine README, patch table, row 0007",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "kit/gamenative/upstream-report-gta5-activation.md",
-       "section": "",
-       "heading": "Issue A",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue A\"",
-     "belongs_to": "link 13; adds to D8.40, C8.5 (0007 is diagnostic only)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "C8.5",
-      "D8.40"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link16.md",
@@ -63505,37 +63162,9 @@
      "contradicts": []
     },
     {
-     "id": "TKD5",
-     "kind": "D",
-     "line": 20,
-     "text": "The system driver's pipeline cache file as each stored session of the owner's phone read it at its start: 66,505,497 bytes listing 2,106 shaders on 1 Dec 2026 (staged as HAD1), 122,833,451 bytes and 3,433 shaders in the second session of 2 Dec, 132,097,662 bytes and 3,760 shaders at the title warm-up of 3 Dec, the same 132,097,662 bytes (3,776 shaders) at run A and 132,183,275 bytes (3,779 shaders) at run E on 4 Dec. The prewarm list held 3,469, 3,473, 3,476, 3,476 and 3,478 keys and the long-compile list 128, 188, 195, 195 and 195 shaders. The file grew by 85 % between the first two of these starts, by 7.5 % to the third (written by a session or a save the stored logs do not show) and by under 0.1 % since. Log lines 361–364 (1 Dec), 358–361 (2 Dec), 356–359 (3 Dec), 357–360 (run A), 356–359 (run E).",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 85
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5",
-     "belongs_to": "link 18; adds to D3.21 and staged HAD1; shows the warm-up's compile work was done before 3 Dec, most of it before TKD3's session; the size is inside staged YFD22's 114–146 MB a driver",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TKD6",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Banana Native v0.3.54 holds a speculative pipeline compile, one no draw waits for (the prewarm of earlier runs' keys, the optimizer's twin), while the process's memory-map count is at or above 50 % of `vm.max_map_count` (32,765 of 65,530); a compile a draw waits for is never held. The share is the switch `DM_VK_SPEC_MAPS_PCT` (live, default 50; 0 never holds). The first time a compile is held the log says, once: `speculative pipeline compiles (prewarm, optimizer) wait: memory maps N of M (from 50 % of vm.max_map_count; the driver's compiles leave maps behind), the frame's compiles go on`. Read in the public mirror Kaoz625/BananaNative at tag `v0.3.54`: `dm/gfx/vk_android/vka_psogate.h` lines 22 and 47, `vka_pso.c` lines 914–918, `docs/env_switches.tsv` line 739.",
      "label": "[doc]",
      "labels": [
@@ -63563,7 +63192,7 @@
     {
      "id": "TKD7",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "Why the share is half, per the comment above `vkpg_spec_ok` in v0.3.54's `vka_psogate.h` (lines 42–46, same mirror and tag): driver compilers leave memory maps behind that do not come back. On Qualcomm's driver, in Banana Native issue 338 (Ocarina of Time on an Adreno 830 phone), the prewarm of compute shaders took the process from 12,000 to 49,000 maps outside the guest block while the count never fell (13,000 blocks of about 73 KB); on Turnip one long compile adds up to about 28,000 maps, 43 % of the limit (device not named), \"which is why the cap is half: a compile that starts under it has room to finish\".",
      "label": "[8E]",
      "labels": [
@@ -63594,7 +63223,7 @@
     {
      "id": "TKD10",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "Banana Native issue 683 (26 Nov 2026), the report behind pull request 710, also measured Ocarina of Time on its REDMAGIC Astra (Adreno 830, Turnip Gen8 V39): in Kokiri Forest the game was \"GPU-bound at 17.4 fps\", and `DM_VK_GPU_FLOOR_AUTO=1` kept the clock floor at 100 % on every frame, \"with the same fps and GPU time as the fixed floor\". Read in evidence L2's source notes (line 100, re-checked there as exact) and evidence L5's re-check of row L5-2; the issue page was not opened for this slice.",
      "label": "[8E]",
      "labels": [
@@ -63626,7 +63255,7 @@
     {
      "id": "TKD11",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "In Banana Native's pace-cost log line the encoder's `passes X (N)` entry times and counts five Vulkan calls together: vkCmdBeginRendering, vkCmdEndRendering, vkCmdBeginRenderPass, vkCmdEndRenderPass and vkCmdClearAttachments (v0.3.54, `dm/gfx/vk_android/vka_enc.c` lines 573 and 578, public mirror Kaoz625/BananaNative at tag `v0.3.54`; the time is the timed calls' mean multiplied by every call of the group). N is calls, not render passes; the count of render passes is on the `replay up to frame …: per frame … render passes` line, written every 300 frames.",
      "label": "[doc]",
      "labels": [
@@ -63654,7 +63283,7 @@
     {
      "id": "TKD12",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Render passes a frame on the AYN Odin 3 of D6.8 (Adreno 830, Qualcomm's driver `0x80320048`, Performance preset, standing still, 23 Nov 2026), from the table in upstream's notes for Ocarina as evidence L5 quotes it under row L5-5: with no occlusion split Deku Tree B1 181 passes (30 fps), Kokiri village 140 (20.0 fps), Hyrule Field 136 (20.1 fps); with the split at every 4th report 313 (30, the cap), 939 (17.8 fps) and 573 (18.2 fps); in a separate warm sweep in Hyrule Field 610 passes at every 4th (17.2 fps) and 763 at every 3rd (16.2 fps). The table is on upstream's `android` branch and not in the v0.3.54 tree of the public mirror, so it was read only through the evidence note.",
      "label": "[8E]",
      "labels": [
@@ -63683,39 +63312,9 @@
      "contradicts": []
     },
     {
-     "id": "TKD14",
-     "kind": "D",
-     "line": 26,
-     "text": "Run E's village view on the owner's phone (4 Dec 2026, cooler on, thermal status 0; Keep cave walls on, `DM_VK_OQ_SPLIT_PASS=1` on log line 18, at the F7 build's default spacing of every 3rd report, which the log does not print), log lines 12994–14549: the fifteen `replay up to frame` lines read 907–912 render passes a frame (median 909) at 3,076–3,091 draws, and the 76 flips lines say the occlusion split closed 781.5–798.8 of them a frame (median 790.4). The pace-cost \"passes\" count of the same stretch, 1,814–1,832 calls (staged as GD46), is twice the render passes (2 × 909 = 1,818).",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md",
-       "section": "",
-       "heading": "Found by the re-check",
-       "found_at_line": 156
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-     "belongs_to": "link 6, also link 18; the phone's own pass count for D6.33's forecast and for the flicker A/B (O9.3); adds the count and the split's range to staged GD45 (797.8 closed in one window)",
-     "links": [
-      6,
-      18
-     ],
-     "chain_ids": [
-      "D6.33",
-      "O9.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TKL1",
      "kind": "L",
-     "line": 32,
+     "line": 30,
      "text": "The one-off warm-up is behind this phone, and it did not go as the section planned. The list finished in a single start on 2 Dec (TKD3) against a cache earlier sessions had mostly built (TKD5), and since 3 Dec it ends in 3.5–4.7 s with no slow-compile line (QAD11). The pause at half the map limit never fired during a warm-up (TKD8); what slowed the 2 Dec list was memory, with three of four threads waiting (TKD3, TKD1). So the `DM_VK_PREWARM=0` line of the cool profile (D5.28) and C5.8's \"until then\" have no further use on this install [inferred], until the cache starts again: a new install, a first start on another driver, or a new build of the phone's own driver (D3.21).",
      "from_chain": [
       "C5.8",
@@ -63738,7 +63337,7 @@
     {
      "id": "TKL2",
      "kind": "L",
-     "line": 33,
+     "line": 31,
      "text": "A render-pass call cost the encoder thread less in run E than on 1 Dec, but far less than the CPU caps rose. On 1 Dec a call took 20.2–26.5 µs, median 22.2, with the first cluster capped at 1,363–1,996 MHz (TKD9). In run E's village stretch it took 14.8–19.4 µs, median 18.2 (the 75 windows of the stored log with over 3,000 draws at a 1,200 MHz GPU cap; 27.0–35.3 ms in 1,814–1,832 calls, GD46), with that cluster's cap at 3,532 MHz in 70 of the 75 windows and never under 3,072: in those 70 a cap 1.8 to 2.6 times as high, a call about 18 % cheaper at the median. The encoder's time a frame was of the same size both days (48.2–74.7 ms against 49.9–63.8 ms). So in dense views the encoder's load follows the number of passes far more than the heat cap [inferred], which supports GL7 and D6.33's lever (fewer passes) over cooling. Limits: the two views differ (2,409–3,134 draws against about 3,080), and a cap is not the clock the thread ran at.",
      "from_chain": [
       "D6.33"
@@ -63759,7 +63358,7 @@
     {
      "id": "TKL3",
      "kind": "L",
-     "line": 34,
+     "line": 32,
      "text": "In run E's village view about 87 % of the render passes exist only because of Keep cave walls: the split closed a median 790.4 of 909 a frame (TKD14), so about 119 would remain with it off [inferred]. That is inside D6.33's forecast of 75–90 % fewer passes, under its check band of 150–250 passes left, and 21 under the Odin 3's 140 in Kokiri village with no split (TKD12). Priced as D6.33 does, at the average call's cost (TKL2's 18.2 µs, two calls a pass, TKD11), 790 passes are about 29 ms of the encoder's 61 ms a frame [inferred]: less than D6.33's 36–42 ms, which was priced at the hot sessions' cost a call.",
      "from_chain": [
       "D6.33"
@@ -63779,7 +63378,7 @@
     {
      "id": "TKL4",
      "kind": "L",
-     "line": 35,
+     "line": 33,
      "text": "By TKD11's rule, which TKD14 shows to be exactly two calls a pass on this phone, the 1 Dec heavy windows' 1,370–1,819 \"passes\" calls (TKD9) are about 685–910 render passes a frame: the range of run E's 909 and of the Odin 3's 763 (Hyrule Field at every 3rd report) and 939 (Kokiri village at every 4th) (TKD12). Line 1419's 333 (TKD13) is less than half of the lowest of these, so comparing it with upstream's pass counts, as evidence L4 advises, would understate the phone's passes [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -63797,7 +63396,7 @@
     {
      "id": "TKO1",
      "kind": "O",
-     "line": 41,
+     "line": 39,
      "text": "Whether a warm-up from an empty cache finishes in one start on this phone, how long it takes, and whether the pause at half the map limit (TKD6) then holds it",
      "how": "At the next clean install of the F7 build, or the first start after a new build of the phone's GPU driver: phone cool, at the title screen, **Show the log over the game** on (TKD2); share the log of each start and read the `prewarm:` end line, the number of `took … ms (prewarm)` lines, the highest `memory maps: N of 65530` and any `speculative pipeline compiles … wait` line",
      "needs": "the phone with an empty cache (not worth forcing: it comes with the next reinstall or firmware update); a computer to read the log",
@@ -64133,41 +63732,9 @@
      "contradicts": []
     },
     {
-     "id": "THD8",
-     "kind": "D",
-     "line": 26,
-     "text": "Upstream's packing reference at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `docs/reference/packing.md`, line 303) records a Prepare on a Galaxy Z Fold 7. After the fix that moved the shader step's result files into the app's own storage: \"Mario Tennis Fever's 35,045 shaders in about 14 minutes on a Galaxy Z Fold 7 (the same SM8750 / Adreno 830 as the Odin 3), up to about 3,300 a minute\", which is about 2,500 a minute on average. Before the fix the same step took 2 h 13 min or more on an AYN Odin 3, falling from about 770 to about 130 shaders a minute. The page gives no date, firmware or heat state for the Fold 7 and does not say whose phone it was.",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "L5: The runner project's own guidance and device reports",
-       "found_at_line": 53
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-     "belongs_to": "link 18; adds a Fold 7 figure to D18.7 (a first Prepare takes \"about 20–45 minutes\") beside staged XED3 (the 35,045 shaders); contradicts D3.18's \"Neither runner has published a Fold 7 measurement\" as worded: this one is of Prepare's shader step, not of a game, and the device pages still list no Fold 7",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.7",
-      "D3.18"
-     ],
-     "contradicts": [
-      "D3.18"
-     ]
-    },
-    {
      "id": "THD9",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Upstream's wiki at v0.3.54 (the same mirror and tag, `wiki/Multiplayer.md`, line 8) names a second use of a Fold 7, in Pokémon Pokopia's experimental Link Play: \"One test on a Samsung Galaxy Z Fold 7 (Turnip driver) had two players in the same world for over 90 seconds, each seeing the other move.\" So Banana Native has run a game on a Galaxy Z Fold 7 with a Turnip driver loaded by the app; the page gives no Turnip build, frame rate, date or owner.",
      "label": "[F7-other]",
      "labels": [
@@ -64197,7 +63764,7 @@
     {
      "id": "THD10",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "DroidPlay Core, the sibling runner, tested the same top-clock floor as a setting (\"Keep the GPU clock up\", `DM_VK_GPU_FLOOR=100`) in Ocarina's Kokiri Forest and left it off (`enjoyerofslop/droidplay-core`, branch `main` as read on 4 Dec 2026, `dm/games/0400486024DEC000/README.md`, line 109; report 12 quotes the same figures from that project's pull request 404, merged 12 Nov 2026). On a Galaxy S25 Edge no gain: 25 fps with the floor against 26.5 without (single 15-minute runs, the battery 0.6 °C warmer, by the pull request). On a cool Galaxy Z Fold 8 26–29.5 fps against 21 over 15 minutes, the battery about 2 °C warmer. On the same Fold warm (battery 33 °C) 17.6–17.8 fps against 19.9, \"as the thermal engine held the GPU at 461 MHz for most of each run\".",
      "label": "[other]",
      "labels": [
@@ -64228,7 +63795,7 @@
     {
      "id": "THD11",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "With no floor, Samsung's GPU governor let Ocarina settle at 20 fps on two Samsung phones in DroidPlay Core (the same file and branch, lines 158, 163, 180 and 181; runs of 18 Nov 2026). Galaxy S25 Edge, Kokiri Forest at Render scale 100 %, a 15-minute run from thermal status 0: 21.0 fps, \"hold 3 from minute 4 to the end, the cap back at 1,200 MHz and the GPU at 607 (the frame step's lock-in)\"; in another scene 20.0 fps with the GPU taking 37.5 ms a frame \"at 389 of 1,200 MHz\". Galaxy Z Fold 8, a 13-minute forest route at full settings: 20.4 and 21.1 fps for the first 12 minutes with the GPU at 500–612 MHz and 37–38 ms a frame, \"its governor keeping the clock low while the GPU waits between frames\", though at 826 MHz the same frame takes about 27 ms; in one 10-minute run 39 trials back to 30 fps failed before the clock rose. That project cured it in its frame pacing (a grace period for the trial back to 30 fps, 18–19 Nov 2026), not with a clock floor.",
      "label": "[other]",
      "labels": [
@@ -64262,7 +63829,7 @@
     {
      "id": "THD12",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Banana Native's tracker holds clock and heat reports from two Galaxy S25 owners (issues 224, 264 and 372 by one owner, 338 by another; opened 13–16 Nov 2026; 224 and 338 still open on 2 Dec 2026), none solved. Issue 224 (SM-S931B, system driver; the owner writes \"I have a cooler\"): the log digest reads \"thermal status 0 / 0 / 0\", yet the overlay's dot went yellow and red and the app's heat line fired (\"The phone was hot and slowed its CPU or GPU down\"). Issue 264: the clock \"goes down to 1.7 Ghz\" in play. Issue 372: \"max Ghz 1.4\" in two other games. Issue 338 (SM-S931W): thermal status 0, 1 and 2, the dot red four times. Read in evidence W8's notes on row W8-5, which confirmed the bodies and digests through the tracker's API.",
      "label": "[8E]",
      "labels": [
@@ -64292,7 +63859,7 @@
     {
      "id": "THD13",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "An XDA thread of 2 Aug 2025 (\"Samsung heavy throttling in games\"), a Galaxy S24 Ultra owner with a clip-on cooler: \"no matter what temperature it was the gpu downclocks to 366mhz and doesnt boost higher anymore\", with \"Battery is below 25 degrees celsius, cpu and gpu are below 80\". The owner also writes that the cooler \"isnt directly mounted on the area where the chipset is\" (the chip at \"70-75 degrees\") and that pausing charging in Game Booster changed nothing (\"the same when plugged in too\"). Read in evidence W8's notes on rows W8-6 and W8-8, re-read there on 2 Dec 2026.",
      "label": "[other]",
      "labels": [
@@ -64321,7 +63888,7 @@
     {
      "id": "THD14",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "The Samsung recipe that emulation write-ups repeat (Game Booster+ 2.0.00.29 with Good Guardians' Thermal Guardian) has no published before-and-after. The article that spread it (Technastic, 11 Aug 2026, \"Via: Reddit\") has no numbers, and the two owner reports found are negative: a Galaxy S25 Ultra owner (Samsung Community, 12 Apr 2025) wrote \"the community say to try Thermal Guardian and it didnt work, it pass thermal threshold easly\" (a reply says the slider was misunderstood), and THD13's Galaxy S24 Ultra owner called it \"very much useless especially with a cooler\". Read in evidence W8's notes on row W8-8.",
      "label": "[report]",
      "labels": [
@@ -64353,7 +63920,7 @@
     {
      "id": "THD15",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "The one Game Booster report with clocks that report 12 found: a Samsung Community Korea post of 5 Aug 2025 about the fourth One UI 8 beta (one owner, a native game, phone not named) says that in Balanced mode the CPU clock stayed mostly at 900–1,100 MHz and the GPU clock moved between 220 and 604 MHz with the load. Read in evidence W8's notes on row W8-8, which quote the Korean text.",
      "label": "[report]",
      "labels": [
@@ -64383,7 +63950,7 @@
     {
      "id": "THD16",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Banana Native pull request 472 (shipped in v0.3.50, November 2026), Ocarina on a fan-cooled AYN Odin 3, about 20 s of play a run: Qualcomm's system driver v800.72 held 30 fps in 6 of 6 runs, while \"Mainline Turnip v32, OoT, 1 run: unchanged (20-21 fps, 40 ms GPU at 1050 MHz, as stock)\"; \"Power was not measured.\" Upstream's frame-rate reference at v0.3.54 (public mirror Kaoz625/BananaNative, `docs/reference/frame-rate.md`, line 578) gives the system driver 28 ms of GPU at 1,050 MHz in the same entry, so this Turnip needed 43 % more GPU time at the same clock (40 / 28 = 1.43). Read in evidence W8's notes on row W8-9; the 28 ms read again at the mirror.",
      "label": "[8E]",
      "labels": [
@@ -64412,7 +63979,7 @@
     {
      "id": "THD17",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Eden's user handbook (`docs/user/Architectures.md`, master branch, read 2 Dec 2026) says of Adreno phones that \"Stock\" (system) drivers \"will have better performance on Adreno, but compatibility will suffer\", and that \"A cooler is always recommended.\" Its setting to force the GPU's maximum clock (`renderer_force_max_clock`, `src/common/settings.h`) is off by default, and a search of its repository found no sustained-performance setting. Read in evidence W8's notes on rows W8-9 and W8-12.",
      "label": "[doc]",
      "labels": [
@@ -64440,7 +64007,7 @@
     {
      "id": "THD18",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Android Authority's emulator test of a Galaxy S25 Ultra (30 Mar 2025): \"30 minutes of high-end emulation is enough to cause the Samsung Galaxy S25 Ultra to throttle back on performance\", with throttling \"for the last two minutes of this test\". Report 12's first pass read it in an archived copy; its re-check was refused by the site and saw the two sentences only in a search summary. No clocks or temperatures are quoted.",
      "label": "[8E]",
      "labels": [
@@ -64468,7 +64035,7 @@
     {
      "id": "THD19",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "The tools that promise to switch Samsung's throttling off all need root, which no Fold 7 can have: the \"Thermal Throttling Quick Tile\" for the Galaxy S25+ and Ultra (XDA, 9 Feb 2025: \"Rooted Devices Only\"), and Bannerlator's \"lock GPU to max clock, disable thermal throttling\", which sit in an opt-in root tier behind a \"USE AT YOUR OWN RISK\" notice with a temperature watchdog on by default (its README, main branch, 2 Dec 2026). Read in evidence W8's notes on row W8-12.",
      "label": "[report]",
      "labels": [
@@ -64500,7 +64067,7 @@
     {
      "id": "THD20",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "The Galaxy S25 Edge, the phone behind the sibling runner's 15-minute figures (D7.4), has a vapour chamber; the Fold 7 has none (D5.8). The source is Samsung's launch page for the S25 Edge, which evidence W8's re-check of row W8-1 read only as a search summary; the page was not opened for this slice either.",
      "label": "[vendor]",
      "labels": [
@@ -64530,7 +64097,7 @@
     {
      "id": "THL1",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "CPU caps at a low thermal status are not peculiar to this phone. A Galaxy Z Fold 8 logged 2,227 MHz on both clusters, 61 % and 47 % of their top clocks, at status 1 (THD3); a Galaxy S25 fired the app's heat line at status 0 with a cooler on (THD12); upstream's own Honor phone fell from 30 to 20 fps at a cap of 55–61 % while its status read light (THD5). This phone's 1,996 / 1,958 MHz at status 0 is 57 % and 44 %. So C5.13's \"policy, not heat\" is better read with L5.26 and the staged runs (QAD8): the caps follow temperature below the status steps on every phone seen, and a cap near 57 % can by itself cost the step from 30 to 20 fps in a view that loads the CPU [inferred].",
      "from_chain": [
       "C5.13",
@@ -64552,7 +64119,7 @@
     {
      "id": "THL2",
      "kind": "L",
-     "line": 45,
+     "line": 44,
      "text": "The sibling runner's result says a fixed top-clock floor pays only while the phone has heat to spare: on the Fold 8 it gained 5 to 8.5 fps cool (26–29.5 against 21) and lost 2.1 to 2.3 fps warm (17.6–17.8 against 19.9), and on the S25 Edge it lost 1.5 fps (25 against 26.5). So proof-plan run B on this phone (O9.5: the old fixed floor against the F7 rule) can come out either way with the start temperature, and its verdict holds only for the heat state it ran in: run both arms from run A's cool start, and treat a warm repeat as a second question [inferred].",
      "from_chain": [
       "D18.23",
@@ -64571,7 +64138,7 @@
     {
      "id": "THL3",
      "kind": "L",
-     "line": 46,
+     "line": 45,
      "text": "The sibling runner's lock-in (THD11) is the stuck 20 fps that L18.7 expects from a floor of 0 at a 60 cap, now seen under Samsung's own governor on a same-chip phone: the clock sat at 607 MHz under a 1,200 MHz cap from minute 4 to the end of a 15-minute run. Two things follow. If DroidPlay Core is tried here as the second runner (L3.16), a steady 20 fps with the GPU clock far under its cap is that runner's pacing, not this phone's limit: use a build of 19 Nov 2026 or later and Render scale 50 %. And in Banana Native the same state needs the frame to step to 3 vsyncs, which a 30 cap never does (D7.33, D7.34): at the owner's 30 cap a floor of 0 would show as late frames, not as a steady 20 fps [inferred].",
      "from_chain": [
       "D7.33",
@@ -64592,7 +64159,7 @@
     {
      "id": "THO1",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "What upstream's memory reference says about a Galaxy Z Fold 7. Evidence L5's re-check names a second mention at `docs/reference/memory.md` line 880 on upstream's `android` branch of 2 Dec 2026; the page at v0.3.54, and the public mirror's branches read on 4 Dec 2026, have no Fold 7 line",
      "how": "Open upstream's `docs/reference/memory.md` on its `android` branch (the project's own site) and search it for \"Fold 7\"; note the figure, the driver and the date. Expected: a memory or map count from the same Fold 7 as THD8 and THD9, on a Turnip driver",
      "needs": "a session that can reach the project's site; no phone",
@@ -68102,41 +67669,9 @@
      "contradicts": []
     },
     {
-     "id": "TCD16",
-     "kind": "D",
-     "line": 47,
-     "text": "What made the pipelines the prewarm had not yet reached, by the five stored logs of the owner's phone, 1 to 4 Dec 2026 (Background pipelines on, two threads, `DM_VK_PSO_ASYNC=2`, in all five). On the frame path: 32 by frame 1,800 on 1 Dec, all for targets not drawn every frame; 161 by frame 1,200 on 2 Dec, 155 of them between frames 600 and 900 while the prewarm was still running, 7 for such targets; and 1 or 2 in each session of 3–4 Dec. By the background threads, on the logs' `pipeline made in the background` lines: 11 on 1 Dec (0.6–106.3 ms each), 1 on 2 Dec (42.0 ms), none on 3 Dec, 2 in run A (66.8 and 341.9 ms) and 1 in run E (68.1 ms); the three of 4 Dec were shaders first met in that run. Only run A skipped draws while one was made: 5 draws in all.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
-       "section": "",
-       "heading": "(c) Background compiles",
-       "found_at_line": 101
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(c) Background compiles\"",
-     "belongs_to": "link 18, also link 6; re-read in the stored logs (each log's last `pipelines up to frame` line: lines 1413, 1266, 1715, 17329 and 14472; line 30 of each; the per-pipeline lines); supports the reason B18.7 gives for rejecting a held prewarm (compiles move onto the frame path): with the list unfinished on 2 Dec, 161 pipelines were made on the frame path against 1 in the background; adds to D18.22 and D18.43 (Background pipelines on or off): with the cache warm the switch decided three pipelines in runs A and E; beside D6.22",
-     "links": [
-      6,
-      18
-     ],
-     "chain_ids": [
-      "B18.7",
-      "D18.22",
-      "D18.43",
-      "D6.22"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TCD17",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "Android answered the pace line's headroom call with a number on every five-second line of the five stored logs of the owner's phone: 1,016 of 1,016 (26, 14, 84, 492 and 400 lines; 1 to 4 Dec 2026). That is 12 calls a minute from the host, beside the launcher's own, although the launcher's source comment says the system answers NaN to more than 10 calls a minute (`LayerWatch.java`, line 154; public mirror Kaoz625/BananaNative, tag `v0.3.54`).",
      "label": "[doc]",
      "labels": [
@@ -68165,7 +67700,7 @@
     {
      "id": "TCD18",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "Banana Native has a live control file that the chain, STATE.md and the kit do not mention. In v0.3.54 (`dm/gfx/vk_android/vka_ctl.c`, lines 1–10; `dm/host/hle_hid.c`, lines 207–262; `GameActivity.java`, line 823; `SidePanel.java`, lines 745 and 778–785; public mirror Kaoz625/BananaNative, tag `v0.3.54`) the launcher points the host at `ctl.txt` in the app's external files folder, beside `env.txt`. The host looks at the file every 100 ms and obeys each line appended to it while the game runs: `env KEY=VALUE` (a live switch changes at the next frame), `capture <n>` (one log line of counts for each of the next n frames), `stats`, `fps <n>` (the frame rate cap), button presses, `drag` and `screenshot`. Each answer is a log line that starts `[vk] ctl:`. The in-game panel's live rows write the same file; a line `DM_CTL=` in `env.txt` turns it off.",
      "label": "[doc]",
      "labels": [
@@ -68196,7 +67731,7 @@
     {
      "id": "TCD19",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "Why every F7 APK carries the official app's packer stage unchanged: the F7 build cannot rebuild it. Upstream's script for the stage, `android/ondevice/build.sh`, \"only runs on a Mac (zsh, NativeAOT, Homebrew paths)\" (`banana/scripts/stage_from_apk.py`, lines 2–4), so each build copies the stage out of the official v0.3.54 APK, and the workflow stops when a pick or patch touches `android/ondevice/`, `dm/gfx/tools/dmsh_xlate`, `dm/third_party/zstd-zbic/` or `dm/gfx/tools/cra_unscramble`. The header of `banana/picks.tsv` lists what a pick must also leave alone to keep both pack keys: the rewriter's files, `patches.py`, the build, fps_decouple, nvn_ and shader_ rows of `game.tsv`, the shader tables, and the translator and chain files; the host, `game.py`'s host rows and the switch tables are free.",
      "label": "[doc]",
      "labels": [
@@ -68227,7 +67762,7 @@
     {
      "id": "TCD20",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "Why the start notice never blocks: upstream's Prepare once had a hard heat hold, and it stranded a device. In v0.3.54's own notes (`docs/reference/packing.md`, lines 275–281; public mirror Kaoz625/BananaNative, tag `v0.3.54`) Prepare stayed \"Paused: the phone is too hot\" at 1 % on an Ayaneo Pocket DS (Snapdragon G3x Gen 2, Android 13; the project's issue 38) \"although the device reads about 45 °C\": the job paused at thermal status severe or worse, the handheld's thermal service \"by all signs\" reported severe, or was stuck there, and the pause showed neither its readings nor a way past it. Resolved on 16 Nov 2026: heat no longer pauses a job.",
      "label": "[other]",
      "labels": [
@@ -68258,7 +67793,7 @@
     {
      "id": "TCL1",
      "kind": "L",
-     "line": 57,
+     "line": 56,
      "text": "Android's own scheduled housekeeping is an unlikely cause of the hot starts of 1 Dec [inferred]. Stock rules hold most scheduled jobs from thermal status 2 and all but the front app's from 3 (TCD1), and all four sessions started at 2 or more (D5.2); install work is over in seconds (TCD2); and the daily compile needs 31 idle minutes on a charger (TCD3), while the last session began about 8 minutes after the one before (D5.32). What stays open is Samsung's own copy of the rules (TCO2) and anything that runs as a foreground service. The one rest state that invites Android's heavy housekeeping is the phone left on its charger: a reason beside heat for D5.44's \"then unplug\".",
      "from_chain": [
       "D5.2",
@@ -68278,7 +67813,7 @@
     {
      "id": "TCL2",
      "kind": "L",
-     "line": 58,
+     "line": 57,
      "text": "Inside one thermal status the clocks still cover most of their range, so the status says little about speed. On 2 Dec, at status 2 throughout, the GPU cap went from 1,200 to 389 MHz and the CPU caps from 3,072 / 3,840 to 960 / 1,017 MHz in 73 s as the skin went from about 42 to 45 °C (TCD4); at status 0 the same stair runs from the top clocks down to 1,996 / 1,958 MHz (QAD8). The 1,996 / 1,958 pair is one step of that stair, met at any status, not a ceiling [inferred].",
      "from_chain": [
       "D5.42",
@@ -68298,7 +67833,7 @@
     {
      "id": "TCL3",
      "kind": "L",
-     "line": 59,
+     "line": 58,
      "text": "The start notice is no start check. Its mark of 0.85 is a skin of 40.5 °C on this phone (0.85 × 30 + 15, by QAD1 and GD1), above Samsung's light line at 40.0 °C, while the start check's 0.70 is 36.0 °C. On 3 Dec the notice called a start at a forecast of 0.77 (38.1 °C), with the battery at the check's 35 °C mark, \"cool enough\" (TCD14): a start that the check's headroom mark fails. A silent notice therefore shows only that the phone is under about 40 °C [inferred]; B5.1's wider notice would close the gap.",
      "from_chain": [
       "B5.1",
@@ -68319,7 +67854,7 @@
     {
      "id": "TCL4",
      "kind": "L",
-     "line": 60,
+     "line": 59,
      "text": "Had the draft governor's host part run in run A, two of its four parts would have acted, and run A gives no reason to reopen B18.7 [inferred]. Its 20 fps step would have held from status 3, 2 min 55 s in (QAD19), to the end (QAD20): in Link's house that turns a median 21.9 fps at full game speed (QAD21, TCD10) into a held 20, and at the village the player's own cap was already 20, at 12.2 fps (QAD22). Its floor rule would have handed the GPU clock to the driver's governor from 10 s after the save load, at status 1 (QAD19), where build 4 asked for the top clock all through play (QAD23); what that does to heat and frame rate here is unmeasured (O9.5). Its two compile parts had almost nothing to act on: the prewarm ended in 3.5 s at the start (QAD11), the gate was already at one compile at a time by memory, and two pipelines were compiled in the background in the whole run (TCD16).",
      "from_chain": [
       "B18.7",
@@ -68346,7 +67881,7 @@
     {
      "id": "TCL5",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "Build 4 carries the governor's 20 fps hold with no automated test in the build and no run on the phone: no job compiles a test of `hle_fpslock.c` (TCD9); the draft's own `t_fpslock` checks of the same hunk ran once, with stand-ins for the platform layer, and their output is not stored (the design's sections 0 and 6); and no stored session has had Automatic settings on (TCD15). The first session with the switch on is therefore the first real test of that code, and the log's `frame step: game time` line is its check: 1.000 wherever the phone reaches 20 fps (TCD10) [inferred]. Staged XWL5 expects the hold to fire at thermal status 0 in Link's house, so that first session should be a run of its own, not a floor verdict.",
      "from_chain": [
       "C6.4",
@@ -68367,7 +67902,7 @@
     {
      "id": "TCL6",
      "kind": "L",
-     "line": 62,
+     "line": 61,
      "text": "Where the phone cannot reach 20 fps, the 20 cap costs game speed as well as frames: 12 fps is 0.6 speed (TCD10), as staged XXL4 inferred, because the step never holds more than 3 vsyncs (D7.33). So Ocarina's village view at Draw distance Auto does not play at real speed at any cap on this phone, cooled or not (QAD22, QAD31), and a floor verdict for an open area should read the `game time` line beside the late frames. The banana-f7 README's \"must stay at 1.000\" holds only where 20 fps is reached [inferred].",
      "from_chain": [
       "C7.1",
@@ -68387,7 +67922,7 @@
     {
      "id": "TCL7",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "With the cache warm (QAD11), the Background pipelines switch had three pipelines to decide in runs A and E together (TCD16): shaders first met in that run, made in 67–342 ms. Off, each would have held one frame for well under half a second instead of costing up to 5 skipped draws; D18.43 puts the same choice at a hitch of seconds on an Odin 3 [inferred]. With the list unfinished the picture differs: on 2 Dec most pipelines the prewarm had not reached were made on the frame path whatever the switch said, which is B18.7's reason for not holding the prewarm.",
      "from_chain": [
       "B18.7",
@@ -68406,7 +67941,7 @@
     {
      "id": "TCO1",
      "kind": "O",
-     "line": 69,
+     "line": 68,
      "text": "Whether a computer can drive `ctl.txt` on this phone: whether `adb shell` may append a line to the file in the F7 app's external files folder on One UI 8, and whether the host answers. Expected: yes, since adb already pulls logs from that folder (QAD39); `research/objects/04-test-and-diagnosis.md` calls live control unverified on One UI",
      "how": "With a game at the title screen, append the line `stats` to the file over adb and look for a `[vk] ctl:` line in the log; then one `env` line for a live switch",
      "needs": "phone, adb, a game running",
@@ -68415,7 +67950,7 @@
     {
      "id": "TCO2",
      "kind": "O",
-     "line": 70,
+     "line": 69,
      "text": "Whether One UI 8 keeps stock Android's heat rule for scheduled jobs (TCD1) and its 31-minute idle mark (TCD3). Expected: yes, as both are AOSP defaults; unread on this phone",
      "how": "`adb shell dumpsys jobscheduler` at rest and again at thermal status 2 or more, reading only its thermal restriction and idle lines (the full output names every installed app)",
      "needs": "phone, adb",
@@ -69516,67 +69051,9 @@
      "contradicts": []
     },
     {
-     "id": "TDD22",
-     "kind": "D",
-     "line": 56,
-     "text": "In the stored 1 Dec log the on-screen controls are logged as shown only once, at the unfold near the end (lines 1467–1468: 15 controls in a 2184x1968 view), just before the inner screen's readings of 30.00 and 30.01 Hz and then 120.05 Hz (lines 1469, 1474 and 1478). No line of the log names a connected game pad, so it cannot say what the player touched before the unfold.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md",
-       "section": "",
-       "heading": "Found by the re-check",
-       "found_at_line": 168
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis](../../research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md), \"Found by the re-check\"",
-     "belongs_to": "link 18; adds the controls to D18.27 and HAD7 (staged: the readings): the one place where a touch layout and a rise to 120 Hz meet in a log; no proof of cause; overlaps ULD22 and UHD3 (the same log lines, 1469 to 1478: the refresh readings after the unfold)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TDD23",
-     "kind": "D",
-     "line": 57,
-     "text": "In an earlier session of 1 Dec, whose log is not in the repository, the panel went from 30.00 to 120.64 Hz within a second with a DualSense controller connected and the on-screen controls hidden: the description of F7 patch 0010 cites that log's lines and concludes \"so touch is not the only cause\" (`banana/patches/`, patch 0010).",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md",
-       "section": "",
-       "heading": "Open questions",
-       "found_at_line": 176
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis](../../research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md), \"Open questions\"",
-     "belongs_to": "link 18; the evidence behind D18.27's \"Touch is not shown to be the cause\"; answers, for that session, the section's question whether touch or a controller was in use; bears on S18.11's touch-boost route (D18.28)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27",
-      "D18.28",
-      "S18.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TDD24",
      "kind": "D",
-     "line": 58,
+     "line": 56,
      "text": "Digital Trends' table (review of 17 Jul 2025) also gives the Galaxy S25 Ultra's side of the 20-minute stress test from which D5.9 takes the Fold 7's 3.6 W: the S25 Ultra used 13 % of its battery, about 7.6 W by report 12's arithmetic, for Solar Bay loop scores of 10,500 to 12,119, against the Fold 7's 7 % for 7,883 to 8,008. That is about 2.1 times the power for 1.3 to 1.5 times the score, the only two-point power comparison found for this GPU; each figure is one battery-gauge reading. Quotes in evidence W5's notes, not opened again.",
      "label": "[inferred]",
      "labels": [
@@ -69607,7 +69084,7 @@
     {
      "id": "TDL1",
      "kind": "L",
-     "line": 64,
+     "line": 62,
      "text": "The runner's `frame step: game time` line is a reading of game speed, and it turns XXL4's and UCL1's inference into a measurement. Under 20 fps Ocarina slows whatever the cap, by the frame rate over 20 (about 12 presents a second is 0.6 speed, TDD6); between 20 and 30 fps at a 30 cap it keeps full speed (TDD1). The village view at Draw distance Auto ran at 0.6 speed at thermal status 3 and at status 0 with the GPU cap at 1,200 MHz alike, so more cooling cannot give \"20 outdoors\" there; only less work a frame can (QAO2). A floor test outdoors can read this line, 1.000 being the pass; `f7 heat log` does not count it (D7.35).",
      "from_chain": [
       "D7.33",
@@ -69629,7 +69106,7 @@
     {
      "id": "TDL2",
      "kind": "L",
-     "line": 65,
+     "line": 63,
      "text": "Run A does not reopen the rejected heat governor. Its cap (on at status 3 or headroom 1.0, off after 30 s below, TAD23) would have come on 2 min 55 s into play and stayed on to the end, as the phone held status 3 for the remaining 27 min (QAD19, QAD20). In Link's house it would have traded an uneven 21 to 22 fps at full game speed (QAD21, TDD1) for an even 20; in the village view, already at the 20 cap and running 12 fps at 0.6 speed (TDD6), it would have changed nothing. Build 4's Automatic settings already hold 20 fps from status 2 (D6.23). Run A's house also shows that \"at status 3 every gameplay window was already below 20 fps\", the reason patch 0014's description gives for leaving the step out, is not general, as D5.27 notes for the morning session of 1 Dec [inferred].",
      "from_chain": [
       "D5.27",
@@ -69652,7 +69129,7 @@
     {
      "id": "TDL3",
      "kind": "L",
-     "line": 66,
+     "line": 64,
      "text": "With Automatic settings on, run E's house would most likely have been held at 20 fps while it was able to run 29 to 30. The warm rule comes on when the GPU cap is under 85 % of the highest seen (D6.23; `VKAD_CAP_SHARE` in patch 0015), which is 1,020 of 1,200 MHz, and in the house the cap sat at 832 to 967 MHz for its last ten minutes, all at thermal status 0 (QAD9, QAD30; in the stored log 124 five-second lines in a row, at a median 29.5 fps). The panel would still have shown 30 (TDD2). So B18.6's proof run needs a light scene on a cooled phone as well as the outdoors, and a 20 fps reading there is the hold, not the scene [inferred].",
      "from_chain": [
       "D6.23"
@@ -69671,7 +69148,7 @@
     {
      "id": "TDL4",
      "kind": "L",
-     "line": 67,
+     "line": 65,
      "text": "By the kit's limits Link's house at Draw distance Auto is an open scene: at about 1,020 to 1,055 draws a frame (QAD21, QAD30) it sits just over the 1,000-draw line (TDD11) and is judged against 20 fps, not 30. So `heat log` prints for run A \"light scenes 28.7 fps (27 windows), open scenes 12.8 fps (339 windows)\" and for run E \"light scenes 26.0 fps (1 window), open scenes 15.1 fps (358 windows)\", with house and village mixed in the open figure; run E's house (a median 28.8 fps, QAD30) is counted there, where it clears the 19.5 mark, while as a light scene it would miss 29.0. A verdict on \"30 in light scenes\" (D5.30) needs the line above the house's draws, or a split by scene.",
      "from_chain": [
       "D5.30"
@@ -69690,7 +69167,7 @@
     {
      "id": "TDO1",
      "kind": "O",
-     "line": 73,
+     "line": 71,
      "text": "Whether a long wait at the F7 build's warm-start notice, with the screen switched off, ends in the \"stopped in the background\" error instead of a start (TDD9, TDD10). Expected: the game starts, unless Android has ended the app meanwhile, which a phone with several GB in swap may do (QAD36: closed for memory after about 85 s on 2 Dec)",
      "how": "On a warm phone (thermal status 2, or headroom 0.85 or more) start Ocarina in the F7 build, leave the notice up, let the screen switch off for ten minutes, wake the phone, tap Start anyway, then read the log's `[nxlaunch] heat at start:` line or the error shown",
      "needs": "phone, F7 build 4, one warm start",
@@ -69699,7 +69176,7 @@
     {
      "id": "TDO2",
      "kind": "O",
-     "line": 74,
+     "line": 72,
      "text": "Whether this phone's Power HAL answers Android 16's CPU and GPU headroom queries (TDD20 infers no)",
      "how": "`adb shell dumpsys performance_hint` while Banana Native runs: the lines `CPU Headroom Supported:` and `GPU Headroom Supported:`. They come after the list of sessions, so the doctor's stored first 200 lines may not reach them. Expected: both false",
      "needs": "phone, adb",
@@ -69708,7 +69185,7 @@
     {
      "id": "TDO3",
      "kind": "O",
-     "line": 75,
+     "line": 73,
      "text": "Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30)",
      "how": "On a cool phone set the game's page › Performance › Speed › Frame rate cap to 60, start a new game and time the opening movie against a clock; then once more at 30. Expected: the same length at both, twice the movie's own",
      "needs": "phone, F7 build 4, two starts",
@@ -79867,39 +79344,9 @@
    ],
    "lines": [
     {
-     "id": "LAD1",
-     "kind": "D",
-     "line": 36,
-     "text": "Banana Native's README names a GitHub repository, github.com/moceure/BananaNative, that has been unreachable since 8 Nov 2026; that it was \"suspended\" is not established (report 14's check). Read in 13-banana-native/01, section 1.1, \"Official home\" row, which says only \"unreachable since November 8, 2026\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/14-gemini-measurement-gaps/02-verification.md",
-       "section": "",
-       "heading": "L3. Banana Native's archives",
-       "found_at_line": 307
-      }
-     ],
-     "source_text": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"L3. Banana Native's archives\"",
-     "belongs_to": "link 18; contradicts D18.2 (\"its GitHub account is suspended\"): D18.2's own second source says only unreachable; FPS 03's \"suspended\" is the wording to drop",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.2"
-     ],
-     "contradicts": [
-      "D18.2"
-     ]
-    },
-    {
      "id": "LAD2",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "A public mirror of Banana Native at commit `41b24b42ee` (v0.3.54 per 13-banana-native/01, \"License\" row) opens at github.com/Kaoz625/BananaNative: its `android/NOTICE.md` at that commit was fetched from raw.githubusercontent.com on 4 Dec 2026 and begins \"Banana Native: license notice for the Android build\"",
      "label": "[doc]",
      "labels": [
@@ -79927,7 +79374,7 @@
     {
      "id": "LAD3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "GPLv3 section 1: the Corresponding Source of object code is \"all the source code needed to generate, install, and (for an executable work) run the object code and to modify the work, including scripts to control those activities\", less the System Libraries and general-purpose tools or generally available free programs used unmodified. Re-read in spdx/license-list-data main, `text/GPL-3.0-or-later.txt`, 4 Dec 2026",
      "label": "[doc]",
      "labels": [
@@ -79956,7 +79403,7 @@
     {
      "id": "LAD4",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Fieller's confidence interval for a ratio of two measured means becomes infinite when the denominator's uncertainty approaches its size (\"When g is very close to 1, the confidence interval is infinite\"); for two similar systems the ratio interval is about √2 wider than either system's own (Kalibera and Jones, section 10.2), per report 13's error-bars note, claim error-bars-08",
      "label": "[doc]",
      "labels": [
@@ -79984,7 +79431,7 @@
     {
      "id": "LAD5",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "A resampling interval for dependent data needs blocks: the `arch` package (7.2.0) offers the stationary bootstrap, the circular block bootstrap and an optimal block length, and warns that the moving-block form under-samples the ends; for one session, whole minutes resampled in blocks give a within-run interval where a single run has no between-run spread (report 13's error-bars note, claim error-bars-35)",
      "label": "[doc]",
      "labels": [
@@ -80013,7 +79460,7 @@
     {
      "id": "LAL1",
      "kind": "L",
-     "line": 46,
+     "line": 45,
      "text": "When D18.2 is folded again, it should say the GitHub repository has been unreachable since 8 Nov 2026, not that the account is suspended, and may name that a public mirror of v0.3.54 exists while still not being a release channel",
      "from_chain": [
       "D18.2"
@@ -81104,38 +80551,9 @@
      "contradicts": []
     },
     {
-     "id": "ULD22",
-     "kind": "D",
-     "line": 57,
-     "text": "On the owner's phone on 1 Dec, right after the unfold, one swapchain was made at 1968x2184 with transform 0x2 at 30.00 Hz, then \"surface rotation 0x2 → 0x1: new swapchain\" gave 2184x1968, transform 0x1, 30.01 Hz; no line gives the cause (stored log `2026-12-01-233021-fold7-oot-banana-f7.log`, lines 1469 and 1473–1474).",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Claims table",
-       "found_at_line": 563
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-     "belongs_to": "link 18; adds to D18.27 and O10.6 (the unfold cost one extra swapchain); overlaps UHD3 (the same log lines, 1469 to 1474: the swapchain at 30.00 Hz and the rotation that followed)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27",
-      "O10.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ULD23",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "Android 16's `cmd game` checks the app's category, not only the manifest: besides `android:appCategory`, `PackageInfoUtils` takes a category from AOSP's fallback list (one line, \"com.android.printspooler,7\") or from an installer's category override.",
      "label": "[doc]",
      "labels": [
@@ -81165,7 +80583,7 @@
     {
      "id": "ULL1",
      "kind": "L",
-     "line": 64,
+     "line": 63,
      "text": "In Notebookcheck's one lab, the Fold 7 review unit's short runs sit at a standard 8 Elite's level, not at the S25 Ultra's: Wild Life Extreme 6,126 is 5.6 % above the Honor Magic7 Pro's 5,800 and 10.5 % below the S25 Ultra's 6,845; Steel Nomad Light 2,255 is 0.7 % below the Magic7 Pro's 2,272 and 14.9 % below the S25 Ultra's 2,651. One run each, different dates.",
      "from_chain": [],
      "from_staged": [
@@ -81182,7 +80600,7 @@
     {
      "id": "ULL2",
      "kind": "L",
-     "line": 65,
+     "line": 64,
      "text": "VKD3D-Proton 3.2's default path, descriptor heaps, has nothing to run on here: no Adreno 830 driver lists VK_EXT_descriptor_heap. What 3.2 brings this phone is its structurizer rewrite and the Turnip per-sample fix, through the old descriptor-buffer path. That path is behind `no_descriptor_heap`; whether 3.2 falls back to it by itself was not read. So 3.2 stays a probe (O15.3) until GameNative offers it, and Enhanced stays on 3.1 [inferred].",
      "from_chain": [
       "D12.54",
@@ -86061,37 +85479,9 @@
      "contradicts": []
     },
     {
-     "id": "UHD3",
-     "kind": "D",
-     "line": 36,
-     "text": "In the stored 1 Dec 2026 Banana Native F7 log, a \"window frame rate 30 fps\" line follows each swapchain made for a new window (log lines 470 then 472, 1469 then 1470, 1478 then 1479), and the runner logs that line only when it sends a vote (`if (fps == g_fps_set) return;` before the log line, patch 0010's context). So the runner did send the vote again after new windows; only the rotation at line 1473, with no new window, got none (the panel read 30.01 Hz there). Read in the log and the patch, as the platform fact-check's pv-74 reads them.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing",
-       "found_at_line": 381
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing\", under Gaps",
-     "belongs_to": "link 18; adds to D18.27 (\"despite a fresh vote\"); contradicts the build-3 dossier's H10 (\"does not resend\"), not a chain line",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UHD4",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Under Turnip's tiling on the A830 (Mesa main's values), a plain frame of colour plus depth at 8 B a pixel fits in 1 tile at 1280×720 and 2 tiles at 1920×1080, so neither gets a binning pass (Turnip bins only above 2 tiles); 4x MSAA at the inner screen needs 15. The silicon fact-check re-derived every Table 4 cell with its own script.",
      "label": "[inferred]",
      "labels": [
@@ -86120,7 +85510,7 @@
     {
      "id": "UHD5",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "If the Adreno 830 has 1,536 FP32 lanes (Notebookcheck's figure, no primary source: XOD15), its peak at the for-Galaxy 1,200 MHz is 1,536 × 2 FLOP × 1.2 GHz = 3.69 TFLOPS, a peak, not a sustained rate; 3.38 at 1,100 MHz.",
      "label": "[inferred]",
      "labels": [
@@ -86146,7 +85536,7 @@
     {
      "id": "UHD6",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Qualcomm's \"Adreno GPU on Mobile: Best Practices\" (last published 22 Sep 2026): a fragment shader in medium-precision 16-bit floats (mediump) \"can be twice as power-efficient and deliver twice the performance\"; generic Adreno, not stated for the A8xx. Quoted in the silicon fact-check (C28).",
      "label": "[vendor]",
      "labels": [
@@ -86174,7 +85564,7 @@
     {
      "id": "UHD7",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Qualcomm's best-practices page lists what makes its driver skip UBWC compression: compute shaders, VK_IMAGE_TILING_LINEAR, any CPU readback (VK_EXT_host_image_copy included), fragment shading rate, fragment density map, aliased images, mutable-format images and sparse residency of any kind (22 Sep 2026).",
      "label": "[vendor]",
      "labels": [
@@ -86203,7 +85593,7 @@
     {
      "id": "UHD8",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Qualcomm's spec sheets claim \"over 29% bandwidth reduction\" from Tile Memory Heap for a deferred renderer on A8x (22 Sep 2026); on the 830 the extension comes only with driver 891.14, not this phone's 512.800.39.",
      "label": "[vendor]",
      "labels": [
@@ -86232,7 +85622,7 @@
     {
      "id": "UHD9",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Qualcomm's Snapdragon 8 Elite brief (©2024) claims \"40% Adreno GPU performance improvement and 40% greater power efficiency\" over the previous generation.",
      "label": "[vendor]",
      "labels": [
@@ -86261,7 +85651,7 @@
     {
      "id": "UHD10",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "Notebookcheck's early results (23 Jan 2025) put the for-Galaxy SM8750-AC, in a Galaxy S25, \"upwards of a 6% lead in Geekbench 6.3 Vulkan\" over the standard part.",
      "label": "[8E]",
      "labels": [
@@ -86289,7 +85679,7 @@
     {
      "id": "UHD11",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "The Adreno 840 (Snapdragon 8 Elite Gen 5) runs at \"1.20GHz, up 100MHz from the Adreno 830\" (TweakTown, about 25 Sep 2025), compared with the standard 830, so the same top clock as the Fold 7's for-Galaxy 830.",
      "label": "[report]",
      "labels": [
@@ -86317,7 +85707,7 @@
     {
      "id": "UHD12",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "In Mesa's direct (sysmem) mode each A830 colour-and-depth unit (CCU) gets a 128 KiB colour cache and a 256 KiB depth cache (`a8xx_gen1`), against 64 KiB of colour cache in the A7xx base; in GMEM mode the A830's colour cache is an eighth (16 KiB). Read in `src/freedreno/common/freedreno_devices.py` at the pin d6cc2dc2e4.",
      "label": "[doc]",
      "labels": [
@@ -86345,7 +85735,7 @@
     {
      "id": "UHD13",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "In Mesa at the pin d6cc2dc2e4, the Adreno 750 (`FD750`, KGSL chip ID 0x43051401) and the Adreno X1-85 each have 3 MiB of GMEM, 6 CCUs and a largest tile of 2,016×2,032 px, against the A830's 12 MiB and 16,416×16,384 px.",
      "label": "[doc]",
      "labels": [
@@ -86373,7 +85763,7 @@
     {
      "id": "UHD14",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "Upper-bound frame-buffer traffic (no textures, no cache reuse, no UBWC) at the inner screen, 2184×1968: tiled, clear then store colour only, 17.2 MB a frame (1.03 GB/s at 60 fps); direct with overdraw 2 (32 B a pixel) 137.5 MB (4.13 GB/s at 30 fps, 8.25 at 60, 10.8 % of the GPU's 76.2 GB/s top request); direct with 4x MSAA and a resolve (148 B a pixel) 636 MB (19.1 GB/s at 30 fps, 38.2 at 60, 50 %). The arithmetic holds (4,298,112 pixels).",
      "label": "[inferred]",
      "labels": [
@@ -86401,7 +85791,7 @@
     {
      "id": "UHD15",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "Qualcomm's own 8 Elite brief names the GPU only \"Qualcomm® Adreno™ GPU\" (\"830\" does not appear), and Android Authority (26 Nov 2025) writes that \"Qualcomm no longer officially assigns part numbers for its GPUs\"; KGSL, Linux and Mesa still call it the 830.",
      "label": "[vendor]",
      "labels": [
@@ -86429,7 +85819,7 @@
     {
      "id": "UHD16",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "Notebookcheck (23 Jan 2025, modified 5 Oct 2026) writes that the Adreno 830 in the SM8750-AC runs \"up to 9% faster\" than in the SM8750-AB or SM8750-3-AB, \"courtesy of a 100 MHz boost to 1,200 MHz\".",
      "label": "[report]",
      "labels": [
@@ -86457,7 +85847,7 @@
     {
      "id": "UHD17",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "Qualcomm's 8 Elite brief gives \"3nm Process Technology\"; the TSMC N3E node rests only on a TechInsights page title (XOD15).",
      "label": "[vendor]",
      "labels": [
@@ -86483,7 +85873,7 @@
     {
      "id": "UHD18",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "Qualcomm's KGSL (master, `adreno_gen8.c` `gen8_get_gpu_slice_info`, read 4 Dec 2026) uses a fixed 3-slice mask for the 830, while for the 840 (gen8_2) and some other gen8 parts it reads the fused slice mask and writes the active slice count into bits 7–4 of the chip ID; `GEN8_0_0_NUM_PHYSICAL_SLICES` is 3 (`adreno_gen8.h`).",
      "label": "[doc]",
      "labels": [
@@ -86512,7 +85902,7 @@
     {
      "id": "UHD19",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "Mesa's header (`freedreno_dev_info.h` at the pin d6cc2dc2e4): \"Dual-wave dispatch replaces THREAD128 (supports_double_threadsize) on newer devices\", with the warning that \"while a wave may not diverge, a pair of waves might, for example subgroup-ops\"; waves are launched in pairs (`wave_granularity = 2` for the A830), and `a8xx_base` sets `supports_double_threadsize = False`.",
      "label": "[doc]",
      "labels": [
@@ -86541,7 +85931,7 @@
     {
      "id": "UHD20",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "Qualcomm's spec sheets (22 Sep 2026) give 64 as the subgroup size on A8x: `requiredSubgroupSize` for mesh shaders \"On A7x and A8x, this number is 64\", and \"The optimal ray query subgroup size on A8x is 64\".",
      "label": "[vendor]",
      "labels": [
@@ -86570,7 +85960,7 @@
     {
      "id": "UHD21",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Qualcomm's spec sheets for A8x: 32 acceleration-structure builds per call and a 128-bit BVH texture format; quoted in the silicon fact-check (C66).",
      "label": "[vendor]",
      "labels": [
@@ -86598,7 +85988,7 @@
     {
      "id": "UHD22",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Mesa's A7xx base, which the A830 inherits, sets the instruction cache to 127 units of 128 bytes, with the comment \"Blob limits it to 128 but we hang with 128\" (`instr_cache_size`, `freedreno_devices.py` at the pin d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -86624,7 +86014,7 @@
     {
      "id": "UHD23",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "Mesa's A7xx base, inherited by the A830, sets `has_scalar_alu = True`, and ir3 sizes its branch stack at 512 with dual-wave dispatch, 256 without (`ir3_compiler.c`, pin d6cc2dc2e4); Qualcomm writes that \"Adreno GPUs have a scalar component architecture\".",
      "label": "[doc]",
      "labels": [
@@ -86650,7 +86040,7 @@
     {
      "id": "UHD24",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "The Adreno 830's sibling X1-85 is rated \"up to 4.6 TFLOPs\" in Qualcomm's X Elite brief (a reseller's copy, seen as a search snippet), with Notebookcheck's 1,536 ALUs up to 1.5 GHz (snippet); Mesa gives the X1-85 6 CCUs, as the 830.",
      "label": "[vendor]",
      "labels": [
@@ -86676,7 +86066,7 @@
     {
      "id": "UHD25",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "Qualcomm's KGSL (master, read 4 Dec 2026) gives the 830's entry `gen8_0_1` the features APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX, GMU_THERMAL_MITIGATION and GMU_AB, and a `features_standard` subset of APRIV, IOCOHERENT, PREEMPTION, IFPC, AQE and CONTENT_PROTECTION; Samsung's S25+ tree has the same list without GMU_AB (silicon fact-check C33).",
      "label": "[doc]",
      "labels": [
@@ -86705,7 +86095,7 @@
     {
      "id": "UHD26",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "KGSL's Adreno 840 entry `gen8_2_0` (master, read 4 Dec 2026) adds GMU_BASED_DCVS, DEFER_GMEM_ALLOC, GMU_MINBW, DCVS_PROFILE and TSENSE_DYNAMIC_PERIOD to the 830's features, has no L3_VOTE, and loads `gen80200_aqe.fw`.",
      "label": "[doc]",
      "labels": [
@@ -86733,7 +86123,7 @@
     {
      "id": "UHD27",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "KGSL's Adreno 750 entry `gen7_9_0` (master, read 4 Dec 2026) already has the AQE (`gen70900_aqe.fw`), LPAC and dynamic mode switching (DMS), but no CLX or GMU thermal mitigation, with 3 MiB of GMEM.",
      "label": "[doc]",
      "labels": [
@@ -86761,7 +86151,7 @@
     {
      "id": "UHD28",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "KGSL's gen8 command processor feeds the pipes BR, BV, LPAC, AQE0, AQE1, DDE_BR and DDE_BV (`enum adreno_pipe_type` in `adreno.h`); quoted in the silicon fact-check (C35).",
      "label": "[doc]",
      "labels": [
@@ -86789,7 +86179,7 @@
     {
      "id": "UHD29",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "In KGSL (`adreno_gen8_hwsched.c`, master, read 4 Dec 2026) AQE0 is the \"BV coprocessor\" and AQE1 the \"LPAC coprocessor\", programmed only `if (adreno_dev->lpac_enabled)`; each AQE context record is 16 KiB (`GEN8_CP_AQE_CTXRECORD_SIZE_IN_BYTES`, `adreno_gen8.h`).",
      "label": "[doc]",
      "labels": [
@@ -86817,7 +86207,7 @@
     {
      "id": "UHD30",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "airidosas252's Turnip patch 0009 (25 Oct 2026) sets `has_aqe = true` in Turnip's KGSL backend (\"KGSL always loads the AQE on A8XX\") and runs the native mesh path when `TU_EXPERIMENTAL(MESH_NATIVE) && has_aqe`; its README says that with patch 0014 the default is `mesh_shader,mesh_native,barycentric`. So on any KGSL phone a build carrying both turns the native mesh path on with no setting. Read at github.com/airidosas252/turnip-patches, branch main, 4 Dec 2026.",
      "label": "[doc]",
      "labels": [
@@ -86846,7 +86236,7 @@
     {
      "id": "UHD31",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "Upstream Turnip does not use the AQE: at Mesa's pin d6cc2dc2e4 no Turnip source file reads it; only Turnip's copy of `msm_kgsl.h` defines `KGSL_PROP_IS_AQE_ENABLED` (0x30).",
      "label": "[doc]",
      "labels": [
@@ -86875,7 +86265,7 @@
     {
      "id": "UHD32",
      "kind": "D",
-     "line": 65,
+     "line": 64,
      "text": "Mainline Linux's desktop A8xx driver (`a8xx_gpu.c`, master, read 4 Dec 2026) says \"We don't have support for LPAC yet\" and turns concurrent binning off before CP init; its `a6xx_gpu.c` notes that the \"AQE uses preemption context record as scratch pad\". Desktop Linux only, not Android's KGSL.",
      "label": "[doc]",
      "labels": [
@@ -86903,7 +86293,7 @@
     {
      "id": "UHD33",
      "kind": "D",
-     "line": 66,
+     "line": 65,
      "text": "Samsung's SM8750 kernel source (the Galaxy S25+ tree) sets the default IFPC timer at 300 µs (`adreno_gen8_gmu.c` line 2337, \"Default IFPC timer (300usec) value\"): between frames the GPU core can power-collapse after 300 µs idle, before the 80 ms slumber; quoted with its line in evidence W5-12.",
      "label": "[doc]",
      "labels": [
@@ -86932,7 +86322,7 @@
     {
      "id": "UHD34",
      "kind": "D",
-     "line": 67,
+     "line": 66,
      "text": "KGSL's preemption context record is 13,536 KiB on the 830 (`GEN8_CP_CTXRECORD_SIZE_IN_BYTES`), 4,208 KiB on the 750 and 19,708 KiB on the 840 (`adreno_gen8.h` and `adreno-gpulist.h`, master, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -86958,7 +86348,7 @@
     {
      "id": "UHD35",
      "kind": "D",
-     "line": 68,
+     "line": 67,
      "text": "If Qualcomm's \"dedicated memory for each slice\" means an equal split, each of the 830's three slices has about 4 MiB of the 12 MiB GMEM; how tiles are spread over slices is not documented.",
      "label": "[inferred]",
      "labels": [
@@ -86986,7 +86376,7 @@
     {
      "id": "UHD36",
      "kind": "D",
-     "line": 69,
+     "line": 68,
      "text": "Linux maps `qcom,sm8750` to UBWC 5.0 with highest bank bit 16 (`ubwc_5_0_hbb16`, `ubwc_config.c`), and KGSL's `gen8_0_1` has `ubwc_mode = 5`, `mal = 32`, `highest_bank_bit = 16` (both master, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -87014,7 +86404,7 @@
     {
      "id": "UHD37",
      "kind": "D",
-     "line": 70,
+     "line": 69,
      "text": "KGSL's `gen8_0_1` lists four DDR channels and a 32-bit bus width (`num_ddr_channels = 4`, `bus_width = 32`, master, read 4 Dec 2026); the GB/s figures that multiply by 4 channels rest on these.",
      "label": "[doc]",
      "labels": [
@@ -87042,7 +86432,7 @@
     {
      "id": "UHL1",
      "kind": "L",
-     "line": 76,
+     "line": 75,
      "text": "Besides D18.28's two switches (DEFAULT compatibility, touch boost off), two levers on the vote are untried: the change strategy ALWAYS instead of the three-argument call's ONLY_IF_SEAMLESS, and a vote after every new swapchain (today one follows each new window but not a rotation without one). Android's source supports DEFAULT as the game value but does not show which lever keeps the inner panel at 30 Hz.",
      "from_chain": [
       "D18.27",
@@ -87060,7 +86450,7 @@
     {
      "id": "UHL2",
      "kind": "L",
-     "line": 77,
+     "line": 76,
      "text": "A possible, untested reason for the inner screen's return to 120 Hz: if its 120 to 30 Hz switch is not seamless, an ONLY_IF_SEAMLESS vote leaves it at 120. The first inner swapchains read 30 Hz, so this explains at most part of it.",
      "from_chain": [
       "D18.27"
@@ -87077,7 +86467,7 @@
     {
      "id": "UHL3",
      "kind": "L",
-     "line": 78,
+     "line": 77,
      "text": "Adaptive refresh rate does not reach these games: none of Banana Native, GameNative or Dolphin draws its game through Android Views, so their panel rate comes from the window vote and the game-mode votes.",
      "from_chain": [
       "D7.27",
@@ -87094,7 +86484,7 @@
     {
      "id": "UHL4",
      "kind": "L",
-     "line": 79,
+     "line": 78,
      "text": "Frame-buffer traffic alone is small on a cool phone (under 6 % of the top request at 30 fps without MSAA), but at a hot phone's 547 MHz DDR request (about 8.8 GB/s at 160–222 MHz, D11.7) direct rendering with overdraw 2 at the inner screen and 30 fps (4.13 GB/s) takes about 47 % before any texture read. MSAA 4x in direct mode is the case that eats bandwidth even when cool.",
      "from_chain": [
       "D11.7",
@@ -87111,7 +86501,7 @@
     {
      "id": "UHL5",
      "kind": "L",
-     "line": 80,
+     "line": 79,
      "text": "A third-party Turnip carrying patches 0009 and 0014 would run the native mesh path by default on the Fold 7, never tested on an 830, through the 830's AQE firmware (`gen80000_aqe.fw`, not the 840's `gen80200_aqe.fw`), which nothing read shows accepts the mesh packet; the patch itself says a missing AQE path hangs the GPU. Such a build is not for this phone without `TU_EXPERIMENTAL` set to leave `mesh_native` out.",
      "from_chain": [
       "D11.36",
@@ -87129,7 +86519,7 @@
     {
      "id": "UHL6",
      "kind": "L",
-     "line": 81,
+     "line": 80,
      "text": "The preemption record is the GMEM plus about 1.1–1.3 MiB on all three chips (750: 4,208 − 3,072 = 1,136 KiB; 830: 13,536 − 12,288 = 1,248; 840: 19,708 − 18,432 = 1,276), so preemption saves the whole tile memory, and the 830's four-times GMEM makes each preemption save about 3.2 times the 750's.",
      "from_chain": [
       "D11.37"
@@ -87146,7 +86536,7 @@
     {
      "id": "UHL7",
      "kind": "L",
-     "line": 82,
+     "line": 81,
      "text": "Mesa's model gives the A830 about 192 KiB of registers per SP (96 vec4 × 16 B × 64 lanes × 2 waves a pair = 196,608 B), 1,152 KiB for 6 SPs, and the 840 256 KiB per SP; a model, not a die figure.",
      "from_chain": [
       "D11.35",
@@ -87163,7 +86553,7 @@
     {
      "id": "UHL8",
      "kind": "L",
-     "line": 83,
+     "line": 82,
      "text": "With a quarter of the 830's GMEM and tiles capped at 2,016×2,032 px, the Adreno 750 needs roughly four times as many tiles for the same frame (rough; not computed with its own carve-outs).",
      "from_chain": [
       "D11.52"
@@ -87179,7 +86569,7 @@
     {
      "id": "UHO1",
      "kind": "O",
-     "line": 89,
+     "line": 88,
      "text": "The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26).",
      "how": "One cool session with Ocarina capped at 20, Developer options › Show refresh rate on, reading Banana Native's pace lines' panel value",
      "needs": "phone",
@@ -114629,7 +114019,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 601
+       "found_at_line": 602
       }
      ],
      "staged_as": [],
@@ -115487,7 +114877,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 647
+       "found_at_line": 648
       }
      ],
      "staged_as": [],
@@ -116364,38 +115754,9 @@
      "contradicts": []
     },
     {
-     "id": "KTD12",
-     "kind": "D",
-     "line": 38,
-     "text": "Every stored Ocarina log of this phone (1, 2 and 3 Dec 2026 and run A of 4 Dec; for example `2026-12-01-233021-...log` lines 160 and 164) prints `[auto] DM_VK_PUSH_AFTER_SET=1 because driver_id=8` and `draw path: push descriptors yes (32)`: driver `0x80320027` offers the same 32 push descriptors, so #661's triggering pattern occurs here, and the F7 build runs with the workaround on",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.1",
-     "belongs_to": "link 6; adds to D6.16, D6.4",
-     "links": [
-      6
-     ],
-     "chain_ids": [
-      "D6.16",
-      "D6.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KTD13",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "PR #661's cost on the Odin 3 at the Kokiri save: GPU 27.6–27.9 ms a frame with the workaround on, 27.6–28.1 ms off (five readings each); Turnip with it forced on 22.7 against 22.6 ms",
      "label": "[8E]",
      "labels": [
@@ -116421,7 +115782,7 @@
     {
      "id": "KTD14",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Neither `DM_VK_PUSH_AFTER_SET` (#661) nor `DM_VK_FS_NAN_ZERO` (#662) is in Banana's switch list on `android` at `f885e9e7` (`docs/env_switches.tsv`, read 5 Dec 2026): both live only in their open pull requests, and in the F7 build",
      "label": "[doc]",
      "labels": [
@@ -116447,7 +115808,7 @@
     {
      "id": "KTD15",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Clothes changing colour with distance, in Banana's issues: #301 (15 Nov 2026, Adreno 740, Qualcomm v863.1: NPC tunics white from a distance, red up close and green only while talking to the character; Keep cave walls no help; none of it on Turnip T30), #378 (16 Nov, Nubia Z80 Ultra, Snapdragon 8 Elite Gen 5, stock driver, v0.3.24: red that turns green on approach, no colour change on Turnip), #324 (15 Nov, Nubia Z70 Ultra, Snapdragon 8 Elite, system driver, v0.3.24: flickering vegetation and NPC clothes); all closed, none traced",
      "label": "[report]",
      "labels": [
@@ -116473,7 +115834,7 @@
     {
      "id": "KTD16",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "PR #661's tester saw Link's tunic switch between green and red at times on Qualcomm `0x80320048`, and not since the push workaround; untraced, so it only hints that the clothes reports share #661's cause",
      "label": "[8E]",
      "labels": [
@@ -116501,7 +115862,7 @@
     {
      "id": "KTD17",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "PR #662: the ground mist (pixel shader `5ad65c0eefd09c7f`) ray-marches a slab and divides by a density sum the game fades to exactly 0 at the Kokiri exit (`fp_c5[34]` = (2.8571, 0.99, 0, 0.1)), so it writes NaN with alpha 0; Adreno keeps the NaN and later passes spread it; the froxel fog held 0.01–0.04 there, no NaN; only 2 of the library's 42,848 entries (`5ad65c0eefd09c7f`, `04574e4e5bcc2948`) have that ray march; the fix writes NaN or infinite float colour outputs as 0 at load, on every driver, 16 stores a module",
      "label": "[doc]",
      "labels": [
@@ -116529,7 +115890,7 @@
     {
      "id": "KTD18",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Castle Town's dark-red column from the fountain, an orange-yellow wall bar and Temple of Time slabs: one tester reproduces the column every time on downloaded Qualcomm 819.2 and 837.6 drivers on an Adreno 740 and saw the slabs once on 837.6 before a GPU hang; Turnip does not show it, the maintainers' A/B at the plaza did not reproduce it, and no report names an Adreno 830 or a 512.800 driver (#409 comment, not opened here)",
      "label": "[other]",
      "labels": [
@@ -116555,7 +115916,7 @@
     {
      "id": "KTD19",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "A fixed fault: the fog's light classifier `9e6b00b050e30801` read 0 through every pointer loaded past the pool table's 64th entry, because a merge brought back a pool-table search cut to 6 steps (white veil, bleached Deku Tree cut scene); unrolling the search then made two mesh shaders abort Qualcomm's compiler (`std::bad_alloc`, about frame 1,800), so the search became a loop (Ocarina game note at `f885e9e7`)",
      "label": "[doc]",
      "labels": [
@@ -116583,7 +115944,7 @@
     {
      "id": "KTD20",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "Banana issue #495 (19 Nov 2026, AYN Odin 3 Ultra, 24 GB, Android 15, downloaded Qualcomm 891.14, v0.3.45): white flashing light on rocks, pillars and buildings and a pattern in the water in Zora's Domain; closed into #546, not traced",
      "label": "[8E]",
      "labels": [
@@ -116609,7 +115970,7 @@
     {
      "id": "KTD21",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "NX2navi, a PC recompile of the same game, copies every uniform range a submission binds from CPU-written pools at the start of its replay and binds the copy (`vk_usnap.c`), because the game rewrites per-object uniform blocks soon after submitting the frame that reads them (`docs/architecture.md`, raw file, `main`, read 5 Dec 2026); Banana binds such ranges in place, and how often its gates already prevent a wrong read is unmeasured",
      "label": "[doc]",
      "labels": [
@@ -116637,7 +115998,7 @@
     {
      "id": "KTD22",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "PR #790, merged into `android` on 2 Dec 2026: imports captured compute keys into the Android pipeline prewarm, only with `DM_VK_PREWARM_COMPUTE_SEED=1`; validated on Donkey Kong Bananza on an AYN Thor; no Ocarina seed exists",
      "label": "[doc]",
      "labels": [
@@ -116663,7 +116024,7 @@
     {
      "id": "KTL1",
      "kind": "L",
-     "line": 54,
+     "line": 53,
      "text": "#661's trigger is present on this phone (32 push descriptors, a 33-descriptor root material) and the F7 build has the workaround on by driver ID; so hard-edged sky shards seen on F7 builds 3 and 4 point to another cause (a draw skipped while it compiles, D6.30), unless the workaround misses a case the Odin 3 did not show. Whether the fault exists on `0x80320027` at all is still untested",
      "from_chain": [
       "D6.16",
@@ -116681,7 +116042,7 @@
     {
      "id": "KTL2",
      "kind": "L",
-     "line": 55,
+     "line": 54,
      "text": "The push workaround costs nothing measurable (at most 0.2 ms of a 28 ms frame on the Odin 3), so keeping it on costs no speed; only its picture effect needs a test",
      "from_chain": [],
      "from_staged": [
@@ -116695,7 +116056,7 @@
     {
      "id": "KTO1",
      "kind": "O",
-     "line": 61,
+     "line": 60,
      "text": "Whether driver `0x80320027` shows #661's Kokiri shards. Expected: yes, as it is an earlier build of the same 512.800 branch with the same 32 push descriptors",
      "how": "At a save between the big Kokiri roots on F7 build 4, screenshot pairs with `DM_VK_PUSH_AFTER_SET=0` and `=1` (each a restart through the game's switch file), on a warm cache",
      "needs": "Phone",
@@ -119406,37 +118767,9 @@
      "contradicts": []
     },
     {
-     "id": "KPD19",
-     "kind": "D",
-     "line": 45,
-     "text": "Texture pool reads work on this phone's driver `0x80320027`. The stored logs' `texture pool reads:` lines: the 1 Dec 2026 F7 log (`2026-12-01-233021-...log`, line 965) has 1 readback and 0 IDs; the 2 Dec log (`2026-12-02-162444-...log`) 302 readbacks and 2,221 IDs, then 602 and 3,879 (28–29 images made); run A of 4 Dec 51,902 readbacks and 444,401 IDs (107 images, 153.6 MiB); run E 62,102 and 438,870 (38 images, 98.6 MiB); no image was evicted and read again in runs A and E",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.1",
-       "heading": "",
-       "found_at_line": 296
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.1",
-     "belongs_to": "link 6; adds to D6.28 (the pool-read line); answers the section's \"cannot tell\"",
-     "links": [
-      6
-     ],
-     "chain_ids": [
-      "D6.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KPD20",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "On an Adreno 840 with Qualcomm's driver `0x8034a02c`, Banana's 128 KiB texture-use bitmap was never written by shaders while it sat in the same descriptor set as the pool's 2^20 sampled images (Link's house walls stayed black; Turnip V39 wrote it); every write landed with the bitmap in a set of its own, which is now set 2 binding 0 on every driver (`rendering.md`, \"Texture pool reads report nothing on Qualcomm's driver\")",
      "label": "[other]",
      "labels": [
@@ -119462,7 +118795,7 @@
     {
      "id": "KPD21",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "Banana's withdrawn v0.2.8 fix made an image for every texture slot written: Ocarina registers about 6,000 textures, giving 5,500–6,200 images and 3.0–3.7 GiB in Link's house (4.6–5.4 GiB of Vulkan memory) against about 1,400 and 1.6 GiB without, on both drivers, and a low-memory kill in Kokiri Forest. The design that replaced it reports read IDs through the bitmap, so a texture first read through the pool reads 0 for the frame that reports it (`rendering.md`, \"Textures read only through the pool were never made\")",
      "label": "[doc]",
      "labels": [
@@ -119488,7 +118821,7 @@
     {
      "id": "KPD22",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "v0.3.25 (15 Nov 2026) changed the shader translator (upstream nxnative's, PR #316). A game prepared earlier keeps its old shaders: its tile says \"Ready · update\" and its page shows a \"Shader update available\" card with an Update shaders button; a first Prepare gets the new shaders (release notes)",
      "label": "[doc]",
      "labels": [
@@ -119514,7 +118847,7 @@
     {
      "id": "KPD23",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "Fixes that live in the translated library, not the app: the grass wind flicker (blades shifting ten times a second, fixed by v0.3.25's translator), 46 depth-writing pixel shaders that exported the wrong register, and the fog's white veil; a library built by an older release keeps them. Not found in v0.3.25's notes or by search of `shaders.md`; needs the folder's source for each",
      "label": "[doc]",
      "labels": [
@@ -119540,7 +118873,7 @@
     {
      "id": "KPL1",
      "kind": "L",
-     "line": 55,
+     "line": 54,
      "text": "Rank 11 of the gold flash (pool-only textures black for a frame or two) cannot be a lasting fault on this phone: the driver writes the bitmap and Banana makes the read textures (thousands of IDs, about a hundred images, none evicted and re-read in runs A and E). It can still cost the frame that first reads a texture after a load, as on every driver",
      "from_chain": [
       "D6.16"
@@ -119558,7 +118891,7 @@
     {
      "id": "KPO1",
      "kind": "O",
-     "line": 61,
+     "line": 60,
      "text": "Whether this phone's Kokiri pond turns black as the camera rises (the reflection-cube fault of another runner on an Odin 3); expected: no, as DroidPlay's replay on `0x8032004a` drew it right and Banana has no report",
      "how": "Stand at the Kokiri pond in a cool, warm-cache session and pitch the camera up slowly; screenshots at three pitches",
      "needs": "The phone",
@@ -119817,37 +119150,9 @@
      "contradicts": []
     },
     {
-     "id": "KQD2",
-     "kind": "D",
-     "line": 28,
-     "text": "None of the five stored Ocarina logs of this phone (1, 2, 3 Dec and runs A and E of 4 Dec) has the #267 line `has no view of shape 0x9`; none of these sessions is recorded as reaching Castle Town",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/objects/02-gold-flash.md",
-       "section": "4.4",
-       "heading": "",
-       "found_at_line": 74
-      }
-     ],
-     "source_text": "[objects/02](../../research/objects/02-gold-flash.md), section 4.4",
-     "belongs_to": "link 6; adds to D6.16 (rank 4 unseen here so far)",
-     "links": [
-      6
-     ],
-     "chain_ids": [
-      "D6.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KQD3",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Banana's Vulkan replay threads ran with the game's flush-to-zero FPCR (`0x1000000`), which Qualcomm's pipeline compiles inherited; the host fixed it on 8 Nov 2026 (the Ocarina game note at `f885e9e7`, its over-bright picture entries)",
      "label": "[doc]",
      "labels": [
@@ -119873,37 +119178,9 @@
      "contradicts": []
     },
     {
-     "id": "KQD4",
-     "kind": "D",
-     "line": 30,
-     "text": "The fix is active on this phone: run A's log (4 Dec 2026) has one line `vk-replay: started with the game's FPCR 0x1000000, the host's (0) set`",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/objects/02-gold-flash.md",
-       "section": "4.5",
-       "heading": "",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[objects/02](../../research/objects/02-gold-flash.md), section 4.5",
-     "belongs_to": "link 6; adds to D6.16",
-     "links": [
-      6
-     ],
-     "chain_ids": [
-      "D6.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KQD5",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "Banana Native v0.2.9 (10 Nov 2026) made SGSR 1 the default upscaler, with FSR 1 a choice, both replacing Ocarina's slower built-in upscaler (release notes); the FSR 1 NaN fault of Qualcomm's driver therefore needs FSR 1 picked by hand",
      "label": "[doc]",
      "labels": [
@@ -119931,7 +119208,7 @@
     {
      "id": "KQD6",
      "kind": "D",
-     "line": 32,
+     "line": 30,
      "text": "With Keep cave walls on at every report, an Adreno 840 phone ran Ocarina at 5.4 fps; the option's own text in Stable says about 7 fps slower in the castle",
      "label": "[other]",
      "labels": [
@@ -119959,7 +119236,7 @@
     {
      "id": "KQD7",
      "kind": "D",
-     "line": 33,
+     "line": 31,
      "text": "A Galaxy S25 warm start on Qualcomm's driver rebuilt 3,634 graphics pipelines from the cache in 1.5 s with one draw skipped. The folder cites Banana issues #183 and #248; not found in their logs or comments, nor in #338's (#183's log ran a downloaded 842.8 driver, #248's post has none). Needs its log named",
      "label": "[lead]",
      "labels": [
@@ -119985,7 +119262,7 @@
     {
      "id": "KQD8",
      "kind": "D",
-     "line": 34,
+     "line": 32,
      "text": "With Shaders while playing off and a library not built in full, Banana skips the draws of missing shaders for good, not only until they are translated",
      "label": "[doc]",
      "labels": [
@@ -120011,7 +119288,7 @@
     {
      "id": "KQD9",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "Banana's mesh arena of one submission is bound whole as one storage buffer, so it cannot pass the device's `maxStorageBufferRange`: 128 MiB on an Adreno 740 with both Turnip V39 and Qualcomm 819.2; Hyrule Field asked 139.6 MiB in one submission and logged `some mesh workgroups were not drawn` (PR #620's description)",
      "label": "[other]",
      "labels": [
@@ -120040,7 +119317,7 @@
     {
      "id": "KQD10",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "PR #620 (mesh arena per batch) and PR #524 (Ocarina's 12 GB memory caps) were still open and not mergeable on the forge on 4 Dec 2026; #661 and #662 also read open and not mergeable that day",
      "label": "[doc]",
      "labels": [
@@ -120066,7 +119343,7 @@
     {
      "id": "KQD11",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "Run A's log (4 Dec 2026, F7 build, this phone) prints the lines the folder's table lists: `pipeline warmup (last 741.1 s): 1 pipelines waited (0 made in time, 1 timed out, 100 ms waiting), 2 draws skipped waiting`; 3 `not in the prewarm list` lines; and one `is a known damaged file: served as …` line (one of the three stand-ins the profile serves on a `.nup`)",
      "label": "[F7]",
      "labels": [
@@ -120095,7 +119372,7 @@
     {
      "id": "KQD12",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "PR #661 counted white pixels in two boxes over the Kokiri shards, at one save with the switch changed live: 5,045–5,142 and 2,037 with the push workaround off, 0 and 0 with it on (three screenshots)",
      "label": "[8E]",
      "labels": [
@@ -120123,7 +119400,7 @@
     {
      "id": "KQD13",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "PR #662, on an AYN Odin 3 Portal (Adreno 830, 16 GB, Android 15) with the system driver `0x80320048`: with `DM_VK_FS_NAN_ZERO=0` the mist cloud covered 0.6–0.8 % of the picture in saturated white in three screenshots, against 0.0 % with the profile's rows on Turnip",
      "label": "[8E]",
      "labels": [
@@ -120149,7 +119426,7 @@
     {
      "id": "KQD14",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Banana Native's lead maintainer answered issue #792 (\"why no updates\") on 2 Dec 2026: time is needed to sort out and test the last days' merges, and the new release is targeted for the following week",
      "label": "[doc]",
      "labels": [
@@ -120177,7 +119454,7 @@
     {
      "id": "KQD15",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "More than 100 pull requests were merged into Banana's `android` branch between 30 Nov and 2 Dec 2026, none of them in an APK",
      "label": "[doc]",
      "labels": [
@@ -120203,7 +119480,7 @@
     {
      "id": "KQD16",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "The kit already names the project's new home: `kit/watch/projects.json` watches `Wick3dPhant0m/BananaNative` (line 108) and the Ocarina manifest's `home` is the Wick3dPhant0m releases page (`kit/manifests/oot-switch2.json` line 22)",
      "label": "[doc]",
      "labels": [
@@ -120229,7 +119506,7 @@
     {
      "id": "KQL1",
      "kind": "L",
-     "line": 48,
+     "line": 46,
      "text": "The first release under the new key is aimed at the week of 7–13 Dec 2026, at or soon after the earliest date the notes allowed (12 Dec); a maintainer's target, not a date announced on the releases page. The save backup and pack export of L3.23 should be done before then",
      "from_chain": [
       "D18.3",
@@ -120246,7 +119523,7 @@
     {
      "id": "KQO1",
      "kind": "O",
-     "line": 54,
+     "line": 52,
      "text": "This phone's `maxStorageBufferRange` on `0x80320027`; expected 128 MiB or more, as on the Adreno 740's drivers, though no Adreno 830 figure is read",
      "how": "A Vulkan Hardware Capability Viewer report of the driver (STATE open item 1 already asks for one), or the line in Banana's log if it prints it",
      "needs": "The phone",
@@ -120770,7 +120047,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 393
+       "found_at_line": 394
       }
      ],
      "staged_as": [
@@ -120878,7 +120155,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 472
+       "found_at_line": 473
       }
      ],
      "staged_as": [],
@@ -120892,7 +120169,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 1091
+       "found_at_line": 1092
       }
      ],
      "staged_as": [
@@ -120952,7 +120229,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 393
+       "found_at_line": 394
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -120978,7 +120255,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 393
+       "found_at_line": 394
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -121004,7 +120281,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 393
+       "found_at_line": 394
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -121030,7 +120307,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 393
+       "found_at_line": 394
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -121056,7 +120333,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 393
+       "found_at_line": 394
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -122167,39 +121444,9 @@
      "contradicts": []
     },
     {
-     "id": "JHD3",
-     "kind": "D",
-     "line": 29,
-     "text": "Upstream DXVK 2.7 and 2.7.1 list `VK_KHR_pipeline_library` as required (`ENABLE_EXT(khrPipelineLibrary, true)` in `dxvk_device_info.cpp`, from commit 5a4d8921 of 2 Jun 2025), so `checkDeviceCompatibility()` refuses a GPU without it with \"Device does not support required feature 'khrPipelineLibrary'\"; in 2.4.1 and 2.6.2 the extension is Optional, and from 3.0 it is not required again (3a57d414). Read at the tags in DXVK's history.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/claims-ledger.md",
-       "section": "",
-       "heading": "Corrections made while writing",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"Corrections made while writing\"",
-     "belongs_to": "link 14; contradicts D14.3 for 2.7.x only: D14.3's \"every required extension is listed\" was judged against today's list, and 2.7.x requires one more that Qualcomm's 512.800.72 dump lacks (UUD7, staged)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.3"
-     ],
-     "contradicts": [
-      "D14.3"
-     ]
-    },
-    {
      "id": "JHD4",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "DXVK-GPLALL (Digger1955) was formerly called dxvk-gplasync-lowlatency, by its README as the DXVK track read it on 2 Dec 2026.",
      "label": "[doc]",
      "labels": [
@@ -122225,7 +121472,7 @@
     {
      "id": "JHL1",
      "kind": "L",
-     "line": 36,
+     "line": 35,
      "text": "On Turnip, which lists `VK_KHR_pipeline_library` (Mesa main `tu_device.cc`), the 2.7.x requirement changes nothing, so the V30 order of C14.4 stands. On Qualcomm's own driver an upstream 2.7 or 2.7.1 starts only if the driver or GameNative's wrapper supplies the extension: GameNative's public wrapper fakes it for DXVK from 2.7 (UUD9), which is why that fake exists, and 3.x would not need it. So in a Legacy System-driver fallback (C14.3), gplasync 2.7.1-1 is the one arm of C14.4's list that can fail at device creation, if it keeps upstream's requirement and the phone's wrapper does not fake it.",
      "from_chain": [
       "C14.3",
@@ -122244,7 +121491,7 @@
     {
      "id": "JHO1",
      "kind": "O",
-     "line": 42,
+     "line": 41,
      "text": "Whether the phone's Qualcomm driver 512.800.39, as GameNative's wrapper shows it, lists `VK_KHR_pipeline_library`, and whether dxvk-gplasync 2.7.1-1 keeps upstream 2.7.1's requirement. We expect the driver itself to lack it (the 512.800.72 dump of another 8 Elite phone does) and the wrapper to fake it, as the public wrapper does; no basis for gplasync.",
      "how": "The Vulkan capability report of open item 1 for the driver; gplasync's `dxvk_device_info.cpp` at its v2.7.1-1 tag; or the DXVK info log of a System-driver run, looking for \"Skipping: Device does not support required feature 'khrPipelineLibrary'\"",
      "needs": "phone (capability viewer) or reading only",

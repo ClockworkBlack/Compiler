@@ -72,7 +72,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | T3. Display timing tools | (the file as a whole) |
 | L1. Explicit broadcasts and certificate pinning | (the file as a whole) |
 | L2. GPLv3 Corresponding Source | (the file as a whole) |
-| L3. Banana Native's archives | (the file as a whole) |
+| L3. Banana Native's archives | D18.172 |
 | Sources read for this check | (the file as a whole) |
 
 ### README.md

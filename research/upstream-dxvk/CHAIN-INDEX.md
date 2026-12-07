@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 112; not cited yet: 116.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 112 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 114; not cited yet: 114.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 110 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -394,7 +394,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Proton and Valve | **not cited yet**; staged as YZD12 |
 | 3. Asynchronous shader compilation | D17.19 |
 | 4. DXVK-Sarek (older GPUs) | **not cited yet**; staged as ZFD10, ZFD9 |
-| 5. D7VK (Direct3D 7, 6, 5 and 3) | **not cited yet**; staged as ZFD11 |
+| 5. D7VK (Direct3D 7, 6, 5 and 3) | D14.168, D14.169 |
 | 6. Android packaging | **not cited yet**; staged as ZFD12 |
 | 7. Neighbours that DXVK works with | D15.32 |
 | 8. Choosing between upstream and a fork | **not cited yet**; staged as ZFD13 |
@@ -465,7 +465,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | On the Fold 7 | D14.35 |
 | Ecosystem | **not cited yet**; staged as ZFD16 |
 | Observations about upstream (not reported anywhere; filing is the owner's call) | D14.38 |
-| Corrections made while writing | **not cited yet**; staged as JHD2, JHD3 |
+| Corrections made while writing | D14.166 |
 | Earlier repository claims this folder changes | **not cited yet**; staged as ZFD12 |
 
 ### data/app-profiles.tsv

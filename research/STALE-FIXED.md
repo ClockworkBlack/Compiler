@@ -13,6 +13,7 @@ Step 5 of [the merge plan](../handoff/2026-12-06-merge/PLAN.md) folds the staged
 | `chain/05-heat.3.md` (D5.199, the part still standing) | The 2,400 / 2,438 to 2,745 / 2,841 MHz caps came at headroom 0.76–0.80 | They came from headroom 0.68 to 0.80 at thermal status 0, over the 500 status-0 lines of 3–4 Dec (D5.259; tranche 1, batch T01) |
 | `chain/05-heat.md` (D5.24) | Samsung's ceiling of about 2.0 GHz should make the overlay's dot red even when the phone is cool | At the top clocks on a cool start the dot was green (runs A and E); red came at caps of 1,996 or 2,227 MHz, at status 0 or 1, and at status 2 or 3 (D5.270; batch T01) |
 | `chain/11-gpu-and-qualcomm-driver.md` (D11.26) | The newest Vulkan specification is 1.4.369 | Vulkan-Docs' 1.4.370 spec update of 4 Dec 2026 is the newest, as the source pool read it on 6 Dec (D11.111; batch T02) |
+| `chain/18-banana-native.md` (D18.2) | Banana Native's GitHub account is suspended | Its GitHub repository has been unreachable since 8 Nov 2026; that the account was suspended is not established (report 14's check, L3) (D18.172; batch T03) |
 
 ## Stale statements fixed on 6 December 2026: links 21–45 moved into links 1–20
 
