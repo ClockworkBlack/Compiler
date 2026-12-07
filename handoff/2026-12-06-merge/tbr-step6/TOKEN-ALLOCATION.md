@@ -22,6 +22,7 @@ The Max row is the one in force. It comes from one wave in a cloud container tha
 | 2 | 7 Dec, 22:01–22:10 | Claude Code, cloud session (resume 19) | wave A: 5 Opus/high verifiers, Y15–Y19 (J29–J38), all at once; the lead only waited | 5 | notices 1,199,449 (206,689–267,436 each); logs 71,401,196 raw, 6,271,297 effective, $25.08 at list price, 420 requests (the lead 23 requests, 3,958,656 raw) | 39 % → 53 % (probe); the owner's check 53 % | 6 % → 8 % (probe); the owner's check 9 % | notices 85,675 (79,963–92,265); effective 447,950 (418,086–482,407) | not trusted (2 points): notices about 600,000, effective about 3.1M (2.1M–6.3M) | 2.8 five-hour (2.6–3.0), about 0.4 weekly |
 | 3 | 7 Dec, 22:12–22:21 | Claude Code, cloud session (resume 19) | wave B: 5 Opus/high verifiers, Y20–Y24 (J39–J47), all at once; the lead only waited and committed | 5 | notices 1,139,734 (194,427–256,167 each); logs 64,404,167 raw, 5,532,608 effective, $22.13 at list price, 388 requests (the lead 15 requests, 3,091,649 raw) | 53 % → 65 % (probe); the owner's check 65 % | 8 % → 10 % (probe); the owner's check 10 % (9 % after wave A) | notices 94,978 (87,672–103,612); effective 461,051 (425,585–502,964) | not trusted (2 points) | 2.4 five-hour (2.2–2.6), about 0.4 weekly |
 | 2+3 | 7 Dec, 22:01–22:21 | the two Claude Code waves together | 10 Opus/high verifiers | 10 | notices 2,339,183; effective 11,803,905; $47.21 | 39 % → 65 % | 6 % → 10 % (probe) | notices 89,968 (86,636–93,567); effective 453,996 (437,182–472,156) | not trusted (4 points, under 5): about 2.95M effective (2.36M–3.93M), ESTIMATED | 2.6 five-hour, about 0.4 weekly |
+| 4 | 7 Dec, 22:21–22:36 | Claude Code, cloud session (resume 19) | the lead alone, no agent: merge of the verdicts, two folds, 37 outside changes, check V42, regenerations, 376 tests, commits | 0 | logs 14,948,472 raw, 1,086,066 effective, $4.34 at list price, 61 requests (about 18,400 effective a request at a 250,000-token context) | 65 % → 67 % (probe) | 10 % → 10 % (probe) | effective about 543,000 (362,000–1,086,000 for a 2-point rise read as 1–3): too small a rise to calibrate, but inside rows 2–3's range | — | — |
 
 The lead's own turns fall inside each row and are not counted in the tokens column, so each per-point figure is a little high (ESTIMATED: under 10 %). A weekly rise of 7 points is just above the 5 points the skill needs before it trusts a plan-% change; the 5-hour rise of 37 points is firm.
 
@@ -39,6 +40,10 @@ The lead's own turns fall inside each row and are not counted in the tokens colu
 - **The owner's reading and the probe agree** on the 5-hour window at every check (53 %, 65 %); on the week they differ by one point at most, from rounding.
 - **The week** rose 4 points by the probe over both waves: still under 5. Against the 5-hour window it moved about 1 point for 6.5 five-hour points (ESTIMATED), so a week holds about 6.5 five-hour windows' worth, and one weekly point about 2.95M effective tokens (2.36M–3.93M).
 - **An Opus/high verifier** cost 2.4–2.8 five-hour points (2.6 on average) with the lead's share, and its notice count runs 195,000–267,000 tokens.
+
+### What row 4 adds (ESTIMATED from MEASURED counts)
+
+- **The lead's own work is cheap beside an agent's**: 61 requests for the whole write cost about 1.1M effective tokens, about 2.4 five-hour points at the calibrated 454,000 a point (the probe read 2), less than one Opus verifier (2.6). Each lead request re-reads the lead's context (about 250,000 tokens here) at a tenth of the price, so a long lead session grows dearer request by request; the skill's fresh-session check weighs that against the cost of a new session's first reads.
 
 ## The test in Claude Code (next session)
 
