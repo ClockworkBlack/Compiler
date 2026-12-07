@@ -218,9 +218,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dolphin-link17-02.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
-- **Labels used:** [F7] [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 28 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 19 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link17-03.md
 
@@ -269,14 +269,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: Dolphin's Vulkan back end at work (submission, passes on a tiler, caches, the Android swap chain) and the Android Gradle project
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 33 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 31 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-dolphin-link19-07.md
 
 - **Title:** expert/dolphin, link 19: Dolphin for Android's start-up, JNI, threads, storage, input, platform hooks and launch; where its config files live and how a game's INI is matched
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 29 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-08.md
 
@@ -290,7 +290,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: the end of the testing note, and Dolphin in 2026: releases, the Android app's year, the JIT, video, core threads, build, security, policy and open pull requests
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 21 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-10.md
 

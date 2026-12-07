@@ -3649,211 +3649,10 @@
    "from": ""
   },
   {
-   "id": "QOD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's Dual Core (speedhack), CPU Core, Video Backend and the memory-size items are not runtime-editable (`NOT_RUNTIME_EDITABLE_ARRAY`); a struck-through item shows \"This setting can't be changed while a game is running.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), sections 8 and 9",
-   "belongs_to": "link 19",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.11: compare before folding in"
-   ],
-   "text": "A driver zip is refused when `Build.VERSION.SDK_INT < minApi` (`GpuDriverHelper.kt`); meta.json `schemaVersion` must be 1",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 12",
-   "belongs_to": "link 19: held as D19.11",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QOD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The dialog's system-driver line comes from `getSystemDriverInfo()` (`GpuDriver.cpp`): the `VkDriverId` as a decimal number and `driverVersion` decoded with `VK_API_VERSION_MAJOR`, `MINOR` and `PATCH`. For the Fold 7's `0x80320027` that gives 0.800.39 (the major field is 7 bits), not Qualcomm's 512.800.39",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 12; the driver number from `research/STATE.md` [F7]",
-   "belongs_to": "link 19: on the phone Dolphin's \"0.800.39\" is the same 512.800.39 driver",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's game INIs load only while no game runs (`Settings.loadSettings()` `check`), and the video back end sees a surface only between `SurfaceChanged` and `SurfaceDestroyed`, with the core paused when there is none",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"Invariants\" (I3, I6)",
-   "belongs_to": "link 19",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Overlay control positions are absolute pixels per orientation; on a phone with two screens of different sizes the same landscape layout is used on both, so controls can be misplaced; Overlay Controls › Reset Overlay recomputes them for the current screen",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"Pitfalls\" (P7)",
-   "belongs_to": "link 19: on the Fold 7, play NFL Street on one screen, or reset the overlay after switching",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Settings opened from Dolphin's in-game menu are the global settings; per-game settings need the game list's long-press › Edit Game Settings, which is closed while a game runs",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"Pitfalls\" (P8)",
-   "belongs_to": "link 19: S19 per-game paths need the game stopped",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.55: compare before folding in"
-   ],
-   "text": "Dolphin's config layers, searched highest first: CurrentRun, Netplay, Movie, LocalGame, GlobalGame, CommandLine, Base (`SEARCH_ORDER`, `Source/Core/Common/Config/Enums.h`); a user's game INI (LocalGame) beats Dolphin's own (GlobalGame) and the global settings (Base)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 1",
-   "belongs_to": "link 19: GN7E69.ini in the user folder overrides GN7.ini (D19.55) key by key",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.55"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QOD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "If a layer's value fails to parse, `Config::Get()` returns the Info's default, not a lower layer's value (`TryParse<T>(*str).value_or(info.GetDefaultValue())`, `Config.h`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 5",
-   "belongs_to": "link 19: a typo in a GN7E69.ini value silently gives Dolphin's default, not the user's global choice",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.17: compare before folding in"
-   ],
-   "text": "Game INI sections map by a legacy table: `[Core]` → Main/Core, `[Video_Settings]` → GFX/Settings, `[Video_Hacks]` → GFX/Hacks, `[Video_Enhancements]` → GFX/Enhancements, `[Video]` → GFX/GameSpecific; else `[<System>.<Section>]`; anything else logs \"Unknown game INI option in section {}: {}\" (WARN, CORE) and is dropped (`GameConfigLoader.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.2",
-   "belongs_to": "link 19: refines D19.17; a key the kit puts in the wrong section shows only as that warning",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "QOD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3874,7 +3673,7 @@
    "id": "QOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:66",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3894,7 +3693,7 @@
    "id": "QOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:72",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6534,52 +6333,10 @@
    "from": ""
   },
   {
-   "id": "QVD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android is shrunk with `-dontobfuscate` ('Being able to get sensible stack traces from users is more important', `proguard-rules.pro`), so its Java and Kotlin stack traces from the phone keep their names.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 3",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QVD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Both Gradle build types of Dolphin for Android build the native code with `-DCMAKE_BUILD_TYPE=RelWithDebInfo` (`app/build.gradle.kts`), so even the debug APK compiles out debug-level native log lines unless the CMake option `FASTLOG` is set; the debug APK differs in `isJniDebuggable`, the `.debug` id and `BuildConfig.DEBUG`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 3",
-   "belongs_to": "link 19; new: a self-built debug APK does not give more native logs",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QVD33",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:67",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6600,7 +6357,7 @@
    "id": "QVL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:73",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6624,7 +6381,7 @@
    "id": "QVO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:79",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6641,7 +6398,7 @@
    "id": "QVO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:80",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6655,77 +6412,10 @@
    "from": "Dolphin 2609b on the phone"
   },
   {
-   "id": "QWD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.40: compare before folding in"
-   ],
-   "text": "Dolphin for Android sets its user directory to the app's external files directory (`getExternalFilesDir(null)`), or the legacy `dolphin-emu` folder at the root of external storage when legacy storage is allowed, write access is granted, the app folder is empty and the old folder exists (`preferLegacyUserDirectory()`, `DirectoryInitialization.kt`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 4",
-   "belongs_to": "link 19; refines D19.40 (where the kit's `f7 nfl push` must write)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android re-extracts its `Sys` folder into `filesDir/Sys` whenever the shared preference `sysDirectoryVersion` differs from the build's git revision (`DirectoryInitialization.kt`), so the first start after an update takes seconds longer.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 4",
-   "belongs_to": "link 19; new: the first start after the 2609b update is slower for this reason too",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's native threads attach themselves to the JVM on first use (`IDCache::GetEnvForThread()`, a `thread_local` that calls `AttachCurrentThread`), so a Kotlin callback from the core runs on that native thread; `MsgAlert()` blocks the calling thread until the user answers, except during boot, when alerts become toasts.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 5",
-   "belongs_to": "link 19; new: a panic dialog during play stops the emulated CPU until answered",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QWD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6743,362 +6433,10 @@
    "from": ""
   },
   {
-   "id": "QWD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On Android, Dolphin's \"NativeEmulation\" thread runs `NativeLibrary.Run()` (boot, then the host-job loop); the core starts its CPU and video threads; a \"HotkeyScheduler\" thread polls hotkeys every `POLL_INTERVAL_MS` = 5 ms (`Source/Android/jni/HotkeyScheduler.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 6",
-   "belongs_to": "link 19; new: Dolphin's thread names for a `top -H` read",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin commit `f0ef8001` ('Only poll for hotkeys while EmulationActivity is resumed and at least one supported hotkey is mapped', committed 19 Oct 2026) is not in tag 2609, so 2609b polls hotkeys every 5 ms for the whole session whether or not any hotkey is mapped.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 6",
-   "belongs_to": "link 19; new: a small constant CPU wake-up on the phone in 2609b",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android sets its cache directory to `context.externalCacheDir` (else `cacheDir`) and builds the shader-cache path under it (`D_SHADERCACHE_IDX` = cache + Shaders/, `FileUtil.cpp`), so its shader caches, covers and `gamelist.cache` live in the app's cache folder, and Android's Clear cache for the app removes the shader caches (the note's inference from the paths).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 10",
-   "belongs_to": "link 19; new: clearing Dolphin's cache resets every shader cache, a warm-up again",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's User Data › Export writes the user directory to `dolphin-emu.zip`; the cache folder is not part of it, so an export carries no shader cache. `Sys` and the GPU drivers are in internal `filesDir`; the manifest sets `requestLegacyExternalStorage` and `hasFragileUserData`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 10",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android adds game folders through the Storage Access Framework with a persisted read-only grant, and a rescan removes a folder that does not exist at that moment from the saved ISO paths (`GameFileCache.getFolderPaths(true)`), so the games disappear until the folder is added again.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 10",
-   "belongs_to": "link 19; new: a removed or unready SD card loses the NFL Street folder entry",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android passes controller events to the core and lets Android have them only if the core did not poll that input within `ACTIVE_INPUT_TIMEOUT` = 1000 ms (`ControllerInterface/Android/Android.cpp`); phone sensors are a separate 'Device Sensors' device.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 11",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C19.4: compare before folding in"
-   ],
-   "text": "Dolphin's touch-overlay positions are stored as pixels per control, controller type and orientation in the app's SharedPreferences, so the same 'landscape' layout is reused on the Fold's cover and inner screens; Overlay Controls › Reset Overlay recomputes them for the current display (the note's inference).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 11",
-   "belongs_to": "link 19; adds to C19.4 (play on the inner screen)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.56: compare before folding in"
-   ],
-   "text": "Dolphin's Android manifest sets `android:isGame=\"true\"`, `android:preferMinimalPostProcessing=\"true\"` on `EmulationActivity` and `<profileable android:shell=\"true\">`, so `simpleperf` can attach to a release build.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 13",
-   "belongs_to": "link 19; agrees with D19.56, adds the profiling hook",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.56"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C19.9: compare before folding in"
-   ],
-   "text": "Dolphin at master `44f6a703` uses no Android performance-hint session, game-state or game-mode reporting, sustained-performance mode, thermal listener or frame-rate request (no match under `Source/Android` or `Source/Core` for `PerformanceHint`, `setSustainedPerformanceMode`, `AThermal`, `setFrameRate`, `ANativeWindow_setFrameRate`, `preferredRefreshRate`), and nothing pins a thread to cores.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 13",
-   "belongs_to": "link 19; refines C19.9: Dolphin itself asks Android for nothing, so the panel rate and CPU placement are the system's",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `Core/PrecisionFrameTiming` defaults to false on Android 'for concern of increased power usage while on battery', and is not exposed in the Android UI (`DEFAULT_PRECISION_FRAME_TIMING`, `MainSettings.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 13",
-   "belongs_to": "link 19; new: a frame-pacing setting the phone runs without",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.40: compare before folding in"
-   ],
-   "text": "Dolphin starts a game from another app through `StartupHandler.getGamesFromIntent()`, reading in order `clipData` content URIs, `intent.data`, the string-array extra `AutoStartFiles` and the string extra `AutoStartFile` (`StartupHandler.kt`); only `MainActivity` and `TvMainActivity` call `HandleInit()`, and the game then goes to `EmulationActivity`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 14",
-   "belongs_to": "link 19; supports D19.40: the kit's launch of `.ui.main.MainActivity` with `AutoStartFile` is the route the code reads",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android requests no notification permission, asks for record-audio only when an emulated microphone needs it, sends an analytics start event only if analytics is enabled (opt-in dialog at first start), and has no update checker.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 14",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's logcat tags: 'Dolphinemu' for the core's log (`ConsoleListenerDroid.cpp`), 'DolphinEmuNative' for `MainAndroid.cpp`'s own lines, 'Dolphin' for Kotlin; read them with `adb logcat -s Dolphinemu DolphinEmuNative Dolphin`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 15",
-   "belongs_to": "link 19; new: the filter for every Dolphin read on the phone",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's core log goes to the console by default (`LOGGER_WRITE_TO_CONSOLE` true) at verbosity `LNOTICE`; per-type switches and Verbosity are in Settings › Config › Log, and Write Logs to File writes User/Logs/dolphin.log; levels above `LINFO` cannot be enabled in these builds.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 15",
-   "belongs_to": "link 19; new: Info-level lines (such as the swap-chain resize line) need Verbosity raised to Info",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's own lifecycle check on Android: with a game running, fold and unfold, rotate, switch apps and kill the process in the background; the game should pause and resume each time and, after a kill, resume from `temp.sav`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"How to check\"",
-   "belongs_to": "link 19; new: a fold test to run once NFL Street starts",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's Android code moving at the pin: `847ac88a` (custom drivers on any arm64 device with API 28 or later, merged 2 Dec 2026), `5e03c37c` (the Android-only `HK_MENU` hotkey, 22 Nov 2026) and the Kotlin and Compose conversion; the tree holds no Java source at the pin.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"In flux at the pin\"",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QWD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7123,7 +6461,7 @@
    "id": "QWD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7148,7 +6486,7 @@
    "id": "QWD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7173,7 +6511,7 @@
    "id": "QWD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7194,7 +6532,7 @@
    "id": "QWD25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7219,7 +6557,7 @@
    "id": "QWD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7244,7 +6582,7 @@
    "id": "QWD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7265,7 +6603,7 @@
    "id": "QWD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7286,7 +6624,7 @@
    "id": "QWD29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7311,7 +6649,7 @@
    "id": "QWL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7329,54 +6667,10 @@
    "from": "QWD7, QWD8, QUD13"
   },
   {
-   "id": "QWL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:70",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin asks Android for no performance hint, game mode, frame rate or core placement, so on the phone its frame rate and clocks are whatever One UI's defaults give an `isGame` app; a cap or heat behaviour in a Dolphin session comes from the system, not from Dolphin.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; refines C19.9",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.9",
-    "D19.56"
-   ],
-   "from": "QWD12, QWD13, D19.56, C19.9"
-  },
-  {
-   "id": "QWL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:71",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The kit's launch of `.ui.main.MainActivity` with `AutoStartFile` matches the code path Dolphin reads, so D19.40's untested launch is expected to start the game, provided the path is one Dolphin can open (a file path or a content URI with a read grant that reaches Dolphin's process).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to O19.1",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.40",
-    "O19.1"
-   ],
-   "from": "QWD15, D19.40"
-  },
-  {
    "id": "QWO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:77",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7877,33 +7171,10 @@
    "from": "QYD2, QYD7, QYD11, QYD18, D19.2, C19.1, QWD6"
   },
   {
-   "id": "QYL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:62",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin has no GPU-clock switch in any release, so the heat and clock questions of link 5 apply to Dolphin without an in-app lever; only the system decides the clock.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to C19.6",
-   "links": [
-    5,
-    19
-   ],
-   "touches": [
-    "C19.6",
-    "C5.1"
-   ],
-   "from": "QYD10, QWD13, C5.1"
-  },
-  {
    "id": "QYL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7926,7 +7197,7 @@
    "id": "QYO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31430,7 +30701,7 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 87,
+   "staged": 73,
    "nothing to fold in": 1
   },
   "expert/dxvk": {

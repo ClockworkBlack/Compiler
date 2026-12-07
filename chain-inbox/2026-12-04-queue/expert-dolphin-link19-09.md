@@ -59,7 +59,6 @@ These sections place every Dolphin change of 2026 against the releases, which is
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | QYL1 | The 2609b release that C19.1 asks for carries the TEV workaround and the driver-version fetch, but not the master-only changes of Oct–Dec 2026 (security bounds, hotkey battery fix, cheaper logging, Mali and any-vendor drivers); none of those changes a reason to pick a development build over 2609b for NFL Street. | QYD2, QYD7, QYD11, QYD18, D19.2, C19.1, QWD6 | link 19; supports C19.1 |
-| QYL2 | Dolphin has no GPU-clock switch in any release, so the heat and clock questions of link 5 apply to Dolphin without an in-app lever; only the system decides the clock. | QYD10, QWD13, C5.1 | link 19; adds to C19.6 |
 | QYL3 | By Dolphin's quarterly cadence a 2612 release is due about now; it will carry the master-only changes and possibly #14819, which D19.15 and L19.19 say changes Qualcomm workarounds; a release after 2609b needs its Qualcomm entries re-read before it replaces 2609b on the phone. | QYD4, QYD20, D19.15, L19.19 | link 19; adds to C19.3 |
 
 ## Open items

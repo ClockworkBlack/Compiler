@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 179; not cited yet: 88.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 87 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 193; not cited yet: 74.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 73 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -225,24 +225,24 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as QOD10 |
 | 2. Map | **not cited yet**; staged as expert-dolphin-link17-02 |
-| 3. The Gradle project, beyond the version table | **not cited yet**; staged as QVD30, QVD31, QVD32, QVD33 |
-| 4. Start-up and directory initialisation | **not cited yet**; staged as QWD1, QWD2 |
-| 5. The JNI bridge | **not cited yet**; staged as QWD3, QWD4 |
-| 6. Threads: who calls what | **not cited yet**; staged as QWD5, QWD6 |
+| 3. The Gradle project, beyond the version table | D19.264, D19.265 |
+| 4. Start-up and directory initialisation | D19.266, D19.267 |
+| 5. The JNI bridge | D19.268 |
+| 6. Threads: who calls what | D19.269, D19.270 |
 | 7. The emulation screen and its lifecycle | **not cited yet**; staged as QOD11, QOD12, QOD13, QOD14 |
-| 8. Settings: how an item reaches the core | D19.67, D19.70, D19.171 |
+| 8. Settings: how an item reaches the core | D19.67, D19.70, D19.171, D19.256 |
 | 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet**; staged as QOD19 |
-| 10. Storage | **not cited yet**; staged as QWD7, QWD8, QWD9 |
-| 11. Input | **not cited yet**; staged as QWD10, QWD11 |
-| 12. Custom GPU drivers | **not cited yet**; staged as QOD20, QOD21 |
-| 13. Performance-related platform integration: what is there and what is not | **not cited yet**; staged as QWD12, QWD13, QWD14 |
-| 14. Manifest, permissions, launching from other apps, TV, analytics | **not cited yet**; staged as QWD15, QWD16 |
-| 15. Build, install side by side, capture logs | **not cited yet**; staged as QWD17, QWD18 |
-| Invariants | **not cited yet**; staged as QOD22 |
-| Pitfalls | **not cited yet**; staged as QOD23, QOD24 |
+| 10. Storage | D19.271, D19.272, D19.273 |
+| 11. Input | D19.274 |
+| 12. Custom GPU drivers | D19.257, D19.258 |
+| 13. Performance-related platform integration: what is there and what is not | D19.275, D19.276 |
+| 14. Manifest, permissions, launching from other apps, TV, analytics | D19.277, D19.278 |
+| 15. Build, install side by side, capture logs | D19.279, D19.280 |
+| Invariants | D19.259, D19.260 |
+| Pitfalls | D19.261, D19.262 |
 | How to change it | **not cited yet**; staged as expert-dolphin-link17-02 |
-| How to check | **not cited yet**; staged as QWD19 |
-| In flux at the pin | **not cited yet**; staged as QWD20 |
+| How to check | D19.281, D19.282 |
+| In flux at the pin | D19.283 |
 | Terms | **not cited yet**; staged as expert-dolphin-link19-07 |
 | Not covered | **not cited yet**; staged as QWD21 |
 
@@ -259,9 +259,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Where the files live | (the file as a whole) |
 | 4. Layers and their precedence | D19.68, D19.69, D19.70, D19.71, D19.72 |
 | 5. Reading, setting, and reacting to changes | (the file as a whole) |
-| 6. How game INI files reach the config system | (the file as a whole) |
+| 6. How game INI files reach the config system | (inside it) |
 | · 6.1 Matching a game | (the file as a whole) |
-| · 6.2 Loading | (the file as a whole) |
+| · 6.2 Loading | D19.263 |
 | · 6.3 Saving | (the file as a whole) |
 | · 6.4 When the layers are loaded | (the file as a whole) |
 | 7. What the tree ships for one game family: NFL Street | (the file as a whole) |

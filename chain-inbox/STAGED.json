@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 636,
-  "logic": 54,
+  "data": 606,
+  "logic": 51,
   "open": 147,
-  "checked_src": 344,
+  "checked_src": 325,
   "checked_repo": 26,
   "contradictions": 5
  },
@@ -2355,249 +2355,9 @@
      "contradicts": []
     },
     {
-     "id": "QOD19",
-     "kind": "D",
-     "line": 51,
-     "text": "Android's Dual Core (speedhack), CPU Core, Video Backend and the memory-size items are not runtime-editable (`NOT_RUNTIME_EDITABLE_ARRAY`); a struck-through item shows \"This setting can't be changed while a game is running.\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), sections 8 and 9",
-     "belongs_to": "link 19",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD20",
-     "kind": "D",
-     "line": 52,
-     "text": "A driver zip is refused when `Build.VERSION.SDK_INT < minApi` (`GpuDriverHelper.kt`); meta.json `schemaVersion` must be 1",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 227
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 12",
-     "belongs_to": "link 19: held as D19.11",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QOD21",
-     "kind": "D",
-     "line": 53,
-     "text": "The dialog's system-driver line comes from `getSystemDriverInfo()` (`GpuDriver.cpp`): the `VkDriverId` as a decimal number and `driverVersion` decoded with `VK_API_VERSION_MAJOR`, `MINOR` and `PATCH`. For the Fold 7's `0x80320027` that gives 0.800.39 (the major field is 7 bits), not Qualcomm's 512.800.39",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 227
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 12; the driver number from `research/STATE.md` [F7]",
-     "belongs_to": "link 19: on the phone Dolphin's \"0.800.39\" is the same 512.800.39 driver",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD22",
-     "kind": "D",
-     "line": 54,
-     "text": "Dolphin's game INIs load only while no game runs (`Settings.loadSettings()` `check`), and the video back end sees a surface only between `SurfaceChanged` and `SurfaceDestroyed`, with the core paused when there is none",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "",
-       "heading": "Invariants",
-       "found_at_line": 266
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"Invariants\" (I3, I6)",
-     "belongs_to": "link 19",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD23",
-     "kind": "D",
-     "line": 55,
-     "text": "Overlay control positions are absolute pixels per orientation; on a phone with two screens of different sizes the same landscape layout is used on both, so controls can be misplaced; Overlay Controls › Reset Overlay recomputes them for the current screen",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 277
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"Pitfalls\" (P7)",
-     "belongs_to": "link 19: on the Fold 7, play NFL Street on one screen, or reset the overlay after switching",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD24",
-     "kind": "D",
-     "line": 56,
-     "text": "Settings opened from Dolphin's in-game menu are the global settings; per-game settings need the game list's long-press › Edit Game Settings, which is closed while a game runs",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 277
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"Pitfalls\" (P8)",
-     "belongs_to": "link 19: S19 per-game paths need the game stopped",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD25",
-     "kind": "D",
-     "line": 57,
-     "text": "Dolphin's config layers, searched highest first: CurrentRun, Netplay, Movie, LocalGame, GlobalGame, CommandLine, Base (`SEARCH_ORDER`, `Source/Core/Common/Config/Enums.h`); a user's game INI (LocalGame) beats Dolphin's own (GlobalGame) and the global settings (Base)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/08-config-and-game-inis.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 1",
-     "belongs_to": "link 19: GN7E69.ini in the user folder overrides GN7.ini (D19.55) key by key",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.55"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QOD26",
-     "kind": "D",
-     "line": 58,
-     "text": "If a layer's value fails to parse, `Config::Get()` returns the Info's default, not a lower layer's value (`TryParse<T>(*str).value_or(info.GetDefaultValue())`, `Config.h`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/08-config-and-game-inis.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 5",
-     "belongs_to": "link 19: a typo in a GN7E69.ini value silently gives Dolphin's default, not the user's global choice",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD27",
-     "kind": "D",
-     "line": 59,
-     "text": "Game INI sections map by a legacy table: `[Core]` → Main/Core, `[Video_Settings]` → GFX/Settings, `[Video_Hacks]` → GFX/Hacks, `[Video_Enhancements]` → GFX/Enhancements, `[Video]` → GFX/GameSpecific; else `[<System>.<Section>]`; anything else logs \"Unknown game INI option in section {}: {}\" (WARN, CORE) and is dropped (`GameConfigLoader.cpp`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/08-config-and-game-inis.md",
-       "section": "6.2",
-       "heading": "",
-       "found_at_line": 136
-      }
-     ],
-     "source_text": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.2",
-     "belongs_to": "link 19: refines D19.17; a key the kit puts in the wrong section shows only as that warning",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QOD28",
      "kind": "D",
-     "line": 60,
+     "line": 51,
      "text": "Patch and code sections (`[OnFrame]`, `[ActionReplay]`, `[Gecko]` and their `_Enabled` forms) are read by other code and change emulated behaviour",
      "label": "[doc]",
      "labels": [
@@ -2623,7 +2383,7 @@
     {
      "id": "QOL2",
      "kind": "L",
-     "line": 66,
+     "line": 57,
      "text": "A fold or unfold during an NFL Street session pauses and resumes the game on a new surface and swap chain; a timed floor run must stay on one screen, and a run that folds is void",
      "from_chain": [],
      "from_staged": [
@@ -2639,7 +2399,7 @@
     {
      "id": "QOO1",
      "kind": "O",
-     "line": 72,
+     "line": 63,
      "text": "Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save)",
      "how": "`git show 2609b:Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/settings/ui/SettingsFragmentPresenter.kt`, `installDriver`",
      "needs": "a PC",
@@ -7966,61 +7726,9 @@
      "contradicts": []
     },
     {
-     "id": "QVD31",
-     "kind": "D",
-     "line": 65,
-     "text": "Dolphin for Android is shrunk with `-dontobfuscate` ('Being able to get sensible stack traces from users is more important', `proguard-rules.pro`), so its Java and Kotlin stack traces from the phone keep their names.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 64
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 3",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QVD32",
-     "kind": "D",
-     "line": 66,
-     "text": "Both Gradle build types of Dolphin for Android build the native code with `-DCMAKE_BUILD_TYPE=RelWithDebInfo` (`app/build.gradle.kts`), so even the debug APK compiles out debug-level native log lines unless the CMake option `FASTLOG` is set; the debug APK differs in `isJniDebuggable`, the `.debug` id and `BuildConfig.DEBUG`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 64
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 3",
-     "belongs_to": "link 19; new: a self-built debug APK does not give more native logs",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QVD33",
      "kind": "D",
-     "line": 67,
+     "line": 65,
      "text": "Dolphin for Android's native CMake step copies `Data/Sys` into the app's assets (without Sys/Themes), so a Gradle build without it ships stale or no Sys data; lint does not fail the build (`abortOnError = false`).",
      "label": "[doc]",
      "labels": [
@@ -8046,7 +7754,7 @@
     {
      "id": "QVL1",
      "kind": "L",
-     "line": 73,
+     "line": 71,
      "text": "On the cover screen a landscape game needs a 90° or 270° turn (D19.51) and Dolphin asks for IDENTITY; if the phone's driver then returns `VK_SUBOPTIMAL_KHR` from the acquire, Dolphin waits for the GPU and resizes its swap chain on every frame, a far larger cost than the 1–3 ms compositor pass of D19.22. C19.4 (play on the inner screen, held the way that needs no turn) avoids both.",
      "from_chain": [
       "C19.4",
@@ -8066,7 +7774,7 @@
     {
      "id": "QVO1",
      "kind": "O",
-     "line": 79,
+     "line": 77,
      "text": "Whether Qualcomm's 512.800.39 (and Turnip) return `VK_SUBOPTIMAL_KHR` from `vkAcquireNextImageKHR` when Dolphin's IDENTITY swap chain is shown on a rotated surface",
      "how": "Turn on Dolphin's Video log at Info level, play a minute on the cover screen in landscape, and count 'Resizing swap chain due to suboptimal/out-of-date' lines in logcat",
      "needs": "adb, Dolphin 2609b, a game",
@@ -8075,7 +7783,7 @@
     {
      "id": "QVO2",
      "kind": "O",
-     "line": 80,
+     "line": 78,
      "text": "Whether `ShaderCompilerThreads = -1` (up to 4 workers on the 8 Elite) shortens NFL Street's compile stutter without heat cost",
      "how": "One cool session each with 1 and −1, Hybrid Ubershaders, with Show Frame Times on",
      "needs": "Dolphin 2609b on the phone",
@@ -8418,89 +8126,9 @@
    ],
    "lines": [
     {
-     "id": "QWD1",
-     "kind": "D",
-     "line": 35,
-     "text": "Dolphin for Android sets its user directory to the app's external files directory (`getExternalFilesDir(null)`), or the legacy `dolphin-emu` folder at the root of external storage when legacy storage is allowed, write access is granted, the app folder is empty and the old folder exists (`preferLegacyUserDirectory()`, `DirectoryInitialization.kt`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 76
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 4",
-     "belongs_to": "link 19; refines D19.40 (where the kit's `f7 nfl push` must write)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.40"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QWD2",
-     "kind": "D",
-     "line": 36,
-     "text": "Dolphin for Android re-extracts its `Sys` folder into `filesDir/Sys` whenever the shared preference `sysDirectoryVersion` differs from the build's git revision (`DirectoryInitialization.kt`), so the first start after an update takes seconds longer.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 76
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 4",
-     "belongs_to": "link 19; new: the first start after the 2609b update is slower for this reason too",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD3",
-     "kind": "D",
-     "line": 37,
-     "text": "Dolphin's native threads attach themselves to the JVM on first use (`IDCache::GetEnvForThread()`, a `thread_local` that calls `AttachCurrentThread`), so a Kotlin callback from the core runs on that native thread; `MsgAlert()` blocks the calling thread until the user answers, except during boot, when alerts become toasts.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 5",
-     "belongs_to": "link 19; new: a panic dialog during play stops the emulated CPU until answered",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QWD4",
      "kind": "D",
-     "line": 38,
+     "line": 35,
      "text": "Dolphin's `ContentHandler.kt` catches every exception around provider calls, because an exception escaping into native code 'leads to nasty crashes that often don't have stack traces that make sense'.",
      "label": "[doc]",
      "labels": [
@@ -8524,433 +8152,9 @@
      "contradicts": []
     },
     {
-     "id": "QWD5",
-     "kind": "D",
-     "line": 39,
-     "text": "On Android, Dolphin's \"NativeEmulation\" thread runs `NativeLibrary.Run()` (boot, then the host-job loop); the core starts its CPU and video threads; a \"HotkeyScheduler\" thread polls hotkeys every `POLL_INTERVAL_MS` = 5 ms (`Source/Android/jni/HotkeyScheduler.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 116
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 6",
-     "belongs_to": "link 19; new: Dolphin's thread names for a `top -H` read",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD6",
-     "kind": "D",
-     "line": 40,
-     "text": "Dolphin commit `f0ef8001` ('Only poll for hotkeys while EmulationActivity is resumed and at least one supported hotkey is mapped', committed 19 Oct 2026) is not in tag 2609, so 2609b polls hotkeys every 5 ms for the whole session whether or not any hotkey is mapped.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 116
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 6",
-     "belongs_to": "link 19; new: a small constant CPU wake-up on the phone in 2609b",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD7",
-     "kind": "D",
-     "line": 41,
-     "text": "Dolphin for Android sets its cache directory to `context.externalCacheDir` (else `cacheDir`) and builds the shader-cache path under it (`D_SHADERCACHE_IDX` = cache + Shaders/, `FileUtil.cpp`), so its shader caches, covers and `gamelist.cache` live in the app's cache folder, and Android's Clear cache for the app removes the shader caches (the note's inference from the paths).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 203
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 10",
-     "belongs_to": "link 19; new: clearing Dolphin's cache resets every shader cache, a warm-up again",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD8",
-     "kind": "D",
-     "line": 42,
-     "text": "Dolphin's User Data › Export writes the user directory to `dolphin-emu.zip`; the cache folder is not part of it, so an export carries no shader cache. `Sys` and the GPU drivers are in internal `filesDir`; the manifest sets `requestLegacyExternalStorage` and `hasFragileUserData`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 203
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 10",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD9",
-     "kind": "D",
-     "line": 43,
-     "text": "Dolphin for Android adds game folders through the Storage Access Framework with a persisted read-only grant, and a rescan removes a folder that does not exist at that moment from the saved ISO paths (`GameFileCache.getFolderPaths(true)`), so the games disappear until the folder is added again.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 203
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 10",
-     "belongs_to": "link 19; new: a removed or unready SD card loses the NFL Street folder entry",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD10",
-     "kind": "D",
-     "line": 44,
-     "text": "Dolphin for Android passes controller events to the core and lets Android have them only if the core did not poll that input within `ACTIVE_INPUT_TIMEOUT` = 1000 ms (`ControllerInterface/Android/Android.cpp`); phone sensors are a separate 'Device Sensors' device.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 215
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 11",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD11",
-     "kind": "D",
-     "line": 45,
-     "text": "Dolphin's touch-overlay positions are stored as pixels per control, controller type and orientation in the app's SharedPreferences, so the same 'landscape' layout is reused on the Fold's cover and inner screens; Overlay Controls › Reset Overlay recomputes them for the current display (the note's inference).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 215
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 11",
-     "belongs_to": "link 19; adds to C19.4 (play on the inner screen)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "C19.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QWD12",
-     "kind": "D",
-     "line": 46,
-     "text": "Dolphin's Android manifest sets `android:isGame=\"true\"`, `android:preferMinimalPostProcessing=\"true\"` on `EmulationActivity` and `<profileable android:shell=\"true\">`, so `simpleperf` can attach to a release build.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 237
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 13",
-     "belongs_to": "link 19; agrees with D19.56, adds the profiling hook",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.56"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QWD13",
-     "kind": "D",
-     "line": 47,
-     "text": "Dolphin at master `44f6a703` uses no Android performance-hint session, game-state or game-mode reporting, sustained-performance mode, thermal listener or frame-rate request (no match under `Source/Android` or `Source/Core` for `PerformanceHint`, `setSustainedPerformanceMode`, `AThermal`, `setFrameRate`, `ANativeWindow_setFrameRate`, `preferredRefreshRate`), and nothing pins a thread to cores.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 237
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 13",
-     "belongs_to": "link 19; refines C19.9: Dolphin itself asks Android for nothing, so the panel rate and CPU placement are the system's",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "C19.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QWD14",
-     "kind": "D",
-     "line": 48,
-     "text": "Dolphin's `Core/PrecisionFrameTiming` defaults to false on Android 'for concern of increased power usage while on battery', and is not exposed in the Android UI (`DEFAULT_PRECISION_FRAME_TIMING`, `MainSettings.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 237
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 13",
-     "belongs_to": "link 19; new: a frame-pacing setting the phone runs without",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD15",
-     "kind": "D",
-     "line": 49,
-     "text": "Dolphin starts a game from another app through `StartupHandler.getGamesFromIntent()`, reading in order `clipData` content URIs, `intent.data`, the string-array extra `AutoStartFiles` and the string extra `AutoStartFile` (`StartupHandler.kt`); only `MainActivity` and `TvMainActivity` call `HandleInit()`, and the game then goes to `EmulationActivity`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 248
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 14",
-     "belongs_to": "link 19; supports D19.40: the kit's launch of `.ui.main.MainActivity` with `AutoStartFile` is the route the code reads",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.40"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QWD16",
-     "kind": "D",
-     "line": 50,
-     "text": "Dolphin for Android requests no notification permission, asks for record-audio only when an emulated microphone needs it, sends an analytics start event only if analytics is enabled (opt-in dialog at first start), and has no update checker.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 248
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 14",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD17",
-     "kind": "D",
-     "line": 51,
-     "text": "Dolphin's logcat tags: 'Dolphinemu' for the core's log (`ConsoleListenerDroid.cpp`), 'DolphinEmuNative' for `MainAndroid.cpp`'s own lines, 'Dolphin' for Kotlin; read them with `adb logcat -s Dolphinemu DolphinEmuNative Dolphin`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "15",
-       "heading": "",
-       "found_at_line": 258
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 15",
-     "belongs_to": "link 19; new: the filter for every Dolphin read on the phone",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD18",
-     "kind": "D",
-     "line": 52,
-     "text": "Dolphin's core log goes to the console by default (`LOGGER_WRITE_TO_CONSOLE` true) at verbosity `LNOTICE`; per-type switches and Verbosity are in Settings › Config › Log, and Write Logs to File writes User/Logs/dolphin.log; levels above `LINFO` cannot be enabled in these builds.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "15",
-       "heading": "",
-       "found_at_line": 258
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 15",
-     "belongs_to": "link 19; new: Info-level lines (such as the swap-chain resize line) need Verbosity raised to Info",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD19",
-     "kind": "D",
-     "line": 53,
-     "text": "Dolphin's own lifecycle check on Android: with a game running, fold and unfold, rotate, switch apps and kill the process in the background; the game should pause and resume each time and, after a kill, resume from `temp.sav`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 305
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"How to check\"",
-     "belongs_to": "link 19; new: a fold test to run once NFL Street starts",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QWD20",
-     "kind": "D",
-     "line": 54,
-     "text": "Dolphin's Android code moving at the pin: `847ac88a` (custom drivers on any arm64 device with API 28 or later, merged 2 Dec 2026), `5e03c37c` (the Android-only `HK_MENU` hotkey, 22 Nov 2026) and the Kotlin and Compose conversion; the tree holds no Java source at the pin.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 314
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), \"In flux at the pin\"",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QWD21",
      "kind": "D",
-     "line": 55,
+     "line": 36,
      "text": "The Android-app note did not cover the OpenGL ES path (`EGLHelper.kt`), libadrenotools or the input-mapping dialogs, and measured nothing on a Fold 7; its fold and unfold sequence is read from the code.",
      "label": "[doc]",
      "labels": [
@@ -8978,7 +8182,7 @@
     {
      "id": "QWD22",
      "kind": "D",
-     "line": 56,
+     "line": 37,
      "text": "Dolphin's main config files under the user directory: Config/Dolphin.ini (`Main`), Config/GFX.ini (`GFX`: `[Hardware]`, `[Settings]`, `[Enhancements]`, `[Hacks]`, `[GameSpecific]` and others), the controller INIs, Logger.ini and RetroAchievements.ini; per-game overrides in `GameSettings/<ID>.ini`. On Android the user directory is set by the app.",
      "label": "[doc]",
      "labels": [
@@ -9006,7 +8210,7 @@
     {
      "id": "QWD23",
      "kind": "D",
-     "line": 57,
+     "line": 38,
      "text": "At master `44f6a703`, Dolphin's `Data/Sys/GameSettings/` holds 9 one-letter files, 1,435 three-character files, 403 six-character files and 37 revision files; a later file in the order of D19.53 replaces the same key from an earlier one, and there is no other wildcard syntax.",
      "label": "[doc]",
      "labels": [
@@ -9034,7 +8238,7 @@
     {
      "id": "QWD24",
      "kind": "D",
-     "line": 58,
+     "line": 39,
      "text": "Dolphin saves per-game settings only to the user's `<ID>r<rev>.ini` if that file exists, else `<ID>.ini`, never to a broader file ('it will likely cause issues with cheat codes and game patches'), and never saves controller systems except the Wii Remote source settings (`INIGameConfigLayerLoader::Save()`).",
      "label": "[doc]",
      "labels": [
@@ -9060,7 +8264,7 @@
     {
      "id": "QWD25",
      "kind": "D",
-     "line": 59,
+     "line": 40,
      "text": "Dolphin adds the game layers when the running game ID changes (not for `00000000`), before `System::Initialize()`, and `Core::Init()` re-runs `PopulateBackendInfo()` 'in case a GameINI overrides the video backend setting'.",
      "label": "[doc]",
      "labels": [
@@ -9088,7 +8292,7 @@
     {
      "id": "QWD26",
      "kind": "D",
-     "line": 60,
+     "line": 41,
      "text": "Dolphin's shipped NFL Street files at master: GNN.ini (GNNE69, GNNP69, NFL Street) sets `SafeTextureCacheColorSamples = 512` (default 128) and `ImmediateXFBEnable = False`; GN7.ini (GN7E69, GN7P69, NFL Street 2) sets `EFBAccessEnable = True` and `ImmediateXFBEnable = False`; there is no G.ini, no six-character or revision file for these IDs, and no file names NFL Street Reborn.",
      "label": "[doc]",
      "labels": [
@@ -9116,7 +8320,7 @@
     {
      "id": "QWD27",
      "kind": "D",
-     "line": 61,
+     "line": 42,
      "text": "Dolphin's emulation-side defaults include `AccurateFmadds` true (the one accuracy switch on by default), `FPRF`, `AccurateNaNs`, `FloatExceptions`, `DivByZeroExceptions`, `MMU` and `AccurateCPUCache` false, `Fastmem`, `PageTableFastmem`, `FastmemArena`, `JITFollowBranch` and `LargeEntryPointsMap` true (`MainSettings.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -9142,7 +8346,7 @@
     {
      "id": "QWD28",
      "kind": "D",
-     "line": 62,
+     "line": 43,
      "text": "Dolphin's GFX `Settings/SafeTextureCacheColorSamples` defaults to 128 (`GraphicsSettings.cpp`), `VertexLoaderType` to `Native`, `EnableGPUTextureDecoding` false, and `[Hacks]` `EFBEmulateFormatChanges` false and `VISkip` false.",
      "label": "[doc]",
      "labels": [
@@ -9168,7 +8372,7 @@
     {
      "id": "QWD29",
      "kind": "D",
-     "line": 63,
+     "line": 44,
      "text": "In Dolphin the highest layer that holds a key wins, key by key, so a user's GFX.ini change has no effect for a game whose shipped INI sets the same key; only the LocalGame and Base layers write files, and values read at boot or back-end start change only at the next boot.",
      "label": "[doc]",
      "labels": [
@@ -9196,7 +8400,7 @@
     {
      "id": "QWL1",
      "kind": "L",
-     "line": 69,
+     "line": 50,
      "text": "Dolphin's shader caches live in the app's cache folder, so Android's Clear cache, a storage clean-up tool, or a user-data export and import all leave NFL Street with empty caches; any of them makes the next session a warm-up, like a Dolphin update.",
      "from_chain": [],
      "from_staged": [
@@ -9210,43 +8414,9 @@
      ]
     },
     {
-     "id": "QWL2",
-     "kind": "L",
-     "line": 70,
-     "text": "Dolphin asks Android for no performance hint, game mode, frame rate or core placement, so on the phone its frame rate and clocks are whatever One UI's defaults give an `isGame` app; a cap or heat behaviour in a Dolphin session comes from the system, not from Dolphin.",
-     "from_chain": [
-      "C19.9",
-      "D19.56"
-     ],
-     "from_staged": [
-      "QWD12",
-      "QWD13"
-     ],
-     "belongs_to": "link 19; refines C19.9",
-     "links": [
-      19
-     ]
-    },
-    {
-     "id": "QWL3",
-     "kind": "L",
-     "line": 71,
-     "text": "The kit's launch of `.ui.main.MainActivity` with `AutoStartFile` matches the code path Dolphin reads, so D19.40's untested launch is expected to start the game, provided the path is one Dolphin can open (a file path or a content URI with a read grant that reaches Dolphin's process).",
-     "from_chain": [
-      "D19.40"
-     ],
-     "from_staged": [
-      "QWD15"
-     ],
-     "belongs_to": "link 19; adds to O19.1",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QWO1",
      "kind": "O",
-     "line": 77,
+     "line": 56,
      "text": "Whether the kit's `AutoStartFile` launch reaches the game on the phone, and with which path form",
      "how": "`adb shell am start -n org.dolphinemu.dolphinemu/.ui.main.MainActivity --es AutoStartFile <path>` with the image on the phone, then `adb logcat -s Dolphinemu DolphinEmuNative Dolphin`",
      "needs": "adb, Dolphin 2609b, the image on the phone",
@@ -10479,26 +9649,9 @@
      ]
     },
     {
-     "id": "QYL2",
-     "kind": "L",
-     "line": 62,
-     "text": "Dolphin has no GPU-clock switch in any release, so the heat and clock questions of link 5 apply to Dolphin without an in-app lever; only the system decides the clock.",
-     "from_chain": [
-      "C5.1"
-     ],
-     "from_staged": [
-      "QWD13",
-      "QYD10"
-     ],
-     "belongs_to": "link 19; adds to C19.6",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QYL3",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "By Dolphin's quarterly cadence a 2612 release is due about now; it will carry the master-only changes and possibly #14819, which D19.15 and L19.19 say changes Qualcomm workarounds; a release after 2609b needs its Qualcomm entries re-read before it replaces 2609b on the phone.",
      "from_chain": [
       "D19.15",
@@ -10516,7 +9669,7 @@
     {
      "id": "QYO1",
      "kind": "O",
-     "line": 69,
+     "line": 68,
      "text": "What 2609b holds beyond tag 2609, by commit",
      "how": "Fetch tag 2609b from GitHub into the Dolphin clone (`git fetch origin tag 2609b`) and list `git log refs/tags/2609..refs/tags/2609b --oneline`",
      "needs": "network access to GitHub",

@@ -174,3 +174,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 
 | Batch | Folded | Held | Kept staged | Lead's changes |
 |---|---|---|---|---|
+| V61 | 29 | 4 | 4 | QWL2, QWL3 and QYL2 (deferred-V56) folded with their premises QWD12, QWD13, QWD15 (here) and QYD10 (D19.254); the other 12 carried on in `deferred-V61.jsonl`; checked by the lead in the Dolphin clone: neither hotkey commit (`98c229ef`, `f0ef8001`) is in tag 2609, so QWD6 writes the opposite of its staged line (2609b most likely has no hotkey wake-ups); QWD20's merges 6b78bcf3 (PR 15071, 2 Dec) and 1c5badad (PR 15050, 29 Nov); QOD21's 0x80320027 decodes to 0.800.39 and the dialog shows only name and version (`SettingsFragment.kt` line 323); QWL3's launch route only on a newly created `MainActivity` (line 80); link 19's next page opened |

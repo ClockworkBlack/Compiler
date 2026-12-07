@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,239 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,206 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -69,9 +69,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.3.md` | 56,351 | 57,344 | 993 | **full** |
 | `18-banana-native.4.md` | 56,272 | 57,344 | 1,072 | **full** |
 | `18-banana-native.5.md` | 49,246 | 57,344 | 8,098 |  |
-| `19-dolphin-and-native-ports.md` | 57,972 | 57,344 | -628 | **full** |
-| `19-dolphin-and-native-ports.2.md` | 56,555 | 57,344 | 789 | **full** |
-| `19-dolphin-and-native-ports.3.md` | 49,707 | 57,344 | 7,637 |  |
+| `19-dolphin-and-native-ports.md` | 58,091 | 57,344 | -747 | **full** |
+| `19-dolphin-and-native-ports.2.md` | 56,624 | 57,344 | 720 | **full** |
+| `19-dolphin-and-native-ports.3.md` | 56,129 | 57,344 | 1,215 | **full** |
+| `19-dolphin-and-native-ports.4.md` | 10,598 | 57,344 | 46,746 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
 | `20-measurement.2.md` | 55,518 | 57,344 | 1,826 | **full** |
 | `research/STATE.md` | 30,168 | 32,768 | 2,600 |  |
@@ -88,7 +89,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 15 | 11 · 2 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (5), pool (3) | 54,564 B | - | D2.9, D2.22, D2.34, C2.7 |
 | 3 | 18 | 12 · 2 · 4 | 2026-12-04-queue-labels (17), 2026-12-04-queue (1) | 33,306 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, D3.21, L3.15 … |
 | 4 | 5 | 3 · 1 · 1 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 40,730 B | - | D4.2, D4.4, D4.14, C4.2, B4.10 |
-| 5 | 68 | 16 · 19 · 31 | 2026-12-04-queue-labels (39), 2026-12-04-queue (10), 2026-12-04-gemini-research (7) | 25,053 B | 1 | D5.3, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24, D5.25 … |
+| 5 | 67 | 16 · 18 · 31 | 2026-12-04-queue-labels (39), 2026-12-04-queue (9), 2026-12-04-gemini-research (7) | 25,053 B | 1 | D5.3, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24, D5.25 … |
 | 6 | 5 | 1 · 1 · 3 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 13,712 B | - | D6.2, C6.2 |
 | 7 | 40 | 14 · 11 · 15 | 2026-12-04-queue-labels (33), 2026-12-04-queue (4), 2026-12-05-expert-measurement-gaps (2) | 2,339 B | 1 | D7.5, D7.11, D7.12, D7.14, D7.15, D7.23, D7.25, D7.26 … |
 | 8 | 14 | 10 · 2 · 2 | 2026-12-04-queue (8), 2026-12-04-queue-labels (5), pool (1) | 32,746 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9, C8.6 … |
@@ -102,7 +103,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (4), pool (4) | 24,152 B | - | D16.20, D16.23 |
 | 17 | 7 | 6 · 0 · 1 | 2026-12-04-queue (5), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
 | 18 | 53 | 30 · 9 · 14 | 2026-12-04-queue-labels (37), pool (10), 2026-12-04-queue (6) | 8,534 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.32 … |
-| 19 | 293 | 267 · 15 · 11 | 2026-12-04-queue (266), 2026-12-04-queue-labels (26), pool (1) | 7,798 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
+| 19 | 260 | 237 · 12 · 11 | 2026-12-04-queue (233), 2026-12-04-queue-labels (26), pool (1) | 47,934 B | 1 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,727 B (full) | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
@@ -158,11 +159,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.21 | live | VOD13, ZAD2, ZDL1, ZFD18 | Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timel |
 | D14.30 | live | JGD8, JGD9, VED20, VND12 | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
 | D19.16 | live | QKD16, QPD5, QTD14, QTD15 | 2609b for Android starts on OpenGL, because that backend is added to the list first (the 'we prefer OpenGL' comment is on master only). Only the OpenGL backend  |
-| D19.55 | live | QKD7, QOD25, QTD23, QWD26 | Dolphin's own file for NFL Street 2, GN7.ini (GN7E69, GN7P69), differs by version. In 2606 to 2609b it turns EFB access on ('Avoids broken custom character port |
-| D19.56 | live | QWD12, QWL2, UPD7, UPL1 | Dolphin's Android manifest declares `android:isGame="true"` and no `android:appCategory` at tag 2603a (line 45), the installed release, and at 2609b (line 46). |
 | D2.9 | partly replaced | UXL1, VVD2, VXD23 | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so F |
 | D5.30 | partly replaced | TAL1, TAO4, TDL4 | **Partly replaced by D5.193: on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew its CPU cap row, and `f7 heat log` judges heat by thermal sta |
-| C5.1 | live | QYL2, TMO1, ZAL2 | **Start cool, every session.** A run that starts at thermal status 2 or more is void. Never test back to back. Measure unplugged, over wireless debugging |
 | D7.33 | live | KDD26, TGL2, XL4 | Banana Native's frame step in the F7 builds, v0.3.54's own (no F7 patch touches it). The hold is 60 / cap vsyncs of 1/60 s, the menu's 45 and 40 counting as 30; |
 | O9.2 | answered | TDL4, TJL1, YRO1 | **Answered by D5.74.** Was: "One logged Ocarina session from a cool start (run A), on build 4 with Automatic settings off" |
 | C10.1 | live | KCD15, TKO1, TSO1 | **Do not update the firmware yet.** It is one-way (binary 5 to 14 for good), gives the GPU almost nothing (no new clock control), likely keeps Samsung's CPU lim |
@@ -173,3 +171,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D13.35 | live | UYD5, UYO1, XLL2 | GameNative's Proton builds add, by their release notes: one SDK 28 build that supports 16 KB pages; userspace ntsync (ntsync-android) that prefers `/dev/ntsync` |
 | D14.15 | live | VBO1, VKD18, ZAD4 | The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the p |
 | D14.19 | live | VHD7, VND20, XOL2 | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |
+| D14.42 | live | BXO4, ZED19, ZED21 | DXVK's CI run #9562 for the 'Release 3.2' commit (1011dd9) succeeded and kept one artifact, dxvk-master-1011dd9… (49.1 MB, the Windows and Linux builds merged); |
+| L14.14 | live | VKL3, VOO2, ZAL1 | Keep 2.4.1-gplasync until a baseline exists: the hub's warning starts at 2.5, which brought both timeline semaphores (on KGSL's sync path) and a staging throttl |
+| O14.1 | live | VMO3, ZAO1, ZBO1 | Does each driver pass DXVK's 53 required rows, and which of hang mode's extensions (D14.37) has each? Refined by O14.17. |
