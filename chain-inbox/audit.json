@@ -46494,35 +46494,10 @@
    "from": ""
   },
   {
-   "id": "TTD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "Samsung's Battery protection, Basic mode, also runs the phone from the charger: charging stops at 100 % and starts again at 95 %; and a charger connected at or above the chosen limit keeps the level without charging (Samsung UK, 26 May 2026).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 5; adds to TSD55 (staged: Maximum mode) and D5.53",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46546,38 +46521,10 @@
    "from": ""
   },
   {
-   "id": "TTD34",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.45, L7.20: compare before folding in"
-   ],
-   "text": "DroidDeck's release notes (Droid-Deck/DroidDeck, main, re-read 4 Dec 2026): 0.6.7 says that after its frame-pacing changes \"a game held to a 60 fps limit drew 7.1 W instead of 9.5 W in testing\" (device not named); 0.7.11 adds \"a game holding 30 fps or more for 3 s moves off the fastest cores\" on every Snapdragon 8 Elite phone, and names the pin \"Hold the GPU at its top clock\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 5; adds to L7.20 (pacing and a cap cut power) and D17.45; device for the watts not named",
-   "links": [
-    5,
-    7,
-    17
-   ],
-   "touches": [
-    "D17.45",
-    "L7.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46599,7 +46546,7 @@
    "id": "TTL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46622,7 +46569,7 @@
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46645,7 +46592,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47707,36 +47654,10 @@
    "from": ""
   },
   {
-   "id": "TVD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.4: compare before folding in"
-   ],
-   "text": "DroidDeck's blog claimed that Samsung's Game Optimizing Service drops the GPU to about 300 MHz after about 10 minutes for apps it does not recognise; report 01 relays it with no link, and nothing has corroborated it",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-   "belongs_to": "link 5; adds to D4.4 (the same blog gave no method, and issue #64 saw the clamp hold whatever the package)",
-   "links": [
-    4,
-    5
-   ],
-   "touches": [
-    "D4.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TVD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47761,7 +47682,7 @@
    "id": "TVD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47787,7 +47708,7 @@
    "id": "TVD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47812,7 +47733,7 @@
    "id": "TVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47833,7 +47754,7 @@
    "id": "TVD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47860,7 +47781,7 @@
    "id": "TVD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47885,7 +47806,7 @@
    "id": "TVL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49530,35 +49451,10 @@
    "from": ""
   },
   {
-   "id": "TXD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.33: compare before folding in"
-   ],
-   "text": "DroidPlay Core PR 421 on a warm Galaxy Z Fold 8 (Adreno 840; thermal status 1 then 2; the GPU capped at 461–578 MHz from the second run): no render scale held 30 fps. Two interleaved rounds read 21.0 and 19.3 fps at 100 % (1440x810), 20.6–21.2 at 85, 75 and 65 %, and 25.2 and 20.7 at 50 % (854x480); the frame step stayed at 3 vsyncs except one 50 % run. Run length not stated (12 to 18 Nov 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-   "belongs_to": "link 5; adds to D5.33 (a Fold 8 warms within minutes) and YED6 (staged: the S25 Edge rows of the same PR)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49583,7 +49479,7 @@
    "id": "TXD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49609,7 +49505,7 @@
    "id": "TXD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49630,7 +49526,7 @@
    "id": "TXD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49654,31 +49550,10 @@
    "from": ""
   },
   {
-   "id": "TXD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Swap2-Native's own Ocarina note (POCO F7 Ultra, 16 GB, Qualcomm 891.11, Link's house, 8 Nov 2026): when free memory reached about 0.5 GB the major page faults rose from under 1,000 to 8,000–30,000 per 10 s, the kernel took up to 411 % of 800 % CPU, the frame rate fell to 1–15 fps and the CPU zones sat at 95–99 °C; \"The 98 C peaks and the 0.6-1.7 s frames of these runs come from this paging, not from a setting\". Read in the note, line 457.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; adds to XZD12 (staged: the kills and paging of the same runs)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TXD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49705,7 +49580,7 @@
    "id": "TXD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49731,7 +49606,7 @@
    "id": "TXD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49752,28 +49627,6 @@
     "D4.32"
    ],
    "from": ""
-  },
-  {
-   "id": "TXL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A hot CPU zone in a runner's log can be memory paging, not load: before reading heat from a session on the owner's phone, check its free memory and swap at the same moments, since the 1 Dec sessions held several GB in swap.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (C5.1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.1",
-    "D5.11"
-   ],
-   "from": "TXD28, XZD12, D5.11"
   },
   {
    "id": "UBD1",
@@ -50104,36 +49957,10 @@
    "from": "UBD5, C3.1, C18.3"
   },
   {
-   "id": "TMD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.18, D5.24: compare before folding in"
-   ],
-   "text": "Android's ADPF thermal guide (read 2 Dec 2026): `getThermalHeadroom` gains nothing from calls more often than about once a second (once every 10 s on older devices); its fallback heuristics for devices without their own map are 0.85 light, 0.95 moderate and over 1.0 severe; `getThermalHeadroomThresholds()` (API 35) gives the device's own map and a headroom listener needs API 36.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-   "belongs_to": "link 5; adds to D5.18 and D5.24: the runner's 0.85 dot is the guide's generic light line, not this phone's (its own lines: RD1, staged); staged again as TQD27",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.18",
-    "D5.24"
-   ],
-   "from": ""
-  },
-  {
    "id": "TMD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50158,7 +49985,7 @@
    "id": "TMD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50179,7 +50006,7 @@
    "id": "TMD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50206,7 +50033,7 @@
    "id": "TMD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50229,88 +50056,10 @@
    "from": ""
   },
   {
-   "id": "TMD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51, L5.27: compare before folding in"
-   ],
-   "text": "The Galaxy S24 FE behind D5.51's ×1.43 cooler gain (Cooler Master Cryo, lowest Wild Life Extreme loop 1,963 → 2,807) is an Exynos 2400e phone with an Xclipse 940 GPU (UL's device list, quoted in the notes' verification, new finding 8), so the one large clean cooler gain has no Snapdragon or Adreno behind it.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 5; refines D5.51 (labels it [other], chip not named) and L5.27's ×1.43",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51",
-    "L5.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "Clip-on coolers do not span the open Fold 7: the Cooler Master Cryo takes phones \"up to 90mm wide\" and the KryoZon S9 \"phones up to 92mm\", while the Fold 7 is 143.2 mm wide open and 72.8 mm folded (8.9 mm thick); folded, a clip fits by size only, with no fit or pressure check.",
-   "labels": [
-    "[doc]",
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 5; adds to S5.1 (the owner's cooler is magnetic, on its own plate); quotes read in the verification, cooling-charging-12",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, D5.53: compare before folding in"
-   ],
-   "text": "Two guides say Pause USB PD charging when gaming stays greyed out unless \"Fast charging\" is on (Settings › Battery › Charging; an Android Police page on a Galaxy S25+, 16 May 2026, and TechWiser, 24 Dec 2024).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 5; adds a condition to D5.53 and to run H (D5.31)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31",
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
    "id": "TMD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50333,36 +50082,10 @@
    "from": ""
   },
   {
-   "id": "TMD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51, S5.1: compare before folding in"
-   ],
-   "text": "The same blog relays a user who \"still saw early throttling with a 35W cooler and a 17°C battery\" (Reddit original not opened): a cold battery reading did not mean the chip stopped throttling.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Summary\"",
-   "belongs_to": "link 5; beside S5.1's never-pre-chill rule and the A54 owner in D5.51; needs the original post",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51",
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TMD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50388,7 +50111,7 @@
    "id": "TMD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50413,7 +50136,7 @@
    "id": "TMD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50432,226 +50155,10 @@
    "from": ""
   },
   {
-   "id": "TMD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "Samsung's foldable precautions (UK, 11 Oct 2021) ask users not to \"apply excessive pressure\" to the folding screen and not to add films or stickers to it.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 5; a limit on clamps and on a heavy cooler on the 4.2 mm half (S5.1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "A clip-on cooler and a controller that attaches to the phone exclude each other (pokde on the Cooler Master Cryo, 11 Oct 2024), and a reviewer's Fold 7 was too thin for a Backbone Pro (\"there was a gap between the phone and the back of the controller\"; Android Central, 22 Jul 2025), which named the GameSir G8 Plus and 8BitDo Ultimate Mobile as giving \"more support on the back\".",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 5; adds to staged TBL3 (a grip over the hot edge) and S5.1",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A reviewer's Fold 7 dims its screen \"more readily than competing devices\" when warm (Tech Advisor, 25 Jul 2025, in UK hot weather, no temperature given).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 5; screen dimming is one of Samsung's hot-phone steps (staged TAD12)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TMD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51: compare before folding in"
-   ],
-   "text": "A Nubia Z70 Ultra (Snapdragon 8 Elite) with two desktop CPU coolers on its front and back kept 99 % in Wild Life Extreme's stress test (best 6,641, lowest 6,575) and 99.2 % in Solar Bay Extreme; relayed by Wccftech (1 Aug 2026) from a deleted Reddit post.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Cooler against no cooler (3DMark stress tests)\"",
-   "belongs_to": "link 5; the upper bound of what cooling can return on this chip; adds to D5.51",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9, L5.18: compare before folding in"
-   ],
-   "text": "The note's charging-heat estimate: 11 W into the battery (17 W minus 6 W at the wall, a Galaxy S23 measurement PCMag relayed) at an assumed 85–95 % charge-path efficiency would add 0.55–1.65 W of heat; measured penalties of charging under load are far smaller (0 to 5 %), so the firmware most likely cuts charge current under load.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Estimate (inferred; working shown)\"",
-   "belongs_to": "link 5; against D5.9's 3–4 W budget; fits L5.18 (charge earlier, play unplugged)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9",
-    "L5.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The three published numbers of one stress run (best, lowest, mean) do not fix a phone's throttling time constant: the same fit gives an Honor Magic7 Pro 7.9 loops in Wild Life but 3.6 in Steel Nomad Light, and an Oppo Find N5 4.6 and 6.5 (Notebookcheck's figures, re-computed in the verification); a sharp drop after loop 1 and a straight taper fit the Fold 7's numbers as well as a curve with \"the floor by about loop 10\".",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Summary\"",
-   "belongs_to": "link 5; limits staged XUD6 (the time course) and the note's \"about 3 loops\"; arithmetic read in the verification, claim 28 and new finding 5; staged again as TND5",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TMD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.11, D11.40: compare before folding in"
-   ],
-   "text": "UL's crowd medians for the Fold 7 (owners' phones, uncontrolled, page \"Last updated: 2026-03-12\"): Steel Nomad Light stress stability 66 % on screen and 63 % unlimited.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"GPU stress tests on a Galaxy Z Fold 7\"",
-   "belongs_to": "link 5; above the reviewers' Steel Nomad Light 57.8 % (D11.40) and about 40 % (D1.11); quote read in the verification, claim 29",
-   "links": [
-    1,
-    5,
-    11
-   ],
-   "touches": [
-    "D1.11",
-    "D11.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TML1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "L5.27's ×1.0 to ×1.43 is borrowed across GPU makers: the ×1.43 came from an Exynos phone with a clip-on cooler, the ROG figure is void and the RedMagic fan gave nothing, so no cooler figure outside run E (RD31, staged) comes from an Adreno 830 phone, and the extreme case (TMD18) shows only that this chip need not throttle with enough cooling. Judge the owner's cooler by run E against run A, not by the borrowed multiplier.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.27, C5.4)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.4",
-    "D5.51",
-    "L5.27"
-   ],
-   "from": "TMD6, TMD18, D5.51, L5.27"
-  },
-  {
-   "id": "TML2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the open phone only a magnetic cooler on its own plate fits, as S5.1 has it; a clip-on would force folded play on the cover screen and press through the folded inner screen, which Samsung warns against.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (S5.1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1",
-    "S5.2"
-   ],
-   "from": "TMD7, TMD15, S5.1, S5.2"
-  },
-  {
    "id": "TMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50670,157 +50177,10 @@
    "from": "phone, a USB-C hub, the PPS charger"
   },
   {
-   "id": "TND1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "HotHardware (review of 4 Aug 2025): in 3DMark Sling Shot Extreme, a CPU and GPU test, a reviewer's Fold 7 scored below the older Galaxy S24 Ultra, and the review says \"thermal throttling probably pulled the Fold7 down\". No figure is given in the note.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"CPU throttling tests\"",
-   "belongs_to": "link 5; one more sign of early throttling beside XUD6 and D5.8",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51: compare before folding in"
-   ],
-   "text": "GSMArena's RedMagic 10 Pro (regular Snapdragon 8 Elite, built-in fan) held 57 % of its CPU peak with the fan on and 54 % with it off in a CPU stability test, as the RedMagic 10S Pro (same chip clocks as the Fold 7) held 56 % and 54 % (quote re-read in the note's verification file, claim 26). The note adds that the 10 Pro \"throttled severely under load in the first few minutes\" (not in the verification file).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"CPU throttling tests\"",
-   "belongs_to": "link 5; adds a second phone to D5.51's fan result: a fan barely moves the CPU's sustained share on this chip family",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android Authority (28 May 2026): a Motorola Razr Fold (Snapdragon 8 Gen 5) peaked at 37.9 °C (average 33.5 °C) in the Wild Life Extreme stress test against a reviewer's Fold 7's 39.2 °C (average 37.2 °C), and the Razr \"actually wins out over long-term stress tests\" (quotes as the verification file records them, claim 18, from an archived copy; sensor not named).",
-   "labels": [
-    "[F7-other]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Temperature ceilings under 3DMark stress\"",
-   "belongs_to": "link 5; adds to XUD8 (staged): a cooler-running foldable on a newer chip keeps more, so a low reading alone does not mean a low floor",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TND4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "Android Authority (17 Jan 2025), regular Snapdragon 8 Elite phones in 3DMark stress tests: a ROG Phone 9 peaked at 55.8 °C in X-Mode and \"kept performance steady\", but at 34.9 °C in its default mode with \"considerable performance throttling\"; an Honor Magic 7 Pro peaked at 50.1 °C and kept 46.8 % of its first score; a OnePlus 13 reached 45.8 °C and a realme GT7 Pro 47.7 °C. The verification file re-read the 45.8, 47.7, 50.1 and 55.8 °C peaks only.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Temperature ceilings under 3DMark stress\"",
-   "belongs_to": "link 5; adds the ROG pair to XUD8's 42.3–55.8 °C range (staged); fits D5.8",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The notes fit an exponential decay to Notebookcheck's three published Wild Life numbers (best 129.7, lowest 66.8, mean 77.4 fps over 20 loops): a time constant of 2.8 loops for a reviewer's Fold 7 against 4.3 for a Galaxy S25 Ultra. The verification file re-ran it and found the fit unstable (an Honor Magic7 Pro gives 7.9 loops in Wild Life but 3.6 in Steel Nomad Light; an Oppo Find N5 4.6 and 6.5) and that a sharp drop after loop 1 followed by a straight taper fits the same three numbers; without a model they show only that, if the run fell steadily from its first loop, loop 6 was at most 96.6 fps and loop 10 at most 83.4 fps.",
-   "labels": [
-    "[F7-other]",
-    "[8E]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Working for the derived figures (all inferred)\"",
-   "belongs_to": "link 5; refines XUD6 (staged): the time constant should not be used to rank phones or to time the floor; overlaps TBD6 (Notebookcheck's Fold 7 77.4 mean, 66.8 lowest)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TND6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9, D7.21: compare before folding in"
-   ],
-   "text": "The notes' room-temperature model: with the throttle point near 40 °C, the rise the body may take is 18 K at 22 °C, 10 K at 30 °C and 5 K at 35 °C, so at a fixed heat-loss coefficient the sustainable power falls 44 % at 30 °C and 72 % at 35 °C. A linear model; the verification file calls the causal part inference, untested on a Fold 7 (one uncontrolled 52 % against 22 % stress pair; a Fold 7 held 60 fps in Genshin for 30 minutes at 29 °C).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Working for the derived figures (all inferred)\"",
-   "belongs_to": "link 5; steeper than D5.9's \"about 0.2 W per degree above 22 °C\" (about 6 % of 3.5 W per degree against 5.5 % here at 30 °C: they agree); contested by D7.21",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.9",
-    "D7.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "TND7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50843,186 +50203,10 @@
    "from": ""
   },
   {
-   "id": "TND8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "Notebookcheck's \"Load\" watts are read with an external meter on the mains side of the charger (charger losses included), at maximum brightness, under the Burnout Benchmark (its method page, as the verification file quotes it): Galaxy S25 Ultra 13.81 / 16.69 W average / maximum, S25 Edge 14.72 / 16.57 W, S25 13.33 / 16.38 W. A Galaxy S24 Ultra (16.52 / 16.58 W), S24 (15.43 / 16.51 W) and Z Fold 6 (13.57 / 16.03 W) on other chips reach about the same 16.5 W, so it looks like a Samsung-wide ceiling at the plug, not this chip's own draw [inferred]. Nothing of the kind is published for a Fold 7.",
-   "labels": [
-    "[8E]",
-    "[other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; refines D5.9 (\"flat out ... 16.7 W at peak, as a whole phone\": it is at the charger, at full brightness) and TBL1 (staged)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "Notebookcheck's maximum-brightness battery runs under the Burnout Benchmark (S25 Ultra 3 h 43 min on 5,000 mAh, S25 Edge 3 h 37 min on 3,900 mAh, S25 3 h 02 min on 4,000 mAh with a CPU-only load after the phone \"overheated in the Burnout benchmark\") give a run-average battery draw of about 5.2, 4.2 and 5.1 W at an assumed 3.88 V: roughly a quarter to a third of the 16.4–16.7 W plug-side peak. The verification file recomputed 5.22, 4.18 and 5.12 W and warns that the ratio sets a battery-side mean against a plug-side peak.",
-   "labels": [
-    "[8E]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; the same-chip sustained draw behind D5.9's 3–4 W and TBL1's \"near a quarter of full power\" (staged)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Inner against cover screen on reviewers' Fold 7s: MyDrivers' battery tool at 300 nit (mixed load, 100 % to 20 %) ran 7 h 13 min 44 s on the cover screen and 5 h 53 min 18 s on the inner, about 1.89 against 2.32 W (+0.43 W) on 80 % of 17.07 Wh; GSMArena's Active Use Score 12 h 56 min cover against 11 h 44 min inner, about 1.32 against 1.46 W (+0.14 W). Watts are the note's conversion.",
-   "labels": [
-    "[F7-other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; adds two tests to TBD10's PhoneArena pair (staged): the open phone's screen costs about 0.1–0.45 W more",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TND11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "Notebookcheck's Galaxy Z Fold 6 (Snapdragon 8 Gen 3, with a vapour chamber; review of 19 Aug 2024) reached 50.8 / 51 °C at its hottest surface points and 43.8 / 43.3 °C on average under full load in a 22 °C room, against 42.1 / 42.5 °C and 35.1 / 35.3 °C for the Fold 7 in the same lab: the Fold 7's shell is held about 8.5 °C cooler at its hot spot, a mean rise of 13.2 against 21.6 K.",
-   "labels": [
-    "[F7-other]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; with TND4 and D5.8: the Fold 7 is throttled at a low surface temperature by setting, not only by its cooling; overlaps TBD2 (Notebookcheck's Fold 7 grid: 42.1 / 42.5 °C peak, 35.1 / 35.3 °C mean, 22 °C room)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "Electronics Cooling, \"A Figure of Merit for Smart Phone Thermal Management\" (Qualcomm and Stanford authors, 30 Nov 2015): for a 138 × 70 mm phone at a 45 °C skin limit \"the maximum power using an ideal CTS is limited to 3.8W\", and \"every 1°C skin temperature difference leads to 0.16 W change in power\" (quotes re-read in the verification file, claim 20). The note adds 2.2 W at a spreading coefficient of 0.5 and 3.5 W at 0.8, and 0.5–0.62 for commercial phones. Ambient not stated.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; one of the \"published work\" figures behind D5.9; report 12/07 dates the same source 2023 (see Corrections found)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "A University of Limerick manuscript (\"Active Cooling Of A Mobile Phone Handset\", undated copy): a 100 × 80 × 20 mm device with a 15 °C allowed rise (45 °C in a 30 °C room) at 8 W/m²K sheds about 2 W, smaller phones about 1 W, and \"limit the power dissipation within a mobile phone to between 1-2 W depending on size\"; a fan raised the allowable power from 1.2 to 1.9 W.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; a lower bound under D5.9's 3–4 W (a warmer room, a smaller allowed rise)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "A Siemens Simcenter simulation (blog of 22 May 2020) of a generic phone held at a uniform 45 °C: \"The total heat loss from the phone under these conditions is 3.88W\", the most it could shed; its stock model had a spreading coefficient of 0.764 at 1.57 W. Ambient not stated in the passage read.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; fits D5.9's 3–4 W",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TND15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51045,7 +50229,7 @@
    "id": "TND16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51071,7 +50255,7 @@
    "id": "TND17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51098,7 +50282,7 @@
    "id": "TND18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51120,37 +50304,10 @@
    "from": ""
   },
   {
-   "id": "TND19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9, L7.13: compare before folding in"
-   ],
-   "text": "basic-tutorials (20 Jul 2026) on a Dame Tech video: a REDMAGIC Astra 2 tablet (Snapdragon 8 Elite Gen 5, vapour chamber) drew about 20 W in Red Dead Redemption 2 through Winlator against just under 40 W on a ROG Xbox Ally X; GTA 5 at 720p \"Very High\" ran mostly above 70 FPS; the tablet passed 100 °C and throttled by the end.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; a translated PC game draws five times D5.9's budget on a newer chip: GTA V uncapped will not hold on a bare Fold 7 (supports L7.13)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.9",
-    "L7.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TND20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51176,7 +50333,7 @@
    "id": "TND21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51201,7 +50358,7 @@
    "id": "TND22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51226,7 +50383,7 @@
    "id": "TND23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51251,7 +50408,7 @@
    "id": "TND24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51276,7 +50433,7 @@
    "id": "TND25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51306,7 +50463,7 @@
    "id": "TND26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51334,7 +50491,7 @@
    "id": "TND27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51356,7 +50513,7 @@
    "id": "TND28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51381,7 +50538,7 @@
    "id": "TND29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51402,7 +50559,7 @@
    "id": "TND30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51427,7 +50584,7 @@
    "id": "TNL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51451,7 +50608,7 @@
    "id": "TNL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51472,7 +50629,7 @@
    "id": "TNL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51497,7 +50654,7 @@
    "id": "TNO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51518,7 +50675,7 @@
    "id": "TNO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -72796,7 +71953,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 201,
+   "staged": 189,
    "nothing to fold in": 15
   },
   "research/gamenative": {
