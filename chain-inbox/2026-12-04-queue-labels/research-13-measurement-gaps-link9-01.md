@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
 
-> **Slice:** `research-13-measurement-gaps-link9-01` · **Prefix:** `JB` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 4 data lines (as staged: 4 of 10) (marked `src` or `repo`)
+> **Slice:** `research-13-measurement-gaps-link9-01` · **Prefix:** `JB` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 4 of 10) (marked `src` or `repo`)
 
 The working tables add three usable facts: by the tuner's table (re-read at its public source) a performance core at 2.75 GHz does about 6 % more Dhrystone-rated work than a prime core at 2.44 GHz for 0.78 W against 1.25 W, and past 2.9 GHz a performance core gives 14 % more clock for at least 45 % more power (JBD1, JBD2); Perfetto's own source puts `power/gpu_frequency` in the atrace `freq` category, so the phone's System Tracing app may record the GPU clock with no computer, if One UI shows the app (JBD8, JBD9); and the statistics tables say how many frames, minutes and sessions a claim needs (JBD3–JBD6). The merge notes, the ledger's summary and its pointers hold no new fact; the merge notes' line that adb's GPU-clock read was never tried is contradicted by the phone (correction below). The prime core's speed per clock rests on a Dhrystone figure, so JBD1 is a lower bound for the prime core's work (JAD10, JAD11 in this batch).
 
@@ -26,8 +26,6 @@ The working tables add three usable facts: by the tuner's table (re-read at its 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | JBD7 | Perfetto's CPU-frequency page (google/perfetto main, `docs/data-sources/cpu-freq.md`, read 5 Dec): "The event is emitted only when the frequency changes. This might not happen for long periods of times", and "Perfetto doesn't currently record the initial cpu frequency when the trace is started". | [doc] | src | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "C. SQL (in the Perfetto UI's query box, or trace_processor_shell)" | link 11; for O11.3 and B10.4: a second with no row is a held clock (JBL1) |
-| JBD8 | Perfetto's predefined atrace categories (google/perfetto main, `src/traced/probes/ftrace/predefined_tracepoints.cc`, read 5 Dec): the `freq` list holds `power/cpu_frequency`, `power/gpu_frequency`, `power/clock_set_rate` and `power/cpu_frequency_limits` among others; the thermal list holds `thermal/thermal_temperature` and `thermal/cdev_update`. The phone's own traced_probes is Samsung's Android 16 build and may be older. | [doc] | src | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "D. Without a computer" | link 10; with D10.32: one category records the GPU clock |
-| JBD9 | Android's developer page on on-device tracing: phones on Android 9 or later include a System Tracing app that records Perfetto traces without a computer, by category, with a Long traces option and size and duration limits; the traces open in the Perfetto UI. Whether One UI 8 on the Fold 7 shows it (Developer options › System Tracing) and which categories it lists is unread. | [doc] | report | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "D. Without a computer" | link 10; beside D10.32 (adb route); JBO1 |
 | JBD10 | Under full GPU load the highest clock in a frequency trace is the cap, since KGSL applies the thermal and maximum limits before choosing a level; it fails when the GPU is not the limit (menus, capped light scenes), where the governor sits below the cap. On the 1 Dec log the clock equalled the cap in all 26 pace lines (JAD2). | [inferred] | report | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "C. SQL (in the Perfetto UI's query box, or trace_processor_shell)" | link 11; a way to read the cap for GameNative and Dolphin from a trace, beside XJL1's `thermal_pwrlevel` |
 
 ## Logic
@@ -35,7 +33,6 @@ The working tables add three usable facts: by the tuner's table (re-read at its 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | JBL1 | The GPU-frequency event, like the CPU one, fires only on a change (KGSL also sends it on wake and sleep), and Perfetto records no starting value, so a GPU-clock track can begin with a gap and a flat stretch is a held clock, not lost data; time-at-clock sums must start from the first event. | JBD7, XJD1, XJD8 | link 11 (O11.3) |
-| JBL2 | If One UI 8 shows the System Tracing app, ticking its CPU-frequency category should record the GPU clock with no computer, by Perfetto's category list; whether Samsung's build keeps that list is the test. | JBD8, JBD9, XJD6 | link 10 (D10.32) |
 
 ## Open items
 

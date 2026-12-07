@@ -31808,367 +31808,10 @@
    "from": ""
   },
   {
-   "id": "JCD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "Perfetto (google/perfetto main, `src/traced/probes/sys_stats/sys_stats_data_source.cc` line 435) has a GPU-frequency poll, config field `gpufreq_period_ms`, that reads exactly `/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq` for Adreno GPUs.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.32 (a second Perfetto route to the clock)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android 16's policy (LineageOS copy of `system/sepolicy`, lineage-23.0, `private/traced_probes.te` lines 95–97) lets Perfetto's `traced_probes` read only Android's own devfreq labels (`sysfs_devfreq_dir`, `sysfs_devfreq_cur`), while Qualcomm's reference policy labels `/class/devfreq` `vendor_sysfs_devfreq` (`genfs_contexts` line 77) and the kgsl folder `vendor_sysfs_kgsl`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; with JCD11 gives JCL2",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JCD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.4: compare before folding in"
-   ],
-   "text": "Perfetto's `thermal_period_ms` poll reads only `/sys/class/thermal/thermal_zone*/temp` and `type`; it skips every entry not starting with `thermal_zone`, so it never records cooling devices (`sys_stats_data_source.cc` lines 337–348, main).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; for B10.4's `f7 trace` config: the kgsl cooling device needs the `thermal/cdev_update` event or a sysfs read",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In Perfetto's predefined atrace categories (`src/traced/probes/ftrace/predefined_tracepoints.cc`, main, lines 196–208 and 380–381) the `freq` category includes `power/gpu_frequency` beside `cpu_frequency`, `clock_set_rate` and `cpu_frequency_limits`, and the `thermal` category is `thermal/thermal_temperature` and `thermal/cdev_update`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; a category-only recorder (JCD23) gets the GPU event through `freq`, if the phone's Perfetto build has the same list; staged again as JBD8",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JCD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.37: compare before folding in"
-   ],
-   "text": "Perfetto's battery-counter source (`android.power`, `battery_poll_ms`; `docs/data-sources/battery-counters.md`, main) says \"The presence and the resolution of these counters depends on the device manufacturer\", and its power-rail counters are documented as available on \"most Google Pixel smartphones\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; beside D7.37 and staged HD64 (no rails expected on a Samsung phone)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.4: compare before folding in"
-   ],
-   "text": "Perfetto's documentation (`docs/concepts/config.md`, main, lines 578–589): Ctrl+C \"is not propagated by ADB when using `adb shell perfetto`\"; start with `PID=$(perfetto --background)` and stop with `kill $PID`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; for B10.4: over wireless adb a background trace also survives a dropped connection [inferred]",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.4, D10.32: compare before folding in"
-   ],
-   "text": "Same Perfetto page (lines 256–273): a long trace needs `write_into_file: true`, a long `duration_ms` and an in-memory buffer of 32 MB or more; `file_write_period_ms` overrides the default drain period of 5 s.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; for B10.4 beyond a 60-second window (D10.32)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4",
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.4: compare before folding in"
-   ],
-   "text": "Perfetto's CPU-frequency page (`docs/data-sources/cpu-freq.md`, main, line 75): \"The event is emitted only when the frequency changes\", possibly not for long periods; KGSL likewise sends `power/gpu_frequency` only on a level change, wake and sleep (XJD1), so a flat line in a trace is a held clock, not missing data.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; how to read a B10.4 trace",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "The Android 16 compatibility document requires on handhelds \"[6.1/H-0-2] MUST expose a `/system/bin/perfetto` binary to the shell user\" and \"[6.1/H-0-6] The perfetto traced daemon MUST be enabled by default (system property `persist.traced.enable`)\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.32 (the tool is promised on the phone)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.33: compare before folding in"
-   ],
-   "text": "The same document's GPU-profiling block (7.1.4.6, H-1-1 to H-1-3): a handheld that declares `graphics.gpu.profiler.support` must also produce GPU counters and GPU render stages as Perfetto protobuf, not only the `power/gpu_frequency` tracepoint; the text names no debuggable-app condition.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
-   "belongs_to": "link 10; upgrades staged GD58 (a lead) and adds to HD52 and XJO1: the `getprop` also says whether a `gpu.counters` producer is promised (against D10.33's \"none found\")",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the perfetto-dev list (15 Feb 2022) a user of an SM8350 phone on Android 12 found \"no power/gpu_frequency event under /sys/kernel/tracing/events/, only kgsl/gpu_frequency\"; a Perfetto maintainer wrote (30 Dec 2022) that the GPU frequency event \"is not standardised across Android\" and works as intended only on Pixels.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
-   "belongs_to": "link 10 (and 11); tempers XJL2: the S25+ source has the `power/` event, but older Qualcomm kernels did not, so the phone's events folder must be looked at first (JCO1)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JCD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An Intel engineer wrote on the intel-xe list (22 Aug 2025) of \"a requirement to have the trace point available at d/evens/power/gpu_frequency for Android xTS\"; no test file or vendor-rule number was found.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 3",
-   "belongs_to": "link 10; a hint that Google's test suites check the event; needs the test source",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JCD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.4: compare before folding in"
-   ],
-   "text": "Android's on-device System Tracing app (Android 9 and later) records Perfetto traces with no computer, offers \"Long traces\" with a size and duration limit, and picks categories, not single events; whether One UI 8 shows it under Developer options is unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; a sofa route for B10.4 if JCD14's `freq` category holds on the phone (JCO5)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JCD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's `PowerMonitor` (API 35) can expose a \"GPU\" energy consumer, but only on phones with on-device power-rail monitors (ODPM); otherwise `getSupportedPowerMonitors` \"delivers an empty list\". It gives energy, not a clock; SM-F966U1 support is unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"Claims\"",
-   "belongs_to": "link 10; beside staged HD64 (`dumpsys powerstats`) and JCD15",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JCD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.33: compare before folding in"
-   ],
-   "text": "Android 16's `shell.te` (LineageOS copy, lineage-23.0, lines 7–14): the shell may list `debugfs_tracing_debug` folders on every build (`dir r_dir_perms`) but may read and write their files only inside `userdebug_or_eng`; so `ls` shows the `kgsl` trace events on a retail phone even where they cannot be switched on.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify](../../research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md), section 1",
-   "belongs_to": "link 10; refines D10.33 and XJD4: an `ls` of `events/kgsl` proves nothing, its label (`ls -Z`) does (JCO3)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "JCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32189,32 +31832,10 @@
    "from": "JCD1, JCD2, JCD4, D11.12, D10.30"
   },
   {
-   "id": "JCL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Perfetto's GPU-frequency poll (JCD11) reads a file under the kgsl and devfreq vendor labels that `traced_probes` is not granted in the reference policy, so on a retail Qualcomm phone it is expected to return nothing, and the clock comes from the `power/gpu_frequency` event, not the poll [inferred; Samsung's policy unread, and JCL1 shows it can be wider].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 10 (B10.4)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4",
-    "D10.32"
-   ],
-   "from": "JCD11, JCD12, XJD1, D10.32"
-  },
-  {
    "id": "JCL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32237,7 +31858,7 @@
    "id": "JCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32258,7 +31879,7 @@
    "id": "JCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32280,7 +31901,7 @@
    "id": "JCO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32297,7 +31918,7 @@
    "id": "JCO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32314,7 +31935,7 @@
    "id": "JCO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32331,7 +31952,7 @@
    "id": "JCO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32423,115 +32044,10 @@
    "from": "JFD1, JFD3, JFD4, D1.9, C7.3"
   },
   {
-   "id": "KZD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android 16 takes each app's CPU time per clock step from an eBPF counter (`#include <cputimeinstate.h>`, `android::bpf::getUidsUpdatedCpuFreqTimes`, `com_android_server_power_stats_CpuPowerStatsCollector.cpp` lines 19 and 99) and collects nothing when the kernel lacks it (`if (!mIsPerUidTimeInStateSupported)`, `CpuPowerStatsCollector.java` line 330; AOSP `android16-release` mirror, opened 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; behind `dumpsys batterystats --cpu` (XGD17)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android 16 estimates CPU power in three parts (`CpuPowerStatsProcessor.java` lines 359–369, AOSP `android16-release` mirror, opened 4 Dec 2026): a part whenever the CPU is on, a part per cluster while any of its cores runs, and a part per frequency scaling step times the time at that step.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; batterystats' CPU figure is only as good as the maker's power profile (KZD23)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's stock `power_profile.xml` (AOSP `android16-release` mirror, opened 4 Dec 2026, lines 20–29) gives currents in mA and says \"The default values are deliberately incorrect values. OEM's must measure and provide actual values before shipping a device\"; Android 16's CPU keys are `cpu.scaling_policy_power.policy<N>` and `cpu.scaling_step_power.policy<N>` (`PowerProfile.java` lines 524–525), the older `cpu.cluster_power.cluster` and `cpu.core_speeds.cluster` still parsed.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; `dumpsys batterystats --power-profile` (XGD17) shows whether Samsung filled them in",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android 16's `dumpsys powerstats` (`PowerStatsService.java` lines 256–268, AOSP `android16-release` mirror, opened 4 Dec 2026) prints \"available PowerEntities\", \"available Channels\" and \"available EnergyConsumers\": a phone with no power-monitoring hardware lists none (Android's power-stats HAL page, per the note).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; with KZD14; the HAL page itself was not re-opened here",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The kernel's per-clock energy table (the scheduler's energy model) sits in debugfs, so a user-build shell most likely cannot read it; the note marks this as from memory, not confirmed in the page it opened.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; needs the energy-model page's debugfs passage, or a try on the phone",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32557,7 +32073,7 @@
    "id": "KZD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32584,7 +32100,7 @@
    "id": "KZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32610,7 +32126,7 @@
    "id": "KZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32631,7 +32147,7 @@
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32656,7 +32172,7 @@
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32679,7 +32195,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32696,7 +32212,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32713,7 +32229,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32730,7 +32246,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32750,36 +32266,10 @@
    "from": "The Fold 7 kernel package (O10.9)"
   },
   {
-   "id": "JAD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.4, D10.32: compare before folding in"
-   ],
-   "text": "Perfetto's documentation (google/perfetto main, `docs/concepts/config.md`, read 5 Dec): by default the trace is kept in memory and written only at the end; `write_into_file: true` drains the buffers to the file every `file_write_period_ms` (default 5 s; under 100 ms is raised to 100 ms); \"The data rate of a typical trace is ~1-4 MB/s\"; for a long trace \"use an in-memory buffer size of 32MB or more\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery)\"",
-   "belongs_to": "link 10; for B10.4 (`f7 trace`), which D10.32 plans as 60 s only",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4",
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "JAD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32803,173 +32293,10 @@
    "from": ""
   },
   {
-   "id": "JAD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28: compare before folding in"
-   ],
-   "text": "Perfetto's `android.power` battery counters (charge, capacity percent, current, voltage) are polled through Android's health HAL, the current \"typically the average over a small window of time\", and \"The presence and the resolution of these counters depends on the device manufacturer\"; power rails are documented for most Google Pixel phones (google/perfetto main, `docs/data-sources/battery-counters.md`, read 5 Dec).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery)\"",
-   "belongs_to": "link 10; beside D10.28; GD66 (staged) says Samsung's cached battery values refresh only every 10–30 s",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Linux's device-tree binding for `capacity-dmips-mhz` (torvalds/linux master, `Documentation/devicetree/bindings/cpu/cpu-capacity.txt`, read 5 Dec): it is meant to \"capture a first-order approximation of the relative performance of CPUs\", and \"CPU capacities are obtained by running the Dhrystone benchmark on each CPU at max frequency\". So Qualcomm's 1,894 against 1,792 for the 8 Elite's prime and performance cores is a Dhrystone-style ratio.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-   "belongs_to": "link 10; qualifies XGD13 and GMD7 (staged): the 5.7 % is not a measured speed per clock",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JAD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Write-ups of Geekerwan's review of the standard Snapdragon 8 Elite (a OnePlus 13 review on Xenospectrum, a MacRumors forum post): the prime core (\"Oryon L\") has an 8-wide decoder and about 2.1 mm², the performance core (\"Oryon M\") a 4-wide decoder and about 0.9 mm²; the prime core scores about 8.9 in SPEC2017 integer at 4.32 GHz. The performance core's about 5.2 at 3.53 GHz was seen only in a search summary, so \"about 1.4 times the work per clock\" is a lead.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-   "belongs_to": "link 10; backs the lead XHD3 (staged); against XGD13's 5.7 %",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JAD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28: compare before folding in"
-   ],
-   "text": "`f7 doctor` saves `dumpsys performance_hint 2>&1 \\| head -n 200` (`kit/f7kit/doctor.py`, line 53), while Android 16's dump prints \"CPU Headroom Supported\" and \"GPU Headroom Supported\" only after the list of hint sessions (nine lines each, per the fact-check's reading of `HintManagerService.java`); with more than about twenty sessions open a saved doctor file ends before the headroom lines.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-   "belongs_to": "link 10; for XGO2 (staged) and D10.28: read the headroom lines with a fresh `grep -i headroom`",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.18: compare before folding in"
-   ],
-   "text": "In the tuner's file for the standard 8 Elite (helloklf/scheduler master, `scene9/9.0/ep/sun/8GEN4`, read 5 Dec) the step 3,072,000 kHz is in both the CPU 0–5 and the CPU 6–7 lists, so a `cat` of every policy's `stats/time_in_state` (two tables printed one after the other with no heading) can be split only by order; reading each policy folder with its name printed avoids that. The Fold 7's own step lists are unread.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-   "belongs_to": "link 10; for D10.18's two policies; JAO7",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.9: compare before folding in"
-   ],
-   "text": "Google's generic kernel configuration for Android 15 on kernel 6.6 (aosp-mirror/kernel_common, branch android15-6.6, `arch/arm64/configs/gki_defconfig`, read 5 Dec) sets `CONFIG_CPU_FREQ_STAT=y` (cpufreq `time_in_state`), `CONFIG_CPU_FREQ_TIMES=y` (per-process time at each clock) and `CONFIG_SCHEDSTATS=y` (`schedstat`). Which file the second creates, and whether adb may read it, is not established.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-   "belongs_to": "link 10; the phone's kernel is 6.6.57-android15 by its firmware (D10.9), unread on the phone itself",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android 16's power profile names its CPU entries `cpu.scaling_policy_power.policy<N>` and `cpu.scaling_step_power.policy<N>`, and still parses the older `cpu.cluster_power.cluster`, `cpu.core_speeds.cluster` and `cpu.core_power.cluster` (aosp-mirror/platform_frameworks_base, android16-release, `PowerProfile.java` lines 496–525, read 5 Dec).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-   "belongs_to": "link 10; what `dumpsys batterystats --power-profile` (XGD17, staged) would show of Samsung's per-step CPU watts",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32991,32 +32318,10 @@
    "from": ""
   },
   {
-   "id": "JAL5",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A traced run is a separate arm: until one A/B on the phone shows the same temperature slope with and without recipe A's trace, a floor verdict from a traced run does not stand for an untraced one.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (B10.4)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "B10.4"
-   ],
-   "from": "JAD9, JAD6"
-  },
-  {
    "id": "JAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33033,7 +32338,7 @@
    "id": "JAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33050,7 +32355,7 @@
    "id": "JAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33067,7 +32372,7 @@
    "id": "JAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33084,7 +32389,7 @@
    "id": "JAO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33101,7 +32406,7 @@
    "id": "JAO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33118,7 +32423,7 @@
    "id": "JAO7",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33275,60 +32580,10 @@
    "from": ""
   },
   {
-   "id": "JBD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "Perfetto's predefined atrace categories (google/perfetto main, `src/traced/probes/ftrace/predefined_tracepoints.cc`, read 5 Dec): the `freq` list holds `power/cpu_frequency`, `power/gpu_frequency`, `power/clock_set_rate` and `power/cpu_frequency_limits` among others; the thermal list holds `thermal/thermal_temperature` and `thermal/cdev_update`. The phone's own traced_probes is Samsung's Android 16 build and may be older.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"D. Without a computer\"",
-   "belongs_to": "link 10; with D10.32: one category records the GPU clock",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JBD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "Android's developer page on on-device tracing: phones on Android 9 or later include a System Tracing app that records Perfetto traces without a computer, by category, with a Long traces option and size and duration limits; the traces open in the Perfetto UI. Whether One UI 8 on the Fold 7 shows it (Developer options › System Tracing) and which categories it lists is unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"D. Without a computer\"",
-   "belongs_to": "link 10; beside D10.32 (adb route); JBO1",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "JBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33349,7 +32604,7 @@
    "id": "JBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33367,31 +32622,10 @@
    "from": "JBD7, XJD1, XJD8"
   },
   {
-   "id": "JBL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "If One UI 8 shows the System Tracing app, ticking its CPU-frequency category should record the GPU clock with no computer, by Perfetto's category list; whether Samsung's build keeps that list is the test.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 10 (D10.32)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": "JBD8, JBD9, XJD6"
-  },
-  {
    "id": "JBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33403,59 +32637,6 @@
    "links": [],
    "touches": [],
    "from": "The phone only"
-  },
-  {
-   "id": "NQD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link10-01.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "A Xiaomi 18 Pro (Adreno 845, Android 17) runs DroidDeck 0.6.7 with DroidDeck's own Turnip on both driver slots (DroidDeck issue #2041, as report 13's file 02 relays it); DroidDeck loads Turnip inside its own Linux runtime, so this says nothing about GameNative's adrenotools path",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[13-wine-proton/sources](../../research/13-wine-proton/sources.md), \"News and user reports\"",
-   "belongs_to": "link 10; adds to D7.29 (custom drivers on Android 17): a second Android 17 phone with a working Turnip, outside GameNative",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NQD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link10-01.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B10.8",
-    "touches B10.8, D10.44: compare before folding in"
-   ],
-   "text": "GPU acceleration in Android's Linux Terminal (gfxstream) was first seen on the Pixel 10 in an Android 16 QPR2 beta, exposing 47 of 142 Vulkan extensions (Gadget Hacks, 3 Jun 2026)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[13-wine-proton/sources](../../research/13-wine-proton/sources.md), \"News and user reports\"",
-   "belongs_to": "link 10; adds the figure to D10.44 (no Linux Terminal on the Fold 7) and B10.8 (rejected)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.8",
-    "D10.44"
-   ],
-   "from": ""
   },
   {
    "id": "NPD1",
@@ -33536,35 +32717,10 @@
    "from": ""
   },
   {
-   "id": "LCD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "In Linux 6.6, `cpufreq_set_policy()` sets each policy's limits from the aggregated PM QoS minimum and maximum requests and then emits the trace event `power/cpu_frequency_limits` with `min_freq`, `max_freq` and `cpu_id` (`drivers/cpufreq/cpufreq.c` line 2619; `include/trace/events/power.h` line 174); a QoS maximum change reaches it through `cpufreq_notifier_max()`, `handle_update()` and `refresh_frequency_limits()` (lines 1175–1210). So ftrace records the CPU cap, not only the clock, contrary to Gemini's T1 note that report 14's check passed. Read in torvalds/linux tag v6.6 on raw.githubusercontent.com, 5 Dec 2026; the Fold 7's own kernel (6.6.57-android15-8) is unread",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"T1. Perfetto trace config and SQL\"",
-   "belongs_to": "link 10 (what the shell can trace); adds to D10.32, and to XJD6 and HD50, which put this event's enable switch within the shell's reach",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "LCD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33585,7 +32741,7 @@
    "id": "LCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33603,37 +32759,10 @@
    "from": ""
   },
   {
-   "id": "LCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O7.1"
-   ],
-   "text": "Samsung's cap driver sets its limit as a `freq_qos` maximum request (D5.49; `cpufreq_limit.c` lines 545–546 in the Galaxy S25+ kernel, re-read 5 Dec 2026), which in Linux 6.6 ends in `power/cpu_frequency_limits` (LCD1). So a shell Perfetto trace with that event, beside `power/gpu_frequency`, would most likely record every CPU cap step with its time, with no polling of `scaling_max_freq` [inferred]. Untested on the Fold 7: its kernel and Samsung's SELinux labels for the event are unread",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (O7.1, GMO1, GMO2); link 10 (D10.32)",
-   "links": [
-    5,
-    7,
-    10
-   ],
-   "touches": [
-    "D10.32",
-    "D5.49",
-    "O7.1"
-   ],
-   "from": "LCD1, D5.49, XJD6"
-  },
-  {
    "id": "LCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -59350,13 +58479,13 @@
   "research/13-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 30,
+   "staged": 25,
    "nothing to fold in": 3
   },
   "research/13-wine-proton": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 12,
+   "staged": 11,
    "nothing to fold in": 3
   },
   "research/14-expert-measurement-gaps": {
@@ -59368,7 +58497,7 @@
   "research/14-gemini-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 23,
+   "staged": 21,
    "nothing to fold in": 1
   },
   "research/adreno-830": {

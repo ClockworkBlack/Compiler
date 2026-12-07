@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 4; cited by the chain: 2; not cited: 2.
-- Sections: 46; in the chain: 22; not cited yet: 24.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-gemini-measurement-gaps`): 0 ready to fold in, 0 need a label first, 23 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 46; in the chain: 24; not cited yet: 22.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-gemini-measurement-gaps`): 0 ready to fold in, 0 need a label first, 21 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -34,8 +34,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · C4. Proving a single thread is clock-limited, read-only | **not cited yet**; staged as GD55 |
 | · C5. SM8750 Oryon power figures and energy model | **not cited yet**; staged as GMD6 |
 | · C6. Dolphin and GTA V compared | **not cited yet**; staged as GML8 |
-| Part T: three tools we have not used | **not cited yet**; staged as GMD1, GMD14, GMD2, LCD1 |
-| · T1. Perfetto trace config and SQL | **not cited yet**; staged as GMD1, LCD1 |
+| Part T: three tools we have not used | (inside it) |
+| · T1. Perfetto trace config and SQL | D10.238 |
 | · T2. vulkan.gpuinfo.org for the Adreno 830 | **not cited yet**; staged as GMD14 |
 | · T3. AOSP display timing tools | **not cited yet**; staged as GMD2 |
 | Part L: platform and licence | (inside it) |
