@@ -379,14 +379,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
 - **Labels used:** [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 55 data, 4 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 37 data, 2 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 25 data, 6 logic, 7 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 18 data, 4 logic, 7 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
@@ -400,14 +400,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 10 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-ready.md
 
 - **Title:** research/13-measurement-gaps, link 7: what report 13 changes in the earlier positions
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-wine-proton-link10-01.md
 
@@ -428,7 +428,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/14-gemini-measurement-gaps, link 7: the raw Gemini answer, section by section
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 5 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-14-gemini-measurement-gaps-ready.md
 

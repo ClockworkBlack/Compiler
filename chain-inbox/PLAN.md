@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**2,963 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 30 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**2,934 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 27 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -16,11 +16,12 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `03-ocarina-runner.2.md` | 5,843 | 57,344 | 51,501 |  |
 | `04-what-to-build.md` | 57,418 | 57,344 | -74 | **full** |
 | `04-what-to-build.2.md` | 7,345 | 57,344 | 49,999 |  |
-| `05-heat.md` | 59,347 | 57,344 | -2,003 | **full** |
+| `05-heat.md` | 59,449 | 57,344 | -2,105 | **full** |
 | `05-heat.2.md` | 56,943 | 57,344 | 401 | **full** |
-| `05-heat.3.md` | 56,299 | 57,344 | 1,045 | **full** |
+| `05-heat.3.md` | 56,317 | 57,344 | 1,027 | **full** |
 | `05-heat.4.md` | 56,332 | 57,344 | 1,012 | **full** |
-| `05-heat.5.md` | 55,179 | 57,344 | 2,165 | **full** |
+| `05-heat.5.md` | 56,197 | 57,344 | 1,147 | **full** |
+| `05-heat.6.md` | 15,030 | 57,344 | 42,314 |  |
 | `06-ocarina-picture-and-build.md` | 56,373 | 57,344 | 971 | **full** |
 | `06-ocarina-picture-and-build.2.md` | 8,008 | 57,344 | 49,336 |  |
 | `07-thirty-fps-floor.md` | 59,229 | 57,344 | -1,885 | **full** |
@@ -54,7 +55,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `17-gamenative-settings.2.md` | 14,177 | 57,344 | 43,167 |  |
 | `18-banana-native.md` | 58,506 | 57,344 | -1,162 | **full** |
 | `18-banana-native.2.md` | 56,636 | 57,344 | 708 | **full** |
-| `18-banana-native.3.md` | 52,197 | 57,344 | 5,147 |  |
+| `18-banana-native.3.md` | 52,583 | 57,344 | 4,761 |  |
 | `19-dolphin-and-native-ports.md` | 57,953 | 57,344 | -609 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 56,495 | 57,344 | 849 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 45,590 | 57,344 | 11,754 |  |
@@ -74,20 +75,20 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 76 | 67 · 6 · 3 | 2026-12-04-queue-labels (59), 2026-12-04-queue (14), pool (3) | 16,532 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.8, D2.9, D2.11 … |
 | 3 | 129 | 107 · 17 · 5 | 2026-12-04-queue-labels (123), 2026-12-04-queue (6) | 58,295 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
 | 4 | 54 | 48 · 5 · 1 | 2026-12-04-queue-labels (40), 2026-12-04-queue (14) | 49,925 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.23, D4.24 … |
-| 5 | 282 | 193 · 61 · 26 | 2026-12-04-queue-labels (229), 2026-12-04-queue (34), 2026-12-04-gemini-research (7) | 2,620 B (full) | 3 | D5.1, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9, D5.10 … |
+| 5 | 252 | 169 · 56 · 25 | 2026-12-04-queue-labels (199), 2026-12-04-queue (34), 2026-12-04-gemini-research (7) | 43,796 B | 2 | D5.1, D5.3, D5.5, D5.6, D5.8, D5.9, D5.10, D5.11 … |
 | 6 | 92 | 72 · 17 · 3 | 2026-12-04-queue-labels (87), 2026-12-04-queue (5) | 50,307 B | - | D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.11, D6.13 … |
-| 7 | 293 | 218 · 53 · 22 | 2026-12-04-queue-labels (242), 2026-12-04-queue (48), 2026-12-05-expert-measurement-gaps (2) | 12,327 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
+| 7 | 294 | 218 · 53 · 23 | 2026-12-04-queue-labels (243), 2026-12-04-queue (48), 2026-12-05-expert-measurement-gaps (2) | 12,327 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
 | 8 | 53 | 38 · 13 · 2 | 2026-12-04-queue-labels (28), 2026-12-04-queue (24), pool (1) | 40,632 B | - | D8.1, D8.2, D8.9, D8.10, D8.14, D8.15, D8.16, D8.17 … |
-| 9 | 33 | 17 · 15 · 1 | 2026-12-04-queue-labels (20), 2026-12-04-queue (11), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8 |
-| 10 | 233 | 191 · 23 · 19 | 2026-12-04-queue-labels (202), 2026-12-04-queue (19), 2026-12-04-gemini-research (5) | 20,280 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
-| 11 | 303 | 239 · 45 · 19 | 2026-12-04-queue-labels (224), 2026-12-04-queue (70), 2026-12-05-fold7-reads (5) | 49,784 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
+| 9 | 31 | 15 · 15 · 1 | 2026-12-04-queue-labels (18), 2026-12-04-queue (11), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8 |
+| 10 | 231 | 190 · 22 · 19 | 2026-12-04-queue-labels (200), 2026-12-04-queue (19), 2026-12-04-gemini-research (5) | 20,280 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
+| 11 | 302 | 238 · 45 · 19 | 2026-12-04-queue-labels (223), 2026-12-04-queue (70), 2026-12-05-fold7-reads (5) | 49,784 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
 | 12 | 375 | 342 · 26 · 7 | 2026-12-04-queue (186), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (83) | 50,506 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
 | 13 | 250 | 214 · 28 · 8 | 2026-12-04-queue (189), 2026-12-04-queue-labels (49), pool (12) | 29,528 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
 | 14 | 484 | 406 · 56 · 22 | 2026-12-04-queue (452), 2026-12-04-queue-labels (23), pool (8) | 34,511 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 58 | 45 · 10 · 3 | 2026-12-04-queue (29), 2026-12-04-queue-labels (28), pool (1) | 39,718 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
 | 16 | 51 | 45 · 6 · 0 | 2026-12-04-queue-labels (35), 2026-12-04-queue (12), pool (4) | 39,238 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
 | 17 | 73 | 63 · 10 · 0 | 2026-12-04-queue-labels (40), 2026-12-04-queue (32), pool (1) | 42,483 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.15, D17.16 … |
-| 18 | 272 | 223 · 35 · 14 | 2026-12-04-queue-labels (222), 2026-12-04-queue (40), pool (10) | 4,693 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
+| 18 | 271 | 223 · 34 · 14 | 2026-12-04-queue-labels (221), 2026-12-04-queue (40), pool (10) | 4,307 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 323 | 283 · 29 · 11 | 2026-12-04-queue (286), 2026-12-04-queue-labels (36), pool (1) | 11,994 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 9,176 B | - | - |
 
@@ -142,8 +143,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
 | D5.8 | live | TDD12, THD20, TND1, TND11, TND4, TNL1 … (29) | The Fold 7 has no vapour chamber: Samsung replaced it with a graphene sheet. In ten published Wild Life stress runs of about 20 minutes on reviewers' phones (ev |
-| D5.9 | partly replaced | KZD30, TBL1, TBO3, TGL1, TJL1, TMD19 … (27) | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
 | C14.4 | live | JHL1, JMD1, JML1, JMO1, QED6, QEO2 … (27) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
+| D5.9 | partly replaced | TBL1, TBO3, TGL1, TJL1, TMD19, TND12 … (26) | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
 | D7.29 | live | NQD1, TQD2, TQD3, TQD5, TQL1, TRD24 … (22) | What an update to Android 17 would bring to a session, none of it before the update: a per-app memory limit (per process on One UI 9's base `CP2A.260605.016`, a |
 | C7.1 | live | JED2, JEL1, KDL1, KFD4, KGD9, KJD4 … (22) | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) Refined by C20.6. |
 | D11.35 | live | KCD12, UED18, UED19, UED20, UEL2, UHD11 … (19) | Only newer silicon has these: the Adreno 840's 18 MiB of GMEM (830: 12), reg_size_vec4 128 (830: 96), the GMU clock-control flag in Qualcomm's KGSL list, UBWC 6 |

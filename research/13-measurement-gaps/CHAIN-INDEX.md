@@ -2,15 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 7; not cited: 4.
-- Sections: 75; in the chain: 36; not cited yet: 39.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 36 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Files: 11; cited by the chain: 8; not cited: 3.
+- Sections: 75; in the chain: 40; not cited yet: 35.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 32 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind report 13
-- `notes/gap-gpu-clock-readers.md`: Other ways to read the GPU clock: Perfetto, thermal service, sysfs and vendor tools, without root
 - `notes/verification/README.md`: Fact-check files
 - `notes/verification/gap-gpu-clock-readers.verify.md`: Verification of gap-gpu-clock-readers.md (other ways to read the GPU clock without root: Perfetto, thermal service, sysfs, vendor tools)
 
@@ -82,16 +81,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.355 |
-| Claims | D5.356, D5.357, D5.358, D5.360 |
-| Verbatim quotes | (the file as a whole) |
+| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367 |
+| Verbatim quotes | D5.368 |
 | Measurement and working tables | (inside it) |
-| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | (the file as a whole) |
+| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369 |
 | · B. Device-tree model against the tuner's table (inferred) | D5.359 |
-| · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | (the file as a whole) |
+| · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | D5.364 |
 | · D. Worked estimates (inferred; every input labelled) | (the file as a whole) |
 | Levers | (the file as a whole) |
 | Readings to take once, on a cool phone | (the file as a whole) |
-| Contradictions with the earlier reports | (the file as a whole) |
+| Contradictions with the earlier reports | D5.370 |
 | Dead ends | (the file as a whole) |
 | Open questions | (the file as a whole) |
 | Sources | (the file as a whole) |
@@ -105,14 +104,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as KZD51 |
-| Claims | D5.271 |
+| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376 |
 | Verbatim quotes | **not cited yet**; staged as KZD37 |
-| Working tables | **not cited yet**; staged as JAD21, JBD3, JBD4, JBD5 … |
-| · A. The repository's derived numbers, with an honest interval (inferred) | **not cited yet**; staged as KYD1, KZD61, KZD62 |
+| Working tables | (inside it) |
+| · A. The repository's derived numbers, with an honest interval (inferred) | D5.377, D5.378 |
 | · B. How many frames, minutes and sessions (inferred) | **not cited yet**; staged as JBD3, JBD4, JBD5, JBD6 |
 | · C. Which unit to count | **not cited yet**; staged as JAD21 |
 | Levers | **not cited yet**; staged as XGD3 |
-| Contradictions with the earlier reports | **not cited yet**; staged as JAD1, JAD4, JAD5 |
+| Contradictions with the earlier reports | **not cited yet**; staged as JAD1 |
 | Dead ends | **not cited yet**; staged as JAO1 |
 | Open questions | **not cited yet**; staged as JAO1 |
 | Sources | **not cited yet** |
@@ -129,12 +128,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | **not cited yet**; staged as GD8, JCD1, JCD10, JCD11 … |
 | Verbatim quotes | **not cited yet**; staged as JCD1 |
 | What each source can and cannot show | **not cited yet**; staged as GD8 |
-| Recipes | **not cited yet**; staged as GMD1, HD49, JAD6, JAD7 … |
+| Recipes | (inside it) |
 | · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | **not cited yet**; staged as HD49, JAD6, JAD7, JAD8 |
 | · B. The 20-second smoke test (no config file) | **not cited yet**; staged as UGD17 |
 | · C. SQL (in the Perfetto UI's query box, or trace_processor_shell) | **not cited yet**; staged as GMD1, JBD10, JBD7 |
 | · D. Without a computer | **not cited yet**; staged as JBD8, JBD9 |
-| · E. Overhead and heat of tracing | **not cited yet**; staged as JAD9 |
+| · E. Overhead and heat of tracing | D5.379 |
 | The five-minute probe | **not cited yet**; staged as GD8 |
 | Levers | **not cited yet**; staged as JCD1 |
 | Contradictions with the earlier reports | **not cited yet**; staged as JCD5 |
@@ -156,9 +155,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | (the file as a whole) |
+| 1. Verdicts | D5.365, D5.366 |
 | 2. Statements as the final report should carry them | (the file as a whole) |
-| 3. New findings | (the file as a whole) |
+| 3. New findings | D5.380, D5.381 |
 | 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
 
 ### notes/verification/gap-error-bars.verify.md
@@ -171,7 +170,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Verdicts | D5.272 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
-| 3. New findings | D5.273 |
+| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md

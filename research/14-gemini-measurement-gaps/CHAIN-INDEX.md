@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 4; cited by the chain: 1; not cited: 3.
-- Sections: 46; in the chain: 18; not cited yet: 28.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-gemini-measurement-gaps`): 0 ready to fold in, 0 need a label first, 27 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Files: 4; cited by the chain: 2; not cited: 2.
+- Sections: 46; in the chain: 20; not cited yet: 26.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-gemini-measurement-gaps`): 0 ready to fold in, 0 need a label first, 25 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-gemini-report-as-received.md`: Report 14, part 01 (Gemini): the measurement-gaps report as received
 - `README.md`: Report 14 (Gemini, checked by Claude): error bars, the CPU side of the heat, three tools, platform and licence
 - `claims-ledger.md`: Report 14: claims ledger
 
@@ -28,10 +27,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · E2. Modeling GPU time against clock | **not cited yet**; staged as GML1 |
 | · E3. Pooling disparate pairs | **not cited yet**; staged as research-14-gemini-measurement-gaps-raw |
 | · E4. Run-to-run coefficient of variation | **not cited yet**; staged as research-14-gemini-measurement-gaps-raw |
-| Part C: the CPU side of the heat budget | **not cited yet**; staged as GD55, GMD12, GMD4, GMD6 … |
+| Part C: the CPU side of the heat budget | (inside it) |
 | · C1. Banana Native's threading model | **not cited yet**; staged as GMD12 |
 | · C2. SM8750 sysfs CPU cap nodes | **not cited yet**; staged as GMD4, LCD4 |
-| · C3. Throttling at status 0, lifting at status 1–2 | **not cited yet**; staged as GML2, LCD3 |
+| · C3. Throttling at status 0, lifting at status 1–2 | D5.383 |
 | · C4. Proving a single thread is clock-limited, read-only | **not cited yet**; staged as GD55 |
 | · C5. SM8750 Oryon power figures and energy model | **not cited yet**; staged as GMD6 |
 | · C6. Dolphin and GTA V compared | **not cited yet**; staged as GML8 |

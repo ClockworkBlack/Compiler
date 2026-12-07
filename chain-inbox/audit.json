@@ -35811,56 +35811,10 @@
    "from": ""
   },
   {
-   "id": "KZD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native's fixed tickers (audio 200 and 500 Hz, sensors 200 and 233 Hz, per report 12's evidence L4-8, which read them in the runner's source) wake every 2 to 5 ms, more often than KZD9's 9.1 ms cluster residency, so they most likely keep a CPU cluster from powering down between frames; single cores can still enter \"ret\". The watts are unknown.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5 (and 18); the ticker rates re-read in evidence L4, row L4-8",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.38: compare before folding in"
-   ],
-   "text": "Qualcomm's reference thermal tree for the SM8750 (`sun-thermal.dtsi`, LineageOS lineage-22.2, opened 4 Dec 2026, zone `cpu-0-0-0`, lines 319–366): trips at 95 °C (thermal HAL), 108 °C (pause that core), 110 °C (take it offline) and 115 °C (reset monitor), with a 135 °C thermal-engine entry.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5 (and 10); far above the skin's 45.0 °C SEVERE line (D5.38); Samsung's trips unread",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.38"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35884,31 +35838,10 @@
    "from": ""
   },
   {
-   "id": "KZD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Kuro Games' four changes to Wuthering Waves (two CPU: core scheduling and thread priority to lighten the big cores, and pipeline pre-compiling; two GPU) cut the monitored rails from 3,233 mW to 2,920 mW (9.68 %) on a Pixel 6 or later, per Google's developer story.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5; beside XGD15 (the same game's rail split)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35933,7 +35866,7 @@
    "id": "KZD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35961,7 +35894,7 @@
    "id": "KZD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35982,7 +35915,7 @@
    "id": "KZD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36007,7 +35940,7 @@
    "id": "KZD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36025,35 +35958,10 @@
    "from": ""
   },
   {
-   "id": "KZD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31: compare before folding in"
-   ],
-   "text": "`sched_setaffinity` fails with EPERM unless the caller's user ID matches the target thread's or it holds CAP_SYS_NICE (Linux man page), so the adb shell cannot pin another app's threads; affinity has to come from inside the app (`DM_VK_AFF_ALL` in Banana Native, the container's Processor Affinity in GameNative).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked)\"",
-   "belongs_to": "link 5; run K of D5.31; whether One UI keeps the mask is untested",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36080,7 +35988,7 @@
    "id": "KZD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36101,7 +36009,7 @@
    "id": "KZD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36122,7 +36030,7 @@
    "id": "KZD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36143,7 +36051,7 @@
    "id": "KZD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36164,7 +36072,7 @@
    "id": "KZD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36185,7 +36093,7 @@
    "id": "KZD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36211,7 +36119,7 @@
    "id": "KZD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36235,35 +36143,10 @@
    "from": ""
   },
   {
-   "id": "KZD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.52: compare before folding in"
-   ],
-   "text": "Ocarina's CPU share, estimated from the tuner's per-core watts, the hot 1 Dec frame-thread times and report 12's GPU and base figures: menus and light scenes at 30 fps about 0.1–0.5 W of 1.0–1.9 W; the heavy scene at the 2 GHz ceiling about 1.0 W (frame threads on performance cores) to 1.8 W (on prime cores) of 3.3–5.7 W, 20–44 %; a compile thread still running adds 0.45–0.85 W, 11–21 % of a 4 W budget. On the note's own numbers the encoder's 52.5 ms a frame exceeds a 20 fps frame's 50 ms, so the 20 fps case is not reachable at that ceiling; report 12's case C already had 1.3–2.0 W of CPU.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5; refines report 12's case C (beside D5.52, XGD9); as corrected in the note's verification file",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.52"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36287,38 +36170,10 @@
    "from": ""
   },
   {
-   "id": "KZD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.51, D5.42, D5.9: compare before folding in"
-   ],
-   "text": "Every core fully busy at the 1,996 / 1,958 MHz ceiling adds about 4.4 W above base (6 × 0.45 + 2 × 0.85 W); the same eight cores at free clocks draw about 16.5–17 W as a whole phone. Under the ceiling the CPU alone can fill a 3–4 W budget but not overshoot it many times.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 5; with D5.42 and D10.51 (the cap pairs), D5.9",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D10.51",
-    "D5.42",
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36344,7 +36199,7 @@
    "id": "KZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36362,77 +36217,10 @@
    "from": ""
   },
   {
-   "id": "KZD33",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The tuner's file notes under its performance-core table that six cores at 748.8 MHz and four at 1,152 MHz perform about the same, the latter using slightly less power (\"6c x 748800 和 4c x 1152000 性能接近，功耗后者还略低一丝\").",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Verbatim quotes\"",
-   "belongs_to": "link 5; the tuner's own reading of its table (XGD12)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD34",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "By the device tree's capacities, a performance core at 2,745.6 MHz does 2,746 × 1,792 = 4.92 million units of work against 2,438 × 1,894 = 4.62 million for a prime core at 2,438.4 MHz, 6 % more for 0.78 W against 1.25 W by the tuner's table, so the performance core would win by about 0.5 W for the replay thread; if the prime core is about 1.4 times as fast per clock (XHD3), the prime core does more work instead.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 5; answers report 12's open question (evidence W5) only on Dhrystone ratings; an A/B decides; staged again as JBD1 (read there in the tuner's file: src)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD35",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.52: compare before folding in"
-   ],
-   "text": "In menus the logged frame threads use about 10 % of one core (about 1.7 and 1.6 ms a frame at 30 fps, hot 1 Dec log), about 0.05–0.09 W, and even a further whole core of other threads gives about 0.5 W, so report 12's case A (CPU 0.5–1.0 W in menus) is high in its upper half.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 5; against report 12's power budget, section 4, case A (beside D5.52); small either way",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.52"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36455,84 +36243,10 @@
    "from": ""
   },
   {
-   "id": "KZD37",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.18, D5.7: compare before folding in"
-   ],
-   "text": "Android's `getThermalHeadroom` reference: values may exceed 1.0 \"but there is no implied mapping to specific thermal status levels beyond that point\"; values on (0.0, 1.0] \"may be expected to scale linearly with temperature\"; calling it more often than about once a second has no benefit. Every 1 Dec reading in report 12 is above 1.0.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; limits D5.18 above 1.0 (D5.7's 1.13 to 1.05)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.18",
-    "D5.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD38",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.1",
-    "touches O9.1: compare before folding in"
-   ],
-   "text": "Android's `getThermalHeadroomThresholds` (API 35): with several sensors \"the minimum threshold is taken\"; a live headroom past a threshold is not guaranteed to come with that status; from Android 16 (Baklava) the map \"can change between calls\". The phone is SDK 36, so the map should exist.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; O9.1 (the thresholds) and KZD2",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "O9.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD39",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android 16's `ThermalManagerService` (AOSP `android16-release` mirror, opened 4 Dec 2026): skin samples are kept in a ring of 30 (`RING_BUFFER_SIZE`, line 1880), a forecast needs 3 (`MINIMUM_SAMPLE_COUNT`, line 2058), and sampling stops and its samples are cleared after 10 s without a headroom call (`INACTIVITY_THRESHOLD_MILLIS = 10000`, line 1881), so a reading with no forecast is the last one-second sample, not an average.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; adds to XGD10 and GD3 (the 10 s clearing is new)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZD40",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36557,7 +36271,7 @@
    "id": "KZD41",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36578,7 +36292,7 @@
    "id": "KZD42",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36604,7 +36318,7 @@
    "id": "KZD43",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36630,7 +36344,7 @@
    "id": "KZD44",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36653,60 +36367,10 @@
    "from": ""
   },
   {
-   "id": "KZD45",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:68",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.5: compare before folding in"
-   ],
-   "text": "A mobile-game power study on an Odroid-XU+E board (DAC 2015, 20 Android games, small clock steps) calls a slope-1 straight line between frame rate and CPU-GPU cost \"not always true\"; its fitted per-game model predicts frame rate with 3.87 % average error.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; the 1/clock model behind D5.5 and XGD2 has no support across a 5.4–7.5× step",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD46",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:69",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L5.14: compare before folding in"
-   ],
-   "text": "On a desktop NVIDIA GTX 980 (12 CUDA SDK kernels, core and memory clocks 400–1,000 MHz), raising the core clock 2.5 times had \"little effects\" on three of six kernels and great effects on the other three (arXiv 1701.05308, 2018).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; the mechanism L5.14 names (memory at its lowest step), not its size on an Adreno 830; staged again as JAD27",
-   "links": [
-    5
-   ],
-   "touches": [
-    "L5.14"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD49",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36727,7 +36391,7 @@
    "id": "KZD50",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36752,7 +36416,7 @@
    "id": "KZD51",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36777,7 +36441,7 @@
    "id": "KZD52",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36802,7 +36466,7 @@
    "id": "KZD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36827,7 +36491,7 @@
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36852,7 +36516,7 @@
    "id": "KZD55",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36873,7 +36537,7 @@
    "id": "KZD56",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36899,7 +36563,7 @@
    "id": "KZD57",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36920,7 +36584,7 @@
    "id": "KZD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36942,130 +36606,10 @@
    "from": ""
   },
   {
-   "id": "KZD59",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:80",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O9.8: compare before folding in"
-   ],
-   "text": "Report 12's heat model (180 J per degree, 0.27 W per degree) gives a cool-down half-time of 7.7 minutes folded, 4.6 to 12.9 minutes (k = 2) once the heat capacity (±18 %) and the conductance (within a factor 1.5) are allowed for. Unmeasured on the phone.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; adds an interval to TBD20 (11-minute time constant); O9.8 (run J)",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "O9.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD60",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:81",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.7: compare before folding in"
-   ],
-   "text": "In the stored 1 Dec log headroom read 1.13 on every five-second line from 17 to 37 s and 1.05 from about 123 s: 2.4 °C of the reported value in 106 s from 17 s (1.4 °C a minute, bounds 1.1–1.6) or in 86 s from 37 s, where the fall begins (1.7 °C a minute, 1.4–2.0). Report 12's \"about 1.1 °C a minute\" is below both.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 5; beside D5.7 (same readings); headroom values re-read in the log, status 4 throughout",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD61",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:82",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "From the eleven heavy windows' 28–64 ms outer bound at full clock (XGD2), the GPU clock the heavy scene needs for 20 fps (50 ms) lies anywhere from about 670 MHz to about 1,538 MHz, above the 1,200 MHz top step, not report 12's \"about 950 MHz\".",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"A. The repository's derived numbers, with an honest interval (inferred)\"",
-   "belongs_to": "link 5; widens report 12's log analysis, section 5; with XGL1",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD62",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:83",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.18, D5.38: compare before folding in"
-   ],
-   "text": "Headroom 1.16 (the 1 Dec launch forecast) is 4.8 ± 0.15 °C past the severe threshold in degrees of the value Samsung reports (rounding only); an absolute \"about 49.8 °C\" rests on another phone's threshold and stays a lead until `dumpsys thermalservice` is read.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"A. The repository's derived numbers, with an honest interval (inferred)\"",
-   "belongs_to": "link 5; D5.18, D5.38 (this phone's severe line is 45.0 °C), XGD10",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.18",
-    "D5.38"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:89",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The hot log bounds the heavy scene's GPU work only between 33 and 77 million cycles a frame, so L5.14's comparison with the Odin 3's 29 million holds at every corner (more cycles on this phone), but its size does not: a cool-start log decides it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.21",
-    "L5.14"
-   ],
-   "from": "KZD47, KZD48, D5.21, L5.14"
-  },
-  {
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:90",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37085,33 +36629,10 @@
    "from": "KZD51, KZD52, KZD55, D7.30, L7.28"
   },
   {
-   "id": "KZL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:91",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The chip's own trips (95–115 °C) are far above the skin's severe line (45.0 °C), so sustained play on this phone is limited by the shell and Samsung's skin policy, not by the silicon; CPU trips are not the limiter in any logged session.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D10.51",
-    "D5.38"
-   ],
-   "from": "KZD11, D5.38, D10.51"
-  },
-  {
    "id": "KZL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:92",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:72",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37136,7 +36657,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:98",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37153,7 +36674,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:99",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37170,7 +36691,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:100",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:80",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37187,7 +36708,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:101",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:81",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37207,61 +36728,10 @@
    "from": "The Fold 7 kernel package (O10.9)"
   },
   {
-   "id": "JAD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.18, D5.7: compare before folding in"
-   ],
-   "text": "During the throttled running of the 1 Dec session the reported skin value fell about 1.4 °C a minute (1.1 to 1.6 with 0.01 rounding): headroom 1.13 on every line from 17 to 37 s and 1.05 from 123.6 s. Counted from 37 s, where the fall begins, it is 1.7 °C a minute (1.4 to 2.0). Report 12's \"about 1.1 °C a minute\" is below both. Degrees of the value Samsung reports, on Android's 30-degree scale, not of the skin.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 5; from D5.7's headroom readings (pace lines re-read in the log, times summed from the window lengths); with D5.18",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.18",
-    "D5.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.34: compare before folding in"
-   ],
-   "text": "Report 12's model half-time for a folded Fold 7 cooling with the game closed, 8 minutes (180 J per degree, 0.27 W per degree), carries 5 to 13 minutes at k = 2 once its own factor of 1.5 on the conductance and about ±18 % on the heat capacity are carried. A model, unmeasured.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 5; widens D5.34's 8 minutes; the phone's own cool-downs (TBL5, staged) ran slower than the open model; staged again as KZD59 (which gives 7.7 minutes and 4.6 to 12.9)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "JAD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37287,7 +36757,7 @@
    "id": "JAD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37314,7 +36784,7 @@
    "id": "JAD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37336,31 +36806,10 @@
    "from": ""
   },
   {
-   "id": "JAD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Perfetto's documentation gives no watt or heat figure for tracing: it writes at the end by default \"to reduce the perf-intrusiveness\", periodic writing comes \"at the cost of extra I/O overhead\", and shorter write periods \"increase the performance intrusiveness of tracing\" (google/perfetto main, `docs/concepts/config.md`, read 5 Dec).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"E. Overhead and heat of tracing\"",
-   "belongs_to": "link 5; a traced run's own heat is unmeasured (JAL5)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JAD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37381,7 +36830,7 @@
    "id": "JAD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37402,7 +36851,7 @@
    "id": "JAD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37424,35 +36873,10 @@
    "from": ""
   },
   {
-   "id": "JAD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.36: compare before folding in"
-   ],
-   "text": "Estimate for Ocarina's heavy scene on the Fold 7 at the roughly 2 GHz CPU ceiling and about 19–20 fps (the most the logged frame threads allow): the two frame threads keep about two cores busy, about 1.0 W on performance cores or 1.8 W on prime cores, beside 1.4–2.7 W of GPU and 0.9–1.2 W base: 3.3–5.7 W in all, the CPU 20–44 %; a compile thread still running adds 0.45–0.85 W (11–21 % of a 4 W budget). Every input is an estimate or from the hot 1 Dec session; report 12's case C already had 1.3–2.0 W of CPU.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-   "belongs_to": "link 5; refines XHD2 (staged) and D5.36; the encoder's 52.5 ms a frame alone rules out a held 20 fps in that sample",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.36"
-   ],
-   "from": ""
-  },
-  {
    "id": "JAD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37477,7 +36901,7 @@
    "id": "JAD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37502,7 +36926,7 @@
    "id": "JAD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37527,7 +36951,7 @@
    "id": "JAD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37545,52 +36969,10 @@
    "from": ""
   },
   {
-   "id": "JAD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Second-hand figures for the standard Snapdragon 8 Elite's CPU as a whole: 16.8 W in a Geekbench 6 multi-core run on an engineering machine (Notebookcheck, 22 Oct 2024), \"over 15 W\" and the 8 Gen 3's 11 W of work done at about 6 W (Xenospectrum's OnePlus 13 review, 24 Oct 2024). No per-core watt figure was found in text.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-   "belongs_to": "link 5 (and 10); beside XGD14's single-core 6–7.6 W",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JAD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The tuner table's per-core estimates summed at its top rows (six performance cores at about 1.5 W, two prime cores at about 4.5 W, 1.0 W base) give about 19 W or more, against 16.5–17 W reported for a Geekbench 6 multi-core run; Geekbench does not hold all eight cores busy throughout, so this only shows the table is not far too low at the top.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-   "belongs_to": "link 5; a rough check of XGD12 and TBD17 (staged)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JAD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37615,7 +36997,7 @@
    "id": "JAD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37640,7 +37022,7 @@
    "id": "JAD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37665,7 +37047,7 @@
    "id": "JAD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37690,7 +37072,7 @@
    "id": "JAD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37715,7 +37097,7 @@
    "id": "JAD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37733,36 +37115,10 @@
    "from": ""
   },
   {
-   "id": "JAD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L11.3: compare before folding in"
-   ],
-   "text": "Miftakhutdinov, Ebrahimi and Patt (MICRO 2012, a CPU study, no GPU): execution time is a straight line in cycle time with a fixed part, \"T (t) = Ccompute × t + Tmemory\", memory latency in seconds not changing with chip frequency. If part of a frame's GPU time were fixed in seconds, scaling a 160 MHz time by 160/1,200 would understate the full-clock time; report 12 argues the other way, so the sign of the 1/clock model's error is unknown.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3",
-   "belongs_to": "link 5; with XGD2 (staged) and L11.3's clock scaling",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "L11.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "JAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37787,7 +37143,7 @@
    "id": "JAD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37809,32 +37165,10 @@
    "from": ""
   },
   {
-   "id": "JAL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The 1 Dec log cannot tell \"GPU time follows the clock\" from \"the clock label is stale and time follows the view\": with the label one window late every heavy window gives 38–47 ms at full clock (20 fps), and a full-clock time under 33.3 ms (30 fps) appears only if the four lighter windows truly ran at 160 MHz. Run A's cool reading decides it, not the hot log.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.5, XGL1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.5",
-    "D5.52"
-   ],
-   "from": "JAD2, JAD3, XGD2, D5.5, D5.52"
-  },
-  {
    "id": "JAL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37855,7 +37189,7 @@
    "id": "JAL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37878,31 +37212,10 @@
    "from": "JAD28, D5.6, D5.18"
   },
   {
-   "id": "JAL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Moving Banana Native's frame threads off the prime cores (`DM_VK_AFF_ALL=63`, run K) may save about 0.4 W a thread at the 2 GHz ceiling, but by the SPEC lead it may cost up to about 30 % of that thread's speed, not 6 %; the sign is unknown, so run K is an A/B on late frames, early, not a saving.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.31)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31"
-   ],
-   "from": "JAD10, JAD11, XGD13, XHD3, XGL4, D5.31"
-  },
-  {
    "id": "JAL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37924,7 +37237,7 @@
    "id": "JAL6",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37945,7 +37258,7 @@
    "id": "JAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37962,7 +37275,7 @@
    "id": "JAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37979,7 +37292,7 @@
    "id": "JAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37996,7 +37309,7 @@
    "id": "JAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38013,7 +37326,7 @@
    "id": "JAO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38030,7 +37343,7 @@
    "id": "JAO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38047,7 +37360,7 @@
    "id": "JAO7",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38245,31 +37558,10 @@
    "from": "phone, adb, a running GameNative game"
   },
   {
-   "id": "JBD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "By the tuner's table for the standard 8 Elite (helloklf/scheduler master, `scene9/9.0/ep/sun/8GEN4`, read 5 Dec; base 1.0 W; six threads on the performance cores, thread count of the prime table assumed two), for the replay thread a performance core at 2,745.6 MHz does 2,746 × 1,792 = 4.92 million capacity units against a prime core at 2,438.4 MHz's 2,438 × 1,894 = 4.62 million, for about 0.78 W against 1.25 W ((5.7 − 1.0) / 6; (3.5 − 1.0) / 2). The capacities are Qualcomm's Dhrystone-rated figures.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)\"",
-   "belongs_to": "link 5 (and 10); answers report 12's open question on the replay thread's core only if the prime core is not much faster per clock (JAD10, JAD11, XHD3)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JBD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38294,7 +37586,7 @@
    "id": "JBD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38319,7 +37611,7 @@
    "id": "JBD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38344,7 +37636,7 @@
    "id": "JBD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38369,7 +37661,7 @@
    "id": "JBD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38395,7 +37687,7 @@
    "id": "JBD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38422,7 +37714,7 @@
    "id": "JBD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38447,7 +37739,7 @@
    "id": "JBD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38472,7 +37764,7 @@
    "id": "JBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38493,7 +37785,7 @@
    "id": "JBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38514,7 +37806,7 @@
    "id": "JBL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38535,7 +37827,7 @@
    "id": "JBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38547,26 +37839,6 @@
    "links": [],
    "touches": [],
    "from": "The phone only"
-  },
-  {
-   "id": "LBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-ready.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At 20 fps the replay thread's 43.0–48.1 ms of core time a frame is 0.86–0.96 of a core and the encoder's 48.2–62.9 ms is 0.96–1.26 (more than one core cannot be sustained, so the encoder bounds the scene), about two full cores together; report 12's reading that these threads use little CPU held only at the 3–5 fps of the hot session",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (how the runner works); link 5 (the CPU share of the heat)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [],
-   "from": "XGD16, XGL2"
   },
   {
    "id": "NQD1",
@@ -38750,31 +38022,10 @@
    "from": ""
   },
   {
-   "id": "LCD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "AOSP's `PowerManagerService.java` (android16-release) has no thermal level: \"thermal\" appears in it only in two shutdown reasons (`shutdown,thermal`, `shutdown,thermal,battery`), so the `mThermalLevel` that Gemini's C3 says to read in `dumpsys power` is not an AOSP field; if One UI prints one it is Samsung's. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; `dumpsys power` was never read on the Fold 7",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"C3. Throttling at status 0, lifting at status 1–2\"",
-   "belongs_to": "link 5; beside GMO2's read-only signals (`sys.siop.level`, the GOS dump, `scaling_max_freq` beside headroom)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "LCD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38795,7 +38046,7 @@
    "id": "LCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38816,7 +38067,7 @@
    "id": "LCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38843,7 +38094,7 @@
    "id": "LCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -74380,7 +73631,7 @@
   "research/13-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 36,
+   "staged": 32,
    "nothing to fold in": 3
   },
   "research/13-wine-proton": {
@@ -74398,7 +73649,7 @@
   "research/14-gemini-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 27,
+   "staged": 25,
    "nothing to fold in": 1
   },
   "research/adreno-830": {

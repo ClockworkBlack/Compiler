@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 2172,
-  "logic": 270,
+  "data": 2145,
+  "logic": 265,
   "open": 147,
-  "checked_src": 949,
-  "checked_repo": 232,
+  "checked_src": 943,
+  "checked_repo": 229,
   "contradictions": 5
  },
  "slices": [
@@ -71019,63 +71019,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD10",
-     "kind": "D",
-     "line": 33,
-     "text": "Banana Native's fixed tickers (audio 200 and 500 Hz, sensors 200 and 233 Hz, per report 12's evidence L4-8, which read them in the runner's source) wake every 2 to 5 ms, more often than KZD9's 9.1 ms cluster residency, so they most likely keep a CPU cluster from powering down between frames; single cores can still enter \"ret\". The watts are unknown.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 5 (and 18); the ticker rates re-read in evidence L4, row L4-8",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KZD11",
-     "kind": "D",
-     "line": 34,
-     "text": "Qualcomm's reference thermal tree for the SM8750 (`sun-thermal.dtsi`, LineageOS lineage-22.2, opened 4 Dec 2026, zone `cpu-0-0-0`, lines 319–366): trips at 95 °C (thermal HAL), 108 °C (pause that core), 110 °C (take it offline) and 115 °C (reset monitor), with a 135 °C thermal-engine entry.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 5 (and 10); far above the skin's 45.0 °C SEVERE line (D5.38); Samsung's trips unread",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.38"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD12",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "The same thermal tree's zones: `cpu-0-0-0` to `cpu-0-5-1` (two sensors on each of six performance cores), `cpu-1-0-0` to `cpu-1-1-1` (prime), `cpuss-0-0`, `cpuss-0-1`, `cpuss-1-0`, `cpuss-1-1`, `gpuss-0` to `gpuss-7` and `ddr`; cooling-device aliases include `thermal-pause-1` and `cpu-hotplug0`.",
      "label": "[doc]",
      "labels": [
@@ -71101,35 +71047,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD13",
-     "kind": "D",
-     "line": 36,
-     "text": "Kuro Games' four changes to Wuthering Waves (two CPU: core scheduling and thread priority to lighten the big cores, and pipeline pre-compiling; two GPU) cut the monitored rails from 3,233 mW to 2,920 mW (9.68 %) on a Pixel 6 or later, per Google's developer story.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 5; beside XGD15 (the same game's rail split)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KZD14",
      "kind": "D",
-     "line": 37,
+     "line": 34,
      "text": "Android's developer story says on-device power-rail data (ODPM) \"is currently only available for Pixel 6 and higher devices\", and Perfetto's power page says this hardware \"is not yet available on most production phones\"; nothing was found about any Samsung phone.",
      "label": "[doc]",
      "labels": [
@@ -71157,7 +71077,7 @@
     {
      "id": "KZD15",
      "kind": "D",
-     "line": 38,
+     "line": 35,
      "text": "A Samsung Members (Korea) post of 5 Aug 2025, phone model not stated, Game Optimizing Service 4.2.00.3 on the One UI 8 fourth beta: Game Booster's balanced mode held the CPU mostly at 900–1,100 MHz and the GPU at 220–604 MHz by load; performance mode \"still boosts the CPU clock\"; Wuthering Waves at full options held 50–60 fps for over an hour in a 28 °C room; frame interpolation made the CPU clock jump.",
      "label": "[report]",
      "labels": [
@@ -71186,7 +71106,7 @@
     {
      "id": "KZD16",
      "kind": "D",
-     "line": 39,
+     "line": 36,
      "text": "The kernel's cpufreq statistics: `stats/time_in_state` holds one \"<frequency> <time>\" line per clock step, time in 10 ms units, per cluster, idle time not excluded (Linux documentation as the note reads it).",
      "label": "[doc]",
      "labels": [
@@ -71212,7 +71132,7 @@
     {
      "id": "KZD17",
      "kind": "D",
-     "line": 40,
+     "line": 37,
      "text": "Android 16's system policy (LineageOS `android_system_sepolicy`, lineage-23.0, opened 4 Dec 2026) gives every domain, the adb shell included, read access to the CPU sysfs tree: `r_dir_file(domain, sysfs_devices_system_cpu)` (`private/domain.te` line 205) and `genfscon sysfs /devices/system/cpu u:object_r:sysfs_devices_system_cpu:s0` (`private/genfs_contexts` line 126): `scaling_cur_freq`, `scaling_max_freq` and `stats/time_in_state` included. Samsung's policy is unread.",
      "label": "[doc]",
      "labels": [
@@ -71240,7 +71160,7 @@
     {
      "id": "KZD18",
      "kind": "D",
-     "line": 41,
+     "line": 38,
      "text": "The same policy files (`private/shell.te`, `private/domain.te`, lineage-23.0) name no rule for `/proc/uid_cputime`, `/proc/uid_time_in_state` or `sysfs_thermal`: absence in two files, not a proof of denial.",
      "label": "[doc]",
      "labels": [
@@ -71264,37 +71184,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD19",
-     "kind": "D",
-     "line": 42,
-     "text": "`sched_setaffinity` fails with EPERM unless the caller's user ID matches the target thread's or it holds CAP_SYS_NICE (Linux man page), so the adb shell cannot pin another app's threads; affinity has to come from inside the app (`DM_VK_AFF_ALL` in Banana Native, the container's Processor Affinity in GameNative).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked)",
-       "found_at_line": 140
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked)\"",
-     "belongs_to": "link 5; run K of D5.31; whether One UI keeps the mask is untested",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.31"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD20",
      "kind": "D",
-     "line": 43,
+     "line": 39,
      "text": "Android 16's `ThermalManagerService` (AOSP `android16-release`, mirror opened 4 Dec 2026, lines 827–847): `dumpsys thermalservice` prints \"Thermal Status:\", \"Cached temperatures:\", \"Current temperatures from HAL:\", \"Current cooling devices from HAL:\", \"Temperature static thresholds from HAL:\" and \"Temperature headroom thresholds:\".",
      "label": "[doc]",
      "labels": [
@@ -71322,7 +71214,7 @@
     {
      "id": "KZD21",
      "kind": "D",
-     "line": 44,
+     "line": 40,
      "text": "Android 16 takes each app's CPU time per clock step from an eBPF counter (`#include <cputimeinstate.h>`, `android::bpf::getUidsUpdatedCpuFreqTimes`, `com_android_server_power_stats_CpuPowerStatsCollector.cpp` lines 19 and 99) and collects nothing when the kernel lacks it (`if (!mIsPerUidTimeInStateSupported)`, `CpuPowerStatsCollector.java` line 330; AOSP `android16-release` mirror, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -71348,7 +71240,7 @@
     {
      "id": "KZD22",
      "kind": "D",
-     "line": 45,
+     "line": 41,
      "text": "Android 16 estimates CPU power in three parts (`CpuPowerStatsProcessor.java` lines 359–369, AOSP `android16-release` mirror, opened 4 Dec 2026): a part whenever the CPU is on, a part per cluster while any of its cores runs, and a part per frequency scaling step times the time at that step.",
      "label": "[doc]",
      "labels": [
@@ -71374,7 +71266,7 @@
     {
      "id": "KZD23",
      "kind": "D",
-     "line": 46,
+     "line": 42,
      "text": "Android's stock `power_profile.xml` (AOSP `android16-release` mirror, opened 4 Dec 2026, lines 20–29) gives currents in mA and says \"The default values are deliberately incorrect values. OEM's must measure and provide actual values before shipping a device\"; Android 16's CPU keys are `cpu.scaling_policy_power.policy<N>` and `cpu.scaling_step_power.policy<N>` (`PowerProfile.java` lines 524–525), the older `cpu.cluster_power.cluster` and `cpu.core_speeds.cluster` still parsed.",
      "label": "[doc]",
      "labels": [
@@ -71400,7 +71292,7 @@
     {
      "id": "KZD24",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "Android 16's `dumpsys powerstats` (`PowerStatsService.java` lines 256–268, AOSP `android16-release` mirror, opened 4 Dec 2026) prints \"available PowerEntities\", \"available Channels\" and \"available EnergyConsumers\": a phone with no power-monitoring hardware lists none (Android's power-stats HAL page, per the note).",
      "label": "[doc]",
      "labels": [
@@ -71426,7 +71318,7 @@
     {
      "id": "KZD25",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "The kernel's per-clock energy table (the scheduler's energy model) sits in debugfs, so a user-build shell most likely cannot read it; the note marks this as from memory, not confirmed in the page it opened.",
      "label": "[lead]",
      "labels": [
@@ -71452,7 +71344,7 @@
     {
      "id": "KZD26",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "TSO on costs GTA V about 9 % more CPU time for the same frames at a fixed 30 cap (57.1 against 52.5 fps on an AYN Thor, D1.9), about 0.1 W at a 2 GHz ceiling by the tuner's per-core watts.",
      "label": "[inferred]",
      "labels": [
@@ -71480,7 +71372,7 @@
     {
      "id": "KZD27",
      "kind": "D",
-     "line": 50,
+     "line": 46,
      "text": "GTA V's sleep-loop worker (42–49 % of a core on an AYN Thor, D7.5's profile) would cost about 0.19–0.22 W on a performance core at 2.0 GHz or 0.36–0.42 W on a prime core, if it behaves the same on this chip; `WINE_SLEEP0_THROTTLE`'s 0.21 core saving (YBD8) is about 0.10 W and 0.18 W at those clocks.",
      "label": "[inferred]",
      "labels": [
@@ -71506,37 +71398,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD28",
-     "kind": "D",
-     "line": 51,
-     "text": "Ocarina's CPU share, estimated from the tuner's per-core watts, the hot 1 Dec frame-thread times and report 12's GPU and base figures: menus and light scenes at 30 fps about 0.1–0.5 W of 1.0–1.9 W; the heavy scene at the 2 GHz ceiling about 1.0 W (frame threads on performance cores) to 1.8 W (on prime cores) of 3.3–5.7 W, 20–44 %; a compile thread still running adds 0.45–0.85 W, 11–21 % of a 4 W budget. On the note's own numbers the encoder's 52.5 ms a frame exceeds a 20 fps frame's 50 ms, so the 20 fps case is not reachable at that ceiling; report 12's case C already had 1.3–2.0 W of CPU.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 5; refines report 12's case C (beside D5.52, XGD9); as corrected in the note's verification file",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.52"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD29",
      "kind": "D",
-     "line": 52,
+     "line": 47,
      "text": "GTA V Legacy at a 30 cap, estimated from an AYN Thor profile (D7.5) and the tuner's per-core watts: CPU 1.0–1.7 W with clocks near 2 GHz, 1.6–3.3 W with free clocks; GPU 0.3–1.4 W; base 0.9–1.2 W; total 2.2–4.3 W or 2.8–5.9 W; the CPU 28–59 % or 38–73 %, the largest part the game controls. An order of magnitude: an Oryon core at 2 GHz is taken to equal a Thor core at clocks nobody recorded.",
      "label": "[inferred]",
      "labels": [
@@ -71563,39 +71427,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD30",
-     "kind": "D",
-     "line": 53,
-     "text": "Every core fully busy at the 1,996 / 1,958 MHz ceiling adds about 4.4 W above base (6 × 0.45 + 2 × 0.85 W); the same eight cores at free clocks draw about 16.5–17 W as a whole phone. Under the ceiling the CPU alone can fill a 3–4 W budget but not overshoot it many times.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 5; with D5.42 and D10.51 (the cap pairs), D5.9",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D10.51",
-      "D5.42",
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD31",
      "kind": "D",
-     "line": 54,
+     "line": 48,
      "text": "What the kit reads from the CPU (read 4 Dec 2026): `f7 bench` samples only `scaling_cur_freq` per policy (`kit/f7kit/bench.py`, `SAMPLE_SCRIPT`); `f7 doctor` reads `related_cpus`, `cpuinfo_max_freq`, each CPU's `cpu_capacity` and `dumpsys performance_hint` (`kit/f7kit/doctor.py` lines 41–42, 53). Neither reads `scaling_max_freq`, `time_in_state` or per-thread CPU time, so neither can tell a ceiling from an idle governor.",
      "label": "[doc]",
      "labels": [
@@ -71623,7 +71457,7 @@
     {
      "id": "KZD32",
      "kind": "D",
-     "line": 55,
+     "line": 49,
      "text": "No CPU power or clock figure for Dolphin on Android was found; search summaries alone say it splits its work over two threads and keeps that mode on by default on Android (forum and review pages not opened: HTTP 403 and time-outs).",
      "label": "[lead]",
      "labels": [
@@ -71647,89 +71481,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD33",
-     "kind": "D",
-     "line": 56,
-     "text": "The tuner's file notes under its performance-core table that six cores at 748.8 MHz and four at 1,152 MHz perform about the same, the latter using slightly less power (\"6c x 748800 和 4c x 1152000 性能接近，功耗后者还略低一丝\").",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Verbatim quotes",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Verbatim quotes\"",
-     "belongs_to": "link 5; the tuner's own reading of its table (XGD12)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KZD34",
-     "kind": "D",
-     "line": 57,
-     "text": "By the device tree's capacities, a performance core at 2,745.6 MHz does 2,746 × 1,792 = 4.92 million units of work against 2,438 × 1,894 = 4.62 million for a prime core at 2,438.4 MHz, 6 % more for 0.78 W against 1.25 W by the tuner's table, so the performance core would win by about 0.5 W for the replay thread; if the prime core is about 1.4 times as fast per clock (XHD3), the prime core does more work instead.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Contradictions with the earlier reports",
-       "found_at_line": 260
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Contradictions with the earlier reports\"",
-     "belongs_to": "link 5; answers report 12's open question (evidence W5) only on Dhrystone ratings; an A/B decides; staged again as JBD1 (read there in the tuner's file: src)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KZD35",
-     "kind": "D",
-     "line": 58,
-     "text": "In menus the logged frame threads use about 10 % of one core (about 1.7 and 1.6 ms a frame at 30 fps, hot 1 Dec log), about 0.05–0.09 W, and even a further whole core of other threads gives about 0.5 W, so report 12's case A (CPU 0.5–1.0 W in menus) is high in its upper half.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Contradictions with the earlier reports",
-       "found_at_line": 260
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Contradictions with the earlier reports\"",
-     "belongs_to": "link 5; against report 12's power budget, section 4, case A (beside D5.52); small either way",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.52"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD36",
      "kind": "D",
-     "line": 59,
+     "line": 50,
      "text": "Under a ceiling near 2 GHz the CPU clock is already low, so capping at 30 cuts CPU power in step with busy time (to about 60 % against an uncapped 50 fps), not to the third a square law gives (FPS gap-power-budget claim 34's reading).",
      "label": "[inferred]",
      "labels": [
@@ -71755,92 +71509,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD37",
-     "kind": "D",
-     "line": 60,
-     "text": "Android's `getThermalHeadroom` reference: values may exceed 1.0 \"but there is no implied mapping to specific thermal status levels beyond that point\"; values on (0.0, 1.0] \"may be expected to scale linearly with temperature\"; calling it more often than about once a second has no benefit. Every 1 Dec reading in report 12 is above 1.0.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; limits D5.18 above 1.0 (D5.7's 1.13 to 1.05)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.18",
-      "D5.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZD38",
-     "kind": "D",
-     "line": 61,
-     "text": "Android's `getThermalHeadroomThresholds` (API 35): with several sensors \"the minimum threshold is taken\"; a live headroom past a threshold is not guaranteed to come with that status; from Android 16 (Baklava) the map \"can change between calls\". The phone is SDK 36, so the map should exist.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; O9.1 (the thresholds) and KZD2",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "O9.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZD39",
-     "kind": "D",
-     "line": 62,
-     "text": "Android 16's `ThermalManagerService` (AOSP `android16-release` mirror, opened 4 Dec 2026): skin samples are kept in a ring of 30 (`RING_BUFFER_SIZE`, line 1880), a forecast needs 3 (`MINIMUM_SAMPLE_COUNT`, line 2058), and sampling stops and its samples are cleared after 10 s without a headroom call (`INACTIVITY_THRESHOLD_MILLIS = 10000`, line 1881), so a reading with no forecast is the last one-second sample, not an average.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; adds to XGD10 and GD3 (the 10 s clearing is new)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KZD40",
      "kind": "D",
-     "line": 63,
+     "line": 51,
      "text": "The Linux power-supply ABI: `current_now` is \"an instant, single IBAT current reading ... not averaged/smoothed\", in microamps, negative while discharging; `current_avg` is averaged over a fixed period; `voltage_now` is likewise instant, in microvolts.",
      "label": "[doc]",
      "labels": [
@@ -71868,7 +71539,7 @@
     {
      "id": "KZD41",
      "kind": "D",
-     "line": 64,
+     "line": 52,
      "text": "One common fuel gauge's step (Maxim MAX17042 driver, torvalds/linux master, opened 4 Dec 2026, lines 59 and 63): current 1.5625 µV divided by the sense resistor (`MAX17042_CURRENT_LSB 1562500ll`), voltage 625/8 µV; with a 10 mΩ resistor about 156 µA. Not known to be the Fold 7's gauge.",
      "label": "[doc]",
      "labels": [
@@ -71894,7 +71565,7 @@
     {
      "id": "KZD42",
      "kind": "D",
-     "line": 65,
+     "line": 53,
      "text": "The kit's mean watts are limited by sampling, not rounding: `f7 bench` takes one instant reading every 5 s by default (`sample_s` 5.0 in `kit/f7kit/bench.py`), so minutes 2–5 give 48 samples and a standard error of 0.07, 0.14 or 0.22 W for a sample spread of 0.5, 1.0 or 1.5 W; 240 one-second samples give 0.03, 0.06 or 0.10 W, if samples are independent and the gauge refreshes each second (neither known). At a spread of 1 W a mean between 3.3 and 3.9 W cannot be told from 3.6 W.",
      "label": "[inferred]",
      "labels": [
@@ -71922,7 +71593,7 @@
     {
      "id": "KZD43",
      "kind": "D",
-     "line": 66,
+     "line": 54,
      "text": "The kit's late line at a 30 cap (37.5 ms) sits 4.2 ms from both neighbouring refresh slots on a 120 Hz panel (33.3 and 41.7 ms), so a frame is misfiled only if its timestamp is off by more than 4.2 ms: the uncertainty of a late share is sampling, not timing.",
      "label": "[inferred]",
      "labels": [
@@ -71951,7 +71622,7 @@
     {
      "id": "KZD44",
      "kind": "D",
-     "line": 67,
+     "line": 55,
      "text": "UL Solutions (3DMark) says its scores' precision \"is usually better than 3%\" on a consistently performing system, advises waiting 15 minutes between runs on phones, unplugged, and repeating at least three times.",
      "label": "[vendor]",
      "labels": [
@@ -71977,65 +71648,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD45",
-     "kind": "D",
-     "line": 68,
-     "text": "A mobile-game power study on an Odroid-XU+E board (DAC 2015, 20 Android games, small clock steps) calls a slope-1 straight line between frame rate and CPU-GPU cost \"not always true\"; its fitted per-game model predicts frame rate with 3.87 % average error.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; the 1/clock model behind D5.5 and XGD2 has no support across a 5.4–7.5× step",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZD46",
-     "kind": "D",
-     "line": 69,
-     "text": "On a desktop NVIDIA GTX 980 (12 CUDA SDK kernels, core and memory clocks 400–1,000 MHz), raising the core clock 2.5 times had \"little effects\" on three of six kernels and great effects on the other three (arXiv 1701.05308, 2018).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; the mechanism L5.14 names (memory at its lowest step), not its size on an Adreno 830; staged again as JAD27",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "L5.14"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD49",
      "kind": "D",
-     "line": 70,
+     "line": 56,
      "text": "Exact binomial ranks for a median's interval: with 5 readings none reaches 95 % (lowest to highest covers 93.75 %); 6 readings, lowest to highest (96.9 %); 10, the 2nd to the 9th (97.9 %); 17, the 5th to the 13th (95.1 %). Hoefler and Belli (SC '15) say \"n > 5 measurements are needed\" and that such intervals assume independent, identically distributed readings.",
      "label": "[inferred]",
      "labels": [
@@ -72061,7 +71676,7 @@
     {
      "id": "KZD50",
      "kind": "D",
-     "line": 71,
+     "line": 57,
      "text": "At a 30 cap a one-minute 1 % low rests on the 18 frames beyond the 99th percentile; with independent frames its 95 % rank interval is the 98.5th to 99.6th percentile in one minute, 98.8th to 99.2nd in five.",
      "label": "[inferred]",
      "labels": [
@@ -72089,7 +71704,7 @@
     {
      "id": "KZD51",
      "kind": "D",
-     "line": 72,
+     "line": 58,
      "text": "Under a 30 cap on a 120 Hz panel the kit's 1 % low (`low1_fps` = 1000 / the 99th-percentile interval, `kit/f7kit/stats.py`) can only read 30, 24 or 20 fps, so `repeatability()`, which asks `median_fps` and `low1_fps` (`REPEAT_METRICS`) to agree within 5 %, reads a spread of 0 % or 20 % and more on it.",
      "label": "[inferred]",
      "labels": [
@@ -72117,7 +71732,7 @@
     {
      "id": "KZD52",
      "kind": "D",
-     "line": 73,
+     "line": 59,
      "text": "If each run's 1 % low reads 24 instead of 30 with a chance of 10 %, 20 % or 50 %, the kit's `compare()` on `low1_fps` with three runs per arm names a winner between two identical setups in 5 %, 19 % or 50 % of trials (verification note, 4 Dec 2026), while `median_fps` stays at 30.0 in both arms and gives none.",
      "label": "[inferred]",
      "labels": [
@@ -72145,7 +71760,7 @@
     {
      "id": "KZD53",
      "kind": "D",
-     "line": 74,
+     "line": 60,
      "text": "With 1,800 independent frames a minute, the Wilson 95 % upper limit is 0.95 % at 9 late frames and 1.02 % at 10, so a minute shows \"at most 1 % late\" at 95 % only with 9 or fewer late frames.",
      "label": "[inferred]",
      "labels": [
@@ -72173,7 +71788,7 @@
     {
      "id": "KZD54",
      "kind": "D",
-     "line": 75,
+     "line": 61,
      "text": "In Banana Native one step-up costs at least about 30 frames at 50 ms (about 1.7 % of a minute), so a minute holds about 60 independent chances of lateness, not 1,800; with late frames in runs of 5, a true late share of 0.4 % fails 83 % of 30-minute runs under the strict rule (verification note's calculation).",
      "label": "[inferred]",
      "labels": [
@@ -72201,7 +71816,7 @@
     {
      "id": "KZD55",
      "kind": "D",
-     "line": 76,
+     "line": 62,
      "text": "Kalibera and Jones (ISMM 2013; Java and SPEC CPU on desktop machines): an interval \"uses only the variance estimate at the highest level\" of repetition, and fewer than 5 top-level executions \"could hardly be used to get the variance estimate right\".",
      "label": "[doc]",
      "labels": [
@@ -72227,7 +71842,7 @@
     {
      "id": "KZD56",
      "kind": "D",
-     "line": 77,
+     "line": 63,
      "text": "Changing only link order and environment size gave a 7 % variation in speedup on Pentium 4 and Core 2 machines (SPEC CPU2006; Mytkowicz and others, ASPLOS 2009); over 484 randomised setups one speedup came out 1.007 ± 0.003.",
      "label": "[other]",
      "labels": [
@@ -72255,7 +71870,7 @@
     {
      "id": "KZD57",
      "kind": "D",
-     "line": 78,
+     "line": 64,
      "text": "On a Nexus 9 (Android 6), an identical CPU-bound workload after each fresh boot gave a different energy distribution; the study runs variants in rotated round-robin order so close-in-time runs share a battery state (Bokhari and others, arXiv 2004.04500, 2020).",
      "label": "[other]",
      "labels": [
@@ -72281,7 +71896,7 @@
     {
      "id": "KZD58",
      "kind": "D",
-     "line": 79,
+     "line": 65,
      "text": "The kit's `repeatability()` passes (spread within 5 %) less often the more runs it gets: at a true 2 % scatter 92 % of the time with 2 runs, 82 % with 3, 61 % with 5; at 3 % scatter 76 %, 53 % and 24 % (simulated with the kit's code).",
      "label": "[inferred]",
      "labels": [
@@ -72307,138 +71922,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD59",
-     "kind": "D",
-     "line": 80,
-     "text": "Report 12's heat model (180 J per degree, 0.27 W per degree) gives a cool-down half-time of 7.7 minutes folded, 4.6 to 12.9 minutes (k = 2) once the heat capacity (±18 %) and the conductance (within a factor 1.5) are allowed for. Unmeasured on the phone.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; adds an interval to TBD20 (11-minute time constant); O9.8 (run J)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "O9.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZD60",
-     "kind": "D",
-     "line": 81,
-     "text": "In the stored 1 Dec log headroom read 1.13 on every five-second line from 17 to 37 s and 1.05 from about 123 s: 2.4 °C of the reported value in 106 s from 17 s (1.4 °C a minute, bounds 1.1–1.6) or in 86 s from 37 s, where the fall begins (1.7 °C a minute, 1.4–2.0). Report 12's \"about 1.1 °C a minute\" is below both.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 5; beside D5.7 (same readings); headroom values re-read in the log, status 4 throughout",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZD61",
-     "kind": "D",
-     "line": 82,
-     "text": "From the eleven heavy windows' 28–64 ms outer bound at full clock (XGD2), the GPU clock the heavy scene needs for 20 fps (50 ms) lies anywhere from about 670 MHz to about 1,538 MHz, above the 1,200 MHz top step, not report 12's \"about 950 MHz\".",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "A. The repository's derived numbers, with an honest interval (inferred)",
-       "found_at_line": 120
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"A. The repository's derived numbers, with an honest interval (inferred)\"",
-     "belongs_to": "link 5; widens report 12's log analysis, section 5; with XGL1",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KZD62",
-     "kind": "D",
-     "line": 83,
-     "text": "Headroom 1.16 (the 1 Dec launch forecast) is 4.8 ± 0.15 °C past the severe threshold in degrees of the value Samsung reports (rounding only); an absolute \"about 49.8 °C\" rests on another phone's threshold and stays a lead until `dumpsys thermalservice` is read.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "A. The repository's derived numbers, with an honest interval (inferred)",
-       "found_at_line": 120
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"A. The repository's derived numbers, with an honest interval (inferred)\"",
-     "belongs_to": "link 5; D5.18, D5.38 (this phone's severe line is 45.0 °C), XGD10",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.18",
-      "D5.38"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZL1",
-     "kind": "L",
-     "line": 89,
-     "text": "The hot log bounds the heavy scene's GPU work only between 33 and 77 million cycles a frame, so L5.14's comparison with the Odin 3's 29 million holds at every corner (more cycles on this phone), but its size does not: a cool-start log decides it.",
-     "from_chain": [
-      "D5.21",
-      "L5.14"
-     ],
-     "from_staged": [
-      "KZD47",
-      "KZD48"
-     ],
-     "belongs_to": "link 5",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "KZL2",
      "kind": "L",
-     "line": 90,
+     "line": 71,
      "text": "Under a cap, `f7 repeat` and `f7 compare` on the 1 % low judge a three-valued number, so repeats and A/Bs must be judged on late-frame counts per minute (D7.14), and at least five cool sessions per arm are the least that give a usable spread.",
      "from_chain": [
       "D7.30",
@@ -72455,26 +71941,9 @@
      ]
     },
     {
-     "id": "KZL3",
-     "kind": "L",
-     "line": 91,
-     "text": "The chip's own trips (95–115 °C) are far above the skin's severe line (45.0 °C), so sustained play on this phone is limited by the shell and Samsung's skin policy, not by the silicon; CPU trips are not the limiter in any logged session.",
-     "from_chain": [
-      "D10.51",
-      "D5.38"
-     ],
-     "from_staged": [
-      "KZD11"
-     ],
-     "belongs_to": "link 5",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "KZL4",
      "kind": "L",
-     "line": 92,
+     "line": 72,
      "text": "The readings that would split CPU heat by thread and clock (cpufreq ceilings, `time_in_state`, per-thread CPU time) are readable from an unrooted shell on stock Android 16, so they can ride on O9.1's adb session without root, while pinning threads must stay inside the apps.",
      "from_chain": [
       "D10.28"
@@ -72492,7 +71961,7 @@
     {
      "id": "KZO1",
      "kind": "O",
-     "line": 98,
+     "line": 78,
      "text": "Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time",
      "how": "Twice, 60 s apart, in play: `adb shell 'P=$(pidof dev.nxnative.android.f7); cd /proc/$P/task && for t in *; do echo \"$t $(cat $t/comm) $(sed \"s/.*) //\" $t/stat | cut -d\" \" -f12,13,37)\"; done'` (user ticks, kernel ticks, last CPU; 0–5 performance, 6–7 prime). Expect the frame threads busy most of the time outdoors, on either cluster",
      "needs": "The phone, cool, game in front, adb",
@@ -72501,7 +71970,7 @@
     {
      "id": "KZO2",
      "kind": "O",
-     "line": 99,
+     "line": 79,
      "text": "Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after five minutes of play; `adb shell 'dumpsys batterystats --power-profile | grep -i -E \"cpu|cluster\"'`. Expect both to answer (KZD17); expect real per-step values only if Samsung measured them (KZD23)",
      "needs": "The phone, adb",
@@ -72510,7 +71979,7 @@
     {
      "id": "KZO3",
      "kind": "O",
-     "line": 100,
+     "line": 80,
      "text": "The watts of one busy core at each step on this phone, the 4.47 GHz prime step included",
      "how": "A one-thread load pinned from inside an app at two or three ceilings, read with `f7 bench --sample-s 1` (mean `power_w`, A B B A); no kit tool does it yet. Expect about 0.45 W (performance) and 0.85 W (prime) near 2 GHz if the tuner's table holds",
      "needs": "A build change (an app-side load), the phone",
@@ -72519,7 +71988,7 @@
     {
      "id": "KZO4",
      "kind": "O",
-     "line": 101,
+     "line": 81,
      "text": "Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points",
      "how": "Samsung's open-source kernel package for the Fold 7 (`sun.dtsi` and `sun-thermal.dtsi`); expected the same as the reference, as the S25 releases' GPU items matched (D11.48)",
      "needs": "The Fold 7 kernel package (O10.9)",
@@ -72850,66 +72319,9 @@
    ],
    "lines": [
     {
-     "id": "JAD4",
-     "kind": "D",
-     "line": 28,
-     "text": "During the throttled running of the 1 Dec session the reported skin value fell about 1.4 °C a minute (1.1 to 1.6 with 0.01 rounding): headroom 1.13 on every line from 17 to 37 s and 1.05 from 123.6 s. Counted from 37 s, where the fall begins, it is 1.7 °C a minute (1.4 to 2.0). Report 12's \"about 1.1 °C a minute\" is below both. Degrees of the value Samsung reports, on Android's 30-degree scale, not of the skin.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Contradictions with the earlier reports",
-       "found_at_line": 189
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Contradictions with the earlier reports\"",
-     "belongs_to": "link 5; from D5.7's headroom readings (pace lines re-read in the log, times summed from the window lengths); with D5.18",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.18",
-      "D5.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "JAD5",
-     "kind": "D",
-     "line": 29,
-     "text": "Report 12's model half-time for a folded Fold 7 cooling with the game closed, 8 minutes (180 J per degree, 0.27 W per degree), carries 5 to 13 minutes at k = 2 once its own factor of 1.5 on the conductance and about ±18 % on the heat capacity are carried. A model, unmeasured.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Contradictions with the earlier reports",
-       "found_at_line": 189
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Contradictions with the earlier reports\"",
-     "belongs_to": "link 5; widens D5.34's 8 minutes; the phone's own cool-downs (TBL5, staged) ran slower than the open model; staged again as KZD59 (which gives 7.7 minutes and 4.6 to 12.9)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.34"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JAD6",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "Perfetto's documentation (google/perfetto main, `docs/concepts/config.md`, read 5 Dec): by default the trace is kept in memory and written only at the end; `write_into_file: true` drains the buffers to the file every `file_write_period_ms` (default 5 s; under 100 ms is raised to 100 ms); \"The data rate of a typical trace is ~1-4 MB/s\"; for a long trace \"use an in-memory buffer size of 32MB or more\".",
      "label": "[doc]",
      "labels": [
@@ -72938,7 +72350,7 @@
     {
      "id": "JAD7",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "Perfetto's `linux.sys_stats` source (google/perfetto main, read 5 Dec): `gpufreq_period_ms` (over 10 ms) reads, for an Adreno GPU, exactly `/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq` and logs it in MHz; `devfreq_period_ms` walks `/sys/class/devfreq/`. Whether `traced_probes` may read those vendor-labelled files on a Samsung user build is unread (the note expects not, from Qualcomm's reference policy).",
      "label": "[doc]",
      "labels": [
@@ -72967,7 +72379,7 @@
     {
      "id": "JAD8",
      "kind": "D",
-     "line": 32,
+     "line": 30,
      "text": "Perfetto's `android.power` battery counters (charge, capacity percent, current, voltage) are polled through Android's health HAL, the current \"typically the average over a small window of time\", and \"The presence and the resolution of these counters depends on the device manufacturer\"; power rails are documented for most Google Pixel phones (google/perfetto main, `docs/data-sources/battery-counters.md`, read 5 Dec).",
      "label": "[doc]",
      "labels": [
@@ -72993,35 +72405,9 @@
      "contradicts": []
     },
     {
-     "id": "JAD9",
-     "kind": "D",
-     "line": 33,
-     "text": "Perfetto's documentation gives no watt or heat figure for tracing: it writes at the end by default \"to reduce the perf-intrusiveness\", periodic writing comes \"at the cost of extra I/O overhead\", and shorter write periods \"increase the performance intrusiveness of tracing\" (google/perfetto main, `docs/concepts/config.md`, read 5 Dec).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-gpu-clock-readers.md",
-       "section": "",
-       "heading": "E. Overhead and heat of tracing",
-       "found_at_line": 308
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), \"E. Overhead and heat of tracing\"",
-     "belongs_to": "link 5; a traced run's own heat is unmeasured (JAL5)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "JAD10",
      "kind": "D",
-     "line": 34,
+     "line": 31,
      "text": "Linux's device-tree binding for `capacity-dmips-mhz` (torvalds/linux master, `Documentation/devicetree/bindings/cpu/cpu-capacity.txt`, read 5 Dec): it is meant to \"capture a first-order approximation of the relative performance of CPUs\", and \"CPU capacities are obtained by running the Dhrystone benchmark on each CPU at max frequency\". So Qualcomm's 1,894 against 1,792 for the 8 Elite's prime and performance cores is a Dhrystone-style ratio.",
      "label": "[doc]",
      "labels": [
@@ -73047,7 +72433,7 @@
     {
      "id": "JAD11",
      "kind": "D",
-     "line": 35,
+     "line": 32,
      "text": "Write-ups of Geekerwan's review of the standard Snapdragon 8 Elite (a OnePlus 13 review on Xenospectrum, a MacRumors forum post): the prime core (\"Oryon L\") has an 8-wide decoder and about 2.1 mm², the performance core (\"Oryon M\") a 4-wide decoder and about 0.9 mm²; the prime core scores about 8.9 in SPEC2017 integer at 4.32 GHz. The performance core's about 5.2 at 3.53 GHz was seen only in a search summary, so \"about 1.4 times the work per clock\" is a lead.",
      "label": "[8E]",
      "labels": [
@@ -73073,7 +72459,7 @@
     {
      "id": "JAD12",
      "kind": "D",
-     "line": 36,
+     "line": 33,
      "text": "`f7 doctor` saves `dumpsys performance_hint 2>&1 | head -n 200` (`kit/f7kit/doctor.py`, line 53), while Android 16's dump prints \"CPU Headroom Supported\" and \"GPU Headroom Supported\" only after the list of hint sessions (nine lines each, per the fact-check's reading of `HintManagerService.java`); with more than about twenty sessions open a saved doctor file ends before the headroom lines.",
      "label": "[doc]",
      "labels": [
@@ -73099,37 +72485,9 @@
      "contradicts": []
     },
     {
-     "id": "JAD13",
-     "kind": "D",
-     "line": 37,
-     "text": "Estimate for Ocarina's heavy scene on the Fold 7 at the roughly 2 GHz CPU ceiling and about 19–20 fps (the most the logged frame threads allow): the two frame threads keep about two cores busy, about 1.0 W on performance cores or 1.8 W on prime cores, beside 1.4–2.7 W of GPU and 0.9–1.2 W base: 3.3–5.7 W in all, the CPU 20–44 %; a compile thread still running adds 0.45–0.85 W (11–21 % of a 4 W budget). Every input is an estimate or from the hot 1 Dec session; report 12's case C already had 1.3–2.0 W of CPU.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-     "belongs_to": "link 5; refines XHD2 (staged) and D5.36; the encoder's 52.5 ms a frame alone rules out a held 20 fps in that sample",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.36"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JAD14",
      "kind": "D",
-     "line": 38,
+     "line": 34,
      "text": "Order-of-magnitude estimate for GTA V at a 30 cap on the Fold 7, from an AYN Thor (Snapdragon 8 Gen 2) CPU profile at unrecorded clocks and the tuner's per-core watts: CPU 1.0–1.7 W near 2 GHz or 1.6–3.3 W with free clocks, GPU 0.3–1.4 W, base 0.9–1.2 W; 2.2–4.3 W in all (clamped) or 2.8–5.9 W (free); the CPU 28–59 % (clamped) or 38–73 % (free). The arithmetic was re-run by the fact-check.",
      "label": "[inferred]",
      "labels": [
@@ -73157,7 +72515,7 @@
     {
      "id": "JAD15",
      "kind": "D",
-     "line": 39,
+     "line": 35,
      "text": "In the tuner's file for the standard 8 Elite (helloklf/scheduler master, `scene9/9.0/ep/sun/8GEN4`, read 5 Dec) the step 3,072,000 kHz is in both the CPU 0–5 and the CPU 6–7 lists, so a `cat` of every policy's `stats/time_in_state` (two tables printed one after the other with no heading) can be split only by order; reading each policy folder with its name printed avoids that. The Fold 7's own step lists are unread.",
      "label": "[inferred]",
      "labels": [
@@ -73185,7 +72543,7 @@
     {
      "id": "JAD16",
      "kind": "D",
-     "line": 40,
+     "line": 36,
      "text": "Google's generic kernel configuration for Android 15 on kernel 6.6 (aosp-mirror/kernel_common, branch android15-6.6, `arch/arm64/configs/gki_defconfig`, read 5 Dec) sets `CONFIG_CPU_FREQ_STAT=y` (cpufreq `time_in_state`), `CONFIG_CPU_FREQ_TIMES=y` (per-process time at each clock) and `CONFIG_SCHEDSTATS=y` (`schedstat`). Which file the second creates, and whether adb may read it, is not established.",
      "label": "[doc]",
      "labels": [
@@ -73213,7 +72571,7 @@
     {
      "id": "JAD17",
      "kind": "D",
-     "line": 41,
+     "line": 37,
      "text": "Android 16's power profile names its CPU entries `cpu.scaling_policy_power.policy<N>` and `cpu.scaling_step_power.policy<N>`, and still parses the older `cpu.cluster_power.cluster`, `cpu.core_speeds.cluster` and `cpu.core_power.cluster` (aosp-mirror/platform_frameworks_base, android16-release, `PowerProfile.java` lines 496–525, read 5 Dec).",
      "label": "[doc]",
      "labels": [
@@ -73237,61 +72595,9 @@
      "contradicts": []
     },
     {
-     "id": "JAD18",
-     "kind": "D",
-     "line": 42,
-     "text": "Second-hand figures for the standard Snapdragon 8 Elite's CPU as a whole: 16.8 W in a Geekbench 6 multi-core run on an engineering machine (Notebookcheck, 22 Oct 2024), \"over 15 W\" and the 8 Gen 3's 11 W of work done at about 6 W (Xenospectrum's OnePlus 13 review, 24 Oct 2024). No per-core watt figure was found in text.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 43
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-     "belongs_to": "link 5 (and 10); beside XGD14's single-core 6–7.6 W",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "JAD19",
-     "kind": "D",
-     "line": 43,
-     "text": "The tuner table's per-core estimates summed at its top rows (six performance cores at about 1.5 W, two prime cores at about 4.5 W, 1.0 W base) give about 19 W or more, against 16.5–17 W reported for a Geekbench 6 multi-core run; Geekbench does not hold all eight cores busy throughout, so this only shows the table is not far too low at the top.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 43
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 3",
-     "belongs_to": "link 5; a rough check of XGD12 and TBD17 (staged)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "JAD20",
      "kind": "D",
-     "line": 44,
+     "line": 38,
      "text": "The strict floor rule over shorter runs: with independent late frames and 1,800 frames a minute, a 15–20 minute run (14–19 judged minutes) whose true late share is 0.6 % fails by chance 19–25 % of the time, and at 0.7 % 54–66 %. The kit fails a minute at 19 or more late frames of 1,800, since `floor_test()` rounds the share to one decimal and fails above 1 (`kit/f7kit/stats.py`, lines 129 and 161, read 5 Dec).",
      "label": "[inferred]",
      "labels": [
@@ -73319,7 +72625,7 @@
     {
      "id": "JAD21",
      "kind": "D",
-     "line": 45,
+     "line": 39,
      "text": "When late frames come in runs of m (a Poisson count of runs a minute, 1,800 frames, 29 judged minutes), the strict floor test fails by chance far more often than XGD6 shows: m = 3, 29 % at a true share of 0.4 % and 63 % at 0.5 %; m = 5, 17 % at 0.2 % and 83 % at 0.4 %; m = 10, 78 % at 0.2 %; m = 30 (one Banana Native step-up), 97 % at 0.2 %.",
      "label": "[inferred]",
      "labels": [
@@ -73347,7 +72653,7 @@
     {
      "id": "JAD22",
      "kind": "D",
-     "line": 46,
+     "line": 40,
      "text": "Kalibera and Jones (ISMM 2013; Java and SPEC CPU on desktop machines): an interval \"uses only the variance estimate at the highest level\" of repetition, and fewer than 5 top-level executions \"could hardly be used to get the variance estimate right\"; of 90 surveyed papers on execution time, 65 gave ratios and 3 an interval for them.",
      "label": "[doc]",
      "labels": [
@@ -73375,7 +72681,7 @@
     {
      "id": "JAD23",
      "kind": "D",
-     "line": 47,
+     "line": 41,
      "text": "XGD4's false-winner rates for the kit's `compare()` depend almost wholly on the assumed run scatter: with 3 runs per arm on `median_fps`, 7.4 % at 3 % normal scatter but 0.8 % at 2 % and 0.0 % at 1 %, and 2.0 % with heavy-tailed scatter of the same 3 %. The scatter of a capped game on a Fold 7 is unmeasured.",
      "label": "[inferred]",
      "labels": [
@@ -73403,7 +72709,7 @@
     {
      "id": "JAD24",
      "kind": "D",
-     "line": 48,
+     "line": 42,
      "text": "Under a cap `median_fps` stays at 30 in both arms, but `low1_fps` can read only 30, 24 or 20: if each run reads 24 instead of 30 with chance q, three runs per arm give a false \"wins\" in 5.4 % of trials at q = 0.1, 18.6 % at 0.2, 33.9 % at 0.3 and 50.0 % at 0.5. `f7 ab` and `f7 compare` run `compare()` on `low1_fps` beside the median (`kit/f7kit/cli.py`, read 5 Dec).",
      "label": "[inferred]",
      "labels": [
@@ -73431,7 +72737,7 @@
     {
      "id": "JAD25",
      "kind": "D",
-     "line": 49,
+     "line": 43,
      "text": "Requiring complete separation of the arms before a \"wins\" helps only from four runs per arm: two identical arms separate completely in 10 % of trials with 3 against 3 (worse than the kit's present 7.4 % at 3 % scatter) and 2.9 % with 4 against 4; the price at 4 against 4 is that a true 5 % gain at 3 % scatter is called in only 36 % of trials (a 10 % gain in 90 %).",
      "label": "[inferred]",
      "labels": [
@@ -73455,37 +72761,9 @@
      "contradicts": []
     },
     {
-     "id": "JAD26",
-     "kind": "D",
-     "line": 50,
-     "text": "Miftakhutdinov, Ebrahimi and Patt (MICRO 2012, a CPU study, no GPU): execution time is a straight line in cycle time with a fixed part, \"T (t) = Ccompute × t + Tmemory\", memory latency in seconds not changing with chip frequency. If part of a frame's GPU time were fixed in seconds, scaling a 160 MHz time by 160/1,200 would understate the full-clock time; report 12 argues the other way, so the sign of the 1/clock model's error is unknown.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 41
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3",
-     "belongs_to": "link 5; with XGD2 (staged) and L11.3's clock scaling",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "L11.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JAD27",
      "kind": "D",
-     "line": 51,
+     "line": 44,
      "text": "The GPU study behind the note's claim that GPU time need not follow the core clock (arXiv 1701.05308 v2, 2018) ran a desktop NVIDIA GTX 980 (Maxwell), 12 CUDA SDK 6.5 kernels, core and memory clocks each 400–1,000 MHz in 100 MHz steps (49 pairs); core clock barely moved three kernels' times and strongly moved three others.",
      "label": "[other]",
      "labels": [
@@ -73513,7 +72791,7 @@
     {
      "id": "JAD28",
      "kind": "D",
-     "line": 52,
+     "line": 45,
      "text": "Android 16's `PowerManager` (aosp-mirror/platform_frameworks_base, android16-release, `PowerManager.java` line 3095, read 5 Dec): for real-time headroom \"it's always guaranteed that the device won't be throttled heavier than the unmet threshold's state\", so a real-time 0.75 never comes with moderate; with several sensors on older devices the minimum threshold is taken. Since 1.0 is the severe threshold, a real-time headroom under 1.0 should not come with status 3.",
      "label": "[doc]",
      "labels": [
@@ -73539,28 +72817,9 @@
      "contradicts": []
     },
     {
-     "id": "JAL1",
-     "kind": "L",
-     "line": 58,
-     "text": "The 1 Dec log cannot tell \"GPU time follows the clock\" from \"the clock label is stale and time follows the view\": with the label one window late every heavy window gives 38–47 ms at full clock (20 fps), and a full-clock time under 33.3 ms (30 fps) appears only if the four lighter windows truly ran at 160 MHz. Run A's cool reading decides it, not the hot log.",
-     "from_chain": [
-      "D5.5",
-      "D5.52"
-     ],
-     "from_staged": [
-      "JAD2",
-      "JAD3",
-      "XGD2"
-     ],
-     "belongs_to": "link 5 (D5.5, XGL1)",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "JAL2",
      "kind": "L",
-     "line": 59,
+     "line": 51,
      "text": "Keep FPS 02's 58–66 fps break-even as the cautious target for a 30 cap: for tuning, the high frame rate is the safe end, so the median's interval of 47–64 fps (XGD9) is a statement of uncertainty, not a replacement target.",
      "from_chain": [
       "L7.2"
@@ -73576,7 +72835,7 @@
     {
      "id": "JAL3",
      "kind": "L",
-     "line": 60,
+     "line": 52,
      "text": "D5.6's status 3 at headroom 0.97 does not fit Android's guarantee for a real-time reading of one sensor: either that 0.97 was a forecast, or another sensor set the status. The phone's thresholds (O9.1) and which reading the record used settle it.",
      "from_chain": [
       "D5.18",
@@ -73591,29 +72850,9 @@
      ]
     },
     {
-     "id": "JAL4",
-     "kind": "L",
-     "line": 61,
-     "text": "Moving Banana Native's frame threads off the prime cores (`DM_VK_AFF_ALL=63`, run K) may save about 0.4 W a thread at the 2 GHz ceiling, but by the SPEC lead it may cost up to about 30 % of that thread's speed, not 6 %; the sign is unknown, so run K is an A/B on late frames, early, not a saving.",
-     "from_chain": [
-      "D5.31"
-     ],
-     "from_staged": [
-      "JAD10",
-      "JAD11",
-      "XGD13",
-      "XGL4",
-      "XHD3"
-     ],
-     "belongs_to": "link 5 (D5.31)",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "JAL5",
      "kind": "L",
-     "line": 62,
+     "line": 53,
      "text": "A traced run is a separate arm: until one A/B on the phone shows the same temperature slope with and without recipe A's trace, a floor verdict from a traced run does not stand for an untraced one.",
      "from_chain": [],
      "from_staged": [
@@ -73628,7 +72867,7 @@
     {
      "id": "JAL6",
      "kind": "L",
-     "line": 63,
+     "line": 54,
      "text": "Before any A/B difference smaller than one cap step is claimed, five identical cool-start sessions should give the session-to-session scatter; the kit's false-winner rates (XGD4, JAD23) cannot be read until then.",
      "from_chain": [
       "L7.19"
@@ -73646,7 +72885,7 @@
     {
      "id": "JAO1",
      "kind": "O",
-     "line": 69,
+     "line": 60,
      "text": "How Ocarina's GPU frame time scales with the Adreno 830's clock and bus steps (no study of Adreno frame time against clock was found)",
      "how": "One cool-start Banana Native F7 session that passes through two or three GPU caps in one scene, read from its pace lines",
      "needs": "The phone, cool",
@@ -73655,7 +72894,7 @@
     {
      "id": "JAO2",
      "kind": "O",
-     "line": 70,
+     "line": 61,
      "text": "How strongly late frames follow each other: the run length of late frames and the autocorrelation at 1 s and 10 s, in GameNative and in Banana Native",
      "how": "Frame intervals from one long `f7 bench` run per app; count runs of consecutive late frames",
      "needs": "The phone, adb",
@@ -73664,7 +72903,7 @@
     {
      "id": "JAO3",
      "kind": "O",
-     "line": 71,
+     "line": 62,
      "text": "The session-to-session scatter of a late share from identical cool starts",
      "how": "Five sessions of one unchanged set-up, each from a cool start",
      "needs": "The phone, several days",
@@ -73673,7 +72912,7 @@
     {
      "id": "JAO4",
      "kind": "O",
-     "line": 72,
+     "line": 63,
      "text": "Whether the Fold 7 exposes `current_avg`, the gauge's update period and the standard deviation of `current_now` at 1 s in a capped game (the gauge part is unknown)",
      "how": "`adb shell ls /sys/class/power_supply/battery/`; `f7 bench --sample-s 1` for 5 minutes",
      "needs": "The phone, adb",
@@ -73682,7 +72921,7 @@
     {
      "id": "JAO5",
      "kind": "O",
-     "line": 73,
+     "line": 64,
      "text": "Whether `cmd power set-fixed-performance-mode-enabled true` does anything on One UI 8",
      "how": "Run it, read the CPU caps and GPU clock with a game in front, then set it back to false",
      "needs": "The phone, adb",
@@ -73691,7 +72930,7 @@
     {
      "id": "JAO6",
      "kind": "O",
-     "line": 74,
+     "line": 65,
      "text": "A per-core power curve for the 8 Elite's performance core near 2 GHz from a named device",
      "how": "Read Geekerwan's power-against-score chart for the performance core at the score it reaches near 2 GHz",
      "needs": "A person watching the video",
@@ -73700,7 +72939,7 @@
     {
      "id": "JAO7",
      "kind": "O",
-     "line": 75,
+     "line": 66,
      "text": "Time at each CPU clock per cluster during a session",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after a session",
      "needs": "The phone, adb",
@@ -74223,35 +73462,9 @@
    ],
    "lines": [
     {
-     "id": "JBD1",
-     "kind": "D",
-     "line": 28,
-     "text": "By the tuner's table for the standard 8 Elite (helloklf/scheduler master, `scene9/9.0/ep/sun/8GEN4`, read 5 Dec; base 1.0 W; six threads on the performance cores, thread count of the prime table assumed two), for the replay thread a performance core at 2,745.6 MHz does 2,746 × 1,792 = 4.92 million capacity units against a prime core at 2,438.4 MHz's 2,438 × 1,894 = 4.62 million, for about 0.78 W against 1.25 W ((5.7 − 1.0) / 6; (3.5 − 1.0) / 2). The capacities are Qualcomm's Dhrystone-rated figures.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)\"",
-     "belongs_to": "link 5 (and 10); answers report 12's open question on the replay thread's core only if the prime core is not much faster per clock (JAD10, JAD11, XHD3)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "JBD2",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Same table: from 1,996.8 to 2,918.4 MHz a performance core gets 46 % more clock for about 2.3 times the power (0.45 to 1.03 W a busy core); from 2,918.4 to 3,321.6 MHz 14 % more clock for at least 45 % more (\"10w+\" at the top). Clock ratios, not measured work.",
      "label": "[inferred]",
      "labels": [
@@ -74279,7 +73492,7 @@
     {
      "id": "JBD3",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "With independent frames, one minute at 30 fps (1,800 frames) shows \"at most 1 % late\" at 95 % only when 9 or fewer frames are late: the Wilson upper limit is 0.95 % at 9 and 1.02 % at 10.",
      "label": "[inferred]",
      "labels": [
@@ -74307,7 +73520,7 @@
     {
      "id": "JBD4",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "A 1 % low at a 30 cap rests on 18 frames a minute (90 in 5 minutes, 540 in 30); for its rank interval to stay within ±0.2 percentile points it needs about 5 minutes (9,000 frames: the 98.8th to 99.2nd percentile), if frames were independent.",
      "label": "[inferred]",
      "labels": [
@@ -74335,7 +73548,7 @@
     {
      "id": "JBD5",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "If every one of n sessions passes, the share of failing sessions is bounded at one-sided 95 % only below 1 − 0.05^(1/n): 78 % for 2, 63 % for 3, 45 % for 5, 26 % for 10, 10 % for 30. Ten passing sessions are needed to say \"fails fewer than 1 session in 4\".",
      "label": "[inferred]",
      "labels": [
@@ -74363,7 +73576,7 @@
     {
      "id": "JBD6",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "A distribution-free 95 % interval for a median needs at least 6 readings (with 5, lowest to highest covers only 93.75 %; with 6, 96.9 %); with 10 it runs from the 2nd to the 9th reading (97.9 %).",
      "label": "[inferred]",
      "labels": [
@@ -74391,7 +73604,7 @@
     {
      "id": "JBD7",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Perfetto's CPU-frequency page (google/perfetto main, `docs/data-sources/cpu-freq.md`, read 5 Dec): \"The event is emitted only when the frequency changes. This might not happen for long periods of times\", and \"Perfetto doesn't currently record the initial cpu frequency when the trace is started\".",
      "label": "[doc]",
      "labels": [
@@ -74420,7 +73633,7 @@
     {
      "id": "JBD8",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Perfetto's predefined atrace categories (google/perfetto main, `src/traced/probes/ftrace/predefined_tracepoints.cc`, read 5 Dec): the `freq` list holds `power/cpu_frequency`, `power/gpu_frequency`, `power/clock_set_rate` and `power/cpu_frequency_limits` among others; the thermal list holds `thermal/thermal_temperature` and `thermal/cdev_update`. The phone's own traced_probes is Samsung's Android 16 build and may be older.",
      "label": "[doc]",
      "labels": [
@@ -74448,7 +73661,7 @@
     {
      "id": "JBD9",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Android's developer page on on-device tracing: phones on Android 9 or later include a System Tracing app that records Perfetto traces without a computer, by category, with a Long traces option and size and duration limits; the traces open in the Perfetto UI. Whether One UI 8 on the Fold 7 shows it (Developer options › System Tracing) and which categories it lists is unread.",
      "label": "[doc]",
      "labels": [
@@ -74476,7 +73689,7 @@
     {
      "id": "JBD10",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Under full GPU load the highest clock in a frequency trace is the cap, since KGSL applies the thermal and maximum limits before choosing a level; it fails when the GPU is not the limit (menus, capped light scenes), where the governor sits below the cap. On the 1 Dec log the clock equalled the cap in all 26 pace lines (JAD2).",
      "label": "[inferred]",
      "labels": [
@@ -74502,7 +73715,7 @@
     {
      "id": "JBL1",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "The GPU-frequency event, like the CPU one, fires only on a change (KGSL also sends it on wake and sleep), and Perfetto records no starting value, so a GPU-clock track can begin with a gap and a flat stretch is a held clock, not lost data; time-at-clock sums must start from the first event.",
      "from_chain": [],
      "from_staged": [
@@ -74518,7 +73731,7 @@
     {
      "id": "JBL2",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "If One UI 8 shows the System Tracing app, ticking its CPU-frequency category should record the GPU clock with no computer, by Perfetto's category list; whether Samsung's build keeps that list is the test.",
      "from_chain": [],
      "from_staged": [
@@ -74534,7 +73747,7 @@
     {
      "id": "JBO1",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Whether One UI 8 on the Fold 7 offers System Tracing, and whether its frequency category records `power/gpu_frequency`",
      "how": "Developer options › System Tracing: tick the CPU-frequency and thermal categories, Long traces on, record a minute in a game, open the file at ui.perfetto.dev and look for a `gpufreq` track",
      "needs": "The phone only",
@@ -74583,24 +73796,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "LBL1",
-     "kind": "L",
-     "line": 22,
-     "text": "At 20 fps the replay thread's 43.0–48.1 ms of core time a frame is 0.86–0.96 of a core and the encoder's 48.2–62.9 ms is 0.96–1.26 (more than one core cannot be sustained, so the encoder bounds the scene), about two full cores together; report 12's reading that these threads use little CPU held only at the 3–5 fps of the hot session",
-     "from_chain": [],
-     "from_staged": [
-      "XGD16",
-      "XGL2"
-     ],
-     "belongs_to": "link 18 (how the runner works); link 5 (the CPU share of the heat)",
-     "links": [
-      5,
-      18
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link10-01.md",
@@ -75354,35 +74550,9 @@
      "contradicts": []
     },
     {
-     "id": "LCD3",
-     "kind": "D",
-     "line": 37,
-     "text": "AOSP's `PowerManagerService.java` (android16-release) has no thermal level: \"thermal\" appears in it only in two shutdown reasons (`shutdown,thermal`, `shutdown,thermal,battery`), so the `mThermalLevel` that Gemini's C3 says to read in `dumpsys power` is not an AOSP field; if One UI prints one it is Samsung's. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; `dumpsys power` was never read on the Fold 7",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
-       "section": "",
-       "heading": "C3. Throttling at status 0, lifting at status 1–2",
-       "found_at_line": 89
-      }
-     ],
-     "source_text": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"C3. Throttling at status 0, lifting at status 1–2\"",
-     "belongs_to": "link 5; beside GMO2's read-only signals (`sys.siop.level`, the GOS dump, `scaling_max_freq` beside headroom)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "LCD4",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Gemini's unchecked claim: Qualcomm's battery-current-limit nodes (`/sys/devices/platform/soc/*.qcom,bcl/`, `qcom-cpufreq-hw`) are often readable only by root or system. No source is named and report 14's check marked the BCL lines \"not checked\"; a shell `ls`/`cat` on the phone, or the Fold 7's `genfs_contexts`, would settle it",
      "label": "[lead]",
      "labels": [
@@ -75408,7 +74578,7 @@
     {
      "id": "LCD5",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Gemini's unchecked claim: a nonparametric (BCa) bootstrap of a ratio between two arms needs 5–6 runs per arm to be stable. No source is named and report 14's check did not address it; a statistics text on the bootstrap's small-sample coverage would check it",
      "label": "[lead]",
      "labels": [
@@ -75434,7 +74604,7 @@
     {
      "id": "LCL1",
      "kind": "L",
-     "line": 45,
+     "line": 44,
      "text": "Samsung's cap driver sets its limit as a `freq_qos` maximum request (D5.49; `cpufreq_limit.c` lines 545–546 in the Galaxy S25+ kernel, re-read 5 Dec 2026), which in Linux 6.6 ends in `power/cpu_frequency_limits` (LCD1). So a shell Perfetto trace with that event, beside `power/gpu_frequency`, would most likely record every CPU cap step with its time, with no polling of `scaling_max_freq` [inferred]. Untested on the Fold 7: its kernel and Samsung's SELinux labels for the event are unread",
      "from_chain": [
       "D5.49"
@@ -75452,7 +74622,7 @@
     {
      "id": "LCO1",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "Whether Banana Native v0.3.51 to v0.3.55-preview are archived anywhere public (Software Heritage, the Wayback Machine); neither Gemini nor report 14's check looked. We expect v0.3.54 at least, since a public mirror at `41b24b42ee` exists (LAD2) [inferred]",
      "how": "Search archive.softwareheritage.org and web.archive.org for the old repository's address, from a browser (both are unreachable from the research container)",
      "needs": "a browser",

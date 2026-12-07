@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 7: what report 13 changes in the earlier positions
 
-> **Slice:** `research-13-measurement-gaps-ready` · **Prefix:** `LB` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (marked `src` or `repo`)
+> **Slice:** `research-13-measurement-gaps-ready` · **Prefix:** `LB` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 0) (marked `src` or `repo`)
 
 The section is a table of earlier positions and what report 13 puts in their place; every row rests on a fact already staged from report 13's own slices (XG, XH, XJ) or held by the chain, so no data line is new. One row draws a conclusion not yet staged: at 20 fps the runner's replay and encoder threads would each need about a full core, so they are not the light load report 12 read at 3–5 fps (LBL1).
 
@@ -19,7 +19,6 @@ The section is a table of earlier positions and what report 13 puts in their pla
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| LBL1 | At 20 fps the replay thread's 43.0–48.1 ms of core time a frame is 0.86–0.96 of a core and the encoder's 48.2–62.9 ms is 0.96–1.26 (more than one core cannot be sustained, so the encoder bounds the scene), about two full cores together; report 12's reading that these threads use little CPU held only at the 3–5 fps of the hot session | XGD16, XGL2 | link 18 (how the runner works); link 5 (the CPU share of the heat) |
 
 ## Open items
 
