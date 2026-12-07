@@ -2,18 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 5; not cited: 6.
-- Sections: 75; in the chain: 33; not cited yet: 42.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 39 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Files: 11; cited by the chain: 7; not cited: 4.
+- Sections: 75; in the chain: 36; not cited yet: 39.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 36 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind report 13
-- `notes/gap-error-bars.md`: Error bars on derived numbers: how sure each calculated figure is
 - `notes/gap-gpu-clock-readers.md`: Other ways to read the GPU clock: Perfetto, thermal service, sysfs and vendor tools, without root
 - `notes/verification/README.md`: Fact-check files
-- `notes/verification/gap-error-bars.verify.md`: Verification of gap-error-bars.md (error bars on derived numbers: how sure each calculated figure is)
 - `notes/verification/gap-gpu-clock-readers.verify.md`: Verification of gap-gpu-clock-readers.md (other ways to read the GPU clock without root: Perfetto, thermal service, sysfs, vendor tools)
 
 ## Files
@@ -107,7 +105,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as KZD51 |
-| Claims | **not cited yet**; staged as GD111, KZD37, KZD38, KZD39 … |
+| Claims | D5.271 |
 | Verbatim quotes | **not cited yet**; staged as KZD37 |
 | Working tables | **not cited yet**; staged as JAD21, JBD3, JBD4, JBD5 … |
 | · A. The repository's derived numbers, with an honest interval (inferred) | **not cited yet**; staged as KYD1, KZD61, KZD62 |
@@ -171,9 +169,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | **not cited yet**; staged as GD3, JAD2, JAD20, JAD22 … |
+| 1. Verdicts | D5.272 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
-| 3. New findings | **not cited yet**; staged as GD3, JAD21, JAD24, JAD25 … |
+| 3. New findings | D5.273 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md

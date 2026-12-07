@@ -43,7 +43,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The phone's own heat table and platform | D10.137 |
-| The clocks against headroom, at thermal status 0 | D5.199, D5.215, D5.216 |
+| The clocks against headroom, at thermal status 0 | D5.199, D5.215, D5.216, D5.259 |
 | Warm-up, charging and rest | D5.217 |
 | Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | D5.221 |
 | Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro | D5.224 |

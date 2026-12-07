@@ -2,18 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 48; not cited: 18.
-- Sections: 175; in the chain: 69; not cited yet: 106.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 95 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
+- Files: 66; cited by the chain: 50; not cited: 16.
+- Sections: 175; in the chain: 77; not cited yet: 98.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 87 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `04-build-changes.md`: Changes for the Banana Native F7 build
 - `HANDOFF.md`: Handoff: report 12, fixing heat on the Fold 7
-- `banana-f7/README.md`: For the Banana Native F7 build
 - `banana-f7/picks-line-pr710.tsv`: Table (tab-separated), 7 lines; first: # PR #710 (merged 30 Nov 2026, two days after v0.3.54; closes #683): the GPU clock floor i
-- `banana-f7/thermal-governor-design.md`: A thermal governor for Banana Native F7: design notes
 - `evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md`: Evidence L3: What the runner does about heat on Android, and a heat governor for our build
 - `evidence/L6-what-this-repository-already-said-and-measured.md`: Evidence L6: What this repository already said and measured
 - `evidence/README.md`: Evidence
@@ -38,16 +36,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. What the log says, in short | (the file as a whole) |
+| 1. What the log says, in short | D5.261 |
 | 2. How to read the runner's heat lines | (the file as a whole) |
 | 3. Every five-second summary | (the file as a whole) |
-| 4. Timeline | (the file as a whole) |
+| 4. Timeline | D5.262, D5.263, D18.149 |
 | 5. Why 3 to 5 fps | (the file as a whole) |
-| 6. What was making heat during the session | (the file as a whole) |
+| 6. What was making heat during the session | D5.264 |
 | 7. Headroom in degrees | (the file as a whole) |
 | 8. The day's sessions side by side | D11.4 |
 | 9. What this log cannot tell | D5.111 |
-| 10. What a passing log looks like | (the file as a whole) |
+| 10. What a passing log looks like | D5.266, D5.267, D5.268 |
 
 ### 02-start-cool-checklist.md
 
@@ -60,7 +58,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Why the start matters so much | **not cited yet**; staged as QAD8 |
 | Before a session | D5.44 |
 | The start check | **not cited yet**; staged as TAD6, TAD7, TAD8, TAD9 |
-| During a session | **not cited yet**; staged as TAD10 |
+| During a session | D5.265 |
 | After a session, and between test runs | D5.44 |
 | Safety lines | **not cited yet**; staged as TAD12 |
 
@@ -76,10 +74,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | **not cited yet**; staged as TAD13, TAD14, TAD15 |
-| 5. The one-off warm-up | **not cited yet**; staged as TKD1, TKD2, TKD3, TKD4 … |
+| 5. The one-off warm-up | D18.152, D18.153 |
 | 6. Do not use these for cooling | **not cited yet**; staged as TGD2, TGD3, TGD4, TGD5 … |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
-| 8. Reading the result | **not cited yet**; staged as TAD11, TAD17, TAD18 |
+| 8. Reading the result | D18.150 |
 
 ### 04-build-changes.md
 
@@ -183,8 +181,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as TBD30 |
 | 2. What happened on 1 December | D5.112 |
-| 3. Where the heat comes from | **not cited yet**; staged as QAD1, TCD1, TCD2, TCD3 … |
-| 4. The fix, in order | **not cited yet**; staged as TAD6, TCD5, TCD6, TCD7 |
+| 3. Where the heat comes from | D5.269 |
+| 4. The fix, in order | D5.270 |
 | 5. What to expect | **not cited yet**; staged as QAD19 |
 | 6. What not to do | D5.113, D5.114, D5.200, D5.201 |
 | 7. Other runners on this phone | **not cited yet**; staged as QAD1 |
@@ -202,7 +200,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | To use them | **not cited yet**; staged as TAD23 |
-| What the build's tests do not cover | **not cited yet**; staged as TCD10, TCD9 |
+| What the build's tests do not cover | D7.85, D7.86 |
 | First run on the phone | **not cited yet**; staged as TAD23 |
 
 ### banana-f7/picks-line-pr710.tsv
@@ -221,8 +219,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 0. Where this stands | **not cited yet**; staged as TAD23, TCD11 |
 | 1. What the governor has to fix (facts it is built on) | **not cited yet**; staged as TCD12 |
-| 2. The four parts | **not cited yet**; staged as GD7, QAD36, TAD23, TCD13 … |
-| · (a) At start: a notice, never a block | **not cited yet**; staged as QAD36, TAD23, TCD13, TCD14 |
+| 2. The four parts | (inside it) |
+| · (a) At start: a notice, never a block | D18.151 |
 | · (b) In play: 30 to 20 fps through the frame step | **not cited yet**; staged as TAD23, TCD15 |
 | · (c) Background compiles | **not cited yet**; staged as TAD23, TCD16 |
 | · (d) GPU clock floor | **not cited yet**; staged as TAD23, TGD11 |
@@ -288,7 +286,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Sources and re-check notes | D18.146 |
 | Found by the re-check | (the file as a whole) |
-| Open questions | (the file as a whole) |
+| Open questions | D5.260 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
 

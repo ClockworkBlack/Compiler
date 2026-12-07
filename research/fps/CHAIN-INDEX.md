@@ -2,16 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 32; not cited: 14.
-- Sections: 494; in the chain: 261; not cited yet: 233.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 218 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Files: 46; cited by the chain: 34; not cited: 12.
+- Sections: 494; in the chain: 265; not cited yet: 229.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 214 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the FPS research
 - `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
-- `notes/device-cooling-charging.md`: External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
 - `notes/device-fold7-thermal-envelope.md`: Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
 - `notes/device-samsung-software-levers.md`: Device track: One UI 9 / Android 17 software switches (no root) and a 30 fps floor
 - `notes/gtav-gamenative-state.md`: GameNative: current state and every performance-relevant feature and setting (GTA V track)
@@ -19,7 +18,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `notes/verification/README.md`: Fact-check files
 - `notes/verification/cross-android17-platform.verify.md`: Verification of cross-android17-platform.md (adversarial check, 2 December 2026)
 - `notes/verification/cross-framegen-upscaling.verify.md`: Verification: frame generation and upscaling on an Adreno 830 phone
-- `notes/verification/device-cooling-charging.verify.md`: Verification of device-cooling-charging.md
 - `notes/verification/device-fold7-thermal-envelope.verify.md`: Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
 - `notes/verification/device-samsung-software-levers.verify.md`: Verification: device-samsung-software-levers (One UI 9 / Android 17 software switches)
 - `notes/verification/ocarina-measurements.verify.md`: Verification of ocarina-ocarina-measurements.md
@@ -378,7 +376,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as TMD10, TMD11, TMD6, TML2 |
+| Summary | D5.274 |
 | Claims | **not cited yet**; staged as TMD12, TMD13, TMD14, TMD15 … |
 | Verbatim quotes | **not cited yet**; staged as TML2, TSD27, TSD28, TSD29 |
 | Measurement tables | **not cited yet**; staged as TBD2, TED19, TMD18, TML2 … |
@@ -785,13 +783,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of device-cooling-charging.md
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.274
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | **not cited yet**; staged as TPD10, TPD11 |
-| Searches run to refute | **not cited yet**; staged as research-fps-link5-05 |
-| New findings | **not cited yet**; staged as TPD12, TPD13, TPD14, TPD15 |
+| Verdicts | (the file as a whole) |
+| Searches run to refute | (the file as a whole) |
+| New findings | (the file as a whole) |
 
 ### notes/verification/device-fold7-thermal-envelope.verify.md
 

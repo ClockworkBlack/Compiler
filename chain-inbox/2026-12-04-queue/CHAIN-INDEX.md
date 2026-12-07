@@ -171,7 +171,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-fold7-runs, link 5: the phone's heat table, run A and run E (3–4 Dec)
 - **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 15 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 8 data, 4 logic, 2 open items (not in the chain yet)
 
 ### chain-inbox-2026-12-04-merged-branches-link16.md
 

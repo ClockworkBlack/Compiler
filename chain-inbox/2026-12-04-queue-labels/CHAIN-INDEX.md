@@ -223,9 +223,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link10.md
 
 - **Title:** research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
-- **Labels used:** [F7] [doc] [vendor] [report] [inferred]
+- **Labels used:** [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 5 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 4 data, 3 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link11.md
 
@@ -246,7 +246,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 14 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 13 data, 4 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link3.md
 
@@ -260,7 +260,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 29 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 21 data, 3 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-02.md
 
@@ -274,7 +274,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
 - **Labels used:** [F7] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 20 data, 7 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 16 data, 7 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-04.md
 
@@ -377,16 +377,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link5-01.md
 
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
-- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 62 data, 4 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 60 data, 4 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
-- **Labels used:** [F7] [8E] [other] [doc] [inferred]
+- **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 28 data, 6 logic, 7 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 25 data, 6 logic, 7 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
@@ -638,7 +638,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 20 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-04.md
 
