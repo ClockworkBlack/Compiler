@@ -1,0 +1,10 @@
+id	verdict	sources_read	finding	fix
+D2.69	ok	research/06 section 4, row g ("Echora: Ocarina, PC, experimental. No WebGPU builds found"; Trust "GPL-3.0-or-later"); section 1 table "New projects" row	none	none
+D2.70	ok	research/06 section 1, corrections table, Hookshot row	none	none
+D2.71	ok	research/07 section 3.6 table, first row (MIT (not re-checked); depth, motion vectors, HUD-less colour; Vulkan 1.2; untested on Adreno); research/06 section 1 (v3.0.0 adds FSR 3.1 frame generation)	none	none
+D2.72	ok	research/06 section 1, corrections table, Longshot row	none	none
+D2.73	ok	research/06 section 1, corrections table, NX2navi -> Triforce row	none	none
+D2.74	ok	research/06 section 1 table "New projects" row; section 2.2 "Recompia-style builders"	none	none
+D2.75	ok	research/07 section 7 "Status of the PC recompiles" and "Most promising path" (Hookshot is GPL-3.0-or-later)	none	none
+D2.76	ok	research/fps/notes/prior-ocarina.md section 1, prior-ocarina-12; research/06 section 4 row f	none	none
+D2.77	wrong	research/fps/notes/prior-ocarina.md section 3, prior-ocarina-36 ("OoT Native on an AYN Thor (Adreno 740, 16 GB)"); research/06 section 2.2 OoT Native ("AYN Thor (Adreno 740, 16 GB)"); chain D2.16, D3.48 (Adreno 740)	The Was quote names the AYN Thor's GPU as "Adreno 747"; the sources and D2.16 and D3.48 give "Adreno 740".	In the Was quote: "OoT Native on an AYN Thor (Adreno 740, 16 GB) reached early 3D gameplay ..."
