@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+O9.40	ok	chain O9.13, D5.96, D11.60, C5.17 via f7 chain show	none	none
+O9.41	ok	chain L5.30, D5.74, D5.255, C5.29, O20.11 via f7 chain show	none	none
+O9.42	ok	chain D5.323, D5.324, D5.341, D5.476, D5.65, D5.258, D5.120, O10.32; headroom=(skin-15)/30 checked: 38->0.77, 39->0.80, 40->0.83	none	none
+O9.43	ok	research/fps/notes/verification/device-cooling-charging.verify.md:23,45; chain D5.245, D5.53	none	none
+O9.44	ok	chain O9.8, S5.2, D5.462	none	none
+O9.45	ok	chain D5.471, D5.447, D18.73, L7.60; research/12-fold7-heat-fix/05-samsung-settings.md:64	none	none
+O9.46	ok	chain D2.65, D2.66, D11.32, D11.244, C2.7	none	none
+O9.47	ok	chain D5.294, D5.415, D5.321, D5.15, S5.5	none	none
+O9.48	ok	chain D5.307, D5.440, D5.446, D5.280, D5.491, L7.60, L20.3	none	none
+O9.49	ok	chain D5.325, D5.326, D5.328, L5.89	none	none
+O9.50	ok	chain D5.343, D20.11, D5.53	none	none
+O9.51	ok	chain D6.97, D6.98, O9.36, O9.37	none	none
+D10.1	ok	research/13-fold7-firmware-and-android/01-firmware.md 1.7; chain D10.172 (ro.boot.rp 5 read 5 Dec)	none	none
+D10.3	wrong	research/13-fold7-firmware-and-android/07-verification-ledger.md:19,157; 01-firmware.md 1.4	Row says 'One UI 8.4'; the ledger says the property dump is of an SM-F966U 'on One UI 8.0, build F966USQS8AZB6' (and binary 8 is One UI 8.0's UES8AZB6, 01-firmware 1.7).	Replace 'One UI 8.4' with 'One UI 8.0'.
+D10.4	ok	01-firmware.md 1.7 table, 1.8; adreno-830/README.md section 7 (newest UESECZK2 on 3 Dec); binary steps recomputed from table (never more than +1)	none	none
+D10.6	ok	01-firmware.md 1.5; 07-verification-ledger.md fw-01 (9to5Google 26 Jul 2025); 13-fold7.../README.md:13	none	none
+D10.7	ok	01-firmware.md 1.4	none	none
+D10.8	ok	01-firmware.md 1.2; 07 fw-13	none	none
+D10.10	ok	research/13-wine-proton/02-open-questions-answered.md section 3 (line 92) and row 19	none	none
+D10.11	wrong	kit/f7kit/doctor.py PROBES (20 now: minus max_map_count, map_probe, cpu_capacity, day_one added later = 16); the quote's own list	The quoted 'Was' says '13 plain adb shell reads', but the list it gives (properties, uname, getconf, memory, GLES, CPU policies, display, thermalservice, battery, phantom, Samsung SDK, KGSL files, app list, storage, Game Mode, performance_hint) is 16 probes, and today's 20 less the 4 added later (max_map_count, map probe, cpu_capacity, day_one) is 16.	Replace '13 plain' with '16 plain' inside the Was quote.
+D10.17	ok	01-firmware 06 section 18 (06-open-questions-answered.md:65), 02-android-architecture.md:39, ledger arch-27; chain D10.50	none	none
+D10.19	ok	07-verification-ledger.md arch-01, arch-24; 02-android-architecture.md:13,22,35	none	none
+D10.25	ok	02-android-architecture.md:82 (section 2.6); chain D10.172	none	none
+D10.27	ok	04-coding-for-it.md section 4.4 (fold and unfold bullets)	none	none
+D10.30	ok	adreno-830/notes/verification/performance-power-observability.verify.md:95,98 (Tab S8 Ultra Adreno 730, Thor refusals)	none	none
+D10.31	ok	adreno-830/README.md section 6.3	none	none
+D10.32	ok	adreno-830/README.md section 6.3 (pbtx config)	none	none
+D10.33	ok	adreno-830/README.md section 6.3; performance-power-observability.verify.md:118,189 (userdebug_or_eng)	none	none
+D10.34	ok	04-coding-for-it.md section 4.7; adreno-830/README.md section 6.3 (AGI, perfcounter)	none	none
+D10.39	ok	02-android-architecture.md:75 (section 2.5)	none	none
+D10.40	ok	adreno-830/README.md 8.2 (One UI 9.5 early 2027) and 8.6 (2 Dec Beta 2, S26 only)	none	none
+D10.43	ok	01-firmware.md 1.2 (Sammy Fans, 2 Aug 2025), 1.6	none	none
+D10.44	ok	13-wine-proton/02-open-questions-answered.md section 5	none	none
+D10.45	unsure	01-firmware.md 1.11 (HTTP 520 on 2 Dec only), sources.md:23, ledger fw-33 (2 Dec); no third-party text of the quoted Was	The row's 'HTTP 520 again on 3 Dec' has no source in the cited section or elsewhere in research/ (all say 2 Dec); the Source cell only says 'read 3 Dec 2026'. Could not confirm a 3 Dec attempt.	If no 3 Dec log exists, drop 'again on 3 Dec' or cite where it was seen.
+D10.51	partly	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log (CPU MHz lines); chain-inbox cpu-limiter-q7q.tsv rows (limiter table) ; dts lines unreadable (trees not on disk)	Six of the seven pairs are in the cited 1 Dec log; 2,227/2,246 is not (the log has no 2227 line; chain D5.16 says it was read on the 22:23 overlay). 'from the 1 Dec logs' and the Source's 'CPU MHz lines' overstate. The 23-row, 1,017.6/748.8 lowest caps and the Fold 7 limiter's rows match the q7q table for 960/1017..2227/2246. DTS line numbers not checkable.	Write 'the seven cap pairs cited here, six from the 1 Dec log's CPU MHz lines and 2,227/2,246 from the 22:23 overlay (D5.16)'.

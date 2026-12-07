@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D8.55	ok	research/fps/06-memory-and-platform-stability.md:L170 (section 4.2); notes/cross-memory-stability.md claim 26	none	none
+D8.56	ok	research/fps/notes/gap-gtav-enhanced.md:L155,L164-167; kit/wine/ENHANCED.md:L90	none	none
+D8.57	ok	research/fps/notes/gap-gtav-enhanced.md:L155,L175-179	none	none
+D8.58	ok	research/fps/notes/gap-gtav-enhanced.md:L166	none	none
+D8.59	ok	research/fps/notes/gap-gtav-enhanced.md:L45,L96-118; verification/gap-gtav-enhanced.verify.md:L22; chain show D7.13	none	none
+D8.60	ok	research/gamenative/04-features-and-settings.md:L56 (section 5)	none	none
+D8.61	ok	research/fps/06-memory-and-platform-stability.md:L248,L256 (checklists)	none	none
+D8.62	ok	kit/gamenative/README.md:L111; upstream-report-gta5-activation.md:L71 (Issue A)	none	none
+D8.63	ok	kit/gamenative/README.md:L111	none	none
+D8.64	ok	kit/gamenative/README.md:L70; upstream-report-gta5-activation.md:L82,L92	none	none
+D8.65	ok	kit/gamenative/FULL-STEAM.md:L46,L51-53; chain show D8.51	none	none
+D8.66	ok	kit/gamenative/upstream-report-gta5-activation.md:L87-92; chain show D8.1	none	none
+D8.67	ok	research/01-windows-pc-games-on-galaxy-z-fold-7.md:L59,L110	none	none
+D8.68	ok	research/fps/notes/cross-memory-stability.md claim memory-stability-31 (L56)	none	none
+D8.69	ok	research/fps/notes/gap-gtav-enhanced.md:L41,L96-97,L104	none	none
+D8.70	ok	research/fps/notes/gap-gtav-enhanced.md:L96-120	none	none
+D8.71	ok	research/fps/notes/gap-gtav-enhanced.md:L74,L254	none	none
+D8.72	ok	research/fps/notes/gap-gtav-enhanced.md:L76,L224,L257 (quote read there; page itself not re-readable here)	none	none
+D8.73	ok	research/fps/notes/gap-gtav-enhanced.md:L56,L75,L129	none	none
+D8.74	ok	research/fps/notes/gap-gtav-enhanced.md:L57,L130	none	none
+D8.75	ok	research/fps/notes/gap-gtav-enhanced.md:L219 (Dead ends)	none	none
+D8.76	wrong	research/fps/notes/gtav-gamenative-state.md:L61,L220 (Dead ends); the notes are dated 2 Dec 2026	The row says the search was made 'on 2 Dec 2626'; the notes are of 2 Dec 2026 (every other date in the notes and in this block is 2026).	Replace '2 Dec 2626' with '2 Dec 2026'.
+D8.77	ok	research/fps/notes/gtav-measurements.md:L56,L89,L49	none	none
+D8.78	ok	tarikbc/gtav-android docs/how-it-works/PERFORMANCE.md, 'What did not matter', first item (fetched 7 Dec; 55.4 FPS, 65 long frames, 'competing with the game for the GPU'); notes/gtav-translation-stack.md:L31,L104-105	none	none
+D8.79	ok	tarikbc/gtav-android README.md:L91-96 (fetched); notes/prior-gtav.md:L60,L287; chain show D1.29	none	none
+O8.1	ok	kit/gamenative/FULL-STEAM.md:L39-53; chain show S8.2, D8.35, C8.6, D8.51	none	none
+O8.2	wrong	chain show D16.53, L16.22, D16.54, D16.38; kit/f7kit/verify.py:L624-632 (V40); kit/gamenative/FULL-STEAM.md:L10; STATE.md (do not sign the ref for route B)	(1) 'patch 0024 ran once on 3 Dec: D16.53': there is no patch 0024; D16.53 is patch 0004 (Show CD key). (2) Stale step: 'Fetch refs/builds/gamenative-f7 ... sign GameNative-F7-51f07a6': the ref now holds GameNative-F7-c0115b2 (patches 0001-0004 and 0006, not 0005) and no longer 51f07a6 (V40, D16.54); L16.22: signing it gives no patch 0005, the one route B needs.	In the first cell: 'patch 0004 ran once on 3 Dec: D16.53'. In 'How to get it': replace 'Fetch `refs/builds/gamenative-f7`, join the APK's parts ..., sign `GameNative-F7-51f07a6` with the owner's key' by 'Rebuild the F7 APK with all six patches (0001-0006) on GameNative master at or after #2562 (L16.22, B16.4); the ref's GameNative-F7-c0115b2 lacks 0005 and 51f07a6 is off the ref (D16.38, D16.54). Then join the APK's parts (...), check SHA256SUMS, sign it with the owner's key'.
+O8.4	partly	kit/gamenative/README.md:L72; chain show D1.21, C8.3, L8.3, L8.16, L8.20, L8.21	True in substance, but 'the session question (L8.3)' and 'L8.3' in the last cell point to a line that is partly replaced by L8.20; the session question (a Steam session Steam does not fully trust) now lives in L8.16, L8.20, L8.21.	In the last cell write 'C8.3, L8.21: ... leaves C8.3's order and the session question (L8.16, L8.20) as they are', or 'L8.3 (partly replaced by L8.20)'.
+O8.5	partly	audit/2026-12-04-grading/02-windows-layer.md:L202 (G5.2); kit/wine/patches/0004 (ordered system-call log); chain show L8.3, L8.4, L8.20, L8.21	The grading's trace idea and patch 0004 check out, but the 'It decides' cell rests on L8.3 and L8.4, both partly replaced (by L8.20 and L8.21), with no mark.	In the last cell write 'L8.20, L8.21, L8.16, D16.53 (L8.3 and L8.4 are partly replaced): ... a good ticket leaves the account (L8.21)'.
+O8.6	ok	chain show D16.53, B8.2; kit/gamenative README (patch 0004 ran 3 Dec)	none	none
+O8.7	ok	audit/2026-12-04-grading/02-windows-layer.md:L204 (G5.4); chain show B8.4, O8.8	none	none
+O8.8	ok	kit/gamenative/FULL-STEAM.md:L35,L53; chain show D8.30, L8.15, L8.16, C8.6	none	none
+O8.9	ok	research/fps/06-memory-and-platform-stability.md:L170; chain show D1.10, O9.4, O9.10	none	none
+O9.1	partly	chain show D5.56, D5.57, D5.38, D5.14, D5.30, L5.9, L5.22; research/12-fold7-heat-fix/08-proof-plan.md:L28; logs/2026-12-03-thermalservice.txt:L31-35	Figures check (0.82 -> 39.6 C; 0.80 -> 39 C; 0.70 -> 36 C; light/moderate/critical 40/42/47 = 0.83/0.90/1.07; answered by D5.56, D5.57). But 'How to get it' cites D10.11 for the doctor's raw thermal file, and D10.11 is replaced (by D10.117, itself replaced by D10.131) with no '(replaced)' mark.	Write 'its `raw/...-doctor-thermal.txt` (D10.11 (replaced); see D10.131)'.

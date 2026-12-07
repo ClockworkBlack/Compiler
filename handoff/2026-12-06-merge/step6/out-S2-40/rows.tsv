@@ -1,0 +1,4 @@
+id	verdict	sources_read	finding	fix
+O10.34	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md claims 28,29,36,39 and lines 227-251; chain show D10.102, D10.134, D10.215	none	none
+O10.35	wrong	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md line 10, cpu-heat-09 (588 against 238); chain show D10.104	Row says the power coefficients are "238 and 581"; source and D10.104 give 238 and 588 (CPUs 6-7 <588>).	Replace "238 and 581" with "238 and 588".
+O10.36	ok	research/13-measurement-gaps/notes/gap-gpu-clock-readers.md gpu-clock-43 and line 306; chain show D10.235, D10.220, L10.49	none	none
