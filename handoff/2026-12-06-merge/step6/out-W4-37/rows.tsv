@@ -2,3 +2,5 @@ id	verdict	sources_read	finding	fix
 D11.113	ok	research/adreno-830/notes/performance-power-observability.md:L170; verification/performance-power-observability.verify.md:L41 (perf-power-obs-25: lines 485–489, 493–498); chain show D11.6, D11.275; kernel source report only	none	none
 D11.114	ok	research/adreno-830/notes/performance-power-observability.md:L145-153, L177; verification/performance-power-observability.verify.md:L44 (perf-power-obs-28: 928–940, BCL on after first boot 2721–2722); kernel source report only	none	none
 D11.115	ok	research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md section 3 (new finding 10) and section 1 (gpu-clock-05, the CDD quote); chain show D11.68, O11.27; no getprop read in research/12-fold7-heat-fix/logs/	none	none
+D11.116	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md section 2.4, L100 (header L9: compiled 30 Nov 2026)	none	none
+D11.117	ok	research/06-switch-2-games-natively-alongside-windows-stack.md section 3.2, L175; sources L468	none	none
