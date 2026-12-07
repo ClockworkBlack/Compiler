@@ -1,0 +1,21 @@
+id	verdict	sources_read	finding	fix
+D11.45	ok	research/adreno-830/README.md:154; verify perf-power-obs-04 (52.3 %); notes/emulator-ecosystem.md:119 (94.1 %, fan, 23-26 C)	none	none
+D11.46	ok	notes/verification/silicon-architecture.verify.md finding 12 (lines 175-181); D10.50, D11.3	none	none
+D11.47	ok	kit/wine/results/2026-12-02-d3d12-probe-1.txt:37; research/adreno-830/README.md:53,341; turnip-adreno830/01-upstream-mesa.md:45	none	none
+D11.48	ok	notes/verification/performance-power-observability.verify.md finding 14 (lines 216-217); silicon-architecture.verify.md finding 12 (cache rows, slices 9 and 11)	none	none
+D11.49	ok	performance-power-observability.verify.md finding 14; D11.84; D11.10	none	none
+D11.51	ok	research/vulkan/09-performance-playbook.md:42-51; claims-ledger D-10; stock-driver.verify.md row stock-driver-11 (0603ba43d2 = 512.800.64); D11.24, D11.31	none	none
+D11.52	ok	research/adreno-830/README.md:80-91; notes/silicon-architecture.md Table 4 (lines 225-243)	none	none
+D11.53	ok	src: mesa src/freedreno/common/freedreno_devices.py:1467-1507,1572-1588 at the pin d6cc2dc2e495 (6 x 376 KiB; 12288-2256 = 10032; 10,272,768 / 24,576 = 418); git log d600762233 (commit date 19 Nov), 901c006e67 (20 Nov); expert/mesa/07 section 6	none	none
+D11.54	ok	expert/mesa/07-turnip-tiled-rendering.md:184-192	none	none
+D11.55	ok	notes/silicon-architecture.md Table 4 (lines 225-236)	none	none
+D11.56	ok	notes/silicon-architecture.md Table 4 rows 1280x720, 1600x900, 1920x1080, inner screen; D15.15, L15.17	none	none
+D11.57	ok	notes/silicon-architecture.md lines 244-248	none	none
+D11.58	ok	src: mesa freedreno_devices.py:1576-1582 (num_ccu = 6, num_slices = 3); freedreno_dev_info.py:276 comment; silicon-architecture.md section 2 Inferences line 404	none	none
+D11.59	ok	notes/silicon-architecture.md:544-545, 960 (page last published 22 Sep 2026)	none	none
+D11.60	ok	run E log lines 12958 (11.2 fps, recording 88.8 ms, its CPU 43.4, GPU p50 48.5, 3086 draws, thermal 1, headroom 0.78, caps 3532/4473, GPU 1200)	none	none
+D11.61	ok	research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md:32-37 (76.0 ms at 734 MHz; 36.0 ms at 660 MHz); arithmetic 46.5 and 19.8	none	none
+D11.62	ok	run E log lines 13343-13345 (11.5 fps, GPU 48.7, recording 86.6, drain 41.8, core 45.0 and 62.4, passes 34.51 (1818), part submits 12.57 (46), queries 0.45 (4952), 797.8 passes closed); D6.49-D6.51	none	none
+D11.63	ok	run E log lines 12994-14549, recomputed over the 1200/1200 pace windows: drain 34.1-44.0 median 41.3; passes 27.0-35.3 median 33.2; 1814-1832 calls; encoder 49.9-63.8 median 61.1; GPU busy 48.3-52.1; queries 0.32-0.97	none	none
+D11.64	ok	chain-inbox/2026-12-04-gemini-research/verification/verify-T3.md Intro row and P-T3-06 (corrected)	none	none
+D11.65	wrong	verify-T3.md lines 16 and 22; D11.108	Source pointer wrong: in verify-T3, P-T3-01 is the Qualcomm Snapdragon Profiler item ('unverifiable (quote); partly supported'); the Perfetto data-source finding is P-T3-07, 'confirmed, with one caveat'.	In the Source cell replace 'P-T3-01 (confirmed)' with 'P-T3-07 (confirmed, with one caveat)'
