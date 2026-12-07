@@ -321,7 +321,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | kit/manifests | 0 | 0 | 0 | 0 |
 | research/pool | 0 | 0 | 0 | 0 |
 | expert | 0 | 0 | 19 | 2 |
-| research/12-fold7-heat-fix | 0 | 0 | 36 | 8 |
+| research/12-fold7-heat-fix | 0 | 0 | 35 | 8 |
 | research/13-banana-native | 0 | 0 | 10 | 8 |
 | research/13-fold7-firmware-and-android | 0 | 0 | 6 | 3 |
 | research/13-measurement-gaps | 0 | 0 | 23 | 3 |
@@ -367,4 +367,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-07-desk-answers | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 884 | 251 |
+| all | 0 | 2 | 883 | 251 |

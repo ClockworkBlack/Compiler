@@ -30,6 +30,8 @@ In your output folder, `handoff/2026-12-06-merge/step6/fixout-<name>/`:
 - **`notes.tsv`**, header `id	decision	sources_read	why	outside`: one row for every line in your group, in its order (`decision` is edit, none or hold), plus a row for any other line you edit.
 - Check your edits with the dry run, **never `--write`**: `python3 kit/f7.py chain fold handoff/2026-12-06-merge/step6/fixout-<name>/edits.jsonl`. It must report no error for your edits; fix any it names. Other agents' groups are checked separately, so an edit of a line outside your group is allowed but must also appear in your notes.
 
+**A full page.** A link's first pages keep only a 4 KB reserve for marks and edits (`chain plan` shows the room; the dry run names a page past "its budget and reserve"). If your edits do not fit, edit the full page's line only where a few words suffice (a wrong figure, a missing "(partly replaced)"), and write the longer correction as a new line in **`newlines.tsv`** (header `link	kind	cells	marks	why`, `cells` as JSON in the page's columns, `marks` the lines it refines or replaces), for the lead to stage and fold onto the link's last page; the lead then marks the old line "Refined by" or "Partly replaced by" the new one.
+
 **Write as you go:** append each row and its edits the moment you decide, so a stop loses nothing. If the files exist when you start, carry on after the last row.
 
 ## Rules

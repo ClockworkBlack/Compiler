@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+L19.59	edit	chain show D19.326, D19.318, D19.261; expert/dolphin/07-android-app.md section 7 'Fold, unfold, rotation, multi-window' steps 1-4; expert/dolphin/06-vulkan-backend.md section 12 'Re-creation'	Finding holds: 07 step 3 has run() wait for the new surface and unpause; 06 section 12 recreates the surface and swap chain 'At the next VKGfx::BindBackbuffer()', so after the resume. The conclusion (one screen per timed run) stands. No line rests on L19.59.	

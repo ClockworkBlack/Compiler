@@ -284,7 +284,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Platform and vendor GPU features the Fold 7's Adreno 830 can use (Android 16, One UI 8.0)
 - **Labels used:** none
-- **Cited as a whole by:** D18.75
+- **Cited as a whole by:** D11.28, D18.75
 
 | Section | Chain lines |
 |---|---|

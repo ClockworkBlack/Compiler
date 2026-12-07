@@ -1,0 +1,3 @@
+id	decision	sources_read	why	outside
+L10.50	edit	chain show D10.272, D7.26, D5.471, D7.17; research/12-fold7-heat-fix/05-samsung-settings.md:64; research/fps/notes/cross-pacing-measurement.md:89	The source says Standard caps the refresh rate to 60 Hz (a ceiling); 'holds' overstated it. D7.26 and D7.17 are partly replaced but the parts used (10 Hz read; the 60 Hz alternation) stand, so their IDs need no mark.	
+L11.30	edit	chain show D11.86, D5.117, D10.57, O10.20, O11.15	The step holds (D11.86, D10.57); the open item named was the wrong one: O11.15 asks whether the level rises as the cap falls.	

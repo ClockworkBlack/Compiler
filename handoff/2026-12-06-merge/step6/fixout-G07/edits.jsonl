@@ -1,0 +1,2 @@
+{"edit": "L13.37", "column": "from", "old": "D13.168, D13.176, O13.5", "new": "D13.168, D13.176, O13.5, D13.287", "why": "D13.287 grounds the version string of a build made without git"}
+{"edit": "L13.37", "column": "therefore", "old": "and the build's `git describe` string, which", "new": "and the build's version string (its `git describe` string, or `FEX-Unknown` for a build made without git: D13.287), which", "why": "FEX CMakeLists.txt:602 at FEX-2611.1 sets GIT_DESCRIBE_STRING to FEX-Unknown unless git describe runs; expert/fex/01 section 8 (D13.287)"}

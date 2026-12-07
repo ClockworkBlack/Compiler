@@ -77,7 +77,7 @@ A simple model: 215 g of phone holds about 180 joules per degree, and sheds 0.27
 
 | Situation | Model | Seen |
 |---|---|---|
-| Cooling while the throttled game ran (1 December) | 1.0 °C a minute | about 1.3 °C a minute from 17 s to 123 s (unevenly: it rose during the scene load), then flat for the last 26 seconds |
+| Cooling while the throttled game ran (1 December) | 1.0 °C a minute | about 1.4 °C a minute from 17 s to 123 s (unevenly: it rose during the scene load), then flat for the last 26 seconds |
 | Cool-down at rest, folded, still air | half the excess gone in 8 minutes, nine tenths in 26 | not measured |
 | Cool-down at rest, unfolded | half in 4 minutes, nine tenths in 15 | not measured |
 | Heat-up from cool at 10 W, folded | throttling in about 7 minutes | not measured on this phone |

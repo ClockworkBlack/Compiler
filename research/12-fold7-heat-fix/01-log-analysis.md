@@ -117,7 +117,7 @@ Two details matter for the fix:
 
 ## 7. Headroom in degrees
 
-Android computes headroom from the skin-temperature sensor on a 30-degree scale: 1.0 is the severe threshold, and 0.1 is 3 °C. This is read in Android's source; Samsung's copy is assumed to match.
+Android computes headroom from the skin-temperature sensor on a 30-degree scale: 1.0 is the severe threshold, and 0.1 is 3 °C. This is read in Android's source; Samsung's copy is assumed to match. *Corrected 7 Dec 2026:* it does: the Fold 7's own dumps of 3 and 5 Dec hold headroom thresholds 0.83, 0.90, 1.00 and 1.07 for skin 40, 42, 45 and 47 °C, which is (skin − 15) / 30 (chain D5.57, D5.251).
 
 | Reading | Degrees past the severe threshold | If the Fold 7 uses the Galaxy S25 Ultra's thresholds (severe 45 °C) |
 |---|---|---|

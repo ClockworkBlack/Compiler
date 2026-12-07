@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+L12.46	edit	chain show L12.46, D12.201, D12.145, D12.399, L12.6; expert/mesa/05 lines 179-192; src: mesa git show 118ec7f45b1 (committed 2026-08-25, message 'in rare cases')	Finding partly holds: 'rare' has a source (Mesa's commit message says 'in rare cases'), so it is kept and cited rather than relabelled [inferred]; the R3 point holds (D12.201: R3 has it), so the reason is stated against V30, V38, V39	

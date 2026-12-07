@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+L7.59	edit	chain show D7.184, D7.185, D7.21, D5.491, D7.125-D7.127; research/fps/notes/verification/gap-power-budget.verify.md rows power-budget-06, power-budget-31, new finding 1	The finding holds: the 30 minutes from cold (29 °C room) is 163.com's run, which gives no watts; the about 4 W that gives 47 mJ is ZOL's 30-minute run, start not stated. Arithmetic checks ((4 - 1.2) / 30 = 93 mJ). Rewritten as two reviewers' runs.	

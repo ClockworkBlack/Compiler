@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+L13.37	edit	chain show L13.37, D13.168, D13.176, O13.5, D13.287; src: fex FEX-2611.1 FEXCore/Source/Interface/Core/CPUID.cpp:1013-1045, CMakeLists.txt:602-616; expert/fex/01 section 8	The finding holds: CMakeLists.txt sets GIT_DESCRIBE_STRING to "FEX-Unknown" when git describe does not run (D13.287). The checker's 32-byte cut does not apply: CPUID.cpp has static_assert(GitString.size() < 32), so the string always fits the two sub-leaves; not added.	

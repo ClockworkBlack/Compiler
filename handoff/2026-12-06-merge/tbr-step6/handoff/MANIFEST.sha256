@@ -1,10 +1,11 @@
-76986c97d6cd5ebf117a2545230c2d603cb31044c1908d731ae12b1fdca5b9d4  /home/user/Compiler/handoff/2026-12-06-merge/step6/BRIEF.md
-c78a72556e11d541f94de600cae98b57ad02ae320fc524d5909f5b2d4a9ccd73  /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-1.md
+93bc042381612fe9f08f23e045654fd603f97f1555887af29cf8a1b90546bc24  /home/user/Compiler/handoff/2026-12-06-merge/step6/BRIEF.md
+6c63065277538b81c682c1490c7f728637ed87da9b2e8cc8bb67725330841fbc  /home/user/Compiler/handoff/2026-12-06-merge/step6/W1-final-edits.jsonl
+396af69f831a629f77d0fb4927ddf0f2b01ec550a6447ecb54e677d3c9bd28bd  /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-1.md
 c4a176c5e21b1489a7de08044f6bafb86b55617f43e8b9f9d905649ea9f78cff  /home/user/Compiler/handoff/2026-12-06-merge/step6/flagged-W1.tsv
 36d459345aa40fbff40051f931fd4feb9b080ec4ff20e15222e39cacfa8e2a28  /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W1.json
 c62df48c480adc546dd47e55772d2cc8eb46c17045d71fae8f27246b675e5a64  /home/user/Compiler/handoff/2026-12-06-merge/step6/score.py
-f56046bb2ef73f466f19e47147fe238edc3cfa931c9846fe7c6613dca3b6b153  handoff/ARTIFACTS.txt
-14220e3a898fea814cd10837170e627ec86093c2a603d5350563edfbb9fa6c8c  handoff/LEDGER.md
+ace70be1b2c7eeb7cfe32c94a10e93a073cfd1dd8e5561012c12e10c700ef843  handoff/ARTIFACTS.txt
+e4c92ecb66fceee2114736649365234145ed4e31e5dc69ef2b37bfdbd13d3e30  handoff/LEDGER.md
 c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
 833b69b2a438b8487b4ccf6ec40726d879d7ae246b04be963170f3afc1d0a847  handoff/PLAN.md
 660855e325df5a3ec0229b4935d1c3b839a15ab398f7d9639ca381064c478757  handoff/ROOT
@@ -13,4 +14,4 @@ c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
 0896db6cb7787410f2880387c36484890d721f8961360d9cd09380c624221baa  handoff/context/request.md
 f41fd2d0c1286e36a6f26aec60e07b5df8c2e4e5a675e86299a31335f7de3e72  handoff/handovers.json
 ffba967e398b9edf48e0244b52e1a5cc90c20e05ee19895187f2cdcc2c1e1a50  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-1.md
-53f6374c49082c042a671766c4daaa951f2f88eba8dccbcb342b64a8240d8b84  handoff/metrics.jsonl
+aac1f9281d55fe2a0e35ccc2ce2a38b35c5f6bd194fbfd059a70f6f79ab7b369  handoff/metrics.jsonl
