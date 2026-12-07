@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D5.334	ok	research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md, "Found by the re-check" (third bullet: XDA Kill Throttling, 105 °C, relayed 26 Feb 2025); chain show D5.37, D10.6	none	none

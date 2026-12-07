@@ -1,0 +1,8 @@
+id	verdict	sources_read	finding	fix
+D5.152	ok	chain-inbox/2026-12-04-gemini-research-2/verification/verify-V1.md K7 (lamda #31 quotes, repeats 18:37:48-18:38:28), K-prose-q; report only (web issue not fetched)	none	none
+D5.153	ok	verify-V1.md K4 (gta4l-common lineage-24.0 framework_compatibility_matrix.xml quote), K-prose-j; report only	none	none
+D5.154	ok	research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:L8; verify-V1.md K-cooler, N1 (androidcentral 7 Aug 2025, 9to5google 5 Aug 2025 quotes; report only)	none	none
+D5.155	ok	research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt:L23-29 (BAT 16.1, SUBBAT 25.6); 2026-12-04-0214-thermalservice-after-run-a.txt:L23-29 (BAT 36.4, SUBBAT 30.5); verify-V1.md K-cooler, N1	none	none
+D5.156	ok	2026-12-04-0342-thermalservice-after-run-e.txt:L22-29 (AP 29.8, BAT 16.1, CP 28.6, PA 28.8, SKIN 31.7, SUBBAT 25.6, USB 21.3); 2026-12-04-0214-thermalservice-after-run-a.txt:L23,L27 (AP 43.0, SKIN 42.0); verify-V1.md N2; verify-V2.md K-model-h	none	none
+D5.157	ok	verify-V1.md N3 (Gizmochina 4 Sep 2025 quotes: air gap, no vapor chamber); report only	none	none
+D5.158	ok	chain-inbox/2026-12-04-fold7-runs/timeline.tsv run-a log lines 2608 (0.71, 3321/4089), 2698 (0.77, 2400/2438), 2745 (0.84, 2227/2246), 2787 (GPU cap 443); verify-V2.md K-model-e; D5.72, D5.73	none	none

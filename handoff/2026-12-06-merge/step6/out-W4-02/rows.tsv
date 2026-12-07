@@ -1,0 +1,8 @@
+id	verdict	sources_read	finding	fix
+D2.23	ok	kit/watch/projects.json (schema compiler/watch@1; 29 projects, 28 host github, 1 forgejo git.eden-emu.dev Wick3dPhant0m/BananaNative; note "Only metadata is read"; oot-recompiled entry note); chain show D18.397	none	none
+D2.35	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md section 6.1 (ReXGlue bullet); research/03 section 2.1 table row ReXGlue ports	none	none
+D2.36	ok	research/02 section 6.1 (GameCube bullet)	none	none
+D2.37	ok	research/04 Key Findings section 1, table row "Unleashed Recompiled" (PR #1812 opened 22 Nov 2026, closed 28 Nov 2026 without merging); recommended build, Unleashed step 2	none	none
+D2.38	ok	research/04 Key Findings section 1, "Hot paths" paragraph (RoadRash64Recompiled proposal #40)	none	none
+D2.39	ok	research/04 "Options compared", row J ("Xendroid+ reports 50–52 fps for Sonic Unleashed gameplay"; evidence "Project-published, unverified")	none	none
+D2.40	wrong	research/04 "The recommended build (native Android APK)", Toolchain pins ("XenonRecomp: CMake ≥ 3.20, Clang ≥ 18 (verified)"); step5/out-V01/decisions.jsonl staged UZD10 (checked at XenonRecomp README line 252 and CMakeLists.txt line 1, 7 Dec)	The Clang minimum is wrong: report 04 gives "Clang ≥ 18 (verified)", and the line as staged and checked upstream read "Clang 18 or later"; the row says "Clang 10 or later". Also the CMakeLists.txt read (upstream, 7 Dec) is not in the Source cell, which names report 04 only	Fact: "... needs CMake 3.20 or later and Clang 18 or later to build: ..."; Source: add "; XenonRecomp's README and CMakeLists.txt (hedge-dev, main), read 7 Dec 2026"
