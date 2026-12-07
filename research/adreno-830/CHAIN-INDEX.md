@@ -384,7 +384,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | D11.219, D11.220, D11.221, D12.451 |
+| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | D11.219, D11.220, D11.221, D12.451, D12.456 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -405,7 +405,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Inferences | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | · Gaps | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | What the Fold 7 can use | **not cited yet**; staged as XOD11 |
-| Contradictions with the repository | D11.231 |
+| Contradictions with the repository | D11.231, D12.457 |
 | Dead ends | D11.233, D11.234, D11.235 |
 | Open questions | **not cited yet**; staged as XOO1 |
 | Sources | **not cited yet** |
@@ -430,7 +430,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
 | Other tables | D11.112, D11.239 |
-| · Stock driver builds on Adreno 830 phones, oldest first | D11.236, D11.237, D11.238 |
+| · Stock driver builds on Adreno 830 phones, oldest first | D11.236, D11.237, D11.238, D12.458, D12.459 |
 | · Limits | D11.21, D11.22 |
 | · Memory | (by its parent section) |
 | · Formats (.64.8; .39 inferred the same, claim 17) | D11.240, D11.241 |
@@ -453,7 +453,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D15.48, D17.46 |
-| Claims | D11.247, D11.248 |
+| Claims | D11.247, D11.248, D12.460 |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
 | WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD8, XOD9 |
 | What the Fold 7 can use | (inside it) |
@@ -586,7 +586,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.27, D15.2, D15.11, D15.12, M15.1 |
+| Verdicts | D11.27, D12.458, D12.459, D15.2, D15.11, D15.12, M15.1 |
 | Cross-note questions | M11.7 |
 | · Q1. Which Samsung firmware carries which driver build (Fold 7 and S25 family)? | D3.19, D11.16 |
 | · Q2. Are the six presentation extensions Qualcomm's or Android 17's loader's? | D11.28 |

@@ -843,7 +843,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 16 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 15 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
@@ -1011,7 +1011,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 5 data, 2 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 4 data, 2 logic, 4 open items (not in the chain yet)
 
 ### research-memory-maps-link3.md
 
@@ -1074,7 +1074,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 1): DXVK's project, layers, threads, queues, command stream, render passes, barriers, submission and allocator
 - **Labels used:** [other] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 26 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 25 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-02.md
 
@@ -1128,16 +1128,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-vulkan-link11-01.md
 
 - **Title:** research/vulkan, link 11: the Vulkan versions, Roadmap 2026 and the 2025–2026 extensions, against the phone's drivers
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-02.md
 
 - **Title:** research/vulkan, link 11: descriptor heaps, present IDs, shaders and drivers, against the phone's drivers
-- **Labels used:** [doc] [report]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-03.md
 

@@ -1,6 +1,6 @@
 # research/vulkan, link 11: descriptor heaps, present IDs, shaders and drivers, against the phone's drivers
 
-> **Slice:** `research-vulkan-link11-02` · **Prefix:** `ZJ` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 5 of 6)
+> **Slice:** `research-vulkan-link11-02` · **Prefix:** `ZJ` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 5 of 6)
 
 > **Folded into the chain on 6 Dec 2026:** ZJD1 is held by D15.1; ZJD2 is chain D14.91, ZJD3 D11.100, ZJD5 D14.92, ZJD6 D12.356; ZJD4 is held by D12.7 and D12.8 (its two commit hashes were not re-read); ZJL1 is L14.33. Sections that staged nothing new are cited from M28.4 and M28.5. Chain link 28 (`chain/28-q-gpu-a.md`).
 
@@ -36,7 +36,6 @@ DXVK's log will show the stock driver as "0.800.39", not 512.800.39: DXVK decode
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | ZJD1 | vkd3d-proton 3.0 prefers push descriptors over buffer device addresses on Qualcomm GPUs "for speed". | [doc] | report | [vulkan/03-descriptor-heaps](../../research/vulkan/03-descriptor-heaps.md), section 8 | link 15; adds a Qualcomm-specific choice to D15.1 (push descriptors, which .39 lists with 32, D11.18); matters for GTA V Enhanced on the stock driver |
-| ZJD4 | The A830's entry in Mesa's device table came with 9da2ebf09c, "freedreno/common: set up a830 properties" (14 Feb 2026), and was renamed by cd1770a077 (7 Mar 2026); both are first in the 26.1 branch point. | [doc] | src | [vulkan/06-drivers-2026](../../research/vulkan/06-drivers-2026.md), "The short version" | link 12; consistent with D12.7 (merged 17 Feb, first released in 26.1.0); the pinned tree has no release tags, so the release dates themselves stay [report] |
 
 ## Logic
 

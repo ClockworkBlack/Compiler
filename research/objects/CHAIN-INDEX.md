@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 7; not cited: 0.
-- Sections: 93; in the chain: 57; not cited yet: 36.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 31 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 58; not cited yet: 35.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 30 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -22,7 +22,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67 |
 | · 1.2 Occlusion counting must stay on | D6.86, D6.87 |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90, D10.299 |
-| · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104, D11.262 |
+| · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104, D11.262, D12.467 |
 | · 1.5 Lighting work out of order (fixed) | D6.91, D6.92, D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
 | · 2.1 Shaders built while you play | D6.80 |
@@ -31,7 +31,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | **not cited yet**; staged as KRD8, KUD1, KUD2 |
 | · 2.5 The pipeline cache is lost or reset | **not cited yet**; staged as KUD3, KUD4 |
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | D6.93 |
-| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | **not cited yet**; staged as KUD5, KVD1, KVD2, KVD3 … |
+| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D12.468 |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
 | · 2.9 Items and effects | D6.76, D6.77 |
 | 3. Objects turn gold, white, green or another wrong colour | (inside it) |

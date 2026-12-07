@@ -484,14 +484,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the silicon note's memory, fixed-function, peak-rate and generation sections
 - **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-06.md
 
 - **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
-- **Labels used:** [8E]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link12-01.md
 
@@ -512,7 +512,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
 - **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 14 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link16.md
 
@@ -568,7 +568,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 1 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link11-01.md
 
@@ -589,7 +589,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
 - **Labels used:** [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 15 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13-02.md
 
@@ -617,7 +617,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 9 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -839,9 +839,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link11.md
 
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -855,7 +855,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 17: Ocarina's distance and vegetation settings, items, and Banana Native's diagnostic tools and switches
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 11 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 10 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link18.md
 

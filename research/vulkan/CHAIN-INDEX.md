@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 14; not cited: 0.
-- Sections: 111; in the chain: 55; not cited yet: 56.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 54 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 57; not cited yet: 54.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 52 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -35,9 +35,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | **not cited yet**; staged as ZID4 |
-| 1. Binding resources and addressing memory | D12.353 |
+| 1. Binding resources and addressing memory | D12.353, D12.470 |
 | 2. Synchronization, queues and memory | D11.98, D12.354 |
-| 3. Shaders, pipelines and debugging | **not cited yet**; staged as ZID6, ZID9 |
+| 3. Shaders, pipelines and debugging | D12.471 |
 | 4. Presentation and frame pacing | **not cited yet**; staged as research-vulkan-link11-01 |
 | 5. Mobile and tile-based GPUs | D12.355 |
 | 6. Ray tracing and very large geometry | **not cited yet**; staged as research-vulkan-link11-01 |
@@ -109,7 +109,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZJD4 |
+| The short version | D12.472 |
 | 1. Mesa release by release (Vulkan highlights) | D12.175, D12.176, D12.177 |
 | 2. Turnip, the open driver for Adreno | D12.43, M12.15 |
 | 3. The other Mesa drivers | **not cited yet**; staged as research-vulkan-link11-02 |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 340; not cited yet: 154.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 139 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 341; not cited yet: 153.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 138 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -113,7 +113,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. What limits the frame rate | **not cited yet**; staged as YBD2, YBD3 |
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
-| 5. Stack settings | **not cited yet**; staged as YBD10, YBD4, YBD5, YBD6 … |
+| 5. Stack settings | **not cited yet**; staged as YBD4, YBD5, YBD6, YBD7 … |
 | 6. In-game settings | D7.165, D14.60 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
@@ -481,7 +481,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | **not cited yet**; staged as research-fps-link16-01 |
 | Claims | D7.148 |
-| Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TUD10, TUD11, TUD7, TUD8 … |
+| Verbatim quotes (25 words or fewer) | D12.461 |
 | Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
@@ -502,7 +502,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146, D8.77 |
+| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146, D8.77, D12.462 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134, D7.161 |
@@ -699,7 +699,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as XXL4 |
 | Ledger | (inside it) |
 | · 1. Position and targets | D2.76, D3.73 |
-| · 2. Bottleneck analysis | D3.74, D3.75, D3.76 |
+| · 2. Bottleneck analysis | D3.74, D3.75, D3.76, D12.463, D12.464, D12.465 |
 | · 3. Measurements | D2.77 |
 | · 4. Settings and their effect | **not cited yet**; staged as TWD19 |
 | · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
@@ -730,7 +730,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.135, D7.136, D10.263, D10.286, D10.287, D10.288, D10.289 |
+| Verdicts | D7.135, D7.136, D10.263, D10.286, D10.287, D10.288, D10.289, D12.466 |
 | Corrections the final report needs | D10.271 |
 | New findings (not in the researcher's notes) | D7.137, D10.290 |
 | Working notes | **not cited yet**; staged as research-fps-link10-02 |

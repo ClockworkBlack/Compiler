@@ -1,6 +1,6 @@
 # research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 
-> **Slice:** `research-fps-link10-02` · **Prefix:** `TT` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 4 of 34) (marked `src` or `repo`)
+> **Slice:** `research-fps-link10-02` · **Prefix:** `TT` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 34) (marked `src` or `repo`)
 
 The most useful new facts are about Android 17's first base, the one One UI 9 ships on (`CP2A.260605.016`, android-17.0.0_r1): its memory limiter is per process, set from a vendor file with a documented 8,192 MiB example for a 16 GB phone and a kill 30 s after the sum is passed, and its shell offers no `status version` and no `manual ... max`; Android 17 itself changes nothing in thermal, hint-session or game-mode APIs. GameNative's crowd telemetry adds the rows of the other bare Snapdragon 8 Elite phones, and on the same devices Enhanced reads higher than the lighter Legacy, a sign the medians are not gameplay rates. Three facts were re-read at their public source: upstream GameNative's manifest still lacks patch 0002's library declaration, and two DroidDeck release notes (a 60 fps limit drew 7.1 W instead of 9.5 W; a "cooler steady games" rule moves a game at 30 fps or more off the fastest cores). Most of the levers note's contradictions, dead ends and open questions were already held (D7.12, D4.4, D5.37, D5.47, D5.53, D17.45, D7.27, D7.28, D18.29) or staged by the sibling slice (TSD lines); the Galaxy Fold 8 stress figures and two other foldables' results exist only as search summaries and are staged as leads.
 
@@ -31,7 +31,6 @@ The most useful new facts are about Android 17's first base, the one One UI 9 sh
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TTD15 | PPSSPP PR #23017 (merged 9 Nov 2026) fixed the loader's constructor and hid the custom-driver manager on API 37 and up; after a Galaxy S23+ owner on Android 17 reported custom drivers working (issue #23022), PR #23079 (merged 16 Nov 2026) removed that gate. | [doc] | report | [fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), "Verdicts" | link 12; adds to D7.29 and L10.5 (the S23+ report) |
 | TTD33 | Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame="true"` and `android:appCategory="game"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream. | [doc] | src | [fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), "New findings (not in the researcher's notes)" | link 16; adds to D16.33 and D18.29 |
 
 ## Logic

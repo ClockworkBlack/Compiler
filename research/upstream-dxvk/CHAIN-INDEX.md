@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 118; not cited yet: 110.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 106 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 119; not cited yet: 109.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 105 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -76,7 +76,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Extensions (7 entries: 5 extensions, VK_EXT_robustness2 with two features, plus the swapchain) | (by its parent section) |
 | 3. Optional features and what you lose without them | D14.10 |
 | 4. Features DXVK switches off on purpose | D14.7, D14.10 |
-| 5. Queues | **not cited yet**; staged as ZAD7, ZAD8 |
+| 5. Queues | D12.469 |
 | 6. Choosing the GPU | **not cited yet**; staged as ZAD9 |
 | 7. Per-driver tuning, in one table | D14.5 |
 | 8. The Vulkan profile file | **not cited yet**; staged as ZAD10 |
