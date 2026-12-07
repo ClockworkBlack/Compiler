@@ -6,6 +6,9 @@ Page 3 of [link 11](11-gpu-and-qualcomm-driver.md), whose first page holds the q
 
 | ID | Fact | Label | Source |
 |---|---|---|---|
+| D11.110 | Vulkan-Docs' change log: spec updates 1.4.362 (4 Sep 2026) to 1.4.369 (20 Nov 2026) add nine extensions, among them VK_KHR_maintenance12, VK_INTEL_device_info and VK_ARM_cooperative_matrix_layouts; no entry names QCOM, Qualcomm or Adreno, and Samsung appears once, a header change for VK_SEC_ubm_surface in 1.4.367. Partly replaces D11.26: the newest specification is 1.4.370 of 4 Dec 2026. | [doc] | [adreno-830/notes/horizon](../research/adreno-830/notes/horizon.md), "Claims"; [horizon verification](../research/adreno-830/notes/verification/horizon.verify.md), row horizon-53 |
+| D11.111 | Vulkan-Docs has a 1.4.370 spec update, dated 4 Dec 2026 (its change log on main and its tag v1.4.370), so the newest Vulkan specification is 1.4.370, not 1.4.369, as the source pool read it on 6 Dec 2026 | [doc] | [adreno-830/notes/horizon](../research/adreno-830/notes/horizon.md), "Claims"; [pool: KhronosGroup/Vulkan-Docs](../research/pool/projects/khronosgroup-vulkan-docs.md), "Tags" |
+| D11.112 | Banana Native's memory-map line on the owner's Fold 7 (system driver 512.800.39) ends 'the driver's CPU maps kept after vkUnmapMemory 0 of 0' from the 1 Dec 2026 log (line 301) on, and on every such line of the stored logs of 1–5 Dec; what the two counts measure is not documented in the repository | [F7] | [adreno-830/notes/stock-driver](../research/adreno-830/notes/stock-driver.md), "Other tables", under Memory; [1 Dec log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), line 301 |
 
 ## Logic
 

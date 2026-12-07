@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 50; not cited: 16.
-- Sections: 175; in the chain: 77; not cited yet: 98.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 87 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
+- Sections: 175; in the chain: 79; not cited yet: 96.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 85 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -73,8 +73,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Where the text lines go | D4.31 |
 | 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
-| 4. A small saving, after the first test is measured | **not cited yet**; staged as TAD13, TAD14, TAD15 |
-| 5. The one-off warm-up | D18.152, D18.153 |
+| 4. A small saving, after the first test is measured | D18.156 |
+| 5. The one-off warm-up | D6.45, D18.152, D18.153 |
 | 6. Do not use these for cooling | **not cited yet**; staged as TGD2, TGD3, TGD4, TGD5 … |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
 | 8. Reading the result | D18.150 |
@@ -92,7 +92,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Pause Prepare while a game runs (to pick) | **not cited yet**; staged as TAD20, TAD21, TAD22 |
 | 4. A heat governor for Android (a patch exists; not yet built or run) | **not cited yet**; staged as TAD23 |
 | 5. Log what the proof needs | **not cited yet**; staged as TAD24 |
-| 6. Smaller items, to test before adopting | **not cited yet**; staged as TAD16, TAD25, TAD26 |
+| 6. Smaller items, to test before adopting | **not cited yet**; staged as TAD16, TAD25 |
 | 7. Order | **not cited yet**; staged as research-12-fold7-heat-fix-link5-01 |
 
 ### 05-samsung-settings.md
@@ -235,7 +235,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · (c) Compiles | **not cited yet**; staged as TDD3 |
 | · (d) Floor | **not cited yet**; staged as QAD23 |
 | · General | **not cited yet**; staged as TDD4, TDD5 |
-| 8. How to prove it on the phone | **not cited yet**; staged as QAD36, TDD6 |
+| 8. How to prove it on the phone | D7.87, D7.88 |
 | 9. Variant without PR #710's pick | **not cited yet**; staged as TGD12 |
 | 10. What I chose not to do | **not cited yet**; staged as TAD7, TDD7 |
 | 11. Could not determine from the tree | **not cited yet**; staged as QAD1 |
@@ -285,7 +285,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | D18.146 |
-| Found by the re-check | (the file as a whole) |
+| Found by the re-check | D6.46, D6.47, D6.48, D18.154, D18.155 |
 | Open questions | D5.260 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
@@ -454,7 +454,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D7.34, D10.51, D11.13, D11.18, D11.19, D11.80, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D11.13, D11.18, D11.19, D11.80, D11.112, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 
@@ -466,7 +466,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.103, D5.104
+- **Cited as a whole by:** D5.103, D5.104, D6.45, D18.154
 
 ### logs/2026-12-03-204735-fold7-oot-title-warmup.log
 
@@ -490,7 +490,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D20.53, D20.67
+- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D20.53, D20.67
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
@@ -502,7 +502,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D20.45, D20.52, D20.53, D20.56, D20.73
+- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D20.45, D20.52, D20.53, D20.56, D20.73
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 

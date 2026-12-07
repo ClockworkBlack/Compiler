@@ -190,7 +190,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** kit/gamenative, link 13: Rockstar's launcher under the arm64ec Proton (issue A)
 - **Labels used:** [F7]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### kit-gamenative-link16.md
 
@@ -204,7 +204,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** kit/gamenative, link 8: the "Activation Required" issue draft (issue B)
 - **Labels used:** [F7] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### kit-wine-link13.md
 
@@ -246,7 +246,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 13 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 9 data, 4 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link3.md
 
@@ -260,7 +260,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 19 data, 3 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-02.md
 
@@ -281,7 +281,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 24 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 23 data, 4 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -456,7 +456,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - **Labels used:** [F7-other] [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 39 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 38 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
@@ -489,9 +489,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-06.md
 
 - **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
-- **Labels used:** [F7] [F7-other] [8E] [doc] [lead]
+- **Labels used:** [F7-other] [8E] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 15 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 14 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link12-01.md
 
@@ -617,7 +617,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [8E] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 19 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 18 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -813,7 +813,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 10: the limit's outlook, the Fold 7's six map readings, what to do, and three source lists
 - **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link3-01.md
 

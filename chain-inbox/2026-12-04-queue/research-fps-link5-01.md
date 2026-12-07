@@ -1,6 +1,6 @@
 # research/fps, link 5: the start-cool routine, the reviewers' throttling data and the watt budget
 
-> **Slice:** `research-fps-link5-01` · **Prefix:** `XU` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 15)
+> **Slice:** `research-fps-link5-01` · **Prefix:** `XU` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 15)
 >
 > **Folded into the chain on 5 Dec 2026:** XUD1 is chain D5.202, XUD2 D5.203, XUD3 D5.204, XUD4 D5.205, XUD5 and XUD11 together D5.206 (the fact is in section 1.6 and the manifest, not in 1.3), XUD6 D5.207, XUD7 D5.208, XUD8 D5.209, XUD10 D7.55, XUD12 D5.210, XUD13 D5.211, XUD14 D5.212 (with one added [inferred] reading, about 8 W for run E) and XUD15 D7.56; XUL3 is L5.68 and XUO1 is O20.23. Not folded: XUD9 (already D5.251), XUL1 (already L10.38) and XUL2 (already L5.65 and C5.28). Sections 1.3, "Bottom line" and "2.4 When outdoor scenes miss" staged nothing new and are cited from M22.4.
 
@@ -26,7 +26,6 @@ Link 5 already holds the core of these sections: the four hot sessions of 1 Dece
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XUD9 | — The phone's own skin thresholds, which FPS 02 section 1.5 calls unread, were read on 3 Dec 2026 (`dumpsys thermalservice`, staged as RD1): 38, 40, 42, 45, 47 °C, headroom = (skin − 15) / 30, the Galaxy S25 Ultra's table. | [F7] | repo | [fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.5 | link 5: answers O9.1's thresholds; replaces D5.14's borrowed table (the section is older) |
 
 ## Logic
 

@@ -2,15 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 19; cited by the chain: 16; not cited: 3.
-- Sections: 426; in the chain: 305; not cited yet: 121.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 112 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- Files: 19; cited by the chain: 17; not cited: 2.
+- Sections: 426; in the chain: 306; not cited yet: 120.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 111 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the Adreno 830 report
-- `notes/horizon.md`: Adreno 830 horizon: what changed for the Fold 7 between September and December 2026, and what is expected by March 2027
 - `notes/verification/README.md`: Fact-check files
 
 ## Files
@@ -196,7 +195,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UED18 |
-| Claims | **not cited yet**; staged as UED18, UED19, UED20, UED21 … |
+| Claims | D11.110, D11.111 |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
 | Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
 | 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
@@ -430,15 +429,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Memory and sparse | M15.2 |
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
-| Other tables | (inside it) |
-| · Stock driver builds on Adreno 830 phones, oldest first | (the file as a whole) |
+| Other tables | D11.112 |
+| · Stock driver builds on Adreno 830 phones, oldest first | (by its parent section) |
 | · Limits | D11.21, D11.22 |
-| · Memory | (the file as a whole) |
-| · Formats (.64.8; .39 inferred the same, claim 17) | (the file as a whole) |
+| · Memory | (by its parent section) |
+| · Formats (.64.8; .39 inferred the same, claim 17) | (by its parent section) |
 | · The VK_QCOM extensions | D11.20 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
-| · Driver defects reported in 2026 on Samsung's newer builds | (the file as a whole) |
-| · The update path | (the file as a whole) |
+| · Driver defects reported in 2026 on Samsung's newer builds | (by its parent section) |
+| · The update path | (by its parent section) |
 | What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | (the file as a whole) |
 | Dead ends | (the file as a whole) |
@@ -518,7 +517,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 news and horizon
 - **Labels used:** none
-- **Cited as a whole by:** D4.37, D11.77, D13.44
+- **Cited as a whole by:** D4.37, D11.77, D11.110, D13.44
 
 | Section | Chain lines |
 |---|---|

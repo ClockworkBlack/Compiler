@@ -2548,58 +2548,10 @@
    "judge_run": "47420291326"
   },
   {
-   "id": "QAD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C11.5, O9.11: compare before folding in"
-   ],
-   "text": "`f7 doctor` on the Fold 7, 3 Dec: kernel `6.6.57-android15-8`, page size 4,096 bytes; `gpuclk` Permission denied but `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable over adb; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\" (the doctor bundle is not stored)",
-   "belongs_to": "link 11: contradicts C11.5's \"the GPU clock comes only from apps' own logs\" in part (the thermal power level is readable; C11.5 is older); partly answers O9.11",
-   "links": [
-    9,
-    11
-   ],
-   "touches": [
-    "C11.5",
-    "O9.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QAD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Fold 7 `/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (about 4.1 GiB of swap in use), `zram0` 1,408,068 kB. `/proc/swaps` is Permission denied over adb",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\"; `logs/2026-12-03-meminfo.txt`",
-   "belongs_to": "link 10: about 20 GiB of swap backs RAM Plus; whether it is zram only is still unread (`/proc/swaps` refused)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QAD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:26",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2620,7 +2572,7 @@
    "id": "QAD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:27",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2645,56 +2597,10 @@
    "from": ""
   },
   {
-   "id": "QAD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), the replay thread's CPU 33.0 ms (corrected 5 Dec from \"host CPU\", as RD21)",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `timeline.tsv`",
-   "belongs_to": "link 7: a light 3D room misses 30 on the bare phone once hot",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QAD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.1: compare before folding in"
-   ],
-   "text": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), the replay thread's CPU 40.8 ms (corrected 5 Dec from \"host CPU\", as RD22)",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `timeline.tsv`",
-   "belongs_to": "link 7: contradicts C7.1's \"20 before open areas\" as reachable at Draw distance Auto",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "QAD37",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:30",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2715,7 +2621,7 @@
    "id": "QAD38",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:31",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2740,7 +2646,7 @@
    "id": "QAL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:37",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2766,7 +2672,7 @@
    "id": "QAL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:38",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2791,7 +2697,7 @@
    "id": "QAL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:39",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2812,7 +2718,7 @@
    "id": "QAL6",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:40",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2833,7 +2739,7 @@
    "id": "QAO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:46",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2856,7 +2762,7 @@
    "id": "QAO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:47",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2870,37 +2776,10 @@
    "from": "phone"
   },
   {
-   "id": "QBD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B8.2, D16.34: compare before folding in"
-   ],
-   "text": "GameNative F7 patch 0004 (Show CD key) ran on the owner's Fold 7 on 3 Dec and answered *Could not get the CD key: CancellationException* for GTA V",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/gamenative/README.md` (the paragraph on `0004`)",
-   "belongs_to": "link 16: contradicts D16.34's and B8.2's \"never run on a device\" (the chain lines are older); link 8",
-   "links": [
-    8,
-    16
-   ],
-   "touches": [
-    "B8.2",
-    "D16.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "QBD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2923,35 +2802,10 @@
    "from": ""
   },
   {
-   "id": "QBD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C8.6: compare before folding in"
-   ],
-   "text": "Route C of the full Steam client (3 Dec, F7 Wine 7013, Steam Type Normal): Valve's December 2022 client updated itself to manifest 1769731672 (updater built 29 January 2026), restarted with `-applaunch 271590` and kept running, but stopped at *steamwebhelper, a critical Steam component, is not responding*; `content_log.txt` and `gameprocess_log.txt` got no new lines",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/gamenative/FULL-STEAM.md`, \"Result of C (3 December)\"",
-   "belongs_to": "link 8: answers part of C8.6's route C (the update works; the launch does not yet); STATE open item 7",
-   "links": [
-    8
-   ],
-   "touches": [
-    "C8.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "QBD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:22",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2972,7 +2826,7 @@
    "id": "QBD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:23",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2994,7 +2848,7 @@
    "id": "QBD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:24",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3020,7 +2874,7 @@
    "id": "QBD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:25",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3041,7 +2895,7 @@
    "id": "QBD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:26",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3062,7 +2916,7 @@
    "id": "QBD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:27",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3083,7 +2937,7 @@
    "id": "QBD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:28",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3109,7 +2963,7 @@
    "id": "QBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:29",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3130,7 +2984,7 @@
    "id": "QBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:30",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3155,7 +3009,7 @@
    "id": "QBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:31",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3181,7 +3035,7 @@
    "id": "QBD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3208,7 +3062,7 @@
    "id": "QBD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3233,7 +3087,7 @@
    "id": "QBL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:39",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3255,7 +3109,7 @@
    "id": "QBL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:40",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3276,7 +3130,7 @@
    "id": "QBL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:41",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3297,7 +3151,7 @@
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:47",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3318,7 +3172,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:48",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3339,7 +3193,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:49",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3360,7 +3214,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:50",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25972,38 +25826,10 @@
    "from": "Cool starts, build 4"
   },
   {
-   "id": "XUD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.1",
-    "touches D5.14, O9.1: compare before folding in"
-   ],
-   "text": "— The phone's own skin thresholds, which FPS 02 section 1.5 calls unread, were read on 3 Dec 2026 (`dumpsys thermalservice`, staged as RD1): 38, 40, 42, 45, 47 °C, headroom = (skin − 15) / 30, the Galaxy S25 Ultra's table.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.5",
-   "belongs_to": "link 5: answers O9.1's thresholds; replaces D5.14's borrowed table (the section is older)",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "D5.14",
-    "O9.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "XUL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26027,7 +25853,7 @@
    "id": "XUL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -26817,32 +26643,10 @@
    "from": ""
   },
   {
-   "id": "YRD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "kgsl maps on the Fold 7: +668 for +1,582 pipelines (lines 301→550, about 0.42 a pipeline), +1,682 for +1,674 views (888→1077, about 1 a view), +945 for +1,318 views (1077→1488, about 0.7 a view); which driver object owns them is not proven. Live arena blocks per live pipeline: 0.65, 0.63 and 0.68 at lines 453, 550 and 888 (prewarm), 1.13 and 1.19 at 1077 and 1488 (+829 blocks with +46 pipelines, images +869, views +1,674). Not comparable with the Odin 3's 2.6: the arena counts 64 KiB to 1 MiB blocks of every scope, the 2.6 object-scope blocks of 64 KiB or more, the drivers differ (.39 against .72), and the Fold 7's pipelines mostly came from the cache.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `facts.json`, `maps-kgsl-fold7`, `maps-arena-blocks-per-pipeline-fold7`",
-   "belongs_to": "link 18 and link 11",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YRD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:31",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -26868,7 +26672,7 @@
    "id": "YRD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26890,7 +26694,7 @@
    "id": "YRD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26912,7 +26716,7 @@
    "id": "YRD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26935,7 +26739,7 @@
    "id": "YRL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26957,7 +26761,7 @@
    "id": "YRL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26977,7 +26781,7 @@
    "id": "YRL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26996,7 +26800,7 @@
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -27019,7 +26823,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -27036,7 +26840,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -27053,7 +26857,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31119,61 +30923,10 @@
    "from": ""
   },
   {
-   "id": "NVD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link13.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.5: compare before folding in"
-   ],
-   "text": "The third device run of 1 Dec 2026 (GameNative's own Proton, FEXCore preset Denuvo, Wine traces on, container-wide `WINEDLLOVERRIDES`): the launcher stayed at *Connecting to Rockstar Games Services*; `launcher.log` shows the handshake timed out after 0.5 s, a queued transaction timed out after 30 s, then `Service reports allocation failure: 2097152 bytes` (2 MiB), the service restarted, and every later transaction failed. Re-read in the kit's GameNative README, \"Third device run\"",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue A\"",
-   "belongs_to": "link 8; adds to D8.5 (the run before the 433 runs)",
-   "links": [
-    8
-   ],
-   "touches": [
-    "D8.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NVD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link13.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.15, D8.19: compare before folding in"
-   ],
-   "text": "In the same run's Wine log the service checked the launcher's signature (`WinVerifyTrust` returned 0) and otherwise wrote about 11,000 `RtlInitializeExtendedContext2` trace lines a second, its protection wrapper reading thread contexts over and over; as writing those lines is itself slow, the next runs dropped `WINEDEBUG`. Re-read in the kit's GameNative README, \"Third device run\"",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue A\"",
-   "belongs_to": "link 8; adds to D8.15, D8.19",
-   "links": [
-    8
-   ],
-   "touches": [
-    "D8.15",
-    "D8.19"
-   ],
-   "from": ""
-  },
-  {
    "id": "NVD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link13.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link13.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31197,35 +30950,10 @@
    "from": ""
   },
   {
-   "id": "NUD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.1: compare before folding in"
-   ],
-   "text": "On the owner's phone (GameNative 1.4.1, Headless Steam, 30 Nov and 1 Dec 2026) GTA V Legacy starts, shows *Activation Required. Please activate Grand Theft Auto V for* the Rockstar name, and closes after a minute or two; GameNative's Rockstar sign-in opens again on every launch. Re-read in the kit's GameNative README, \"Symptom\"",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue B\"",
-   "belongs_to": "link 8; adds to D8.1",
-   "links": [
-    8
-   ],
-   "touches": [
-    "D8.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "NUD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31252,7 +30980,7 @@
    "id": "NUD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31278,7 +31006,7 @@
    "id": "NUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31299,7 +31027,7 @@
    "id": "NUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32508,36 +32236,10 @@
    "from": ""
   },
   {
-   "id": "TKD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.10: compare before folding in"
-   ],
-   "text": "The same 2 Dec log has 197 `took … ms (prewarm)` lines, under the logging limit of 200, every one a graphics pipeline missing from the cache: 52–1,538 ms each, median 126 ms, 35.5 s together, more than half of the list's 65.3 s. The phone was at thermal status 2 throughout, with CPU caps between 960 / 1,017 and 2,400 / 2,438 MHz on the log's five-second lines.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5",
-   "belongs_to": "link 6, also link 18; beside D6.10's figures for 1 Dec (200 lines, median 438 ms at thermal status 4): the median here is 3.5 times lower (438 / 126)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TKD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32563,7 +32265,7 @@
    "id": "TKD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32589,7 +32291,7 @@
    "id": "TKD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32618,64 +32320,10 @@
    "from": ""
   },
   {
-   "id": "TKD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.29, O18.2: compare before folding in"
-   ],
-   "text": "None of the owner's phone's five stored Banana Native logs (1 to 4 Dec 2026) has a `speculative pipeline compiles … wait` line, so TKD6's gate held no warm-up compile in them. While a prewarm ran, the app's own count stayed under half the limit: at most 31,694 of 65,530 (48 %) in the 1 Dec log, whose list never ended, 28,373 (43 %) as the last count before the 2 Dec list's end line, and 18,450 (28 %) in the 3 Dec title log. In runs A and E of 4 Dec the count passed half only long after their lists had ended in 3.5 s (log lines 460 and 465): 32,794 at line 2717 of run A's log and 33,217 at line 1390 of run E's, then 50–51 % to the end (highest 33,878 and 33,489), with write tracking in blocks of 256 KiB from then on.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 18, also link 10; adds to D5.29 and O18.2: the gate their \"several starts\" rests on has not fired during a warm-up here; adds the map counts of runs A and E to staged YRD5 and YRD6 (both runs sat at half the limit for most of their length)",
-   "links": [
-    5,
-    10,
-    18
-   ],
-   "touches": [
-    "D5.29",
-    "O18.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TKD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.33: compare before folding in"
-   ],
-   "text": "In the ten heavy five-second windows of the owner's stored 1 Dec log (pace-cost lines 1342–1591: thermal status 4, GPU at 160–222 MHz, CPU caps from 1,363 / 1,401 to 1,996 / 1,958 MHz, 2,409–3,134 draws a frame, Keep cave walls on) the encoder thread was on a core 48.2–74.7 ms a frame, over the 50 ms a 20 fps frame allows in nine of the ten. Of that, 28.41–41.33 ms (55.1–61.9 %) went into its \"passes\" group: 1,370–1,819 calls a frame at 20.2–26.5 µs a call (median 22.2). The replay thread was on a core 43.0–72.2 ms.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 6, also link 18; the measurement under D6.33's \"20–30 µs each\"; adds the passes' share and the three windows at lower caps (encoder 72.1–74.7 ms) to staged XGD16 and GMD12, whose seven windows were not all at 1,996 / 1,958 MHz (three were at 1,785 / 1,689)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TKD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32705,7 +32353,7 @@
    "id": "TKD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32731,7 +32379,7 @@
    "id": "TKD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32757,32 +32405,10 @@
    "from": ""
   },
   {
-   "id": "TKD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The owner's stored 1 Dec log has one `replay up to frame` line that touches its heavy scene, line 1419: over frames 1,501–1,800 an average of 1,211 draws and 333 render passes a frame. Those 300 frames start in the menus and the save load (43 draws a frame in the five-second window ending at frame 1,613) and reach the forest only near frame 1,700 (2,751 draws a frame in the window ending at frame 1,702), so 333 is a mixed average, not the scene's count. The log ends at frame 1,910, before the next such line.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 6, also link 18; limits the use evidence L4 makes of line 1419 (see Corrections found); overlaps TBD24 (line 1419: 1,211 draws and 333 render passes a frame over frames 1,501 to 1,800)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TKD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32810,7 +32436,7 @@
    "id": "TKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32837,7 +32463,7 @@
    "id": "TKL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32859,7 +32485,7 @@
    "id": "TKL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32882,7 +32508,7 @@
    "id": "TKL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32901,7 +32527,7 @@
    "id": "TKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33792,36 +33418,10 @@
    "from": ""
   },
   {
-   "id": "TAD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.8: compare before folding in"
-   ],
-   "text": "What the log's own probes cost in the fourth session of 1 Dec: the thread sampler used 0.10 s of CPU time in 4.1 s, 2.4 % of one core (line 1236); the once-a-minute memory line took 535, 338 and 316 ms to read (lines 384, 1124 and 1487); the six `memory maps:` lines took 15.6–99.0 ms each to read (lines 301–1488 of the stored log; their counts are staged as YRD5 and, in this batch, TKD8).",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4",
-   "belongs_to": "link 18 (and link 7); the probes (`DM_LONGFRAME_THREADS`, `DM_MEM_RSSLOG`, `DM_VK_MAPS`) are cheap enough to leave on for every measured run; the map count also watches the limit L7.8 names",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "L7.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TAD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33848,7 +33448,7 @@
    "id": "TAD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33875,7 +33475,7 @@
    "id": "TAD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33902,7 +33502,7 @@
    "id": "TAD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33929,7 +33529,7 @@
    "id": "TAD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33955,7 +33555,7 @@
    "id": "TAD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33983,7 +33583,7 @@
    "id": "TAD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34012,7 +33612,7 @@
    "id": "TAD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34038,7 +33638,7 @@
    "id": "TAD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34061,36 +33661,10 @@
    "from": ""
   },
   {
-   "id": "TAD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.30: compare before folding in"
-   ],
-   "text": "This phone's ADPF reports the power-efficiency session mode as supported: line 172 of the stored 1 Dec log reads `ADPF features: sessions 1,power efficiency 1,surface binding 0,graphics pipeline 0,auto CPU 0,auto GPU 0; report with GPU time yes` (Android 16, the firmware of 1 Dec).",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 6",
-   "belongs_to": "link 18 (and link 10); adds to D18.30 (which holds the sessions and GPU-time reports of the same line): a hint session marked to prefer power efficiency for the compile threads is possible here; its effect is unmeasured",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "TAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34117,7 +33691,7 @@
    "id": "TAD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34143,7 +33717,7 @@
    "id": "TAL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34169,7 +33743,7 @@
    "id": "TAL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34195,7 +33769,7 @@
    "id": "TAL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34217,7 +33791,7 @@
    "id": "TAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34238,7 +33812,7 @@
    "id": "TAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34255,7 +33829,7 @@
    "id": "TAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34278,7 +33852,7 @@
    "id": "TAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36136,36 +35710,10 @@
    "from": ""
   },
   {
-   "id": "TDD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.1, D7.33: compare before folding in"
-   ],
-   "text": "At the 20 fps cap the village view from Link's porch (Draw distance Auto, about 3,080 to 3,250 draws a frame) ran Ocarina at about 0.6 of normal speed, on the bare phone and with the cooler alike (the owner's Fold 7, 4 Dec 2026, F7 build 4). Each `frame step: game time` line there covers 90.00 s of game time (1,800 presents of 3 vsyncs): run A's six lines (thermal status 3) took 140.9 to 153.6 s, 0.586 to 0.639 of real time; run E's six took 145.7 to 151.0 s, 0.596 to 0.618, the last two (0.602 and 0.596) wholly at status 0 with the GPU cap at 1,200 MHz. That is 11.7 to 12.8 presents a second; nearly every frame counted late, none was paid back, and 3,054 to 3,817 vsyncs (51 to 64 s) of game time were dropped a line. Read in the stored logs (run A lines 14622–17327, run E lines 11468–14470).",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 8",
-   "belongs_to": "link 7; measures what XXL4 and UCL1 (staged) infer and what D7.33 reads in the source (\"below 20 the game slows\"); with QAD22 and QAD31 (staged: the frame rates) it bears on C7.1's \"20 before open areas\": at Draw distance Auto the view is in slow motion, cooled or not; overlaps TCD10 (the frame step's game-time lines at the 20 cap: 0.586 to 0.639 of real time in runs A and E)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "D7.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36191,7 +35739,7 @@
    "id": "TDD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36218,7 +35766,7 @@
    "id": "TDD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36244,7 +35792,7 @@
    "id": "TDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36273,7 +35821,7 @@
    "id": "TDD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36300,7 +35848,7 @@
    "id": "TDD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36327,7 +35875,7 @@
    "id": "TDD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36352,7 +35900,7 @@
    "id": "TDD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36379,7 +35927,7 @@
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36406,7 +35954,7 @@
    "id": "TDD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36433,7 +35981,7 @@
    "id": "TDD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36460,7 +36008,7 @@
    "id": "TDD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36487,7 +36035,7 @@
    "id": "TDD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36515,7 +36063,7 @@
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36544,7 +36092,7 @@
    "id": "TDD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36571,7 +36119,7 @@
    "id": "TDD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36596,7 +36144,7 @@
    "id": "TDD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36623,7 +36171,7 @@
    "id": "TDD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36651,7 +36199,7 @@
    "id": "TDL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36678,7 +36226,7 @@
    "id": "TDL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36706,7 +36254,7 @@
    "id": "TDL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36730,7 +36278,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36757,7 +36305,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:73",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36774,7 +36322,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36791,7 +36339,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44936,35 +44484,10 @@
    "from": ""
   },
   {
-   "id": "UED39",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:72",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.26: compare before folding in"
-   ],
-   "text": "Vulkan spec updates 1.4.362 (4 Sep 2026) to 1.4.370 (4 Dec 2026) add 13 extensions, none from Qualcomm: nine up to 1.4.369 (among them VK_KHR_maintenance12, VK_INTEL_device_info, VK_ARM_cooperative_matrix_layouts) and, in 1.4.370, VK_EXT_cooperative_vector, VK_EXT_external_semaphore_drm_syncobj, VK_EXT_shader_early_and_late_fragment_tests and VK_NV_ycbcr_image_mipmaps; no entry mentions Qualcomm, and Samsung appears once (VK_SEC_ubm_surface's header in 1.4.367) (KhronosGroup/Vulkan-Docs `ChangeLog.adoc` on main, raw file opened 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 11; contradicts D11.26 (\"the newest specification is 1.4.369\"): 1.4.370 came out on 4 Dec 2026, after the chain line",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.26"
-   ],
-   "from": ""
-  },
-  {
    "id": "UEL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44991,7 +44514,7 @@
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48591,35 +48114,10 @@
    "from": ""
   },
   {
-   "id": "UKD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.21: compare before folding in"
-   ],
-   "text": "This phone's Banana Native log of 1 Dec 2026, line 301, ends its memory-map line with \"the driver's CPU maps kept after vkUnmapMemory 0 of 0\": in that session the system driver kept no CPU mapping after an unmap (log read).",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Other tables\", under Memory",
-   "belongs_to": "link 11; adds to D11.21 (memory on .39)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "UKD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48646,7 +48144,7 @@
    "id": "UKD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48672,7 +48170,7 @@
    "id": "UKD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48697,7 +48195,7 @@
    "id": "UKD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48719,7 +48217,7 @@
    "id": "UKD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48745,7 +48243,7 @@
    "id": "UKD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48770,7 +48268,7 @@
    "id": "UKD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48795,7 +48293,7 @@
    "id": "UKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48819,7 +48317,7 @@
    "id": "UKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54414,36 +53912,10 @@
    "from": ""
   },
   {
-   "id": "TWD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.20: compare before folding in"
-   ],
-   "text": "`dumpsys gfxinfo <package> framestats` reports HWUI (View) frames; a Vulkan game drawn into a SurfaceView does not pass through HWUI, so for these games gfxinfo is none; SurfaceFlinger's per-layer data (`--latency`, which the kit uses) is one, beside the apps' own (Banana Native's `fps:` lines, GameNative's run metrics). Android's \"Inspect GPU rendering\" page says only that the tool does not work with apps that use the NDK (read 2 Dec, again 5 Dec 2026)",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 7; contradicts D2.20 (replaced in part; its `gfxinfo` is older and is not a frame source for these games)",
-   "links": [
-    2,
-    7
-   ],
-   "touches": [
-    "D2.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54469,7 +53941,7 @@
    "id": "TWD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54490,7 +53962,7 @@
    "id": "TWD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54511,7 +53983,7 @@
    "id": "TWD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54537,7 +54009,7 @@
    "id": "TWD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54562,7 +54034,7 @@
    "id": "TWD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54587,7 +54059,7 @@
    "id": "TWD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54612,7 +54084,7 @@
    "id": "TWD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54638,7 +54110,7 @@
    "id": "TWD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54664,7 +54136,7 @@
    "id": "TWD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54691,7 +54163,7 @@
    "id": "TWD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54716,7 +54188,7 @@
    "id": "TWD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54741,7 +54213,7 @@
    "id": "TWD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54766,7 +54238,7 @@
    "id": "TWD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54792,7 +54264,7 @@
    "id": "TWD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -54819,7 +54291,7 @@
    "id": "TWL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54844,7 +54316,7 @@
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -54868,7 +54340,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -64569,58 +64041,10 @@
    "from": ""
   },
   {
-   "id": "NFD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "The owner's Fold 7, Ocarina on a Banana Native F7 test build, stored 1 Dec 2026 log, line 1487 (just before the last map reading, after an audio line stamped 119.7 s at line 1406 and the app's move to the background): maps by owner, driver 12,057 (kgsl plus dma-buf, 143 MiB resident), guest 8,347 (424 MiB resident, 3,765 MiB in swap), guest unmapped 5,501, other anonymous 3,793, files 1,771, pools in files 238.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 2",
-   "belongs_to": "link 10 (and link 18); adds to D7.23 and YRD5 (staged); the memory figures of that line are staged as HAD6",
-   "links": [
-    7,
-    10,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The same log's six map readings, as the app counts lines (pad lines in) against 65,530, each after the last long frame named: 6,431 (9 %) before the first frame (line 301), 11,767 (17 %) after 14.3 s, 13,945 (21 %) after 19.4 s, 22,900 (34 %) after 61.1 s, 27,371 (41 %) after 68.3 s (lines 453, 550, 888, 1077) and 31,694 (48 %) at line 1488, which comes after an audio line stamped 119.7 s (line 1406), not at the 94.8 s of the last long frame.",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 1",
-   "belongs_to": "link 10; adds the middle readings to YPD13 and YRD5 (staged) and the time base to YQD3",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "NFD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -64645,7 +64069,7 @@
    "id": "NFD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -78796,7 +78220,7 @@
   "kit/gamenative": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 3,
+   "staged": 1,
    "nothing to fold in": 0
   },
   "kit/manifests": {
@@ -78820,7 +78244,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 87,
+   "staged": 85,
    "nothing to fold in": 11
   },
   "research/13-banana-native": {
@@ -78862,13 +78286,13 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 112,
+   "staged": 111,
    "nothing to fold in": 9
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 214,
+   "staged": 213,
    "nothing to fold in": 15
   },
   "research/gamenative": {

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 34; not cited: 12.
-- Sections: 494; in the chain: 265; not cited yet: 229.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 214 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 266; not cited yet: 228.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 213 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -363,7 +363,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Adaptive caps | **not cited yet**; staged as TMD1, TMD2, TMD3, TMD4 … |
 | Claims | **not cited yet**; staged as TQD18, TQD19, TQD20, TQD21 … |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TWD4 |
+| Contradictions with the earlier reports | D7.89, D7.90 |
 | Dead ends | **not cited yet**; staged as TSD26 |
 | Open questions | **not cited yet**; staged as TQD24 |
 | Sources | **not cited yet** |

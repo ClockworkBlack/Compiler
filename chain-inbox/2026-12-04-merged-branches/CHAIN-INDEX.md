@@ -17,5 +17,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Data | (the file as a whole) |
+| Data | D8.65 |
 | Open items | (the file as a whole) |
