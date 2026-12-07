@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UGD18	fold	16	D4.1, D16.1, D8.48 (grep #2302: none)	the staged text gives only the PR's title and merge; what it adds is read in commit 0352ca8 at the GameNative clone and added	yes
+UQD6	fold	17	D17.43, D17.60, D17.64, D1.14	staged said only 'Gamescope filters include SGSR' from news; the source adds that it is shown only when Gamescope advertises it; staged label [report] raised to [doc] after the source read	yes
+UUD9	fold	16	D16.22, L16.18, D11.248, D12.57, D17.12	none	no: the wrapper source could not be re-read here (no GameNative/mesa clone); folded on the note's rows 39 and 15 and the staging session's src read
+UUD10	fold	16	D16.22, D17.10, L17.4, D12.377, D12.57	none	no: the wrapper source could not be re-read here (no GameNative/mesa clone); folded on the note rows 37-38 and the staging session src read
+XPD16	hold	17	D16.65 (HELD.tsv 5 Dec)	none	yes
+XOD12	hold	17	D16.65, XPD16	none	yes
+XOD13	hold	16	D16.65, XPD16, D7.64	none	yes
+UUD8	hold	16	XPD16, D11.248	none	yes
+TSD12	fold	16	D16.1, D8.48, D1.14, XLD8 (staged)	#2296 (1 Nov) is in v1.4.0 already, not a v1.4.1 change as the staged text groups it (git tag --contains); 'process PSS p95' is GameNative's own process	yes
+TZD6	fold	16	D16.12, D17.29, S17.30, D15.40	the source adds the condition that a known config with a DX wrapper skips the lookup	yes
+TZD7	held	16	D4.37, D4.5, D16.5, D16.50	none	yes
+TZD8	fold	16	D16.3, D16.6, D16.49	the staged line left what libredirect does and 1.4.1's exposure unread; both read in commit de0387e24 and its tags	yes
+TRD20	fold	16	D16.32, D4.15, D4.1, D7.27	the staged 'at 120 Hz' is the source's 'refresh rate reads 120 in dumpsys display'	yes
+TXD20	fold	16	D16.10, D17.60, D7.64	the source adds why #2252 was closed (the link removed once the shim stopped pulling in libandroid.so) and the cause from commit eccea3473	yes
+TTD33	fold	16	D16.33, D18.29, C16.9, L16.10, D19.56	none	yes
+NBD1	fold	16	D16.2, D17.5, D15.38, D14.40, D17.38, C1.6	none	yes
+NYD1	fold	17	S15.12, D17.11, D2.32	none (the staged note 'not checked in GameNative's code' is dropped: the button and its folder dialog are in GameNative's strings)	yes
+KGD2	fold	17	D1.20, S17.33, D17.55, D14.60, D7.70, UCD5 (staged)	none	yes
+KMD5	fold	17	D1.9, D1.31, D1.29, D1.45, C17.7, XAD2 (=D1.31)	the staged pass-4 fps pair and 10 % spread are left out as D1.9's; the source says 'largest measured gain', staged 'biggest gain measured'	no: 'run 18' rests only on the staging session's read of the test's README
+UUD13	fold	17	D17.19, D14.72, C14.4	the source's wording is 'Graphics pipeline library can increase VRAM usage'	yes
+UUD16	fold	17	D17.16, D17.8, D17.10, S17.6, L17.4	the code sets the vendor ID too (staged: 'device name and IDs')	yes
+XOD8	fold	17	D17.46, D17.1, S17.5, D17.67	none	yes
+XOD9	fold	17	D17.67, D17.46, D17.1	none	no: the wrapper figures are report only, and the line bears on emulation that is off on both Fold 7 drivers (a hold as out of scope could be argued); folded as an app setting fact
+XOD10	fold	17	D17.46, D16.14, D17.8, D17.10, UUD10	none	no: the wrapper side is report only (no GameNative/mesa clone here)
+YBD1	fold	17	D8.2, D8.4, D8.18, D8.41, D17.42, S15.12	none; the caveat sentence is the slice's own, kept as [inferred]	no: the plan's reset to arm64ec-13 sits uneasily with the launcher route that needs F7 Wine (D8.18); folded with that caveat, which the lead may prefer to leave to a logic line
+YBD4	fold	17	D7.46, D7.7, D17.28, S17.29	none; the 8 fps Xiaomi figure is D7.46's and is not repeated	yes
+YBD9	held	17	D17.45, D17.27	none	yes
+YED2	fold	17	S17.33, D17.55, D14.60, D7.70, D8.58, D1.30	none	yes
+YED4	fold	17	S17.33, D1.20, C1.5, D7.22, KGD2	the verification adds Soft Shadows, Reflection MSAA, the Advanced Graphics toggles and Frame Scaling Mode to the staged 'sliders and toggles'	yes
+YED5	fold	17	D17.55, S17.33, D7.22	none	yes
+YED9	fold	17	D1.10, D17.55, S17.33	the staged Belongs to cites '4 against 3.3 GB' in D1.10; D1.10 has only the 3.3 GB	yes
+TZL1	fold	17	L17.13, D17.27, D17.45, D16.33	none	yes
+TZL2	fold	17	D17.1, D17.60, S17.6	none (D17.60 added to From)	yes
+XOL1	fold	17	D17.46, D17.1, S17.5, D17.67, L12.22, L16.18	the staged text omits the auto condition and the open question of which wrapper code the phone runs; both added	no: added a caveat (the phone's wrapper may not be the public source) and two IDs to From beyond the staged text
