@@ -1,3 +1,5 @@
 id	verdict	sources_read	finding	fix
 L19.24	ok	chain show D19.68,D19.70,D19.10,S19.3,L19.22	none	none
 L19.25	wrong	src: dolphin git show 82c86221 (Wed Oct 29 2025); D19.330	"Oct 2065" is wrong: commit 82c86221 is dated 29 Oct 2025	Replace "(Oct 2065; in 2512" with "(29 Oct 2025; first in 2512"
+L19.26	ok	src: dolphin VideoConfig.cpp:252-292, GraphicsSettings.cpp:112; chain show D19.75,D19.313	none	none
+L19.27	ok	src: dolphin MainSettings.cpp (PrecisionFrameTiming, MaxFallback 100); chain show D19.78-81,D19.332	none	none
