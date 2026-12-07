@@ -38,7 +38,6 @@
   {"file": "research/objects/sources.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 37, "lines_with_figures": 1, "links": [3, 6], "section": "Banana Native: issues", "sources": 1, "staged_as": ["research-objects-link3-02"], "status": "staged", "words": 155},
   {"file": "research/objects/sources.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 41, "lines_with_figures": 8, "links": [18, 3], "section": "Other Android runners of the same game", "sources": 8, "staged_as": ["KTD10"], "status": "staged", "words": 97},
   {"file": "research/objects/sources.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 52, "lines_with_figures": 6, "links": [3, 1], "section": "PC recompiles of the same game build, and emulators", "sources": 7, "staged_as": ["research-objects-link3-02"], "status": "staged", "words": 67},
-  {"file": "research/objects/sources.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 62, "lines_with_figures": 2, "links": [18, 6], "section": "The game on the console", "sources": 2, "staged_as": ["research-objects-link18"], "status": "staged", "words": 79},
-  {"file": "research/objects/sources.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 68, "lines_with_figures": 2, "links": [10], "section": "Samsung and the Fold 7", "sources": 2, "staged_as": ["KWD3", "KWD6"], "status": "staged", "words": 108}
+  {"file": "research/objects/sources.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 62, "lines_with_figures": 2, "links": [18, 6], "section": "The game on the console", "sources": 2, "staged_as": ["research-objects-link18"], "status": "staged", "words": 79}
  ]
 }

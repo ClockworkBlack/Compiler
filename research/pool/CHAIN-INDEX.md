@@ -19,7 +19,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Turn it on (once) | (the file as a whole) |
-| What it reads | (the file as a whole) |
+| What it reads | D10.301 |
 | How far to trust each line | D4.45 |
 | What "Needs a look" means | (the file as a whole) |
 | Folders | (the file as a whole) |

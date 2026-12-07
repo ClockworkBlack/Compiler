@@ -365,7 +365,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 10 data, 2 logic, 6 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 10 data, 1 logic, 6 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link13.md
 
@@ -400,7 +400,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-ready.md
 
@@ -463,14 +463,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
 - **Labels used:** [F7-other] [8E] [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 13 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 13 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 27 data, 3 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 27 data, 2 logic, 5 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
@@ -811,16 +811,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-memory-maps-link10-01.md
 
 - **Title:** research/memory-maps, link 10: the limit's outlook, the Fold 7's six map readings, what to do, and three source lists
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link3-01.md
 
 - **Title:** research/memory-maps, link 3: the map-limit probe on two Linux test machines
-- **Labels used:** [other] [doc]
+- **Labels used:** [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-nolink.md
 
@@ -832,9 +832,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link10.md
 
 - **Title:** research/objects, link 10: the Fold 7 and its Galaxy S25 relatives as Banana Native sees them
-- **Labels used:** [F7-other] [8E] [doc] [report]
+- **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link11.md
 
@@ -881,9 +881,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link6-01.md
 
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 
@@ -904,7 +904,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/pool, link 10: what the source pool reads, and what it cannot
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-pool-link18.md
 
@@ -930,9 +930,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-turnip-adreno830-link10.md
 
 - **Title:** research/turnip-adreno830, link 10: the Linux and Samsung kernel sources
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-turnip-adreno830-link11-01.md
 
@@ -981,7 +981,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/vulkan, link 11: the watch list, the method and three source lists
 - **Labels used:** [vendor] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link12-01.md
 

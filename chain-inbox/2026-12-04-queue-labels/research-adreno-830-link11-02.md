@@ -49,7 +49,6 @@ The new facts are in the GPU's own throttling and clock code, re-read in the Gal
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UFL1 | At thermal status 4 on 1 Dec the GPU cap sat at 160 MHz, the lowest step (D11.4), so by UFD6 KGSL had also dropped the GPU's average-bandwidth vote: on those lines the GPU ran at its lowest clock with its lowest memory request (547 MHz, D11.6) and no AB vote, so frame time there need not scale with clock alone [inferred]. | UFD6, D11.4, D11.6 | link 11 (adds to C11.5's reading of the logged caps) |
 | UFL2 | Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver. | D12.47, L3.22 | link 12 (D12.47) |
 
 ## Open items

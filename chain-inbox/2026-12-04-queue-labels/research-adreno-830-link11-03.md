@@ -64,7 +64,6 @@ Most of the power note's 61 claims are already in the chain (D11.3–D11.12, D11
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | UGL1 | SGSR 1 on the inner screen (2,184 × 1,968, 4.30 megapixels, 1.12 times the 8 Gen 2's 2,400 × 1,600 output) costs about 0.33 ms at top clock and on the cover screen (2.72 megapixels) about 0.21 ms, about 1 % of a 33.3 ms frame, if the Adreno 830 at 1,200 MHz is no slower than the 8 Gen 2's GPU; at the 160 MHz of a hot session, if the cost scales with clock (7.5 times), about 2.5 ms. Either way not where Ocarina's time goes [inferred]. | UGD26, D5.3, S11.4 | link 11 (L11.24) |
-| UGL2 | Two GPU throttles act below the sysfs caps the kit and Banana Native read: the GMU's battery-current limiter (25, 58 or 75 %) and its own thermal profile. Neither is a power level, so a `gpuclk` or `max_gpuclk` reading would most likely not show them; a session with frame time worse than its logged clock explains is a candidate for one [inferred: how they show in sysfs is not in the source]. | UGD11, UGD12, L11.5, D11.10 | link 11 (L11.5) |
 | UGL3 | At the same 967 MHz step a standard 8 Elite phone (AYN Odin 3, OnePlus 13) holds memory at its top while the Fold 7's part asks 4,224 MHz, so a clock-for-clock comparison with those devices also compares memory votes [inferred]. | UGD13, D11.6 | link 11 (D11.45) |
 
 ## Open items

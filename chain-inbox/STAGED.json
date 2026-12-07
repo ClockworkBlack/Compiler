@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1537,
-  "logic": 195,
+  "data": 1522,
+  "logic": 191,
   "open": 147,
-  "checked_src": 802,
-  "checked_repo": 130,
+  "checked_src": 799,
+  "checked_repo": 125,
   "contradictions": 5
  },
  "slices": [
@@ -49807,37 +49807,9 @@
      "contradicts": []
     },
     {
-     "id": "YPD7",
-     "kind": "D",
-     "line": 34,
-     "text": "The Fold 7's limit: 65,530 memory maps per process, inferred and not read on the phone. It rests on the kernel default, `init` being the only writer, stock startup scripts not writing it, the published 8 Elite crashes fitting it, and nothing on the phone saying otherwise; it would be wrong only if Samsung's own startup scripts set another value, which nobody has looked at.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/memory-maps/02-the-fold-7-limit.md",
-       "section": "",
-       "heading": "The answer",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[memory-maps/02](../../research/memory-maps/02-the-fold-7-limit.md), \"The answer\"",
-     "belongs_to": "link 10; turns D7.23's \"by default\" into an open reading (YPO1)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YPD16",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "The memory-map folder's `facts.json` is a chain of its own (each record's source, `rests_on`, `supersedes`, `used_by`); `kit/tests/test_maps.py` checks that every link resolves, labels are the repository's, and the kit's constants equal the facts (for example `FOLD7_LIMIT = 65530` with status `inferred`, `kit/f7kit/maps.py` lines 22–23, against `maps-limit-fold7`).",
      "label": "[doc]",
      "labels": [
@@ -49864,7 +49836,7 @@
     {
      "id": "YPO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "The Fold 7's real map limit",
      "how": "On a cool phone with no game running: get `f7-maplimit` (Kit tests › Artifacts › `f7-maplimit-android-arm64`, or build it), then `python3 kit/f7.py maps limit --probe f7-maplimit` over wireless debugging (about 5 minutes)",
      "needs": "The phone, adb",
@@ -49920,36 +49892,9 @@
    ],
    "lines": [
     {
-     "id": "YQD1",
-     "kind": "D",
-     "line": 18,
-     "text": "Linux 6.6 merges two touching VMAs only if their flags match (soft-dirty aside), they map the same file (or none) at offsets that run on, their `anon_vma` is compatible, no `close` handler stands in the way when an entry would be removed, and their userfaultfd context and anonymous name match (`is_mergeable_vma()` and its callers).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/memory-maps/01-why-the-maps-fill.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 2; `research/memory-maps/facts.json`, `maps-merge-rules`",
-     "belongs_to": "link 11 and link 10",
-     "links": [
-      10,
-      11
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YQD2",
      "kind": "D",
-     "line": 19,
+     "line": 18,
      "text": "Families that never merge: `/kgsl-3d0 (deleted)`, each GPU allocation backed by its own unlinked shmem file (`shmem_file_setup(\"kgsl-3d0\", size, VM_NORESERVE)`, an older Qualcomm kernel tree), with a `close` handler; `/dmabuf:system`, `dma_buf_mmap()` sets the map's file to each buffer's own file; `[anon:scudo:secondary]`, each block between no-access guard pages (alone three VMAs, about two in a dense run); `[anon:nxnative guest]` pieces, write-protected parts for write tracking, where on the Fold 7 1,795 neighbours with the same rights and name stayed apart too (log line 1504).",
      "label": "[doc]",
      "labels": [
@@ -49977,7 +49922,7 @@
     {
      "id": "YQD3",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "Rises between readings of the stored F7-build log of 1 Dec on the Fold 7 (real maps, pad lines out): 301→550, prewarm and menus, +7,514 (guest +4,136, kgsl +668, pipelines +1,582); 550→888, the game starts, +8,955 (guest +7,156, kgsl +202, pipelines +139); 888→1077, an area loads in 7 s, +4,471 (guest +2,626, kgsl +1,682, image views +1,674, images +869); 1077→1488, 26.5 s of play, +4,323 (guest +2,579, kgsl +945, views +1,318).",
      "label": "[inferred]",
      "labels": [
@@ -50005,7 +49950,7 @@
     {
      "id": "YQD4",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "What the rates give: early, about 0.42 kgsl maps a pipeline (668 / 1,582) and 0.63 to 0.68 arena blocks a pipeline, which cost no maps with the arena on (about 2 maps each without it [inferred]); at the area load about 1 kgsl map per new image view; the guest block grew about 300 maps a second (lines 453→550), about 370 a second in the area load and about 100 a second after the 40 % step.",
      "label": "[inferred]",
      "labels": [
@@ -50033,7 +49978,7 @@
     {
      "id": "YQL1",
      "kind": "L",
-     "line": 27,
+     "line": 26,
      "text": "On the Fold 7 with the arena, the driver's share that remains is kgsl maps, which only the driver can reduce, and they jump with image views at an area load; the largest and fastest-growing part is Banana Native's guest block, which a driver change cannot touch. So a different driver or Turnip would not by itself remove the map risk, and area loads, about 4,500 maps in 7 s, are where it is greatest.",
      "from_chain": [],
      "from_staged": [
@@ -50257,36 +50202,9 @@
      "contradicts": []
     },
     {
-     "id": "YRD3",
-     "kind": "D",
-     "line": 25,
-     "text": "Android's allocator, Scudo (AndroidNormalConfig, 64-bit), serves up to 65,536 bytes from its primary allocator (largest class 0x10010 with a 16-byte header), which adds no maps; larger requests go to the secondary allocator, which maps each block between two no-access guard pages (three entries alone, about two in a dense run) and keeps at most 32 freed blocks of up to 2 MiB for reuse.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/memory-maps/01-why-the-maps-fill.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 46
-      }
-     ],
-     "source_text": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-scudo-secondary-threshold`, `maps-scudo-cache`",
-     "belongs_to": "link 18 and link 10",
-     "links": [
-      10,
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YRD4",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "The Odin 3's crash session, prewarm off: 5,197 pipelines, 10,438 `scudo:secondary` blocks (947 MiB), 10,004 `---p` guard maps of 4 KiB or less and 7,757 of 64 KiB or less, in all about 28,000 of its 66,084 maps, about 5.4 a pipeline. On Turnip, compile storms held 27,000 blocks, about 54,000 maps.",
      "label": "[8E]",
      "labels": [
@@ -50313,7 +50231,7 @@
     {
      "id": "YRD6",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Banana Native coarsens its write tracking by its own count: blocks of 64 KiB from 40 % of the limit, 256 KiB (and speculative compiles held) from 50 %, 1 MiB from 60 %, 4 MiB from 70 %, compaction past 75 %. The Fold 7's log shows the first step at 41 % (\"in blocks of 64 KiB from now on (684 regions protected so far)\").",
      "label": "[doc]",
      "labels": [
@@ -50340,7 +50258,7 @@
     {
      "id": "YRD7",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "At the end the log counts 4,172 live memory allocations, 4,188 placed maps in the guest block and at least 4,044 dma-buf maps outside it: each guest allocation is very likely mapped twice, once by Banana Native at its guest address and once by the driver. The driver does not advertise placed maps (line 144), so newer drivers may differ.",
      "label": "[inferred]",
      "labels": [
@@ -50370,7 +50288,7 @@
     {
      "id": "YRD9",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Other phones: the Odin 3 (512.800.72, a test build) with prewarm on and 7,563 keys was at 52,284 maps (80 %) two minutes after loading, outcome not stated; a Galaxy S25 (system driver, v0.3.25, Android 17, uncapped) logged 57,807 (88 %) last and aborted with `std::bad_alloc`.",
      "label": "[8E]",
      "labels": [
@@ -50398,7 +50316,7 @@
     {
      "id": "YRD10",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "At line 1488 the session had 34,467 real maps to spare (65,530 − 31,063): about 7 area loads like line 1077's (about 4,500 each), or 3 rises like the largest (8,955); the rest of the prewarm list (3,469 keys; 1,875 pipelines live) under 1,000 kgsl maps; the same play without the arena about +4,500 at line 1488, still under 75 %. From 14 s to 95 s the count rose about 250 maps a second, which would reach the limit within three minutes if it went on; it cannot, as prewarm ends and the guest block slowed after the 40 % step, by an amount not measured.",
      "label": "[inferred]",
      "labels": [
@@ -50425,7 +50343,7 @@
     {
      "id": "YRL1",
      "kind": "L",
-     "line": 36,
+     "line": 35,
      "text": "Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
      "from_chain": [
       "D7.23"
@@ -50444,7 +50362,7 @@
     {
      "id": "YRL2",
      "kind": "L",
-     "line": 37,
+     "line": 36,
      "text": "On the Fold 7 with the arena, the driver's blocks and kgsl maps follow image views as well as pipelines (0.63 to 0.68 blocks a pipeline in prewarm, 1.13 to 1.19 after an area load), which fits the Odin 3's block jumps at area changes (YOD1). A single \"0.63 to 1.19 blocks a pipeline\" (FPS 06, 3.4) mixes the two phases.",
      "from_chain": [],
      "from_staged": [
@@ -50461,7 +50379,7 @@
     {
      "id": "YRL3",
      "kind": "L",
-     "line": 38,
+     "line": 37,
      "text": "The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
      "from_chain": [],
      "from_staged": [
@@ -50477,7 +50395,7 @@
     {
      "id": "YRO1",
      "kind": "O",
-     "line": 44,
+     "line": 43,
      "text": "Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
      "how": "One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran",
      "needs": "The phone, a cool start",
@@ -50486,7 +50404,7 @@
     {
      "id": "YRO2",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
      "how": "At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
      "needs": "The phone; a log with `DM_VK_MAPS_HIST` tables",
@@ -50495,7 +50413,7 @@
     {
      "id": "YRO3",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "What prewarm costs in maps on the Fold 7",
      "how": "One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
      "needs": "The phone",
@@ -50504,7 +50422,7 @@
     {
      "id": "YRO4",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
      "how": "Upstream only: the replay never destroys pipelines",
      "needs": "Banana Native upstream",
@@ -57538,37 +57456,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "ZHD4",
-     "kind": "D",
-     "line": 23,
-     "text": "Mesa's X11 window-system code got present timing with 1546dabd4a, \"wsi/x11: Implement main body of present timing\", and c3e3e758dc, \"wsi/x11: Add Xwl support for present timing\" (both 19 Feb 2026), first in the 26.2 branch point; the common no-op support for the other back ends is 9f32fc6d3c (1 Dec 2025, 26.1).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/vulkan/04-presentation-and-frame-pacing.md",
-       "section": "",
-       "heading": "The short version",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[vulkan/04-presentation-and-frame-pacing](../../research/vulkan/04-presentation-and-frame-pacing.md), \"The short version\"",
-     "belongs_to": "link 10; confirms \"X11 from 26.2\"; none of these back ends runs on Android, where the loader owns the swap chain (D11.28, D11.29)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D11.28",
-      "D11.29"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-vulkan-link11-01.md",
@@ -66437,26 +66325,9 @@
      ]
     },
     {
-     "id": "JCL3",
-     "kind": "L",
-     "line": 41,
-     "text": "Under full GPU load KGSL holds the clock at the cap (the 1 Dec log: clock equal to cap on all 26 lines, D11.12), so the highest clock in a saturated trace stretch is the cap; in menus and capped light scenes the clock sits below the cap and a trace shows no cap at all [inferred].",
-     "from_chain": [
-      "D11.12",
-      "D11.9"
-     ],
-     "from_staged": [
-      "JCD18"
-     ],
-     "belongs_to": "link 11 (C11.5: \"a clock at its cap is a heat sign only with the runner's floor off\")",
-     "links": [
-      11
-     ]
-    },
-    {
      "id": "JCO1",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Whether the Fold 7's kernel has the `power/gpu_frequency` event at all, and its label. We expect it present and labelled `debugfs_tracing` (S25+ source, Android 16 policy), though an SM8350 phone on Android 12 lacked it (JCD21).",
      "how": "`adb shell 'ls -Z /sys/kernel/tracing/events/power/ | grep gpu; cat /sys/kernel/tracing/events/power/gpu_frequency/format'`",
      "needs": "phone, adb",
@@ -66465,7 +66336,7 @@
     {
      "id": "JCO2",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Which KGSL files the shell can read through the real device path rather than the `/sys/class/kgsl` link. We expect `gpubusy` and `gpu_model` at least, if Samsung keeps the fixed-address label (JCD3).",
      "how": "`adb shell 'for d in /sys/devices/platform/soc/*kgsl-3d0/kgsl/kgsl-3d0; do for f in gpubusy gpu_model gpuclk max_gpuclk thermal_pwrlevel; do echo \"== $d/$f\"; cat $d/$f 2>&1; done; done'`",
      "needs": "phone, adb",
@@ -66474,7 +66345,7 @@
     {
      "id": "JCO3",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "The SELinux label of the `kgsl` trace group on the Fold 7. We expect `debugfs_tracing_debug` (no relabel), so `kgsl_thermal_constraint` stays closed.",
      "how": "`adb shell ls -Z /sys/kernel/tracing/events/kgsl`",
      "needs": "phone, adb",
@@ -66483,7 +66354,7 @@
     {
      "id": "JCO4",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Samsung's own SELinux policy for the Fold 7 or any S25-family phone: no public dump found by codename or label search.",
      "how": "Pull the loaded policy over adb (staged HD59) and search it on the computer",
      "needs": "phone, adb, a policy tool on the Chromebook",
@@ -66492,7 +66363,7 @@
     {
      "id": "JCO5",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "Whether One UI 8 shows Developer options › System Tracing, and whether its CPU-frequency category carries `power/gpu_frequency` (JCD14, JCD23).",
      "how": "Open Developer options on the phone; record one short trace with the frequency category and open it at ui.perfetto.dev",
      "needs": "phone",
@@ -66501,7 +66372,7 @@
     {
      "id": "JCO6",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "Whether a 30-minute Perfetto trace changes the temperature slope of a session. We expect no visible change (sparse events), not measured anywhere.",
      "how": "One A/B on a cool phone, traced against untraced, same scene and cap",
      "needs": "phone, adb, two cool starts",
@@ -68123,25 +67994,9 @@
      "contradicts": []
     },
     {
-     "id": "JBL1",
-     "kind": "L",
-     "line": 35,
-     "text": "The GPU-frequency event, like the CPU one, fires only on a change (KGSL also sends it on wake and sleep), and Perfetto records no starting value, so a GPU-clock track can begin with a gap and a flat stretch is a held clock, not lost data; time-at-clock sums must start from the first event.",
-     "from_chain": [],
-     "from_staged": [
-      "JBD7",
-      "XJD1",
-      "XJD8"
-     ],
-     "belongs_to": "link 11 (O11.3)",
-     "links": [
-      11
-     ]
-    },
-    {
      "id": "JBO1",
      "kind": "O",
-     "line": 41,
+     "line": 40,
      "text": "Whether One UI 8 on the Fold 7 offers System Tracing, and whether its frequency category records `power/gpu_frequency`",
      "how": "Developer options › System Tracing: tick the CPU-frequency and thermal categories, Long traces on, record a minute in a game, open the file at ui.perfetto.dev and look for a `gpufreq` track",
      "needs": "The phone only",
@@ -72838,26 +72693,9 @@
      "contradicts": []
     },
     {
-     "id": "UFL1",
-     "kind": "L",
-     "line": 52,
-     "text": "At thermal status 4 on 1 Dec the GPU cap sat at 160 MHz, the lowest step (D11.4), so by UFD6 KGSL had also dropped the GPU's average-bandwidth vote: on those lines the GPU ran at its lowest clock with its lowest memory request (547 MHz, D11.6) and no AB vote, so frame time there need not scale with clock alone [inferred].",
-     "from_chain": [
-      "D11.4",
-      "D11.6"
-     ],
-     "from_staged": [
-      "UFD6"
-     ],
-     "belongs_to": "link 11 (adds to C11.5's reading of the logged caps)",
-     "links": [
-      11
-     ]
-    },
-    {
      "id": "UFL2",
      "kind": "L",
-     "line": 53,
+     "line": 52,
      "text": "Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver.",
      "from_chain": [
       "D12.47",
@@ -72872,7 +72710,7 @@
     {
      "id": "UFO1",
      "kind": "O",
-     "line": 59,
+     "line": 58,
      "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
      "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
      "needs": "phone, adb",
@@ -72881,7 +72719,7 @@
     {
      "id": "UFO2",
      "kind": "O",
-     "line": 60,
+     "line": 59,
      "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
      "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
      "needs": "desk",
@@ -74062,27 +73900,9 @@
      ]
     },
     {
-     "id": "UGL2",
-     "kind": "L",
-     "line": 67,
-     "text": "Two GPU throttles act below the sysfs caps the kit and Banana Native read: the GMU's battery-current limiter (25, 58 or 75 %) and its own thermal profile. Neither is a power level, so a `gpuclk` or `max_gpuclk` reading would most likely not show them; a session with frame time worse than its logged clock explains is a candidate for one [inferred: how they show in sysfs is not in the source].",
-     "from_chain": [
-      "D11.10",
-      "L11.5"
-     ],
-     "from_staged": [
-      "UGD11",
-      "UGD12"
-     ],
-     "belongs_to": "link 11 (L11.5)",
-     "links": [
-      11
-     ]
-    },
-    {
      "id": "UGL3",
      "kind": "L",
-     "line": 68,
+     "line": 67,
      "text": "At the same 967 MHz step a standard 8 Elite phone (AYN Odin 3, OnePlus 13) holds memory at its top while the Fold 7's part asks 4,224 MHz, so a clock-for-clock comparison with those devices also compares memory votes [inferred].",
      "from_chain": [
       "D11.6"
@@ -74098,7 +73918,7 @@
     {
      "id": "UGO1",
      "kind": "O",
-     "line": 74,
+     "line": 73,
      "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
      "how": "`adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read)",
      "needs": "adb",
@@ -74107,7 +73927,7 @@
     {
      "id": "UGO2",
      "kind": "O",
-     "line": 75,
+     "line": 74,
      "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
      "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
      "needs": "a desk read",
@@ -74116,7 +73936,7 @@
     {
      "id": "UGO3",
      "kind": "O",
-     "line": 76,
+     "line": 75,
      "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
      "how": "Run both once during a session; read Winlator's HUD source",
      "needs": "adb; a desk read",
@@ -74125,7 +73945,7 @@
     {
      "id": "UGO4",
      "kind": "O",
-     "line": 77,
+     "line": 76,
      "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
      "how": "One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame",
      "needs": "the phone and a cool start; low priority, after run A",
@@ -74134,7 +73954,7 @@
     {
      "id": "UGO5",
      "kind": "O",
-     "line": 78,
+     "line": 77,
      "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
      "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
      "needs": "a desk read",
@@ -93384,62 +93204,7 @@
      "already_in_chain": []
     }
    ],
-   "lines": [
-    {
-     "id": "NFD3",
-     "kind": "D",
-     "line": 24,
-     "text": "Android's common kernel android15-6.6 turns its page-size compatibility on by default (`DEFINE_STATIC_KEY_TRUE(pgsize_migration_enabled)` in `mm/pgsize_migration.c`), switched by `/sys/kernel/mm/pgsize_migration/enabled`; that feature prints the `[page size compat]` lines.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/memory-maps/sources.md",
-       "section": "",
-       "heading": "Linux and Android's kernel [doc]",
-       "found_at_line": 25
-      }
-     ],
-     "source_text": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Linux and Android's kernel [doc]\"",
-     "belongs_to": "link 10; adds the switch to YPD11 (staged); writing it needs root, which no Fold 7 has (D10.6) [inferred]",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "NFD4",
-     "kind": "D",
-     "line": 25,
-     "text": "Android's Scudo allocator, `AndroidNormalConfig` (64-bit, `config/custom_scudo_config.h` on AOSP main), sets `DefaultReleaseToOsIntervalMs` to 0.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/memory-maps/sources.md",
-       "section": "",
-       "heading": "Android's allocator, Scudo [doc]",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Android's allocator, Scudo [doc]\"",
-     "belongs_to": "link 10; adds to YRD3 (staged)",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link3-01.md",
@@ -93467,62 +93232,7 @@
      "already_in_chain": []
     }
    ],
-   "lines": [
-    {
-     "id": "NGD1",
-     "kind": "D",
-     "line": 17,
-     "text": "f7-maplimit on two Linux x86-64 machines, 3 Dec 2026 (the repository's cloud test VM, kernel 6.18; GitHub's runner, kernel 7.0, run 47126711369): with `vm.max_map_count` 65,530 it printed `limit=65530`, with 70,001 `limit=70001`, so it measures the limit rather than assuming the default; on the VM 40 runs at 65,530 all gave 65530, and `--max 5000` stopped at the cap with `limit=at_least_5000` (result files read 5 Dec 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/memory-maps/sources.md",
-       "section": "",
-       "heading": "Test machines [other]",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Test machines [other]\"",
-     "belongs_to": "link 10; adds to YPD2 and YPD14 (staged): a Fold 7 limit other than 65,530 would show (YPD7)",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "NGD2",
-     "kind": "D",
-     "line": 18,
-     "text": "The Android build of f7-maplimit from the Kit tests workflow (run 47126711369, 3 Dec 2026) is an ARM aarch64 PIE \"for Android 29, built by NDK r30 (16248370)\", uploaded as `f7-maplimit-android-arm64`, 5,039 bytes zipped, kept by GitHub until 3 Mar 2027 (`results/2026-12-03-maplimit-github-runner.txt`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/memory-maps/sources.md",
-       "section": "",
-       "heading": "Test machines [other]",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Test machines [other]\"",
-     "belongs_to": "link 10; adds to YPD14 (staged); NDK r30 is the release D10.53 names",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.53"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-nolink.md",
@@ -93874,93 +93584,9 @@
      "contradicts": []
     },
     {
-     "id": "KWD3",
-     "kind": "D",
-     "line": 19,
-     "text": "A Banana contributor's Galaxy Z Fold 7 SM-F966W (Android 16, API 36, Adreno 830) reported 10.9 GiB of RAM and a 2184×1968 screen to Banana Native, with Turnip Mesa 26.2.3 as its driver (Pokopia work, PRs #216, #218 and #219, November 2026; PR descriptions read through the forge)",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/sources.md",
-       "section": "",
-       "heading": "Samsung and the Fold 7",
-       "found_at_line": 68
-      }
-     ],
-     "source_text": "[objects/sources](../../research/objects/sources.md), \"Samsung and the Fold 7\"",
-     "belongs_to": "link 10; adds to D3.10 (the 10.9 GiB)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D3.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KWD4",
-     "kind": "D",
-     "line": 20,
-     "text": "The Fold 7's cover screen is 2520×1080 (21:9) and pillarboxes Banana's 16:9 picture, as the inner screen's 2184×1968 letterboxes it; whether folding mid-run causes glitches is untested (one unfold in the 1 Dec log re-made the swapchain with no error line: TDD22; the picture is unrecorded)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/03-settings-profile.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[objects/03](../../research/objects/03-settings-profile.md), section 8",
-     "belongs_to": "link 10; adds to D18.26",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D18.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KWD5",
-     "kind": "D",
-     "line": 21,
-     "text": "Samsung's Game Booster in One UI 8.5 and 9 can set per-game resolution, frame rate and Frame Booster (SammyGuru and Technastic, secondary sources); nobody has tested it with Banana Native",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/03-settings-profile.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[objects/03](../../research/objects/03-settings-profile.md), section 8",
-     "belongs_to": "link 10; adds to D5.47",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D5.47"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KWD6",
      "kind": "D",
-     "line": 22,
+     "line": 19,
      "text": "No Banana Native record the folder found (PRs #216, #218, #219, #220, #268, #280, #412, issue #177, PR #659) gives a Fold 7's Qualcomm driver version, as of 2 Dec 2026; the Fold 7 work in them ran on Turnip or names no driver",
      "label": "[doc]",
      "labels": [
@@ -93988,7 +93614,7 @@
     {
      "id": "KWL1",
      "kind": "L",
-     "line": 28,
+     "line": 25,
      "text": "A Galaxy S25 on another driver build shows the same 1,996 / 1,958 MHz pair at a low thermal status that this phone showed at status 0; with the pair a row of Samsung's S25 limiter table, this supports a Samsung policy applied to the app rather than heat, as C5.13 holds, now seen on a second phone of the family",
      "from_chain": [
       "C5.13",
@@ -96307,37 +95933,9 @@
      "contradicts": []
     },
     {
-     "id": "KPD8",
-     "kind": "D",
-     "line": 29,
-     "text": "Banana Native issue #338 (15 Nov 2026, open, Galaxy S25, Android 17, v0.3.25, System driver): crashes leaving the Deku Tree after Gohma or during the cut scene, and 7–14 fps in Gohma's dungeon where it had run 30; its log has memory maps at 54,975–57,807 of 65,530",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "1.3",
-       "heading": "",
-       "found_at_line": 49
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.3",
-     "belongs_to": "link 10; adds to D3.11 (which cites #338 for kills)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D3.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KPD15",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Banana's \"Hidden layers off\" (the Speedhack) sends the profile's `skip_layers` keys to `DM_VK_SKIP_FS`, which drops every draw of those pixel shaders everywhere; key `5684f5e658eda176` was a lit material nothing covers in Castle Town, so stalls, barrels, stone walls, banners and signs glowed white-green or showed the sky's colour on Qualcomm's driver every run; the key left the profile on 16 Nov 2026 (`rendering.md`, \"Hidden layers that are not hidden everywhere\")",
      "label": "[doc]",
      "labels": [
@@ -96365,7 +95963,7 @@
     {
      "id": "KPD16",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Preview's Recommended card turns Hidden layers off on for Turnip, so on Preview with Turnip choose Custom; the key's removal is in every release since v0.3.40",
      "label": "[doc]",
      "labels": [
@@ -96393,7 +95991,7 @@
     {
      "id": "KPD20",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "On an Adreno 840 with Qualcomm's driver `0x8034a02c`, Banana's 128 KiB texture-use bitmap was never written by shaders while it sat in the same descriptor set as the pool's 2^20 sampled images (Link's house walls stayed black; Turnip V39 wrote it); every write landed with the bitmap in a set of its own, which is now set 2 binding 0 on every driver (`rendering.md`, \"Texture pool reads report nothing on Qualcomm's driver\")",
      "label": "[other]",
      "labels": [
@@ -96419,7 +96017,7 @@
     {
      "id": "KPD22",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "v0.3.25 (15 Nov 2026) changed the shader translator (upstream nxnative's, PR #316). A game prepared earlier keeps its old shaders: its tile says \"Ready · update\" and its page shows a \"Shader update available\" card with an Update shaders button; a first Prepare gets the new shaders (release notes)",
      "label": "[doc]",
      "labels": [
@@ -96445,7 +96043,7 @@
     {
      "id": "KPD23",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Fixes that live in the translated library, not the app: the grass wind flicker (blades shifting ten times a second, fixed by v0.3.25's translator), 46 depth-writing pixel shaders that exported the wrong register, and the fog's white veil; a library built by an older release keeps them. Not found in v0.3.25's notes or by search of `shaders.md`; needs the folder's source for each",
      "label": "[doc]",
      "labels": [
@@ -96471,7 +96069,7 @@
     {
      "id": "KPL1",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "Rank 11 of the gold flash (pool-only textures black for a frame or two) cannot be a lasting fault on this phone: the driver writes the bitmap and Banana makes the read textures (thousands of IDs, about a hundred images, none evicted and re-read in runs A and E). It can still cost the frame that first reads a texture after a load, as on every driver",
      "from_chain": [
       "D6.16"
@@ -96489,7 +96087,7 @@
     {
      "id": "KPO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Whether this phone's Kokiri pond turns black as the camera rises (the reflection-cube fault of another runner on an Odin 3); expected: no, as DroidPlay's replay on `0x8032004a` drew it right and Banana has no report",
      "how": "Stand at the Kokiri pond in a cool, warm-cache session and pitch the camera up slowly; screenshots at three pitches",
      "needs": "The phone",
@@ -97034,38 +96632,9 @@
    ],
    "lines": [
     {
-     "id": "NSD1",
-     "kind": "D",
-     "line": 17,
-     "text": "The source pool reads Samsung's firmware listing for the SM-F966U1, regions XAA and USC, daily (tier a), with the reason \"do not update until a cool-start baseline exists\" (`research/pool/registry/vendor.yaml`, read 4 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/pool/README.md",
-       "section": "",
-       "heading": "What it reads",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[pool/README](../../research/pool/README.md), \"What it reads\"",
-     "belongs_to": "link 10; a watch for C10.1 and D10.4: a new build shows in the digest, as F966U1UESECZK2 did (staged MD8, PD15)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.1",
-      "D10.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "NSD2",
      "kind": "D",
-     "line": 18,
+     "line": 17,
      "text": "The source pool reads Steam's news for GTA V Legacy (app 271590) and Enhanced (app 3240220) daily, as an update can change the launcher, activation or first start (`research/pool/registry/vendor.yaml`; rule `gtav-update` in `rules.yaml`)",
      "label": "[doc]",
      "labels": [
@@ -97095,7 +96664,7 @@
     {
      "id": "NSD3",
      "kind": "D",
-     "line": 19,
+     "line": 18,
      "text": "Five whole sites refuse automated reading, as checked on 3 Dec 2026 (`research/pool/registry/settings.yaml`, `refused_hosts`): gitlab.freedesktop.org (robots.txt disallows the site; its API answered 403), gitlab.winehq.org (robots.txt disallows `/api/`; its API answers with a bot check), dolphin-emu.org (403), www.sammobile.com (a bot check, 403) and reddit.com (robots.txt)",
      "label": "[doc]",
      "labels": [
@@ -97119,7 +96688,7 @@
     {
      "id": "NSD4",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "The pool's registry lists 14 projects to follow closely (`research/pool/registry/projects.yaml`, 14 entries, read 4 Dec 2026), Banana Native, GameNative and its Wine daily, the others weekly",
      "label": "[doc]",
      "labels": [
@@ -97143,7 +96712,7 @@
     {
      "id": "NSD5",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Besides the registry, the pool follows about 140 other cited repositories monthly, about 230 cited pull requests, merge requests and issues, about 200 code files quoted from a branch, and checks about 930 other cited pages monthly (the README's own counts)",
      "label": "[doc]",
      "labels": [
@@ -97167,7 +96736,7 @@
     {
      "id": "NSD6",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "NFL Street Reborn's site sometimes answers the pool with a bot check (it did on the pool's third check, not its second); the pool then leaves it for a week",
      "label": "[doc]",
      "labels": [
@@ -97745,36 +97314,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "JZD1",
-     "kind": "D",
-     "line": 17,
-     "text": "\"drm/msm: Support for Adreno 830 GPU\" was posted by a Qualcomm engineer to the dri-devel list on 9 Aug 2026 (as the sources list cites it; the posting was not opened). The watch list notes that this serves Linux handhelds such as the AYN Odin 3, where most A830 bugs are now found, not a Samsung phone, which runs KGSL.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/turnip-adreno830/sources.md",
-       "section": "",
-       "heading": "Linux kernel and Samsung's kernel",
-       "found_at_line": 25
-      }
-     ],
-     "source_text": "[turnip-adreno830/sources](../../research/turnip-adreno830/sources.md), \"Linux kernel and Samsung's kernel\"",
-     "belongs_to": "link 10; adds to C10.3 (no hidden wins below the apps: the Fold 7 keeps Samsung's KGSL) and to WVD8 (the msm and KGSL names of the A830)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.3"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link11-01.md",
@@ -99030,36 +98570,6 @@
      "chain_ids": [
       "D13.15",
       "D15.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "NHD2",
-     "kind": "D",
-     "line": 22,
-     "text": "Samsung's Sokatoa, a free multi-frame GPU profiler and debugger for Vulkan on Android (Xclipse, Qualcomm and Arm GPUs), launched in March 2026, built on LunarG's GFXReconstruct and Eclipse Theia; Samsung promised to open its source later in 2026 (Samsung's and LunarG's posts per the claims ledger, H-07). Whether it profiles a retail, non-debuggable app is not stated.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/vulkan/11-what-it-means-for-the-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 81
-      }
-     ],
-     "source_text": "[vulkan/11](../../research/vulkan/11-what-it-means-for-the-fold-7.md), section 6",
-     "belongs_to": "link 10; adds to B10.6 and M10.15; D10.34 holds which profilers need a debuggable app",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "B10.6",
-      "D10.34",
-      "M10.15"
      ],
      "contradicts": []
     }

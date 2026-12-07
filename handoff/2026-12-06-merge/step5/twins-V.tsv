@@ -11,3 +11,6 @@ UJD16	V21	UHD10	(V20)	named by V20's agent
 UJD1	V21	UHD36	(V20)	named by V20's agent
 UQD5	V20	UGD27	(V19)	UGD27 lacks the 2.0x input size 630x1,400 (sgsr/v2/README.md line 237): fold UQD5's extra or add it to UGD27
 UGD34	V20	UEL2, UED19	(staged)	same subject (Neural Fusion), not compared by V20's agent
+TSD6	batch-V53.tsv	KPD8	(V16)	both give the 54,975 map count; keep one
+UGD21	V19	ULD7	(V18)	overlap named by V18's agent; fold only one
+UGD1	V19	ULD8	(V18)	overlap named by V18's agent; fold only one

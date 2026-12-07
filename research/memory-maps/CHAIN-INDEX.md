@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 9; cited by the chain: 5; not cited: 4.
-- Sections: 37; in the chain: 26; not cited yet: 11.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 0 ready to fold in, 0 need a label first, 8 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 37; in the chain: 29; not cited yet: 8.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 0 ready to fold in, 0 need a label first, 5 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -26,8 +26,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | In short | D18.109 |
 | 1. What the kernel counts | D10.158 |
-| 2. When two neighbours merge | (the file as a whole) |
-| 3. The driver's host blocks: the 2.6 figure | (the file as a whole) |
+| 2. When two neighbours merge | D10.291 |
+| 3. The driver's host blocks: the 2.6 figure | D10.292, D10.293 |
 | 4. The fix the F7 build carries: the driver arena | D18.110, D18.111 |
 | 5. What fills the maps on the Fold 7 with the arena | D18.136, D18.157, D18.158, D18.159, D18.174, D18.175, D18.176 |
 | 6. What each part costs, and what removes it | D18.112 |
@@ -117,10 +117,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The owner's phone [F7] | **not cited yet**; staged as YPD3 |
-| Test machines [other] | **not cited yet**; staged as NGD1, NGD2 |
-| Linux and Android's kernel [doc] | **not cited yet**; staged as NFD3 |
+| Test machines [other] | D10.296, D10.297, D10.298 |
+| Linux and Android's kernel [doc] | D10.294 |
 | Android's policy and startup [doc] | **not cited yet**; staged as YPD9 |
-| Android's allocator, Scudo [doc] | **not cited yet**; staged as NFD4 |
+| Android's allocator, Scudo [doc] | D10.295 |
 | Vulkan [doc] | **not cited yet** |
 | Banana Native upstream [doc], [8E], [report] | D18.100, D18.101 |
 | This repository's earlier work | **not cited yet** |

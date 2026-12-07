@@ -1,6 +1,6 @@
 # research/memory-maps, link 10: the limit's outlook, the Fold 7's six map readings, what to do, and three source lists
 
-> **Slice:** `research-memory-maps-link10-01` · **Prefix:** `NF` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 2 of 4) (marked `src` or `repo`)
+> **Slice:** `research-memory-maps-link10-01` · **Prefix:** `NF` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 2 of 4) (marked `src` or `repo`)
 
 Most important: the stored 1 Dec log's memory line at line 1487 splits the session's maps by owner, and the driver's share is the largest single group: 12,057 maps (kgsl plus dma-buf) against 8,347 for the guest and 5,501 for the guest's unmapped pieces. Also new: the app's own count at each of the six readings with its time (6,431 before the first frame to 31,694 after at least 119.7 s), read in the log. Nearly everything else in these sections was staged by the earlier memory-map slices (YPD1–YPD16, YQD1–YQD4, YRD1–YRD12, YOD1, YOD2) or is held (D7.23, D5.28, D11.18). Two small kernel and allocator settings are staged from the source list only, as the Android source pages are not reachable from here.
 
@@ -21,8 +21,6 @@ Most important: the stored 1 Dec log's memory line at line 1487 splits the sessi
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| NFD3 | Android's common kernel android15-6.6 turns its page-size compatibility on by default (`DEFINE_STATIC_KEY_TRUE(pgsize_migration_enabled)` in `mm/pgsize_migration.c`), switched by `/sys/kernel/mm/pgsize_migration/enabled`; that feature prints the `[page size compat]` lines. | [doc] | report | [memory-maps/sources](../../research/memory-maps/sources.md), "Linux and Android's kernel [doc]" | link 10; adds the switch to YPD11 (staged); writing it needs root, which no Fold 7 has (D10.6) [inferred] |
-| NFD4 | Android's Scudo allocator, `AndroidNormalConfig` (64-bit, `config/custom_scudo_config.h` on AOSP main), sets `DefaultReleaseToOsIntervalMs` to 0. | [doc] | report | [memory-maps/sources](../../research/memory-maps/sources.md), "Android's allocator, Scudo [doc]" | link 10; adds to YRD3 (staged) |
 
 ## Logic
 

@@ -32,7 +32,6 @@ The working tables add three usable facts: by the tuner's table (re-read at its 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| JBL1 | The GPU-frequency event, like the CPU one, fires only on a change (KGSL also sends it on wake and sleep), and Perfetto records no starting value, so a GPU-clock track can begin with a gap and a flat stretch is a held clock, not lost data; time-at-clock sums must start from the first event. | JBD7, XJD1, XJD8 | link 11 (O11.3) |
 
 ## Open items
 

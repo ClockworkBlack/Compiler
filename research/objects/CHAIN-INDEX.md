@@ -2,14 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 6; not cited: 1.
-- Sections: 93; in the chain: 56; not cited yet: 37.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 32 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Files: 7; cited by the chain: 7; not cited: 0.
+- Sections: 93; in the chain: 57; not cited yet: 36.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 31 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `sources.md`: Sources
 
 ## Files
 
@@ -25,7 +21,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Objects vanish, blink or flicker | (inside it) |
 | · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67 |
 | · 1.2 Occlusion counting must stay on | D6.86, D6.87 |
-| · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90 |
+| · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90, D10.299 |
 | · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104 |
 | · 1.5 Lighting work out of order (fixed) | D6.91, D6.92, D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
@@ -98,7 +94,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Driver: System first, Turnip only as a test | D12.315 |
 | 6. First run and warm-up | M18.6 |
 | 7. Trade-offs | D7.196 |
-| 8. Fold 7 specifics | D5.494 |
+| 8. Fold 7 specifics | D5.494, D18.235 |
 | 9. Open questions | D6.104 |
 | Sources | **not cited yet** |
 
@@ -167,4 +163,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Other Android runners of the same game | **not cited yet**; staged as KTD10 |
 | PC recompiles of the same game build, and emulators | **not cited yet**; staged as research-objects-link3-02 |
 | The game on the console | **not cited yet**; staged as research-objects-link18 |
-| Samsung and the Fold 7 | **not cited yet**; staged as KWD3, KWD6 |
+| Samsung and the Fold 7 | D10.300 |

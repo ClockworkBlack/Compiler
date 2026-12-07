@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 12; not cited: 2.
-- Sections: 111; in the chain: 49; not cited yet: 62.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 60 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 51; not cited yet: 60.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -171,7 +171,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Memory | D11.105, D12.367 |
 | 6. Shaders on Adreno | **not cited yet**; staged as research-vulkan-link11-03 |
 | 7. Pacing, clocks and heat | D11.94 |
-| 8. Measuring on an Adreno | M10.15 |
+| 8. Measuring on an Adreno | D10.303, M10.15 |
 | 9. A short list for translated games on this phone | **not cited yet**; staged as research-vulkan-link12 |
 
 ### 10-ray-tracing-mesh-ml-video.md
@@ -204,7 +204,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Per game, through the Vulkan lens | **not cited yet**; staged as research-vulkan-link11-03 |
 | 4. New A/B tests worth adding | M17.9 |
 | 5. What not to do | **not cited yet**; staged as research-vulkan-link11-03 |
-| 6. Watch list | **not cited yet**; staged as NHD1, NHD2 |
+| 6. Watch list | D10.303 |
 
 ### README.md
 
@@ -232,7 +232,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Drivers | D11.51 |
 | Translation layers | **not cited yet**; staged as research-vulkan-link11-03 |
 | Android, Adreno and Snapdragon | **not cited yet**; staged as research-vulkan-link11-03 |
-| Shaders, ML and tools | **not cited yet**; staged as research-vulkan-link15 |
+| Shaders, ML and tools | D10.303 |
 | Not confirmed (used only as leads) | **not cited yet**; staged as research-vulkan-link11-03 |
 
 ### sources.md

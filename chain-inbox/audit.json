@@ -24774,36 +24774,10 @@
    "from": ""
   },
   {
-   "id": "YPD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "The Fold 7's limit: 65,530 memory maps per process, inferred and not read on the phone. It rests on the kernel default, `init` being the only writer, stock startup scripts not writing it, the published 8 Elite crashes fitting it, and nothing on the phone saying otherwise; it would be wrong only if Samsung's own startup scripts set another value, which nobody has looked at.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/02](../../research/memory-maps/02-the-fold-7-limit.md), \"The answer\"",
-   "belongs_to": "link 10; turns D7.23's \"by default\" into an open reading (YPO1)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "YPD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24825,7 +24799,7 @@
    "id": "YPO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24839,32 +24813,10 @@
    "from": "The phone, adb"
   },
   {
-   "id": "YQD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Linux 6.6 merges two touching VMAs only if their flags match (soft-dirty aside), they map the same file (or none) at offsets that run on, their `anon_vma` is compatible, no `close` handler stands in the way when an entry would be removed, and their userfaultfd context and anonymous name match (`is_mergeable_vma()` and its callers).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 2; `research/memory-maps/facts.json`, `maps-merge-rules`",
-   "belongs_to": "link 11 and link 10",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YQD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:19",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:18",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24887,7 +24839,7 @@
    "id": "YQD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:20",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24910,7 +24862,7 @@
    "id": "YQD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:21",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24933,7 +24885,7 @@
    "id": "YQL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24999,32 +24951,10 @@
    "from": ""
   },
   {
-   "id": "YRD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's allocator, Scudo (AndroidNormalConfig, 64-bit), serves up to 65,536 bytes from its primary allocator (largest class 0x10010 with a 16-byte header), which adds no maps; larger requests go to the secondary allocator, which maps each block between two no-access guard pages (three entries alone, about two in a dense run) and keeps at most 32 freed blocks of up to 2 MiB for reuse.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-scudo-secondary-threshold`, `maps-scudo-cache`",
-   "belongs_to": "link 18 and link 10",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YRD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25046,7 +24976,7 @@
    "id": "YRD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25068,7 +24998,7 @@
    "id": "YRD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:28",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25095,7 +25025,7 @@
    "id": "YRD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:29",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25121,7 +25051,7 @@
    "id": "YRD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:30",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25143,7 +25073,7 @@
    "id": "YRL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25165,7 +25095,7 @@
    "id": "YRL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25185,7 +25115,7 @@
    "id": "YRL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25204,7 +25134,7 @@
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25227,7 +25157,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25244,7 +25174,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25261,7 +25191,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:47",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -28890,33 +28820,6 @@
    "from": ""
   },
   {
-   "id": "ZHD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link10.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.28, D11.29: compare before folding in"
-   ],
-   "text": "Mesa's X11 window-system code got present timing with 1546dabd4a, \"wsi/x11: Implement main body of present timing\", and c3e3e758dc, \"wsi/x11: Add Xwl support for present timing\" (both 19 Feb 2026), first in the 26.2 branch point; the common no-op support for the other back ends is 9f32fc6d3c (1 Dec 2025, 26.1).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/04-presentation-and-frame-pacing](../../research/vulkan/04-presentation-and-frame-pacing.md), \"The short version\"",
-   "belongs_to": "link 10; confirms \"X11 from 26.2\"; none of these back ends runs on Android, where the loader owns the swap chain (D11.28, D11.29)",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "D11.28",
-    "D11.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "ZID6",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -31755,33 +31658,10 @@
    "from": "JCD1, JCD2, JCD4, D11.12, D10.30"
   },
   {
-   "id": "JCL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Under full GPU load KGSL holds the clock at the cap (the 1 Dec log: clock equal to cap on all 26 lines, D11.12), so the highest clock in a saturated trace stretch is the cap; in menus and capped light scenes the clock sits below the cap and a trace shows no cap at all [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (C11.5: \"a clock at its cap is a heat sign only with the runner's floor off\")",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.5",
-    "D11.12",
-    "D11.9"
-   ],
-   "from": "JCD18, D11.12, D11.9"
-  },
-  {
    "id": "JCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31802,7 +31682,7 @@
    "id": "JCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31824,7 +31704,7 @@
    "id": "JCO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31841,7 +31721,7 @@
    "id": "JCO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31858,7 +31738,7 @@
    "id": "JCO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31875,7 +31755,7 @@
    "id": "JCO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32524,31 +32404,10 @@
    "from": ""
   },
   {
-   "id": "JBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The GPU-frequency event, like the CPU one, fires only on a change (KGSL also sends it on wake and sleep), and Perfetto records no starting value, so a GPU-clock track can begin with a gap and a flat stretch is a held clock, not lost data; time-at-clock sums must start from the first event.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (O11.3)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "O11.3"
-   ],
-   "from": "JBD7, XJD1, XJD8"
-  },
-  {
    "id": "JBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34544,33 +34403,10 @@
    "from": ""
   },
   {
-   "id": "UFL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At thermal status 4 on 1 Dec the GPU cap sat at 160 MHz, the lowest step (D11.4), so by UFD6 KGSL had also dropped the GPU's average-bandwidth vote: on those lines the GPU ran at its lowest clock with its lowest memory request (547 MHz, D11.6) and no AB vote, so frame time there need not scale with clock alone [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (adds to C11.5's reading of the logged caps)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.5",
-    "D11.4",
-    "D11.6"
-   ],
-   "from": "UFD6, D11.4, D11.6"
-  },
-  {
    "id": "UFL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34593,7 +34429,7 @@
    "id": "UFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34614,7 +34450,7 @@
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35315,32 +35151,10 @@
    "from": "UGD26, D5.3, S11.4"
   },
   {
-   "id": "UGL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Two GPU throttles act below the sysfs caps the kit and Banana Native read: the GMU's battery-current limiter (25, 58 or 75 %) and its own thermal profile. Neither is a power level, so a `gpuclk` or `max_gpuclk` reading would most likely not show them; a session with frame time worse than its logged clock explains is a candidate for one [inferred: how they show in sysfs is not in the source].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (L11.5)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.10",
-    "L11.5"
-   ],
-   "from": "UGD11, UGD12, L11.5, D11.10"
-  },
-  {
    "id": "UGL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35362,7 +35176,7 @@
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:73",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35383,7 +35197,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35400,7 +35214,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35417,7 +35231,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35434,7 +35248,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44006,98 +43820,6 @@
    "from": ""
   },
   {
-   "id": "NFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.6: compare before folding in"
-   ],
-   "text": "Android's common kernel android15-6.6 turns its page-size compatibility on by default (`DEFINE_STATIC_KEY_TRUE(pgsize_migration_enabled)` in `mm/pgsize_migration.c`), switched by `/sys/kernel/mm/pgsize_migration/enabled`; that feature prints the `[page size compat]` lines.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Linux and Android's kernel [doc]\"",
-   "belongs_to": "link 10; adds the switch to YPD11 (staged); writing it needs root, which no Fold 7 has (D10.6) [inferred]",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link10-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's Scudo allocator, `AndroidNormalConfig` (64-bit, `config/custom_scudo_config.h` on AOSP main), sets `DefaultReleaseToOsIntervalMs` to 0.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Android's allocator, Scudo [doc]\"",
-   "belongs_to": "link 10; adds to YRD3 (staged)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "NGD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link3-01.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "f7-maplimit on two Linux x86-64 machines, 3 Dec 2026 (the repository's cloud test VM, kernel 6.18; GitHub's runner, kernel 7.0, run 47126711369): with `vm.max_map_count` 65,530 it printed `limit=65530`, with 70,001 `limit=70001`, so it measures the limit rather than assuming the default; on the VM 40 runs at 65,530 all gave 65530, and `--max 5000` stopped at the cap with `limit=at_least_5000` (result files read 5 Dec 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Test machines [other]\"",
-   "belongs_to": "link 10; adds to YPD2 and YPD14 (staged): a Fold 7 limit other than 65,530 would show (YPD7)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "NGD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-memory-maps-link3-01.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.53: compare before folding in"
-   ],
-   "text": "The Android build of f7-maplimit from the Kit tests workflow (run 47126711369, 3 Dec 2026) is an ARM aarch64 PIE \"for Android 29, built by NDK r30 (16248370)\", uploaded as `f7-maplimit-android-arm64`, 5,039 bytes zipped, kept by GitHub until 3 Mar 2027 (`results/2026-12-03-maplimit-github-runner.txt`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Test machines [other]\"",
-   "belongs_to": "link 10; adds to YPD14 (staged); NDK r30 is the release D10.53 names",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.53"
-   ],
-   "from": ""
-  },
-  {
    "id": "KWD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -44124,88 +43846,10 @@
    "from": ""
   },
   {
-   "id": "KWD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.10: compare before folding in"
-   ],
-   "text": "A Banana contributor's Galaxy Z Fold 7 SM-F966W (Android 16, API 36, Adreno 830) reported 10.9 GiB of RAM and a 2184×1968 screen to Banana Native, with Turnip Mesa 26.2.3 as its driver (Pokopia work, PRs #216, #218 and #219, November 2026; PR descriptions read through the forge)",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[objects/sources](../../research/objects/sources.md), \"Samsung and the Fold 7\"",
-   "belongs_to": "link 10; adds to D3.10 (the 10.9 GiB)",
-   "links": [
-    3,
-    10
-   ],
-   "touches": [
-    "D3.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KWD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.26: compare before folding in"
-   ],
-   "text": "The Fold 7's cover screen is 2520×1080 (21:9) and pillarboxes Banana's 16:9 picture, as the inner screen's 2184×1968 letterboxes it; whether folding mid-run causes glitches is untested (one unfold in the 1 Dec log re-made the swapchain with no error line: TDD22; the picture is unrecorded)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 8",
-   "belongs_to": "link 10; adds to D18.26",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D18.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KWD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.47: compare before folding in"
-   ],
-   "text": "Samsung's Game Booster in One UI 8.5 and 9 can set per-game resolution, frame rate and Frame Booster (SammyGuru and Technastic, secondary sources); nobody has tested it with Banana Native",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 8",
-   "belongs_to": "link 10; adds to D5.47",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.47"
-   ],
-   "from": ""
-  },
-  {
    "id": "KWD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44231,7 +43875,7 @@
    "id": "KWL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45334,36 +44978,10 @@
    "from": ""
   },
   {
-   "id": "KPD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11: compare before folding in"
-   ],
-   "text": "Banana Native issue #338 (15 Nov 2026, open, Galaxy S25, Android 17, v0.3.25, System driver): crashes leaving the Deku Tree after Gohma or during the cut scene, and 7–14 fps in Gohma's dungeon where it had run 30; its log has memory maps at 54,975–57,807 of 65,530",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.3",
-   "belongs_to": "link 10; adds to D3.11 (which cites #338 for kills)",
-   "links": [
-    3,
-    10
-   ],
-   "touches": [
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "KPD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45388,7 +45006,7 @@
    "id": "KPD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45413,7 +45031,7 @@
    "id": "KPD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45434,7 +45052,7 @@
    "id": "KPD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45455,7 +45073,7 @@
    "id": "KPD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45476,7 +45094,7 @@
    "id": "KPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45497,7 +45115,7 @@
    "id": "KPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45733,36 +45351,10 @@
    "from": ""
   },
   {
-   "id": "NSD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1, D10.4: compare before folding in"
-   ],
-   "text": "The source pool reads Samsung's firmware listing for the SM-F966U1, regions XAA and USC, daily (tier a), with the reason \"do not update until a cool-start baseline exists\" (`research/pool/registry/vendor.yaml`, read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[pool/README](../../research/pool/README.md), \"What it reads\"",
-   "belongs_to": "link 10; a watch for C10.1 and D10.4: a new build shows in the digest, as F966U1UESECZK2 did (staged MD8, PD15)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "C10.1",
-    "D10.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "NSD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45789,7 +45381,7 @@
    "id": "NSD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:18",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45808,7 +45400,7 @@
    "id": "NSD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45827,7 +45419,7 @@
    "id": "NSD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45846,7 +45438,7 @@
    "id": "NSD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46073,31 +45665,6 @@
     12
    ],
    "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JZD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link10.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.3: compare before folding in"
-   ],
-   "text": "\"drm/msm: Support for Adreno 830 GPU\" was posted by a Qualcomm engineer to the dri-devel list on 9 Aug 2026 (as the sources list cites it; the posting was not opened). The watch list notes that this serves Linux handhelds such as the AYN Odin 3, where most A830 bugs are now found, not a Samsung phone, which runs KGSL.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[turnip-adreno830/sources](../../research/turnip-adreno830/sources.md), \"Linux kernel and Samsung's kernel\"",
-   "belongs_to": "link 10; adds to C10.3 (no hidden wins below the apps: the Fold 7 keeps Samsung's KGSL) and to WVD8 (the msm and KGSL names of the A830)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "C10.3"
-   ],
    "from": ""
   },
   {
@@ -46488,33 +46055,6 @@
    "touches": [
     "D13.15",
     "D15.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NHD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-vulkan-link11-04.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B10.6, D10.34, M10.15: compare before folding in"
-   ],
-   "text": "Samsung's Sokatoa, a free multi-frame GPU profiler and debugger for Vulkan on Android (Xclipse, Qualcomm and Arm GPUs), launched in March 2026, built on LunarG's GFXReconstruct and Eclipse Theia; Samsung promised to open its source later in 2026 (Samsung's and LunarG's posts per the claims ledger, H-07). Whether it profiles a retail, non-debuggable app is not stated.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[vulkan/11](../../research/vulkan/11-what-it-means-for-the-fold-7.md), section 6",
-   "belongs_to": "link 10; adds to B10.6 and M10.15; D10.34 holds which profilers need a debuggable app",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.6",
-    "D10.34",
-    "M10.15"
    ],
    "from": ""
   },
@@ -56809,19 +56349,19 @@
   "research/memory-maps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 8,
+   "staged": 5,
    "nothing to fold in": 3
   },
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 32,
+   "staged": 31,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 22,
+   "staged": 20,
    "nothing to fold in": 2
   },
   "research/upstream-dxvk": {
@@ -56833,7 +56373,7 @@
   "research/vulkan": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 60,
+   "staged": 58,
    "nothing to fold in": 2
   },
   "expert/dolphin": {

@@ -750,7 +750,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-memory-stability.md
 - **Labels used:** none
-- **Cited as a whole by:** D10.133, D10.268, D10.269
+- **Cited as a whole by:** D10.133, D10.268, D10.269, D10.299
 
 | Section | Chain lines |
 |---|---|
