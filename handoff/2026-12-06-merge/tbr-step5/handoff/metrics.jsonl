@@ -17,3 +17,4 @@
 {"event": "log", "requests": 1420, "session": "f5d276cd-a3b7-5e5d-9abd-00ea571a6a0c", "spent_tokens": 278037219, "spent_usd": 91.3538, "spent_weighted": 23587637, "status": "paused", "step": "5b", "ts": "2026-12-07T07:42:14+00:00"}
 {"event": "log", "requests": 940, "session": "758196ce-c67c-5661-b548-f85e8432ee0c", "spent_tokens": 189771800, "spent_usd": 61.3224, "spent_weighted": 15330594, "status": "paused", "step": "5b", "ts": "2026-12-07T08:09:55+00:00"}
 {"event": "log", "requests": 92, "session": "3a5b12f5-5151-582d-a09e-0e0d43d78c77", "spent_tokens": 17875692, "spent_usd": 6.5705, "spent_weighted": 1642620, "status": "paused", "step": "5b", "ts": "2026-12-07T08:27:59+00:00"}
+{"event": "log", "requests": 798, "session": "3a5b12f5-5151-582d-a09e-0e0d43d78c77", "spent_tokens": 166173106, "spent_usd": 56.4548, "spent_weighted": 14113707, "status": "paused", "step": "5b", "ts": "2026-12-07T08:52:38+00:00"}
