@@ -15477,36 +15477,10 @@
    "from": ""
   },
   {
-   "id": "VVD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.3: compare before folding in"
-   ],
-   "text": "Multiblock follows a branch only to a target at or above the compile unit's entry and less than 4 pages (`FEX_PAGE_SIZE * 4`) past the branch, and under ARM64EC never into code `RtlIsEcCode()` reports as native ARM64.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 3.3",
-   "belongs_to": "link 13; what Multiblock on (C7.3) buys: loops compiled whole when entered at their head",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "C7.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "VVD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15527,7 +15501,7 @@
    "id": "VVD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15553,7 +15527,7 @@
    "id": "VVD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15571,31 +15545,10 @@
    "from": ""
   },
   {
-   "id": "VVD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Accesses whose base or index is RSP (`MemoryAccessType::DEFAULT`) are never ordered (`IsNonTSOReg()`), even when TSO is forced on.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.4",
-   "belongs_to": "link 13; a data race through a stack slot is not covered by any TSO preset",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VVD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15613,52 +15566,10 @@
    "from": ""
   },
   {
-   "id": "VVD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In the ARM64EC and WOW64 modules INT 0x2E is a system call, and INT 0x81 returns the ARM counter CNTVCT in RAX, which recent Windows uses for `QueryPerformanceCounter`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.6",
-   "belongs_to": "link 13; a Windows game's timer reads the ARM counter directly, without a system call",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VVD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "RDTSC reads the ARM cycle counter; with `SmallTSCScale` on (the default) FEX shifts it left until its rate reaches 1 GHz (`TSC_SCALE_MAXIMUM`, `Core.cpp` and `OpcodeDispatcher.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.6",
-   "belongs_to": "link 13; RDTSC ticks in steps of a power of two on a counter slower than 1 GHz [inferred]",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VVD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15684,7 +15595,7 @@
    "id": "VVD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15710,7 +15621,7 @@
    "id": "VVD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15731,7 +15642,7 @@
    "id": "VVD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15752,7 +15663,7 @@
    "id": "VVL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15776,7 +15687,7 @@
    "id": "VVL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15798,7 +15709,7 @@
    "id": "VVL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15820,7 +15731,7 @@
    "id": "VVO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48408,7 +48319,7 @@
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 93,
+   "staged": 91,
    "nothing to fold in": 0
   },
   "expert/mesa": {

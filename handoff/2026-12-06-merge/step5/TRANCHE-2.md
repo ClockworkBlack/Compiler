@@ -100,3 +100,11 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V26 | 19 | 4 | 11 | WJD9 kept staged as wrong in part (26.1.0 already dropped the forced flushall: D12.8, D12.210); WJD16 kept staged as out of scope (as WUD20); WJD13's seven commits recomputed at the pin |
 | V28 | 29 | 4 | 3 | UHD12 folds as a refinement of D11.226 (the GMEM-mode 16 KiB colour cache was in the chain only as an unnamed term of D11.53); UHL7 and UKL1 folded from deferred-V22; TKL1 deferred again (deferred-V28, waits for TKD1 in V52) |
 | V23 | 17 | 10 | 7 | QFD9 kept staged as out of scope (it adds only `c_android_condition()` to D12.136); UFL2, UHL5 and WKL4 fold now that UED5, UHD30, UHD31, WJD10 and WJD12 are in |
+
+## Wave 5 (V29–V35), 7 Dec: in progress
+
+- Seven Opus/high agents, launched by resume 5 after wave 4 closed (weekly 56 %, MEASURED), with the waves' lessons added to the prompt (held needs every name; a code name that only spells a stated effect is kept staged; fold only what twins lack).
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V31 | 2 | 2 | 30 | VVD15 kept staged as out of scope (a FEX decoder invariant no program here meets); VVD5 kept staged also as wrong (its 0x10000 counts decoded instructions, not bytes) |

@@ -465,7 +465,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: how FEX decodes x86 code and chooses memory ordering, and the tail of its configuration file
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 15 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 11 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-fex-link13-03.md
 

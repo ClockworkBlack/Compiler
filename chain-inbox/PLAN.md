@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,932 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,928 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -47,9 +47,9 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `12-turnip-and-driver-loading.4.md` | 56,122 | 57,344 | 1,222 | **full** |
 | `12-turnip-and-driver-loading.5.md` | 49,925 | 57,344 | 7,419 |  |
 | `13-wine-proton-fex.md` | 58,359 | 57,344 | -1,015 | **full** |
-| `13-wine-proton-fex.2.md` | 57,568 | 57,344 | -224 | **full** |
+| `13-wine-proton-fex.2.md` | 57,588 | 57,344 | -244 | **full** |
 | `13-wine-proton-fex.3.md` | 57,027 | 57,344 | 317 | **full** |
-| `13-wine-proton-fex.4.md` | 30,838 | 57,344 | 26,506 |  |
+| `13-wine-proton-fex.4.md` | 31,841 | 57,344 | 25,503 |  |
 | `14-dxvk.md` | 59,877 | 57,344 | -2,533 | **full** |
 | `14-dxvk.2.md` | 56,353 | 57,344 | 991 | **full** |
 | `14-dxvk.3.md` | 31,135 | 57,344 | 26,209 |  |
@@ -84,13 +84,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 4 | 23 | 19 · 3 · 1 | 2026-12-04-queue-labels (19), 2026-12-04-queue (4) | 41,351 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.23, D4.24 … |
 | 5 | 82 | 28 · 21 · 31 | 2026-12-04-queue-labels (52), 2026-12-04-queue (11), 2026-12-04-gemini-research (7) | 25,082 B | 1 | D5.3, D5.8, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24 … |
 | 6 | 19 | 11 · 5 · 3 | 2026-12-04-queue-labels (18), 2026-12-04-queue (1) | 14,198 B | - | D6.2, D6.5, D6.11, D6.18, D6.20, D6.22, D6.23, D6.33 … |
-| 7 | 87 | 49 · 21 · 17 | 2026-12-04-queue-labels (58), 2026-12-04-queue (26), 2026-12-05-expert-measurement-gaps (2) | 3,910 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.10 … |
+| 7 | 86 | 48 · 21 · 17 | 2026-12-04-queue-labels (58), 2026-12-04-queue (25), 2026-12-05-expert-measurement-gaps (2) | 3,910 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.10 … |
 | 8 | 30 | 19 · 9 · 2 | 2026-12-04-queue (17), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
 | 9 | 11 | 3 · 6 · 2 | 2026-12-04-queue-labels (6), 2026-12-04-queue (3), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 42 | 19 · 9 · 14 | 2026-12-04-queue-labels (24), 2026-12-04-queue (6), 2026-12-04-gemini-research (5) | 7,982 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
 | 11 | 55 | 22 · 11 · 22 | 2026-12-04-queue-labels (34), 2026-12-04-queue (12), 2026-12-05-fold7-reads (5) | 52,325 B | - | D11.6, D11.7, D11.10, D11.12, D11.18, D11.27, D11.28, D11.29 … |
 | 12 | 241 | 229 · 7 · 5 | 2026-12-04-queue (100), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (35) | 4,594 B | 2 | D12.2, D12.3, D12.7, D12.9, D12.10, D12.11, D12.12, D12.15 … |
-| 13 | 243 | 206 · 27 · 10 | 2026-12-04-queue (184), 2026-12-04-queue-labels (47), pool (12) | 25,584 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
+| 13 | 239 | 202 · 27 · 10 | 2026-12-04-queue (180), 2026-12-04-queue-labels (47), pool (12) | 24,561 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
 | 14 | 454 | 380 · 52 · 22 | 2026-12-04-queue (423), 2026-12-04-queue-labels (22), pool (8) | 24,667 B | 3 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 48 | 38 · 7 · 3 | 2026-12-04-queue-labels (24), 2026-12-04-queue (23), pool (1) | 39,658 B | - | D15.1, D15.3, D15.5, D15.8, D15.18, D15.20, D15.22, D15.26 … |
 | 16 | 48 | 44 · 4 · 0 | 2026-12-04-queue-labels (34), 2026-12-04-queue (10), pool (4) | 39,219 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
@@ -145,7 +145,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D18.28 | live | TAD25, TDD15, TQD24, TSD23, TSO3, UHD1 … (10) | Three untested routes to hold the panel at 30 Hz, one per cool session: DM_VK_FRAME_RATE_COMPAT=1 (a vote touch boost spares) or DM_VK_FRAME_RATE_TOUCH=0 (touch |
 | D2.9 | partly replaced | QED3, QEL2, UXD12, UXD4, UXL1, VUL3 … (9) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so F |
 | D7.23 | partly replaced | KCD14, KCD18, THO1, TSD6, UBD5, YAL3 … (9) | **Partly replaced by D10.166.** Was: "The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blo |
-| C7.3 | live | JEL1, JFD4, JFL1, QED5, TUD9, VJL3 … (9) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D13.23 | partly replaced | UYD2, VTD1, VTL1, VTO1, VUL3, VXD23 … (9) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, |
 | D14.15 | live | VBO1, VED6, VEL1, VKD16, VKD18, VNL1 … (9) | The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the p |
 | D14.21 | live | UUD12, VJD12, VOD13, VOD6, ZAD2, ZDL1 … (9) | Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timel |
@@ -158,6 +157,7 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D3.11 | partly replaced | KBD13, KBD9, KCD14, KDD8, KRD16, TSD3 … (8) | **Partly replaced by D18.107, D10.166.** Was: "Memory: the game reserves a 9 GiB pool (6.20 GiB startup heap) and holds about 9–10 GB on a 12 GB phone. Android' |
 | D3.21 | live | KDD20, KJD2, KUD3, KUL1, TKL1, TKO1 … (8) | Banana Native v0.3.54 keeps one pipeline cache file per driver in the game's temporary folder (`vk_pipelines[-<driver>]-fp0.bin`): a custom driver, named by its |
 | C5.13 | replaced | JAO7, KWL1, TAD27, TAL1, TAO3, TAO4 … (8) | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
+| C7.3 | live | JEL1, JFD4, JFL1, QED5, TUD9, VJL3 … (8) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D12.46 | live | KBD16, KCD21, TWD14, TXD12, WLD17, WMD12 … (8) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
 | D14.2 | live | QFD6, QFD7, QFL1, VMD23, WJD21, ZAD10 … (8) | The 53 required rows: 22 core features (BC textures, geometry shaders, 16- and 64-bit shader integers among them), 2 of Vulkan 1.1, 14 of 1.2, 8 of 1.3, and 7 e |
 | D14.13 | live | VKD12, VMD28, VND24, VNL1, VOD12, VOL4 … (8) | **The two options lower only the adapter description, not the budget (D14.63).** DXGI reports the largest device-local heap as video memory and, when there is n |

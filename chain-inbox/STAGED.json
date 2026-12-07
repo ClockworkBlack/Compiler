@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1236,
+  "data": 1232,
   "logic": 151,
   "open": 147,
-  "checked_src": 655,
+  "checked_src": 651,
   "checked_repo": 75,
   "contradictions": 5
  },
@@ -24508,37 +24508,9 @@
      "contradicts": []
     },
     {
-     "id": "VVD4",
-     "kind": "D",
-     "line": 38,
-     "text": "Multiblock follows a branch only to a target at or above the compile unit's entry and less than 4 pages (`FEX_PAGE_SIZE * 4`) past the branch, and under ARM64EC never into code `RtlIsEcCode()` reports as native ARM64.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/02-frontend-and-opcode-dispatcher.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 120
-      }
-     ],
-     "source_text": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 3.3",
-     "belongs_to": "link 13; what Multiblock on (C7.3) buys: loops compiled whole when entered at their head",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "C7.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VVD5",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "A compile unit stops at `MaxInst` instructions (default 5000) or a decode buffer of 0x10000 bytes (`DefaultDecodedBufferSize` in `Frontend.h`).",
      "label": "[doc]",
      "labels": [
@@ -24564,7 +24536,7 @@
     {
      "id": "VVD6",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "With `SMCChecks` full (or a block marked for full detection), FEX emits before each guest instruction a CRC32 of its bytes and a compare (`_ValidateCode`), with an exit that drops the compiled code if the bytes changed (`GenerateIR()` in `Core.cpp`). The default, mtrack, adds no inline check.",
      "label": "[doc]",
      "labels": [
@@ -24592,7 +24564,7 @@
     {
      "id": "VVD7",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Volatile metadata (`AddForceTSOInformation()`) changes ordering per decoded block only when the whole block lies inside one registered range and holds at least one listed instruction: the listed instructions get ordering forced on, every other instruction of that block forced off. A block that crosses a range edge, or holds no listed instruction, follows the global TSO options.",
      "label": "[doc]",
      "labels": [
@@ -24616,35 +24588,9 @@
      "contradicts": []
     },
     {
-     "id": "VVD8",
-     "kind": "D",
-     "line": 42,
-     "text": "Accesses whose base or index is RSP (`MemoryAccessType::DEFAULT`) are never ordered (`IsNonTSOReg()`), even when TSO is forced on.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/02-frontend-and-opcode-dispatcher.md",
-       "section": "4.4",
-       "heading": "",
-       "found_at_line": 253
-      }
-     ],
-     "source_text": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.4",
-     "belongs_to": "link 13; a data race through a stack slot is not covered by any TSO preset",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VVD9",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "REP MOVS and REP STOS become single `_MemCpy` and `_MemSet` ops whose ordering the back end takes from `MemcpySetTSOEnabled` (`IsMemcpyAtomicTSOEnabled()` in `JIT/MemoryOps.cpp`), not from `TSOEnabled`; nothing in `FEXCore/Source/` reads the op's own `IsAtomic` operand.",
      "label": "[doc]",
      "labels": [
@@ -24668,61 +24614,9 @@
      "contradicts": []
     },
     {
-     "id": "VVD10",
-     "kind": "D",
-     "line": 44,
-     "text": "In the ARM64EC and WOW64 modules INT 0x2E is a system call, and INT 0x81 returns the ARM counter CNTVCT in RAX, which recent Windows uses for `QueryPerformanceCounter`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/02-frontend-and-opcode-dispatcher.md",
-       "section": "4.6",
-       "heading": "",
-       "found_at_line": 305
-      }
-     ],
-     "source_text": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.6",
-     "belongs_to": "link 13; a Windows game's timer reads the ARM counter directly, without a system call",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VVD11",
-     "kind": "D",
-     "line": 45,
-     "text": "RDTSC reads the ARM cycle counter; with `SmallTSCScale` on (the default) FEX shifts it left until its rate reaches 1 GHz (`TSC_SCALE_MAXIMUM`, `Core.cpp` and `OpcodeDispatcher.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/02-frontend-and-opcode-dispatcher.md",
-       "section": "4.6",
-       "heading": "",
-       "found_at_line": 305
-      }
-     ],
-     "source_text": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.6",
-     "belongs_to": "link 13; RDTSC ticks in steps of a power of two on a counter slower than 1 GHz [inferred]",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VVD12",
      "kind": "D",
-     "line": 46,
+     "line": 42,
      "text": "On a host that is not Linux (the ARM64EC and WOW64 modules) without `SupportsCPUIndexInTPIDRRO`, RDTSCP and RDPID are unimplemented (`RDTSCPOp()`, `RDPIDOp()` raise #UD), and CPUID clears their bits (`SUPPORTS_RDTSCP`, `SUPPORTS_RDPID` in `CPUID.cpp`). On Linux there is a slower system-call path.",
      "label": "[doc]",
      "labels": [
@@ -24750,7 +24644,7 @@
     {
      "id": "VVD13",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "FEX chooses 80-bit soft-float x87 or reduced 64-bit x87 once, when the decoder is built (`X87F80Ops` or `X87F64Ops` from `X87ReducedPrecision`, default off).",
      "label": "[doc]",
      "labels": [
@@ -24778,7 +24672,7 @@
     {
      "id": "VVD14",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "REP string instructions are not partially faulting: a fault inside a REP MOVS or STOS does not leave RCX, RSI and RDI at the faulting element (\"FEX doesn't support partial faulting REP instructions\").",
      "label": "[doc]",
      "labels": [
@@ -24804,7 +24698,7 @@
     {
      "id": "VVD15",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "`Is64BitMode` is fixed for the process; code that switches CS between 32-bit and 64-bit segments at run time is not supported.",
      "label": "[doc]",
      "labels": [
@@ -24830,7 +24724,7 @@
     {
      "id": "VVL1",
      "kind": "L",
-     "line": 55,
+     "line": 51,
      "text": "In the phone's Wine, unless Android's kernel fills `TPIDRRO_EL0`, the game sees no RDTSCP or RDPID in CPUID and gets #UD if it runs them anyway; there is no slow path. A game that checks CPUID falls back to RDTSC or a system call.",
      "from_chain": [
       "D13.20"
@@ -24847,7 +24741,7 @@
     {
      "id": "VVL2",
      "kind": "L",
-     "line": 56,
+     "line": 52,
      "text": "Exact x86 ordering needs both `TSOEnabled` and `MemcpySetTSOEnabled`: string copies are ordered only by the second. That is why patch 0009 gives the launcher all four TSO settings, and why a preset that turns only `TSOEnabled` on is not the exact ordering.",
      "from_chain": [
       "D8.16"
@@ -24864,7 +24758,7 @@
     {
      "id": "VVL3",
      "kind": "L",
-     "line": 57,
+     "line": 53,
      "text": "`FEX_SMCCHECKS=full` costs a check on every instruction, so it belongs only on the programs that need it (Denuvo's), not on the whole container.",
      "from_chain": [
       "D8.17"
@@ -24880,7 +24774,7 @@
     {
      "id": "VVO1",
      "kind": "O",
-     "line": 63,
+     "line": 59,
      "text": "Whether the phone's FEX reports RDTSCP and RDPID in CPUID (that is, whether Android's kernel fills `TPIDRRO_EL0` for it)",
      "how": "Add the two CPUID bits (leaf 0x80000001 EDX bit 27; leaf 7 ECX bit 22) to the DirectX 12 probe's CPU line and run it once",
      "needs": "The phone, a probe rebuild",
