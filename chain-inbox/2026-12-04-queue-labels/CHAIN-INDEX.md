@@ -223,23 +223,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link10.md
 
 - **Title:** research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
-- **Labels used:** [doc] [vendor] [report] [inferred]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 4 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link11.md
 
 - **Title:** research/12-fold7-heat-fix, link 11: upstream's GPU clock floor default (pull request 710)
-- **Labels used:** [F7] [8E] [doc] [report] [inferred]
+- **Labels used:** [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link17.md
 
 - **Title:** research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
-- **Labels used:** [F7-other] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [other] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 14 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link18.md
 
@@ -251,9 +251,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link3.md
 
 - **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 19 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 8 data, 3 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-01.md
 

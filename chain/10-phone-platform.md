@@ -13,7 +13,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 | Page | Holds |
 |---|---|
 | [2](10-phone-platform.2.md) | D10.57–D10.130 · L10.24–L10.36 · C10.12–C10.15 · B10.11 · O10.11–O10.16 |
-| [3](10-phone-platform.3.md) | D10.131–D10.176 · L10.37–L10.43 · C10.16 · O10.17–O10.23 |
+| [3](10-phone-platform.3.md) | D10.131–D10.178 · L10.37–L10.43 · C10.16 · O10.17–O10.23 |
 
 ## How it works
 
@@ -140,7 +140,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 | S10.5 | Wireless debugging | Settings › About phone › Software information › tap Build number seven times; Settings › Developer options › Wireless debugging › Pair device with pairing code; then `adb pair` and `adb connect` from the Chromebook | Measuring unplugged, as C5.1 requires | in use | D10.28, C5.1 |
 | S10.6 | Continue apps on cover screen | Settings › Display › Continue apps on cover screen | Whether an app follows you to the cover screen when you fold | unknown: its value on the phone is unread | D10.26 |
 | S10.7 | Screen zoom (Samsung's workaround) | Settings › Display › Screen layout and zoom › Screen zoom: move the slider once, then back | Works around the Android 16 bug that may restart apps on fold or unfold | untested: no restart has been seen yet | D10.26, L10.15 |
-| S10.8 | Restart before a session | Restart the phone, wait two minutes and open nothing else (report 12's checklist); look at Settings › Software update first | Swap refills within minutes: 4,706 MiB at a check minutes after a restart on 4 Dec (D5.60), 8,036 MiB at the 2 Dec start; the start check refuses over 4,000 MiB | untested: run A began after one, with 4,706 MiB in swap (D5.60); no A/B | D10.15, D5.43, D5.44, L10.7 |
+| S10.8 | Restart before a session Refined by D10.177. | Restart the phone, wait two minutes and open nothing else (report 12's checklist); look at Settings › Software update first | Swap refills within minutes: 4,706 MiB at a check minutes after a restart on 4 Dec (D5.60), 8,036 MiB at the 2 Dec start; the start check refuses over 4,000 MiB | untested: run A began after one, with 4,706 MiB in swap (D5.60); no A/B | D10.15, D5.43, D5.44, L10.7 |
 | S10.9 | RAM Plus | Settings › Device care › Memory › RAM Plus (needs a restart) | Samsung's swap, about 20 GB here. Off would not end compression and brings memory kills sooner: keep the default until cool starts work, though D10.48 advises off | **Partly replaced by L10.43.** Was: "untested: whether it writes to storage is unread (O10.2)" | D10.15, D10.16, D10.17, D10.48, D10.55, C10.5 |
 | S10.10 | Experimental: Enable ANGLE | Developer options › Experimental: Enable ANGLE | Nothing useful: Android 16 disables it in code; one Samsung owner had to factory-reset a phone after forcing it on | ruled out: never touch; reopen if a later Android makes ANGLE the system GLES and an app needs the switch | D10.37 |
 

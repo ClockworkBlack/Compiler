@@ -30926,38 +30926,10 @@
    "from": ""
   },
   {
-   "id": "TFD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.29, D5.31: compare before folding in"
-   ],
-   "text": "Samsung US (support answer ANS10002534, 11 Sep 2025): \"The Light performance profile does not affect or apply to game performance.\" Samsung Canada's page (updated 2 Jun 2026): \"The Light performance profile does not affect game performance.\" So Settings › Device care › Performance profile › Light can cool the runner only if One UI does not class it as a game; how One UI classes the F7 build is unread.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 4",
-   "belongs_to": "link 10; link 5: a condition on run I (D5.31, the Light profile), beside D18.29 (the app declares Android's game category)",
-   "links": [
-    5,
-    10,
-    18
-   ],
-   "touches": [
-    "D18.29",
-    "D5.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "TFD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30983,38 +30955,10 @@
    "from": ""
   },
   {
-   "id": "TFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, L10.11: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54's **Use fast cores** (the game's page › Performance › Advanced, a section that stays folded until its \"Show N\" button is tapped; off by default; on reads \"Busy threads off the small cores\", off \"Android places the threads\") re-places threads every few seconds while the game runs: the replay thread (`vk-replay`) on the cores with the highest top clock, the command encoder (`vk-enc`) and the game's own threads on the other cores whose top clock is 75 % of that or more (with no such cores they share the fastest); with no readable clocks it does nothing. It repeats because, its source says, Android puts every thread back on all cores when the app moves between foreground and background, and a parked core refuses the call. The first call logs `[nxlaunch] thread placement: the replay thread on N core(s) at M MHz, the encoder and the game on K`. The stated reason it is off: \"not measured yet, and it may work against the ADPF hint session\". Read at the public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, under `android/app/src/main/`: `cpp/nxlaunch.c` lines 547–591, `java/dev/nxnative/android/Prefs.java` line 110 and `GameSettings.java` lines 355, 530, 543 and 551, `res/values/strings.xml` lines 93, 172, 257, 262, 470 and 607.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Open questions\"",
-   "belongs_to": "link 18; link 10 and link 5: beside run K (D5.31, L10.11); answers the section's question on what the switch does",
-   "links": [
-    5,
-    10,
-    18
-   ],
-   "touches": [
-    "D5.31",
-    "L10.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TFD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31041,63 +30985,10 @@
    "from": ""
   },
   {
-   "id": "TFL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which Samsung settings reach the runner hangs on Samsung's own classing, not yet read: classed as a game, the Light profile does nothing for it and Game Booster's settings and the charging pause may apply; classed as an app, the reverse. So read the class first (is the F7 build listed in Gaming Hub; `cmd game list-modes`), and plan run I (Light) only if it is not a game. If One UI follows the manifest's game category, run I has nothing to test [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 10; link 5 (runs H and I of D5.31); link 11 (O11.4 reads Android's side)",
-   "links": [
-    5,
-    10,
-    11,
-    18
-   ],
-   "touches": [
-    "D18.29",
-    "D5.31",
-    "D5.53",
-    "O11.4"
-   ],
-   "from": "TFD1, TFD2, D18.29, D5.53"
-  },
-  {
-   "id": "TFL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On this phone Use fast cores would put the replay thread alone on cpu6–7, the two prime cores, and the encoder and the game's threads on cpu0–5: their 3,532 MHz top is 79 % of 4,473 MHz, over the code's 75 % line [inferred from the code and D10.18; the placement line in a log would show it]. Run K's mask 63 keeps hot threads on cpu0–5, so the two differ in where the replay thread runs. Under Samsung's cap at thermal status 0 the prime cores get 1,958 MHz against 1,996 MHz on cpu0–5 (D5.42): with 5.7 % more capacity per clock (staged XGD13) that is about 4 % more work a second, for about twice the watts by one tuner's table (0.85 against 0.45 W near 2.0 GHz, staged XGD12) [inferred]. So expect little from the switch while the cap is on, and keep it off for the baseline and for run K: its repeated placement would most likely undo a mask [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18; link 10 (beside L10.11); link 5",
-   "links": [
-    5,
-    10,
-    18
-   ],
-   "touches": [
-    "D10.18",
-    "D5.31",
-    "D5.42",
-    "L10.11"
-   ],
-   "from": "TFD3, D10.18, D5.42, D5.31, XGD12, XGD13"
-  },
-  {
    "id": "TFL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31122,7 +31013,7 @@
    "id": "TFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31249,70 +31140,10 @@
    "from": ""
   },
   {
-   "id": "TLD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.19, D5.13, O9.5: compare before folding in"
-   ],
-   "text": "Upstream's frame-rate reference at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `docs/reference/frame-rate.md`, lines 561–566) says the runner's KGSL filter exists for drivers the app loads itself: Turnip creates its kernel context without the power-constraint flag, and Qualcomm 891.14 resets the constraint before nearly every submission, while \"Qualcomm's system driver needs neither part\" (its contexts carry the flag). So line 148 of the owner's 1 Dec log (`… in 0 libraries; 0 kernel contexts created, KGSL_CONTEXT_PWR_CONSTRAINT added to 0`) is the expected reading on the system driver, not a sign that the floor failed to apply [inferred].",
-   "labels": [
-    "[F7]",
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18, also link 5; adds to D5.13 and O9.5, which read line 148 as leaving the hold unshown; D11.19",
-   "links": [
-    5,
-    9,
-    11,
-    18
-   ],
-   "touches": [
-    "D11.19",
-    "D5.13",
-    "O9.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TLD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.47, D5.50, L18.7: compare before folding in"
-   ],
-   "text": "On an AYN Odin 3 (Adreno 830) on 17 Nov 2026, in Mario Tennis Fever with its 30 fps cap switched off during play, the runner's fixed KGSL floor held Qualcomm's system driver at 1,050 MHz and 60 fps, while four app-loaded drivers (Turnip V39, Mainline v32, PurpleVK T30, Qualcomm 891.14) stayed at 342–389 MHz and 30 fps for 2 minutes; with the runner's filter all four held 1,033–1,050 MHz and were back at 60 within 25 s. Same mirror file, lines 563 and 566.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18, also link 5; a same-chip sign that the fixed floor does hold the top clock on Qualcomm's system driver (D5.50, L18.7); the measured case behind D18.47's Mario Tennis Fever remark",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.47",
-    "D5.50",
-    "L18.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "TLD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31340,7 +31171,7 @@
    "id": "TLD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31361,7 +31192,7 @@
    "id": "TLL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31385,113 +31216,10 @@
    "from": "TLD2, TLD7, TLD8, D18.46, D18.47, D5.27"
   },
   {
-   "id": "TLL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The commit is on upstream's `android` branch and in no release (D18.24), so the new team's first release, not before about 12 Dec (D18.3), will most likely carry it [inferred]. On that official app this phone's floor would then be 0 unless Keep GPU clock up is on, its log would show TLD3's lines, and C5.2's `DM_VK_GPU_FLOOR=0` line would no longer be needed there; the F7 build keeps its own rule (D18.46).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (L18.7); link 5 (C5.2)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "C5.2",
-    "D18.24",
-    "D18.3",
-    "D18.46",
-    "L18.7"
-   ],
-   "from": "TLD1, TLD2, TLD3, D18.3, D18.24, D18.46, C5.2"
-  },
-  {
-   "id": "TJD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.35, D5.53: compare before folding in"
-   ],
-   "text": "Samsung's Battery protection in its Maximum mode stops charging at the chosen limit: per Samsung's UK support page (26 May 2026) \"After reaching the limit, the device runs directly on charger power\", and charging starts again when the battery has fallen about 2 % under the limit; the page sets no condition on the app or the charger. GSMArena's Fold 7 review lists the limits as 80, 85 or 90 % (Samsung's general text also has 95 %). In Samsung's Galaxy S25+ kernel source (`sb_full_soc.c` lines 502–514, a public mirror's commit of 20 Sep 2026) the limit sets the status to not charging and the charger to off; with its high-charge event the vote is instead for the phone to run from the battery while plugged in, and power at the limit comes through the switching charger, so some converter heat stays in the phone. Nobody has measured temperatures in this state. Read in evidence W6's notes on row W6-1, which quote each source.",
-   "labels": [
-    "[doc]",
-    "[vendor]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5; adds to D5.35 and staged XZD6 the restart point, the Fold 7's choices and what the same-chip kernel does; unlike D5.53's pause it needs no game and no PPS charger",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.35",
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TJD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10, D5.9: compare before folding in"
-   ],
-   "text": "The basis of report 12's brightness figure (0.9 W on the cover screen, 1.5 W on the main screen, staged as XVD5): DisplayMate measured two Samsung OLED phones of 2019–2020 at a half-bright picture, 1.00 W at 460 cd/m² on 14.4 square inches and 1.30 W at 476 cd/m² on 17.7 (Galaxy S10 and S20 Ultra panels, per the note), which is 0.151 mW per square inch per nit. Scaled to a 16:9 game picture that gives the Fold 7's cover screen about 0.35 W at 200 nits and 1.23 W at 700, and its main screen about 0.60 W and 2.09 W; the 0.9 and 1.5 W are the differences. DisplayMate measured at the wall, so the note calls the result an upper-middle estimate; nothing was measured on a Fold 7. Read in evidence W10's notes on row W10-5; the arithmetic was done again for this slice (picture areas of 11.65 and 19.87 square inches).",
-   "labels": [
-    "[other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5; the basis of staged XVD5, which was read in the report only; a term of the power budget (D5.9, D5.10)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.10",
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TJD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GSMArena's review unit of the Fold 7 (review of 18 Jul 2025): in manual mode 688 nits on the cover screen and 707 nits on the inner screen with Extra brightness on; in automatic mode 1,408 and 1,409 nits. As evidence W10's re-check of row W10-5 read the review; the two sentences it quotes do not name the screens themselves.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5, also link 10; the \"manual maximum\" of TJD2's span; beside staged XVD5's other reviewer, who measured 419 cd/m² at the inner screen's manual maximum and 1,333 in automatic mode",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TJD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31516,62 +31244,10 @@
    "from": ""
   },
   {
-   "id": "TJD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27: compare before folding in"
-   ],
-   "text": "What a 120 Hz scan costs on another Samsung LTPO panel, a Galaxy S21 Ultra of 2021: about 0.18 W \"present at all times, even on a black static screen\" (oled-a.org, 2021; forced 120 Hz in a dark room), and by AnandTech's display study of 2 Feb 2021 a 0.3 W cost in baseline power, or 558 mW at 120 Hz against 469–481 mW at 60 Hz with the low-frequency drive working (about 0.08–0.09 W). Report 12 gives it as 0.1–0.3 W. The oled-a quote was confirmed in evidence W10's re-check of row W10-7; the AnandTech figures are quoted in evidence W4's notes, whose re-check could not open the page again.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5; the size of the \"small saving\" of TJD4 when the panel sits at 120 Hz, as the inner screen did at the end of the 1 Dec session (D18.27)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TJD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S10.8: compare before folding in"
-   ],
-   "text": "Samsung's own housekeeping for memory, per its US support page of 6 May 2026: under Settings › Device care › Memory, \"tap Clean now to free up memory by stopping background apps\", and \"A more thorough way to clean the phone's memory is to reboot it occasionally\". Read in evidence W2's notes on row W2-11.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 10, also link 5; adds the lighter alternative to S10.8's restart; Samsung itself calls the restart the more thorough of the two",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "S10.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TJD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31596,109 +31272,10 @@
    "from": ""
   },
   {
-   "id": "TJD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10: compare before folding in"
-   ],
-   "text": "The order of size of radio heat, from another phone's declared power profile (Google Pixel 9 Pro, \"caiman\", in LineageOS's device tree: `LineageOS/android_device_google_caimito`, ref `lineage-22.2`, `caiman/overlay/frameworks/base/core/res/res/xml/power_profile.xml`, lines 169–179 and 187–193): the cellular modem idle 156 mA and transmitting 153–471 mA over five signal strengths at 3,700 mV, which is 0.58 W and 0.57–1.74 W, and Wi-Fi idle 31 mA at 3,850 mV, 0.12 W. AOSP's own profile gives Bluetooth data transfer as about 10 mA only in a comment (`aosp-mirror/platform_frameworks_base`, ref `android16-release`, `core/res/res/xml/power_profile.xml`, line 57). These are values a maker declares for battery statistics, not measurements, and the Pixel is a different phone on a different chip.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5; new: the only figures behind the row \"Airplane mode … removes radio heat\"; the modem's idle 0.58 W would be 28–36 % of D5.10's 1.6–2.1 W for menus",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TJD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Samsung's own list backs two rows of the section: its UK support page on phones heating up (updated 4 Aug 2026) names \"using the mobile hotspot and tethering feature\" and \"using the device in areas with weak signals or no reception\" among the causes, and Samsung US (3 Sep 2026) advises to lower a display set to its maximum brightness and to \"Turn off unused connectivity features\". Read in evidence W11's notes on row W11-11 and evidence W2's notes on row W2-9.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5; the maker's backing for the brightness and radio rows, without figures",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TJD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.29, D5.31: compare before folding in"
-   ],
-   "text": "Samsung on the Light performance profile (Settings › Device care › Performance profile › Light): the phone \"slightly reduces its maximum processing speed to limit heat generation and improve battery efficiency\" (Samsung Canada, 2 Jun 2026), but \"The Light performance profile does not affect or apply to game performance\" (Samsung US, 11 Sep 2025), and an older page for the Galaxy S23 says it \"is automatically disabled while playing games\" (Samsung Levant, 18 Aug 2023; not read again by the evidence's re-check). So it can only slow an app One UI does not class as a game, and how Samsung decides that is not documented. Read in evidence W2's notes on row W2-6.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 6",
-   "belongs_to": "link 5; new: the condition under run I of D5.31; Banana Native declares the game category (D18.29), so the profile may not apply to it at all",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.29",
-    "D5.31"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TJD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31: compare before folding in"
-   ],
-   "text": "The only published measurement of the Light profile is from a Galaxy S23 Ultra (Snapdragon 8 Gen 2): its prime core went from 3.36 to 2.84 GHz and that core's power from 4.90 to 2.97 W, 15 % less clock for 39 % less power (Notebookcheck, 10 Feb 2023, citing a third-party tester). Nothing was measured for the GPU, and no figure exists for a Snapdragon 8 Elite. Read in evidence W2's notes on row W2-6.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 6",
-   "belongs_to": "link 5; the one number behind run I (D5.31)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "TJD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31722,66 +31299,10 @@
    "from": ""
   },
   {
-   "id": "TJD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.4, D5.31, D5.37: compare before folding in"
-   ],
-   "text": "Game Booster's per-game settings on One UI 7 and later: a game optimisation level, frames per second, screen resolution and a frame booster (Samsung Australia, 27 Oct 2026); the frame rate can be set for each game to 20, 30, 40, 50 or 60 (SamMobile, 7 Feb 2025); the modes are Performance, Standard and Battery saver (Samsung US, 14 Jan 2026), with Standard shown as Balanced in a write-up of the One UI 8.5 beta (24 Nov 2025); the Labs performance mode of earlier versions is gone (Samsung UAE, 1 Mar 2025). Samsung does not say which mode runs cooler, and none is measured on this chip. Read in evidence W2's notes on row W2-7.",
-   "labels": [
-    "[vendor]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 6",
-   "belongs_to": "link 5, also link 7; new: a second 20 or 30 fps cap outside the app, open only to an app One UI treats as a game (run H of D5.31); on a Galaxy Tab S8 Ultra the Performance mode moved nothing for an app added to Gaming Hub (D4.4, D5.37)",
-   "links": [
-    4,
-    5,
-    7
-   ],
-   "touches": [
-    "D4.4",
-    "D5.31",
-    "D5.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TJD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1: compare before folding in"
-   ],
-   "text": "Samsung US (15 Jun 2026): after the One UI 8.5 update Game Booster's settings may not open; the fix is Settings › Apps › Game Booster › Storage › Clear data, which deletes the settings made for each game, then an update of Game Booster in the Galaxy Store. The same page gives a second way in: Settings › Advanced features › Game Booster settings. Read in evidence W2, \"Found by the re-check\".",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 6",
-   "belongs_to": "link 10, also link 5; a side effect to expect if the phone is ever updated past One UI 8.0 (C10.1): per-game settings made before the update can be lost",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "C10.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TJL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31804,37 +31325,10 @@
    "from": "TJD2, TJD3, XVD5, HAD12, D5.9, O9.2"
   },
   {
-   "id": "TJL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13"
-   ],
-   "text": "The Light profile is a weak candidate on this phone. Samsung says it does not apply to games (TJD10) and Banana Native declares the game category (D18.29), so it may not touch the app at all. If it does, the one measured cut is 15 % of the prime core's clock (TJD11): from this phone's top clocks of 3,532 / 4,473 MHz that would be about 3,000 / 3,800 MHz [inferred], far above the 1,996 / 1,958 MHz Samsung already holds the app to on a warm phone (D5.16, C5.13). It could bite only when those caps are at their top, as in run E's cooled village stretch (GD45). So run I (D5.31) should wait for run H, which settles how One UI classes the app, or be dropped.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.31's run I)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "C5.13",
-    "D18.29",
-    "D5.16",
-    "D5.31"
-   ],
-   "from": "TJD10, TJD11, D18.29, D5.16, C5.13, D5.31, GD45"
-  },
-  {
    "id": "TJL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31861,7 +31355,7 @@
    "id": "TJO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32248,124 +31742,10 @@
    "from": ""
   },
   {
-   "id": "THD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13",
-    "touches C5.13, D5.42, L5.26: compare before folding in"
-   ],
-   "text": "Banana Native issue 14 (closed 9 Nov 2026), a Galaxy Z Fold 8 (SM-F971B) owner's log: \"throttle red: thermal status 1, headroom 0.90, CPU caps (MHz) 2227/3628 2227/4742\", that is both CPU clusters capped at 2,227 MHz, 61 % and 47 % of their top clocks, at Android thermal status 1. The owner reports \"60 at the start, then 25-35 once throttled. No phone cooler.\" The quote names no game; evidence L5's re-check calls the Fold 8's Mario Kart run \"a second session in a row\". Read in evidence L5's notes on rows L5-7 and L5-12.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 5; beside D5.42 and C5.13 (this phone's 1,996 / 1,958 MHz at status 0) and L5.26: on Samsung's next foldable the CPU caps also come at a low thermal status, and 2,227 MHz is the first number of this phone's 2,227 / 2,246 pair",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.42",
-    "L5.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C5.1, D18.23: compare before folding in"
-   ],
-   "text": "Banana Native's own player guide gives no measured heat or battery saving. Its wiki page \"Heat and battery\" at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `wiki/Heat-and-Battery.md`, lines 3 and 24–31; report 12 read the online page, edited 22 Nov 2026, with the same text) says battery drain and temperature figures are \"not measured yet (there is no test of watts or percent per hour)\" and that the savings of its advice \"are not measured yet in watts\". The advice, in its order: a lower frame cap (\"the cheapest change\"), a lower resolution or the Performance preset and Full vegetation off, no frame generation on a hot phone, the overlay's battery and CPU items on while testing, Keep GPU clock up left off, and \"Take the phone out of a case or let it cool between sessions\". `wiki/Troubleshooting.md` line 47 adds \"a phone cooler helps\" and `wiki/Installation.md` line 11 recommends one. In those three pages and in `wiki/Getting-Higher-FPS.md` and `wiki/Quick-Start.md` charging appears only for Prepare, and no start temperature is given.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 18, also link 5; widens D18.23's \"no floor-only heat or power figure is published\" to every setting upstream advises; the start-cool rule (C5.1) and the charging rule are this project's own, not upstream's",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "C5.1",
-    "D18.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13",
-    "touches C5.13, D5.24, D5.36: compare before folding in"
-   ],
-   "text": "The same wiki page (line 13) records a CPU cap costing a frame-rate step on the project's own test phone, an Honor PNM-N49 (Adreno 840): a game \"ran at 30 fps with the main cluster at 2.5 GHz or more and dropped to 20 fps when the phone, once warm, capped it at 2.0 to 2.23 GHz (55 to 61 % of the top clock), while the thermal status still read light\"; the phone keeps a 2.5 GHz cap (69 %) even when cool. Line 38 adds a Mario Kart World race on a phone it does not name, with CPU caps of 2,227 and 1,862 MHz (of 3,628 and 4,608) and the overlay's dot red at thermal status 1. The game of the first observation is not named, and each is a single run.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 5; beside C5.13 and D5.36: this phone's 1,996 MHz cap is 57 % of its 3,532 MHz (D5.24), inside the 55–61 % at which the Honor fell from 30 to 20 fps",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.24",
-    "D5.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C5.3, C6.4, D5.25, L11.11: compare before folding in"
-   ],
-   "text": "Upstream's open pull request 703 holds the project's first heat rule for Android, in a commit of 28 Nov 2026 (\"add thermal-aware NPU/GPU/CPU throttling relief\", patch 6 of 8): a switch `DM_VK_GPU_FLOOR_THERMAL` that, \"when Android thermal status reaches LIGHT or headroom >= 0.80, caps GPU clock floor at 75 %\" and makes the floor adaptive, releasing at headroom 0.72, and a rule that moves the `vk-replay` thread to a mid core when the fast cluster is throttled. It sets no frame cap. On 2 Dec 2026 the request was open against the `preview` branch and unmerged. Read in evidence L5's \"Found by the re-check\" and evidence W8's notes on row W8-4, which quote the patch; the public mirror's `preview` branch, as read on 4 Dec 2026, has no such switch in its frame-rate reference.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 18, also link 5; beside D5.25 (the app has no Android heat rule) and this project's own marks (C5.3: 0.80; C6.4: 0.85): prior art for stepping on at 0.80 and off at 0.72; on this phone's kernel a floor of 75 % is still the highest clock (L11.11), so the cap alone would change nothing here",
-   "links": [
-    5,
-    6,
-    11,
-    18
-   ],
-   "touches": [
-    "C5.3",
-    "C6.4",
-    "D5.25",
-    "L11.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "THD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32394,7 +31774,7 @@
    "id": "THD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32419,39 +31799,10 @@
    "from": ""
   },
   {
-   "id": "THD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23, O9.5: compare before folding in"
-   ],
-   "text": "DroidPlay Core, the sibling runner, tested the same top-clock floor as a setting (\"Keep the GPU clock up\", `DM_VK_GPU_FLOOR=100`) in Ocarina's Kokiri Forest and left it off (`enjoyerofslop/droidplay-core`, branch `main` as read on 4 Dec 2026, `dm/games/0400486024DEC000/README.md`, line 109; report 12 quotes the same figures from that project's pull request 404, merged 12 Nov 2026). On a Galaxy S25 Edge no gain: 25 fps with the floor against 26.5 without (single 15-minute runs, the battery 0.6 °C warmer, by the pull request). On a cool Galaxy Z Fold 8 26–29.5 fps against 21 over 15 minutes, the battery about 2 °C warmer. On the same Fold warm (battery 33 °C) 17.6–17.8 fps against 19.9, \"as the thermal engine held the GPU at 461 MHz for most of each run\".",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 18, also link 5; gives D18.23's words (\"nothing on an S25 Edge, and on a Fold 8 more frames cool but fewer warm\") their figures; bears on O9.5 (proof-plan run B)",
-   "links": [
-    5,
-    9,
-    18
-   ],
-   "touches": [
-    "D18.23",
-    "O9.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "THD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32480,122 +31831,10 @@
    "from": ""
   },
   {
-   "id": "THD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13",
-    "touches C5.13, D3.19, D5.49: compare before folding in"
-   ],
-   "text": "Banana Native's tracker holds clock and heat reports from two Galaxy S25 owners (issues 224, 264 and 372 by one owner, 338 by another; opened 13–16 Nov 2026; 224 and 338 still open on 2 Dec 2026), none solved. Issue 224 (SM-S931B, system driver; the owner writes \"I have a cooler\"): the log digest reads \"thermal status 0 / 0 / 0\", yet the overlay's dot went yellow and red and the app's heat line fired (\"The phone was hot and slowed its CPU or GPU down\"). Issue 264: the clock \"goes down to 1.7 Ghz\" in play. Issue 372: \"max Ghz 1.4\" in two other games. Issue 338 (SM-S931W): thermal status 0, 1 and 2, the dot red four times. Read in evidence W8's notes on row W8-5, which confirmed the bodies and digests through the tracker's API.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5; adds to D3.19 (issue 264's log) and D5.49 (a Galaxy S25's caps at status 2): a same-chip Samsung phone capped at Android thermal status 0, as this phone was (C5.13), here with a cooler on",
-   "links": [
-    3,
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D3.19",
-    "D5.49"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C5.11, S5.1: compare before folding in"
-   ],
-   "text": "An XDA thread of 2 Aug 2025 (\"Samsung heavy throttling in games\"), a Galaxy S24 Ultra owner with a clip-on cooler: \"no matter what temperature it was the gpu downclocks to 366mhz and doesnt boost higher anymore\", with \"Battery is below 25 degrees celsius, cpu and gpu are below 80\". The owner also writes that the cooler \"isnt directly mounted on the area where the chipset is\" (the chip at \"70-75 degrees\") and that pausing charging in Game Booster changed nothing (\"the same when plugged in too\"). Read in evidence W8's notes on rows W8-6 and W8-8, re-read there on 2 Dec 2026.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5; beside S5.1 (the cooler belongs over the chip) and C5.11: a cold battery did not lift Samsung's GPU clamp while the chip itself stayed at 70 °C or more",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.11",
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.46, L5.19, S5.5: compare before folding in"
-   ],
-   "text": "The Samsung recipe that emulation write-ups repeat (Game Booster+ 2.0.00.29 with Good Guardians' Thermal Guardian) has no published before-and-after. The article that spread it (Technastic, 11 Aug 2026, \"Via: Reddit\") has no numbers, and the two owner reports found are negative: a Galaxy S25 Ultra owner (Samsung Community, 12 Apr 2025) wrote \"the community say to try Thermal Guardian and it didnt work, it pass thermal threshold easly\" (a reply says the slider was misunderstood), and THD13's Galaxy S24 Ultra owner called it \"very much useless especially with a cooler\". Read in evidence W8's notes on row W8-8.",
-   "labels": [
-    "[8E]",
-    "[other]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5; adds two owner reports to D5.46 (nobody has measured what Thermal Guardian does to the clocks) and L5.19; S5.5 stands (leave the slider at 0)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.46",
-    "L5.19",
-    "S5.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13",
-    "touches C5.13, D5.31, D5.47: compare before folding in"
-   ],
-   "text": "The one Game Booster report with clocks that report 12 found: a Samsung Community Korea post of 5 Aug 2025 about the fourth One UI 8 beta (one owner, a native game, phone not named) says that in Balanced mode the CPU clock stayed mostly at 900–1,100 MHz and the GPU clock moved between 220 and 604 MHz with the load. Read in evidence W8's notes on row W8-8, which quote the Korean text.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5; adds to D5.47 (no measurement of Samsung's clock limiter is published) and staged TJD13 (Game Booster's modes): a game Samsung manages in Balanced mode may be held below this phone's 1,996 MHz cap at status 0 (C5.13); decides nothing until proof-plan run H reads it here (D5.31)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.31",
-    "D5.47"
-   ],
-   "from": ""
-  },
-  {
    "id": "THD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32622,7 +31861,7 @@
    "id": "THD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32644,64 +31883,10 @@
    "from": ""
   },
   {
-   "id": "THD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "Android Authority's emulator test of a Galaxy S25 Ultra (30 Mar 2025): \"30 minutes of high-end emulation is enough to cause the Samsung Galaxy S25 Ultra to throttle back on performance\", with throttling \"for the last two minutes of this test\". Report 12's first pass read it in an archived copy; its re-check was refused by the site and saw the two sentences only in a search summary. No clocks or temperatures are quoted.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5; beside D5.8 (the S25 Ultra has a vapour chamber, the Fold 7 none) and staged XVD9 (no run of 20 minutes or more of this game with clock data): a same-chip Samsung phone with better cooling ran about 28 minutes of another emulator before it slowed",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.2, D10.6, D5.37: compare before folding in"
-   ],
-   "text": "The tools that promise to switch Samsung's throttling off all need root, which no Fold 7 can have: the \"Thermal Throttling Quick Tile\" for the Galaxy S25+ and Ultra (XDA, 9 Feb 2025: \"Rooted Devices Only\"), and Bannerlator's \"lock GPU to max clock, disable thermal throttling\", which sit in an opt-in root tier behind a \"USE AT YOUR OWN RISK\" notice with a temperature watchdog on by default (its README, main branch, 2 Dec 2026). Read in evidence W8's notes on row W8-12.",
-   "labels": [
-    "[doc]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5, also link 10; names two tools under D5.37 (no setting lifts Samsung's limits without root) and C10.2, D10.6 (no root on any Fold 7)",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "C10.2",
-    "D10.6",
-    "D5.37"
-   ],
-   "from": ""
-  },
-  {
    "id": "THD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32730,7 +31915,7 @@
    "id": "THL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32756,7 +31941,7 @@
    "id": "THL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32781,7 +31966,7 @@
    "id": "THL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32808,7 +31993,7 @@
    "id": "THO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -77576,8 +76761,8 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 81,
-   "nothing to fold in": 11
+   "staged": 74,
+   "nothing to fold in": 10
   },
   "research/13-banana-native": {
    "ready": 0,
