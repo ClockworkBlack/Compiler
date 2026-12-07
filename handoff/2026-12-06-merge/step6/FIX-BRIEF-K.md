@@ -1,0 +1,12 @@
+# Brief addendum: step 7's fixes, groups K01–K20
+
+Read [FIX-BRIEF.md](FIX-BRIEF.md) first; this page changes only what it names.
+
+- **Your group** is `fix-K<nn>.tsv` in this folder; your output folder is `fixout-K<nn>/`. Its rows are the lines step 7's second full check ([BRIEF-S.md](BRIEF-S.md)) flagged, with that checker's verdict, sources, finding and proposed fix. Ignore FIX-BRIEF's mention of wave 1. Every line in the group was also read by step 6's first check and corrected where it flagged it, so a line as it stands now is often already right: read it with `python3 kit/f7.py chain show ID` before anything else, and decide "none" when the finding no longer applies.
+- **The batch rows are not the chain.** Never take a line's text from a `batch-S*.tsv` file: those files hold rows changed on purpose. Do not open `batch-*`, `plants-*`, `out-*`, `verify-*` or another group's `fixout-*` folder.
+- **Stray digits.** A checker's row may carry digits where a mark was cut out when the batch was built (S2-61's checker saw it; S2-47 flagged D11.278 for it). Read the line through `chain show`; a flag that rests only on that artefact is "none".
+- **Sources this container lacks.** Many unsure and unreadable rows rest on trees not cloned here (GameNative, Banana Native, AOSP, the Samsung kernel, proton-wine). You may read public pages and code read-only where the network allows (`curl` of a public raw file or page, or a shallow `git clone --depth 1` into your own `tmp/`); do not use `gh api` on other repositories. Where nothing reachable shows the claim, decide "hold" and write what you tried and what would settle it. An edit that rests on a read made outside the repository names the URL and the commit or date in its `why`.
+- **Unsure is not wrong.** A row the checker marked unsure or unreadable because it could not open a source is settled by reading that source: "none" when the line holds, "edit" when it does not.
+- **Page room.** `python3 kit/f7.py chain plan` shows each link's room; the dry run names a page past its budget and reserve. Keep edits short; a long correction goes in `newlines.tsv` as FIX-BRIEF says.
+- **Run the dry run before you reply:** `python3 kit/f7.py chain fold handoff/2026-12-06-merge/step6/fixout-K<nn>/edits.jsonl` (never `--write`), and say in your reply whether it was clean.
+- The trees at the pins are in `~/.cache/expert-src/{mesa,dxvk,fex,dolphin}` (`expert/pins.json`). Read-only.
