@@ -178,7 +178,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
 - **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 4 open items (not in the chain yet)
 
 ### expert-dolphin-link1.md
 
@@ -764,9 +764,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-wine-proton-link13.md
 
 - **Title:** research/13-wine-proton, link 13: Wine, Proton, FEX, Box64 and graphics-layer versions to December 2026
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10.md
 
@@ -841,9 +841,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13.md
 
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
-- **Labels used:** [other] [doc] [lead]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 7 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 6 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
@@ -1135,9 +1135,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-vulkan-link11-02.md
 
 - **Title:** research/vulkan, link 11: descriptor heaps, present IDs, shaders and drivers, against the phone's drivers
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-03.md
 

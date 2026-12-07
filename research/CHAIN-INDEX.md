@@ -59,7 +59,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
 | · 2.4 Wrappers and architectures | D11.116 |
-| · 2.5 OEM differences (Samsung) | D4.60, D12.390 |
+| · 2.5 OEM differences (Samsung) | D4.60, D12.390, D16.86 |
 | · 2.6 Recommended driver order for the Fold 7 | D12.388 |
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |

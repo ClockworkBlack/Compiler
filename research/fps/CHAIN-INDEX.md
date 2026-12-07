@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 344; not cited yet: 150.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 135 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 345; not cited yet: 149.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 134 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -436,9 +436,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Verbatim quotes (25 words or fewer) | D8.71, D8.72 |
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled) | D8.69, D8.70 |
-| · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | D8.73, D8.74 |
+| · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | D8.73, D8.74, D15.73 |
 | · C. ARM64EC against x64 wrapper builds (GameNative PR #2343, 4 Nov 2026) | D15.35 |
-| Decision table | **not cited yet**; staged as YBD11 |
+| Decision table | D15.74, D15.75 |
 | First-test protocol for the owner | D8.56, D8.57, D8.58, D17.54 |
 | Levers | **not cited yet**; staged as TUD3, TUD6 |
 | Contradictions with the earlier reports | D8.59, D16.60 |
@@ -507,7 +507,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134, D7.161 |
 | · B. Runs with stated settings | (the file as a whole) |
-| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | (the file as a whole) |
+| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | D15.75 |
 | · D. Ratios | D5.463, D7.187, D7.188, D7.189 |
 | Levers | (the file as a whole) |
 | Contradictions with the earlier reports | (the file as a whole) |

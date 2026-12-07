@@ -12,7 +12,7 @@ Every line was checked on 3 December 2026 against those files, the patches' code
 
 | Page | Holds |
 |---|---|
-| [2](08-gta-v-on-the-phone.2.md) | D8.49–D8.79 · L8.20–L8.24 · O8.4–O8.9 |
+| [2](08-gta-v-on-the-phone.2.md) | D8.49–D8.79 · L8.20–L8.25 · O8.4–O8.9 |
 
 ## Data
 

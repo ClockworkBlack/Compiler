@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 859,
-  "logic": 93,
+  "data": 836,
+  "logic": 90,
   "open": 147,
-  "checked_src": 428,
-  "checked_repo": 65,
+  "checked_src": 425,
+  "checked_repo": 57,
   "contradictions": 5
  },
  "slices": [
@@ -278,35 +278,9 @@
    ],
    "lines": [
     {
-     "id": "QBD4",
-     "kind": "D",
-     "line": 19,
-     "text": "GameNative F7 APK `GameNative-F7-c0115b2` was built on 3 Dec (workflow run 47146998748): patches 0001–0004 and 0006 on GameNative `c1dc119`, not 0005; package `app.gamenative.f7`, target SDK 36, 168 MB, on `refs/builds/gamenative-f7`; not signed and not run on the phone",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/gamenative/README.md`, \"Build\"",
-     "belongs_to": "link 16: a new B line state; STATE's \"GameNative F7 patches\" names only the 2 Dec APK",
-     "links": [
-      16
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QBD7",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %)",
      "label": "[F7]",
      "labels": [
@@ -332,7 +306,7 @@
     {
      "id": "QBD11",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) re-reads every cited project, pull request, page and feed and commits what changed; its daily run stays off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
      "label": "[doc]",
      "labels": [
@@ -358,7 +332,7 @@
     {
      "id": "QBO1",
      "kind": "O",
-     "line": 32,
+     "line": 31,
      "text": "Why Steam did not answer Show CD key",
      "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
      "needs": "phone, adb",
@@ -367,7 +341,7 @@
     {
      "id": "QBO2",
      "kind": "O",
-     "line": 33,
+     "line": 32,
      "text": "Whether Valve's updated client gets past its web helper",
      "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
      "needs": "phone",
@@ -376,7 +350,7 @@
     {
      "id": "QBO3",
      "kind": "O",
-     "line": 34,
+     "line": 33,
      "text": "The Fold 7's real memory-map limit",
      "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
      "needs": "phone, adb",
@@ -385,7 +359,7 @@
     {
      "id": "QBO4",
      "kind": "O",
-     "line": 35,
+     "line": 34,
      "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
      "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
      "needs": "phone, adb",
@@ -33782,64 +33756,9 @@
    ],
    "lines": [
     {
-     "id": "XLD8",
-     "kind": "D",
-     "line": 24,
-     "text": "GameNative changes by number: v1.4.1 (25 Nov) brought shared shader and FEX caching (#2356), \"Optimize\" (#2363), FEX overrides applied correctly (#2430), Gamescope fixes (#2393) and Rockstar launch without internet (#2491); #2515 makes Bionic Steam find the bundled lsteamclient by the \"proton-11.0-2 / 11.0-3\" prefix, so new Proton rebuilds need no app update; #2454 set 2611-gn-7 (built on FEX-2611.1) as the default.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 65
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 3",
-     "belongs_to": "link 16; adds PR numbers to D1.14 and D1.28",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D1.14",
-      "D1.28"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "XLD11",
-     "kind": "D",
-     "line": 25,
-     "text": "Community graphics builds for the Adreno 830: VKD3D-Proton master 3.1-30b0eb9b (SeaNaxxx build, 24 Nov 2026) and an arm64ec 3.1-bfdb811c (17 Nov); weltenaichaos/FEX-D2-reforged 3.0b-arm64ec-fex (Oct 2026, frame-pacing and latency patches for GameNative); ShineeX1/A8xx-Mesa-Turnip \"A830 Tuned\" (Sep–Oct 2026, Vulkan 1.4.363, \"EXPERIMENTAL\"), which by date can only be a Mesa 26.3.0-devel snapshot.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 138
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 6",
-     "belongs_to": "link 15 (and 12); options for an Enhanced test only, beside VKD3D-Proton 3.1 and V30",
-     "links": [
-      15
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "XLL2",
      "kind": "L",
-     "line": 31,
+     "line": 29,
      "text": "A container moved from Proton 11.0-2 to an 11.0-3 build meets ntsync-android's v10 shared-memory layout, so it is a new prefix in effect; a frame-rate comparison across that move mixes the Proton change with the sync change.",
      "from_chain": [
       "D13.35",
@@ -36119,38 +36038,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD11",
-     "kind": "D",
-     "line": 26,
-     "text": "In the Enhanced note's decision table, option B (the default VKD3D 2.14.1) lacks at least the distant-texture fix and is only a one-launch comparison; option F, another app such as GameHub, rests on video titles showing Enhanced on Snapdragon 8 Elite Gen 5 phones, with no settings and no Adreno 830 run.",
-     "label": "[lead]",
-     "labels": [
-      "[doc]",
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "Decision table",
-       "found_at_line": 142
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Decision table\"",
-     "belongs_to": "link 15; adds to C15.4 (VKD3D 3.1)",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "C15.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD12",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "GameNative's Display Server A/B: Gamescope (default) or X11, and on X11 Compatibility Mode off can give inverted colours or crashes; the release notes claim lower latency and less memory and CPU for Gamescope, with no numbers.",
      "label": "[doc]",
      "labels": [
@@ -36176,7 +36066,7 @@
     {
      "id": "YBD13",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "GameNative offers community configs sorted by \"Same device\" and a \"use known config\" action; a config can pin old components.",
      "label": "[doc]",
      "labels": [
@@ -36205,7 +36095,7 @@
     {
      "id": "YBD16",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Upstream FEX's `DiskCache` option (\"Enables disk caching for code blocks\") defaults to false (`FEXCore/Source/Interface/Config/Config.json.in`), with DiskCachePath, DiskCacheMemorySize and other sub-options beside it; whether `FEX_DISKCACHE=1` works in GameNative's FEX 2611-gn-13 ARM64EC containers, and whether it collides with GameNative's own code cache, is open.",
      "label": "[doc]",
      "labels": [
@@ -36233,7 +36123,7 @@
     {
      "id": "YBO1",
      "kind": "O",
-     "line": 40,
+     "line": 39,
      "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
      "how": "One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2)",
      "needs": "A launch that reaches gameplay",
@@ -36242,7 +36132,7 @@
     {
      "id": "YBO2",
      "kind": "O",
-     "line": 41,
+     "line": 40,
      "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
      "how": "`git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed",
      "needs": "Clones of both trees",
@@ -36251,7 +36141,7 @@
     {
      "id": "YBO3",
      "kind": "O",
-     "line": 42,
+     "line": 41,
      "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
      "how": "A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature",
      "needs": "A launch that reaches gameplay",
@@ -45243,37 +45133,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "ZJD1",
-     "kind": "D",
-     "line": 38,
-     "text": "vkd3d-proton 3.0 prefers push descriptors over buffer device addresses on Qualcomm GPUs \"for speed\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/vulkan/03-descriptor-heaps.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 106
-      }
-     ],
-     "source_text": "[vulkan/03-descriptor-heaps](../../research/vulkan/03-descriptor-heaps.md), section 8",
-     "belongs_to": "link 15; adds a Qualcomm-specific choice to D15.1 (push descriptors, which .39 lists with 32, D11.18); matters for GTA V Enhanced on the stock driver",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "D11.18",
-      "D15.1"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-vulkan-link11-03.md",
@@ -46604,37 +46464,9 @@
    ],
    "lines": [
     {
-     "id": "NUD3",
-     "kind": "D",
-     "line": 17,
-     "text": "In GameNative v1.4.1 (`RockstarOAuthActivity.kt`, read at the tag on raw.githubusercontent.com, utkarshdalal/GameNative) a sign-in opened with the activate-title flag (`RockstarConstants.ACTIVATE_TITLE_EXTRA`) resumes the saved session and calls Rockstar's `validateExternalAndLoggedInUser`, \"where Rockstar mirrors the title's ownership onto the account\"; the activity only logs the answer (`title validation -> status`, first 600 characters) and acts on nothing in it",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "kit/gamenative/upstream-report-gta5-activation.md",
-       "section": "",
-       "heading": "Issue B",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue B\"",
-     "belongs_to": "link 16; adds to D1.21 (why a 200 there changes nothing for the user)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D1.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "NUD4",
      "kind": "D",
-     "line": 18,
+     "line": 17,
      "text": "The draft says the sign-in window reopens on every launch because GameNative's stand-in leaves a `needs-title-activation` marker each time. No source in the file: the marker was not found in `RockstarOAuthActivity.kt`, `RockstarRuntime.kt` or `RockstarHelperDeployment.kt` at v1.4.1; needs the stand-in's own code (the helper archive) read",
      "label": "[lead]",
      "labels": [
@@ -46656,24 +46488,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "NUL1",
-     "kind": "L",
-     "line": 24,
-     "text": "GameNative 1.4.1 tells the user nothing when Rockstar refuses the title: the validation answer is only logged, and the game's own *Activation Required* screen is the only sign. Issue B's first request (say what the message means) is about that gap, not a fault in sign-in",
-     "from_chain": [
-      "D8.1"
-     ],
-     "from_staged": [
-      "NUD1",
-      "NUD2",
-      "NUD3"
-     ],
-     "belongs_to": "link 8 (C8.3)",
-     "links": [
-      8
-     ]
     }
    ]
   },
@@ -46777,34 +46591,6 @@
      ],
      "chain_ids": [
       "S15.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "NYD4",
-     "kind": "D",
-     "line": 18,
-     "text": "`f7d3d12probe.exe /quiet` (or `--quiet`) skips the window, the summary box and the present test: `present_test()` runs only when not quiet (`f7d3d12probe.c`); the present test draws 180 cleared frames",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "kit/wine/tools/d3d12probe/README.md",
-       "section": "",
-       "heading": "Run it in GameNative",
-       "found_at_line": 21
-      }
-     ],
-     "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
-     "belongs_to": "link 15; adds to D8.27 (a quiet run gives no present result)",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "D8.27"
      ],
      "contradicts": []
     }
@@ -51420,36 +51206,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "JVD2",
-     "kind": "D",
-     "line": 17,
-     "text": "GameNative v0.8.1 added Steam achievements and a performance HUD (report 13, from GameNative's release page)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/07-alternatives-comparison.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7",
-     "belongs_to": "link 16; history only: the phone runs 1.4.1 (D16.1)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.1"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link16.md",
@@ -52092,37 +51849,9 @@
    ],
    "lines": [
     {
-     "id": "NND8",
-     "kind": "D",
-     "line": 24,
-     "text": "Samsung's Galaxy Performance SDK is version 1.0.0 of May 2020, package `com.samsung.sdk.sperf`: `PerformanceManager` starts and stops requests built with `CustomParams` (levels 1 to 4), `SPerfListener` reports thermal status, and the native library is `libperfsdk.performance.samsung.so` (Samsung Developers' API reference); GameNative's `SamsungPerformanceDriver` calls it",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-fold7-firmware-and-android/sources.md",
-       "section": "",
-       "heading": "Samsung",
-       "found_at_line": 11
-      }
-     ],
-     "source_text": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Samsung\"",
-     "belongs_to": "link 16; adds to D4.13 (the SDK's start failing on a Galaxy S24)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D4.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "NND15",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Google's Pixel 11 makes ANGLE its default OpenGL ES driver (Android Authority, 28 Sep 2026; URL not kept); a Pixel, not a Fold 7, whose system GLES is Qualcomm's",
      "label": "[report]",
      "labels": [
@@ -53738,26 +53467,9 @@
      ]
     },
     {
-     "id": "JEL2",
-     "kind": "L",
-     "line": 26,
-     "text": "A patch that logs `gpuclk` and `max_gpuclk` from the GameNative F7 app, as the GPU-clock note's lever 4 proposes, is likely to work: a targetSdk-35 app (Banana Native F7) reads both files on this phone (JCD4, D11.12), so the note's caveat that a modern-target app may be refused no longer applies; one throw-away read in the F7 app still decides it [inferred].",
-     "from_chain": [
-      "D11.12",
-      "D16.35"
-     ],
-     "from_staged": [
-      "JCD4"
-     ],
-     "belongs_to": "link 16 (and 11)",
-     "links": [
-      16
-     ]
-    },
-    {
      "id": "JEO1",
      "kind": "O",
-     "line": 32,
+     "line": 31,
      "text": "Whether Samsung holds GameNative's CPU near 2 GHz as it appears to hold Banana Native's (only Banana Native's caps were ever read). We expect the same clamp [inferred, no basis beyond Banana Native].",
      "how": "`adb shell 'cat /sys/devices/system/cpu/cpufreq/policy*/scaling_max_freq'` with GTA V in front, as staged XGO1 does for Banana Native",
      "needs": "phone, adb, a running GameNative game",
@@ -54193,36 +53905,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "NPD2",
-     "kind": "D",
-     "line": 20,
-     "text": "GameNative pull request #2483 added \"Proton 11.0-2 rebuild 13\" to the component manifest on 20 Nov 2026, two days before #2488 made it the default for new containers (report 13's file 03, part B, from GameNative's git history)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/sources.md",
-       "section": "",
-       "heading": "Added for 03",
-       "found_at_line": 76
-      }
-     ],
-     "source_text": "[13-wine-proton/sources](../../research/13-wine-proton/sources.md), \"Added for 03\"",
-     "belongs_to": "link 16; adds to D17.2 (the default since #2488, 22 Nov 2026)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D17.2"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md",
@@ -55730,38 +55413,9 @@
      "contradicts": []
     },
     {
-     "id": "ULD3",
-     "kind": "D",
-     "line": 37,
-     "text": "GameNative v1.4.2 stable is expected about mid-December 2026, inferred from the 2 Dec prerelease and two earlier prerelease-to-stable gaps of 15 and 6 days; the note names neither earlier pair, so the gaps are not traceable.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Forward look, to about March 2027",
-       "found_at_line": 175
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Forward look, to about March 2027\"",
-     "belongs_to": "link 16; adds to D12.68 and O12.11 (no stable 1.4.2 yet)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D12.68",
-      "O12.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ULD17",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Banana Native's ADPF switches, in patch 0005's switch table (context lines from v0.3.54): `DM_VK_ADPF_GPU` (live, default 1: work-duration reports carry the frame's GPU time when the platform has `AWorkDuration`; 0 leaves it out) and `DM_VK_ADPF_PIPELINE` (restart, default 1: the session is made as part of the graphics pipeline, API 36, and plainly if the platform refuses; 0 makes it plainly).",
      "label": "[doc]",
      "labels": [
@@ -55789,7 +55443,7 @@
     {
      "id": "ULD18",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "`ANativeWindow_setFrameRate` (the three-argument call) is \"Same as ANativeWindow_setFrameRateWithChangeStrategy(…, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)\"; the other strategy, ALWAYS, \"Change the frame rate even if the transition is going to be non-seamless\", is available from API 31; the vote \"won't introduce frame rate throttling\".",
      "label": "[doc]",
      "labels": [
@@ -55817,7 +55471,7 @@
     {
      "id": "ULD19",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Google's pre-rotation guide: on a Pixel 4 XL, after shipping titles pre-rotated, \"the GPU frequency drops 40%\" because the compositor's boosted clock is no longer needed, besides the \"1-3ms hits to frametimes\" the extra pass caused (page \"Last updated 2026-12-01\").",
      "label": "[other]",
      "labels": [
@@ -56590,37 +56244,9 @@
      "contradicts": []
     },
     {
-     "id": "UED9",
-     "kind": "D",
-     "line": 36,
-     "text": "On an AYN Odin 3 Portal Max (fan, stock driver V@0800.72 in firmware), GameNative ran Dishonored at 28–35 fps against Winlator's 112–130 fps, its overlay saying the processor limited it; in a Cyberpunk benchmark GameNative averaged 8.18, then 3.33 fps (about 14–34 fps held) while DroidDeck's Turnip hit a GPU fault. ATN says GameNative \"draws through the stock driver\" but gives no version or driver setting (ATN fixes page, 30 Nov 2026).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 16; quotes read in the emulator fact-check (emu-eco-38), whose cross-check finds GameNative's default for any 83x is Wrapper with Turnip Gen8 V30 (D17.6), so the driver behind these figures is unknown",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D17.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UED14",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "PPSSPP at `a21c3f3` (2 Dec 2026), `Common/GPU/Vulkan/VulkanContext.cpp`: a Qualcomm Vulkan device starts as PerfClass SLOW but on Android is set to FAST when the system version is 30 or more (Android 11+), so a Fold 7 on Android 16 is rated FAST; the comment \"The roughest heuristic ever\" sits above that test (raw file of hrydgard/ppsspp at a21c3f3, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -56648,7 +56274,7 @@
     {
      "id": "UED15",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "PPSSPP master as fetched on 4 Dec 2026 (newer than the note's `a21c3f3`), `thin3d_vulkan.cpp`: Turnip is now detected by driver ID as well as by name, and none of the Qualcomm work-arounds, `SUBPASS_FEEDBACK_BROKEN` included, applies to it; a new entry sets `NO_DEPTH_CANNOT_DISCARD_STENCIL_ADRENO` on Qualcomm's own driver for Adreno 700–899 and X-series GPUs (\"Silent Hill: Origins lost its flashlight\", seen on an Adreno 840 with 512.842.19, the 7xx unchecked). At `a21c3f3` subpass feedback was marked broken for every Adreno, Turnip included, and nothing targeted the 7xx or 8xx.",
      "label": "[doc]",
      "labels": [
@@ -56676,7 +56302,7 @@
     {
      "id": "UED31",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Turnip exposes no device-local-only memory type by default, so VKD3D-Proton treats the GPU as unified memory; Mesa 26.3.0 added the drirc option `tu_expose_device_local_only_memory_type`, set only for Red Dead Redemption 2's native Vulkan renderer (application name \"Red Dead Redemption 2\"), while its Direct3D 12 path (\"RDR2.exe\") \"must keep UMA\" (`00-turnip-defaults.conf` and `tu_device.cc` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -56700,66 +56326,9 @@
      "contradicts": []
     },
     {
-     "id": "UED33",
-     "kind": "D",
-     "line": 40,
-     "text": "GameNative v1.4.1's notes (25 Nov 2026): \"Support for Adreno 85x\" (#2503, default the Rutabaga-26.10.10 Turnip there) and \"Keep the Samsung-only UBWC flag hint out of best configs on other devices\" (#2379); the follow-up #2392, which drops a saved hint at launch, was open when the note read it.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D1.14; on this Samsung phone a best config may still carry the hint, which L12.14 finds useless here (notes quoted in the horizon fact-check, horizon-41; #2392's state not re-checked)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D1.14",
-      "L12.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED34",
-     "kind": "D",
-     "line": 41,
-     "text": "GameNative master pinned \"the Rockstar helper that starts Epic copies of GTA V\" (#2519, 26 Nov 2026), after v1.4.1; the commit was not re-checked by the fact-check.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 16; Epic copies only, not the owner's Steam copy (D8.48)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D8.48"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UEL1",
      "kind": "L",
-     "line": 47,
+     "line": 44,
      "text": "Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark.",
      "from_chain": [
       "D11.45",
@@ -56777,7 +56346,7 @@
     {
      "id": "UEL2",
      "kind": "L",
-     "line": 48,
+     "line": 45,
      "text": "What the Adreno 830 lacks against Qualcomm's newer GPUs cannot come by software: matrix cores (so no Neural Fusion upscaling or frame generation), a place in the ADRENO_8XX_GEN2 family, the Extreme's 18 MB of High Performance Memory against the 830's 12 MiB of GMEM, and, on the driver side, the 840 driver's mesh shaders and queue hint.",
      "from_chain": [
       "D11.35",
@@ -57237,37 +56806,9 @@
      "contradicts": []
     },
     {
-     "id": "UFD11",
-     "kind": "D",
-     "line": 36,
-     "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (confirmed in the note's verification, row 59); per the note its commits add GPU usage on MediaTek and Mali, a bottleneck classifier for CPU, GPU, thermal and capped frame rates, and skin temperature in the 5-minute performance buckets (commit subjects not re-read).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Reading the GPU without root over adb",
-       "found_at_line": 200
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Reading the GPU without root over adb\", under Cited Findings",
-     "belongs_to": "link 16; adds to D16.1 (the phone runs 1.4.1, released after it): what GameNative's own run metrics may record",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UFO1",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
      "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
      "needs": "phone, adb",
@@ -57276,7 +56817,7 @@
     {
      "id": "UFO2",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
      "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
      "needs": "desk",
@@ -59662,124 +59203,9 @@
    ],
    "lines": [
     {
-     "id": "UUD1",
-     "kind": "D",
-     "line": 18,
-     "text": "VKD3D-Proton's level rules (`d3d12_device_caps_init_feature_level`, master `libs/vkd3d/device.c` lines 9789–9829): 11_1 needs OutputMergerLogicOp, vertexPipelineStoresAndAtomics and at least 64 storage buffers and 64 storage images per stage; 12_0 needs tiled resources tier 2 or more, resource binding tier 2 or more and TypedUAVLoadAdditionalFormats (quoted in the note's verification, row translation-layers-03).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 15; adds to D15.3 (what 12_1 and 12_2 add) and L15.1 (11_1 on the stock driver)",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "D15.3",
-      "L15.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD2",
-     "kind": "D",
-     "line": 19,
-     "text": "VKD3D-Proton's shader-model steps (master `device.c` lines 9905–10085): 6.0 needs the basic, vote, arithmetic, ballot, shuffle and quad subgroup operations, scalar or standard layout and 16-bit integers; there is no 6.1 step; 6.2 needs denormal independence and both flush-to-zero and preserve for 32-bit floats (NVIDIA excepted); 6.6 needs computeDerivativeGroupLinear, 64-bit buffer atomics, 8-bit integers and a required compute subgroup size; 6.7 needs shaderMaximalReconvergence and shaderQuadControl; without 6.0's needs it falls to 5.1 (quoted in the verification, row translation-layers-07).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 15; adds to L15.1 (6.0 on the stock driver) and D15.18",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "D15.18",
-      "L15.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD3",
-     "kind": "D",
-     "line": 20,
-     "text": "V30's source branch, whitebelyash/mesa-tu8 at HEAD (`src/freedreno/vulkan/tu_device.cc`, fetched 4 Dec 2026), sets `computeDerivativeGroupLinear = true` (line 543) and has no shader maximal reconvergence or quad control anywhere in the file, which fits the probe's shader model 6.6 with nothing forced. V30 was built from this branch on 1 May 2026, so later commits may differ.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 15; adds to D15.34 (6.6 in pass 2)",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "D15.34"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD5",
-     "kind": "D",
-     "line": 21,
-     "text": "Qualcomm 512.800.72 (driver build 3967b80d3b of 12 Feb 2026, dumped on another Snapdragon 8 Elite phone; S2Arm `platform-vkjson.json`, fetched 4 Dec 2026) lists nine memory types with property flags 1, 1, 1, 11, 7, 7, 15, 33 and 17: three are device-local without host visibility, so by VKD3D-Proton's rule (verification row translation-layers-09) it reports \"unified memory no\" on Qualcomm's driver, where the probe on Turnip read \"yes\".",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 15; adds to L15.4 and L15.16 (a fifth probe line that would differ on the stock driver)",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "L15.16",
-      "L15.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UUD8",
      "kind": "D",
-     "line": 22,
+     "line": 18,
      "text": "The same 512.800.72 dump reports maxBoundDescriptorSets 7; GameNative's default `ZINK_DEBUG=compact` keeps Zink to 4 descriptor sets.",
      "label": "[8E]",
      "labels": [
@@ -59805,7 +59231,7 @@
     {
      "id": "UUD9",
      "kind": "D",
-     "line": 23,
+     "line": 19,
      "text": "GameNative's public Vulkan wrapper (GameNative/mesa HEAD, `src/vulkan/wrapper/wrapper_physical_device.c` lines 459–479, fetched 4 Dec 2026), on Qualcomm's own driver only: for DXVK it hides VK_EXT_line_rasterization and, from DXVK 2.7, fakes VK_KHR_pipeline_library (which the 512.800.72 dump lacks); for clvk on drivers above 512.744 it turns off globalPriorityQuery; for every program it hides VK_KHR_shader_float_controls.",
      "label": "[doc]",
      "labels": [
@@ -59834,7 +59260,7 @@
     {
      "id": "UUD10",
      "kind": "D",
-     "line": 24,
+     "line": 20,
      "text": "The same wrapper file, for any driver: it offers present wait wherever the driver has timeline semaphores (line 149; `WRAPPER_DISABLE_PRESENT_WAIT` hides it), turns on textureCompressionBC and presentId, fakes VK_KHR_push_descriptor for DXVK and vkd3d when the driver lacks it (lines 612–621), raises the update-after-bind descriptor limits for them (line 1029), can raise maxPushConstantsSize to 256 for DXVK 2.6 and newer (lines 900–907, meant for Xclipse) and names the driver \"Wrapper driver\" (line 1025).",
      "label": "[doc]",
      "labels": [
@@ -59862,7 +59288,7 @@
     {
      "id": "UUD13",
      "kind": "D",
-     "line": 25,
+     "line": 21,
      "text": "dxvk-gplasync's README warns that the graphics pipeline library \"can increase VRAM usage\".",
      "label": "[doc]",
      "labels": [
@@ -59888,67 +59314,9 @@
      "contradicts": []
     },
     {
-     "id": "UUD14",
-     "kind": "D",
-     "line": 26,
-     "text": "VKD3D-Proton 2.14.1 (10 Jan 2025), GameNative's bundled default, lists \"Fix a crash on start-up which affected GPUs without sparse support. E.g. Intel iGPU or Turnip.\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 15; adds to D17.3 (2.14.1 the default) and C15.4",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "C15.4",
-      "D17.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD15",
-     "kind": "D",
-     "line": 27,
-     "text": "VKD3D-Proton 3.0 (17 Nov 2025): \"Emit render pass barriers as expected on tiled GPUs. Fixes misc rendering bugs reported on e.g. Turnip.\" (release page quoted in the verification, row translation-layers-45).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 15; adds to D15.1 and C15.4: a Turnip fix that GameNative's default 2.14.1 lacks",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "C15.4",
-      "D15.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UUD16",
      "kind": "D",
-     "line": 28,
+     "line": 22,
      "text": "GameNative's stored driver settings (`DEFAULT_GRAPHICSDRIVERCONFIG`, master of 3 Dec 2026) include `disablePresentWait=0`; at launch a Present Modes value with immediate adds `WRAPPER_MAX_IMAGE_COUNT=1`, Sync Every Frame adds `MESA_VK_WSI_DEBUG=forcesync`, and a GPU Name other than Device sets the wrapper's device name and IDs.",
      "label": "[doc]",
      "labels": [
@@ -59976,29 +59344,9 @@
      "contradicts": []
     },
     {
-     "id": "UUL1",
-     "kind": "L",
-     "line": 34,
-     "text": "V30 stops at shader model 6.6 because its branch lacks maximal reconvergence and quad control; a Turnip built from Mesa main after 8 Nov 2026 offers both on the Adreno 830, and the dump-free conditions for 6.6 are already met, so VKD3D-Proton would most likely report 6.7 there. It changes nothing while GameNative's default `VKD3D_SHADER_MODEL=6_0` stays in the container (L15.19), and a probe would have to show it.",
-     "from_chain": [
-      "D15.34",
-      "L15.19"
-     ],
-     "from_staged": [
-      "UFD12",
-      "UUD2",
-      "UUD3",
-      "UUD4"
-     ],
-     "belongs_to": "link 15 (C15.5: probe again after a driver change)",
-     "links": [
-      15
-     ]
-    },
-    {
      "id": "UUL2",
      "kind": "L",
-     "line": 35,
+     "line": 28,
      "text": "On Qualcomm's own driver behind the public wrapper, DXVK 2.7 or newer would see a pipeline-library extension the driver does not have and no line rasterization; this touches only Legacy's System fallback (L15.8), and the phone's wrapper is most likely not this source (L16.18), so it is a thing to read in the first System run's DXVK log, not a known fault.",
      "from_chain": [
       "D14.32",
@@ -63179,37 +62527,9 @@
    ],
    "lines": [
     {
-     "id": "TUD3",
-     "kind": "D",
-     "line": 36,
-     "text": "vkd3d-proton issue #3510 (21 Nov 2026): on a Linux desktop (Radeon RX 9070 XT, Ryzen 7 7800X3D, Bazzite, Proton experimental-11.0-20261112, vkd3d-proton 3.2.0, Mesa 26.2.7, `SteamDeck=1`) GTA V Enhanced ran about nine hours of story play, then lost the GPU (VK_ERROR_DEVICE_LOST) 1–5 minutes into one mission, 4–5 times, only with the game's frame generation on; with it off the mission completed. Open, no maintainer answer.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "B. Linux and Windows proxies for Enhanced (x86, no CPU translation)",
-       "found_at_line": 122
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"B. Linux and Windows proxies for Enhanced (x86, no CPU translation)\"",
-     "belongs_to": "link 15; supports D17.33 (frame generation off at Enhanced's first start) as a stability rule, not only a measuring one",
-     "links": [
-      15
-     ],
-     "chain_ids": [
-      "D17.33"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TUD6",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "— A search snippet links FSR and VSync settings to start-up crashes of GTA V Enhanced on a Steam Deck (ProtonDB); the report page was not opened, so device, settings and count are missing.",
      "label": "[lead]",
      "labels": [
@@ -63237,7 +62557,7 @@
     {
      "id": "TUD7",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "GameNative v1.4.1's settings text says In-Game Power Control is \"enabled on tested devices: AYN Odin 3, Retroid Pocket 6/Nova\", but its `DeviceGate.kt` lists only Retroid Pocket 6 and Retroid Pocket Nova as tested (an Odin 3 model constant is defined and not listed), and its comment says the list \"decides the defaults a fresh profile starts with, never whether a feature is available\" (`strings.xml` line 1258 and `DeviceGate.kt`, raw files at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -63265,7 +62585,7 @@
     {
      "id": "TUD9",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "GameNative v1.4.1's FPS limiter with LSFG frame generation \"Caps the base rate. On-screen rate is the cap times the LSFG multiplier.\" (`strings.xml` line 463, raw file at tag v1.4.1, read 4 Dec 2026): a 30 cap at 2x shows 60.",
      "label": "[doc]",
      "labels": [
@@ -63295,7 +62615,7 @@
     {
      "id": "TUD10",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "GameNative v1.4.1 describes its LSFG frame generation as \"Only known to work on Adreno 6xx and above\" (`strings.xml`, `lsfg_description`, raw file at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -63323,7 +62643,7 @@
     {
      "id": "TUD11",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Android Authority (19 Aug 2026, read in an Internet Archive copy of 16 Nov 2026) says GameNative's CPU and GPU clock controls \"work on Samsung Galaxy devices as well as AYN and Retroid handhelds\"; its author saw the feature only on a Retroid Pocket G2 and does not say what a Galaxy phone can set.",
      "label": "[report]",
      "labels": [
@@ -69211,37 +68531,9 @@
    ],
    "lines": [
     {
-     "id": "KBD8",
-     "kind": "D",
-     "line": 26,
-     "text": "GameNative v1.4.0 fixed game launches on ColorOS 17 (report 02)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-       "section": "2.5",
-       "heading": "",
-       "found_at_line": 102
-      }
-     ],
-     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5",
-     "belongs_to": "link 16; adds to D16.2 (v1.4.0's contents)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KBD9",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Banana Native's Donkey Kong Bananza wiki page shows 6.3–8.1 GB resident on a 16 GB phone; the phone is not named in report 06 (needs the wiki page)",
      "label": "[lead]",
      "labels": [
@@ -69269,7 +68561,7 @@
     {
      "id": "KBD10",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "Banana Native v0.3.43 brought RAM saver's Strong level, a texture-cache cap and a per-category `[mem] rss:` log line (its release notes, as reports 06 and 07 read them)",
      "label": "[doc]",
      "labels": [
@@ -69295,7 +68587,7 @@
     {
      "id": "KBD11",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Banana Native has a low-memory mode for Fire Emblem (`DM_VK_LOW_RAM`); it is not confirmed for Ocarina (report 06, from the Fire Emblem wiki page)",
      "label": "[doc]",
      "labels": [
@@ -69321,7 +68613,7 @@
     {
      "id": "KBD12",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Banana Native's Ocarina game note splits the memory: texture pools of 1,737 and 232 MiB, shader-code pools of 345 MiB (file-backed by default), driver Vulkan images about 1.6–3.6 GiB, guest heap about 2 GiB; report 07 does not name the device (needs the game note)",
      "label": "[lead]",
      "labels": [
@@ -69349,7 +68641,7 @@
     {
      "id": "KBD13",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Starting a New Game raises Ocarina's PSS from 2.7 to 5.3 GB (report 07, labelled measured; no device or runner named, needs its source)",
      "label": "[lead]",
      "labels": [
@@ -69377,7 +68669,7 @@
     {
      "id": "KBD16",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Turnip's shader compiler peaks at 0.9–2.7 GB for single Ocarina shaders, the mesh shader `73dc0b90c4082e43` at about 2.7 GB (report 07, labelled measured, from Anka's compile out-of-memory reports; device not named)",
      "label": "[lead]",
      "labels": [
@@ -69405,7 +68697,7 @@
     {
      "id": "KBD17",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "DroidPlay Core PR #296: the game's memory is anonymous, so untouched pages go to compressed swap, which still sits in RAM; backing Ocarina's about 2 GB of texture pools (written once per area load) with a file on phones under 14 GiB stopped the low-memory killer ending one scene on 12 GB phones",
      "label": "[report]",
      "labels": [
@@ -69431,7 +68723,7 @@
     {
      "id": "KBD20",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Banana Native 0.3.43 fixed audio going silent after a permanent audio-focus loss on a dual-screen device (report 07, from the release notes)",
      "label": "[doc]",
      "labels": [
@@ -69459,7 +68751,7 @@
     {
      "id": "KBD23",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Report 10 says Google Play enforced 16 KB load-segment alignment for native libraries on 31 May 2026; it gives no source",
      "label": "[lead]",
      "labels": [
@@ -69489,7 +68781,7 @@
     {
      "id": "KBO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Which device KBD12, KBD13, KBD15 and KBD16's memory figures come from",
      "how": "Read Banana Native's Ocarina game note and Anka Native's compile reports when their pages can be opened",
      "needs": "a desk read",

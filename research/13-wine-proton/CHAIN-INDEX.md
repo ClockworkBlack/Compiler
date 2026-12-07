@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 5; not cited: 0.
-- Sections: 58; in the chain: 49; not cited yet: 9.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 6 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 58; in the chain: 50; not cited yet: 8.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 5 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -22,10 +22,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Details | (inside it) |
 | · 1. Upstream Wine | D13.357 |
 | · 2. Valve Proton | D13.358, D13.359 |
-| · 3. GameNative's Wine/Proton line and the app | D13.360 |
+| · 3. GameNative's Wine/Proton line and the app | D13.360, D16.89, D16.90 |
 | · 4. x86-64 to ARM64 translation | D13.266, D13.269, D13.356, D13.361 |
 | · 5. GTA V Enhanced (DX12) and GTA V Legacy on ARM64EC | D15.31, D15.36, M15.8 |
-| · 6. Graphics layers for the Adreno 830 | **not cited yet**; staged as XLD11, XLD3 |
+| · 6. Graphics layers for the Adreno 830 | D15.65, D15.66 |
 | · 7. Other Android front-ends | D4.34 |
 | · 8. Android and Samsung platform factors | D4.37 |
 | · 9. Watch list, December 2026 to February 2027 | **not cited yet**; staged as research-13-wine-proton-link13 |
@@ -109,5 +109,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Release pages, documentation and vendor pages | D11.139 |
 | News and user reports | D10.236, D10.237 |
 | Repository sources relied on | **not cited yet**; staged as research-13-wine-proton-link13-01 |
-| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | D13.362 |
+| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | D13.362, D16.91 |
 | Could not be read | D13.22 |

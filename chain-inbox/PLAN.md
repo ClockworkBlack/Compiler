@@ -2,14 +2,14 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,497 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,471 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
 | `README.md` | 14,427 | 14,784 | 357 | **full** |
-| `01-routes.md` | 54,622 | 57,344 | 2,722 | **full** |
+| `01-routes.md` | 54,649 | 57,344 | 2,695 | **full** |
 | `01-routes.2.md` | 10,297 | 57,344 | 47,047 |  |
 | `02-recompiled-ports.md` | 56,335 | 57,344 | 1,009 | **full** |
 | `02-recompiled-ports.2.md` | 3,769 | 57,344 | 53,575 |  |
@@ -30,11 +30,11 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `07-thirty-fps-floor.2.md` | 56,182 | 57,344 | 1,162 | **full** |
 | `07-thirty-fps-floor.3.md` | 53,007 | 57,344 | 4,337 |  |
 | `08-gta-v-on-the-phone.md` | 57,820 | 57,344 | -476 | **full** |
-| `08-gta-v-on-the-phone.2.md` | 23,727 | 57,344 | 33,617 |  |
+| `08-gta-v-on-the-phone.2.md` | 24,122 | 57,344 | 33,222 |  |
 | `09-next-data.md` | 39,941 | 57,344 | 17,403 |  |
 | `10-phone-platform.md` | 59,172 | 57,344 | -1,828 | **full** |
 | `10-phone-platform.2.md` | 57,111 | 57,344 | 233 | **full** |
-| `10-phone-platform.3.md` | 56,356 | 57,344 | 988 | **full** |
+| `10-phone-platform.3.md` | 56,375 | 57,344 | 969 | **full** |
 | `10-phone-platform.4.md` | 48,755 | 57,344 | 8,589 |  |
 | `11-gpu-and-qualcomm-driver.md` | 60,144 | 57,344 | -2,800 | **full** |
 | `11-gpu-and-qualcomm-driver.2.md` | 56,659 | 57,344 | 685 | **full** |
@@ -58,12 +58,12 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `14-dxvk.4.md` | 56,568 | 57,344 | 776 | **full** |
 | `14-dxvk.5.md` | 55,840 | 57,344 | 1,504 | **full** |
 | `14-dxvk.6.md` | 7,594 | 57,344 | 49,750 |  |
-| `15-vkd3d-proton.md` | 58,269 | 57,344 | -925 | **full** |
-| `15-vkd3d-proton.2.md` | 17,926 | 57,344 | 39,418 |  |
-| `16-gamenative-app.md` | 57,821 | 57,344 | -477 | **full** |
-| `16-gamenative-app.2.md` | 18,199 | 57,344 | 39,145 |  |
-| `17-gamenative-settings.md` | 58,097 | 57,344 | -753 | **full** |
-| `17-gamenative-settings.2.md` | 14,197 | 57,344 | 43,147 |  |
+| `15-vkd3d-proton.md` | 58,334 | 57,344 | -990 | **full** |
+| `15-vkd3d-proton.2.md` | 25,446 | 57,344 | 31,898 |  |
+| `16-gamenative-app.md` | 57,867 | 57,344 | -523 | **full** |
+| `16-gamenative-app.2.md` | 25,843 | 57,344 | 31,501 |  |
+| `17-gamenative-settings.md` | 58,116 | 57,344 | -772 | **full** |
+| `17-gamenative-settings.2.md` | 14,243 | 57,344 | 43,101 |  |
 | `18-banana-native.md` | 58,714 | 57,344 | -1,370 | **full** |
 | `18-banana-native.2.md` | 56,801 | 57,344 | 543 | **full** |
 | `18-banana-native.3.md` | 56,136 | 57,344 | 1,208 | **full** |
@@ -83,23 +83,23 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 | Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |
 |---|---|---|---|---|---|---|
-| 1 | 13 | 12 · 1 · 0 | 2026-12-04-queue-labels (11), 2026-12-04-queue (2) | 49,769 B | - | D1.5, D1.9, D1.10, D1.14, D1.16, D1.20, D1.21, D1.28 |
+| 1 | 10 | 9 · 1 · 0 | 2026-12-04-queue-labels (9), 2026-12-04-queue (1) | 49,742 B | - | D1.5, D1.9, D1.10, D1.14, D1.16, D1.20 |
 | 2 | 15 | 11 · 2 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (5), pool (3) | 54,584 B | - | D2.9, D2.22, D2.34, C2.7 |
 | 3 | 47 | 34 · 8 · 5 | 2026-12-04-queue-labels (43), 2026-12-04-queue (4) | 33,669 B | - | D3.7, D3.8, D3.9, D3.10, D3.11, D3.12, D3.13, D3.20 … |
-| 4 | 16 | 13 · 2 · 1 | 2026-12-04-queue-labels (14), 2026-12-04-queue (2) | 40,770 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.24, D4.32 … |
+| 4 | 15 | 12 · 2 · 1 | 2026-12-04-queue-labels (13), 2026-12-04-queue (2) | 40,770 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.24, D4.32 … |
 | 5 | 81 | 27 · 21 · 31 | 2026-12-04-queue-labels (52), 2026-12-04-queue (10), 2026-12-04-gemini-research (7) | 25,082 B | 1 | D5.3, D5.8, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24 … |
 | 6 | 19 | 11 · 5 · 3 | 2026-12-04-queue-labels (18), 2026-12-04-queue (1) | 14,198 B | - | D6.2, D6.5, D6.11, D6.18, D6.20, D6.22, D6.23, D6.33 … |
 | 7 | 68 | 36 · 17 · 15 | 2026-12-04-queue-labels (53), 2026-12-04-queue (12), 2026-12-05-expert-measurement-gaps (2) | 2,851 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.8, D7.10, D7.11 … |
-| 8 | 18 | 13 · 3 · 2 | 2026-12-04-queue (9), 2026-12-04-queue-labels (8), pool (1) | 33,141 B | - | D8.1, D8.9, D8.10, D8.16, D8.17, D8.18, D8.24, D8.27 … |
+| 8 | 15 | 11 · 2 · 2 | 2026-12-04-queue (9), 2026-12-04-queue-labels (5), pool (1) | 32,746 B | - | D8.9, D8.10, D8.16, D8.17, D8.18, D8.24, D8.27, L8.9 … |
 | 9 | 10 | 3 · 5 · 2 | 2026-12-04-queue-labels (6), 2026-12-04-queue (2), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
-| 10 | 40 | 17 · 9 · 14 | 2026-12-04-queue-labels (23), 2026-12-04-gemini-research (5), 2026-12-04-queue (5) | 7,982 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
-| 11 | 51 | 18 · 11 · 22 | 2026-12-04-queue-labels (31), 2026-12-04-queue (11), 2026-12-05-fold7-reads (5) | 52,325 B | - | D11.6, D11.7, D11.10, D11.12, D11.18, D11.32, D11.34, D11.35 … |
-| 12 | 222 | 211 · 6 · 5 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (92), 2026-12-04-queue-labels (24) | 52,773 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.11, D12.12, D12.15, D12.16 … |
+| 10 | 40 | 17 · 9 · 14 | 2026-12-04-queue-labels (23), 2026-12-04-gemini-research (5), 2026-12-04-queue (5) | 7,963 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
+| 11 | 49 | 17 · 10 · 22 | 2026-12-04-queue-labels (30), 2026-12-04-queue (10), 2026-12-05-fold7-reads (5) | 52,325 B | - | D11.6, D11.7, D11.10, D11.12, D11.32, D11.34, D11.35, D11.36 … |
+| 12 | 220 | 209 · 6 · 5 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (92), 2026-12-04-queue-labels (22) | 52,773 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.11, D12.12, D12.15, D12.16 … |
 | 13 | 113 | 97 · 6 · 10 | 2026-12-04-queue (92), pool (12), 2026-12-04-queue-labels (9) | 35,045 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
 | 14 | 157 | 119 · 14 · 24 | 2026-12-04-queue (134), 2026-12-04-queue-labels (14), pool (8) | 48,394 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
-| 15 | 31 | 23 · 5 · 3 | 2026-12-04-queue-labels (19), 2026-12-04-queue (11), pool (1) | 38,493 B | - | D15.1, D15.3, D15.5, D15.8, D15.18, D15.22, D15.26, D15.34 … |
-| 16 | 42 | 38 · 4 · 0 | 2026-12-04-queue-labels (32), 2026-12-04-queue (6), pool (4) | 38,668 B | - | D16.1, D16.2, D16.10, D16.12, D16.20, D16.22, D16.23, D16.31 … |
-| 17 | 52 | 47 · 4 · 1 | 2026-12-04-queue-labels (33), 2026-12-04-queue (18), pool (1) | 42,394 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.16, D17.19 … |
+| 15 | 19 | 12 · 4 · 3 | 2026-12-04-queue-labels (10), 2026-12-04-queue (8), pool (1) | 30,908 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, L15.8 … |
+| 16 | 29 | 26 · 3 · 0 | 2026-12-04-queue-labels (21), 2026-12-04-queue (4), pool (4) | 30,978 B | - | D16.1, D16.2, D16.10, D16.12, D16.20, D16.22, D16.23, D16.31 … |
+| 17 | 48 | 43 · 4 · 1 | 2026-12-04-queue-labels (29), 2026-12-04-queue (18), pool (1) | 42,329 B | - | D17.1, D17.2, D17.5, D17.8, D17.16, D17.19, D17.26, D17.27 … |
 | 18 | 217 | 178 · 24 · 15 | 2026-12-04-queue-labels (182), 2026-12-04-queue (25), pool (10) | 42,538 B | 1 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 307 | 269 · 27 · 11 | 2026-12-04-queue (279), 2026-12-04-queue-labels (27), pool (1) | 10,475 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,747 B (full) | - | - |
@@ -154,7 +154,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D19.55 | live | QKD7, QOD25, QTD23, QTL1, QUL3, QWD26 | Dolphin's own file for NFL Street 2, GN7.ini (GN7E69, GN7P69), differs by version. In 2606 to 2609b it turns EFB access on ('Avoids broken custom character port |
 | D3.12 | partly replaced | KCD11, KDD25, KDD9, TXD11, TXD13 | **Partly replaced by D3.21, D3.26.** Its "a driver change resets that cache" holds only for a driver with no cache of its own yet, or a new build of one: Banana |
 | D7.33 | live | KDD26, TGL2, UCD1, XL4, YAL2 | Banana Native's frame step in the F7 builds, v0.3.54's own (no F7 patch touches it). The hold is 60 / cap vsyncs of 1/60 s, the menu's 45 and 40 counting as 30; |
-| D8.27 | live | NYD4, UND1, UNL1, YVD2, ZAL1 | The DirectX 12 probe on the phone, 2 Dec, Wine 7014's only run there so far, on the set-up as recorded: GameNative's Wrapper with Turnip Gen8 V30 and VKD3D 3.1. |
 | D14.6 | live | VFD24, VOD10, VOD11, ZDD16, ZDL1 | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.22 | live | VCD12, VJL2, VKL3, ZEL1, ZFD7 | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | S14.1 | live | VBO1, VKO1, VLO2, VMO1, VNO2 | DXVK_LOG_LEVEL=info, for one run Refined by D14.265. |
@@ -166,10 +165,11 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D19.14 | live | QUD22, QUD35, QUD39, QVD13, QZD16 | Dolphin's Qualcomm entries for the system driver, for every version: on Vulkan broken 32-bit depth clears (so a 24-bit depth buffer, losing accuracy), a broken  |
 | D19.37 | live | KGD5, KGL1, QGD8, QPD18, QWD22 | `f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder> --out nfl-dolphin` writes GameSettings/GN7E69.ini: `GFXBackend = Vulkan` under `[Core]`, then I |
 | D19.48 | live | NND15, UTD1, UTD2, UTL1, UWD3 | On Android 16 the Developer options switch 'Experimental: Enable ANGLE' is disabled in code and no property forces it on; the per-app route (angle_gl_driver_sel |
-| D1.14 | live | UED33, UQD6, UYD7, XLD8 | Versions on 30 Nov 2026: GameNative v1.3.0 (Oct 2026) added headless Steam and Rockstar support, tested with GTA V Legacy; v1.4.0 (5 Nov) made gamescope the def |
 | D3.8 | live | TWD10, TWL2, TYD1, TYD5 | Where the frame time goes, on an Adreno 840 with the system driver: Kokiri Forest GPU 42.7 ms at Quality against 39.0 ms at Performance; Hyrule Field 2,345 draw |
 | C3.1 | live | TSD10, UBL1, UQL1, XTL2 | Banana Native on the system driver, frame generation off |
 | D5.9 | partly replaced | TBO3, TJL1, TRL1, XOL3 | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
 | D5.13 | live | TEL4, TLD1, TLD2, TLD4 | Up to v0.3.54, and in F7 builds before build 3, the runner asked the kernel for the GPU's highest allowed clock in every scene (`DM_VK_GPU_FLOOR` defaults to 10 |
 | D7.37 | partly replaced | TBO3, TND30, TNO2, TRO1 | **Partly replaced by L20.40.** Was: "`thermal.power_watts()` takes `abs(current_now)` and guesses its unit by size (under 20,000 = mA), and `f7 bench` averages  |
 | L7.8 | live | KDD20, QKD5, TGD4, TQL1 | Memory can end a session before heat does, on 12 GB and on the owner's 16 GB phone, and without the arena the map limit ends long sessions. Restart the phone be |
+| D8.27 | live | UND1, UNL1, YVD2, ZAL1 | The DirectX 12 probe on the phone, 2 Dec, Wine 7014's only run there so far, on the set-up as recorded: GameNative's Wrapper with Turnip Gen8 V30 and VKD3D 3.1. |
+| O9.2 | answered | TBD25, TDL4, TJL1, YRO1 | **Answered by D5.74.** Was: "One logged Ocarina session from a cool start (run A), on build 4 with Automatic settings off" |

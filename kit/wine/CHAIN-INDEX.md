@@ -59,7 +59,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Get it | D13.337 |
-| Run it in GameNative | D13.339, D15.63 |
+| Run it in GameNative | D13.339, D15.63, D15.64 |
 | Reading the summary | D15.4, M15.4 |
 | The wave check | D15.51 |
 | How it is built | D4.56, D13.338 |

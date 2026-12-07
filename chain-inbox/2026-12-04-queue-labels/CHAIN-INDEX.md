@@ -202,9 +202,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### kit-gamenative-link8.md
 
 - **Title:** kit/gamenative, link 8: the "Activation Required" issue draft (issue B)
-- **Labels used:** [doc] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### kit-wine-link13.md
 
@@ -218,7 +218,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** kit/wine, link 15: running the DirectX 12 probe in GameNative
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link10.md
 
@@ -307,9 +307,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-banana-native-link13.md
 
 - **Title:** research/13-banana-native, link 13: the alternatives table of report 13
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link16.md
 
@@ -349,9 +349,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-fold7-firmware-and-android-link10-01.md
 
 - **Title:** research/13-fold7-firmware-and-android, link 10: the stack map, firmware upkeep and the source list
-- **Labels used:** [doc] [report]
+- **Labels used:** [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link10.md
 
@@ -393,7 +393,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 7: worked watt estimates for Ocarina and GTA V, and the GPU-clock levers
 - **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link9-01.md
 
@@ -419,9 +419,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-wine-proton-link13-01.md
 
 - **Title:** research/13-wine-proton, link 13: how report 13 (Wine and Proton) was checked, and its source lists
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-14-gemini-measurement-gaps-raw.md
 
@@ -440,9 +440,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [other] [doc] [inferred]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
@@ -454,16 +454,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-01.md
 
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
-- **Labels used:** [8E] [doc] [report]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 3 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
@@ -512,7 +512,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
 - **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 11 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link16.md
 
@@ -587,9 +587,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13-01.md
 
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
-- **Labels used:** [other] [doc] [report] [lead]
+- **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13-02.md
 
@@ -715,7 +715,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 10 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 9 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 

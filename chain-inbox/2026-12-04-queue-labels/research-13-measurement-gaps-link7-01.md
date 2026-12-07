@@ -23,7 +23,6 @@ The CPU-heat note's worked estimates put a heavy outdoor Ocarina scene held to 2
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | JEL1 | Against the notes' budget of about 4.5 W open (3.5–6) and 3.5 W folded (2.7–4.4) (staged TND28), Ocarina outdoors at 20 fps (3.3–5.7 W) runs from inside the folded budget to beyond it (5.7 against 4.4 W), so it cannot say whether a 30-minute session holds its cap; GTA V at 30 (2.2–4.3 W) lies at or under even the folded budget, so if the estimate holds (it is good only to a factor of about 1.5, JED4) its cap is not heat-bound; and the CPU, a third to a half of each, is as large a lever as the GPU [inferred]. | JED2, JED4, D7.5 | link 7 (C7.1, C7.3, C7.2) |
-| JEL2 | A patch that logs `gpuclk` and `max_gpuclk` from the GameNative F7 app, as the GPU-clock note's lever 4 proposes, is likely to work: a targetSdk-35 app (Banana Native F7) reads both files on this phone (JCD4, D11.12), so the note's caveat that a modern-target app may be refused no longer applies; one throw-away read in the F7 app still decides it [inferred]. | JCD4, D11.12, D16.35 | link 16 (and 11) |
 
 ## Open items
 

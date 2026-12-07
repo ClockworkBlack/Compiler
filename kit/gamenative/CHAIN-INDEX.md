@@ -49,5 +49,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Issue A | D8.62, D8.63, D13.290 |
-| Issue B | D8.64, D8.66 |
+| Issue B | D8.64, D8.66, D16.84, D16.85 |
 | Related, same device (not part of either issue) | **not cited yet**; staged as kit-gamenative-link16 |

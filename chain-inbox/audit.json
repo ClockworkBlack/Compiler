@@ -2634,31 +2634,10 @@
    "from": "phone"
   },
   {
-   "id": "QBD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative F7 APK `GameNative-F7-c0115b2` was built on 3 Dec (workflow run 47146998748): patches 0001–0004 and 0006 on GameNative `c1dc119`, not 0005; package `app.gamenative.f7`, target SDK 36, 168 MB, on `refs/builds/gamenative-f7`; not signed and not run on the phone",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/gamenative/README.md`, \"Build\"",
-   "belongs_to": "link 16: a new B line state; STATE's \"GameNative F7 patches\" names only the 2 Dec APK",
-   "links": [
-    16
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QBD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2679,7 +2658,7 @@
    "id": "QBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:21",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2700,7 +2679,7 @@
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2721,7 +2700,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2742,7 +2721,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2763,7 +2742,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14441,58 +14420,10 @@
    "from": "The phone, cool"
   },
   {
-   "id": "XLD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.14, D1.28: compare before folding in"
-   ],
-   "text": "GameNative changes by number: v1.4.1 (25 Nov) brought shared shader and FEX caching (#2356), \"Optimize\" (#2363), FEX overrides applied correctly (#2430), Gamescope fixes (#2393) and Rockstar launch without internet (#2491); #2515 makes Bionic Steam find the bundled lsteamclient by the \"proton-11.0-2 / 11.0-3\" prefix, so new Proton rebuilds need no app update; #2454 set 2611-gn-7 (built on FEX-2611.1) as the default.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 3",
-   "belongs_to": "link 16; adds PR numbers to D1.14 and D1.28",
-   "links": [
-    1,
-    16
-   ],
-   "touches": [
-    "D1.14",
-    "D1.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XLD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Community graphics builds for the Adreno 830: VKD3D-Proton master 3.1-30b0eb9b (SeaNaxxx build, 24 Nov 2026) and an arm64ec 3.1-bfdb811c (17 Nov); weltenaichaos/FEX-D2-reforged 3.0b-arm64ec-fex (Oct 2026, frame-pacing and latency patches for GameNative); ShineeX1/A8xx-Mesa-Turnip \"A830 Tuned\" (Sep–Oct 2026, Vulkan 1.4.363, \"EXPERIMENTAL\"), which by date can only be a Mesa 26.3.0-devel snapshot.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 6",
-   "belongs_to": "link 15 (and 12); options for an Enhanced test only, beside VKD3D-Proton 3.1 and V30",
-   "links": [
-    15
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "XLL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:31",
+   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15029,36 +14960,10 @@
    "from": ""
   },
   {
-   "id": "YBD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C15.4: compare before folding in"
-   ],
-   "text": "In the Enhanced note's decision table, option B (the default VKD3D 2.14.1) lacks at least the distant-texture fix and is only a one-launch comparison; option F, another app such as GameHub, rests on video titles showing Enhanced on Snapdragon 8 Elite Gen 5 phones, with no settings and no Adreno 830 run.",
-   "labels": [
-    "[doc]",
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Decision table\"",
-   "belongs_to": "link 15; adds to C15.4 (VKD3D 3.1)",
-   "links": [
-    15
-   ],
-   "touches": [
-    "C15.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15079,7 +14984,7 @@
    "id": "YBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:28",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15105,7 +15010,7 @@
    "id": "YBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:29",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15131,7 +15036,7 @@
    "id": "YBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15148,7 +15053,7 @@
    "id": "YBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15165,7 +15070,7 @@
    "id": "YBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17062,33 +16967,6 @@
    "from": ""
   },
   {
-   "id": "ZJD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link11-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.18, D15.1: compare before folding in"
-   ],
-   "text": "vkd3d-proton 3.0 prefers push descriptors over buffer device addresses on Qualcomm GPUs \"for speed\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/03-descriptor-heaps](../../research/vulkan/03-descriptor-heaps.md), section 8",
-   "belongs_to": "link 15; adds a Qualcomm-specific choice to D15.1 (push descriptors, which .39 lists with 32, D11.18); matters for GTA V Enhanced on the stock driver",
-   "links": [
-    11,
-    15
-   ],
-   "touches": [
-    "D11.18",
-    "D15.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "ZLD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -17158,36 +17036,10 @@
    "from": "the phone or the component archive; a pc"
   },
   {
-   "id": "NUD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.21: compare before folding in"
-   ],
-   "text": "In GameNative v1.4.1 (`RockstarOAuthActivity.kt`, read at the tag on raw.githubusercontent.com, utkarshdalal/GameNative) a sign-in opened with the activate-title flag (`RockstarConstants.ACTIVATE_TITLE_EXTRA`) resumes the saved session and calls Rockstar's `validateExternalAndLoggedInUser`, \"where Rockstar mirrors the title's ownership onto the account\"; the activity only logs the answer (`title validation -> status`, first 600 characters) and acts on nothing in it",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream report](../../kit/gamenative/upstream-report-gta5-activation.md), \"Issue B\"",
-   "belongs_to": "link 16; adds to D1.21 (why a 200 there changes nothing for the user)",
-   "links": [
-    1,
-    16
-   ],
-   "touches": [
-    "D1.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "NUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:17",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17203,28 +17055,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "NUL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-gamenative-link8.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative 1.4.1 tells the user nothing when Rockstar refuses the title: the validation answer is only logged, and the game's own *Activation Required* screen is the only sign. Issue B's first request (say what the message means) is about that gap, not a fault in sign-in",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 8 (C8.3)",
-   "links": [
-    8
-   ],
-   "touches": [
-    "C8.3",
-    "D8.1"
-   ],
-   "from": "NUD1, NUD2, NUD3, D8.1"
   },
   {
    "id": "NYD1",
@@ -17249,32 +17079,6 @@
    ],
    "touches": [
     "S15.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NYD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.27: compare before folding in"
-   ],
-   "text": "`f7d3d12probe.exe /quiet` (or `--quiet`) skips the window, the summary box and the present test: `present_test()` runs only when not quiet (`f7d3d12probe.c`); the present test draws 180 cleared frames",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
-   "belongs_to": "link 15; adds to D8.27 (a quiet run gives no present result)",
-   "links": [
-    8,
-    15
-   ],
-   "touches": [
-    "D8.27"
    ],
    "from": ""
   },
@@ -18791,31 +18595,6 @@
    "from": ""
   },
   {
-   "id": "JVD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.1: compare before folding in"
-   ],
-   "text": "GameNative v0.8.1 added Steam achievements and a performance HUD (report 13, from GameNative's release page)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7",
-   "belongs_to": "link 16; history only: the phone runs 1.4.1 (D16.1)",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "JRD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -19018,36 +18797,10 @@
    "from": ""
   },
   {
-   "id": "NND8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.13: compare before folding in"
-   ],
-   "text": "Samsung's Galaxy Performance SDK is version 1.0.0 of May 2020, package `com.samsung.sdk.sperf`: `PerformanceManager` starts and stops requests built with `CustomParams` (levels 1 to 4), `SPerfListener` reports thermal status, and the native library is `libperfsdk.performance.samsung.so` (Samsung Developers' API reference); GameNative's `SamsungPerformanceDriver` calls it",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Samsung\"",
-   "belongs_to": "link 16; adds to D4.13 (the SDK's start failing on a Galaxy S24)",
-   "links": [
-    4,
-    16
-   ],
-   "touches": [
-    "D4.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "NND15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19620,33 +19373,10 @@
    "from": "JED2, JED4, D7.5"
   },
   {
-   "id": "JEL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A patch that logs `gpuclk` and `max_gpuclk` from the GameNative F7 app, as the GPU-clock note's lever 4 proposes, is likely to work: a targetSdk-35 app (Banana Native F7) reads both files on this phone (JCD4, D11.12), so the note's caveat that a modern-target app may be refused no longer applies; one throw-away read in the F7 app still decides it [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 16 (and 11)",
-   "links": [
-    11,
-    16
-   ],
-   "touches": [
-    "D11.12",
-    "D16.35"
-   ],
-   "from": "JCD4, D11.12, D16.35"
-  },
-  {
    "id": "JEO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19675,32 +19405,6 @@
    "links": [],
    "touches": [],
    "from": "The phone only"
-  },
-  {
-   "id": "NPD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.2: compare before folding in"
-   ],
-   "text": "GameNative pull request #2483 added \"Proton 11.0-2 rebuild 13\" to the component manifest on 20 Nov 2026, two days before #2488 made it the default for new containers (report 13's file 03, part B, from GameNative's git history)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-wine-proton/sources](../../research/13-wine-proton/sources.md), \"Added for 03\"",
-   "belongs_to": "link 16; adds to D17.2 (the default since #2488, 22 Nov 2026)",
-   "links": [
-    16,
-    17
-   ],
-   "touches": [
-    "D17.2"
-   ],
-   "from": ""
   },
   {
    "id": "LCD4",
@@ -19860,37 +19564,10 @@
    "from": ""
   },
   {
-   "id": "ULD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.68, O12.11: compare before folding in"
-   ],
-   "text": "GameNative v1.4.2 stable is expected about mid-December 2026, inferred from the 2 Dec prerelease and two earlier prerelease-to-stable gaps of 15 and 6 days; the note names neither earlier pair, so the gaps are not traceable.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Forward look, to about March 2027\"",
-   "belongs_to": "link 16; adds to D12.68 and O12.11 (no stable 1.4.2 yet)",
-   "links": [
-    12,
-    16
-   ],
-   "touches": [
-    "D12.68",
-    "O12.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19915,7 +19592,7 @@
    "id": "ULD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19940,7 +19617,7 @@
    "id": "ULD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20079,36 +19756,10 @@
    "from": ""
   },
   {
-   "id": "UED9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.6: compare before folding in"
-   ],
-   "text": "On an AYN Odin 3 Portal Max (fan, stock driver V@0800.72 in firmware), GameNative ran Dishonored at 28–35 fps against Winlator's 112–130 fps, its overlay saying the processor limited it; in a Cyberpunk benchmark GameNative averaged 8.18, then 3.33 fps (about 14–34 fps held) while DroidDeck's Turnip hit a GPU fault. ATN says GameNative \"draws through the stock driver\" but gives no version or driver setting (ATN fixes page, 30 Nov 2026).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-   "belongs_to": "link 16; quotes read in the emulator fact-check (emu-eco-38), whose cross-check finds GameNative's default for any 83x is Wrapper with Turnip Gen8 V30 (D17.6), so the driver behind these figures is unknown",
-   "links": [
-    16,
-    17
-   ],
-   "touches": [
-    "D17.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "UED14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20133,7 +19784,7 @@
    "id": "UED15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20158,7 +19809,7 @@
    "id": "UED31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20176,64 +19827,10 @@
    "from": ""
   },
   {
-   "id": "UED33",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.14, L12.14: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1's notes (25 Nov 2026): \"Support for Adreno 85x\" (#2503, default the Rutabaga-26.10.10 Turnip there) and \"Keep the Samsung-only UBWC flag hint out of best configs on other devices\" (#2379); the follow-up #2392, which drops a saved hint at launch, was open when the note read it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D1.14; on this Samsung phone a best config may still carry the hint, which L12.14 finds useless here (notes quoted in the horizon fact-check, horizon-41; #2392's state not re-checked)",
-   "links": [
-    1,
-    12,
-    16
-   ],
-   "touches": [
-    "D1.14",
-    "L12.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UED34",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.48: compare before folding in"
-   ],
-   "text": "GameNative master pinned \"the Rockstar helper that starts Epic copies of GTA V\" (#2519, 26 Nov 2026), after v1.4.1; the commit was not re-checked by the fact-check.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 16; Epic copies only, not the owner's Steam copy (D8.48)",
-   "links": [
-    8,
-    16
-   ],
-   "touches": [
-    "D8.48"
-   ],
-   "from": ""
-  },
-  {
    "id": "UEL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20260,7 +19857,7 @@
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20331,35 +19928,10 @@
    "from": ""
   },
   {
-   "id": "UFD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.1: compare before folding in"
-   ],
-   "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (confirmed in the note's verification, row 59); per the note its commits add GPU usage on MediaTek and Mali, a bottleneck classifier for CPU, GPU, thermal and capped frame rates, and skin temperature in the 5-minute performance buckets (commit subjects not re-read).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Reading the GPU without root over adb\", under Cited Findings",
-   "belongs_to": "link 16; adds to D16.1 (the phone runs 1.4.1, released after it): what GameNative's own run metrics may record",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20380,7 +19952,7 @@
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20820,113 +20392,10 @@
    "from": ""
   },
   {
-   "id": "UUD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.3, L15.1: compare before folding in"
-   ],
-   "text": "VKD3D-Proton's level rules (`d3d12_device_caps_init_feature_level`, master `libs/vkd3d/device.c` lines 9789–9829): 11_1 needs OutputMergerLogicOp, vertexPipelineStoresAndAtomics and at least 64 storage buffers and 64 storage images per stage; 12_0 needs tiled resources tier 2 or more, resource binding tier 2 or more and TypedUAVLoadAdditionalFormats (quoted in the note's verification, row translation-layers-03).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 15; adds to D15.3 (what 12_1 and 12_2 add) and L15.1 (11_1 on the stock driver)",
-   "links": [
-    15
-   ],
-   "touches": [
-    "D15.3",
-    "L15.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.18, L15.1: compare before folding in"
-   ],
-   "text": "VKD3D-Proton's shader-model steps (master `device.c` lines 9905–10085): 6.0 needs the basic, vote, arithmetic, ballot, shuffle and quad subgroup operations, scalar or standard layout and 16-bit integers; there is no 6.1 step; 6.2 needs denormal independence and both flush-to-zero and preserve for 32-bit floats (NVIDIA excepted); 6.6 needs computeDerivativeGroupLinear, 64-bit buffer atomics, 8-bit integers and a required compute subgroup size; 6.7 needs shaderMaximalReconvergence and shaderQuadControl; without 6.0's needs it falls to 5.1 (quoted in the verification, row translation-layers-07).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 15; adds to L15.1 (6.0 on the stock driver) and D15.18",
-   "links": [
-    15
-   ],
-   "touches": [
-    "D15.18",
-    "L15.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.34: compare before folding in"
-   ],
-   "text": "V30's source branch, whitebelyash/mesa-tu8 at HEAD (`src/freedreno/vulkan/tu_device.cc`, fetched 4 Dec 2026), sets `computeDerivativeGroupLinear = true` (line 543) and has no shader maximal reconvergence or quad control anywhere in the file, which fits the probe's shader model 6.6 with nothing forced. V30 was built from this branch on 1 May 2026, so later commits may differ.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 15; adds to D15.34 (6.6 in pass 2)",
-   "links": [
-    15
-   ],
-   "touches": [
-    "D15.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L15.16, L15.4: compare before folding in"
-   ],
-   "text": "Qualcomm 512.800.72 (driver build 3967b80d3b of 12 Feb 2026, dumped on another Snapdragon 8 Elite phone; S2Arm `platform-vkjson.json`, fetched 4 Dec 2026) lists nine memory types with property flags 1, 1, 1, 11, 7, 7, 15, 33 and 17: three are device-local without host visibility, so by VKD3D-Proton's rule (verification row translation-layers-09) it reports \"unified memory no\" on Qualcomm's driver, where the probe on Turnip read \"yes\".",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 15; adds to L15.4 and L15.16 (a fifth probe line that would differ on the stock driver)",
-   "links": [
-    15
-   ],
-   "touches": [
-    "L15.16",
-    "L15.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "UUD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:18",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20947,7 +20416,7 @@
    "id": "UUD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20973,7 +20442,7 @@
    "id": "UUD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20998,7 +20467,7 @@
    "id": "UUD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21020,63 +20489,10 @@
    "from": ""
   },
   {
-   "id": "UUD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C15.4, D17.3: compare before folding in"
-   ],
-   "text": "VKD3D-Proton 2.14.1 (10 Jan 2025), GameNative's bundled default, lists \"Fix a crash on start-up which affected GPUs without sparse support. E.g. Intel iGPU or Turnip.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 15; adds to D17.3 (2.14.1 the default) and C15.4",
-   "links": [
-    15,
-    17
-   ],
-   "touches": [
-    "C15.4",
-    "D17.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C15.4, D15.1: compare before folding in"
-   ],
-   "text": "VKD3D-Proton 3.0 (17 Nov 2025): \"Emit render pass barriers as expected on tiled GPUs. Fixes misc rendering bugs reported on e.g. Turnip.\" (release page quoted in the verification, row translation-layers-45).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 15; adds to D15.1 and C15.4: a Turnip fix that GameNative's default 2.14.1 lacks",
-   "links": [
-    15
-   ],
-   "touches": [
-    "C15.4",
-    "D15.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "UUD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21100,33 +20516,10 @@
    "from": ""
   },
   {
-   "id": "UUL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "V30 stops at shader model 6.6 because its branch lacks maximal reconvergence and quad control; a Turnip built from Mesa main after 8 Nov 2026 offers both on the Adreno 830, and the dump-free conditions for 6.6 are already met, so VKD3D-Proton would most likely report 6.7 there. It changes nothing while GameNative's default `VKD3D_SHADER_MODEL=6_0` stays in the container (L15.19), and a probe would have to show it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 15 (C15.5: probe again after a driver change)",
-   "links": [
-    15
-   ],
-   "touches": [
-    "C15.5",
-    "D15.34",
-    "L15.19"
-   ],
-   "from": "UUD2, UUD3, UUD4, UFD12, D15.34, L15.19"
-  },
-  {
    "id": "UUL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21927,36 +21320,10 @@
    "from": ""
   },
   {
-   "id": "TUD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.33: compare before folding in"
-   ],
-   "text": "vkd3d-proton issue #3510 (21 Nov 2026): on a Linux desktop (Radeon RX 9070 XT, Ryzen 7 7800X3D, Bazzite, Proton experimental-11.0-20261112, vkd3d-proton 3.2.0, Mesa 26.2.7, `SteamDeck=1`) GTA V Enhanced ran about nine hours of story play, then lost the GPU (VK_ERROR_DEVICE_LOST) 1–5 minutes into one mission, 4–5 times, only with the game's frame generation on; with it off the mission completed. Open, no maintainer answer.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"B. Linux and Windows proxies for Enhanced (x86, no CPU translation)\"",
-   "belongs_to": "link 15; supports D17.33 (frame generation off at Enhanced's first start) as a stability rule, not only a measuring one",
-   "links": [
-    15,
-    17
-   ],
-   "touches": [
-    "D17.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TUD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21982,7 +21349,7 @@
    "id": "TUD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22007,7 +21374,7 @@
    "id": "TUD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22036,7 +21403,7 @@
    "id": "TUD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22062,7 +21429,7 @@
    "id": "TUD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24037,35 +23404,10 @@
    "from": "phone"
   },
   {
-   "id": "KBD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.2: compare before folding in"
-   ],
-   "text": "GameNative v1.4.0 fixed game launches on ColorOS 17 (report 02)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5",
-   "belongs_to": "link 16; adds to D16.2 (v1.4.0's contents)",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24091,7 +23433,7 @@
    "id": "KBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24112,7 +23454,7 @@
    "id": "KBD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24133,7 +23475,7 @@
    "id": "KBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24159,7 +23501,7 @@
    "id": "KBD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24185,7 +23527,7 @@
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24210,7 +23552,7 @@
    "id": "KBD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24231,7 +23573,7 @@
    "id": "KBD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24256,7 +23598,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24281,7 +23623,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37837,7 +37179,7 @@
   "research/13-wine-proton": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 6,
+   "staged": 5,
    "nothing to fold in": 3
   },
   "research/14-expert-measurement-gaps": {
@@ -37856,12 +37198,12 @@
    "ready": 0,
    "needs a label": 0,
    "staged": 53,
-   "nothing to fold in": 8
+   "nothing to fold in": 7
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 135,
+   "staged": 134,
    "nothing to fold in": 15
   },
   "research/gamenative": {

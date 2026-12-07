@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 365; not cited yet: 61.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 53 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 426; in the chain: 366; not cited yet: 60.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 53 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -153,7 +153,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D12.432, D14.442, D18.236 |
-| Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431, D14.441 |
+| Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431, D14.441, D16.78 |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | (the file as a whole) |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
@@ -195,9 +195,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UED18 |
-| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111, D11.141, D11.142, D11.143, D11.144, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D12.441, D12.442, D12.443 |
+| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111, D11.141, D11.142, D11.143, D11.144, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D12.441, D12.442, D12.443, D16.79, D16.80, D16.81 |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
-| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD3 |
+| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1 |
 | 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
 | · Takeaway | **not cited yet**; staged as UED18 |
 | · Cited Findings | **not cited yet**; staged as UED18 |
@@ -258,7 +258,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Reading the GPU without root over adb | D10.249, D10.253, D11.159 |
+| Reading the GPU without root over adb | D10.249, D10.253, D11.159, D16.82 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -453,7 +453,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D15.48, D17.46 |
-| Claims | D11.247, D11.248, D12.460, D14.443 |
+| Claims | D11.247, D11.248, D12.460, D14.443, D15.67, D15.68, D15.69, D15.70, D15.71, D15.72 |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
 | WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD8, XOD9 |
 | What the Fold 7 can use | (inside it) |
@@ -501,7 +501,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Emulator communities on the Adreno 830
 - **Labels used:** [other] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D16.78
 
 | Section | Chain lines |
 |---|---|
@@ -511,7 +511,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2. Dolphin for Android's exact menu names, and whether a game INI's backend is honoured | M19.7 |
 | Corrected statements for the final report | D19.2 |
 | Further findings the researcher missed | D19.3, M19.8 |
-| Sources | **not cited yet** |
+| Sources | (the file as a whole) |
 
 ### notes/verification/horizon.verify.md
 
@@ -531,7 +531,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 performance, power and observability
 - **Labels used:** [F7] [8E] [doc] [report] [inferred] [lead]
-- **Cited as a whole by:** D5.385, D5.386, D11.113, D11.154, D11.155, D11.156, D11.157, D11.158, D11.159, D11.161, D11.163, D11.164, D11.165, D11.166, D11.167, D11.168, D11.169, D11.170, D11.171, D11.172, D11.173
+- **Cited as a whole by:** D5.385, D5.386, D11.113, D11.154, D11.155, D11.156, D11.157, D11.158, D11.159, D11.161, D11.163, D11.164, D11.165, D11.166, D11.167, D11.168, D11.169, D11.170, D11.171, D11.172, D11.173, D16.82
 
 | Section | Chain lines |
 |---|---|
@@ -599,7 +599,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: DXVK, VKD3D-Proton and GameNative's wrapper on the Adreno 830
 - **Labels used:** [F7] [8E] [doc] [inferred] [lead]
-- **Cited as a whole by:** D11.247, D15.53
+- **Cited as a whole by:** D11.247, D15.53, D15.67, D15.68, D15.69, D15.71
 
 | Section | Chain lines |
 |---|---|

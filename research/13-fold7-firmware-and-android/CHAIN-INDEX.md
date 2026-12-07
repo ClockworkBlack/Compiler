@@ -74,7 +74,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4.2 The CPU (Oryon) | D10.20, D13.23, D13.25, M13.14, D17.21, M17.11 |
 | 4.3 The GPU (Adreno 830) | D11.37, M11.10 |
 | 4.4 Android and NDK rules for game runners | D10.27, D10.38, M10.7, D16.30 |
-| 4.5 Samsung's developer resources | D10.137, D16.64 |
+| 4.5 Samsung's developer resources | D10.137, D16.64, D16.88 |
 | 4.6 Build, sign, install | D18.33 |
 | 4.7 Debugging and profiling without root | D10.28, D10.34 |
 | 4.8 Trying Qualcomm's pre-release driver package (a lead; nothing tried yet) | D12.58, M12.13 |
@@ -139,7 +139,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The phone's own data, in this repository | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10-01 |
-| Samsung | D10.198, D10.199 |
+| Samsung | D10.198, D10.199, D16.88 |
 | Firmware trackers and device databases | D10.200 |
 | News and community reports | D10.201, D10.202, D10.203, D10.204, D10.205, D11.125 |
 | Source code | **not cited yet** |

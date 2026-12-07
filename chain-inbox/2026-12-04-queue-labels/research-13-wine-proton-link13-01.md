@@ -1,6 +1,6 @@
 # research/13-wine-proton, link 13: how report 13 (Wine and Proton) was checked, and its source lists
 
-> **Slice:** `research-13-wine-proton-link13-01` · **Prefix:** `NP` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 0 of 3) (marked `src` or `repo`)
+> **Slice:** `research-13-wine-proton-link13-01` · **Prefix:** `NP` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 3) (marked `src` or `repo`)
 
 Nearly everything these four sections name is already a chain line: the dry run at `63a44331fa` (D13.7), the 773 open WineHQ merge requests and wine-staging (D13.37), the bug searches (D13.36, D13.39, D13.40), Valve's branches (D13.38), the F7 7014 and GitHub release packages (D13.4, D13.5, D16.17), the default since #2488 (D17.2), FEX's TSO article and the TSO interface (D13.25, D13.27), Wine's release days (D13.47) and Qualcomm's laptop-only driver channel (D11.33). Three details are new: the GameNative default package's own size, checksum and versionCode, the pull request that first listed it, and the Snapdragon Control Panel release behind D11.33. The pages could not be opened from here, so each stays `report`.
 
@@ -17,7 +17,6 @@ Nearly everything these four sections name is already a chain line: the dry run 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| NPD2 | GameNative pull request #2483 added "Proton 11.0-2 rebuild 13" to the component manifest on 20 Nov 2026, two days before #2488 made it the default for new containers (report 13's file 03, part B, from GameNative's git history) | [doc] | report | [13-wine-proton/sources](../../research/13-wine-proton/sources.md), "Added for 03" | link 16; adds to D17.2 (the default since #2488, 22 Nov 2026) |
 
 ## Logic
 

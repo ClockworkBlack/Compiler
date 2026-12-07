@@ -1,6 +1,6 @@
 # research/13-fold7-firmware-and-android, link 10: the stack map, firmware upkeep and the source list
 
-> **Slice:** `research-13-fold7-firmware-and-android-link10-01` · **Prefix:** `NN` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 2 of 17) (marked `src` or `repo`)
+> **Slice:** `research-13-fold7-firmware-and-android-link10-01` · **Prefix:** `NN` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 2 of 17) (marked `src` or `repo`)
 
 The most useful new fact is how to tell Qualcomm's two 2026 Fold 7 drivers apart from the GLES renderer string: V@0800.64.7 is the One UI 8.5 build and V@0800.64.8 the One UI 9 build, while Vulkan reports 512.800.64 for both; section 3.4 writes these as driver versions, which they are not. The rest is firmware background the chain lacks: One UI 9's dates outside the US, the support window to 31 July 2032, the caches, Gunyah, and a few press items from the source list. Most of the source list's facts are already in links 10, 11 and 12. Only two lines could be re-read at an origin in this repository (the evidence file W12, which quotes the issues and Samsung's page); the rest come from outside pages, some with no URL kept, and stay `report`.
 
@@ -21,7 +21,6 @@ The most useful new fact is how to tell Qualcomm's two 2026 Fold 7 drivers apart
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| NND8 | Samsung's Galaxy Performance SDK is version 1.0.0 of May 2020, package `com.samsung.sdk.sperf`: `PerformanceManager` starts and stops requests built with `CustomParams` (levels 1 to 4), `SPerfListener` reports thermal status, and the native library is `libperfsdk.performance.samsung.so` (Samsung Developers' API reference); GameNative's `SamsungPerformanceDriver` calls it | [doc] | report | [firmware sources](../../research/13-fold7-firmware-and-android/sources.md), "Samsung" | link 16; adds to D4.13 (the SDK's start failing on a Galaxy S24) |
 | NND15 | Google's Pixel 11 makes ANGLE its default OpenGL ES driver (Android Authority, 28 Sep 2026; URL not kept); a Pixel, not a Fold 7, whose system GLES is Qualcomm's | [report] | report | [firmware sources](../../research/13-fold7-firmware-and-android/sources.md), "News and community reports" | link 19; adds to D19.47, D19.48 |
 
 ## Logic

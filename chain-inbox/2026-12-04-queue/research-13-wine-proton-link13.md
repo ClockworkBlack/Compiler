@@ -1,6 +1,6 @@
 # research/13-wine-proton, link 13: Wine, Proton, FEX, Box64 and graphics-layer versions to December 2026
 
-> **Slice:** `research-13-wine-proton-link13` · **Prefix:** `XL` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 3 of 11)
+> **Slice:** `research-13-wine-proton-link13` · **Prefix:** `XL` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 11)
 
 Read against the pinned FEX tree (efe2bb7), FEX's own disk cache is off by default at FEX-2611 and at the pin, and only FEX's Steam compatibility-tool template turns it on (with reduced x87 precision) since 28 Sep 2026; GameNative's FEX packs do not use that template, so a GameNative container has no FEX disk cache unless the variable is set. The rest stages release facts the chain lacks: Wine 11.21–11.23's AVX-on-ARM64 plumbing (robustness, not speed), Valve's Proton 11.0-3 contents, GameNative's proton-wine 11.0-3 tags with their ntsync shared-memory layout break, Box64's default staying 0.3.7 in GameNative, and the community VKD3D-Proton and Turnip builds. Sections 13 and the error-433 "Answers" are already held in the chain.
 
@@ -21,8 +21,6 @@ Read against the pinned FEX tree (efe2bb7), FEX's own disk cache is off by defau
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XLD8 | GameNative changes by number: v1.4.1 (25 Nov) brought shared shader and FEX caching (#2356), "Optimize" (#2363), FEX overrides applied correctly (#2430), Gamescope fixes (#2393) and Rockstar launch without internet (#2491); #2515 makes Bionic Steam find the bundled lsteamclient by the "proton-11.0-2 / 11.0-3" prefix, so new Proton rebuilds need no app update; #2454 set 2611-gn-7 (built on FEX-2611.1) as the default. | [doc] | report | [research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 3 | link 16; adds PR numbers to D1.14 and D1.28 |
-| XLD11 | Community graphics builds for the Adreno 830: VKD3D-Proton master 3.1-30b0eb9b (SeaNaxxx build, 24 Nov 2026) and an arm64ec 3.1-bfdb811c (17 Nov); weltenaichaos/FEX-D2-reforged 3.0b-arm64ec-fex (Oct 2026, frame-pacing and latency patches for GameNative); ShineeX1/A8xx-Mesa-Turnip "A830 Tuned" (Sep–Oct 2026, Vulkan 1.4.363, "EXPERIMENTAL"), which by date can only be a Mesa 26.3.0-devel snapshot. | [doc] | report | [research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 6 | link 15 (and 12); options for an Enhanced test only, beside VKD3D-Proton 3.1 and V30 |
 
 ## Logic
 
