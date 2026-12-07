@@ -51,7 +51,10 @@
     "model": "opus",
     "effort": "high",
     "time": "2026-12-07T17:55:35",
-    "session_id": null,
-    "from_session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P"
+    "session_id": "session_01SzSEKwazSZw5efYNf4vTh5",
+    "from_session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P",
+    "opened_status": "UNKNOWN",
+    "opened_checked_at": "2026-12-07T17:56:35",
+    "opened_why": "status '' is not one this skill knows: treat as not yet open, check again once"
   }
 ]
