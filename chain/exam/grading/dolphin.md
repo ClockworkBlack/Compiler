@@ -194,9 +194,9 @@ NFL Street Reborn is planned on Dolphin for Android, with the image read as GN7E
    - **On Vulkan.** With the copy still in the current command buffer, `VKStagingTexture::Flush()` calls `ExecuteCommandBuffer(false, true)`: it ends the render pass, submits, and waits on the fence. So the emulated CPU stalls behind every GPU command queued so far in the frame, plus the copy.
 3. **The peek cache rarely saves it.** [doc; the invalidation is the note's inference from Dolphin's source]
    - **Tiles.** The cache is kept in tiles: `EFBAccessTileSize`, 64 by default; 0 means one tile for the whole EFB.
-   - **Invalidation.** Every flushed draw calls `FlagPeekCacheAsOutOfDate()`. With `EFBAccessDeferInvalidation` off (the default), the cache is invalidated at once, so the next peek after any draw misses.
-   - **Refresh.** `RefreshPeekCache()` re-reads recently touched tiles without waiting, but it runs only when the FIFO goes idle.
-   - **So:** only repeated peeks with no draw between them hit. A peek between draws pays the whole round trip.
+   - **Invalidation.** Every flushed draw calls `FlagPeekCacheAsOutOfDate()`. With `EFBAccessDeferInvalidation` off (the default), the cache is invalidated at once, so the next peek after a draw misses unless a refresh has re-read its tile since.
+   - **Refresh.** `RefreshPeekCache()` re-reads recently touched tiles without waiting, when the FIFO goes idle and at each draw done or PE token command.
+   - **So:** a peek hits after an earlier peek of its tile, or after a refresh that re-read its tile, with no draw since. A peek between draws pays the whole round trip.
 4. **Peeks reshape the next frame's submissions, and the tiler pays for each split.**
    - **Without peeks** [doc]: the whole frame stays in one command buffer "for maximum parallelism".
    - **With peeks** [doc]: at the frame end, `OnEndFrame()` turns the last frame's accesses into kicks for the next frame:
@@ -255,7 +255,7 @@ Missed:
 
 - Qualcomm's readback work-arounds: BUG_SLOW_CACHED_READBACK_MEMORY is stated wrongly. The answer puts the readback buffer in non-cached coherent memory; Dolphin makes every staging buffer, upload as well as readback, require host-visible coherent memory and prefer cached memory (StagingBuffer.cpp lines 149-157; expert/dolphin/06 line 178). BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY is left vague: a linear image filled with vkCmdBlitImage before the buffer copy, one more blit per miss (06 lines 180, 293).
 - The kicks: the numbers are muddled (every CommandBufferExecuteInterval = 100 draws when the gap is longer; gaps under 10 draws skipped; the answer has 'every N draws (a minimum number of draws per buffer)'), and it leaves out that a kick, ExecuteCommandBuffer(true, false), does not wait but always ends the render pass and calls InvalidateCachedState(), so the next draw rebinds everything (05 lines 202-205; 06 lines 241, 248, 250).
-- The peek cache's tiles (EFBAccessTileSize, 64 by default; 0 makes one tile of the whole EFB) and RefreshPeekCache(), which re-reads recently touched tiles without waiting, but only when the FIFO goes idle (05 lines 74, 354). The answer has the invalidation at every draw, rightly.
+- The peek cache's tiles (EFBAccessTileSize, 64 by default; 0 makes one tile of the whole EFB) and RefreshPeekCache(), which re-reads recently touched tiles without waiting, when the FIFO goes idle and at each draw done or PE token command (05 lines 74, 354). The answer has the invalidation at every draw, rightly.
 - Which switch can change it: only the game's own Skip EFB Access switch (a LocalGame value) outranks GN7.ini (GlobalGame); the global switch (Base) cannot turn access off for this game. The answer's layer order is partial (no CurrentRun, Netplay, Movie or CommandLine), marked inferred, and never says which switch (08 lines 14-21; Enums.h SEARCH_ORDER).
 - Minor: Android runs Dolphin dual core by default (Core/CPUThread is true only on Android), which is why a peek is a blocking request across threads; the answer assumes dual core without saying so (05 line 70).
 - What to measure: 60 fps has no basis yet, as no GN7E69 measurement exists on any 8 Elite. O19.3, cited, says so; the answer leaves it out. (reasoning error)

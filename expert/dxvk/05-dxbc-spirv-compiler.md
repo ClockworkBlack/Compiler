@@ -75,7 +75,7 @@ The switch-over, all in DXVK and all first released in 3.0 (23 June 2026) [src: 
 
 What a user sees [src]:
 
-- Options removed with the old compilers: `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d11.invariantPosition`, `d3d11.floatControls` (`34a37f3c`), `d3d9.strictConstantCopies`, `d3d9.strictPow`, `d3d9.invariantPosition` (`0b600963`). A `dxvk.conf` that still sets them is ignored for those keys, with no warning; the stale keys still appear under "Effective configuration" in the log (`Config::logOptions()`).
+- Options removed with the old compilers: `d3d11.useDxbcSpirv` (`4ea92589`), `d3d9.useDxbcSpirv` (`0d72ff05`), `d3d11.invariantPosition`, `d3d11.floatControls` (`34a37f3c`), `d3d9.strictConstantCopies`, `d3d9.strictPow`, `d3d9.invariantPosition` (`0b600963`). A `dxvk.conf` that still sets them is ignored for those keys, with no warning; the stale keys still appear under "Effective configuration" in the log (`Config::logOptions()`).
 - `d3d11.forceVolatileTgsmAccess` became `d3d11.forceComputeLdsBarriers` (`54746cea`: "Misleading because that's not what's happening with the new compiler").
 - `d3d9.useFP16` now defaults to False (`94c313b5`: "Games are dumb and require mediump to actually be highp in too many places").
 - The shader cache (in [04](04-pipelines-and-shaders.md#4-the-shader-cache-dxvk_shader_cachecpp)) exists because conversion is now expensive enough to be worth caching, and it stores dxbc-spirv IR.

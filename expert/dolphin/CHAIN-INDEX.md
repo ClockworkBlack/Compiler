@@ -261,7 +261,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Reading, setting, and reacting to changes | (the file as a whole) |
 | 6. How game INI files reach the config system | (inside it) |
 | · 6.1 Matching a game | D19.344 |
-| · 6.2 Loading | D19.263 |
+| · 6.2 Loading | D19.263, D19.388 |
 | · 6.3 Saving | (the file as a whole) |
 | · 6.4 When the layers are loaded | D19.345 |
 | 7. What the tree ships for one game family: NFL Street | D19.346 |
@@ -330,7 +330,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.8 Tooling and tests | (by its parent section) |
 | · 4.9 The security wave | D19.360, D19.361, D19.362 |
 | · 4.10 Project policy | D19.131, D19.155 |
-| 5. Per release: notable changes between tags | D19.351, D19.361, D19.362 |
+| 5. Per release: notable changes between tags | D19.351, D19.361, D19.362, D19.387 |
 | 6. Open at the pin: pull requests that show direction | D19.363 |
 | 7. Who works on what (2026, non-merge commits) | **not cited yet**; staged as QYD22 |
 | 8. What to watch on a recent Snapdragon phone | D19.142, D19.143, D19.144 |

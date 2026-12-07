@@ -644,11 +644,11 @@ def _v41(ctx: Ctx):
     return not found, "; ".join(found) or "none, on either ref"
 
 
-@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5)"],
-       "refs/builds/banana-f7 holds build 4's tree plus patch 0016: rebuilt at 15:46 UTC on 5 Dec from session branch "
-       "ccr-026eea70-n7k5zm (fc32452, whose push touched banana/), it applies patch 0005 (the GPU clock floor that "
-       "follows the frame), 0015 (Automatic settings) and 0016 (the battery on the pace line) and does not pick "
-       "upstream PR #710's clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
+@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 5 plus patch 0016)"],
+       "refs/builds/banana-f7 holds build 5's tree plus patch 0016: rebuilt on 7 Dec as 16d7c53 from a push that "
+       "touched banana/, it picks upstream PR #710's clock floor (024b2509), applies 0015 (Automatic settings) and 0016 "
+       "(the battery on the pace line) and not patch 0005 (the GPU clock floor that follows the frame, withdrawn); "
+       "before it, 6be19c7 (5 Dec) held build 4 plus patch 0016 (chain D6.39, D6.110)",
        "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt; banana/patches, "
        "banana/withdrawn and banana/picks.tsv", "ref", network=True)
 def _v42(ctx: Ctx):
@@ -662,7 +662,7 @@ def _v42(ctx: Ctx):
     auto = "automatic settings" in info.lower()
     battery = "battery on the five-second pace line" in info
     foreign = _unheld_build_steps(ctx.root, info)
-    return (floor_patch and auto and battery and not pick and not foreign,
+    return (pick and not floor_patch and auto and battery and not foreign,
             f"{sha[:7]}, '{subject[:70]}'; PR #710's pick {'there' if pick else 'missing'}; patch 0005 "
             f"{'applied' if floor_patch else 'not applied'}; patch 0015 {'applied' if auto else 'not applied'}; "
             f"patch 0016 {'applied' if battery else 'not applied'}; "

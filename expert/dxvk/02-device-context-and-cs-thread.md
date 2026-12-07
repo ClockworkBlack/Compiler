@@ -272,7 +272,7 @@ Atomics are sequentially consistent almost everywhere since `3d0ac2e7` (June 202
 - **P3.** Fusing a clear into the next pass when the cleared image is also read (feedback loop) skips the needed barrier `[log]` `843b2004`; `flushClears()` now checks `feedbackLoop()`.
 - **P4.** `notify_one()` on a condition variable with several waiters (`m_condOnSync`) hangs the second waiter `[log]` `7e03c549`.
 - **P5.** Starting worker threads before the object they use is complete: the queue threads now start last (`736e80bedeb4`, "Fixes #6092").
-- **P6.** A GPU event or a D3D event query in the middle of a frame ends the render pass (`signalGpuEvent()`). On a tiler each split costs a store and a load of every attachment.
+- **P6.** A GPU event or a D3D event query in the middle of a frame ends the render pass (`signalGpuEvent()`). On a tiler each split costs a store of the attachments written and a load of those used (section 6.3).
 - **P7.** Assuming SDMA work runs on another queue: only with a dedicated transfer family (`hasDedicatedTransferQueue()`).
 - **P8.** Reading `GpuFlushTracker` as desktop behaviour on Turnip: weak hints are ignored there, and `Flush()` can be skipped (section 5).
 

@@ -332,7 +332,7 @@ Whether the fork build, the wrapper and winevulkan pass all of this through to a
 - **I2.** An extension is enabled only if one of its features is enabled (or it is passive). Switching off an extension's only feature removes the extension.
 - **I3.** Required features are checked on the enabled set, after the policy. A policy must never switch off a required feature.
 - **I4.** The device is created from a fresh query, not from the enumeration copy.
-- **I5.** Driver identity is the driver ID; vendor IDs are only for front-end masking and a few D3D9 caps.
+- **I5.** Driver identity is the driver ID; vendor IDs serve the D3D front ends (masking, DXGI's reported user-mode driver version, D3D9 caps and quirks such as the depth-bias value and alpha-to-coverage), adapter lookup and two hacks (the Steam Deck descriptor hack, D3D11's Intel driver on Windows), none for Qualcomm.
 - **I6.** Safe mode changes only the NVX extensions.
 
 ## Pitfalls

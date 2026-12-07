@@ -300,7 +300,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V30 | pass | STATE: Kit (the number of tests) | - | 376 tests, 58 in test_chain, test_search and test_verify; STATE.md says 376 and 58 |
 | V40 | skip | D16.38, L16.22, D16.54, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
 | V41 | skip | D18.63, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
-| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5) | - | needs the network (--refs) |
+| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 5 plus patch 0016) | - | needs the network (--refs) |
 
 Staged lines, by what the evidence says of them:
 - wrong as written (fold in the correction, not the line): none;

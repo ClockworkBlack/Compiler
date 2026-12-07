@@ -131,7 +131,7 @@ Linux limits a process to 65,530 memory maps by default [doc], and the owner's p
 | Same | Prewarm on, 7,563 stored keys | 52,284 (80%) two minutes after loading | Not stated |
 | Galaxy S25 SM-S931W (Android 17, system driver), Banana Native 0.3.25, no cap, unlocked frame rate, 15 Nov 2026 | Play | 57,807 (88%) in the last log line | Abort with `std::bad_alloc` |
 | The owner's Fold 7 (Qualcomm 512.800.39, Android 16), official v0.3.54 without the arena, 1 Dec 2026 | 19 minutes, 6 of them in play, 30 cap | 33,488 (51%) when play began, 40,705 (62%) at most | Killed in the background, not at the map limit |
-| Same phone, F7 build with the arena, 22:23 session | About 30 s in, at the title | 21,029 (32%); arena 142 blocks live, 0 refused | Closed for memory later in the save load, with 626 arena blocks live and none refused |
+| Same phone, F7 build with the arena, 22:23 session | About 30 s in, at the title | 21,029 (32%); arena 142 blocks live, 0 refused | Closed by Android later in the save load, most likely for memory [inferred; corrected 7 Dec 2026: the log stops with no crash or GPU-hang line, chain D5.12], with 626 arena blocks live and none refused |
 
 The Odin 3 and S25 rows are [8E]; the owner's rows are [F7]. On the owner's older driver the arena refused no block in the 22:23 session [F7], but no long session with it has been logged there.
 

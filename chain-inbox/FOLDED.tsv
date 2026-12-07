@@ -4699,3 +4699,4 @@ ZSD3	D11.279	2026-12-07	report: 13/02 section 2.1 and the silicon note C08, read
 ZUD1	D14.447	2026-12-07	src: a step 6 wave 4 fixer's new line (handoff/2026-12-06-merge/step6/fixout-J31/newlines.tsv row 1), read again at its sources by verifier Y16 (accept), 7 Dec 2026; D14.60's page has no room for the correction
 ZVD1	D19.387	2026-12-07	src: a step 6 wave 4 fixer's new line (handoff/2026-12-06-merge/step6/fixout-J45/newlines.tsv row 1), read again at its sources by verifier Y23 (amended), 7 Dec 2026; D19.199's page has no room for the correction
 ZVD2	D19.388	2026-12-07	src: a step 6 wave 4 fixer's new line (handoff/2026-12-06-merge/step6/fixout-J45/newlines.tsv row 2), read again at its sources by verifier Y23 (amended), 7 Dec 2026; D19.263's page has no room for the correction
+ZWD1	D6.110	2026-12-07	repo: git ls-remote and git show 16d7c53:build-info.txt read by the lead, 7 Dec 2026 (11 'pick' lines, 15 patch lines); first found by verifier Y19

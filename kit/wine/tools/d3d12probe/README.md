@@ -16,7 +16,7 @@ It reports:
 
 ## Get it
 
-The **F7 proton-wine build** workflow builds it on every push that changes `kit/wine`: the run's artifact **f7d3d12probe** is a zip with `f7d3d12probe.exe`, this README and `SHA256SUMS`. The program is not stored in this repository.
+The **F7 proton-wine build** workflow builds it on every push that changes `kit/wine`: the run's artifact **f7d3d12probe** is a zip with `f7d3d12probe.exe`, `wavecheck.hlsl`, this README and `SHA256SUMS`, kept 30 days. The program is not stored in this repository.
 
 ## Run it in GameNative
 

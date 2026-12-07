@@ -109,7 +109,7 @@ The 1 December log could not say whether the phone was charging, what the batter
 | Frame-rate vote | The runner marks its window as fixed-source (video). Android's compositor spares only default-compatibility game windows from touch boost, and the log's main screen sat at 120 Hz with on-screen controls shown. Vote with the default compatibility and turn touch boost off | Plausible, not shown. Test with a controller first |
 | Compile threads | Put the background compile threads in their own performance-hint session marked "prefer power efficiency" | The phone reports the mode; its effect is unproven |
 | Honest work reports | In menus every report reads "exactly on target", so the system never sees slack. `DM_VK_ADPF_SPAN=100` with `DM_VK_GPU_FLOOR_PERIOD=33.3` reports the real frame span | An existing switch; A/B it |
-| Fewer render passes | The 3D scene had about 660 to 900 render passes a frame, tied in the log to mesh draws done through compute | Upstream's code; follow their work |
+| Fewer render passes | The 3D scene had about 660 to 900 render passes a frame, which the log does not tie to mesh draws done through compute (corrected 7 Dec 2026: the passes split for them are about 2.3 % of the passes, chain D18.194) | Upstream's code; follow their work |
 
 ## 7. Order
 
