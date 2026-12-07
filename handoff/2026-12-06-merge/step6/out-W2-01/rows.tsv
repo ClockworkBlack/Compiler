@@ -28,3 +28,5 @@ L5.32	partly	chain show D5.65, D5.67 (02:43:47 to 02:57:21, 34.1 to 25.2 °C), D
 L5.33	ok	chain show D5.60, D5.82, D5.83, D5.101, D5.102, D5.221, D10.61, D10.62, D10.174; research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log:1244 (compile line, MemAvailable 922 MiB); research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:2827 (MemAvailable 1090)	none	none
 L5.34	ok	chain show D5.81, D5.64, D5.91, D5.92 (recording start to GPU end 46.0-54.2 ms), D5.93, D5.202, D5.216	none	none
 L5.35	ok	chain show D5.97 (15-24 °C in play, 15 from 03:34; 20.6 - 15 = 5.6 °C), D5.98, D5.99, D5.87, L5.66, L5.72	none	none
+L5.36	ok	chain show D5.107, D5.108, D5.9, D5.10, D5.52, L5.4, L5.73; recomputed: title 51 to 48 % over 9.9 min on 17.1 Wh = 2.1-4.1 W; play 45 to 28 % over 27.2 min = 6.0-6.8 W; 0.83 points a minute = 8.5 W; timeline.tsv run-a: first status 3 at 01:47:08 (minute 13.6 from 01:33:35), 331 status-3 lines, 93.4 % at headroom 0.98 or more, max 1.03	none	none
+L5.38	ok	chain show D5.84, D5.222, D5.18, D5.229, D5.74 (0.71 to 0.84 in 10 s = 3.9 °C on the 30-degree scale)	none	none
