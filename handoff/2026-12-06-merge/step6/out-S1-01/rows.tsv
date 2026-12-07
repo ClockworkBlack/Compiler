@@ -1,1 +1,7 @@
 id	verdict	sources_read	finding	fix
+C1.7	ok	chain L1.16 L1.7 D15.15 D17.9 L17.16 O17.12 D13.32 D8.18 L8.8; research/02-cutting-edge-fixes-build-vs-use-roadmap.md sections 3.1, 3.5, lines 14,68,120,146	none	none
+C1.9	ok	research/02-...roadmap.md section 7; D1.23 D16.53 D1.28 L12.6 D17.35 D8.27; kit/manifests/gtav-legacy.json:63-68,126-137; kit/watch/projects.json:66-82; kit/gamenative/README.md:32; kit/gamenative/patches/0003; kit/wine/ENHANCED.md step 2 item 5; research/fps/04 'What changes'	none	none
+C2.5	ok	research/03 section 4.1/4.2; research/05 section 6.2; D2.28 L2.15 D7.31 D7.9 C7.6 D11.89 D11.12 L11.6	none	none
+C2.7	ok	D2.5 D2.6 D2.29 D2.32 L2.10 L2.12 O9.9 O19.10; kit/manifests/soh-oot-n64.json:28-30	none	none
+L2.16	ok	D2.29 D2.9 D8.27 L15.6 D2.31 D2.30 D2.12 D2.22; research/05 section 8 open question 1	none	none
+L2.17	partly	D2.79 D3.36 D2.12 C2.1	D2.79 and D3.36 are the projects' own README claims [other] (Rayman Origins 60 fps on a Galaxy S23); D3.36 gives Recompia no frame rate at all, only an on-phone build time and its Turnip use. 'show the native-APK rung works' overstates that.	The ports that already ship as native Android APKs (Rayman Origins, which its README says runs at 60 fps on a Galaxy S23 [other]; Recompia, whose README gives a build time on a Snapdragon 8 Gen 3 and no frame rate [other]) suggest, on the projects' own word, that the native-APK rung can work on older Snapdragon phones; none has been run on the Fold 7, so rung 1 stays a plan here

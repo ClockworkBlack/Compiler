@@ -1,0 +1,5 @@
+id	verdict	sources_read	finding	fix
+C7.6	ok	kit/f7kit/stats.py:80-176 (wilson, late_events, late_pct_95, FLOOR_MIN_MINUTES); chain D20.79, D11.89, D7.51, D7.14, D7.31	none	none
+C7.7	ok	kit/wine/ENHANCED.md step 5 and stop rules; research/adreno-830/README.md:359 (4.1 table, corrected 3 Dec); chain D7.32, D17.26, D17.33, D8.24, L7.15, O7.3	none	none
+C7.8	ok	research/fps/07-proving-a-30-fps-floor.md section 5 (Length, Repeats rows); chain L20.39, C20.3, L7.41	none	none
+L7.2	wrong	research/fps/02-fold-7-heat-power-and-samsung-limits.md:11 (58 fps uncapped is the result, not the share); chain D5.8 (median 51.75 %, about 52 %), D5.228	Row says "At the median 58% a 30 cap needs about 58 fps". The median retention is 52 % (D5.8); 30/0.58 would be about 52 fps, and the row's own 77 and 38 fps only fit 52 %.	Replace "At the median 58%" with "At the median 52%"
