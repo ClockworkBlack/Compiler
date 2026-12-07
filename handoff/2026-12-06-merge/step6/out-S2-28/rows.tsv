@@ -29,3 +29,8 @@ D8.16	ok	kit/wine/README.md L18 (patch 0006 row); expert/fex/09 L189, L197; rese
 D8.40	partly	kit/wine/README.md patch table rows 0001-0012 and 'What the phone has shown' (L18-33 region)	Source cell reads 'its patch table, rows 0007, 0006, 0007': row 0007 is named twice and row 0004 (the 7013 'off unless asked for' statement) is missing; the facts in the Fact cell match the README.	Source cell: replace 'rows 0007, 0006, 0007' with 'rows 0004, 0006, 0007'.
 D8.41	ok	kit/wine/README.md L125 (Package 7014) and patch rows 0010-0012; kit/wine/ENHANCED.md L23	none	none
 D8.49	ok	kit/wine/patches/0006-*.patch L7-9; expert/fex/09 L189, L196-197, L429; audit/2026-12-05/05-grading-exam.md F6 (commit 312ec05 not in this checkout, recorded there)	none	none
+D8.50	ok	kit/gamenative/patches/0004-show-steam-cd-key.patch L36-48, L79-85, L122-129; audit/2026-12-04-grading/04-apps-emulators.md L72-78; kit/tools/steam-cdkey/README.md L25; kit/gamenative/README.md L24; raw JavaSteam master AsyncJob.kt L28 (var timeout)	none	none
+D8.51	ok	kit/gamenative/FULL-STEAM.md L22-23, L52-53 (route C, 3 Dec: manifest 1769731672, updater 29 Jan 2026, steamwebhelper message)	none	none
+D8.52	ok	raw GameNative at 4e1ccf5: FEXCoreManager.java APP_CONFIG_EXE_NAMES (holds the three Rockstar names, no Launcher.exe), RockstarHelperDeployment.kt L25-26 (rgscstub.exe as Launcher.exe), WineUtils.java L181 (SocialClubHelper.exe overrides)	none	none
+D8.53	ok	research/fps/notes/gap-gtav-enhanced.md L19, claims 12, 20-22	none	none
+D8.54	ok	research/fps/06-memory-and-platform-stability.md section 4.2 L169	none	none
