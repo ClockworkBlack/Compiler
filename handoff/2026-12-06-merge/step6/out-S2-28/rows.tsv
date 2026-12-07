@@ -13,3 +13,13 @@ D7.195	ok	research/objects/01-symptoms-causes-fixes.md section 4.3 L318	none	non
 D7.196	ok	research/objects/03-settings-profile.md L123 (section 7); fps/notes/ocarina-banana-state.md banana-state-21; raw Kaoz625/BananaNative tag v0.3.54 dm/games/0400486024DEC000/README.md measured paragraph	none	none
 D7.197	ok	research/fps/04-gta-v-in-gamenative.md section 2 L53-63	none	none
 D7.198	ok	research/fps/04-gta-v-in-gamenative.md section 2 L65	none	none
+M7.1	ok	research/fps/05-frame-pacing-frame-generation-upscaling.md section 2 L43-78; chain show D20.68	none	none
+O7.1	ok	chain show D7.12, D5.42, D7.67, O7.3; kit/f7kit/heat.py (heat check reads caps)	none	none
+O7.2	unsure	grep of research/, expert/, kit/, banana/ and research/pool for f906fa0, 41b24b42 diff, vka_present, +144/+187/+1,020: nothing; Kaoz625/BananaNative compare via GitHub API refused (no access in this session). 41b24b42ee as v0.3.54 mirror is confirmed (research/objects/03 L17)	The commit f906fa0, the three files and their line counts (+144, +187, +1,020) are in no source I can open; row also cites no source.	Add a Source note giving where f906fa0 and the diffstat were read, or mark 'report only'.
+O7.3	ok	chain show D5.42, D5.105, D7.67, D7.12, L5.37, C5.14, O9.21, C7.7, L7.15	none	none
+O7.4	ok	research/fps/notes/verification/cross-framegen-upscaling.verify.md framegen-upscaling-10 (test devices Lenovo Legion Y700 Gen 5 and Xiaomi phone, 8 Elite Gen 5, Android 17); chain show D7.79, L7.45	none	none
+O7.5	ok	chain show D7.173, D7.174	none	none
+O7.6	ok	chain show D7.136, D10.263, D7.29, D10.268, D7.168	none	none
+O7.7	ok	chain show D10.228, D5.379, L7.61	none	none
+O7.8	ok	chain show D20.57 (lag-1 0.82-0.95 and 0.55)	none	none
+O7.9	ok	chain show D7.65, D7.113, D20.30, D20.24, L7.51, L7.41	none	none
