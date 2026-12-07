@@ -1,0 +1,2 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-J07/edits.jsonl	1	D1.5	source	accept	research/02 section 5.2 (L293, no link) and Sources (L460 'YouTube: related test', g1dnYtkGTp0); research/adreno-830/notes/emulator-ecosystem.md header (researched 3 Dec 2026), section 'Dolphin on the Adreno 830 (NFL Street Reborn)' L220 (ImRetroidGaming link, 'search snippets only')	Every added claim checks: 5.2 has no link, the note of 3 Dec links the same URL as ImRetroidGaming from snippets only, 02's source list calls it 'related test'; [lead] still fits	
