@@ -2,19 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 40; not cited: 6.
-- Sections: 494; in the chain: 294; not cited yet: 200.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 185 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Files: 46; cited by the chain: 43; not cited: 3.
+- Sections: 494; in the chain: 302; not cited yet: 192.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 177 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the FPS research
 - `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
-- `notes/gtav-gamenative-state.md`: GameNative: current state and every performance-relevant feature and setting (GTA V track)
 - `notes/verification/README.md`: Fact-check files
-- `notes/verification/cross-android17-platform.verify.md`: Verification of cross-android17-platform.md (adversarial check, 2 December 2026)
-- `notes/verification/cross-framegen-upscaling.verify.md`: Verification: frame generation and upscaling on an Adreno 830 phone
 
 ## Files
 
@@ -394,7 +391,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TMD20 |
-| Claims | D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399 |
+| Claims | D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399, D7.125, D7.126, D7.127 |
 | Verbatim quotes | **not cited yet**; staged as research-fps-link5-03 |
 | Measurement tables | (inside it) |
 | · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet**; staged as TMD21 |
@@ -417,7 +414,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD46 |
-| Claims | D5.400, D5.401 |
+| Claims | D5.400, D5.401, D7.128, D7.129, D7.130, D7.131 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD46 |
 | Measurement tables | D5.402 |
 | Levers | **not cited yet**; staged as TSD58 |
@@ -484,11 +481,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as research-fps-link16-01 |
-| Claims | **not cited yet**; staged as TRD12, TZD1, TZD10, TZD3 … |
+| Claims | D7.148 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TUD10, TUD11, TUD7, TUD8 … |
-| Measurement tables | **not cited yet**; staged as TRD12, TRD19, TRD21, TTD3 … |
+| Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | **not cited yet**; staged as TRD19, TTD3 |
-| · GTA V Enhanced (Steam 3240220), Adreno 830 devices | **not cited yet**; staged as TRD21, TTD4, TTD5 |
+| · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
 | · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12, TUD13 |
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
 | Levers | **not cited yet**; staged as YBD12, YBD13, YBD4 |
@@ -506,16 +503,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | (the file as a whole) |
+| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
-| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | (the file as a whole) |
+| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134 |
 | · B. Runs with stated settings | (the file as a whole) |
 | · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | (the file as a whole) |
 | · D. Ratios | D5.463 |
 | Levers | (the file as a whole) |
 | Contradictions with the earlier reports | (the file as a whole) |
-| Dead ends | (the file as a whole) |
+| Dead ends | D7.149 |
 | Open questions | (the file as a whole) |
 | Sources | (the file as a whole) |
 
@@ -675,7 +672,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Ledger | (inside it) |
 | · 1. Position on holding 30 fps, targets and edition choice | **not cited yet**; staged as research-fps-link7-04 |
 | · 2. Where the time goes | D5.419 |
-| · 3. Measurements and database figures | **not cited yet**; staged as TRD19, TVD5, TVD6 |
+| · 3. Measurements and database figures | D7.147 |
 | · 4. Container, Wine and launcher settings | **not cited yet**; staged as TSD12 |
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
 | · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3, YCD4, YCD5 |
@@ -708,7 +705,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4. Settings and their effect | **not cited yet**; staged as TWD19 |
 | · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
 | · 6. Thermal behaviour | **not cited yet**; staged as RD18 |
-| · 7. Memory limits that end sessions | **not cited yet**; staged as TPD5, TXD1, TXD2, TXD3 … |
+| · 7. Memory limits that end sessions | D7.150, D7.151, D7.152 |
 | · 8. Frame generation and upscaling | **not cited yet**; staged as TXD10, TXD6, TXD7, TXD8 … |
 | · 9. Drivers and mesh shaders | D11.96, D12.346, D18.131 |
 | · 10. Shader compilation and first start | **not cited yet**; staged as TXD11, TXD12, TXD13 |
@@ -734,9 +731,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | **not cited yet**; staged as TTD11, TTD12, TTD13, TTD14 … |
+| Verdicts | D7.135, D7.136 |
 | Corrections the final report needs | **not cited yet**; staged as TRD24 |
-| New findings (not in the researcher's notes) | **not cited yet**; staged as TSD17, TTD17, TTD18 |
+| New findings (not in the researcher's notes) | D7.137 |
 | Working notes | **not cited yet**; staged as research-fps-link10-02 |
 
 ### notes/verification/cross-framegen-upscaling.verify.md
@@ -748,7 +745,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Claims | **not cited yet**; staged as YAD10 |
-| New findings | **not cited yet**; staged as TMD4, TXD18, TXD19, TXD20 … |
+| New findings | D7.153 |
 
 ### notes/verification/cross-memory-stability.verify.md
 
@@ -758,8 +755,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | (the file as a whole) |
-| New findings (not in the researcher's notes, or correcting them) | (the file as a whole) |
+| Verdict table | D7.158 |
+| New findings (not in the researcher's notes, or correcting them) | D7.159 |
 | Could not be opened | (the file as a whole) |
 
 ### notes/verification/cross-pacing-measurement.verify.md
@@ -806,7 +803,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D5.415 |
-| New findings (not in the researcher's notes) | D5.416, D5.417, D5.418 |
+| New findings (not in the researcher's notes) | D5.416, D5.417, D5.418, D7.124 |
 | Not re-opened or not reachable | (the file as a whole) |
 
 ### notes/verification/gap-gtav-enhanced.verify.md
@@ -919,6 +916,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D5.420 |
-| New findings the researcher missed | D5.421 |
+| Verdicts | D5.420, D7.154, D7.155 |
+| New findings the researcher missed | D5.421, D7.156, D7.157 |
 | Not done | **not cited yet**; staged as research-fps-link18-02 |

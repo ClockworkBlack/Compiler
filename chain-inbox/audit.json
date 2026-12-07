@@ -43925,31 +43925,10 @@
    "from": ""
   },
   {
-   "id": "TSD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A One UI 7 beta report that Game Booster's \"FPS toggle limits games to 60 FPS\" was seen only as a search snippet of a Samsung community thread; no page was opened.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Dead ends\"",
-   "belongs_to": "link 7; no chain line; needs the thread",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TSD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43974,7 +43953,7 @@
    "id": "TSD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43997,85 +43976,10 @@
    "from": ""
   },
   {
-   "id": "TSD40",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.21: compare before folding in"
-   ],
-   "text": "Smartprix on reviewers' Fold 7s: BGMI's 90 fps mode in the \"high 80s even after 30 to 40 minutes\" at 35–36 °C (17 Jul 2025); after several months, BGMI about 119 fps at 37–39 °C and Genshin Impact 50–55 fps on average (29 Mar 2026). No fps-over-time log; room not stated.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.21 (capped native games need not throttle)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD41",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.21: compare before folding in"
-   ],
-   "text": "Digit measured BGMI at 88–90 fps and Genshin Impact at 58–60 fps on a reviewer's Fold 7; SlashGear saw about 55 fps on average in 60 fps games. Methods and session lengths not stated.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.21",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD42",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.21: compare before folding in"
-   ],
-   "text": "Tech Advisor's reviewer saw \"throttling and slowdowns\" on a Fold 7 in Wuthering Waves at 60 fps with maximum settings, which a Galaxy S25 Ultra handles (25 Jul 2025, UK hot weather).",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 7; the one game report of throttling at a 60 cap, against D7.21",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD45",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44100,7 +44004,7 @@
    "id": "TSD46",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44125,7 +44029,7 @@
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44147,37 +44051,10 @@
    "from": ""
   },
   {
-   "id": "TSD48",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.28, S11.6: compare before folding in"
-   ],
-   "text": "`device_config put game_overlay` is not adb-writable on current AOSP: `WritableNamespaces.java` lists 11 namespaces (adservices, captive_portal_login, connectivity, exo, nearby, netd_native, network_security, on_device_personalization, tethering, tethering_u_or_later_native, thread_network), and `game_overlay` is not one (aosp-mirror/platform_frameworks_base, branch main, read 4 Dec 2026). Not tried on a phone.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.28 and S11.6",
-   "links": [
-    7,
-    11
-   ],
-   "touches": [
-    "D7.28",
-    "S11.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD49",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44202,7 +44079,7 @@
    "id": "TSD50",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44224,62 +44101,10 @@
    "from": ""
   },
   {
-   "id": "TSD51",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.27: compare before folding in"
-   ],
-   "text": "In AOSP the game default frame rate is applied per UID when a game-category package comes to the top, and `debug.graphics.game_default_frame_rate.disabled` turns it off; it ranks below a maker's game-mode FPS interventions.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.27",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD52",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.28, O11.4: compare before folding in"
-   ],
-   "text": "Game Mode interventions are skipped when an app declares its own game-mode support in `game_mode_config`, and an app can opt out with `android:allowGameFpsOverride=\"false\"` or `android:allowGameDownscaling=\"false\"`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.28 and O11.4 (whether either runner opts out is unread)",
-   "links": [
-    7,
-    11
-   ],
-   "touches": [
-    "D7.28",
-    "O11.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44305,7 +44130,7 @@
    "id": "TSD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44331,7 +44156,7 @@
    "id": "TSD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44357,34 +44182,10 @@
    "from": ""
   },
   {
-   "id": "TSL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:80",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`adb shell cmd game set --fps` is the only Game Mode frame-rate route left from adb: the `device_config put game_overlay` route Google documents is not on AOSP's adb allowlist, so a test of Android's own cap stays S11.6's vote, judged as a panel-rate test (C7.9).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.9)",
-   "links": [
-    7,
-    11
-   ],
-   "touches": [
-    "C7.9",
-    "D7.28",
-    "S11.6"
-   ],
-   "from": "TSD48, TSD25, D7.28, S11.6"
-  },
-  {
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:73",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44407,7 +44208,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:87",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44430,7 +44231,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:88",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:80",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44451,7 +44252,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:89",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:81",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44496,87 +44297,10 @@
    "from": ""
   },
   {
-   "id": "TTD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "GameNative's GTA V Enhanced telemetry (180 days to 1 Dec 2026): Galaxy S25+ 108 sessions, 62 % playable, median 78 fps (its Legacy median is 32); Galaxy S25 Edge 32 sessions, 31 %, no median. Quote re-read in the fact-check (gamenative-state-31, \"Table read in full (161 devices)\").",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"GTA V Enhanced (Steam 3240220), Adreno 830 devices\"",
-   "belongs_to": "link 7; adds to D7.13 and TRD21 (staged: the S25 Ultra's and Odin 3's Enhanced rows)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "GameNative's GTA V Enhanced telemetry, other Adreno 830 rows (sessions, playable, median): HONOR Magic V5 32, 50 %, 47 fps; HONOR Magic7 Pro 32, 69 %, 34; OnePlus PLQ110 69, 41 %, 38; nubia NX789J 82, 52 %, 53; Lenovo TB322FC 48, 33 %, 119; Galaxy S25 13, 85 %, none. Only the Lenovo's 119 was re-read in the fact-check.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"GTA V Enhanced (Steam 3240220), Adreno 830 devices\"",
-   "belongs_to": "link 7; adds to D7.13",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13, D7.38: compare before folding in"
-   ],
-   "text": "In GameNative's telemetry (1 Dec 2026) the heavier Enhanced edition has higher medians than Legacy on the same devices: AYN Thor 51 against 34 fps, AYN Odin 3 57 against 36, Galaxy S25 Ultra 59 against 31. Re-read in the fact-check (gtav-measurements.verify, new finding 8).",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026)\"",
-   "belongs_to": "link 7; adds to D7.13 and D7.38",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13",
-    "D7.38"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44602,7 +44326,7 @@
    "id": "TTD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44623,7 +44347,7 @@
    "id": "TTD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44649,7 +44373,7 @@
    "id": "TTD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44674,7 +44398,7 @@
    "id": "TTD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44697,60 +44421,10 @@
    "from": ""
   },
   {
-   "id": "TTD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Android 17's memory limiter at android-17.0.0_r1 (`CP2A.260605.016`, One UI 9's base) works per process from `/vendor/etc/memory-limiter-config.xml` and is off when that file is missing; its documented example gives a visible process 8,192 MiB of memory plus 4,096 MiB of swap at a MemTotal of 14,336 MiB or more (6,144 plus 3,072 MiB from 10,240 MiB), and kills it 30 s after anonymous memory plus swap passes the two limits' sum (12,288 MiB for the 16 GB row).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-   "belongs_to": "link 7; adds to D7.29 (its per-process r1 limiter, now with the example's numbers and the kill rule); overlaps TRD24 (the first release's per-process example: 8,192 MiB plus 4,096 MiB of swap from a MemTotal of 14,336 MiB, a kill 30 s after the sum is passed)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "The `am memory-limiter` shell at android-17.0.0_r1 has only `status` (prints \"disabled\", or \"enabled\" with the four limits), `ignore` with one UID or none or all, and `manual` with a PID and a value or none: no `status version` and no `manual ... max`, and only one ignored UID at a time.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-   "belongs_to": "link 7; corrects TSD1 and TSD17 (staged) for One UI 9's base; adds to D7.29",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44778,7 +44452,7 @@
    "id": "TTD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44800,35 +44474,10 @@
    "from": ""
   },
   {
-   "id": "TTD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "android-17.0.0_r1's MemoryLimiter.java reads two DeviceConfig keys in namespace `activity_manager`, `memory_limiter_disable_limits` and `memory_limiter_disable_kill`, both default false, and is also gated by a build flag; whether adb may set them on One UI 9 is untested.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 7; adds to D7.29 (a possible switch if the limiter ever bites)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44854,7 +44503,7 @@
    "id": "TTD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44876,31 +44525,10 @@
    "from": ""
   },
   {
-   "id": "TTD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Samsung Members thread (28 Mar 2025, One UI 7 beta, Galaxy S23), opened by the fact-check: with Game Booster's FPS setting at 60 \"both game FPS and refresh rate lock to 60 Hz\", and only turning the toggle off allows more; what a 30 or 40 setting does to the panel is not reported.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 7; answers TSD26 (staged as a lead: the thread was opened here)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TTD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44924,55 +44552,10 @@
    "from": ""
   },
   {
-   "id": "TTL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's medians are not gameplay rates: the heavier Enhanced reads higher than Legacy on the same devices (59 against 31 on an S25 Ultra), and one device can sit under two titles with different medians (the Thor 34 and 58). They count menus and loading, so no Fold 7 target can lean on them.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (D7.13)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13",
-    "D7.38"
-   ],
-   "from": "TTD6, TTD7, D7.13, D7.38"
-  },
-  {
-   "id": "TTL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On One UI 9's base the memory limiter would not touch Ocarina at its about 9–10 GB on the owner's 16 GB phone unless Samsung ships the vendor file, and even by the example's numbers the process is killed only past 12,288 MiB of memory plus swap; the check after any update is `am memory-limiter status`, not `status version`.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (D7.29)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D3.11",
-    "D7.29"
-   ],
-   "from": "TTD13, TTD14, D3.11, D7.29"
-  },
-  {
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44995,7 +44578,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45490,178 +45073,10 @@
    "from": ""
   },
   {
-   "id": "TUD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.38: compare before folding in"
-   ],
-   "text": "GameNative's crowd telemetry has a third title, \"Grand Theft Auto V\" (store not stated; 180 days to 1 Dec 2026): AYN Thor 387 of 670 sessions playable (58 %), median 58 FPS, against 34 FPS (3,737 sessions, 67 %) for the same handheld under \"Legacy\"; AYN Odin 3 124 of 214 (58 %), median 31 FPS.",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.38: on one handheld the median moves 34 to 58 between two titles of the same game, so the 30–32 cluster is a setting or a cap, not hardware; overlaps TTD7 (the third GTA V title's AYN Thor and Odin 3 rows)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.38"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "GameNative's GTA V Enhanced telemetry beyond TZD10 (180 days to 1 Dec 2026, uncontrolled): Adreno 830 device medians span 29 to 119 FPS: nubia NX789J 82 sessions, 52 %, 53; OnePlus PLQ110 69, 41 %, 38; OnePlus Pad 3 60, 65 %, 42; Lenovo TB322FC 48, 33 %, 119; HONOR Magic7 Pro 32, 69 %, 34; realme GT 7 Pro 13, 92 %, 29.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.13 and TZD10 (staged): a fourfold spread on one GPU, so the Fold 7's 108 says nothing about gameplay; overlaps TTD5 (the Enhanced telemetry's nubia NX789J, OnePlus PLQ110, Lenovo TB322FC and HONOR Magic7 Pro rows)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.25: compare before folding in"
-   ],
-   "text": "DroiX's retailer blog (10 Apr 2026, updated 4 Sep 2026) lists GTA V (Epic, Winlator, 720p Normal) at \"40+\" FPS on an AYN Odin 3, in a \"Verified Game Performance Benchmarks\" table with no method, version or duration.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; weaker than D7.25's Lenovo Y700 Gen 4 figure (\"just above 40\") and most likely the same relay",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.25: compare before folding in"
-   ],
-   "text": "— Two video titles by one channel show GTA V tests on a Lenovo Legion Y700 Gen 4 (Snapdragon 8 Elite) in GameHub, one naming GameHub 6.2.1 and \"Turnip Driver v26.2.0 B10\"; no frame rate or duration could be read, so report 10's \"40-55 fps, 27-minute test\" has no readable source. Needs the videos themselves.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; leaves report 10's figure unproven (D7.25 holds the only readable same-chip figure)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "Uploaders' video titles claim GTA V runs on Snapdragon 8 Elite phones, one \"1080P 60FPS\" on a realme GT 7 Pro in \"Winlator Amod\", others on an iQOO 13 and a 16 GB 8 Elite phone in GameHub 5.3.5; none gives a readable method, lows or session length.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; title claims only; adds nothing to D7.13",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A user preset for the iQOO 13 (vivo I2401, Adreno 830) in a Winlator fork's issue (YurNLator #11, 20 Nov 2026) lists Proton 10.0-34 arm64ec, DXVK 3.0-1-gplasync-arm64ec, VKD3D 3.0b-2763dd2, turnip 27.0.0 and \"FPS:60\" for GTA V, with no resolution, preset, edition or duration.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; another app's stack (ARM64EC DXVK), not GameNative's; no floor evidence",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TUD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "ETA Prime, as Tom's Hardware relays it (5 Apr 2026): a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, Adreno 840, 24 GB, liquid cooling and fan) ran GTA V in GameHub \"at above 70 FPS, while reaching 100 FPS in indoor scenes\"; resolution and preset not stated.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; a newer chip with active cooling; with TRD16 (staged) the same test's Red Dead figures",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TUD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45684,37 +45099,10 @@
    "from": ""
   },
   {
-   "id": "TUD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.22, D7.25: compare before folding in"
-   ],
-   "text": "On the Xiaomi 17T Pro (Dimensity 9500, HyperOS 3, GameNative 1.3.0 own build, GTA V Legacy, 17 Oct 2026) a nearly empty battery cost about 5 fps (7 % against 70 % charge), and the phone's own performance mode made no difference in sustained play.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; adds a start condition beside D7.25: start a floor run well charged (the kit's start check has a battery-temperature mark, D5.22, no charge mark)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.22",
-    "D7.25"
-   ],
-   "from": ""
-  },
-  {
    "id": "TUD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45738,31 +45126,10 @@
    "from": ""
   },
   {
-   "id": "TUD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A GTA V testing guide for GameNative (tarikbc/gtav-android, main, `docs/guides/TESTING.md`, raw file read 4 Dec 2026) says GameNative logs `PowerMetrics: fps=...` every 5 s, which shows whether the game draws; GameNative's own source was not read for that line.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; a cheap \"is it drawing\" check over adb beside XVD11 and XVD13 (staged)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TUD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45780,35 +45147,10 @@
    "from": ""
   },
   {
-   "id": "TUD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.38: compare before folding in"
-   ],
-   "text": "GameNative telemetry for games like GTA V on Adreno 830 devices (180 days to 1 Dec 2026, uncontrolled): OnePlus PLQ110 Watch_Dogs 2 30 sessions, 93 % playable, median 30 FPS; Watch_Dogs 25, 44 %, 58; Devil May Cry 5 47, 89 %, 30; nubia NX799J GTA IV 29 of 57 playable; Lenovo TB322FC GTA IV 72 of 176, Mafia: Definitive Edition 29 of 69.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.38: the 30 FPS medians recur in other games, a cap again",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.38"
-   ],
-   "from": ""
-  },
-  {
    "id": "TUD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45834,7 +45176,7 @@
    "id": "TUD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45860,7 +45202,7 @@
    "id": "TUD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45886,7 +45228,7 @@
    "id": "TUD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45911,7 +45253,7 @@
    "id": "TUD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45936,7 +45278,7 @@
    "id": "TUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45959,7 +45301,7 @@
    "id": "TUL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46057,35 +45399,10 @@
    "from": ""
   },
   {
-   "id": "TVD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "A Facebook post of 21 Jun 2026 claimed \"GTA V a 90fps estables en Galaxy Z Fold7\" in GameHub 6.0.9 with GTA V Legacy; no settings, resolution or cap are given, and report 01 treats it as unverified",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 3",
-   "belongs_to": "link 7; adds to D7.13 (no controlled Fold 7 figure exists; this is not one)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TVD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46111,7 +45428,7 @@
    "id": "TVD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46136,7 +45453,7 @@
    "id": "TVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46157,7 +45474,7 @@
    "id": "TVD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46184,7 +45501,7 @@
    "id": "TVD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46209,7 +45526,7 @@
    "id": "TVL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46436,62 +45753,10 @@
    "from": ""
   },
   {
-   "id": "TZD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.8, D7.13: compare before folding in"
-   ],
-   "text": "GameNative's \"Will it run\" covers 6,422,148 sessions in the 180 days to 1 Dec 2026, on 1,327 devices, 80 GPUs and 40,069 games; a verdict needs 5 sessions: Broken under 10 % playable, Unreliable under 50 %, Great at 70 % or more with a median of 25 FPS or more, else Works; recent sessions, checked more strictly, count double (quoted with its date in the verification note, row 27).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D1.8 and D7.13 (by these thresholds the Fold 7's Legacy 67 % at 32 FPS would be Works; the app lowered it to Unreliable)",
-   "links": [
-    1,
-    7
-   ],
-   "touches": [
-    "D1.8",
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "GameNative's GTA V Enhanced telemetry (180 days to 1 Dec 2026) on Snapdragon 8 Elite devices: Galaxy S25 Ultra 193 sessions, 56 % playable, median 59 FPS; Galaxy S25+ 108, 62 %, 78; Galaxy S25 Edge 32, 31 %, no median; AYN Odin 3 412, 58 %, 57 (verification note, row 31).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 7; adds to TRD21 (staged; 29 Nov: S25 Ultra 194) and D7.13; overlaps TYD2 (the Galaxy S25 Ultra and AYN Odin 3 rows) and TTD4 (the Galaxy S25+ and S25 Edge rows)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TZD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46516,35 +45781,10 @@
    "from": ""
   },
   {
-   "id": "TZD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.13: compare before folding in"
-   ],
-   "text": "— No text source found on 2 Dec 2026 gives, for GTA V on a Snapdragon 8 Elite device, CPU and GPU utilisation or per-core load, a resolution-scaling test, a `-benchmark` run, or a bare-against-cooled comparison; nor a controlled GTA V run with stated settings on a Fold 7, S25 or S25 Ultra.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Dead ends\"",
-   "belongs_to": "link 7; adds to D7.13",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TZD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46569,7 +45809,7 @@
    "id": "TZL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46592,7 +45832,7 @@
    "id": "TZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47308,62 +46548,10 @@
    "from": "phone, Lossless.dll, a cool start"
   },
   {
-   "id": "TXD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11, D7.23: compare before folding in"
-   ],
-   "text": "At the stop of Banana Native issue #357 (AYN Odin 3, Adreno 830, Qualcomm's driver, Banana 0.3.26, `memory maps: 66085 of 65530`, an abort on a `vk-psoasync` thread) 49,707 of the 66,085 maps were outside the guest block: 14,060 scudo secondary heap maps (1,025 MiB, 73 KB a block) and their guard maps, about 32,000 in all; 9,069 `/kgsl` maps (239 MiB); 3,360 `/dmabuf` maps. The guest block's anonymous maps (12,604) and placed memory (3,774) stayed flat over the last minutes. Read in v0.3.54's `docs/reference/memory.md`, line 584.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-   "belongs_to": "link 7; adds to D7.23 (what fills the maps) and D3.11 (the 66,085); overlaps YOD1 (issue #357's map counts: 66,085 in all, scudo 14,060, kgsl 9,069, dma-buf 3,360)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D3.11",
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TXD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "Banana Native issue #265 (an Adreno 840 phone, Qualcomm's driver, v0.3.20 and v0.3.22): crashes at area changes after about 150 s at the map limit, with 30,764 of the 65,560 counted maps the guest block's anonymous maps (every unmap and pool give-back, never merged again) and 16,704 `/dev/kgsl` maps outside it. The merge was fixed on 14 Nov 2026 and not run on a phone; the kgsl maps stayed open. Read in v0.3.54's Ocarina game note, line 342.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-   "belongs_to": "link 7; adds to D7.23; the 65,560 is a log-line count (YAD7, staged)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47390,7 +46578,7 @@
    "id": "TXD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47416,7 +46604,7 @@
    "id": "TXD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47437,7 +46625,7 @@
    "id": "TXD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47462,7 +46650,7 @@
    "id": "TXD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47488,7 +46676,7 @@
    "id": "TXD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47514,7 +46702,7 @@
    "id": "TXD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47535,7 +46723,7 @@
    "id": "TXD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47560,7 +46748,7 @@
    "id": "TXD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47587,7 +46775,7 @@
    "id": "TXD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47612,7 +46800,7 @@
    "id": "TXD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47640,7 +46828,7 @@
    "id": "TXD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47665,7 +46853,7 @@
    "id": "TXD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47686,7 +46874,7 @@
    "id": "TXD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47707,7 +46895,7 @@
    "id": "TXD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47729,35 +46917,10 @@
    "from": ""
   },
   {
-   "id": "TXD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.10: compare before folding in"
-   ],
-   "text": "Banana Native's frame-rate notes (an entry of 17 Nov 2026 on the `android` branch, as the checker read it): on an AYN Thor (Adreno 740, Turnip, docked 1080p, generation x2 to 60) a game near 20 fps slowed within a minute (Orbitals 19 to 15 fps) while present latency grew from 83 to 163 ms; after the fix latency held at 55–57 ms, and frame generation still cost about 3 game fps (22 to 18.7, about 8 ms more a game frame, four times PR #518's 1.75–1.93 ms pass). The entry is not in the v0.3.54 tree.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/cross-framegen-upscaling.verify](../../research/fps/notes/verification/cross-framegen-upscaling.verify.md), \"New findings\"",
-   "belongs_to": "link 7; adds to D7.10 and XXD1 and YAD14 (staged): the cost in game frames, not the pass time",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47782,7 +46945,7 @@
    "id": "TXD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47807,7 +46970,7 @@
    "id": "TXD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47832,7 +46995,7 @@
    "id": "TXD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47854,61 +47017,10 @@
    "from": ""
   },
   {
-   "id": "TXD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.2: compare before folding in"
-   ],
-   "text": "Banana Native issue #58 (Galaxy Z Fold 8, Banana 0.2.5): last window 26.3 fps with GPU busy p50 / p90 36.5 / 39.3 ms, the replay's recording 16.8 ms a frame (its CPU 16.0) at 3,222 draws, the encoder on a core 15.8 ms: the GPU, not the replay thread, set the pace.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-   "belongs_to": "link 7; the CPU side beside D7.2's GPU times",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TXD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.19: compare before folding in"
-   ],
-   "text": "Banana Native issue #264 (Galaxy S25, Banana 0.3.22): the replay's recording took 54.9 ms a frame of wall time at 954 draws, its CPU 32.2 ms, the rest waiting for a command-buffer slot's GPU work (10.7 ms) and the encoder's drain (10.0 ms); the run made 4,309 pipelines, pruned the image cache 19 times and MemAvailable fell from 6,760 to 1,873 MiB, at thermal status 2 throughout with a 30 fps median.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-   "belongs_to": "link 7; adds to D3.19 (the same log's 17.8 fps last window)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D3.19"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47926,37 +47038,10 @@
    "from": ""
   },
   {
-   "id": "TXD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.4, D7.23: compare before folding in"
-   ],
-   "text": "Banana Native issue #127 (POCO 2510DPC44G, Snapdragon 8 Elite, 12 GB, Android 16, Banana 0.3.0, Turnip Banners-AIO v27.0.0 r3, 11 Nov 2026): a steady about 30 fps for about 5.5 minutes (frame 9,960) with the CPU capped near 1.5 GHz, then 0.3–10 fps at a scene change at 66,174 of 65,530 maps (fixed in v0.3.1); on Banana 0.2.8 the same game was killed by the low-memory killer after about 19 minutes. v0.3.0 skipped mesh draws, so its frame was lighter than today's. The 5.5 minutes and the 66,174 are in v0.3.54's `docs/reference/memory.md` line 537 and the game note line 344; the rest only in the issue.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 7; adds to D3.4 (Anka's 18 minutes is not the longest 12 GB session) and D7.23",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D3.4",
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47983,7 +47068,7 @@
    "id": "TXD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48009,7 +47094,7 @@
    "id": "TXD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48160,62 +47245,10 @@
    "from": ""
   },
   {
-   "id": "UBD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.4, D7.11: compare before folding in"
-   ],
-   "text": "The six Odin 2 runs killed at Lon Lon Ranch (Banana Native PR #700) ran at median 20.7–26.0 fps under their 30 cap, on a branch from v0.3.51 (`ba6094d`), which does not hold PR #524's 12 GB memory caps; #524 itself was still an open pull request on 2 Dec 2026, in the Preview line only through the v0.3.52-preview merge.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"Verdict table\"",
-   "belongs_to": "link 7; adds to D7.11 and D18.4",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D18.4",
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UBD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Google (Android developers blog, 19 Aug 2026): per-app memory limits started on Pixel devices, and \"Over the coming year, an increasing number of manufacturers will leverage\" them on devices from 4 GB to 16 GB+; an app over its limit \"will be slowed down and may be terminated\", zRAM swapping first.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-   "belongs_to": "link 7; adds to D7.29 and TSD18 (staged: Samsung has not said when); overlaps TTD29 (Google's post of 19 Aug 2026: the limits start on Pixel devices, other makers over the coming year)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "UBD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48241,7 +47274,7 @@
    "id": "UBD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48267,7 +47300,7 @@
    "id": "UBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48288,7 +47321,7 @@
    "id": "UBD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48313,7 +47346,7 @@
    "id": "UBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48340,7 +47373,7 @@
    "id": "UBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -69700,7 +68733,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 185,
+   "staged": 177,
    "nothing to fold in": 15
   },
   "research/gamenative": {

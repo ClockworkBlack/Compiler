@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 2012,
-  "logic": 240,
+  "data": 1976,
+  "logic": 237,
   "open": 147,
-  "checked_src": 936,
-  "checked_repo": 204,
+  "checked_src": 932,
+  "checked_repo": 200,
   "contradictions": 5
  },
  "slices": [
@@ -86040,35 +86040,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD26",
-     "kind": "D",
-     "line": 58,
-     "text": "A One UI 7 beta report that Game Booster's \"FPS toggle limits games to 60 FPS\" was seen only as a search snippet of a Samsung community thread; no page was opened.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 300
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Dead ends\"",
-     "belongs_to": "link 7; no chain line; needs the thread",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TSD27",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "With Samsung's bypass charging on, a Galaxy S23's draw at the wall fell from 17 W to 6 W in the same game (PCMag, 8 Feb 2023, relaying a video measurement); one 2023 guide reads the 6 W as a trickle charge.",
      "label": "[other]",
      "labels": [
@@ -86096,7 +86070,7 @@
     {
      "id": "TSD29",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "A reviewer fitting a controller found \"the Fold 7 is so thin that there was a gap between the phone and the back of the controller\" (Android Central).",
      "label": "[report]",
      "labels": [
@@ -86122,93 +86096,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD40",
-     "kind": "D",
-     "line": 61,
-     "text": "Smartprix on reviewers' Fold 7s: BGMI's 90 fps mode in the \"high 80s even after 30 to 40 minutes\" at 35–36 °C (17 Jul 2025); after several months, BGMI about 119 fps at 37–39 °C and Genshin Impact 50–55 fps on average (29 Mar 2026). No fps-over-time log; room not stated.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.21 (capped native games need not throttle)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD41",
-     "kind": "D",
-     "line": 62,
-     "text": "Digit measured BGMI at 88–90 fps and Genshin Impact at 58–60 fps on a reviewer's Fold 7; SlashGear saw about 55 fps on average in 60 fps games. Methods and session lengths not stated.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.21",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD42",
-     "kind": "D",
-     "line": 63,
-     "text": "Tech Advisor's reviewer saw \"throttling and slowdowns\" on a Fold 7 in Wuthering Waves at 60 fps with maximum settings, which a Galaxy S25 Ultra handles (25 Jul 2025, UK hot weather).",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 7; the one game report of throttling at a 60 cap, against D7.21",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD45",
      "kind": "D",
-     "line": 64,
+     "line": 60,
      "text": "SammyGuru's account of the Fold 7's third One UI 8.5 beta (firmware ZZD3, 13 Apr 2026) lists \"improved thermal management during gaming to reduce overheating\"; Samsung's notes were not read and no measurement of the effect was found.",
      "label": "[report]",
      "labels": [
@@ -86236,7 +86126,7 @@
     {
      "id": "TSD46",
      "kind": "D",
-     "line": 65,
+     "line": 61,
      "text": "On a Galaxy Tab S8 Ultra (One UI 8) `dumpsys performance_hint` reports `Hint Session Support: false`, so ADPF hint sessions do nothing on that Samsung firmware; it was not read on any 8 Elite phone.",
      "label": "[other]",
      "labels": [
@@ -86264,7 +86154,7 @@
     {
      "id": "TSD47",
      "kind": "D",
-     "line": 66,
+     "line": 62,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -86290,38 +86180,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD48",
-     "kind": "D",
-     "line": 67,
-     "text": "`device_config put game_overlay` is not adb-writable on current AOSP: `WritableNamespaces.java` lists 11 namespaces (adservices, captive_portal_login, connectivity, exo, nearby, netd_native, network_security, on_device_personalization, tethering, tethering_u_or_later_native, thread_network), and `game_overlay` is not one (aosp-mirror/platform_frameworks_base, branch main, read 4 Dec 2026). Not tried on a phone.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.28 and S11.6",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.28",
-      "S11.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD49",
      "kind": "D",
-     "line": 68,
+     "line": 63,
      "text": "Samsung's Game Booster per-game \"Customisations for individual games\" offered an FPS slider of 20, 30, 40, 50 and 60 on One UI 7 (SamMobile, 7 Feb 2025); not verified on One UI 8 or 9, a Fold 7 or a Vulkan-presenting runner.",
      "label": "[report]",
      "labels": [
@@ -86349,7 +86210,7 @@
     {
      "id": "TSD50",
      "kind": "D",
-     "line": 69,
+     "line": 64,
      "text": "Game Booster's optimisation modes are Performance, Standard and Battery saver (Gaming Hub › More options › Game Booster › Game optimization); since One UI 7 Performance is the old Labs \"high performance mode\" (Samsung UK, 19 Mar 2026), which Samsung says \"may use battery power faster\".",
      "label": "[vendor]",
      "labels": [
@@ -86375,66 +86236,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD51",
-     "kind": "D",
-     "line": 70,
-     "text": "In AOSP the game default frame rate is applied per UID when a game-category package comes to the top, and `debug.graphics.game_default_frame_rate.disabled` turns it off; it ranks below a maker's game-mode FPS interventions.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.27",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.27"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD52",
-     "kind": "D",
-     "line": 71,
-     "text": "Game Mode interventions are skipped when an app declares its own game-mode support in `game_mode_config`, and an app can opt out with `android:allowGameFpsOverride=\"false\"` or `android:allowGameDownscaling=\"false\"`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.28 and O11.4 (whether either runner opts out is unread)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.28",
-      "O11.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD53",
      "kind": "D",
-     "line": 72,
+     "line": 65,
      "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
      "label": "[report]",
      "labels": [
@@ -86463,7 +86267,7 @@
     {
      "id": "TSD54",
      "kind": "D",
-     "line": 73,
+     "line": 66,
      "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
      "label": "[report]",
      "labels": [
@@ -86491,7 +86295,7 @@
     {
      "id": "TSD58",
      "kind": "D",
-     "line": 74,
+     "line": 67,
      "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
      "label": "[other]",
      "labels": [
@@ -86518,27 +86322,9 @@
      "contradicts": []
     },
     {
-     "id": "TSL1",
-     "kind": "L",
-     "line": 80,
-     "text": "`adb shell cmd game set --fps` is the only Game Mode frame-rate route left from adb: the `device_config put game_overlay` route Google documents is not on AOSP's adb allowlist, so a test of Android's own cap stays S11.6's vote, judged as a panel-rate test (C7.9).",
-     "from_chain": [
-      "D7.28",
-      "S11.6"
-     ],
-     "from_staged": [
-      "TSD25",
-      "TSD48"
-     ],
-     "belongs_to": "link 7 (C7.9)",
-     "links": [
-      7
-     ]
-    },
-    {
      "id": "TSL2",
      "kind": "L",
-     "line": 81,
+     "line": 73,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -86556,7 +86342,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 87,
+     "line": 79,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -86565,7 +86351,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 88,
+     "line": 80,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -86574,7 +86360,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 89,
+     "line": 81,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -87060,95 +86846,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD4",
-     "kind": "D",
-     "line": 35,
-     "text": "GameNative's GTA V Enhanced telemetry (180 days to 1 Dec 2026): Galaxy S25+ 108 sessions, 62 % playable, median 78 fps (its Legacy median is 32); Galaxy S25 Edge 32 sessions, 31 %, no median. Quote re-read in the fact-check (gamenative-state-31, \"Table read in full (161 devices)\").",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "GTA V Enhanced (Steam 3240220), Adreno 830 devices",
-       "found_at_line": 129
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"GTA V Enhanced (Steam 3240220), Adreno 830 devices\"",
-     "belongs_to": "link 7; adds to D7.13 and TRD21 (staged: the S25 Ultra's and Odin 3's Enhanced rows)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD5",
-     "kind": "D",
-     "line": 36,
-     "text": "GameNative's GTA V Enhanced telemetry, other Adreno 830 rows (sessions, playable, median): HONOR Magic V5 32, 50 %, 47 fps; HONOR Magic7 Pro 32, 69 %, 34; OnePlus PLQ110 69, 41 %, 38; nubia NX789J 82, 52 %, 53; Lenovo TB322FC 48, 33 %, 119; Galaxy S25 13, 85 %, none. Only the Lenovo's 119 was re-read in the fact-check.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "GTA V Enhanced (Steam 3240220), Adreno 830 devices",
-       "found_at_line": 129
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"GTA V Enhanced (Steam 3240220), Adreno 830 devices\"",
-     "belongs_to": "link 7; adds to D7.13",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD6",
-     "kind": "D",
-     "line": 37,
-     "text": "In GameNative's telemetry (1 Dec 2026) the heavier Enhanced edition has higher medians than Legacy on the same devices: AYN Thor 51 against 34 fps, AYN Odin 3 57 against 36, Galaxy S25 Ultra 59 against 31. Re-read in the fact-check (gtav-measurements.verify, new finding 8).",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026)",
-       "found_at_line": 97
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026)\"",
-     "belongs_to": "link 7; adds to D7.13 and D7.38",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13",
-      "D7.38"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD7",
      "kind": "D",
-     "line": 38,
+     "line": 35,
      "text": "A third GameNative title, \"Grand Theft Auto V\" (store not stated, 82 devices), gives other medians than the Legacy entry: AYN Thor 387 of 670 sessions playable, 58 fps (34 under Legacy); AYN Odin 3 124 of 214, 31 fps (36 under Legacy); Samsung SM-F976N 189 of 237, 41 fps; Retroid Pocket 6 86 of 154, 59 fps.",
      "label": "[other]",
      "labels": [
@@ -87177,7 +86877,7 @@
     {
      "id": "TTD9",
      "kind": "D",
-     "line": 39,
+     "line": 36,
      "text": "Game Booster's resolution scaling is said to have broken some games' layouts, so report 01 advises setting the app to 100 % resolution in Game Booster; no source or device is given.",
      "label": "[lead]",
      "labels": [
@@ -87203,7 +86903,7 @@
     {
      "id": "TTD10",
      "kind": "D",
-     "line": 40,
+     "line": 37,
      "text": "On a Galaxy S25 Ultra the zRAM pool stayed at 16 GB whatever the RAM Plus setting (SamMobile, as reports 06, 07 and 11 carry it).",
      "label": "[8E]",
      "labels": [
@@ -87232,7 +86932,7 @@
     {
      "id": "TTD11",
      "kind": "D",
-     "line": 41,
+     "line": 38,
      "text": "samdb lists F966U1UESECZK2 as \"released November 7, 2026\" on bootloader binary 14, with all 21 regions on that build and no December build (read 2 Dec 2026); Samsung's security bulletin had no December entry, its November one revised on 2 Dec.",
      "label": "[report]",
      "labels": [
@@ -87260,7 +86960,7 @@
     {
      "id": "TTD12",
      "kind": "D",
-     "line": 42,
+     "line": 39,
      "text": "Verizon's Fold 7 update page: System Update 18 (5 Nov 2026, `CP2A.260605.016.F966USQUDCZJB`, October patch) \"provides performance improvements for your device\", with no detail of what changed; System Update 19 (17 Nov 2026, CZK2) is the newest listed.",
      "label": "[vendor]",
      "labels": [
@@ -87287,65 +86987,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD13",
-     "kind": "D",
-     "line": 43,
-     "text": "Android 17's memory limiter at android-17.0.0_r1 (`CP2A.260605.016`, One UI 9's base) works per process from `/vendor/etc/memory-limiter-config.xml` and is off when that file is missing; its documented example gives a visible process 8,192 MiB of memory plus 4,096 MiB of swap at a MemTotal of 14,336 MiB or more (6,144 plus 3,072 MiB from 10,240 MiB), and kills it 30 s after anonymous memory plus swap passes the two limits' sum (12,288 MiB for the 16 GB row).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-     "belongs_to": "link 7; adds to D7.29 (its per-process r1 limiter, now with the example's numbers and the kill rule); overlaps TRD24 (the first release's per-process example: 8,192 MiB plus 4,096 MiB of swap from a MemTotal of 14,336 MiB, a kill 30 s after the sum is passed)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD14",
-     "kind": "D",
-     "line": 44,
-     "text": "The `am memory-limiter` shell at android-17.0.0_r1 has only `status` (prints \"disabled\", or \"enabled\" with the four limits), `ignore` with one UID or none or all, and `manual` with a PID and a value or none: no `status version` and no `manual ... max`, and only one ignored UID at a time.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-     "belongs_to": "link 7; corrects TSD1 and TSD17 (staged) for One UI 9's base; adds to D7.29",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD15",
      "kind": "D",
-     "line": 45,
+     "line": 40,
      "text": "PPSSPP PR #23017 (merged 9 Nov 2026) fixed the loader's constructor and hid the custom-driver manager on API 37 and up; after a Galaxy S23+ owner on Android 17 reported custom drivers working (issue #23022), PR #23079 (merged 16 Nov 2026) removed that gate.",
      "label": "[doc]",
      "labels": [
@@ -87374,7 +87018,7 @@
     {
      "id": "TTD16",
      "kind": "D",
-     "line": 46,
+     "line": 41,
      "text": "Android 17 adds nothing to thermal, hint-session, game-mode or sustained-performance APIs: its features page lists none, the API 37 diff of android.os changes no PerformanceHintManager or PowerManager and android.app no GameManager, and the NDK thermal page's newest functions are API 36. Its performance items are app memory limits, generational garbage collection and changes for apps targeting SDK 37.",
      "label": "[doc]",
      "labels": [
@@ -87400,37 +87044,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD17",
-     "kind": "D",
-     "line": 47,
-     "text": "android-17.0.0_r1's MemoryLimiter.java reads two DeviceConfig keys in namespace `activity_manager`, `memory_limiter_disable_limits` and `memory_limiter_disable_kill`, both default false, and is also gated by a build flag; whether adb may set them on One UI 9 is untested.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes)",
-       "found_at_line": 32
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"New findings (not in the researcher's notes)\"",
-     "belongs_to": "link 7; adds to D7.29 (a possible switch if the limiter ever bites)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD18",
      "kind": "D",
-     "line": 48,
+     "line": 42,
      "text": "Android 17 QPR3 betas: Beta 4 on 12 Nov 2026 (`DP11.261030.003`), Beta 5 on 1 Dec 2026 (`DP11.261109.008`); QPR2's stable date of 10 Nov 2026 was seen only in search summaries.",
      "label": "[doc]",
      "labels": [
@@ -87458,7 +87074,7 @@
     {
      "id": "TTD29",
      "kind": "D",
-     "line": 49,
+     "line": 43,
      "text": "Google (Android Developers Blog, 19 Aug 2026): per-app memory limits came in Android 17 \"starting with Pixel devices\", and \"over the coming year, an increasing number of manufacturers\" will apply them to devices from 4 GB to 16 GB and more; nothing read says One UI 9 turns them on.",
      "label": "[vendor]",
      "labels": [
@@ -87484,35 +87100,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD31",
-     "kind": "D",
-     "line": 50,
-     "text": "A Samsung Members thread (28 Mar 2025, One UI 7 beta, Galaxy S23), opened by the fact-check: with Game Booster's FPS setting at 60 \"both game FPS and refresh rate lock to 60 Hz\", and only turning the toggle off allows more; what a 30 or 40 setting does to the panel is not reported.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-samsung-software-levers.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes)",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-     "belongs_to": "link 7; answers TSD26 (staged as a lead: the thread was opened here)",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TTD33",
      "kind": "D",
-     "line": 51,
+     "line": 44,
      "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
      "label": "[doc]",
      "labels": [
@@ -87539,45 +87129,9 @@
      "contradicts": []
     },
     {
-     "id": "TTL1",
-     "kind": "L",
-     "line": 57,
-     "text": "GameNative's medians are not gameplay rates: the heavier Enhanced reads higher than Legacy on the same devices (59 against 31 on an S25 Ultra), and one device can sit under two titles with different medians (the Thor 34 and 58). They count menus and loading, so no Fold 7 target can lean on them.",
-     "from_chain": [
-      "D7.13",
-      "D7.38"
-     ],
-     "from_staged": [
-      "TTD6",
-      "TTD7"
-     ],
-     "belongs_to": "link 7 (D7.13)",
-     "links": [
-      7
-     ]
-    },
-    {
-     "id": "TTL2",
-     "kind": "L",
-     "line": 58,
-     "text": "On One UI 9's base the memory limiter would not touch Ocarina at its about 9–10 GB on the owner's 16 GB phone unless Samsung ships the vendor file, and even by the example's numbers the process is killed only past 12,288 MiB of memory plus swap; the check after any update is `am memory-limiter status`, not `status version`.",
-     "from_chain": [
-      "D3.11",
-      "D7.29"
-     ],
-     "from_staged": [
-      "TTD13",
-      "TTD14"
-     ],
-     "belongs_to": "link 7 (D7.29)",
-     "links": [
-      7
-     ]
-    },
-    {
      "id": "TTO1",
      "kind": "O",
-     "line": 64,
+     "line": 55,
      "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
      "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
      "needs": "phone, adb",
@@ -87586,7 +87140,7 @@
     {
      "id": "TTO2",
      "kind": "O",
-     "line": 65,
+     "line": 56,
      "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
      "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
      "needs": "phone, adb",
@@ -88954,202 +88508,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD14",
-     "kind": "D",
-     "line": 49,
-     "text": "GameNative's crowd telemetry has a third title, \"Grand Theft Auto V\" (store not stated; 180 days to 1 Dec 2026): AYN Thor 387 of 670 sessions playable (58 %), median 58 FPS, against 34 FPS (3,737 sessions, 67 %) for the same handheld under \"Legacy\"; AYN Odin 3 124 of 214 (58 %), median 31 FPS.",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.38: on one handheld the median moves 34 to 58 between two titles of the same game, so the 30–32 cluster is a setting or a cap, not hardware; overlaps TTD7 (the third GTA V title's AYN Thor and Odin 3 rows)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.38"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD15",
-     "kind": "D",
-     "line": 50,
-     "text": "GameNative's GTA V Enhanced telemetry beyond TZD10 (180 days to 1 Dec 2026, uncontrolled): Adreno 830 device medians span 29 to 119 FPS: nubia NX789J 82 sessions, 52 %, 53; OnePlus PLQ110 69, 41 %, 38; OnePlus Pad 3 60, 65 %, 42; Lenovo TB322FC 48, 33 %, 119; HONOR Magic7 Pro 32, 69 %, 34; realme GT 7 Pro 13, 92 %, 29.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.13 and TZD10 (staged): a fourfold spread on one GPU, so the Fold 7's 108 says nothing about gameplay; overlaps TTD5 (the Enhanced telemetry's nubia NX789J, OnePlus PLQ110, Lenovo TB322FC and HONOR Magic7 Pro rows)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD16",
-     "kind": "D",
-     "line": 51,
-     "text": "DroiX's retailer blog (10 Apr 2026, updated 4 Sep 2026) lists GTA V (Epic, Winlator, 720p Normal) at \"40+\" FPS on an AYN Odin 3, in a \"Verified Game Performance Benchmarks\" table with no method, version or duration.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; weaker than D7.25's Lenovo Y700 Gen 4 figure (\"just above 40\") and most likely the same relay",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.25"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD17",
-     "kind": "D",
-     "line": 52,
-     "text": "— Two video titles by one channel show GTA V tests on a Lenovo Legion Y700 Gen 4 (Snapdragon 8 Elite) in GameHub, one naming GameHub 6.2.1 and \"Turnip Driver v26.2.0 B10\"; no frame rate or duration could be read, so report 10's \"40-55 fps, 27-minute test\" has no readable source. Needs the videos themselves.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; leaves report 10's figure unproven (D7.25 holds the only readable same-chip figure)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.25"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD18",
-     "kind": "D",
-     "line": 53,
-     "text": "Uploaders' video titles claim GTA V runs on Snapdragon 8 Elite phones, one \"1080P 60FPS\" on a realme GT 7 Pro in \"Winlator Amod\", others on an iQOO 13 and a 16 GB 8 Elite phone in GameHub 5.3.5; none gives a readable method, lows or session length.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; title claims only; adds nothing to D7.13",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD19",
-     "kind": "D",
-     "line": 54,
-     "text": "A user preset for the iQOO 13 (vivo I2401, Adreno 830) in a Winlator fork's issue (YurNLator #11, 20 Nov 2026) lists Proton 10.0-34 arm64ec, DXVK 3.0-1-gplasync-arm64ec, VKD3D 3.0b-2763dd2, turnip 27.0.0 and \"FPS:60\" for GTA V, with no resolution, preset, edition or duration.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; another app's stack (ARM64EC DXVK), not GameNative's; no floor evidence",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TUD20",
-     "kind": "D",
-     "line": 55,
-     "text": "ETA Prime, as Tom's Hardware relays it (5 Apr 2026): a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, Adreno 840, 24 GB, liquid cooling and fan) ran GTA V in GameHub \"at above 70 FPS, while reaching 100 FPS in indoor scenes\"; resolution and preset not stated.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; a newer chip with active cooling; with TRD16 (staged) the same test's Red Dead figures",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TUD21",
      "kind": "D",
-     "line": 56,
+     "line": 49,
      "text": "On the AYN Thor (GameNative 1.3.0, GTA V Legacy benchmark, a FEX build with exception counters) FEX read zero fast traps and zero continues per second and 35 SMC queries per second: GTA V has no exception storm for FEX patches to fix (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -89175,38 +88536,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD22",
-     "kind": "D",
-     "line": 57,
-     "text": "On the Xiaomi 17T Pro (Dimensity 9500, HyperOS 3, GameNative 1.3.0 own build, GTA V Legacy, 17 Oct 2026) a nearly empty battery cost about 5 fps (7 % against 70 % charge), and the phone's own performance mode made no difference in sustained play.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; adds a start condition beside D7.25: start a floor run well charged (the kit's start check has a battery-temperature mark, D5.22, no charge mark)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D5.22",
-      "D7.25"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TUD23",
      "kind": "D",
-     "line": 58,
+     "line": 50,
      "text": "In GameNative discussion #2173 (17 Oct 2026, Xiaomi 17T Pro, Steam copy of Legacy) the user's \"Activation Required\" screen was a matter of which Rockstar account was linked: \"the Rockstar account has to be the one linked to the Steam copy\"; the first start after installing the app also needed one more launch.",
      "label": "[report]",
      "labels": [
@@ -89233,35 +88565,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD24",
-     "kind": "D",
-     "line": 59,
-     "text": "A GTA V testing guide for GameNative (tarikbc/gtav-android, main, `docs/guides/TESTING.md`, raw file read 4 Dec 2026) says GameNative logs `PowerMetrics: fps=...` every 5 s, which shows whether the game draws; GameNative's own source was not read for that line.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; a cheap \"is it drawing\" check over adb beside XVD11 and XVD13 (staged)",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TUD25",
      "kind": "D",
-     "line": 60,
+     "line": 51,
      "text": "Native C++ `.asi` plugins (the Script Hook V kind an autodrive route needs) load in GTA V Legacy under Proton 11.0-1 ARM64EC with FEXCore, while ScriptHookVDotNet crashes (FEX issue #6118, 10 Nov 2026; Winlator Ludashi on a Snapdragon 7+ Gen 2, FEXCore 2610, Turnip 27.0.0-R2, DXVK 3.1.1-1-gplasync-arm64ec).",
      "label": "[other]",
      "labels": [
@@ -89285,37 +88591,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD26",
-     "kind": "D",
-     "line": 61,
-     "text": "GameNative telemetry for games like GTA V on Adreno 830 devices (180 days to 1 Dec 2026, uncontrolled): OnePlus PLQ110 Watch_Dogs 2 30 sessions, 93 % playable, median 30 FPS; Watch_Dogs 25, 44 %, 58; Devil May Cry 5 47, 89 %, 30; nubia NX799J GTA IV 29 of 57 playable; Lenovo TB322FC GTA IV 72 of 176, Mafia: Definitive Edition 29 of 69.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.38: the 30 FPS medians recur in other games, a cap again",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.38"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TUD27",
      "kind": "D",
-     "line": 62,
+     "line": 52,
      "text": "faux123's Turnip release notes (November 2026) say that from the release after v1.2.9, on Adreno 8xx, \"large buffers over 1 GiB no longer wrap to almost nothing\" when created through vkd3d-proton, named for Unreal Engine 5.5+ games in GameNative; GTA V is not named.",
      "label": "[doc]",
      "labels": [
@@ -89344,7 +88622,7 @@
     {
      "id": "TUD28",
      "kind": "D",
-     "line": 63,
+     "line": 53,
      "text": "On the AYN Thor (GTA V Legacy benchmark, TSO on, GPU at its top clock, core pin and helpers parked) switching Social Club's overlay renderer to software (libcef patch 4) gave 55.4 fps in pass 4 with 65 frames over 50 ms, against 52.5 fps and 401 with the overlay on the GPU: the overlay's GPU helper had competed with the game for the GPU (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -89372,7 +88650,7 @@
     {
      "id": "TUD29",
      "kind": "D",
-     "line": 64,
+     "line": 54,
      "text": "ntsync-android's `NTSYNC_SPIN_TAIL_US` (default 0, capped at 2000) spins the last microseconds before a wait's deadline instead of parking; on an idle Snapdragon 8 Elite (Android 15, 1 ms frame budget) it cut the overshoot from p50 106 us to 1.1 us and p99 132 us to 1.4 us; the README calls it a quiet-device optimisation that burns its tail in CPU each frame (GameNative/ntsync-android, branch master, `README.md`, raw file read 4 Dec 2026).",
      "label": "[8E]",
      "labels": [
@@ -89400,7 +88678,7 @@
     {
      "id": "TUD30",
      "kind": "D",
-     "line": 65,
+     "line": 55,
      "text": "The note gives the cost of `WINE_SLEEP0_THROTTLE=100,50`: a throttled thread may wake up to about 110 us later, and code that relies on a fast Sleep(0) turns coarser.",
      "label": "[doc]",
      "labels": [
@@ -89428,7 +88706,7 @@
     {
      "id": "TUD31",
      "kind": "D",
-     "line": 66,
+     "line": 56,
      "text": "GameNative's proton-wine release page for proton-11.0-3-20261130, read on 2 Dec 2026, says \"Built from commit: `c1c93ec`\", while report 11 and the README's corrections log give `adeddb9`; the feed dates that release late on 30 Nov, so the earlier value may come from an earlier run of the same tag.",
      "label": "[doc]",
      "labels": [
@@ -89456,7 +88734,7 @@
     {
      "id": "TUL1",
      "kind": "L",
-     "line": 72,
+     "line": 62,
      "text": "GameNative's Extreme preset runs as Performance: its two extra variables set what FEX already does by default, so an Extreme-against-Performance A/B measures nothing, and Denuvo differs from Performance only by full SMC checks and the hidden hypervisor bit.",
      "from_chain": [
       "D17.21"
@@ -89472,7 +88750,7 @@
     {
      "id": "TUL2",
      "kind": "L",
-     "line": 73,
+     "line": 63,
      "text": "Only Stability and Compatibility give full 80-bit x87, and both also turn vector TSO on, FEX's \"HUGE\" cost; so a GTA V picture or physics fault suspected of x87 precision is tested with a custom preset copied from Intermediate with `FEX_X87REDUCEDPRECISION=0`, not by switching presets, which changes TSO too. GTA V is x86-64 code whose floating point is mostly SSE, so the default's 64-bit x87 most likely touches little [inferred].",
      "from_chain": [
       "D13.57",
@@ -89775,37 +89053,9 @@
      "contradicts": []
     },
     {
-     "id": "TVD5",
-     "kind": "D",
-     "line": 27,
-     "text": "A Facebook post of 21 Jun 2026 claimed \"GTA V a 90fps estables en Galaxy Z Fold7\" in GameHub 6.0.9 with GTA V Legacy; no settings, resolution or cap are given, and report 01 treats it as unverified",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 73
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 3",
-     "belongs_to": "link 7; adds to D7.13 (no controlled Fold 7 figure exists; this is not one)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TVD6",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "A YouTube comparison of FEX 2510 against Box64 0.3.8 in Winlator Ludashi on a Snapdragon 8 Gen 3 phone exists (report 03, B4), but its method and figures could not be verified: no source with numbers was found",
      "label": "[lead]",
      "labels": [
@@ -89833,7 +89083,7 @@
     {
      "id": "TVD7",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Raw report 10 says \"community tests\" on Snapdragon 8 Elite devices ran GTA V Legacy at 40–55 fps uncooled in a \"Balance\" mode with two performance cores off (GameHub 6.2.1, Turnip v26.2.0, a 27-minute test without crashes) and up to 60 fps in \"Performance\" mode at 1280x720, in a 4–6 GB process; the two cited videos were not opened and the claim is tied to no passage",
      "label": "[lead]",
      "labels": [
@@ -89863,7 +89113,7 @@
     {
      "id": "TVD8",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Raw report 10 says that ending `GTAVLauncher.exe` in the middle of a game triggers an anti-tamper crash within 30 minutes; no source is tied to it",
      "label": "[lead]",
      "labels": [
@@ -89889,7 +89139,7 @@
     {
      "id": "TVD9",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Raw report 10's \"x87 14x speedup\" for FEX-2605 has no match in FEX's commit log at `efe2bb7` (no commit message names 14x or a speed-up for x87); FEX-2605 (8 May 2026) holds JIT-inlining of reduced-precision x87 operations (F64SCALE, F2XM1, ATAN, FYL2X), and the FPREM inlining of 14 Apr first appears in FEX-2607",
      "label": "[doc]",
      "labels": [
@@ -89918,7 +89168,7 @@
     {
      "id": "TVD10",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "The controlled test's README gives GTA V Legacy's Epic download as 117 GB, about 120 GB on disk (tarikbc/gtav-android, `README.md` \"What you need\" on `main`, read 4 Dec 2026), against Steam's 125 GB storage requirement (D1.12) and raw report 10's \"about 93–105 GB\"",
      "label": "[doc]",
      "labels": [
@@ -89946,7 +89196,7 @@
     {
      "id": "TVL1",
      "kind": "L",
-     "line": 38,
+     "line": 37,
      "text": "On the owner's route Rockstar's real launcher and Social Club run beside the game (D8.2), so the overlay's GPU helper may take GPU time from GTA V as it did on the Thor, where software rendering was worth 5.5 % in pass 4 (55.4 against 52.5) and 20.5 % overall (48.7 against 40.4) with TSO on. Record in the first Legacy run whether Social Club renders on the GPU, and treat its share as a candidate cause of a low floor [inferred]",
      "from_chain": [
       "D1.9",
@@ -90431,66 +89681,9 @@
      "contradicts": []
     },
     {
-     "id": "TZD9",
-     "kind": "D",
-     "line": 33,
-     "text": "GameNative's \"Will it run\" covers 6,422,148 sessions in the 180 days to 1 Dec 2026, on 1,327 devices, 80 GPUs and 40,069 games; a verdict needs 5 sessions: Broken under 10 % playable, Unreliable under 50 %, Great at 70 % or more with a median of 25 FPS or more, else Works; recent sessions, checked more strictly, count double (quoted with its date in the verification note, row 27).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D1.8 and D7.13 (by these thresholds the Fold 7's Legacy 67 % at 32 FPS would be Works; the app lowered it to Unreliable)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D1.8",
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TZD10",
-     "kind": "D",
-     "line": 34,
-     "text": "GameNative's GTA V Enhanced telemetry (180 days to 1 Dec 2026) on Snapdragon 8 Elite devices: Galaxy S25 Ultra 193 sessions, 56 % playable, median 59 FPS; Galaxy S25+ 108, 62 %, 78; Galaxy S25 Edge 32, 31 %, no median; AYN Odin 3 412, 58 %, 57 (verification note, row 31).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-     "belongs_to": "link 7; adds to TRD21 (staged; 29 Nov: S25 Ultra 194) and D7.13; overlaps TYD2 (the Galaxy S25 Ultra and AYN Odin 3 rows) and TTD4 (the Galaxy S25+ and S25 Edge rows)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TZD11",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "A web search for \"Fold 7\" with GTA V (2 Dec 2026) returns the owner's own public research repository, so summaries that quote \"30-40 sustained, 40-50 bursts\" for the Fold 7 may echo report 01's estimate and are not independent evidence.",
      "label": "[inferred]",
      "labels": [
@@ -90517,37 +89710,9 @@
      "contradicts": []
     },
     {
-     "id": "TZD12",
-     "kind": "D",
-     "line": 36,
-     "text": "— No text source found on 2 Dec 2026 gives, for GTA V on a Snapdragon 8 Elite device, CPU and GPU utilisation or per-core load, a resolution-scaling test, a `-benchmark` run, or a bare-against-cooled comparison; nor a controlled GTA V run with stated settings on a Fold 7, S25 or S25 Ultra.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 208
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Dead ends\"",
-     "belongs_to": "link 7; adds to D7.13",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TZD13",
      "kind": "D",
-     "line": 37,
+     "line": 34,
      "text": "GameNative's tracker searched for \"GTA V\" on 2 Dec 2026: 18 results, all pull requests about the Rockstar launcher stand-in; no issue or discussion about GTA V frame rate, stutter, memory, an Adreno 830 crash or \"Activation Required\", and no maintainer statement on expected GTA V performance on the Snapdragon 8 Elite.",
      "label": "[report]",
      "labels": [
@@ -90575,7 +89740,7 @@
     {
      "id": "TZL1",
      "kind": "L",
-     "line": 43,
+     "line": 40,
      "text": "On the Fold 7 GameNative's Power Control can do no more than Samsung's SDK levels, and if the SDK fails to start it silently runs a driver that does nothing; the logcat line \"Samsung device detected but Performance SDK not available\" is the tell, while \"initialized successfully\" proves only that nothing threw.",
      "from_chain": [
       "D17.27",
@@ -90593,7 +89758,7 @@
     {
      "id": "TZL2",
      "kind": "L",
-     "line": 44,
+     "line": 41,
      "text": "A GTA V container made before GameNative had the Display Server setting runs on X11, not Gamescope, whatever the Adreno default says; read Display Server in Edit container before a run that assumes Gamescope's limiter.",
      "from_chain": [
       "D17.1"
@@ -91977,66 +91142,9 @@
    ],
    "lines": [
     {
-     "id": "TXD1",
-     "kind": "D",
-     "line": 27,
-     "text": "At the stop of Banana Native issue #357 (AYN Odin 3, Adreno 830, Qualcomm's driver, Banana 0.3.26, `memory maps: 66085 of 65530`, an abort on a `vk-psoasync` thread) 49,707 of the 66,085 maps were outside the guest block: 14,060 scudo secondary heap maps (1,025 MiB, 73 KB a block) and their guard maps, about 32,000 in all; 9,069 `/kgsl` maps (239 MiB); 3,360 `/dmabuf` maps. The guest block's anonymous maps (12,604) and placed memory (3,774) stayed flat over the last minutes. Read in v0.3.54's `docs/reference/memory.md`, line 584.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 140
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-     "belongs_to": "link 7; adds to D7.23 (what fills the maps) and D3.11 (the 66,085); overlaps YOD1 (issue #357's map counts: 66,085 in all, scudo 14,060, kgsl 9,069, dma-buf 3,360)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D3.11",
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TXD2",
-     "kind": "D",
-     "line": 28,
-     "text": "Banana Native issue #265 (an Adreno 840 phone, Qualcomm's driver, v0.3.20 and v0.3.22): crashes at area changes after about 150 s at the map limit, with 30,764 of the 65,560 counted maps the guest block's anonymous maps (every unmap and pool give-back, never merged again) and 16,704 `/dev/kgsl` maps outside it. The merge was fixed on 14 Nov 2026 and not run on a phone; the kgsl maps stayed open. Read in v0.3.54's Ocarina game note, line 342.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 140
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-     "belongs_to": "link 7; adds to D7.23; the 65,560 is a log-line count (YAD7, staged)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD3",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Where Ocarina's memory goes in Banana Native (its game note, v0.3.54, lines 252 and 254): texture pools of 1,737 and 232 MiB, which Game settings › RAM saver keeps in a file (opt-in); 205 shader-code pools of 345 MiB, unplaced and file-backed by default on Android (343.9 MiB file-backed, read on the maintainers' phone on 10 Nov 2026); driver Vulkan image allocations of about 1.6–3.6 GiB and a guest heap of about 2 GiB make up most of the resident memory.",
      "label": "[other]",
      "labels": [
@@ -92065,7 +91173,7 @@
     {
      "id": "TXD4",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "Anka Native's Ocarina note (POCO F8 Pro, Adreno 830, 12 GB, sessions of 7 Nov 2026): the runs that reached gameplay had `DM_VK_PLACE_PART_MB=64` and `DM_VK_PSO_ASYNC=2` with a local Mesa main Turnip; runs on the app's default driver, with placed parts from 1024 MiB and no background pipelines, were ended by the low-memory killer in the scene load. At 64 MiB parts about 0.36 GB less driver memory was used in the load; the rest of the difference (about 1–1.5 GB) is the note's estimate.",
      "label": "[8E]",
      "labels": [
@@ -92094,7 +91202,7 @@
     {
      "id": "TXD5",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "DroidPlay Core PR #296, as report 07 read it: file-backing the roughly 2 GB of texture pools, written once per area load, on phones under 14 GiB stopped the low-memory killer ending a specific scene; compressed swap alone did not. Device and scene not given in the ledger.",
      "label": "[doc]",
      "labels": [
@@ -92120,7 +91228,7 @@
     {
      "id": "TXD6",
      "kind": "D",
-     "line": 32,
+     "line": 30,
      "text": "Qualcomm's Adreno Neural Fusion SDK (super resolution and frame generation from colour, depth and motion vectors; Qualcomm developer blog, Sep 2026) is supported on Snapdragon 8 Elite Gen 6 and higher, so not on the Adreno 830, as report 07 read it.",
      "label": "[vendor]",
      "labels": [
@@ -92148,7 +91256,7 @@
     {
      "id": "TXD7",
      "kind": "D",
-     "line": 33,
+     "line": 31,
      "text": "AMD FSR 3.1 frame interpolation needs depth, motion vectors and colour without the HUD, which Banana Native's replay of the game's draws does not have; untested on any Adreno (report 07).",
      "label": "[doc]",
      "labels": [
@@ -92176,7 +91284,7 @@
     {
      "id": "TXD8",
      "kind": "D",
-     "line": 34,
+     "line": 32,
      "text": "Snapdragon Game Super Resolution 2 costs about 0.9–1.1 ms a frame on a Snapdragon 8 Gen 3, by Qualcomm's own figure (blog, Oct 2024); Arm's ASR upscaler is MIT-licensed. Report 07's reading: an upscaler buys little in Ocarina, whose cost is not in the pixels.",
      "label": "[vendor]",
      "labels": [
@@ -92205,7 +91313,7 @@
     {
      "id": "TXD9",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "Anka Native replaced the game's NDSR upscaler network with a bilinear stand-in (on by its profile since 8 Nov 2026): on its POCO F8 Pro (Adreno 830, Turnip) the GPU median went from 127.4 to 92.9 ms a frame, the upscaler's step from 42.6 to 0.4 ms and the frame rate from about 6–7.6 to 9.3–11.3 fps, with a softer picture. Read in Anka's Ocarina note, line 77.",
      "label": "[8E]",
      "labels": [
@@ -92231,7 +91339,7 @@
     {
      "id": "TXD10",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "In Anka Native on Turnip, a pipeline cache file that held the game's NDVE network took 1.3 GB of GPU memory at every start, and the test app was killed in the forest load at every start for three hours; the network's pipelines are no longer saved. Read in Anka's Ocarina note, line 184.",
      "label": "[8E]",
      "labels": [
@@ -92259,7 +91367,7 @@
     {
      "id": "TXD11",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "Banana Native's shader library for Ocarina held 42,766 of 42,852 shaders on 7 Nov (now 42,848 of 42,848): 74 vertex and pixel shaders fail validation, 7 compute shaders use unimplemented instructions and 5 mesh programs have no mesh layout (game note line 377, a phone run of 7 Nov 2026 on an Adreno 840).",
      "label": "[doc]",
      "labels": [
@@ -92288,7 +91396,7 @@
     {
      "id": "TXD12",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "On Turnip (a Galaxy S25, Adreno 830) one mesh shader and three vertex shaders take 8–22 s each to compile, every run, and long compiles at once filled the process's memory maps (a crash about 17 s in, with a warm cache); since then Banana Native's prewarm builds one pipeline at a time on Turnip. Mesh `73dc0b90c4082e43` takes about 2.7 GB of compile memory with its pixel shader. Game note lines 307 and 338.",
      "label": "[8E]",
      "labels": [
@@ -92316,7 +91424,7 @@
     {
      "id": "TXD13",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "DroidPlay Core's multi-core Prepare cut the game's shader preparation from 51 to about 7 minutes (report 06's figure); Banana Native prepares in 20–45 min on a phone the first time, and 5–10 min on a PC is an estimate.",
      "label": "[doc]",
      "labels": [
@@ -92345,7 +91453,7 @@
     {
      "id": "TXD14",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Report 10 says Anka Native gives \"16-20 FPS\" on 16 GB Snapdragon 8 Elite handhelds. No device, scene or source is tied to it; Anka's README states that every number it gives is from one 12 GB POCO F8 Pro. Needs a named log.",
      "label": "[lead]",
      "labels": [
@@ -92373,7 +91481,7 @@
     {
      "id": "TXD15",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Report 10 lists Swap2-Native features: 3,666 pre-compiled pipelines, coalesced mprotect write-tracking frees, a swap-aware texture-cache cap, real-time 1/20 s frame stepping below 30 fps and Qualcomm SGSR 2 temporal upscaling (\"SGSR 2 Balanced\"). Swap2-Native's Ocarina note (main, read 4 Dec 2026) holds neither \"3,666\" nor \"SGSR 2\". Needs Swap2-Native's own release notes.",
      "label": "[lead]",
      "labels": [
@@ -92399,7 +91507,7 @@
     {
      "id": "TXD16",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "Report 10's hardware arithmetic: the Adreno 830 at 3.69 TFLOPS peak and about 1.77 when throttled, against 1.71 TFLOPS for the Switch 2's handheld GPU. No source is tied to either figure.",
      "label": "[lead]",
      "labels": [
@@ -92425,7 +91533,7 @@
     {
      "id": "TXD17",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Report 09's working notes give a \"UMA memory budget\" of 8,788 MiB usable on 12 GB and 12,884 MiB on 16 GB, and \"about 7.45 GB modeled\" for a zero-copy port. Nothing ties them to a source.",
      "label": "[lead]",
      "labels": [
@@ -92451,37 +91559,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD18",
-     "kind": "D",
-     "line": 44,
-     "text": "Banana Native's frame-rate notes (an entry of 17 Nov 2026 on the `android` branch, as the checker read it): on an AYN Thor (Adreno 740, Turnip, docked 1080p, generation x2 to 60) a game near 20 fps slowed within a minute (Orbitals 19 to 15 fps) while present latency grew from 83 to 163 ms; after the fix latency held at 55–57 ms, and frame generation still cost about 3 game fps (22 to 18.7, about 8 ms more a game frame, four times PR #518's 1.75–1.93 ms pass). The entry is not in the v0.3.54 tree.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-framegen-upscaling.verify.md",
-       "section": "",
-       "heading": "New findings",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-framegen-upscaling.verify](../../research/fps/notes/verification/cross-framegen-upscaling.verify.md), \"New findings\"",
-     "belongs_to": "link 7; adds to D7.10 and XXD1 and YAD14 (staged): the cost in game frames, not the pass time",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD19",
      "kind": "D",
-     "line": 45,
+     "line": 42,
      "text": "Frame generation on a panel the system keeps at 60 Hz (Banana Native, Honor PNM-N49, 3 Nov 2026): the window asked for 120 Hz for x2, the LTPO panel stayed at 60 and x2 held a 60 fps game at half rate (Donkey Kong Bananza reached its level at 51.5 s instead of 33.4). Since then the generator makes no more frames than the refreshes leave room for and shows `not generating, the display runs at 60 Hz`; `DM_VK_FG_REFRESH_CAP=0` turns the limit off. Read in v0.3.54's `docs/reference/frame-rate.md`, line 421 on.",
      "label": "[other]",
      "labels": [
@@ -92509,7 +91589,7 @@
     {
      "id": "TXD20",
      "kind": "D",
-     "line": 46,
+     "line": 43,
      "text": "GameNative PR #2223 (merged 22 Oct 2026): Gamescope sessions crashed at launch on a Galaxy Z Fold 5 (SM-F946U1, Snapdragon 8 Gen 2) while X11 worked; after the fix Celeste reached its title at 60 fps under Gamescope. PR #2252 (\"Fix Gamescope startup on Samsung Android 16\") was closed on 18 Nov 2026 by the owner, asking for logs if it still happens on payload 20261116.1. No Fold 7 test found.",
      "label": "[other]",
      "labels": [
@@ -92537,7 +91617,7 @@
     {
      "id": "TXD21",
      "kind": "D",
-     "line": 47,
+     "line": 44,
      "text": "Commit texts on GameNative PR #2484's page: in early 1.4.0 builds a 60 cap read 54 on a Retroid Pocket 6 (fixed in payload 20261031.1), and MGS V at a cap of 20 on a 120 Hz panel ran 40–50 fps (fixed by #2336, payload 20261103.7). With LSFG, cap 40 on a 120 Hz Retroid Pocket Nova gave 80 / 120 / 160 at x2 / x3 / x4.",
      "label": "[other]",
      "labels": [
@@ -92565,7 +91645,7 @@
     {
      "id": "TXD22",
      "kind": "D",
-     "line": 48,
+     "line": 45,
      "text": "No issue, device page or sibling project names a Galaxy Z Fold 7 (SM-F966) running Ocarina: Banana Native's issue searches \"Fold\" and \"F966\" and its Device-Reports and Tested-Devices pages, DroidPlay Core PR 421 and 0.8.14, Swap2-Native's game note, Anka's device thread, Hokkaido's notes and oot-android (read 2 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -92591,65 +91671,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD24",
-     "kind": "D",
-     "line": 49,
-     "text": "Banana Native issue #58 (Galaxy Z Fold 8, Banana 0.2.5): last window 26.3 fps with GPU busy p50 / p90 36.5 / 39.3 ms, the replay's recording 16.8 ms a frame (its CPU 16.0) at 3,222 draws, the encoder on a core 15.8 ms: the GPU, not the replay thread, set the pace.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/ocarina-measurements.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 17
-      }
-     ],
-     "source_text": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-     "belongs_to": "link 7; the CPU side beside D7.2's GPU times",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TXD25",
-     "kind": "D",
-     "line": 50,
-     "text": "Banana Native issue #264 (Galaxy S25, Banana 0.3.22): the replay's recording took 54.9 ms a frame of wall time at 954 draws, its CPU 32.2 ms, the rest waiting for a command-buffer slot's GPU work (10.7 ms) and the encoder's drain (10.0 ms); the run made 4,309 pipelines, pruned the image cache 19 times and MemAvailable fell from 6,760 to 1,873 MiB, at thermal status 2 throughout with a 30 fps median.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/ocarina-measurements.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 17
-      }
-     ],
-     "source_text": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"Verdicts\"",
-     "belongs_to": "link 7; adds to D3.19 (the same log's 17.8 fps last window)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D3.19"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD26",
      "kind": "D",
-     "line": 51,
+     "line": 46,
      "text": "On the Switch 2 itself the remake holds 60 fps docked and handheld; handheld it renders between 720p and 1080p with more aggressive level of detail and texture filtering, with SMAA and AMD FSR 1, not DLSS (GamesRadar and Twisted Voxel, 4 Nov 2026, both relaying Digital Foundry).",
      "label": "[report]",
      "labels": [
@@ -92673,38 +91697,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD27",
-     "kind": "D",
-     "line": 52,
-     "text": "Banana Native issue #127 (POCO 2510DPC44G, Snapdragon 8 Elite, 12 GB, Android 16, Banana 0.3.0, Turnip Banners-AIO v27.0.0 r3, 11 Nov 2026): a steady about 30 fps for about 5.5 minutes (frame 9,960) with the CPU capped near 1.5 GHz, then 0.3–10 fps at a scene change at 66,174 of 65,530 maps (fixed in v0.3.1); on Banana 0.2.8 the same game was killed by the low-memory killer after about 19 minutes. v0.3.0 skipped mesh draws, so its frame was lighter than today's. The 5.5 minutes and the 66,174 are in v0.3.54's `docs/reference/memory.md` line 537 and the game note line 344; the rest only in the issue.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/ocarina-measurements.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 34
-      }
-     ],
-     "source_text": "[fps/notes/verification/ocarina-measurements.verify](../../research/fps/notes/verification/ocarina-measurements.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 7; adds to D3.4 (Anka's 18 minutes is not the longest 12 GB session) and D7.23",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D3.4",
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD29",
      "kind": "D",
-     "line": 53,
+     "line": 47,
      "text": "After a large update emptied the pipeline cache, the first scene entry built 100–200 pipelines at once: one 15–23 s freeze, and under 0.5 s at the same moment from the next run on (a project collaborator's comment on Banana Native issue #636, AYN Odin 3, 27 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -92733,7 +91728,7 @@
     {
      "id": "TXD30",
      "kind": "D",
-     "line": 54,
+     "line": 48,
      "text": "DroidPlay Core 0.8.14 (25 Nov 2026, PR 552): Ocarina's replay thread uses 5 ms and its completion thread 8 ms less CPU a frame; the same notes keep Tears of the Kingdom's GPU clock up by default because looking at the sky let Qualcomm's governor drop the GPU to 160 MHz and the frame rate to 20. Devices not named for the CPU figures.",
      "label": "[doc]",
      "labels": [
@@ -92761,7 +91756,7 @@
     {
      "id": "TXD31",
      "kind": "D",
-     "line": 55,
+     "line": 49,
      "text": "Hokkaido's release notes (0.6.5 to 0.7.1, Nov 2026): \"Ocarina of Time will no longer be optimized for 12 GB devices\", 16 GB is recommended, and \"The phone heats up during long sessions and slows down until it cools\"; tested on Galaxy S26, S24 and S25.",
      "label": "[doc]",
      "labels": [
@@ -93051,66 +92046,9 @@
      "contradicts": []
     },
     {
-     "id": "UBD6",
-     "kind": "D",
-     "line": 25,
-     "text": "The six Odin 2 runs killed at Lon Lon Ranch (Banana Native PR #700) ran at median 20.7–26.0 fps under their 30 cap, on a branch from v0.3.51 (`ba6094d`), which does not hold PR #524's 12 GB memory caps; #524 itself was still an open pull request on 2 Dec 2026, in the Preview line only through the v0.3.52-preview merge.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-memory-stability.verify.md",
-       "section": "",
-       "heading": "Verdict table",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"Verdict table\"",
-     "belongs_to": "link 7; adds to D7.11 and D18.4",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D18.4",
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UBD7",
-     "kind": "D",
-     "line": 26,
-     "text": "Google (Android developers blog, 19 Aug 2026): per-app memory limits started on Pixel devices, and \"Over the coming year, an increasing number of manufacturers will leverage\" them on devices from 4 GB to 16 GB+; an app over its limit \"will be slowed down and may be terminated\", zRAM swapping first.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-memory-stability.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes, or correcting them)",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-     "belongs_to": "link 7; adds to D7.29 and TSD18 (staged: Samsung has not said when); overlaps TTD29 (Google's post of 19 Aug 2026: the limits start on Pixel devices, other makers over the coming year)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UBD8",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "AOSP's Memory Limiter page (undated, read 2 Dec 2026): limits apply to app UIDs of 10000 and up; \"Production builds must not ship allowlists, per-app overrides, or global switches that disable platform memory limits\"; `am memory-limiter manual` can only lower a limit and `ignore` is temporary.",
      "label": "[doc]",
      "labels": [
@@ -93138,7 +92076,7 @@
     {
      "id": "UBD9",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "The Galaxy S25 of Banana Native issue #338 (Android 17) later ran 0.3.26 with Qualcomm build 891.14 loaded as a custom driver (15–16 Nov 2026): the log digest gives about 30, 22 and 36 fps before each log was cut short; all seven of its logs end cut short or crashed.",
      "label": "[8E]",
      "labels": [
@@ -93166,7 +92104,7 @@
     {
      "id": "UBD10",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Two Banana Native items read by title only (bodies unread, need opening): issue #627, Prepare (`:pack`) died 9 times in 32 minutes during gameplay on a 16 GB AYN Thor (23 Nov 2026); PR #777 (opened 1 Dec 2026), a foreground service so that a suspended game is not the first one the low-memory killer ends.",
      "label": "[lead]",
      "labels": [
@@ -93192,7 +92130,7 @@
     {
      "id": "UBD11",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "— No Fold 7 issue was found in Banana Native's tracker (search \"Fold\", 2 Dec 2026), and GameNative's tracker had no issue on Android 17's memory limiter (two unrelated pull requests).",
      "label": "[report]",
      "labels": [
@@ -93220,7 +92158,7 @@
     {
      "id": "UBD12",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "Banana Native's development branch was 696 commits ahead of v0.3.54 on 2 Dec 2026; its merges of 30 Nov–1 Dec include #700 (texture-cache give-back), #576 (prewarm before play behind a compiling-shaders screen), #655 (pause Prepare while a game runs) and #602; no release holds them.",
      "label": "[doc]",
      "labels": [
@@ -93249,7 +92187,7 @@
     {
      "id": "UBL1",
      "kind": "L",
-     "line": 37,
+     "line": 35,
      "text": "A Turnip A/B for Ocarina in Banana Native risks the compile-storm stutter and map crash in its first minutes, which the owner's system-driver runs do not meet; such an arm's first session is a warm-up, not a test, as for a new cache.",
      "from_chain": [
       "C18.3",
