@@ -94,3 +94,6 @@ Owner, 7 Dec about 23:12 UTC, typed: "Do session window check as well and adjust
 
 --- 2026-12-07T23:19:34+00:00 ---
 Resume 20, 7 Dec 23:20 UTC: row 9 (the first Ultra wave, MEASURED: 24 Sonnet checkers, 5-hour 0 -> 7 %, weekly 0 -> 2 %, 17,495,232 effective tokens) logged; units.py now holds only the Ultra 5-hour calibration (the two Max readings removed). The session-window check said SUGGEST at 30.2 % of the 1,000,000-token window at 23:14; per the owner's rule, no checker was launched after it, the wave drained, and the lead hands over now: resume 21 (opus/high) continues step 7 from S2-17. The S2-17..119 plant key goes in the resume prompt, not the repository.
+
+--- 2026-12-07T23:22:58+00:00 ---
+Resume 21, 7 Dec 23:23 UTC: setup restored (go, stop_at_plan_pct=97, budget 72 %, Ultra 5-hour calibration only, depth 2 of 8 MEASURED). Reading 0 (probe, MEASURED): 5-hour 7 %, weekly 2 %. Session-window check: HOLD, 16 % of a 1,000,000-token window (MEASURED). Row 10: S2-17..S2-36, 20 Sonnet/medium checkers at once (Claude Code's limit); gate 7 + 20 x 0.3 = 13 < 95 (ESTIMATED). Then S2-37..119 in waves of 20.
