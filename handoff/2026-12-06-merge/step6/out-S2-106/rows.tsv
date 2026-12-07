@@ -1,1 +1,36 @@
 id	verdict	sources_read	finding	fix
+D19.18	ok	src: dolphin VideoConfig.cpp:257-291, DriverDetails.cpp:146-149; adreno-830 README 4.4 (l.432); emulator-ecosystem.verify emu-eco-13	none	none
+D19.19	ok	adreno-830 verify emu-eco-20; src: dolphin GN7.ini at tag 2603 (no EFB line) and 2606 (EFB line)	none	none
+D19.21	ok	src: dolphin VKSwapChain.cpp:310-312, VKGfx.cpp:238-275, CommandBufferManager.cpp:462; adreno-830 README l.434	none	none
+D19.22	ok	adreno-830 README l.434 (1-3ms, Pixel 4 XL)	none	none
+D19.25	ok	src: dolphin VKSwapChain.cpp:246-265; platform-vendor-features.md Q5d present modes	none	none
+D19.31	ok	emulator-ecosystem.md Gaps (l.231-236, 353-356, 385-388), Open questions 9	none	none
+D19.37	ok	kit/f7kit/nfl.py ini_text, steps_text, push	none	none
+D19.40	ok	kit/README.md l.159-175 (What is checked and what is not); kit/f7kit/manifest.py:193-194	none	none
+D19.47	ok	research/13.../02-android-architecture.md l.5, l.63; chain D10.172	none	none
+D19.48	ok	platform-vendor-features.verify.md pv-35, pv-37; adreno-830 README l.153, 448-452	none	none
+D19.52	ok	kit/f7kit/nfl.py:24-123 (check_image, prepare, steps 4-5); commit 2db6792 not in this checkout's history (only the substance was checked, which matches); chain D19.57	none	none
+D19.53	partly	src: dolphin GameConfigLoader.cpp:33-59,186-196 (master, tag 2609 same), HiresTextures.cpp:80-90,195-245, ConfigManager.cpp:140-151 (tag 2609)	Last sentence: 'GetGameIDsForTextures()' returns {"<elf/dol id>-<game id>", <game id>} when an ELF or DOL ID is set, i.e. the first lookup name is the combined '<elfdolID>-<gameID>', not the ELF or DOL ID alone.	Replace the last sentence with: 'The texture lookup uses the game's ID, first as '<ELF or DOL ID>-<game ID>' when an ELF or DOL ID is set, then the game ID alone.'
+D19.55	wrong	src: dolphin git log 939b6d95f2 (Tue Apr 14 2026), tags containing it 2606, 2609; GN7.ini at 2603 and 2606; verify emu-eco-20	Year typo: 'commit 939b6d95f2 of 14 April 2526'; the commit is dated 14 April 2026.	Replace '14 April 2526' with '14 April 2026'.
+D19.58	ok	src: dolphin VulkanContext.cpp:38-62,977,1020	none	none
+D19.59	ok	src: dolphin DriverDetails.cpp:100-175 (no freedreno row; Android precompile row), VulkanContext.cpp GetMesaDriver	none	none
+D19.60	ok	src: dolphin Source/Android/app/src/main/AndroidManifest.xml:82-99	none	none
+D19.61	ok	src: dolphin VulkanLoader.cpp:60-84,250-258	none	none
+D19.62	ok	src: dolphin StagingBuffer.cpp:149-157, VKTexture.cpp:811-815,968, DriverDetails.cpp:120-163, FramebufferManager.cpp:137	none	none
+D19.63	ok	src: dolphin VertexManagerBase.cpp:984-1035, VertexManagerBase.h:254, VKGfx.cpp:210-213,350-357, GraphicsSettings.cpp:105	none	none
+D19.64	ok	src: dolphin FramebufferManager.cpp:56,445,536-611, Fifo.cpp:389-392, BPStructs.cpp:183-225, VertexManagerBase.cpp:657, GraphicsSettings.cpp:194-195	none	none
+D19.65	ok	src: dolphin Common/Config/Enums.h:39-47, GameConfigLoader.cpp:186-196	none	none
+D19.66	ok	src: dolphin MainSettings.cpp:59-65, AsyncRequests.cpp:17-30, FramebufferManager.cpp:786-846, VKTexture.cpp:1035-1050, VKGfx.cpp:350-357	none	none
+D19.67	ok	src: dolphin 82c86221 (29 Oct 2025, in 2512), 6b78bcf3 merge 2 Dec 2026, State.cpp STATE_VERSION 177 at 2603 and 192 at 2609, VKGfx.cpp:238-275; expert/dolphin/07 s.8 and s.12	none	none
+D19.68	ok	src: dolphin Common/Config/Enums.h:11-21, IniFile.cpp:89-145; expert/dolphin/08 s.4	none	none
+D19.69	ok	expert/dolphin/08 s.4 table	none	none
+D19.70	ok	expert/dolphin/08 s.4; expert/dolphin/07 s.8 l.163	none	none
+D19.71	ok	expert/dolphin/08 s.4 table (SetCurrent row)	none	none
+D19.72	ok	expert/dolphin/08 s.4 (l.106 and Layer rows)	none	none
+D19.73	ok	src: dolphin AsyncShaderCompiler.h:80-82, ShaderCache.h:190-192, ShaderCache.cpp:52-53,105-110	none	none
+D19.74	ok	src: dolphin ShaderCache.cpp:1028-1075	none	none
+D19.75	ok	src: dolphin VideoConfig.cpp:255-291, GraphicsSettings.cpp:112-114, DriverDetails.cpp:146-149	none	none
+D19.76	ok	src: dolphin Resources/CustomResourceManager.cpp:20	none	none
+D19.77	ok	src: dolphin CoreTiming.cpp:108-118,225-231,436-495	none	none
+D19.78	ok	src: dolphin CoreTiming.cpp:478-492,522-535, GraphicsSettings.cpp:212	none	none
+D19.79	ok	src: dolphin MainSettings.cpp:52-79,242-255	none	none
