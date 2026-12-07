@@ -19,8 +19,17 @@ The Max row is the one in force. It comes from one wave in a cloud container tha
 | # | Date (UTC) | Where | Work between the readings | Agents | Tokens (MEASURED) | 5-hour reading (MEASURED) | Weekly reading (MEASURED) | Tokens a 5-hour point (ESTIMATED) | Tokens a weekly point (ESTIMATED) | Points an Opus/high agent (ESTIMATED) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 7 Dec, 21:15–21:55 | cloud session (resume 18) | 19 Opus/high fixers, J29–J47, all at once; the lead only waited | 19 | 3,262,463 (completion notices; 141,964–205,954 each) | 1 % → 38 % | 0 % → 7 % | 88,175 (85,854–90,624 for ±1 point of rounding) | 466,066 (407,808–543,744) | 1.95 five-hour, 0.37 weekly |
+| 2 | 7 Dec, 22:01–22:10 | Claude Code, cloud session (resume 19) | wave A: 5 Opus/high verifiers, Y15–Y19 (J29–J38), all at once; the lead only waited | 5 | notices 1,199,449 (206,689–267,436 each); logs 71,401,196 raw, 6,271,297 effective, $25.08 at list price, 420 requests (the lead 23 requests, 3,958,656 raw) | 39 % → 53 % (probe); the owner's check 53 % | 6 % → 8 % (probe); the owner's check 9 % | notices 85,675 (79,963–92,265); effective 447,950 (418,086–482,407) | not trusted (2 points): notices about 600,000, effective about 3.1M (2.1M–6.3M) | 2.8 five-hour (2.6–3.0), about 0.4 weekly |
 
 The lead's own turns fall inside each row and are not counted in the tokens column, so each per-point figure is a little high (ESTIMATED: under 10 %). A weekly rise of 7 points is just above the 5 points the skill needs before it trusts a plan-% change; the 5-hour rise of 37 points is firm.
+
+### What row 2 shows (ESTIMATED from MEASURED counts)
+
+- **The notices' count is each agent's context, not its spend.** Y16's notice (206,689) is within 0.4 % of its log's cache writes (205,958), while its log reads 10.6M raw tokens, mostly the same context read again at a tenth of the price. So the notices count a different thing from the logs, but a steady one: tokens a 5-hour point by the notices were 88,175 in row 1 and 85,675 here, 3 % apart.
+- **The gate's unit in Claude Code is the logs' effective tokens** (`token_counter.py --effective`; input + 1.25 or 2 × cache writes + 0.1 × cache reads + 5 × output): one 5-hour point held about 448,000 of them (418,000–482,000), so the whole 5-hour window about 45M, and one point cost about $1.79 at list price. Resume 18's calibration (37 % = 3.26M) used the notices' count as if it were effective tokens, 5.1 times too small; it is replaced.
+- **An agent cost more than in row 1**: 2.8 five-hour points against 1.95, because each verifier carried a larger context (240,000 notice tokens on average against the fixers' 172,000). The cost scales with the notices' count, so size a wave by the agents' expected context: about 1 five-hour point per 86,000 notice tokens.
+- **The lead's share** of the span: 23 of the span's 420 requests and 5.5 % of the raw tokens.
+- **The weekly window** rose 2 points by the probe and 1 more by the owner's reading (they round differently): below the 5 points the skill trusts. Sum the waves until it passes 5.
 
 ## The test in Claude Code (next session)
 
