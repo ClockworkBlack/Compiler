@@ -16300,145 +16300,10 @@
    "from": "phone, cool start, game running"
   },
   {
-   "id": "TLD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.24, D5.13: compare before folding in"
-   ],
-   "text": "Banana Native's change of the GPU clock floor default is upstream commit `024b2509d82e4341df886b0f02c477ebdc5e12e2` of 29 Nov 2026 (\"vk_android: GPU clock floor off by default on host-DCVS KGSL; Keep GPU clock up turns it on\"), pull request 710, merged into the project's `android` branch on 30 Nov 2026, two days after v0.3.54; it closes issue 683. Re-read in the header of the stored patch `research/12-fold7-heat-fix/banana-f7/0004-…patch` and in evidence W8's re-check of W8-3, which quotes the merge record.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18; adds to D5.13 and D18.24 (the commit's hash and title, its branch, the issue it closes)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.24",
-    "D5.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TLD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.47, D5.13: compare before folding in"
-   ],
-   "text": "What commit `024b2509` changes in `dm/gfx/vk_android/vka_dev.c`, read in the stored patch: a new `floor_def()` gives 0 (the driver's governor) where the floor is the KGSL power constraint on a host-DCVS kernel and Keep GPU clock up (`DM_VK_ADPF_SPAN_ANY=1`) is off, else 100, and `floor_top()` asks it only when `DM_VK_GPU_FLOOR` is unset. So a typed `DM_VK_GPU_FLOOR` line still wins, Keep GPU clock up brings the fixed floor of 100 back, and a driver with `VK_QCOM_queue_perf_hint` or a GMU-DCVS kernel (the Adreno 840) keeps 100.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18; adds to D18.47 and D5.13 (the exceptions: what turns the floor back on)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.47",
-    "D5.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TLD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.46: compare before folding in"
-   ],
-   "text": "A build with commit `024b2509` writes on a host-DCVS kernel: on the KGSL line `host DCVS: highest clock only, so off unless Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or DM_VK_GPU_FLOOR is set` (with Keep GPU clock up on: `host DCVS: highest clock only; on with Keep GPU clock up`), as the first floor line `GPU clock floor (KGSL): 0 % (default governor): 0`, and on each pace line `GPU clock floor KGSL 0 % (0)`. Read in the stored patch (its code and header). The F7 builds 3 and 4 do not carry the commit; their KGSL line says `the floor follows the frame` (staged as XUD1).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18; tells from a log whether a build carries pull request 710 (the next official release most likely will); beside D18.46",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.46"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TLD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.13, D5.50: compare before folding in"
-   ],
-   "text": "Why upstream changed the default, per the commit's own reference entries (stored patch, the hunks for `docs/reference/frame-rate.md` and `docs/agents/symptoms.md`): before the runner's builds of 17 Nov 2026 the KGSL floor was taken but never applied on Turnip, so the driver's governor scaled the clock; from then on the GPU sat at the highest allowed clock in every game whatever the load, and issue 683 reported a phone heating quickly at an unchanged frame rate (Donkey Kong Bananza; an Adreno 830 phone on Turnip).",
-   "labels": [
-    "[doc]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18; the reason behind D5.13's commit; the same effect D5.50 shows in this phone's menus",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.13",
-    "D5.50"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TLD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.8",
-    "touches B18.8, D5.27: compare before folding in"
-   ],
-   "text": "Report 12's two ready-made ways to take that commit are stored and unused. `banana-f7/picks-line-pr710.tsv` picks four of its paths from `refs/pull/710/head` (`dm/gfx/vk_android/vka_dev.c`, `docs/env_switches.tsv`, `docs/reference/frame-rate.md`, `docs/agents/symptoms.md`); `banana-f7/0004-…patch` is the same change as a patch (4 files, 25 insertions, 7 deletions). Both leave out the launcher's `keep_gpu` recommend key (build.gradle, three Java files, recommend.py, two tests, Mario Tennis Fever's row). `banana/picks.tsv` has no line for 710 and `banana/README.md` lists it under \"Left out on purpose\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
-   "belongs_to": "link 18; the pieces behind D5.27's \"PR 710 is left out\" and B18.8's reopen clause",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "B18.8",
-    "D5.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TLD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:17",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16459,7 +16324,7 @@
    "id": "TLL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16532,143 +16397,10 @@
    "from": "the owner, about a minute"
   },
   {
-   "id": "TKD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.11: compare before folding in"
-   ],
-   "text": "How many pipelines the F7 build compiles in the background at once follows the memory Android reports as available: one under 4,608 MiB, two from 4,608, three from 5,120 and four (the most on Qualcomm's driver) from 5,632 MiB. The steps follow from v0.3.54's gate (`vka_psogate.h` lines 16–40, `vkpg_slots`: one compile up to 2,048 MiB, one more for each 512 MiB above, at most `DM_VK_PSO_SLOTS`, 4 here; public mirror Kaoz625/BananaNative, tag `v0.3.54`) once the F7 build's patch 0003 has kept 2,048 MiB back (`DM_VK_PSO_MEM_KEEP_MB`; `banana/patches/0003-…patch`). The owner's phone's five stored logs of 1 to 4 Dec 2026 show every step on their `background pipeline compiles: N at once` lines: 4 at 6,342 and 7,301 MiB, 3 at 5,554, 2 at 5,032 and 5,053, 1 at 4,550, 4,374, 3,958, 2,848, 2,760 and 922 MiB.",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5",
-   "belongs_to": "link 18; adds to D5.11, which holds only the first step (one compile under 4,608 MiB); makes staged YFD5's \"under 4 GB\" exact; the 922 MiB (run E, log line 1244, during the save load) is 367 MiB under the 1,289 MiB minimum staged for that run as QAD35",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TKD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S18.12, S6.1: compare before folding in"
-   ],
-   "text": "Where the log overlay is switched: Banana Native v0.3.54's in-game panel has four sections (Performance, Display, Controls, General), and **Show the log over the game** is a checkbox among the on-screen controls' rows under Controls. It is off by default, applies at once and is kept for every game; switched on, the last lines of the log are drawn over the picture once a second (without it they show only until the game's first frame or after a crash). Read in the public mirror Kaoz625/BananaNative at tag `v0.3.54`: `android/app/src/main/java/dev/nxnative/android/SidePanel.java` (the header comment), `TouchControls.java` lines 729–744 and 776, `GameActivity.java` lines 265–267 and 1231, `res/values/strings.xml` line 389.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5",
-   "belongs_to": "link 18; new: the way to watch a warm-up or the log's five-second lines on the phone without a computer (S18.12, S6.1's panel)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "S18.12",
-    "S6.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TKD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.29: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54 holds a speculative pipeline compile, one no draw waits for (the prewarm of earlier runs' keys, the optimizer's twin), while the process's memory-map count is at or above 50 % of `vm.max_map_count` (32,765 of 65,530); a compile a draw waits for is never held. The share is the switch `DM_VK_SPEC_MAPS_PCT` (live, default 50; 0 never holds). The first time a compile is held the log says, once: `speculative pipeline compiles (prewarm, optimizer) wait: memory maps N of M (from 50 % of vm.max_map_count; the driver's compiles leave maps behind), the frame's compiles go on`. Read in the public mirror Kaoz625/BananaNative at tag `v0.3.54`: `dm/gfx/vk_android/vka_psogate.h` lines 22 and 47, `vka_pso.c` lines 914–918, `docs/env_switches.tsv` line 739.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 18; adds to D5.29 (the pause at half the limit: its switch, its log line and what it leaves alone) and to staged YRD6",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TKD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.33: compare before folding in"
-   ],
-   "text": "In Banana Native's pace-cost log line the encoder's `passes X (N)` entry times and counts five Vulkan calls together: vkCmdBeginRendering, vkCmdEndRendering, vkCmdBeginRenderPass, vkCmdEndRenderPass and vkCmdClearAttachments (v0.3.54, `dm/gfx/vk_android/vka_enc.c` lines 573 and 578, public mirror Kaoz625/BananaNative at tag `v0.3.54`; the time is the timed calls' mean multiplied by every call of the group). N is calls, not render passes; the count of render passes is on the `replay up to frame …: per frame … render passes` line, written every 300 frames.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 18; how to read the lines behind D6.33 and staged GD45 and GD46",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TKL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The one-off warm-up is behind this phone, and it did not go as the section planned. The list finished in a single start on 2 Dec (TKD3) against a cache earlier sessions had mostly built (TKD5), and since 3 Dec it ends in 3.5–4.7 s with no slow-compile line (QAD11). The pause at half the map limit never fired during a warm-up (TKD8); what slowed the 2 Dec list was memory, with three of four threads waiting (TKD3, TKD1). So the `DM_VK_PREWARM=0` line of the cool profile (D5.28) and C5.8's \"until then\" have no further use on this install [inferred], until the cache starts again: a new install, a first start on another driver, or a new build of the phone's own driver (D3.21).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (S18.12, O18.2); link 5 (C5.8)",
-   "links": [
-    3,
-    5,
-    18
-   ],
-   "touches": [
-    "C5.8",
-    "D3.21",
-    "D5.28",
-    "O18.2",
-    "S18.12"
-   ],
-   "from": "TKD1, TKD3, TKD5, TKD8, QAD11, D5.28, C5.8, D3.21"
-  },
-  {
    "id": "TKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16691,39 +16423,10 @@
    "from": "the phone with an empty cache (not worth forcing: it comes with the next reinstall or firmware update); a computer to read the log"
   },
   {
-   "id": "THD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.24, D4.2, D5.26: compare before folding in"
-   ],
-   "text": "How far upstream has moved past the release the F7 builds start from: the project's releases page listed v0.3.54 (28 Nov 2026) first and counted \"678 commits to android since this release\" at the read quoted in evidence L5, then 696 and 702 at two reads of 2 Dec 2026 quoted in evidence W8 (\"count moves; was 696\"); the tags page showed nothing after 28 Nov. Read in evidence L5's notes on row L5-12 and evidence W8's on row W8-3.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 18; gives a size to D18.24's \"in no release\" and to D4.2: about 700 commits sit between the F7 base and upstream's `android` branch, pull requests 710 and 655 among them (D5.26)",
-   "links": [
-    4,
-    5,
-    18
-   ],
-   "touches": [
-    "D18.24",
-    "D4.2",
-    "D5.26"
-   ],
-   "from": ""
-  },
-  {
    "id": "THL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16749,7 +16452,7 @@
    "id": "THO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16767,91 +16470,10 @@
    "from": "a session that can reach the project's site; no phone"
   },
   {
-   "id": "TAD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23, D18.30: compare before folding in"
-   ],
-   "text": "In v0.3.54's switch table (`docs/env_switches.tsv`, lines 474, 477 and 562, github.com/Kaoz625/BananaNative at tag v0.3.54) the app's ADPF work reports give \"the period against the period\" unless `DM_VK_ADPF_SPAN` is on: unset, it is 100 only when the ADPF session is itself the GPU clock floor, or when `DM_VK_ADPF_SPAN_ANY=1` (what Keep GPU clock up sends, per F7 patch 0005) and any floor is on. With it on, each frame's span, from the start of recording to the GPU's end of its last submission, is reported against the game's shortest period, which `DM_VK_GPU_FLOOR_PERIOD=33.3` sets to 33.3 ms (default: the shortest present period the game asked for, at most 16.7 ms). On this phone the floor is KGSL's, so with Keep GPU clock up off the reports show the system no slack; `DM_VK_ADPF=0` ends the reports. None of the three has been tried.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 7",
-   "belongs_to": "link 18; adds to D18.23 (the cap that ADPF reports moved on an Odin 3) and D18.30 (the app's ADPF session): the switches behind TAO1; TMD3 of this batch holds upstream's own note on these reports, from its newer `android` branch",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.23",
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TAD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.8",
-    "touches B18.8, D5.26: compare before folding in"
-   ],
-   "text": "Upstream after v0.3.54, as quoted in the evidence notes L5-10, L3 and W11-4: pull request 655, merged into upstream's `android` branch on 30 Nov 2026, pauses Prepare while a game runs; the packer now pauses at thermal status 4 and \"resumes from the completed work after cooling to `MODERATE`\" (upstream's `docs/reference/packing.md`, line 373); and upstream's wiki names a switch Settings › System › Update shaders automatically, on by default, for the background shader updates and the quick check (`Updates.md`, line 49). v0.3.54 has no such switch: its Settings › System list ends at keeping the screen on while preparing, and its `strings.xml` has no such label (github.com/Kaoz625/BananaNative at tag v0.3.54, `android/README.md`, line 91).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 3",
-   "belongs_to": "link 18; adds to D5.26 (pull request 655) and B18.8 (left out on purpose): what the next upstream base brings without a pick",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "B18.8",
-    "D5.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TAD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27, D18.28: compare before folding in"
-   ],
-   "text": "v0.3.54 gives its window the game's frame rate as a fixed-source vote: `set_rate(g_win, (float)fps, ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE)` (`dm/gfx/vk_android/vka_present.c`, line 804, github.com/Kaoz625/BananaNative at tag v0.3.54). The F7 builds keep that by default: patch 0010's `DM_VK_FRAME_RATE_COMPAT` is \"default 0 = FIXED_SOURCE, as before\", and 1 gives the vote Android means for game content (`banana/patches/0010`, header lines 22–24).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 6",
-   "belongs_to": "link 18; adds to D18.28 (the three untested routes to hold the panel at 30 Hz) and D18.27 (the panel still read about 120 Hz at times on 1 Dec): what the default vote is; what upstream changed in this vote after the tag (a hold of 5,000 ms) is TQD24 of this batch",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27",
-    "D18.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16878,7 +16500,7 @@
    "id": "TAL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16904,7 +16526,7 @@
    "id": "TAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16925,7 +16547,7 @@
    "id": "TAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16942,7 +16564,7 @@
    "id": "TAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16965,7 +16587,7 @@
    "id": "TAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16988,38 +16610,10 @@
    "from": "the stored log of a later session"
   },
   {
-   "id": "TBD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.2",
-    "touches O9.2, S18.14: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54 (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`; no F7 patch or pick changes these routines) has two Share log rows, and each sends one file: Settings › Help › Share log (\"The newest log\", of any game) and the game's page › Storage › Share log (\"This game's newest log\") (`MainActivity.java` lines 912, 1850 and 2494–2501; `LogProvider.java` lines 32–37). The app keeps only the 10 newest logs of each game, the running session's included: at each start of a game it deletes that game's older ones (`GameActivity.java` lines 59, 817–818 and 1223–1228).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 1",
-   "belongs_to": "link 18; adds the second row and the ten-log limit to S18.14; the phone showed the \"newest only\" (QAD39, staged); a log that is neither shared nor pulled is gone after ten more starts of that game, which matters for O9.2 and every A/B",
-   "links": [
-    9,
-    18
-   ],
-   "touches": [
-    "O9.2",
-    "S18.14"
-   ],
-   "from": ""
-  },
-  {
    "id": "TBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17040,7 +16634,7 @@
    "id": "TBO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17061,7 +16655,7 @@
    "id": "TBO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17085,7 +16679,7 @@
    "id": "TBO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17103,64 +16697,10 @@
    "from": "phone, game running"
   },
   {
-   "id": "TCD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.44, S18.12: compare before folding in"
-   ],
-   "text": "Why the prewarm's end line `prewarm: N of M pipeline keys` never reaches M on this phone. In v0.3.54's source (`dm/gfx/vk_android/vka_pso.c`, lines 1214–1292; public mirror Kaoz625/BananaNative, tag `v0.3.54`) N counts the keys made, already there or dropped; passed over without being counted are mesh-shader records on a device that draws mesh work through compute, the records of instanced runs while Instanced draws is off, and the keys left out because a compile did not finish before. In all four finished lists in the stored logs of 2, 3 and 4 Dec 2026, N was exactly 190 under M (3,283 of 3,473; 3,286 of 3,476 twice; 3,288 of 3,478), 7 of the 190 marked `left out`; the logs do not say how the other 183 split between the first two kinds.",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 4",
-   "belongs_to": "link 18; end lines re-read in the stored logs (lines 1249, 501, 460 and 465); adds to D18.44, which names only the left-out keys, and to S18.12: on this phone a finished warm-up reads 190 under M, so N below M is no sign of unfinished work; TKD3 and QAD11 hold the end lines themselves",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.44",
-    "S18.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TCD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.20, D5.28: compare before folding in"
-   ],
-   "text": "Where the Advanced section hides on the Fold 7's cover screen. In v0.3.54 (`GameSettings.java`, lines 28–31, 288 and 580, and `strings.xml`, line 607; public mirror Kaoz625/BananaNative, tag `v0.3.54`) a window under 600 dp wide (the cover screen held upright) shows the game page's sections one under the other, with Advanced folded behind a button that reads \"Show N\", N being the number of settings it holds; from 600 dp (the open screen, a tablet, landscape) the sections are a list at the left and nothing is folded.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 4",
-   "belongs_to": "link 18; adds to D18.20 (the game page's sections) and D5.28 (Extra environment is under Performance › Advanced); TFD3 mentions the \"Show N\" button in passing",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D18.20",
-    "D5.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TCD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17178,37 +16718,10 @@
    "from": ""
   },
   {
-   "id": "TCD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B18.6, C6.4: compare before folding in"
-   ],
-   "text": "No job of the F7 build tests the frame step's code. The workflow's host-test job runs on an arm64 Linux runner and builds the seven tests named in `banana/pins.env` (`HOST_TESTS`) on the base and on the patched tree; `t_fpslock`, the test that compiles `hle_fpslock.c`, is not among them and cannot be built there, because v0.3.54's `dm/host/plat/plat.h` (line 26) stops with an error unless the build is for Apple or for Android arm64. Patch 0015 changes `hle_fpslock.c` for Automatic settings but adds no `t_fpslock` checks, and its own new test, `t_android_adapt`, includes only `vka_adapt.h`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/README](../../research/12-fold7-heat-fix/banana-f7/README.md), \"What the build's tests do not cover\"",
-   "belongs_to": "link 18; re-read in `banana/pins.env`, `.github/workflows/banana-native-f7.yml`, `banana/patches/0015-…patch` and, for `plat.h`, the public mirror Kaoz625/BananaNative at tag `v0.3.54`; adds to B18.6 and C6.4: build 4's 20 fps hold has no automated test (TCL5)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "B18.6",
-    "C6.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TCD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17232,63 +16745,10 @@
    "from": ""
   },
   {
-   "id": "TCD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.8",
-    "touches B18.8, C18.6, D18.35, D18.45: compare before folding in"
-   ],
-   "text": "Why every F7 APK carries the official app's packer stage unchanged: the F7 build cannot rebuild it. Upstream's script for the stage, `android/ondevice/build.sh`, \"only runs on a Mac (zsh, NativeAOT, Homebrew paths)\" (`banana/scripts/stage_from_apk.py`, lines 2–4), so each build copies the stage out of the official v0.3.54 APK, and the workflow stops when a pick or patch touches `android/ondevice/`, `dm/gfx/tools/dmsh_xlate`, `dm/third_party/zstd-zbic/` or `dm/gfx/tools/cra_unscramble`. The header of `banana/picks.tsv` lists what a pick must also leave alone to keep both pack keys: the rewriter's files, `patches.py`, the build, fps_decouple, nvn_ and shader_ rows of `game.tsv`, the shader tables, and the translator and chain files; the host, `game.py`'s host rows and the switch tables are free.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 5",
-   "belongs_to": "link 18; re-read in `.github/workflows/banana-native-f7.yml`, `banana/scripts/stage_from_apk.py` and `banana/picks.tsv`; adds the reason to D18.45 (the stage is copied byte for byte) and D18.35 (the two keys); bears on B18.8 and C18.6: the stage's source is upstream's at the tag, and no F7 change can reach it",
-   "links": [
-    18
-   ],
-   "touches": [
-    "B18.8",
-    "C18.6",
-    "D18.35",
-    "D18.45"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TCL5",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Build 4 carries the governor's 20 fps hold with no automated test in the build and no run on the phone: no job compiles a test of `hle_fpslock.c` (TCD9); the draft's own `t_fpslock` checks of the same hunk ran once, with stand-ins for the platform layer, and their output is not stored (the design's sections 0 and 6); and no stored session has had Automatic settings on (TCD15). The first session with the switch on is therefore the first real test of that code, and the log's `frame step: game time` line is its check: 1.000 wherever the phone reaches 20 fps (TCD10) [inferred]. Staged XWL5 expects the hold to fire at thermal status 0 in Link's house, so that first session should be a run of its own, not a floor verdict.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (B18.6, C6.4), link 6",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "B18.6",
-    "C6.4",
-    "D6.23"
-   ],
-   "from": "TCD9, TCD15, TCD10, XWL5, D6.23, C6.4"
-  },
-  {
    "id": "TCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17305,7 +16765,7 @@
    "id": "TCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17348,37 +16808,10 @@
    "from": ""
   },
   {
-   "id": "TDD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27, D18.28: compare before folding in"
-   ],
-   "text": "The `panel … Hz` figure in Banana Native's pace lines is the display's refresh period as Android reports it through `vkGetRefreshCycleDurationGOOGLE`: v0.3.54 read it at each new swapchain and for 300 presents after a change of the window's frame rate, and F7 patch 0010 reads it every 240 presents after those 300 (the patch's own description, `banana/patches/`). It is the display mode the system has set, not a measurement of the LTPO panel's scan, so a logged 120 Hz is an upper bound on what the panel did [inferred].",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power](../../research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md), \"Found by the re-check\"",
-   "belongs_to": "link 18; qualifies D18.27 and D18.28: the 30 and 120 Hz readings of 1 Dec are display modes, and with v0.3.54 they could be stale between swapchains, which patch 0010 cures",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27",
-    "D18.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17405,7 +16838,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17422,7 +16855,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17439,7 +16872,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17457,67 +16890,10 @@
    "from": "phone, F7 build 4, two starts"
   },
   {
-   "id": "TED3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.29, D5.53, O11.4: compare before folding in"
-   ],
-   "text": "A developer's note on GitHub (a gist, seen only as a search summary on 2 Dec 2026; the page was not read) says Samsung's game detection is keyed on the package name in Samsung's own database. If so, no manifest entry would make One UI class the runner as a game, and Game Booster+ › Game category settings would stay the only reported route. Missing: the page itself, and any test on One UI 8.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 18; beside D18.29 (the manifest declares Android's game category, which is not Samsung's own classing) and D5.53; O11.4's test reads Android's side only",
-   "links": [
-    5,
-    11,
-    18
-   ],
-   "touches": [
-    "D18.29",
-    "D5.53",
-    "O11.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TED16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.33, D4.13: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54's Android app targets SDK 35 (`android/app/build.gradle` line 249 in the mirror named in TED14; `compileSdk 36`), while GameNative's legacy flavours target 28 and its modern ones 36 (`utkarshdalal/GameNative` master, `app/build.gradle.kts` lines 136–160, read 4 Dec 2026). So the runner, unlike the target-28 GameNative, would have to declare Samsung's performance library with `uses-native-library` before it could load it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
-   "belongs_to": "link 18; adds to D4.13 and D16.33 (a target-28 app needs no declaration); the library is on the phone (QAD4, staged)",
-   "links": [
-    4,
-    16,
-    18
-   ],
-   "touches": [
-    "D16.33",
-    "D4.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TEL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17541,7 +16917,7 @@
    "id": "TEO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17562,7 +16938,7 @@
    "id": "TEO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17583,57 +16959,10 @@
    "from": "a computer"
   },
   {
-   "id": "TGD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.8: compare before folding in"
-   ],
-   "text": "Two v0.3.54 switches remove a guard. `DM_VK_PREWARM_OVERLAP=1` (restart; 0 on every driver) lets every background pipeline compile (prewarm, asynchronous, optimizer) run on its own, instead of through the one gate that admits as many at once as the available memory and the memory maps' headroom allow. `DM_VK_MAPS=0` (restart; on by default) does not start the memory-maps thread: no count of the process's maps, no `memory maps:` log lines, no coarser write-protection blocks near the limit and no compaction (`docs/env_switches.tsv`, lines 687 and 610, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
-   "belongs_to": "link 18; beside TKD1 and TKD6 (staged: what the gate admits) and L7.8 (memory and the map limit end sessions); overlaps TDD3 (`DM_VK_PREWARM_OVERLAP=1` takes the background compiles out of the compile gate)",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "L7.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TGD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Three v0.3.54 switches only move the replay's work between threads: `DM_VK_REPLAY_NICE=<nice>` (live, default −8, from −20 to 19) sets the priority of the replay thread, the command encoder and the completion thread; `DM_VK_WORKER=0` (restart) replays submissions and presents on the game's own thread instead of the replay worker; `DM_VK_ENC=0` (live) has the replay make its Vulkan command calls itself instead of through the encoder thread (`docs/env_switches.tsv`, lines 712, 790 and 520, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`). None removes work.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
-   "belongs_to": "link 18; beside TKD9 (staged: what the two threads waited on in the 1 Dec log's heavy windows)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TGD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17663,7 +16992,7 @@
    "id": "TGL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17687,181 +17016,6 @@
     "O9.5"
    ],
    "from": "TGD11, TGD12, QAD3, QAD19, QAD20, QAD23, THD11, D7.33, D18.46, B18.7, O9.5"
-  },
-  {
-   "id": "JRD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.1: compare before folding in"
-   ],
-   "text": "nxnative, Banana Native's upstream, runs Switch and Switch 2 games on Apple-silicon Macs, iPhone and iPad, and its Switch 2 builds are tested on the Mac only (\"Switch 2 builds are tested on the Mac\"; seedds/nxnative README, branch `main`, read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/01](../../research/13-banana-native/01-identity-and-history.md), section 1.3",
-   "belongs_to": "link 18; adds to D18.1 (the lineage): no upstream Switch 2 test covers an Android phone",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JRD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.24: compare before folding in"
-   ],
-   "text": "Peanuts Native (igawa6) is a fork of Banana Native for Switch 1 games, developed and tested on the AYN Thor, a dual-screen handheld, with a live companion on the second screen; its README (branch `main`, read 4 Dec 2026) says \"Peanuts Native 0.1.11 includes 153 games\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/01](../../research/13-banana-native/01-identity-and-history.md), section 1.3",
-   "belongs_to": "link 18; adds to D4.24 (its launch request) and to the 87 Switch 1 profiles Banana Native took from its 0.1.9 (JRD3)",
-   "links": [
-    4,
-    18
-   ],
-   "touches": [
-    "D4.24"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JRD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Peanuts Native had 12 games at launch on 13 Nov 2026 (Android Authority) and 87 in version 0.1.9 (DroidPorts); Banana Native's `android` branch of 2 Dec 2026 took 87 experimental Switch 1 profiles from that 0.1.9",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/01](../../research/13-banana-native/01-identity-and-history.md), section 1.3",
-   "belongs_to": "link 18; with JRD2 (153 games in 0.1.11)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JRD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.3, D4.32: compare before folding in"
-   ],
-   "text": "Hokkaido 0.8.0 carries Banana Native v0.3.55-preview as its second engine (report 13, from Hokkaido's release notes; Hokkaido's README, branch `nx2`, read 4 Dec 2026, names 0.8.0 only for a Fast Fusion fix, not the Banana Native version)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/01](../../research/13-banana-native/01-identity-and-history.md), section 1.3",
-   "belongs_to": "link 18; adds to D4.32 and KDD7 (staged: two engines since 0.7.0); v0.3.55-preview shares v0.3.54's key (D18.3)",
-   "links": [
-    4,
-    18
-   ],
-   "touches": [
-    "D18.3",
-    "D4.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JRD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B18.11, O18.6: compare before folding in"
-   ],
-   "text": "The Raphix91/BananaNative fork's README (branch `android`, read 4 Dec 2026) says its on-screen controls keep one layout per screen (outer and inner) and switch when the phone is folded or unfolded, with no restart; it is not an official release channel",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/01](../../research/13-banana-native/01-identity-and-history.md), section 1.3",
-   "belongs_to": "link 18; prior art for B18.11 (Fold-aware layout) and O18.6",
-   "links": [
-    18
-   ],
-   "touches": [
-    "B18.11",
-    "O18.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JRD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.2: compare before folding in"
-   ],
-   "text": "An unofficial OoT debug build of Banana Native by kaminofilms installs under its own package, `dev.nxnative.android.ootdebug`; it is not an official release channel (report 13)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/01](../../research/13-banana-native/01-identity-and-history.md), section 1.3",
-   "belongs_to": "link 18; adds to D18.2 (mirrors and forks are not release channels)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JRD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.10: compare before folding in"
-   ],
-   "text": "Banana Native refuses a game version its profile does not name: the README copied in the Raphix91 fork (branch `android`, read 4 Dec 2026) lists Mario Kart World for 1.8.0 and says \"Other versions are refused with a message that says which version the app needs\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/02](../../research/13-banana-native/02-architecture.md), section 2.4",
-   "belongs_to": "link 18; adds to D18.10 (Ocarina for version 2.0 only): a dump of another Ocarina update will not start",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.10"
-   ],
-   "from": ""
   },
   {
    "id": "JWD1",
@@ -32570,13 +31724,13 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 40,
+   "staged": 36,
    "nothing to fold in": 8
   },
   "research/13-banana-native": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 12,
+   "staged": 10,
    "nothing to fold in": 8
   },
   "research/13-fold7-firmware-and-android": {

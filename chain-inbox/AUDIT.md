@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1482; pass: 1482; fail: 0.
-- Lines that touch an existing chain line (compare them first): 290.
+- Staged lines: 1450; pass: 1450; fail: 0.
+- Lines that touch an existing chain line (compare them first): 262.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -189,38 +189,10 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | ZFD19 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:36` | touches D14.23: compare before folding in |
 | YXD7 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link4.md:22` | touches D11.51: compare before folding in |
 | ZLD2 | `chain-inbox/2026-12-04-queue/research-vulkan-link12.md:19` | touches D12.54: compare before folding in |
-| TLD1 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:17` | touches D18.24, D5.13: compare before folding in |
-| TLD2 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:18` | touches D18.47, D5.13: compare before folding in |
-| TLD3 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:19` | touches D18.46: compare before folding in |
-| TLD4 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:20` | touches D5.13, D5.50: compare before folding in |
-| TLD7 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:21` | names lines that no longer stand: B18.8; touches B18.8, D5.27: compare before folding in |
-| TKD1 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:18` | touches D5.11: compare before folding in |
-| TKD2 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:19` | touches S18.12, S6.1: compare before folding in |
-| TKD6 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:20` | touches D5.29: compare before folding in |
-| TKD11 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:21` | touches D6.33: compare before folding in |
-| THD7 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:19` | touches D18.24, D4.2, D5.26: compare before folding in |
-| TAD16 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36` | touches D18.23, D18.30: compare before folding in |
-| TAD22 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:37` | names lines that no longer stand: B18.8; touches B18.8, D5.26: compare before folding in |
-| TAD25 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:38` | touches D18.27, D18.28: compare before folding in |
-| TAD27 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:39` | names lines that no longer stand: C5.13; touches C5.13, D5.16: compare before folding in |
-| TBD25 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:36` | names lines that no longer stand: O9.2; touches O9.2, S18.14: compare before folding in |
-| TCD5 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:36` | touches D18.44, S18.12: compare before folding in |
-| TCD6 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37` | touches D18.20, D5.28: compare before folding in |
-| TCD9 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:39` | touches B18.6, C6.4: compare before folding in |
-| TCD11 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:40` | names lines that no longer stand: B18.7; touches B18.7: compare before folding in |
-| TCD19 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:41` | names lines that no longer stand: B18.8; touches B18.8, C18.6, D18.35, D18.45: compare before folding in |
+| TAD27 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36` | names lines that no longer stand: C5.13; touches C5.13, D5.16: compare before folding in |
+| TCD11 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37` | names lines that no longer stand: B18.7; touches B18.7: compare before folding in |
 | TDD4 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:36` | touches D4.2, D5.25: compare before folding in |
-| TDD15 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37` | touches D18.27, D18.28: compare before folding in |
-| TED3 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:33` | touches D18.29, D5.53, O11.4: compare before folding in |
-| TED16 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:34` | touches D16.33, D4.13: compare before folding in |
-| TGD4 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23` | touches L7.8: compare before folding in |
-| TGD12 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:25` | names lines that no longer stand: B18.7; touches B18.7, D18.47, D5.27: compare before folding in |
-| JRD1 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:19` | touches D18.1: compare before folding in |
-| JRD2 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:20` | touches D4.24: compare before folding in |
-| JRD4 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:22` | touches D18.3, D4.32: compare before folding in |
-| JRD5 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:23` | touches B18.11, O18.6: compare before folding in |
-| JRD6 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:24` | touches D18.2: compare before folding in |
-| JRD7 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link18-01.md:25` | touches D18.10: compare before folding in |
+| TGD12 | `chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:23` | names lines that no longer stand: B18.7; touches B18.7, D18.47, D5.27: compare before folding in |
 | JWD1 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link19.md:17` | touches D1.16, D19.26: compare before folding in |
 | NND15 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24` | touches D19.47, D19.48: compare before folding in |
 | KZD31 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29` | names lines that no longer stand: O7.1; touches O7.1: compare before folding in |
@@ -423,8 +395,8 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | kit/manifests | 0 | 0 | 0 | 0 |
 | research/pool | 0 | 0 | 0 | 0 |
 | expert | 0 | 0 | 19 | 2 |
-| research/12-fold7-heat-fix | 0 | 0 | 40 | 8 |
-| research/13-banana-native | 0 | 0 | 12 | 8 |
+| research/12-fold7-heat-fix | 0 | 0 | 36 | 8 |
+| research/13-banana-native | 0 | 0 | 10 | 8 |
 | research/13-fold7-firmware-and-android | 0 | 0 | 6 | 3 |
 | research/13-measurement-gaps | 0 | 0 | 23 | 3 |
 | research/13-wine-proton | 0 | 0 | 5 | 3 |
@@ -467,4 +439,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 919 | 251 |
+| all | 0 | 2 | 913 | 251 |

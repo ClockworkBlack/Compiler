@@ -230,9 +230,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link11.md
 
 - **Title:** research/12-fold7-heat-fix, link 11: upstream's GPU clock floor default (pull request 710)
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link17.md
 
@@ -244,58 +244,58 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link18.md
 
 - **Title:** research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link3.md
 
 - **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-01.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 4 data, 1 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-02.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-03.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
-- **Labels used:** [doc] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 2 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 0 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link7.md
 
 - **Title:** research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link10.md
 
@@ -321,9 +321,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-banana-native-link18-01.md
 
 - **Title:** research/13-banana-native, link 18: Banana Native's relatives and what its design costs
-- **Labels used:** [doc] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link19.md
 

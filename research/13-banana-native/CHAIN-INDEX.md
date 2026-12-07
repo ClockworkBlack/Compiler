@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 21; cited by the chain: 17; not cited: 4.
-- Sections: 91; in the chain: 71; not cited yet: 20.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 12 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 91; in the chain: 73; not cited yet: 18.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -27,7 +27,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. What Banana Native Is | (inside it) |
 | · 1.1 Identity | D18.1, D18.2, D18.259 |
 | · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, D18.257, M18.2 |
-| · 1.3 Related projects (same lineage) | **not cited yet**; staged as JRD1, JRD2, JRD3, JRD4 … |
+| · 1.3 Related projects (same lineage) | D18.390, D18.391, D18.392, D18.393, D18.394, D18.395 |
 
 ### 02-architecture.md
 
@@ -41,7 +41,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.1 The official description (from docs/players/how-it-works.md, v0.2.0, November 8, 2026) | **not cited yet**; staged as research-13-banana-native-link18-01 |
 | · 2.2 Pipeline components | D18.6, D18.7 |
 | · 2.3 The Wine/Proton checklist from the brief, applied honestly | D18.8, D18.25 |
-| · 2.4 What "Native" buys you, and what it costs (inference) | **not cited yet**; staged as JRD7 |
+| · 2.4 What "Native" buys you, and what it costs (inference) | D18.396 |
 
 ### 03-fold7-hardware-thermals-oneui.md
 

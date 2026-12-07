@@ -1,6 +1,6 @@
 # research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
 
-> **Slice:** `research-12-fold7-heat-fix-link5-05` · **Prefix:** `TE` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 13 of 19) (marked `src` or `repo`)
+> **Slice:** `research-12-fold7-heat-fix-link5-05` · **Prefix:** `TE` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 13 of 19) (marked `src` or `repo`)
 
 Read at the source, Banana Native v0.3.54 has two cap lists, and Ocarina uses the one without a 15 fps cap, so the re-check's "the launcher already offers 20 and 15" does not hold for this game (the chain's D7.1 is right). Samsung's battery driver for the Galaxy S25+ shows why the charge limit and the charging pause cannot be combined, and gives the charging table the Fold 7's own unpublished one stands in for. Run E's log shows the inner screen in use from start to end with the magnetic cooler on the back. Every figure of the run A and run E notes is already staged (QAD12 to QAD36), so nothing is staged for them again; the four source lists hold web addresses and dates only. Not traced: the developer note on how Samsung detects games (a search summary only), and the pages behind the cooler, airflow and Vivo figures, which cannot be opened from here.
 
@@ -30,8 +30,6 @@ Read at the source, Banana Native v0.3.54 has two cap lists, and Ocarina uses th
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TED3 | A developer's note on GitHub (a gist, seen only as a search summary on 2 Dec 2026; the page was not read) says Samsung's game detection is keyed on the package name in Samsung's own database. If so, no manifest entry would make One UI class the runner as a game, and Game Booster+ › Game category settings would stay the only reported route. Missing: the page itself, and any test on One UI 8. | [lead] | report | [research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), "Found by the re-check" | link 18; beside D18.29 (the manifest declares Android's game category, which is not Samsung's own classing) and D5.53; O11.4's test reads Android's side only |
-| TED16 | Banana Native v0.3.54's Android app targets SDK 35 (`android/app/build.gradle` line 249 in the mirror named in TED14; `compileSdk 36`), while GameNative's legacy flavours target 28 and its modern ones 36 (`utkarshdalal/GameNative` master, `app/build.gradle.kts` lines 136–160, read 4 Dec 2026). So the runner, unlike the target-28 GameNative, would have to declare Samsung's performance library with `uses-native-library` before it could load it. | [doc] | src | [research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), "Found by the re-check" | link 18; adds to D4.13 and D16.33 (a target-28 app needs no declaration); the library is on the phone (QAD4, staged) |
 
 ## Logic
 

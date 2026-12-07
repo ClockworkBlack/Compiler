@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 60; not cited: 6.
-- Sections: 175; in the chain: 127; not cited yet: 48.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 40 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 175; in the chain: 131; not cited yet: 44.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 36 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -64,9 +64,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | D18.156, D18.187, D18.188 |
-| 5. The one-off warm-up | D6.45, D18.152, D18.153, D18.160, D18.161, D18.162 |
-| 6. Do not use these for cooling | D18.209, D18.210, D18.211, D18.218, D18.219 |
-| 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
+| 5. The one-off warm-up | D6.45, D18.152, D18.153, D18.160, D18.161, D18.162, D18.359, D18.360, D18.361 |
+| 6. Do not use these for cooling | D18.209, D18.210, D18.211, D18.218, D18.219, D18.382, D18.383, D18.384 |
+| 7. Experiments for later, one at a time, on a cool phone | D18.362, D18.363 |
 | 8. Reading the result | D5.295, D7.91, D18.150 |
 
 ### 04-build-changes.md
@@ -77,12 +77,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Take upstream's GPU clock floor default (ready) | D18.177, D18.178, D18.179 |
+| 1. Take upstream's GPU clock floor default (ready) | D18.177, D18.178, D18.179, D18.364, D18.365, D18.366, D18.367, D18.368, D18.369 |
 | 2. Finish compiles before play: upstream's boot hold (to pick) | D18.189 |
-| 3. Pause Prepare while a game runs (to pick) | D18.190, D18.191 |
+| 3. Pause Prepare while a game runs (to pick) | D18.190, D18.191, D18.370, D18.371 |
 | 4. A heat governor for Android (a patch exists; not yet built or run) | D5.297 |
 | 5. Log what the proof needs | D18.192 |
-| 6. Smaller items, to test before adopting | **not cited yet**; staged as TAD16, TAD25 |
+| 6. Smaller items, to test before adopting | D18.372 |
 | 7. Order | **not cited yet**; staged as research-12-fold7-heat-fix-link5-01 |
 
 ### 05-samsung-settings.md
@@ -141,7 +141,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Rules for every run | **not cited yet**; staged as TBD25 |
+| 1. Rules for every run | D18.373, D18.374 |
 | 2. Readings to take once | **not cited yet**; staged as HD72 |
 | 3. The pass test | D5.319, D5.320 |
 | 4. The runs, in order | **not cited yet**; staged as QAD18 |
@@ -172,7 +172,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Bottom line | D5.322 |
 | 2. What happened on 1 December | D5.112 |
 | 3. Where the heat comes from | D5.269, D5.325, D5.326, D5.327, D5.328, D5.329 |
-| 4. The fix, in order | D5.270 |
+| 4. The fix, in order | D5.270, D18.375, D18.376, D18.377 |
 | 5. What to expect | **not cited yet**; staged as QAD19 |
 | 6. What not to do | D5.113, D5.114, D5.200, D5.201 |
 | 7. Other runners on this phone | **not cited yet**; staged as QAD1 |
@@ -190,7 +190,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | To use them | **not cited yet**; staged as TAD23 |
-| What the build's tests do not cover | D7.85, D7.86 |
+| What the build's tests do not cover | D7.85, D7.86, D18.378 |
 | First run on the phone | **not cited yet**; staged as TAD23 |
 
 ### banana-f7/picks-line-pr710.tsv
@@ -217,7 +217,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · The sampler | D5.330, D5.331 |
 | 3. Files and functions | **not cited yet** |
 | 4. Switches | D18.216, D18.217, D18.288 |
-| 5. What must not be touched, and what else the build needs | **not cited yet**; staged as TCD19 |
+| 5. What must not be touched, and what else the build needs | D18.379, D18.380 |
 | 6. Tests | **not cited yet**; staged as TAD23 |
 | 7. Risks | (inside it) |
 | · (a) Start notice | D18.201 |
@@ -275,7 +275,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | D18.146 |
-| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D6.60, D7.94, D18.154, D18.155, D18.233 |
+| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D6.60, D7.94, D18.154, D18.155, D18.233, D18.385, D18.386 |
 | Open questions | D5.260, D18.180, D18.181 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
@@ -329,7 +329,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | (the file as a whole) |
-| Found by the re-check | (the file as a whole) |
+| Found by the re-check | D18.381 |
 | Open questions | D5.333 |
 
 ### evidence/W11-hidden-heat-sources-and-cooling-down.md
@@ -413,7 +413,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | (the file as a whole) |
-| Found by the re-check | D5.338, D5.339, D5.340 |
+| Found by the re-check | D5.338, D5.339, D5.340, D18.387 |
 | Open questions | D5.341, D5.342, D5.343 |
 
 ### evidence/W7-coolers-fans-cases.md
@@ -437,7 +437,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | D5.349, D7.98, D18.208 |
+| Found by the re-check | D5.349, D7.98, D18.208, D18.388 |
 | Open questions | D5.350 |
 
 ### logs/2026-12-01-233021-fold7-oot-banana-f7.log
@@ -456,13 +456,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.103, D5.104, D6.45, D18.154
+- **Cited as a whole by:** D5.103, D5.104, D6.45, D18.154, D18.375
 
 ### logs/2026-12-03-204735-fold7-oot-title-warmup.log
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.61, D18.52, D18.53, D18.72, D18.102, D18.148
+- **Cited as a whole by:** D5.61, D18.52, D18.53, D18.72, D18.102, D18.148, D18.375
 
 ### logs/2026-12-03-meminfo.txt
 
@@ -480,7 +480,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D20.53, D20.67
+- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D18.375, D20.53, D20.67
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
@@ -492,7 +492,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D20.45, D20.52, D20.53, D20.56, D20.73
+- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D18.375, D20.45, D20.52, D20.53, D20.56, D20.73
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
@@ -531,7 +531,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.194, D5.255, D18.148
+- **Cited as a whole by:** D5.194, D5.255, D18.148, D18.375
 
 ### logs/2026-12-05-1447-cpu.txt
 
@@ -671,7 +671,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | L2: The runner's GPU clock floor | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | L3: What the runner does about heat on Android, and a heat governor for our build | **not cited yet** |
 | L4: Where the runner uses the CPU, and the cool profile | **not cited yet**; staged as research-12-fold7-heat-fix-link3 |
-| L5: The runner project's own guidance and device reports | D3.37, D5.286, D5.287, D5.485, D18.163, D18.164, D18.182, D18.183, D18.184, D18.215 |
+| L5: The runner project's own guidance and device reports | D3.37, D5.286, D5.287, D5.485, D18.163, D18.164, D18.182, D18.183, D18.184, D18.215, D18.389 |
 | L6: What this repository already said and measured | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W1: The Fold 7 as hardware | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W2: Samsung's settings on One UI 8 | **not cited yet**; staged as TFD1 |

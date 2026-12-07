@@ -1,5 +1,4 @@
 staged	decided_in	waits_for	its_batch	reason
-TCL5	V06	TCD9	V52	rests on TCD9 (no build job compiles a test of hle_fpslock.c)
 TQL1	V08	TQD2, TQD3, TQO1	V09, V66	rests on TQD2, TQD3; names TQO1
 QOL2	V08	QOD11, QOD23	V60, V61	rests on both
 UFD6	V19	the S25+ kernel mirror	raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfeb/vendor/qcom/opensource/graphics-kernel/	its extra (the AB vote at a PM QoS cap) is checkable there; the agent could not reach it

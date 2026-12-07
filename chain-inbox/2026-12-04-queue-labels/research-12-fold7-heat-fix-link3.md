@@ -1,6 +1,6 @@
 # research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
 
-> **Slice:** `research-12-fold7-heat-fix-link3` · **Prefix:** `TH` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 19 of 20) (marked `src` or `repo`)
+> **Slice:** `research-12-fold7-heat-fix-link3` · **Prefix:** `TH` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 19 of 20) (marked `src` or `repo`)
 
 The three sections are lists of web addresses with dates; what each address was used for sits in report 12's evidence notes L4, L5 and W8, and the chain already holds most of it. Staged here are 20 facts the chain lacks, each read again in those notes or, for six, in a public page opened for this slice (upstream's v0.3.54 tree on a public mirror, and the sibling runner's game note). The two most useful finds: upstream's own pages record a Galaxy Z Fold 7 twice (a Prepare of 35,045 shaders in about 14 minutes, and a multiplayer test on a Turnip driver), which D3.18 says do not exist; and the sibling runner's figures for a fixed GPU clock floor, which gained frames only on a cool phone and lost them on a warm one. Other Samsung phones' clock caps at thermal status 0 and 1 are staged beside this phone's own.
 
@@ -16,7 +16,6 @@ The three sections are lists of web addresses with dates; what each address was 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| THD7 | How far upstream has moved past the release the F7 builds start from: the project's releases page listed v0.3.54 (28 Nov 2026) first and counted "678 commits to android since this release" at the read quoted in evidence L5, then 696 and 702 at two reads of 2 Dec 2026 quoted in evidence W8 ("count moves; was 696"); the tags page showed nothing after 28 Nov. Read in evidence L5's notes on row L5-12 and evidence W8's on row W8-3. | [doc] | repo | [research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), "L5: The runner project's own guidance and device reports" | link 18; gives a size to D18.24's "in no release" and to D4.2: about 700 commits sit between the F7 base and upstream's `android` branch, pull requests 710 and 655 among them (D5.26) |
 
 ## Logic
 
