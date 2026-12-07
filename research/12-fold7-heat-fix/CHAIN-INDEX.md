@@ -276,7 +276,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Sources and re-check notes | D18.146 |
 | Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D6.60, D7.94, D18.154, D18.155, D18.233, D18.385, D18.386 |
-| Open questions | D5.260, D18.180, D18.181 |
+| Open questions | D5.260, D18.180, D18.181, D18.400 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
 
@@ -480,7 +480,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D18.375, D20.53, D20.67
+- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D5.243, D7.87, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D18.102, D18.155, D18.375, D18.400, D20.53, D20.67
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
@@ -492,7 +492,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D18.375, D20.45, D20.52, D20.53, D20.56, D20.73
+- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D5.195, D5.196, D5.223, D5.224, D6.35, D6.37, D7.47, D7.53, D7.88, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D18.155, D18.375, D18.400, D20.45, D20.52, D20.53, D20.56, D20.73
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
@@ -531,7 +531,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.194, D5.255, D18.148, D18.375
+- **Cited as a whole by:** D5.194, D5.255, D18.148, D18.375, D18.400
 
 ### logs/2026-12-05-1447-cpu.txt
 

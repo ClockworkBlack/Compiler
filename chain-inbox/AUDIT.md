@@ -364,5 +364,6 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 0 | 3 |
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
+| chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
 | all | 0 | 2 | 884 | 251 |

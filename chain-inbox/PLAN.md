@@ -68,10 +68,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `17-gamenative-settings.2.md` | 38,179 | 57,344 | 19,165 |  |
 | `18-banana-native.md` | 59,079 | 57,344 | -1,735 | **full** |
 | `18-banana-native.2.md` | 57,257 | 57,344 | 87 | **full** |
-| `18-banana-native.3.md` | 56,351 | 57,344 | 993 | **full** |
+| `18-banana-native.3.md` | 56,391 | 57,344 | 953 | **full** |
 | `18-banana-native.4.md` | 56,272 | 57,344 | 1,072 | **full** |
 | `18-banana-native.5.md` | 55,690 | 57,344 | 1,654 | **full** |
-| `18-banana-native.6.md` | 4,016 | 57,344 | 53,328 |  |
+| `18-banana-native.6.md` | 5,274 | 57,344 | 52,070 |  |
 | `19-dolphin-and-native-ports.md` | 58,600 | 57,344 | -1,256 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 57,393 | 57,344 | -49 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 56,305 | 57,344 | 1,039 | **full** |
@@ -107,7 +107,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 15 | 15 | 10 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (7), pool (1) | 30,474 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |
 | 16 | 10 | 10 · 0 · 0 | 2026-12-04-queue-labels (4), pool (4), 2026-12-04-queue (2) | 24,152 B | - | D16.23 |
 | 17 | 6 | 6 · 0 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (1), pool (1) | 18,003 B | - | D17.33, S17.29 |
-| 18 | 39 | 29 · 7 · 3 | 2026-12-04-queue-labels (28), pool (10), 2026-12-04-queue (1) | 55,399 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.37 … |
+| 18 | 39 | 29 · 7 · 3 | 2026-12-04-queue-labels (28), pool (10), 2026-12-04-queue (1) | 54,101 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.37 … |
 | 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 37,063 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
 | 20 | 0 | 0 · 0 · 0 | - | 55,421 B | - | - |
 

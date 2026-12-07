@@ -78,7 +78,8 @@
     "effort": "high",
     "time": "2026-12-07T07:41:40",
     "session_id": "session_01SzSEKv6dMFiNixt11V9pva",
-    "from_session_id": "session_01SzSEKx9qdPXUQ8Z2t4oamZ"
+    "from_session_id": "session_01SzSEKx9qdPXUQ8Z2t4oamZ",
+    "archived": "2026-12-07T14:31:42"
   },
   {
     "n": 9,
@@ -89,7 +90,8 @@
     "effort": "high",
     "time": "2026-12-07T08:10:26",
     "session_id": "session_01SzSEKwqc2SMqTGRppVD8nV",
-    "from_session_id": "session_01SzSEKv6dMFiNixt11V9pva"
+    "from_session_id": "session_01SzSEKv6dMFiNixt11V9pva",
+    "archived": "2026-12-07T14:31:42"
   },
   {
     "n": 10,
@@ -109,6 +111,7 @@
     "model": "opus",
     "effort": "high",
     "time": "2026-12-07T14:01:34",
-    "session_id": null
+    "session_id": "session_01SzSEKwVxpxAeTWwDJL41No",
+    "from_session_id": "session_01SzSEKwqc2SMqTGRppVD8nV"
   }
 ]

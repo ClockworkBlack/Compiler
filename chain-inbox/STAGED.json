@@ -2,8 +2,8 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 271,
-  "sections": 2469,
+  "slices": 272,
+  "sections": 2470,
   "data": 486,
   "logic": 37,
   "open": 25,
@@ -66574,6 +66574,35 @@
       "D12.168",
       "L12.32",
       "L15.5"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-maps/research-12-fold7-heat-fix-link18.md",
+   "slice": "research-12-fold7-heat-fix-link18",
+   "prefix": "MX",
+   "title": "research/12-fold7-heat-fix, link 18: the memory-map peaks of runs A, E and A2",
+   "sections": [
+    {
+     "section": "Open questions",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md",
+       "section": "",
+       "heading": "Open questions",
+       "found_at_line": 164
+      }
+     ],
+     "staged_as": [
+      "MXD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D18.154",
+      "D18.155",
+      "D18.72"
      ]
     }
    ],

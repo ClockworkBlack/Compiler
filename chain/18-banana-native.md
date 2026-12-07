@@ -14,7 +14,7 @@
 | [3](18-banana-native.3.md) | D18.138–D18.219 · L18.26–L18.37 · O18.12–O18.13 |
 | [4](18-banana-native.4.md) | D18.220–D18.314 · L18.38–L18.42 |
 | [5](18-banana-native.5.md) | D18.315–D18.399 · L18.43–L18.52 · O18.14–O18.21 |
-| [6](18-banana-native.6.md) | O18.22–O18.25 |
+| [6](18-banana-native.6.md) | D18.400 · O18.22–O18.25 |
 
 ## How it works
 

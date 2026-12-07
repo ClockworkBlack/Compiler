@@ -6,6 +6,7 @@ Page 6 of [link 18](18-banana-native.md), whose first page holds the question, w
 
 | ID | Fact | Label | Source |
 |---|---|---|---|
+| D18.400 | Runs A and E (4 Dec 2026) and A2 (5 Dec 2026) of Banana Native F7 build 4 on the owner's Fold 7 peaked at 33,247, 32,858 and 32,887 real memory maps (50.7, 50.1 and 50.2 % of the assumed 65,530); the app's own counts, 33,878, 33,489 and 33,518, include 631 `[page size compat]` lines that are not maps. In run A2 the app's count first passed half (32,765) at 33,250, line 1171, long after the prewarm list ended at line 494. None of the three logs has a `speculative pipeline compiles … wait` line. Refines D18.155 and D18.154: run A2 and the counts without the 631 lines of D10.135. Refines D18.155: run A2 and the real counts, without the 631 non-map lines. Refines D18.154: the 5 Dec log has no hold line either. | [F7] | [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log), lines 460 and 14241; [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), lines 465 and 11200; [run A2 log](../research/12-fold7-heat-fix/logs/2026-12-05-140215-fold7-oot-run-a2.log), lines 494, 1171 and 5854; `f7 maps log` on each; [research/12-fold7-heat-fix/evidence/L4](../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), "Open questions" |
 
 ## Logic
 
