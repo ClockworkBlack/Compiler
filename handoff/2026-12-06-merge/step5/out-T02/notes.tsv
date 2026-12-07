@@ -1,0 +1,4 @@
+staged	action	link	compared_with	discrepancy	sure
+NVD1	fold	8	D8.3, D8.4, D8.5, D8.15, D8.19	the README says the run kept the second run's settings plus WINEDLLOVERRIDES (Denuvo, WINEDEBUG traces); staged matches	yes
+NVD2	fold	8	D8.15, D8.19, D8.40	staged 'the next runs dropped', source 'the next run drops': source kept	yes
+NUD1	fold	8	D8.1, D1.21	none	yes

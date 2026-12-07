@@ -1,0 +1,2 @@
+staged	action	link	compared_with	discrepancy	sure
+NVD3	fold	13	D8.40, D8.15, C8.5, D8.41	staged text omits 'which was already 0' (source line 62)	yes
