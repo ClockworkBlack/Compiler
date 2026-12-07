@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 13; not cited: 0.
-- Sections: 255; in the chain: 171; not cited yet: 84.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 84 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 180; not cited yet: 75.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 75 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -317,15 +317,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.4 TSO and volatile metadata | **not cited yet**; staged as WED7 |
 | · 3.5 x87 | D13.309 |
 | · 3.6 Vectors, SVE and new x86 extensions | D13.302, D13.303 |
-| · 3.7 Memory use | D13.294, D13.295 |
-| · 3.8 Threads and locks | **not cited yet**; staged as WED11 |
-| · 3.9 CPU-specific work, Oryon included | **not cited yet**; staged as WED12, WED13 |
+| · 3.7 Memory use | D13.294, D13.295, D13.313 |
+| · 3.8 Threads and locks | D13.314 |
+| · 3.9 CPU-specific work, Oryon included | D13.315, D13.316 |
 | · 3.10 Debugging features in the core | **not cited yet**; staged as expert-fex-link13-11 |
-| · 3.11 Removals | **not cited yet**; staged as WED15, WED16 |
-| 4. The monthly releases | D13.147 |
-| 5. From FEX-2611 to the pin | **not cited yet**; staged as WED19, WED20, WED21, WED22 |
-| 6. The launcher's own build of FEX-2611 | **not cited yet**; staged as WED23, WED24, WED25 |
-| 7. Open at the pin | D13.296, D13.306 |
+| · 3.11 Removals | D13.317 |
+| 4. The monthly releases | D13.147, D13.318 |
+| 5. From FEX-2611 to the pin | D13.319, D13.320, D13.321 |
+| 6. The launcher's own build of FEX-2611 | D13.322, D13.323, D16.77 |
+| 7. Open at the pin | D13.296, D13.306, D13.324, D13.325, D13.326, D13.327, D13.328 |
 | 8. Who works on what | **not cited yet**; staged as WED30 |
 | 9. What to watch on the phone's path | D13.262 |
 | Invariants | **not cited yet**; staged as WFD3 |
@@ -347,13 +347,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet**; staged as WFD5 |
 | 2. Map: kind of change → files → tests → exemplar | **not cited yet**; staged as expert-fex-link13-12 |
 | 3. Walk-throughs | (inside it) |
-| · 3.1 Supporting a new instruction: SERIALIZE (f256d97dd, 19 Oct 2026, and bfad5d692, 9 Nov) | **not cited yet**; staged as WFD6, WFD7 |
-| · 3.2 Fixing a decode: repne bsf and repne bsr (059a623b4, 11 Nov 2026) | **not cited yet**; staged as WFD8 |
+| · 3.1 Supporting a new instruction: SERIALIZE (f256d97dd, 19 Oct 2026, and bfad5d692, 9 Nov) | D13.329, D13.330 |
+| · 3.2 Fixing a decode: repne bsf and repne bsr (059a623b4, 11 Nov 2026) | D13.331 |
 | · 3.3 Fixing a flags bug: SHLD by the operand size (6646a5cc7, 25 Aug 2026) | **not cited yet**; staged as WFD9 |
-| · 3.4 Adding a configuration option: HideHybrid (8bfa6b817, 1 Feb 2026; merge 217d039bb, #5277) | D13.298 |
+| · 3.4 Adding a configuration option: HideHybrid (8bfa6b817, 1 Feb 2026; merge 217d039bb, #5277) | D13.298, D13.332 |
 | · 3.5 Adding an IR op: VXar (9d3c38866, 12 Jul 2026) | **not cited yet**; staged as WFD12 |
-| · 3.6 Changing an IR op's properties: guest loads kept (4e1ad46b1, 29 Oct 2026; merge 46acbde3c, #6074) | **not cited yet**; staged as WFD13 |
-| · 3.7 Changing code generation: SHUFPS with one source (604f0188f and 257703d10, 25 Nov 2026; merge 2498816b3, #6169) | **not cited yet**; staged as WFD14, WFD15, WFD16 |
+| · 3.6 Changing an IR op's properties: guest loads kept (4e1ad46b1, 29 Oct 2026; merge 46acbde3c, #6074) | D13.333 |
+| · 3.7 Changing code generation: SHUFPS with one source (604f0188f and 257703d10, 25 Nov 2026; merge 2498816b3, #6169) | D13.334 |
 | · 3.8 Adding an assembly test: single-source SHUFPS (b5a4954f2, 26 Nov 2026) | **not cited yet**; staged as WFD17, WFD18 |
 | · 3.9 A Windows-module fix: WOW64 syscall results (07a51e7f6, 20 Nov 2026) | **not cited yet**; staged as WFD19, WFD20 |
 | · 3.10 A syscall fix: 32-bit ftruncate (c7b6231cd, 26 Feb 2026) | **not cited yet**; staged as WGD3 |

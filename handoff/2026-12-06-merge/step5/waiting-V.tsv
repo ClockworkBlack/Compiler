@@ -4,7 +4,6 @@ KVL1	V06	KVD8	V55	rests on KVD8 (what the skipped-work notice counts)
 TQL1	V08	TQD2, TQD3, TQO1	V09, V66	rests on TQD2, TQD3; names TQO1
 QOL2	V08	QOD11, QOD23	V60, V61	rests on both
 NUL1	V10	NUD3	V48	waits for its premise
-WFL2	V10	WFD7, WFD8, WED20	V33	waits for its premises
 WGL1	V10	WGD2	V34	waits for its premise
 UFD6	V19	the S25+ kernel mirror	raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfeb/vendor/qcom/opensource/graphics-kernel/	its extra (the AB vote at a PM QoS cap) is checkable there; the agent could not reach it
 UFD8	V19	the S25+ kernel mirror	same path	its extra (the profile sent only with the GMU thermal-mitigation flag) is checkable there

@@ -16331,98 +16331,10 @@
    "from": ""
   },
   {
-   "id": "WED9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX replaced its own jemalloc allocator with rpmalloc in `57504f235` (#5236, 10 Feb 2026, FEX-2603), and `5285020de` (#6037, FEX-2611) commits rpmalloc memory on demand because of RLIMIT_DATA.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.7",
-   "belongs_to": "link 13; memory behaviour of every 2611-gn build",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX issue #6073 (open, 28 Oct 2026) reports an ARM64EC process hanging under thread churn with the code-invalidation `WritePriorityMutex` stuck at \"1 waiting writer\"; that mutex type took over code invalidation in `51144c99a` (#5408, FEX-2604).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.8",
-   "belongs_to": "link 13; a known hang class on the phone's path, with WCD25's exit race",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.12: compare before folding in"
-   ],
-   "text": "FEX `856fb1e63` (\"Snapdragon X2 Elite fixes\", 19 Apr 2026, FEX-2605) added Oryon product names to CPUID; its message says Oryon-1 and Oryon-2 both report CPU part 1 and Oryon-3 part 2. FEX's errata code disables RAND for Qualcomm parts 0x001 and 0x002 (`PartNum_Oryon1`, `PartNum_Oryon3` in `Source/Common/HostFeatures.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.9",
-   "belongs_to": "link 13; with D13.12 (the phone's CPU presented as \"Oryon-1\"): the errata branch applies to the 8 Elite's cores",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WED13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX's software fallback for RDRAND and RDSEED (`1405755a3`, #5968, 18 Sep 2026, FEX-2610) is behind `SoftwareRNG`, default false; open PR #6195 (1 Dec 2026) would use it on Oryon for RDSEED only.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.9",
-   "belongs_to": "link 13; with WCD35: a game that requires RDRAND fails on the phone unless `FEX_SOFTWARERNG=1`",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WED15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16440,123 +16352,10 @@
    "from": ""
   },
   {
-   "id": "WED16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C13.9: compare before folding in"
-   ],
-   "text": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.11",
-   "belongs_to": "link 13; a risk for any FEX-2612 in GameNative's Proton 11.0-2 containers (C13.9)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "C13.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WED17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.21: compare before folding in"
-   ],
-   "text": "FEX-2610 (7 Oct 2026) brought CHPEv2 for WOW64 suspension and exceptions, the disk cache on by default under Steam, the software RDRAND/RDSEED fallback and AVX-VNNI; FEX-2611 (5 Nov) brought faster synchronous faults on ARM64EC, a `CheckCall` bounds fix, SERIALIZE, the SHA256 peephole, inline 128-bit division and `46acbde3c` (#6074, guest loads with unused results kept, by GameNative's author).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 13; adds to D13.21 (FEX-2611's own notes)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WED18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`46acbde3c` (FEX #6074, merged 29 Oct 2026, in FEX-2611 and 2611.1) keeps guest loads whose only use was a dead flag calculation, because the load can fault and HotSpot relies on that fault for null checks (`4e1ad46b1`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 13; in every 2611-gn build",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX-2611.1 (`4f9c1f1e3`, 11 Nov 2026) is FEX-2611 plus 7 commits on a side branch: six cherry-picks from main (the disk-cache hash with SVE and AVX moved to the process hash, a CPUID crash and a forced assert on Windows, the volatile-metadata switch `0ec72ac1a`, a FEXRootFSFetcher fix) and its docs commit.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 5",
-   "belongs_to": "link 13; what a 2611.1-based gn build has over FEX-2611",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Missing from any FEX-2611 or 2611.1 build, on the Windows path: WOW64 AVX (`5009290f7`), WOW64 fault-free synchronous signals (`5b5ac681f`), WOW64 syscall-result truncation (`07a51e7f6`, \"Fixes #6145\"), `int 0x81` on WOW64 (`63ff922e7`, 30 Nov), reserve-only allocations untracked (`ba800514b`) and the `NtTerminateProcess` race (`71444c94b`); none is in a release tag at the pin.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 5",
-   "belongs_to": "link 13; with WCL5",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WED21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16574,171 +16373,10 @@
    "from": ""
   },
   {
-   "id": "WED22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Between FEX-2611 and the pin, what a guest reads from FEX's CPUID changed: CPUID faulting, a claimed FRED, CPU-count and APIC-ID fixes, leaf 4 hidden when emulating AMD, a moved AVX flag and exposed ARM ID registers (`05293166c`, `9e860a852`, `eb7a9f233`, `65da98d64`, `f00813de7`, `834c97656`, `505d2502e`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 5",
-   "belongs_to": "link 13; a game's CPU detection can differ between a 2611-gn build and FEX-2612",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.7: compare before folding in"
-   ],
-   "text": "GameNative commit `c199d70` (PR #2552, 2 Dec 2026) changes `DefaultVersion.java`'s FEXCORE string and adds a manifest entry that downloads a `.wcp` from `downloads.gamenative.app`; the manifest names no source repository.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 6",
-   "belongs_to": "link 13 (link 16); the change behind D16.7's gn-13 default of 2 Dec",
-   "links": [
-    13,
-    16
-   ],
-   "touches": [
-    "D16.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WED24",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's creator has a public fork, github.com/utkarshdalal/FEX, with branches `main`, `code-cache-wow64-fixes` (open PR #6072), `ir-keep-unused-guest-loads` (merged as #6074) and per-release branches such as `FEX-2609_1`; the list was last updated 28–29 Oct 2026 and has no 2611 branch (read 3 Dec). Whether GameNative's `.wcp` packages are built from it is unknown.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 6",
-   "belongs_to": "link 13; where WDO1's read of the gn series would start",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED25",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.17: compare before folding in"
-   ],
-   "text": "On FEX PR #6150 (22 Nov 2026) GameNative's FEX author writes that their numbers come \"from our FEX-2611 based build carrying this same logic\" (extended-volatile-metadata ranges that take effect without listed instructions), that \"that build also carries a downstream patch that fences plain loads before metadata-forced TSO loads; upstream doesn't have that\", and that `ImageTracker.cpp` \"is only covered by our downstream CI on FEX-2611/2611.1\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 6",
-   "belongs_to": "link 13; adds to D13.17: GameNative's FEX differs from upstream exactly where per-module TSO exemptions act",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WED26",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX had 16 open pull requests and 272 open issues on 3 Dec 2026. Open on the phone's path: #6150 (TSO ranges), #6072 (WOW64 code cache), #6081 (compile a guest entry once when threads miss together), #6040 (lookup-cache memory on demand), #6195 (RDSEED on Oryon).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 7",
-   "belongs_to": "link 13; watch items for a FEX-2612 or a gn rebase",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WED28",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.15: compare before folding in"
-   ],
-   "text": "Open FEX issues on SMC under Wine at the pin: #6197 (execute access violation at a called block's entry with several threads in executable pages, `libwow64fex`, 2 Dec), #6185 (DIRT 5 crash: `NtReadFile` into a page write-protected for SMC tracking), #6107 (Dark Souls II stutter from invalidation on `VirtualProtect` of unchanged code, ARM64EC), #6023 (the SMC write trap visible through `NtQueryVirtualMemory`), #6022 (stepping through a rewritten RWX buffer costs a fault and recompile per step).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 7",
-   "belongs_to": "link 13; the open fault class nearest D8.15's write faults",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WED29",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Other open FEX issues on ARM64EC: #6015 (AION 2: misaligned x86 calls pass stack arguments one slot early), #6041 (Planet Zoo 2: recursive access violation in ntdll exception dispatch), #6098 (PGA TOUR 2K25: access violation or hang at course load, FEX-2607), #5946 (Wine leaks non-canonical pointers to x86-64 processes), #6164 (x64 hardware execute breakpoints disabled).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 7",
-   "belongs_to": "link 13",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WED30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16756,56 +16394,10 @@
    "from": ""
   },
   {
-   "id": "WEL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13; supports C13.5 and C13.9",
-   "links": [
-    13
-   ],
-   "touches": [
-    "C13.5",
-    "C13.9",
-    "L13.16"
-   ],
-   "from": "WED20, WED21, WED22, WED16, L13.16, C13.5"
-  },
-  {
-   "id": "WEL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (link 9)",
-   "links": [
-    8,
-    9,
-    13
-   ],
-   "touches": [
-    "D8.15"
-   ],
-   "from": "WED28, WED11, WED20, D8.15"
-  },
-  {
    "id": "WEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:67",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16822,7 +16414,7 @@
    "id": "WEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16861,77 +16453,10 @@
    "from": ""
   },
   {
-   "id": "WFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.18: compare before folding in"
-   ],
-   "text": "No FEX-2612 tag existed at FEX's pin (2 Dec 2026); the newest tags were FEX-2611 (5 Nov) and FEX-2611.1 (11 Nov).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 9",
-   "belongs_to": "link 13; agrees with D13.18 (FEX-2612 not out on 2 Dec)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A FEX monthly tag is a main commit and a point release is not: `git describe` on main never shows a `.1` release, and a fix in a `.1` has a different hash on main (for example `0ec72ac1a` in FEX-2611.1 is `feee41a76` on main).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), \"Invariants\"",
-   "belongs_to": "link 13; a gn build's `git describe` (WDD14) names its base only if read against the right branch",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX pitfalls for dating a fix: the FEX-2611.1 notes say only \"FEX Release FEX-2611.1\", so its content shows only in `git log FEX-2611..FEX-2611.1`; an option's existence is no proof it works (`VolatileMetadata` before `feee41a76`; range-only `ExtendedVolatileMetadata` entries); timings across builds with caches on are not comparable.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), \"Pitfalls\"",
-   "belongs_to": "link 13; applies to any FEX A/B on the phone",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WFD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16949,73 +16474,10 @@
    "from": ""
   },
   {
-   "id": "WFD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX `f256d97dd` (19 Oct 2026, in FEX-2611 and 2611.1, merge `d7b8e1497`, #6043) adds SERIALIZE: CPUID leaf 7 bit 14 set, the group 7 `/5` decoder row bound to `SerializeOp` (an instruction fence plus a store fence), `FormatVersion` 31 → 32.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.1",
-   "belongs_to": "link 13; every 2611-gn build tells x86 code SERIALIZE exists",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WFD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`f256d97dd` bound the whole group 7 `/5` row, so reserved encodings next to SERIALIZE ran silently; `bfad5d692` (9 Nov 2026, \"Ensure serialize isn't covering too much of the instruction space\") narrows it through the second-level ModRM tables and returns `UNIMPLEMENTED_INST` for the reserved encodings. `bfad5d692` is on main only, in no release tag at the pin.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.1",
-   "belongs_to": "link 13; a FEX-2611 or 2611.1 build executes those reserved encodings instead of faulting",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WFD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX `059a623b4` (11 Nov 2026, main only) decodes `repne bsf` and `repne bsr` as BSF and BSR; before it they decoded as invalid. Its message: \"Turns out this is used in the wild by SecuROM. Helps get #6124 further, but doesn't quite fix the game.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.2",
-   "belongs_to": "link 13; copy-protection code paths a 2611-gn build still faults on",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WFD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17033,31 +16495,10 @@
    "from": ""
   },
   {
-   "id": "WFD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since `8ccc8dab4` (#5865, 28 Aug 2026, FEX-2609) every FEX option must carry `AffectsCodeGen`, and `FEXCore/Scripts/config_generator.py` asserts \"All config options must be marked if they affect codegen.\"; an option that changes generated code enters the disk-cache key.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.4",
-   "belongs_to": "link 13; a private option patch written for an older FEX fails the build without the field",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WFD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17079,57 +16520,10 @@
    "from": ""
   },
   {
-   "id": "WFD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX `4e1ad46b1` (29 Oct 2026; merge `46acbde3c`, #6074; in FEX-2611 and 2611.1) marks guest load ops `\"HasSideEffects\": true` in `IR.json` (`LoadMem`, `LoadMemTSO`, `VLoadVectorMasked` and others), so the dead-flag pass no longer removes a load that can fault; HotSpot's C1 null checks rely on that fault.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.6",
-   "belongs_to": "link 13; in every 2611-gn build",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WFD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.18, D13.19: compare before folding in"
-   ],
-   "text": "FEX `604f0188f` (25 Nov 2026, by K1r0h, main only; merge `2498816b3`, #6169) lowers SHUFPS with both sources the same register and 32-bit elements as PSHUFD (`SHUFOpImpl`, `FEXCore/Source/Interface/Core/OpcodeDispatcher/Vector.cpp`); its message justifies it with same-register SHUFPS counts from a real executable and the hot block they formed \"under FEX on Android\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.7",
-   "belongs_to": "link 13; refines D13.18, D13.19: the upstream half of the FEX-xla shuffle work, not in any gn build",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.18",
-    "D13.19"
-   ],
-   "from": ""
-  },
-  {
    "id": "WFD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17150,7 +16544,7 @@
    "id": "WFD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17171,7 +16565,7 @@
    "id": "WFD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17192,7 +16586,7 @@
    "id": "WFD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17213,7 +16607,7 @@
    "id": "WFD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17234,7 +16628,7 @@
    "id": "WFD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17250,48 +16644,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "WFL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Every watch item on the phone's FEX path depends on which build runs: the TSO-range and volatile-metadata switches behave differently in FEX-2611, 2611.1, GameNative's gn series and the pin. So no FEX option A/B in GTA V's container means anything until the container's FEX build is read (O13.5, WEO2) [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13; a precondition for any S13.5-style test",
-   "links": [
-    13
-   ],
-   "touches": [
-    "O13.5",
-    "S13.5"
-   ],
-   "from": "WFD1, WFD4, WED25, WCD23, O13.5"
-  },
-  {
-   "id": "WFL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A protected Windows program that probes reserved group-7 encodings for an invalid-instruction fault sees none on a 2611-based FEX (they run as SERIALIZE), and SecuROM's `repne bsf`/`bsr` faults; both are fixed only on main. Neither is shown to matter for GTA V; they are candidates if a protected launcher dies on an illegal instruction [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (link 8)",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [],
-   "from": "WFD7, WFD8, WED20"
   },
   {
    "id": "WGD1",
@@ -47230,7 +46582,7 @@
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 84,
+   "staged": 75,
    "nothing to fold in": 0
   },
   "expert/mesa": {

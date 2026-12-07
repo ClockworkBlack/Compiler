@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+WED9	fold	13	grep rpmalloc, jemalloc, RLIMIT_DATA: none; D13.294	none; the merge date of 5285020de (13 Oct) and jemalloc_glibc added from the clone and the report	yes
+WED11	fold	13	grep 6073, WritePriorityMutex: none; D13.133, D13.152 (the other hang)	none; merge date and first tag added from the clone	yes
+WED12	fold	13	D13.286, D13.228, D13.230, D13.143, D13.12	none; cut to the merge, #5426 and FEX-2605, which the chain lacks	yes
+WED13	fold	13	D13.228, D13.143, D13.286, L13.47	none	yes
+WED16	fold	13	grep 15f30601b, YMMSTATE: none; C13.9, D13.18	the staged text gives only the risk; the commit message calls the removed flag harmless and redundant, written in	no: the risk is the FEX note's [lead]; the commit itself suggests it is harmless
+WED15	hold		D13.90, D13.211, D13.308, D13.147, WED16	the staged text gives ExitOnHLT and the backend path one hash (065ea01e1); ExitOnHLT's removal is 7f8486851	yes
+WED17	fold	13	D13.21, D13.302, D13.303, D13.307, D13.118, D13.211, WED13, WFD6, WFD13	cut to what the chain lacks after V32's folds (D13.302, D13.303, D13.307); 'faster synchronous faults' written as the tag's 'skip fault overhead'	yes
+WED18	held	13	WFD13, D13.193	none	yes
+WED19	fold	13	D13.174, D13.287, D13.87, D13.131, D13.267	none; the tag message added from the clone (staged twin WFD4 cites it)	yes
+WED20	fold	13	D13.118, D13.144, D13.211, D13.133, D13.300, L13.42, O13.19	none; cut to ba800514b and the first release of 63ff922e7, which D13.300 holds without it	yes
+WED21	hold		D13.60, D13.62, D13.64, D13.175	none (true at the source)	yes
+WED22	fold	13	D13.234, D13.233, D13.168, D13.87, D13.211, L13.47	none; cut to the commits the chain lacks	yes
+WED23	fold	16	D16.7, D1.28, L1.19, C13.5	the staged 'GameNative commit c199d70' is a branch commit; master carries PR #2552 as squash 6eec1799f, written in	yes
+WED24	fold	13	D13.262, D13.17, O13.16	none; FEX-2605_skyline added from the report	no: a web read the session cannot repeat, and the newer read of GameNative's own FEX repository (D13.262) may make the fork moot
+WED25	fold	13	D13.17, D13.130, D13.262, D13.129	none; the fence quote left out as D13.17 holds it	yes
+WED26	fold	13	D13.130, grep 6081, 6040, 6072, 6195: none	none; the opening dates added from the report's table	yes
+WED28	fold	13	grep 6197, 6185, 6107, 6023: none; D14.93 (DXVK's #6022, another project)	none; split in two parts (one fact a line), titles as the report's table gives them	yes
+WED29	fold	13	grep 6015, 6041, 6098, 5946, 6164: none	none; split in two parts (one fact a line), titles as the report's table gives them	yes
+WED30	fold	13	grep Houdek, Caban, Griffais: only D8.71 (another subject)	none	no: who commits to FEX bears on no setting; folded as a fact about the library, not the repository's notes
+WFD1	hold		D13.129, D13.262, D13.131, D13.210, D13.211, D13.133, D13.228, D13.294, D13.18, WED9, WED11, WED28	none	no: a summary of facts that are each in the chain; a later logic line (WFL1) rests on it and will need another premise
+WFD2	held	13	D13.174, D13.18, D13.287	none	yes
+WFD3	held	13	D13.287, D13.174, D13.131, D13.168	none	yes
+WFD4	held	13	WED19, D13.131, D13.175, D13.129	none	yes
+WFD5	hold		D13.161, D13.178, D13.293, WDD27 (held)	none	yes
+WFD6	fold	13	grep SERIALIZE, f256d97dd: none; D13.230, L13.47	none	yes
+WFD7	fold	13	WFD6; grep bfad5d692, group 7: none	none; the first release (FEX-2612) added from the clone's tag	yes
+WFD8	fold	13	D13.177	the staged quote stops before 'Just has SecuROM error 8016 now.', written in from the commit	yes
+WFD9	fold	13	grep SHLD, 6646a5cc7: none	none	no: an instruction-semantics fix already in every build the phone can run; folded as a fact about FEX, not held as out of scope
+WFD11	fold	13	D13.293, D13.62, D13.281, D13.180	none	yes
+WFD12	hold		D10.173, D13.142, D13.23	none	no: a true FEX fact; held as a code path no game here uses
+WFD13	fold	13	D13.193, WED18	none; 'by GameNative's author' and Necesse added from the commit	yes
+WFD14	fold	13	D13.18, D13.303, D13.19	the report and staged text give no counts; the commit's FFXIV figures written in	yes
+WFD15	hold		D13.161, D13.60, D13.210	none	yes
+WFD16	hold		D13.161, D13.178	none	yes

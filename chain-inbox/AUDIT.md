@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 2080; pass: 2080; fail: 0.
-- Lines that touch an existing chain line (compare them first): 667.
+- Staged lines: 2051; pass: 2051; fail: 0.
+- Lines that touch an existing chain line (compare them first): 659.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -237,15 +237,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | VZD18 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:37` | touches D13.51: compare before folding in |
 | VZD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:38` | touches D13.51: compare before folding in |
 | VZD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:39` | touches D13.29: compare before folding in |
-| WED12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:38` | touches D13.12: compare before folding in |
-| WED16 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:41` | touches C13.9: compare before folding in |
-| WED17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:42` | touches D13.21: compare before folding in |
-| WED23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:48` | touches D16.7: compare before folding in |
-| WED25 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50` | touches D13.17: compare before folding in |
-| WED28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:52` | touches D8.15: compare before folding in |
-| WFD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:36` | touches D13.18: compare before folding in |
-| WFD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:45` | touches D13.23: compare before folding in |
-| WFD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:47` | touches D13.18, D13.19: compare before folding in |
+| WFD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:38` | touches D13.23: compare before folding in |
 | WGD7 | `chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:35` | touches D13.51: compare before folding in |
 | WGD9 | `chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:37` | touches D13.23: compare before folding in |
 | WGD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:41` | touches D8.16, L8.9: compare before folding in |
@@ -817,7 +809,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/vulkan | 0 | 0 | 52 | 2 |
 | expert/dolphin | 0 | 0 | 87 | 1 |
 | expert/dxvk | 0 | 0 | 215 | 0 |
-| expert/fex | 0 | 0 | 84 | 0 |
+| expert/fex | 0 | 0 | 75 | 0 |
 | expert/mesa | 0 | 0 | 136 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
@@ -844,4 +836,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1134 | 253 |
+| all | 0 | 2 | 1125 | 253 |
