@@ -12,3 +12,4 @@ step | status | spend | files | time
 5 | done | MEASURED 1 point (77% at 16:11 to 78% at 16:32 UTC weekly) | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-3.md, /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-final-edits.jsonl, /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-new-lines.jsonl | 2026-12-07T16:35:53+00:00
 6 | started | ESTIMATED: handed to a fresh Opus/high lead; stop line 95 percent (owner, 17:25 UTC) | - | 2026-12-07T17:25:44+00:00
 6 | started | - | - | 2026-12-07T17:28:04+00:00
+6 | done | MEASURED: resumes 15-20, see TOKEN-ALLOCATION.md rows 1-6 | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-4.md | 2026-12-07T23:05:55+00:00
