@@ -20,3 +20,4 @@ fixout-J09/edits.jsonl	18	D5.185	fact	accept	timeline.tsv run-e rows 03:11-03:24
 fixout-J09/edits.jsonl	19	D5.185	fact	accept	timeline.tsv run-e rows 03:11-03:24, cap 30, 900-1200 draws (recomputed); make_timeline.py column docs; research/14-expert-measurement-gaps/README.md line 92	Median replay_cpu_ms 24.8 over 107 lines at 03:16-03:24	
 fixout-J09/edits.jsonl	20	D5.185	fact	accept	chain show D5.185; FOLDING.md 'Where a mark's words go'	A full stop before the 'Refined by' mark	
 fixout-J09/edits.jsonl	21	D5.185	source	accept	timeline.tsv header; make_timeline.py COLUMNS	The column is replay_cpu_ms; no host_cpu_ms column exists	
+fixout-J09/edits.jsonl	22	D5.188	fact	accept	chain show D5.188, D5.49; handoff/2026-12-05-fold/decisions/p1-sources.jsonl line 37 (FKD10); chain-inbox/RENUMBERED.tsv	The note named its own line (FKD10, now D5.188); dropping ': D5.188' adds no claim	
