@@ -16,7 +16,7 @@ handoff/context/decisions.md (verbatim). In short:
 - step6/.gitignore keeps the checkers' tmp/ folders out of the repository from wave 4 on.
 
 ## In progress
-Nothing running once this handover is sealed.
+Step 6: started, not finished. Wave 4 checks: W4-01..68 checked and scored (2,227 real lines, 554 flagged); W4-69..104 (36 batches, links 14-20) not started; no wave-4 correction written. Nothing running once this handover is sealed.
 
 ## Remaining steps
 - Step 6: the check of W4-69..104 (36 batches: links 14 (rest) to 20), then fixers and verifiers (FIX-BRIEF.md, VERIFY-BRIEF.md) for flagged-W4a..W4x, first the link 11-12 lines left unsure or "report only" for want of the Mesa tree.
