@@ -2,24 +2,19 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 34; not cited: 12.
-- Sections: 494; in the chain: 266; not cited yet: 228.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 213 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Files: 46; cited by the chain: 39; not cited: 7.
+- Sections: 494; in the chain: 278; not cited yet: 216.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 201 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the FPS research
 - `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
-- `notes/device-fold7-thermal-envelope.md`: Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
-- `notes/device-samsung-software-levers.md`: Device track: One UI 9 / Android 17 software switches (no root) and a 30 fps floor
 - `notes/gtav-gamenative-state.md`: GameNative: current state and every performance-relevant feature and setting (GTA V track)
-- `notes/prior-device.md`: Device track: what the earlier research already says (ledger)
 - `notes/verification/README.md`: Fact-check files
 - `notes/verification/cross-android17-platform.verify.md`: Verification of cross-android17-platform.md (adversarial check, 2 December 2026)
 - `notes/verification/cross-framegen-upscaling.verify.md`: Verification: frame generation and upscaling on an Adreno 830 phone
-- `notes/verification/device-fold7-thermal-envelope.verify.md`: Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
-- `notes/verification/device-samsung-software-levers.verify.md`: Verification: device-samsung-software-levers (One UI 9 / Android 17 software switches)
 - `notes/verification/ocarina-measurements.verify.md`: Verification of ocarina-ocarina-measurements.md
 
 ## Files
@@ -378,7 +373,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | D5.274 |
 | Claims | **not cited yet**; staged as TMD12, TMD13, TMD14, TMD15 … |
-| Verbatim quotes | **not cited yet**; staged as TML2, TSD27, TSD28, TSD29 |
+| Verbatim quotes | D5.387 |
 | Measurement tables | **not cited yet**; staged as TBD2, TED19, TMD18, TML2 … |
 | · Cooler against no cooler (3DMark stress tests) | **not cited yet**; staged as TMD18, TML2 |
 | · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet**; staged as TED19, TML2 |
@@ -400,7 +395,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TMD20 |
-| Claims | **not cited yet**; staged as GD77, TSD30, TSD31, TSD32 … |
+| Claims | D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399 |
 | Verbatim quotes | **not cited yet**; staged as research-fps-link5-03 |
 | Measurement tables | **not cited yet**; staged as TBD5, TMD21, TND1, TND2 … |
 | · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet**; staged as TMD21 |
@@ -423,9 +418,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD46 |
-| Claims | **not cited yet**; staged as HD72, TSD17, TSD46, TSD47 … |
+| Claims | D5.400, D5.401 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD46 |
-| Measurement tables | **not cited yet**; staged as TED15, TSD57 |
+| Measurement tables | D5.402 |
 | Levers | **not cited yet**; staged as TSD58 |
 | Myths and unproven tips | **not cited yet**; staged as TSD25 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TSD22 |
@@ -477,7 +472,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Rule for the first five minutes of a capped run (inferred) | (the file as a whole) |
 | Levers | (the file as a whole) |
 | Contradictions with the earlier reports | (the file as a whole) |
-| Dead ends | (the file as a whole) |
+| Dead ends | D5.403, D5.404 |
 | Open questions | (the file as a whole) |
 | Sources | (the file as a whole) |
 
@@ -650,8 +645,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as research-fps-link7-04 |
-| Ledger (108 entries) | **not cited yet**; staged as GD65, HD34, TPD5, TPD6 … |
-| · A. Hardware and firmware facts | **not cited yet**; staged as GD65, TTD8 |
+| Ledger (108 entries) | (inside it) |
+| · A. Hardware and firmware facts | D5.405 |
 | · B. Stress tests, heat and the throttling timeline | **not cited yet**; staged as HD34 |
 | · C. Frame rates the earlier research expects to hold | **not cited yet**; staged as TRD19 |
 | · D. Samsung software and clock controls | **not cited yet**; staged as TSD56, TTD10, TTD9 |
@@ -795,25 +790,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.384, D5.388, D5.391, D5.392, D5.393, D5.394, D5.395
 
 | Section | Chain lines |
 |---|---|
-| Claims | **not cited yet**; staged as TPD16 |
-| New findings the researcher missed | **not cited yet**; staged as TMD20, TTD19, TTD20, TTD21 … |
-| Tool notes | **not cited yet**; staged as research-fps-link7-04 |
+| Claims | (the file as a whole) |
+| New findings the researcher missed | D5.406, D5.407, D5.408, D5.409, D5.410, D5.411, D5.412, D5.413, D5.414 |
+| Tool notes | (the file as a whole) |
 
 ### notes/verification/device-samsung-software-levers.verify.md
 
 - **Title:** Verification: device-samsung-software-levers (One UI 9 / Android 17 software switches)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.400
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | **not cited yet**; staged as GD31, TTD28, TTD29 |
-| New findings (not in the researcher's notes) | **not cited yet**; staged as TSD17, TTD30, TTD31, TTD32 … |
-| Not re-opened or not reachable | **not cited yet**; staged as research-fps-link10-02 |
+| Verdicts | D5.415 |
+| New findings (not in the researcher's notes) | D5.416 |
+| Not re-opened or not reachable | (the file as a whole) |
 
 ### notes/verification/gap-gtav-enhanced.verify.md
 
@@ -832,11 +827,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-power-budget.md (Fold 7 sustained power budget; watts of frame-capped games)
 - **Labels used:** none
-- **Cited as a whole by:** D7.21
+- **Cited as a whole by:** D5.404, D7.21
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | (the file as a whole) |
+| 1. Verdicts | D5.403 |
 | 2. Statements as the final report should carry them | (the file as a whole) |
 | 3. New findings | (the file as a whole) |
 | 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |

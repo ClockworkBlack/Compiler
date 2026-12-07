@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 2145,
+  "data": 2111,
   "logic": 265,
   "open": 147,
-  "checked_src": 943,
-  "checked_repo": 229,
+  "checked_src": 942,
+  "checked_repo": 226,
   "contradictions": 5
  },
  "slices": [
@@ -77536,37 +77536,9 @@
      "contradicts": []
     },
     {
-     "id": "UED13",
-     "kind": "D",
-     "line": 46,
-     "text": "A reviewer's Fold 7 (Sogi, Taiwan, launch-period review; not the owner's phone) in the Wild Life Extreme stress test: 5,417 best loop, 2,548 lowest (47 %), 30 to 40 °C by 3DMark's reading; ambient and posture not stated.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 5; one of D5.8's runs, with its scores (row 13 of `research/fps/notes/device-fold7-thermal-envelope.md`, the note that read the review)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UED14",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "PPSSPP at `a21c3f3` (2 Dec 2026), `Common/GPU/Vulkan/VulkanContext.cpp`: a Qualcomm Vulkan device starts as PerfClass SLOW but on Android is set to FAST when the system version is 30 or more (Android 11+), so a Fold 7 on Android 16 is rated FAST; the comment \"The roughest heuristic ever\" sits above that test (raw file of hrydgard/ppsspp at a21c3f3, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -77594,7 +77566,7 @@
     {
      "id": "UED15",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "PPSSPP master as fetched on 4 Dec 2026 (newer than the note's `a21c3f3`), `thin3d_vulkan.cpp`: Turnip is now detected by driver ID as well as by name, and none of the Qualcomm work-arounds, `SUBPASS_FEEDBACK_BROKEN` included, applies to it; a new entry sets `NO_DEPTH_CANNOT_DISCARD_STENCIL_ADRENO` on Qualcomm's own driver for Adreno 700–899 and X-series GPUs (\"Silent Hill: Origins lost its flashlight\", seen on an Adreno 840 with 512.842.19, the 7xx unchecked). At `a21c3f3` subpass feedback was marked broken for every Adreno, Turnip included, and nothing targeted the 7xx or 8xx.",
      "label": "[doc]",
      "labels": [
@@ -77622,7 +77594,7 @@
     {
      "id": "UED16",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "A Last of Us Remastered Android port on a RedMagic 10 Pro (Snapdragon 8 Elite) names \"Turnip Gen8 V38. Patched\" as its default Adreno 8xx driver (gamegpu, 6 Nov 2026).",
      "label": "[report]",
      "labels": [
@@ -77650,7 +77622,7 @@
     {
      "id": "UED17",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "A thin, unsourced guide (gamehelptech, 15 Oct 2026) says Watch Dogs \"fails to load when using Qualcomm's stock drivers\" and GTA 5 \"fails to display\" correctly in GameHub on an 8 Elite; no device, version or log is given.",
      "label": "[lead]",
      "labels": [
@@ -77678,7 +77650,7 @@
     {
      "id": "UED18",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "Qualcomm's Snapdragon Summit (22 Sep 2026): the 8 Elite Gen 6's \"rearchitected\" Adreno GPU claims 35 % more performance and 40 % better efficiency than Gen 5; the 8 Elite Extreme Gen 6 claims 44 % more GPU performance and has 18 MB of High Performance Memory (9to5Google, quoted in the horizon fact-check; no method given).",
      "label": "[vendor]",
      "labels": [
@@ -77706,7 +77678,7 @@
     {
      "id": "UED19",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "The Gen 6 Adreno uses three GPU slices (HotHardware), and on the Extreme its new matrix cores run Adreno Neural Fusion's AI super-resolution and frame generation, \"up to 40% power savings in supported games\" (9to5Google), both 22 Sep 2026.",
      "label": "[vendor]",
      "labels": [
@@ -77734,7 +77706,7 @@
     {
      "id": "UED20",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "Qualcomm's kernel patches of 23 Sep 2026 (cover letter as Phoronix quotes it): the Adreno 850 \"shares the ADRENO_8XX_GEN2 family and slice architecture with A840\" and adds a matrix-core block (MALU); the Adreno 845 \"is very similar to A850, except that it doesn't have the MALU block\"; Mesa support is to follow \"soon\". The Adreno 830 is not named.",
      "label": "[doc]",
      "labels": [
@@ -77762,7 +77734,7 @@
     {
      "id": "UED21",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Qualcomm's XDC 2026 slides (late Sep): \"Gen8 (a8xx, x2-*) support!\", Rusticl on by default with OpenCL 3.1, a CI lab whose first device is an a702 (June 2026) with \"Upcoming devices: a8xx (prob a840?)\"; the platform table lists the a850, a845 and a840 and has no Adreno 830 row.",
      "label": "[doc]",
      "labels": [
@@ -77788,7 +77760,7 @@
     {
      "id": "UED22",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Samsung's SM-F966U1 page: F966U1UEUDCZJB (5 Nov 2026, October patch) lists only \"Stability and reliability\" and F966U1UESECZK2 (17 Nov, November patch) only \"Security\"; neither mentions the GPU.",
      "label": "[doc]",
      "labels": [
@@ -77816,7 +77788,7 @@
     {
      "id": "UED23",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "One UI 9's only Game Booster change is access: the tools open with a swipe from the left edge during play, the tools themselves unchanged (Engadget, 7 Nov 2026).",
      "label": "[report]",
      "labels": [
@@ -77844,7 +77816,7 @@
     {
      "id": "UED24",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "Press expectations (Nokia Power User, 19 Nov 2026): One UI 9.5 on Android 17 in \"Early 2027\", One UI 10 on Android 18 in \"July or August 2027\"; not Samsung dates.",
      "label": "[report]",
      "labels": [
@@ -77872,7 +77844,7 @@
     {
      "id": "UED25",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "Google's Android 17 QPR3 betas for Pixels: Beta 1 on 2 Oct 2026 (DP11.260918.005/.006), Beta 2 on 20 Oct (DP11.261002.005), Beta 3 on 29 Oct (DP11.261016.003/.004), Beta 4 on 12 Nov (DP11.261030.003, the build in GameNative's crash report) and Beta 5 on 1 Dec (DP11.261109.008); none of the fixed issues read concerns the GPU driver, Vulkan or the linker.",
      "label": "[doc]",
      "labels": [
@@ -77900,7 +77872,7 @@
     {
      "id": "UED26",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "Fixes for the Android 17 linker crash, app by app (3 Dec 2026): libadrenotools PR 27 is a draft and issue 26 open, with libadrenotools and liblinkernsbypass last changed on 10 Sep 2024; PPSSPP merged #23017, \"Stop linkernsbypass from running at load; no custom drivers on 17+\"; DroidDeck's fix (PR 3328) is a draft; ACNH-Universal merged its own copy on 2 Dec, neither compiled nor run on a device.",
      "label": "[doc]",
      "labels": [
@@ -77928,7 +77900,7 @@
     {
      "id": "UED27",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "Android 17 QPR3 is expected stable for Pixels in early 2027 (AndroidHeadlines, 20 Nov 2026; the article's \"Android 13 QPR3\" is a slip for 17, its title says 17).",
      "label": "[report]",
      "labels": [
@@ -77956,7 +77928,7 @@
     {
      "id": "UED28",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "Mesa's release calendar (`docs/release-calendar.csv` at Mesa main d6cc2dc2e4): 26.3.x every two weeks from 26.3.2 (2 Dec 2026) to 26.3.8 on 24 Feb 2027, \"the last planned release of the 26.3.x series\"; 27.0.0-rc1 on 13 Jan 2027 to rc4 on 3 Feb 2027, \"Or 27.0.0 final.\"",
      "label": "[doc]",
      "labels": [
@@ -77985,7 +77957,7 @@
     {
      "id": "UED29",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "Mesa 26.3.1 (18 Nov 2026) Turnip lines: \"tu: Advertise VK_KHR_shader_maximal_reconvergence\", \"tu: Lower terminate to demote in fragment shaders\", \"tu: Disable LRZ for imported depth images\" (`docs/relnotes/26.3.1.rst` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -78013,7 +77985,7 @@
     {
      "id": "UED30",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "Mesa 26.3.0 (9 Nov 2026) lines on Qualcomm hardware: \"freedreno: add 2 slice Adreno 840 chip id\", \"freedreno: Add support for Adreno 710 and 720\", \"ci: add Qualcomm LAVA lab\" and later \"ci: disable Qualcomm farm due to setup changes\" (`docs/relnotes/26.3.0.rst` at d6cc2dc2e4); no Adreno 830 line.",
      "label": "[doc]",
      "labels": [
@@ -78039,7 +78011,7 @@
     {
      "id": "UED31",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "Turnip exposes no device-local-only memory type by default, so VKD3D-Proton treats the GPU as unified memory; Mesa 26.3.0 added the drirc option `tu_expose_device_local_only_memory_type`, set only for Red Dead Redemption 2's native Vulkan renderer (application name \"Red Dead Redemption 2\"), while its Direct3D 12 path (\"RDR2.exe\") \"must keep UMA\" (`00-turnip-defaults.conf` and `tu_device.cc` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -78065,7 +78037,7 @@
     {
      "id": "UED32",
      "kind": "D",
-     "line": 65,
+     "line": 64,
      "text": "Igalia (3 Nov 2026), on Valve's Steam Frame, where Turnip replaces Qualcomm's driver: \"in many cases Turnip is now faster than the proprietary driver\"; gpu-trace-perf snapshot tests run in Mesa's pre-merge CI; a user's Adreno 730 phone \"nearly doubled\" its frame rate from one register value. The note's \"168 changes to Mesa this year\" was not found by the fact-check.",
      "label": "[vendor]",
      "labels": [
@@ -78093,7 +78065,7 @@
     {
      "id": "UED33",
      "kind": "D",
-     "line": 66,
+     "line": 65,
      "text": "GameNative v1.4.1's notes (25 Nov 2026): \"Support for Adreno 85x\" (#2503, default the Rutabaga-26.10.10 Turnip there) and \"Keep the Samsung-only UBWC flag hint out of best configs on other devices\" (#2379); the follow-up #2392, which drops a saved hint at launch, was open when the note read it.",
      "label": "[doc]",
      "labels": [
@@ -78122,7 +78094,7 @@
     {
      "id": "UED34",
      "kind": "D",
-     "line": 67,
+     "line": 66,
      "text": "GameNative master pinned \"the Rockstar helper that starts Epic copies of GTA V\" (#2519, 26 Nov 2026), after v1.4.1; the commit was not re-checked by the fact-check.",
      "label": "[doc]",
      "labels": [
@@ -78150,7 +78122,7 @@
     {
      "id": "UED35",
      "kind": "D",
-     "line": 68,
+     "line": 67,
      "text": "FauxVkDB's Adreno 830 page (read twice on 3 Dec 2026): four Qualcomm packages loaded on other A830 phones, 891.14 (OnePlus 13, latest 14 Nov), Qualcomm 849, 891.7 (Xiaomi 15) and 891.11, but no report on 891.17; 29 community Turnips, among them WN-Turnip 1.19 and 1.16, Turnip-Rutabaga-v3, AnkaTurnip-1.0.0 and faux123 v1.2.10.",
      "label": "[8E]",
      "labels": [
@@ -78179,7 +78151,7 @@
     {
      "id": "UED36",
      "kind": "D",
-     "line": 69,
+     "line": 68,
      "text": "FauxVkDB rates faux123 Turnip \"Verified\" on the Adreno 830: an AYN Odin 3 on v1.2.8, \"76 checks passed, none failed\" (report 3607), and a OnePlus 13 (\"Adreno 830v1\") on v1.2.10, 72 passed, none failed (report 2437); v1.2.6 to v1.2.10 came 6–10 Nov 2026.",
      "label": "[8E]",
      "labels": [
@@ -78208,7 +78180,7 @@
     {
      "id": "UED37",
      "kind": "D",
-     "line": 70,
+     "line": 69,
      "text": "FauxVkDB's comparison of Samsung's One UI 9 driver (0603ba43d2) with Turnip Gen8 V39 (Mesa 27.0.0-devel 2648b2059f), each measured on different phones: Vulkan 1.3.284 against 1.4.367; 34 extensions only in V39 (graphics pipeline library, placed memory maps, memory budget, extended dynamic state 3, maintenance7, mutable descriptor type among them) and 25 only in the stock driver (present timing, present wait 2, swapchain maintenance 1, maximal reconvergence, device fault, QCOM tile properties among them); compute shared memory 32,768 against 65,536 bytes; V39 fails core.compute_udiv and stress.many_command_buffers_one_submit and crashes on compat.nested_map, all three of which the stock driver passes.",
      "label": "[8E]",
      "labels": [
@@ -78237,7 +78209,7 @@
     {
      "id": "UED38",
      "kind": "D",
-     "line": 71,
+     "line": 70,
      "text": "On Samsung's One UI 9 driver build (0603ba43d2, S25 family) FauxVkTest's present-wait check reads \"unsupported\": the build lists present wait 2 but not the original present wait; on the Android 16 build the check was \"untested\", as the older FauxVkTest had no such check.",
      "label": "[8E]",
      "labels": [
@@ -78266,7 +78238,7 @@
     {
      "id": "UEL1",
      "kind": "L",
-     "line": 77,
+     "line": 76,
      "text": "Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark.",
      "from_chain": [
       "D11.45",
@@ -78284,7 +78256,7 @@
     {
      "id": "UEL2",
      "kind": "L",
-     "line": 78,
+     "line": 77,
      "text": "What the Adreno 830 lacks against Qualcomm's newer GPUs cannot come by software: matrix cores (so no Neural Fusion upscaling or frame generation), a place in the ADRENO_8XX_GEN2 family, the Extreme's 18 MB of High Performance Memory against the 830's 12 MiB of GMEM, and, on the driver side, the 840 driver's mesh shaders and queue hint.",
      "from_chain": [
       "D11.35",
@@ -79593,38 +79565,9 @@
      "contradicts": []
     },
     {
-     "id": "UGD2",
-     "kind": "D",
-     "line": 35,
-     "text": "The same Galaxy S25 Ultra kept 49.7 % in Notebookcheck's Solar Bay stress test (loops 19.8–39.8 fps, mean 26); the note leaves this out and labels the 50.6 % (Steel Nomad Light) as Wild Life Extreme. Verification file, row perf-power-obs-04.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 350
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.8 (its 54.9 % and 50.6 %) and D11.45 (52.3 % in Wild Life Extreme)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D11.45",
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD3",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Notebookcheck's Oppo Find N5 (a thin foldable with the standard Snapdragon 8 Elite; Fold 7 review of 21 Aug 2025): Wild Life Unlimited 25,231, Wild Life Extreme 6,089, Wild Life Extreme Unlimited 5,955, Steel Nomad Light 1,987 (Unlimited 2,007), Aztec Normal offscreen 221 fps, High offscreen 87 fps. Its Steel Nomad Light is 12 % under the Fold 7 review unit's 2,255 (1,987 / 2,255 = 0.88). Verification file, row perf-power-obs-07 and further finding 10.",
      "label": "[8E]",
      "labels": [
@@ -79650,7 +79593,7 @@
     {
      "id": "UGD4",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Digital Trends' 20-minute 3DMark stress run (Solar Bay, 17 Jul 2025): a Galaxy S25 Ultra went from 12,119 to 10,500 points (86.6 %) on 13 % of its battery, about 7.6 W by report 12's arithmetic; the reviewer's Fold 7 went from 8,008 to 7,883 on 7 % (about 3.6 W). The S25 Ultra's lowest loop is 1.33 times the Fold 7's (10,500 / 7,883). Read in report 12's evidence W5 (lines 54 and 171), the note's own source for it.",
      "label": "[8E]",
      "labels": [
@@ -79679,7 +79622,7 @@
     {
      "id": "UGD5",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Notebookcheck (25 Sep 2025) on the Snapdragon 8 Elite Gen 5 (Adreno 840): \"At around 12 watts\" in 3DMark Steel Nomad Light, \"1 to 3 watts less\" than Apple's and MediaTek's chips; the lab is not named and no Adreno 830 watt figure for the same test is given. Not re-checked by the verification file.",
      "label": "[other]",
      "labels": [
@@ -79707,7 +79650,7 @@
     {
      "id": "UGD6",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Galaxy S25+ kernel source (GoRhanHee/android_kernel_samsung_sm8750_pa2q, main, read 4 Dec 2026): `kgsl_pwrscale.c` reads `qcom,ca-target-pwrlevel`, `qcom,enable-ca-jump` and `qcom,ca-busy-penalty` (lines 588–610), but neither `sun-gpu.dtsi` nor `sun-v2-gpu-pwrlevels.dtsi` sets any `ca-` property, so context-aware DCVS is off for this GPU in Samsung's tree (Samsung's overlays not read).",
      "label": "[doc]",
      "labels": [
@@ -79736,7 +79679,7 @@
     {
      "id": "UGD7",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Same tree, `governor_gpubw_mon.c` (lines 13–20 and 131–134): the GPU memory-bus governor uses MIN_BUSY 1000, LONG_FLOOR 50000 µs, HIST 5, TARGET 80, CAP 75, WAIT_THRESHOLD 10 and BW_STEP 50; a plain fast (up) memory hint needs the GPU over 75 % busy and either cycles above the level's up threshold or memory waits over 10 % of RAM time.",
      "label": "[doc]",
      "labels": [
@@ -79765,7 +79708,7 @@
     {
      "id": "UGD8",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Same tree: both Adreno 830 entries in `adreno-gpulist.h` set `.fast_bus_hint = true`, and `governor_gpubw_mon.c` (lines 118–124) then raises the memory vote with the GPU at its lowest allowed clock (`min_pwrlevel`) when memory waits exceed 80 % of RAM time (fast hint) or 95 % (super-fast hint).",
      "label": "[doc]",
      "labels": [
@@ -79791,39 +79734,9 @@
      "contradicts": []
     },
     {
-     "id": "UGD9",
-     "kind": "D",
-     "line": 42,
-     "text": "Same tree, `kgsl_pwrscale.c`: bus hints are trimmed to the active step's memory range (\"trim calculated change to fit range\", line 485), and when the GPU \"is thermally throttled to its lowest power level\" KGSL drops its AB memory vote \"as a last resort to lower CX voltage and to prevent thermal reset\" (lines 493–498).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 350
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-     "belongs_to": "link 11 (and link 5); with D5.3 and D11.6: at 160 MHz under heat the GPU's memory vote can fall below even the step's 547 MHz; overlaps UFD6 (KGSL drops the GPU's AB memory vote when it is capped at its lowest step)",
-     "links": [
-      5,
-      11
-     ],
-     "chain_ids": [
-      "D11.6",
-      "D5.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD10",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Same tree, `adreno-gpulist.h`, entry `gen8_0_1` (Adreno830v2): features APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX and GMU_THERMAL_MITIGATION; GMEM 12 MiB, bus width 32, 4 DDR channels, `acv_perfmode_ddr_freq` 2,736 MHz, `preempt_level` 1, `therm_profile_8_0_0`.",
      "label": "[doc]",
      "labels": [
@@ -79852,7 +79765,7 @@
     {
      "id": "UGD11",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Same tree, `adreno_gen8_gmu.c` (lines 927–940): with BCL on, the GMU's battery-current limiter throttles the GPU clock in three steps, \"(25% throttle)\", \"(58% throttle)\" and \"(75% throttle)\"; the current levels that trigger each step are not in the source.",
      "label": "[doc]",
      "labels": [
@@ -79881,7 +79794,7 @@
     {
      "id": "UGD12",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "Same tree, `adreno-gpulist.h` (lines 2902–2919): the GMU thermal profile `therm_profile_8_0_0`, used by both Adreno 830 entries and sent to the GMU by `gen8_hfi_send_thermal_feature_ctrl`, sets `tj_limit` 900, `tskin_limit` 0, sensor limits 1130 (upper) and 10 (lower) with margins 30 and 20, hysteresis 250 and three throttle levels 50, 37 and 20; the units are defined in none of the files read (`adreno_hfi.h`, `adreno_gen8_hfi.h` included).",
      "label": "[doc]",
      "labels": [
@@ -79909,7 +79822,7 @@
     {
      "id": "UGD13",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "Same tree, `sun-v2-gpu-pwrlevels.dtsi`: the standard Snapdragon 8 Elite's bin (`FC_AA`, `FC_AB`) tops at 1,100 MHz (TURBO_L3) and votes the top DDR level, fixed, already at 967 MHz, where the Fold 7's 1,200 MHz bin votes 4,224 MHz (up to 4,761) at 967 MHz.",
      "label": "[doc]",
      "labels": [
@@ -79938,7 +79851,7 @@
     {
      "id": "UGD14",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "Same tree, `kgsl_pwrctrl.c`: Samsung's `/sys/kernel/gpu/gpu_info` prints GPU fault counters `GHG_Q` (hangs), `GPF_Q` (page faults), `GTO_Q` (timeouts), `PFT_Q` (preemption faults), `CXT_Q` (context-wait timeouts) and `GHE_Q` (HFI errors) (lines 1151–1156), with file mode 0660 (line 1263).",
      "label": "[doc]",
      "labels": [
@@ -79964,7 +79877,7 @@
     {
      "id": "UGD15",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "Same tree: KGSL boots with performance-counter save and restore off (`adreno.c` line 1484, `adreno_dev->perfcounter = false;`); the `perfcounter` sysfs switch turns it on.",
      "label": "[doc]",
      "labels": [
@@ -79992,7 +79905,7 @@
     {
      "id": "UGD16",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "Android 16's GpuWork (LineageOS `android_frameworks_native`, lineage-23.0, read 4 Dec 2026): the per-app table behind `dumpsys gpu --gpuwork` is cleared after each statsd pull (`GpuWork.cpp` line 433) and, by an hourly check (`kMapClearerWaitDurationSeconds = 60 * 60`, `GpuWork.h` line 111), whenever it is over 75 % full (line 481); at start the service first sleeps 30 s (\"Workaround b/347947040\", lines 121–122). So totals can fall between two dumps.",
      "label": "[doc]",
      "labels": [
@@ -80021,7 +79934,7 @@
     {
      "id": "UGD17",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "Perfetto's documentation: on non-rooted devices before Android 12 a config goes in only as `cat config | adb shell perfetto -c -`; since Android 12 `/data/misc/perfetto-configs` can be used; `--txt`, `--query` and `--background` exist; Ctrl+C is not propagated by adb. Quotes read in the verification file, row perf-power-obs-50.",
      "label": "[doc]",
      "labels": [
@@ -80049,7 +79962,7 @@
     {
      "id": "UGD18",
      "kind": "D",
-     "line": 51,
+     "line": 49,
      "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (upstream GameNative, not the F7 build). Verification file, row perf-power-obs-59; the note's closed PR 2304 was not re-opened and is not staged.",
      "label": "[doc]",
      "labels": [
@@ -80077,7 +79990,7 @@
     {
      "id": "UGD19",
      "kind": "D",
-     "line": 52,
+     "line": 50,
      "text": "Galaxy S25+ kernel source, `include/uapi/linux/msm_kgsl.h`: GPU counters are read by ioctls on the KGSL device, `IOCTL_KGSL_PERFCOUNTER_GET`, `_PUT`, `_QUERY` and `_READ` (lines 1025–1102); the note's own source was an older Galaxy S21 kernel.",
      "label": "[doc]",
      "labels": [
@@ -80106,7 +80019,7 @@
     {
      "id": "UGD20",
      "kind": "D",
-     "line": 53,
+     "line": 51,
      "text": "Snapdragon Profiler is said to offer \"over 150 different hardware performance counters in 22 categories\", and a v2.0 note to limit CPU real-time metrics to rooted devices; seen only in search snippets, Qualcomm's pages unreadable; needs Qualcomm's own page.",
      "label": "[lead]",
      "labels": [
@@ -80134,7 +80047,7 @@
     {
      "id": "UGD21",
      "kind": "D",
-     "line": 54,
+     "line": 52,
      "text": "Notebookcheck's 12 GB Fold 7 review unit (21 Aug 2025, room 22 °C, One UI 8.0; not the owner's phone), peak scores not yet held: Wild Life Unlimited 26,398, Steel Nomad Light 2,255 (lowest of four \"for Galaxy\" phones, average 2,550: −11.6 %), Aztec Ruins Normal on-screen 112 fps, High on-screen 67 fps, High offscreen 1440p 71 fps. Verification file, rows perf-power-obs-01 and 02.",
      "label": "[F7-other]",
      "labels": [
@@ -80160,38 +80073,9 @@
      "contradicts": []
     },
     {
-     "id": "UGD22",
-     "kind": "D",
-     "line": 55,
-     "text": "Notebookcheck's Honor Magic7 Pro (standard Snapdragon 8 Elite, review of 28 Feb 2025) kept 68.4 % in the Steel Nomad Light stress test (loops 11.3–16.6 fps, mean 12.4) from a peak score of 2,272, against the Fold 7 review unit's 57.8 % from 2,255. Verification file, row perf-power-obs-05.",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Benchmark tables",
-       "found_at_line": 416
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Benchmark tables\"",
-     "belongs_to": "link 5; adds to D11.40 and TSD33 (staged: its Wild Life loops): about the same peak, a higher floor; overlaps UFD1 (the Honor Magic7 Pro's lowest Steel Nomad Light loop, 11.3 fps, and its 68.4 %)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D11.40"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD23",
      "kind": "D",
-     "line": 56,
+     "line": 53,
      "text": "Notebookcheck's Honor Magic V3 (Snapdragon 8 Gen 3, Adreno 750, a foldable; Fold 7 review of 21 Aug 2025): Wild Life Extreme 4,626, Wild Life Unlimited 18,997, Steel Nomad Light 1,633 (a second entry 1,549), Aztec Normal offscreen 173 fps; stress Wild Life 59.2 % (loops 50.9–85.9 fps), Steel Nomad Light 71.7 % (8.38–11.7). The Fold 7 review unit is ahead by 32, 39, 38 and 13 % at peak and by 31 % (66.8 against 50.9 fps) and 23 % (10.3 against 8.38) at the floor. Verification file, row perf-power-obs-08, recomputed there.",
      "label": "[other]",
      "labels": [
@@ -80220,7 +80104,7 @@
     {
      "id": "UGD24",
      "kind": "D",
-     "line": 57,
+     "line": 54,
      "text": "Perfetto's trace viewer at ui.perfetto.dev \"runs fully locally, in-browser\" and a trace \"is not uploaded anywhere by default\" (Perfetto's words as the note quotes them; not re-read).",
      "label": "[doc]",
      "labels": [
@@ -80248,7 +80132,7 @@
     {
      "id": "UGD25",
      "kind": "D",
-     "line": 58,
+     "line": 55,
      "text": "Snapdragon Game Super Resolution (SnapdragonGameStudios/snapdragon-gsr, main, README read 4 Dec 2026): \"a group of upscalers tailored to the Adreno GPU\", licensed BSD 3-clause; releases 1.0.0 (29 Jun 2023), 1.1.0 (29 Jan 2024) and 2.0.0 (21 Oct 2024).",
      "label": "[doc]",
      "labels": [
@@ -80277,7 +80161,7 @@
     {
      "id": "UGD26",
      "kind": "D",
-     "line": 59,
+     "line": 56,
      "text": "Qualcomm's SGSR 1 timings (sgsr/v1/README.md, main, read 4 Dec 2026), input 1,240 × 576 at maximum GPU clock: edge threshold 4, Snapdragon 888 0.4756 ms, 8 Gen 1 0.3563 ms, 8 Gen 2 0.2952 ms (threshold 8 within 0.002 ms of these); bilinear (LERP) mode 0.2476, 0.1963 and 0.1558 ms; outputs 2,340 × 1,080, 2,340 × 1,080 and 2,400 × 1,600; \"SGSR performance scales lineally with the configured scaling ouput region\"; Qualcomm suggests threshold 8/255 for phones.",
      "label": "[vendor]",
      "labels": [
@@ -80306,7 +80190,7 @@
     {
      "id": "UGD27",
      "kind": "D",
-     "line": 60,
+     "line": 57,
      "text": "Qualcomm's SGSR 2 timings (sgsr/v2/README.md, read 4 Dec 2026), Snapdragon 8 Gen 3 at maximum GPU clock, output 1,260 × 2,800: 2-pass compute 1.801, 1.910 and 1.998 ms at 2.0×, 1.7× and 1.5×; 2-pass fragment (the recommended variant) 0.905, 1.024 and 1.107 ms; 3-pass compute 2.015, 2.199 and 2.397 ms. The 2-pass variants take colour, depth and velocity.",
      "label": "[vendor]",
      "labels": [
@@ -80332,7 +80216,7 @@
     {
      "id": "UGD28",
      "kind": "D",
-     "line": 61,
+     "line": 58,
      "text": "Eden's graphics guide (eden-emulator/mirror, master, `docs/user/Graphics.md`, read 4 Dec 2026) lists an \"SGSR\" filter (\"similar to FSR, but for Adreno devices\") and \"SGSR Edge\" (\"improved edge detection\").",
      "label": "[doc]",
      "labels": [
@@ -80360,7 +80244,7 @@
     {
      "id": "UGD29",
      "kind": "D",
-     "line": 62,
+     "line": 59,
      "text": "The sentence \"Certain optional features available subject to Carrier and OEM selection for an additional fee.\" is in Qualcomm's older 8 Elite brief, Rev A (SM8750-AB, 4.32 GHz), and names no feature; Rev D (SM8750-AB and -AC, up to 4.47 GHz) does not have it. Verification file, row pv-54.",
      "label": "[vendor]",
      "labels": [
@@ -80388,7 +80272,7 @@
     {
      "id": "UGD30",
      "kind": "D",
-     "line": 63,
+     "line": 60,
      "text": "Qualcomm's 8 Elite product page says \"Adreno Frame Motion Engine 2.0 doubles the frame rate of games, with little impact to power\" and \"Snapdragon Game Super Resolution 2.0 provides higher quality and lower latency (1 m/s) upscaling\", while both product briefs say AFME 2.1. Verification file, row pv-55 and further finding 6.",
      "label": "[vendor]",
      "labels": [
@@ -80416,7 +80300,7 @@
     {
      "id": "UGD31",
      "kind": "D",
-     "line": 64,
+     "line": 61,
      "text": "Android Authority (18 Nov 2024, read as an archive copy): \"anecdotal evidence suggests that Samsung's solution [Frame Booster] only offers a modest improvement\"; no device or figure.",
      "label": "[report]",
      "labels": [
@@ -80442,7 +80326,7 @@
     {
      "id": "UGD32",
      "kind": "D",
-     "line": 65,
+     "line": 62,
      "text": "Qualcomm's 8 Elite brief Rev D lists \"Variable Refresh Rate support for 240 Hz to 1 Hz\" for the platform; the Fold 7's own panel modes run 120 Hz down to 10 Hz (f7 doctor). Verification file, row pv-54.",
      "label": "[vendor]",
      "labels": [
@@ -80468,7 +80352,7 @@
     {
      "id": "UGD33",
      "kind": "D",
-     "line": 66,
+     "line": 63,
      "text": "The same brief's API line reads \"OpenGL ES 3.2, OpenCL 3.0 FP, Vulkan 1.3\" (the note's reading; the verification file quotes only \"Vulkan 1.3\").",
      "label": "[vendor]",
      "labels": [
@@ -80496,7 +80380,7 @@
     {
      "id": "UGD34",
      "kind": "D",
-     "line": 67,
+     "line": 64,
      "text": "Adreno Neural Fusion (SnapdragonGameStudios/adreno-neural-fusion, main, README read 4 Dec 2026) needs an arm64-v8a app, \"Snapdragon 8 Elite Gen 6 and Higher\" and a Vulkan renderer; its headers are BSD 3-Clause and `libanf.so` ships under the \"QTI No-Login Binary License\".",
      "label": "[doc]",
      "labels": [
@@ -80522,7 +80406,7 @@
     {
      "id": "UGD35",
      "kind": "D",
-     "line": 68,
+     "line": 65,
      "text": "Khronos' appendix for VK_QCOM_rotated_copy_commands (Vulkan-Docs main, last modified 13 Dec 2023, read 4 Dec 2026): it \"adds an optional rotation transform\" to `vkCmdBlitImage2KHR`, `vkCmdCopyImageToBuffer2KHR` and `vkCmdCopyBufferToImage2KHR`, for copies between rotated and unrotated content, and \"may be used in combination with VK_QCOM_render_pass_transform\". The note had not read it.",
      "label": "[doc]",
      "labels": [
@@ -80552,7 +80436,7 @@
     {
      "id": "UGD36",
      "kind": "D",
-     "line": 69,
+     "line": 66,
      "text": "Android 16's `performance_hint.h` (LineageOS lineage-23.0, read 4 Dec 2026): enabling automatic timing without graphics-pipeline mode \"will cause session creation to fail\" (line 714), and \"Trying to use automatic timing when it is unsupported will cause session creation to fail\" (line 731); this phone reports auto CPU 0, auto GPU 0 and graphics pipeline 0.",
      "label": "[doc]",
      "labels": [
@@ -80580,7 +80464,7 @@
     {
      "id": "UGD37",
      "kind": "D",
-     "line": 70,
+     "line": 67,
      "text": "Android 16's `system_health.h` (same tree): each CPU or GPU headroom call \"will perform at least one synchronous binder transaction that can take more than 1ms\", is not for critical threads, and some devices initialise lazily, so the first call is slower (lines 353–355, 384–386).",
      "label": "[doc]",
      "labels": [
@@ -80608,7 +80492,7 @@
     {
      "id": "UGD38",
      "kind": "D",
-     "line": 71,
+     "line": 68,
      "text": "Dolphin at the pinned commit 44f6a703 (3 Dec 2026) opens no ADPF session: no file under `Source` names APerformanceHint, PerformanceHintManager, createHintSession, getThermalHeadroom or SystemHealthManager.",
      "label": "[doc]",
      "labels": [
@@ -80634,7 +80518,7 @@
     {
      "id": "UGL1",
      "kind": "L",
-     "line": 77,
+     "line": 74,
      "text": "SGSR 1 on the inner screen (2,184 × 1,968, 4.30 megapixels, 1.12 times the 8 Gen 2's 2,400 × 1,600 output) costs about 0.33 ms at top clock and on the cover screen (2.72 megapixels) about 0.21 ms, about 1 % of a 33.3 ms frame, if the Adreno 830 at 1,200 MHz is no slower than the 8 Gen 2's GPU; at the 160 MHz of a hot session, if the cost scales with clock (7.5 times), about 2.5 ms. Either way not where Ocarina's time goes [inferred].",
      "from_chain": [
       "D5.3",
@@ -80651,7 +80535,7 @@
     {
      "id": "UGL2",
      "kind": "L",
-     "line": 78,
+     "line": 75,
      "text": "Two GPU throttles act below the sysfs caps the kit and Banana Native read: the GMU's battery-current limiter (25, 58 or 75 %) and its own thermal profile. Neither is a power level, so a `gpuclk` or `max_gpuclk` reading would most likely not show them; a session with frame time worse than its logged clock explains is a candidate for one [inferred: how they show in sysfs is not in the source].",
      "from_chain": [
       "D11.10",
@@ -80669,7 +80553,7 @@
     {
      "id": "UGL3",
      "kind": "L",
-     "line": 79,
+     "line": 76,
      "text": "At the same 967 MHz step a standard 8 Elite phone (AYN Odin 3, OnePlus 13) holds memory at its top while the Fold 7's part asks 4,224 MHz, so a clock-for-clock comparison with those devices also compares memory votes [inferred].",
      "from_chain": [
       "D11.6"
@@ -80685,7 +80569,7 @@
     {
      "id": "UGO1",
      "kind": "O",
-     "line": 85,
+     "line": 82,
      "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
      "how": "`adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read)",
      "needs": "adb",
@@ -80694,7 +80578,7 @@
     {
      "id": "UGO2",
      "kind": "O",
-     "line": 86,
+     "line": 83,
      "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
      "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
      "needs": "a desk read",
@@ -80703,7 +80587,7 @@
     {
      "id": "UGO3",
      "kind": "O",
-     "line": 87,
+     "line": 84,
      "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
      "how": "Run both once during a session; read Winlator's HUD source",
      "needs": "adb; a desk read",
@@ -80712,7 +80596,7 @@
     {
      "id": "UGO4",
      "kind": "O",
-     "line": 88,
+     "line": 85,
      "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
      "how": "One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame",
      "needs": "the phone and a cool start; low priority, after run A",
@@ -80721,7 +80605,7 @@
     {
      "id": "UGO5",
      "kind": "O",
-     "line": 89,
+     "line": 86,
      "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
      "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
      "needs": "a desk read",
@@ -87829,37 +87713,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD28",
-     "kind": "D",
-     "line": 63,
-     "text": "GSMArena on the ROG Phone 9 Pro (Snapdragon 8 Elite) with its own Peltier cooler: it \"holds up for a good 10 minutes before it gets thermally saturated\".",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Verbatim quotes",
-       "found_at_line": 74
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Verbatim quotes\"",
-     "belongs_to": "link 5; adds to D5.51 (a cooler's gain can fade within a session)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.51"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD29",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "A reviewer fitting a controller found \"the Fold 7 is so thin that there was a gap between the phone and the back of the controller\" (Android Central).",
      "label": "[report]",
      "labels": [
@@ -87885,296 +87741,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD30",
-     "kind": "D",
-     "line": 65,
-     "text": "Samsung's own figures for other phones' cooling (no mm² figure for any Samsung phone): the Galaxy S25 Edge's vapour chamber 10 % larger than the S25+'s, the S25 Ultra's cooling system \"40% larger\" than the S24 Ultra's; the RedMagic 10S Pro has a 12,000 mm² chamber and a 23,000 rpm fan (its maker).",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.8 and D5.51 (the phones the Fold 7 is compared with)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.51",
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD31",
-     "kind": "D",
-     "line": 66,
-     "text": "HotHardware's Wild Life (Unlimited) stress test: a Galaxy S25 Edge kept 58.5 % of its first score after 20 iterations (11 Jun 2025), against 45.4 % for a reviewer's Fold 7 in the same test.",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.8",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD32",
-     "kind": "D",
-     "line": 67,
-     "text": "GSMArena's lab Wild Life Extreme stress test (published by GizmoChina, 2 Aug 2025): a reviewer's Fold 7 5,952 best and 3,302 lowest (55.5 %); Oppo Find N5 6,012 and 3,312 (55.1 %); Motorola Razr 60 Ultra 5,910 and 3,787 (64.1 %).",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.8 (the 55.5 % is one of its ten runs); another foldable keeps about the same share; overlaps TBD5 (Gizmochina's Fold 7 5,952 to 3,302 and Find N5 6,012 to 3,312); overlaps HD34 (GSMArena's 5,952 for the Fold 7)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD33",
-     "kind": "D",
-     "line": 68,
-     "text": "Notebookcheck's lab, Wild Life stress test (best, lowest, mean fps): Galaxy S25 Ultra 138.4, 76.0, 91.0; Oppo Find N5 129.9, 72.8, 87.1 (56.1 %); Honor Magic7 Pro 129.7, 74.7, 96.0 (57.6 %); a reviewer's Fold 7 129.7, 66.8, 77.4. Steel Nomad Light: S25 Ultra 19.8, 10.0, 12.4; Fold 7 17.9, 10.3, 11.5.",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.8 and D11.40; overlaps TQD31 (Magic7 Pro 129.7 / 74.7 / 96.0); overlaps TND5 (the Fold 7's 129.7 / 66.8 / 77.4); overlaps XUD6 (the same three Fold 7 figures); overlaps TQD32 (the shared best loop near 129.7 fps); overlaps TBD6 (S25 Ultra 91 / 76 against the Fold 7's 77.4 / 66.8)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D11.40",
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD34",
-     "kind": "D",
-     "line": 69,
-     "text": "From those runs (one each, different dates): the Fold 7's lowest loop is 12 % under the S25 Ultra's in Wild Life (66.8 against 76.0 fps) and 3 % above it in Steel Nomad Light (10.3 against 10.0), while its 20-loop mean is 59.7 % of its best against 65.8 % (S25 Ultra) and 74.0 % (Magic7 Pro): the missing vapour chamber costs time to the floor more than the floor itself.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; refines D5.8 and L5.3; arithmetic re-done here (66.8 / 76.0 = 0.88; 77.4 / 129.7 = 0.597; 91.0 / 138.4 = 0.658; 96.0 / 129.7 = 0.740); overlaps TQD31 (mean as a share of best: Fold 7 59.7 %, S25 Ultra 65.8 %, Magic7 Pro 74.0 %); overlaps TND5 (the Fold 7's 66.8 fps lowest loop)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8",
-      "L5.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD35",
-     "kind": "D",
-     "line": 70,
-     "text": "Fitting an exponential fall to the best, lowest and mean loops gives the Fold 7 a time constant of about 2.6–2.8 loops (Galaxy S25 Ultra 4.3–5.9, Magic7 Pro 7.9): modelled Wild Life about 98 fps at loop 3, 78 at loop 6, 69 at loop 10, 66.8 at loop 20. Android Authority's \"slowly tapers\" in Wild Life Extreme argues against it.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to XUD6 (staged) and L7.13 (cap from the first minute); overlaps TND5 (the decay fit: Fold 7 2.8, S25 Ultra 4.3, Magic7 Pro 7.9 loops); overlaps TQD32 (the same fit)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "L7.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD36",
-     "kind": "D",
-     "line": 71,
-     "text": "Android Authority's internal readings in a Wild Life Extreme stress test: a Motorola Razr Fold (Snapdragon 8 Gen 5) peaked at 37.9 °C (average 33.5 °C) and was ahead of the Fold 7 (39.2 / 37.2 °C) by the end; Samsung foldables \"hover around 40°C (104°F) well before the end of the test\" (the figures 28 May 2026, the quote 6 Jul 2026).",
-     "label": "[other]",
-     "labels": [
-      "[F7-other]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to XUD8 (staged); overlaps TND3 (the Razr Fold 37.9 / 33.5 °C against the Fold 7's 39.2 / 37.2 °C)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TSD37",
-     "kind": "D",
-     "line": 72,
-     "text": "UL's crowd medians for the Fold 7 (read 2 Dec 2026, users' phones, conditions uncontrolled): Steel Nomad Light stability 66 % on-screen and 63 % Unlimited; Wild Life Extreme 4,957 (30 fps) on-screen against 5,897 (35 fps) Unlimited, about 17–19 % under the reviewers' best loops (5,952–6,126), which themselves spread 13 % (5,417–6,126).",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.8: a \"cold peak\" is reached only from a cold phone; overlaps TMD21 (UL's Steel Nomad Light 66 % and 63 %); overlaps XMD1 (Notebookcheck's on-screen 6,126)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD38",
-     "kind": "D",
-     "line": 73,
-     "text": "An AYN Odin 3 (Snapdragon 8 Elite, fan) on High Performance in an AnTuTu loop averaged about 38 °C, its fan at 52 dB (Smart) or 63 dB (Max), and ran 2 h 25 min from 8,000 mAh, about 12.8 W at an assumed 3.87 V nominal; Wild Life Extreme 6,684 (DroiX, 13 Mar 2026).",
-     "label": "[inferred]",
-     "labels": [
-      "[8E]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.9: the fan-cooled reference sustains about three times the Fold 7's 3–4 W",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD39",
-     "kind": "D",
-     "line": 74,
-     "text": "Samsung's stated operating range for its phones is 32–95 °F (0–35 °C); with the Fold 7's ceiling near 40 °C, a linear heat-loss model leaves a rise of 18 K at 22 °C room, 15 K at 25, 10 K at 30 (−44 %) and 5 K at 35 (−72 %).",
-     "label": "[inferred]",
-     "labels": [
-      "[vendor]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.9 (about 0.2 W lost per degree of room)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD40",
      "kind": "D",
-     "line": 75,
+     "line": 64,
      "text": "Smartprix on reviewers' Fold 7s: BGMI's 90 fps mode in the \"high 80s even after 30 to 40 minutes\" at 35–36 °C (17 Jul 2025); after several months, BGMI about 119 fps at 37–39 °C and Genshin Impact 50–55 fps on average (29 Mar 2026). No fps-over-time log; room not stated.",
      "label": "[F7-other]",
      "labels": [
@@ -88202,7 +87771,7 @@
     {
      "id": "TSD41",
      "kind": "D",
-     "line": 76,
+     "line": 65,
      "text": "Digit measured BGMI at 88–90 fps and Genshin Impact at 58–60 fps on a reviewer's Fold 7; SlashGear saw about 55 fps on average in 60 fps games. Methods and session lengths not stated.",
      "label": "[F7-other]",
      "labels": [
@@ -88230,7 +87799,7 @@
     {
      "id": "TSD42",
      "kind": "D",
-     "line": 77,
+     "line": 66,
      "text": "Tech Advisor's reviewer saw \"throttling and slowdowns\" on a Fold 7 in Wuthering Waves at 60 fps with maximum settings, which a Galaxy S25 Ultra handles (25 Jul 2025, UK hot weather).",
      "label": "[F7-other]",
      "labels": [
@@ -88256,64 +87825,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD43",
-     "kind": "D",
-     "line": 78,
-     "text": "Trusted Reviews' \"30 minute gaming (light)\" test took 7 % of a reviewer's Fold 7 battery, about 2.4 W on average at an assumed 4.4 Ah and 3.88 V (17 Jul 2025).",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.9 and XUD12 (staged: 2.37 W at 60 FPS); not the same test as D5.9's 7 % (a 20-minute Solar Bay run, Digital Trends)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD44",
-     "kind": "D",
-     "line": 79,
-     "text": "Reviewers (Tech Advisor, T3) found the Fold 7 \"will throttle the brightness when the phone heats up, and it does so more readily than competing devices\", in direct sun in UK hot weather; no temperature given.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 5; adds to TAD12 (staged: Samsung's dimmer screen when hot)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TSD45",
      "kind": "D",
-     "line": 80,
+     "line": 67,
      "text": "SammyGuru's account of the Fold 7's third One UI 8.5 beta (firmware ZZD3, 13 Apr 2026) lists \"improved thermal management during gaming to reduce overheating\"; Samsung's notes were not read and no measurement of the effect was found.",
      "label": "[report]",
      "labels": [
@@ -88341,7 +87855,7 @@
     {
      "id": "TSD46",
      "kind": "D",
-     "line": 81,
+     "line": 68,
      "text": "On a Galaxy Tab S8 Ultra (One UI 8) `dumpsys performance_hint` reports `Hint Session Support: false`, so ADPF hint sessions do nothing on that Samsung firmware; it was not read on any 8 Elite phone.",
      "label": "[other]",
      "labels": [
@@ -88369,7 +87883,7 @@
     {
      "id": "TSD47",
      "kind": "D",
-     "line": 82,
+     "line": 69,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -88397,7 +87911,7 @@
     {
      "id": "TSD48",
      "kind": "D",
-     "line": 83,
+     "line": 70,
      "text": "`device_config put game_overlay` is not adb-writable on current AOSP: `WritableNamespaces.java` lists 11 namespaces (adservices, captive_portal_login, connectivity, exo, nearby, netd_native, network_security, on_device_personalization, tethering, tethering_u_or_later_native, thread_network), and `game_overlay` is not one (aosp-mirror/platform_frameworks_base, branch main, read 4 Dec 2026). Not tried on a phone.",
      "label": "[doc]",
      "labels": [
@@ -88426,7 +87940,7 @@
     {
      "id": "TSD49",
      "kind": "D",
-     "line": 84,
+     "line": 71,
      "text": "Samsung's Game Booster per-game \"Customisations for individual games\" offered an FPS slider of 20, 30, 40, 50 and 60 on One UI 7 (SamMobile, 7 Feb 2025); not verified on One UI 8 or 9, a Fold 7 or a Vulkan-presenting runner.",
      "label": "[report]",
      "labels": [
@@ -88454,7 +87968,7 @@
     {
      "id": "TSD50",
      "kind": "D",
-     "line": 85,
+     "line": 72,
      "text": "Game Booster's optimisation modes are Performance, Standard and Battery saver (Gaming Hub › More options › Game Booster › Game optimization); since One UI 7 Performance is the old Labs \"high performance mode\" (Samsung UK, 19 Mar 2026), which Samsung says \"may use battery power faster\".",
      "label": "[vendor]",
      "labels": [
@@ -88482,7 +87996,7 @@
     {
      "id": "TSD51",
      "kind": "D",
-     "line": 86,
+     "line": 73,
      "text": "In AOSP the game default frame rate is applied per UID when a game-category package comes to the top, and `debug.graphics.game_default_frame_rate.disabled` turns it off; it ranks below a maker's game-mode FPS interventions.",
      "label": "[doc]",
      "labels": [
@@ -88510,7 +88024,7 @@
     {
      "id": "TSD52",
      "kind": "D",
-     "line": 87,
+     "line": 74,
      "text": "Game Mode interventions are skipped when an app declares its own game-mode support in `game_mode_config`, and an app can opt out with `android:allowGameFpsOverride=\"false\"` or `android:allowGameDownscaling=\"false\"`.",
      "label": "[doc]",
      "labels": [
@@ -88539,7 +88053,7 @@
     {
      "id": "TSD53",
      "kind": "D",
-     "line": 88,
+     "line": 75,
      "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
      "label": "[report]",
      "labels": [
@@ -88568,7 +88082,7 @@
     {
      "id": "TSD54",
      "kind": "D",
-     "line": 89,
+     "line": 76,
      "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
      "label": "[report]",
      "labels": [
@@ -88594,96 +88108,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD55",
-     "kind": "D",
-     "line": 90,
-     "text": "Battery protection › Maximum stops charging at the chosen limit (80, 85, 90 or 95 % since One UI 7.0) and then \"the device runs directly on charger power\", for any app; charging resumes about 2 % below the limit (Samsung UK, 26 May 2026).",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.53 and L5.18 (the 80 % limit as the fallback)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53",
-      "L5.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD56",
-     "kind": "D",
-     "line": 91,
-     "text": "Korea's Fair Trade Commission (27 Oct 2026, provisional fine of KRW 20.114 billion over GOS advertising) separated GOS's temperature-led policy from a game-specific one that set preset caps when listed games launched (82 games on the S21, 47 on the S22, 8 on the Tab S8; S22 example CPU 2.99 to 0.94 GHz, GPU 818 to 220 MHz); a March 2022 update removed those caps.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.37 and D7.12 (a per-title cap list is history; today's clamp is SSRM's)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.37",
-      "D7.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD57",
-     "kind": "D",
-     "line": 92,
-     "text": "On the same Tab S8 Ultra (DroidDeck 0.4.0, 15 Oct 2026) the ceilings in a match fell below the 62 % clamp: 1,209 / 1,497 / 350 MHz (mid, prime, GPU) in 42 % of samples, 1,324 / 1,612 / 421 in 26 %, with the GPU 99 % busy and thermal status 0 throughout; the match ran about 4 to 8 fps by eye.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Measurement tables",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Measurement tables\"",
-     "belongs_to": "link 5; adds to D7.12 and D4.4 (lower still under load, at status 0)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D4.4",
-      "D7.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD58",
      "kind": "D",
-     "line": 93,
+     "line": 77,
      "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
      "label": "[other]",
      "labels": [
@@ -88712,7 +88139,7 @@
     {
      "id": "TSL1",
      "kind": "L",
-     "line": 99,
+     "line": 83,
      "text": "`adb shell cmd game set --fps` is the only Game Mode frame-rate route left from adb: the `device_config put game_overlay` route Google documents is not on AOSP's adb allowlist, so a test of Android's own cap stays S11.6's vote, judged as a panel-rate test (C7.9).",
      "from_chain": [
       "D7.28",
@@ -88730,7 +88157,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 100,
+     "line": 84,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -88748,7 +88175,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 106,
+     "line": 90,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -88757,7 +88184,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 107,
+     "line": 91,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -88766,7 +88193,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 108,
+     "line": 92,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -89223,64 +88650,9 @@
    ],
    "lines": [
     {
-     "id": "TTD1",
-     "kind": "D",
-     "line": 34,
-     "text": "No published watts were found (searches of 2 Dec 2026) for GTA V in GameNative or Winlator on any Adreno 830 device, for Ocarina in Banana Native on any device, for one Snapdragon 8 Elite phone at both 30 and 60 fps, or for 60 Hz against 120 Hz on the Fold 7 or any Samsung LTPO panel.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 243
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Dead ends\"",
-     "belongs_to": "link 5; adds to D5.52 and O11.9 (watts must come from the phone)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.52",
-      "O11.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD2",
-     "kind": "D",
-     "line": 35,
-     "text": "Chinese-language round-ups dated 30 Nov 2026 that quote Fold 7 game watts were marked as machine-generated and attach MyDrivers' figures (2.37 W and 3.36 W, XUD12) to the wrong games; the note discarded them.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 243
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Dead ends\"",
-     "belongs_to": "link 5; a caution on the only Fold 7 watts (XUD12, staged)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TTD3",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "GameNative's GTA V Legacy telemetry (180 days to 1 Dec 2026), the other bare Snapdragon 8 Elite phones (sessions, playable share, median): Galaxy S25 120, 50 %, 30 fps; Galaxy S25+ 52, 58 %, 32; Xiaomi 15 24, 38 %, none; OnePlus 13 15, 33 %, 53; OnePlus 13s 15, 53 %, 20; HONOR Magic7 Pro 20, 20 %, none; Poco F7 Ultra 14, 14 %, rated Broken. Settings and session length are not published. The S25's and S25+'s medians were re-read in the fact-check (gtav-measurements-04).",
      "label": "[8E]",
      "labels": [
@@ -89309,7 +88681,7 @@
     {
      "id": "TTD4",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "GameNative's GTA V Enhanced telemetry (180 days to 1 Dec 2026): Galaxy S25+ 108 sessions, 62 % playable, median 78 fps (its Legacy median is 32); Galaxy S25 Edge 32 sessions, 31 %, no median. Quote re-read in the fact-check (gamenative-state-31, \"Table read in full (161 devices)\").",
      "label": "[8E]",
      "labels": [
@@ -89337,7 +88709,7 @@
     {
      "id": "TTD5",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "GameNative's GTA V Enhanced telemetry, other Adreno 830 rows (sessions, playable, median): HONOR Magic V5 32, 50 %, 47 fps; HONOR Magic7 Pro 32, 69 %, 34; OnePlus PLQ110 69, 41 %, 38; nubia NX789J 82, 52 %, 53; Lenovo TB322FC 48, 33 %, 119; Galaxy S25 13, 85 %, none. Only the Lenovo's 119 was re-read in the fact-check.",
      "label": "[8E]",
      "labels": [
@@ -89365,7 +88737,7 @@
     {
      "id": "TTD6",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "In GameNative's telemetry (1 Dec 2026) the heavier Enhanced edition has higher medians than Legacy on the same devices: AYN Thor 51 against 34 fps, AYN Odin 3 57 against 36, Galaxy S25 Ultra 59 against 31. Re-read in the fact-check (gtav-measurements.verify, new finding 8).",
      "label": "[other]",
      "labels": [
@@ -89395,7 +88767,7 @@
     {
      "id": "TTD7",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "A third GameNative title, \"Grand Theft Auto V\" (store not stated, 82 devices), gives other medians than the Legacy entry: AYN Thor 387 of 670 sessions playable, 58 fps (34 under Legacy); AYN Odin 3 124 of 214, 31 fps (36 under Legacy); Samsung SM-F976N 189 of 237, 41 fps; Retroid Pocket 6 86 of 154, 59 fps.",
      "label": "[other]",
      "labels": [
@@ -89422,37 +88794,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD8",
-     "kind": "D",
-     "line": 41,
-     "text": "The Fold 7's wired charging tops out at 25 W (spec sites, as report 01 lists them; the ledger grades it \"verified\" with no Samsung page).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "A. Hardware and firmware facts",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"A. Hardware and firmware facts\"",
-     "belongs_to": "link 5; adds to D5.53 (Pause USB PD needs a 25 W PPS charger)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD9",
      "kind": "D",
-     "line": 42,
+     "line": 39,
      "text": "Game Booster's resolution scaling is said to have broken some games' layouts, so report 01 advises setting the app to 100 % resolution in Game Booster; no source or device is given.",
      "label": "[lead]",
      "labels": [
@@ -89478,7 +88822,7 @@
     {
      "id": "TTD10",
      "kind": "D",
-     "line": 43,
+     "line": 40,
      "text": "On a Galaxy S25 Ultra the zRAM pool stayed at 16 GB whatever the RAM Plus setting (SamMobile, as reports 06, 07 and 11 carry it).",
      "label": "[8E]",
      "labels": [
@@ -89507,7 +88851,7 @@
     {
      "id": "TTD11",
      "kind": "D",
-     "line": 44,
+     "line": 41,
      "text": "samdb lists F966U1UESECZK2 as \"released November 7, 2026\" on bootloader binary 14, with all 21 regions on that build and no December build (read 2 Dec 2026); Samsung's security bulletin had no December entry, its November one revised on 2 Dec.",
      "label": "[report]",
      "labels": [
@@ -89535,7 +88879,7 @@
     {
      "id": "TTD12",
      "kind": "D",
-     "line": 45,
+     "line": 42,
      "text": "Verizon's Fold 7 update page: System Update 18 (5 Nov 2026, `CP2A.260605.016.F966USQUDCZJB`, October patch) \"provides performance improvements for your device\", with no detail of what changed; System Update 19 (17 Nov 2026, CZK2) is the newest listed.",
      "label": "[vendor]",
      "labels": [
@@ -89564,7 +88908,7 @@
     {
      "id": "TTD13",
      "kind": "D",
-     "line": 46,
+     "line": 43,
      "text": "Android 17's memory limiter at android-17.0.0_r1 (`CP2A.260605.016`, One UI 9's base) works per process from `/vendor/etc/memory-limiter-config.xml` and is off when that file is missing; its documented example gives a visible process 8,192 MiB of memory plus 4,096 MiB of swap at a MemTotal of 14,336 MiB or more (6,144 plus 3,072 MiB from 10,240 MiB), and kills it 30 s after anonymous memory plus swap passes the two limits' sum (12,288 MiB for the 16 GB row).",
      "label": "[doc]",
      "labels": [
@@ -89592,7 +88936,7 @@
     {
      "id": "TTD14",
      "kind": "D",
-     "line": 47,
+     "line": 44,
      "text": "The `am memory-limiter` shell at android-17.0.0_r1 has only `status` (prints \"disabled\", or \"enabled\" with the four limits), `ignore` with one UID or none or all, and `manual` with a PID and a value or none: no `status version` and no `manual ... max`, and only one ignored UID at a time.",
      "label": "[doc]",
      "labels": [
@@ -89620,7 +88964,7 @@
     {
      "id": "TTD15",
      "kind": "D",
-     "line": 48,
+     "line": 45,
      "text": "PPSSPP PR #23017 (merged 9 Nov 2026) fixed the loader's constructor and hid the custom-driver manager on API 37 and up; after a Galaxy S23+ owner on Android 17 reported custom drivers working (issue #23022), PR #23079 (merged 16 Nov 2026) removed that gate.",
      "label": "[doc]",
      "labels": [
@@ -89649,7 +88993,7 @@
     {
      "id": "TTD16",
      "kind": "D",
-     "line": 49,
+     "line": 46,
      "text": "Android 17 adds nothing to thermal, hint-session, game-mode or sustained-performance APIs: its features page lists none, the API 37 diff of android.os changes no PerformanceHintManager or PowerManager and android.app no GameManager, and the NDK thermal page's newest functions are API 36. Its performance items are app memory limits, generational garbage collection and changes for apps targeting SDK 37.",
      "label": "[doc]",
      "labels": [
@@ -89677,7 +89021,7 @@
     {
      "id": "TTD17",
      "kind": "D",
-     "line": 50,
+     "line": 47,
      "text": "android-17.0.0_r1's MemoryLimiter.java reads two DeviceConfig keys in namespace `activity_manager`, `memory_limiter_disable_limits` and `memory_limiter_disable_kill`, both default false, and is also gated by a build flag; whether adb may set them on One UI 9 is untested.",
      "label": "[doc]",
      "labels": [
@@ -89705,7 +89049,7 @@
     {
      "id": "TTD18",
      "kind": "D",
-     "line": 51,
+     "line": 48,
      "text": "Android 17 QPR3 betas: Beta 4 on 12 Nov 2026 (`DP11.261030.003`), Beta 5 on 1 Dec 2026 (`DP11.261109.008`); QPR2's stable date of 10 Nov 2026 was seen only in search summaries.",
      "label": "[doc]",
      "labels": [
@@ -89731,290 +89075,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD19",
-     "kind": "D",
-     "line": 52,
-     "text": "UL's crowd medians for the Fold 7's Wild Life (users' phones, page \"Last updated: 2026-03-12\"): 17,344 (104 fps) on-screen and 21,972 (132 fps) Unlimited, against 26,398 Unlimited in Notebookcheck's lab.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; adds to TSD37 (staged: the Wild Life Extreme and Steel Nomad Light medians) and D5.8",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD20",
-     "kind": "D",
-     "line": 53,
-     "text": "Samsung Community (UK, 17 Sep 2025): an owner's Fold 7 Wild Life Extreme stress run at \"around 65%\" stability, best loop first, \"I haven't really found it to be hot\" in 20 minutes of the test or an hour of games; screenshots only.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; inside D5.8's range (45.4–66.9 %)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD21",
-     "kind": "D",
-     "line": 54,
-     "text": "HotHardware's Fold8 and Fold8 Ultra review reportedly gives 43.5 % and 51.8 % Wild Life stress stability and says the Fold8 behaved like the Fold7: seen only in a search summary; the page was not opened.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; adds to D5.8 (a successor's figures; needs the review opened)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD22",
-     "kind": "D",
-     "line": 55,
-     "text": "HotHardware's Razr Fold review reportedly gives the Motorola Razr Fold 71 % Wild Life stress stability against the Fold7's 45.4 %: seen only in a search summary.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; adds to D5.8 and TSD36 (staged: the Razr Fold's temperatures); needs the review opened",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD23",
-     "kind": "D",
-     "line": 56,
-     "text": "Tom's Guide reportedly logged a Galaxy Fold 8's core rising from 95 °F to 113 °F (35 to 45 °C) in a 20-minute Wild Life Extreme loop: seen only in a search summary.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; a successor, Adreno 840; needs the article opened",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TTD24",
-     "kind": "D",
-     "line": 57,
-     "text": "Samsung Pakistan's \"Find Your Galaxy\" FAQ (17 Jun 2026) lumps the Fold7 with \"Vapor Chamber technology\", while the page's main text gives the chamber to the S26 Ultra only; Samsung's US launch release (9 Jul 2025) does not mention cooling.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; a stray vendor line against D5.8 (no vapour chamber, Samsung on the record)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD25",
-     "kind": "D",
-     "line": 58,
-     "text": "Nasi Lemak Tech (18 Jul 2025) found \"no signs of thermal throttling\" in its Fold 7 gaming test, with the numbers only in charts.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; against the throttling in D5.8 (game, load and length not given)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD26",
-     "kind": "D",
-     "line": 59,
-     "text": "UL's Android technical guide: Wild Life runs for one minute and its stress test loops it for twenty minutes; stability is the lowest loop score divided by the highest; the on-screen stress test is subject to vertical sync and display scaling.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; defines D5.8's percentages; backs TPL3 (staged: the shared best loop)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD27",
-     "kind": "D",
-     "line": 60,
-     "text": "Android Headlines on a RedMagic 10S Pro (fan): Wild Life Extreme stress 6,613 best and 5,085 lowest (76.9 %), 127.4 °F after the test; a Galaxy S25 Ultra 104.1 °F in the same table (2 Jul 2025).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "New findings the researcher missed",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-     "belongs_to": "link 5; adds to D5.8 and L11.18 (what a fan buys on this chip)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8",
-      "L11.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD28",
-     "kind": "D",
-     "line": 61,
-     "text": "Thermal Guardian 9.0.07 supports One UI 9 (SamMobile, 8 Jul 2026); on a Galaxy S25 a reviewer found its extra panel sets how hard the phone restricts performance when hot, with options for brightness, CPU boosting and motion smoothness (MakeUseOf, 4 Nov 2026). No frame-rate measurement was found.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-samsung-software-levers.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"Verdicts\"",
-     "belongs_to": "link 5; adds to D5.15, D5.46 and S5.5",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.15",
-      "D5.46",
-      "S5.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD29",
      "kind": "D",
-     "line": 62,
+     "line": 49,
      "text": "Google (Android Developers Blog, 19 Aug 2026): per-app memory limits came in Android 17 \"starting with Pixel devices\", and \"over the coming year, an increasing number of manufacturers\" will apply them to devices from 4 GB to 16 GB and more; nothing read says One UI 9 turns them on.",
      "label": "[vendor]",
      "labels": [
@@ -90040,37 +89103,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD30",
-     "kind": "D",
-     "line": 63,
-     "text": "The Galaxy S25 comment on DroidDeck issue 64 (31 Oct 2026), read in full: after the clock pin, 720p and HDR off, `droiddeckctl pacing --seconds 20` reported 87.7 fps on screen (1,759 frames, mostly 8 ms present intervals on the 120 Hz panel) at 1560x720, with the CPU ceilings still 0.96–1.4 GHz; the \"about 8 fps\" before is only in the comment's heading (its body says \"single-digit fps\", with no method).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-samsung-software-levers.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes)",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-     "belongs_to": "link 5; refines TED15 (staged: \"8 to 88 fps\") and adds to D7.12",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D7.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD31",
      "kind": "D",
-     "line": 64,
+     "line": 50,
      "text": "A Samsung Members thread (28 Mar 2025, One UI 7 beta, Galaxy S23), opened by the fact-check: with Game Booster's FPS setting at 60 \"both game FPS and refresh rate lock to 60 Hz\", and only turning the toggle off allows more; what a 30 or 40 setting does to the panel is not reported.",
      "label": "[other]",
      "labels": [
@@ -90096,7 +89131,7 @@
     {
      "id": "TTD32",
      "kind": "D",
-     "line": 65,
+     "line": 51,
      "text": "Samsung's Battery protection, Basic mode, also runs the phone from the charger: charging stops at 100 % and starts again at 95 %; and a charger connected at or above the chosen limit keeps the level without charging (Samsung UK, 26 May 2026).",
      "label": "[vendor]",
      "labels": [
@@ -90124,7 +89159,7 @@
     {
      "id": "TTD33",
      "kind": "D",
-     "line": 66,
+     "line": 52,
      "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
      "label": "[doc]",
      "labels": [
@@ -90153,7 +89188,7 @@
     {
      "id": "TTD34",
      "kind": "D",
-     "line": 67,
+     "line": 53,
      "text": "DroidDeck's release notes (Droid-Deck/DroidDeck, main, re-read 4 Dec 2026): 0.6.7 says that after its frame-pacing changes \"a game held to a 60 fps limit drew 7.1 W instead of 9.5 W in testing\" (device not named); 0.7.11 adds \"a game holding 30 fps or more for 3 s moves off the fastest cores\" on every Snapdragon 8 Elite phone, and names the pin \"Hold the GPU at its top clock\".",
      "label": "[doc]",
      "labels": [
@@ -90182,7 +89217,7 @@
     {
      "id": "TTL1",
      "kind": "L",
-     "line": 73,
+     "line": 59,
      "text": "GameNative's medians are not gameplay rates: the heavier Enhanced reads higher than Legacy on the same devices (59 against 31 on an S25 Ultra), and one device can sit under two titles with different medians (the Thor 34 and 58). They count menus and loading, so no Fold 7 target can lean on them.",
      "from_chain": [
       "D7.13",
@@ -90200,7 +89235,7 @@
     {
      "id": "TTL2",
      "kind": "L",
-     "line": 74,
+     "line": 60,
      "text": "On One UI 9's base the memory limiter would not touch Ocarina at its about 9–10 GB on the owner's 16 GB phone unless Samsung ships the vendor file, and even by the example's numbers the process is killed only past 12,288 MiB of memory plus swap; the check after any update is `am memory-limiter status`, not `status version`.",
      "from_chain": [
       "D3.11",
@@ -90218,7 +89253,7 @@
     {
      "id": "TTO1",
      "kind": "O",
-     "line": 80,
+     "line": 66,
      "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
      "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
      "needs": "phone, adb",
@@ -90227,7 +89262,7 @@
     {
      "id": "TTO2",
      "kind": "O",
-     "line": 81,
+     "line": 67,
      "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
      "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
      "needs": "phone, adb",

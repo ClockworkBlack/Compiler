@@ -39351,35 +39351,10 @@
    "from": ""
   },
   {
-   "id": "UED13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "A reviewer's Fold 7 (Sogi, Taiwan, launch-period review; not the owner's phone) in the Wild Life Extreme stress test: 5,417 best loop, 2,548 lowest (47 %), 30 to 40 °C by 3DMark's reading; ambient and posture not stated.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-   "belongs_to": "link 5; one of D5.8's runs, with its scores (row 13 of `research/fps/notes/device-fold7-thermal-envelope.md`, the note that read the review)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "UED14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39404,7 +39379,7 @@
    "id": "UED15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39429,7 +39404,7 @@
    "id": "UED16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39454,7 +39429,7 @@
    "id": "UED17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39479,7 +39454,7 @@
    "id": "UED18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39504,7 +39479,7 @@
    "id": "UED19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39529,7 +39504,7 @@
    "id": "UED20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39554,7 +39529,7 @@
    "id": "UED21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39575,7 +39550,7 @@
    "id": "UED22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39601,7 +39576,7 @@
    "id": "UED23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39626,7 +39601,7 @@
    "id": "UED24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39651,7 +39626,7 @@
    "id": "UED25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39676,7 +39651,7 @@
    "id": "UED26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39702,7 +39677,7 @@
    "id": "UED27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39727,7 +39702,7 @@
    "id": "UED28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39753,7 +39728,7 @@
    "id": "UED29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39778,7 +39753,7 @@
    "id": "UED30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39799,7 +39774,7 @@
    "id": "UED31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39820,7 +39795,7 @@
    "id": "UED32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39846,7 +39821,7 @@
    "id": "UED33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39874,7 +39849,7 @@
    "id": "UED34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39900,7 +39875,7 @@
    "id": "UED35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39926,7 +39901,7 @@
    "id": "UED36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39952,7 +39927,7 @@
    "id": "UED37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39979,7 +39954,7 @@
    "id": "UED38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40007,7 +39982,7 @@
    "id": "UEL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40034,7 +40009,7 @@
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40543,37 +40518,10 @@
    "from": ""
   },
   {
-   "id": "UGD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.45, D5.8: compare before folding in"
-   ],
-   "text": "The same Galaxy S25 Ultra kept 49.7 % in Notebookcheck's Solar Bay stress test (loops 19.8–39.8 fps, mean 26); the note leaves this out and labels the 50.6 % (Steel Nomad Light) as Wild Life Extreme. Verification file, row perf-power-obs-04.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.8 (its 54.9 % and 50.6 %) and D11.45 (52.3 % in Wild Life Extreme)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.45",
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40594,7 +40542,7 @@
    "id": "UGD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40620,7 +40568,7 @@
    "id": "UGD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40645,7 +40593,7 @@
    "id": "UGD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40671,7 +40619,7 @@
    "id": "UGD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40697,7 +40645,7 @@
    "id": "UGD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40719,37 +40667,10 @@
    "from": ""
   },
   {
-   "id": "UGD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.6, D5.3: compare before folding in"
-   ],
-   "text": "Same tree, `kgsl_pwrscale.c`: bus hints are trimmed to the active step's memory range (\"trim calculated change to fit range\", line 485), and when the GPU \"is thermally throttled to its lowest power level\" KGSL drops its AB memory vote \"as a last resort to lower CX voltage and to prevent thermal reset\" (lines 493–498).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 11 (and link 5); with D5.3 and D11.6: at 160 MHz under heat the GPU's memory vote can fall below even the step's 547 MHz; overlaps UFD6 (KGSL drops the GPU's AB memory vote when it is capped at its lowest step)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.6",
-    "D5.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40775,7 +40696,7 @@
    "id": "UGD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40801,7 +40722,7 @@
    "id": "UGD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40826,7 +40747,7 @@
    "id": "UGD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40852,7 +40773,7 @@
    "id": "UGD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40873,7 +40794,7 @@
    "id": "UGD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40898,7 +40819,7 @@
    "id": "UGD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40924,7 +40845,7 @@
    "id": "UGD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40949,7 +40870,7 @@
    "id": "UGD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40975,7 +40896,7 @@
    "id": "UGD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41001,7 +40922,7 @@
    "id": "UGD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41026,7 +40947,7 @@
    "id": "UGD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41048,37 +40969,10 @@
    "from": ""
   },
   {
-   "id": "UGD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40: compare before folding in"
-   ],
-   "text": "Notebookcheck's Honor Magic7 Pro (standard Snapdragon 8 Elite, review of 28 Feb 2025) kept 68.4 % in the Steel Nomad Light stress test (loops 11.3–16.6 fps, mean 12.4) from a peak score of 2,272, against the Fold 7 review unit's 57.8 % from 2,255. Verification file, row perf-power-obs-05.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Benchmark tables\"",
-   "belongs_to": "link 5; adds to D11.40 and TSD33 (staged: its Wild Life loops): about the same peak, a higher floor; overlaps UFD1 (the Honor Magic7 Pro's lowest Steel Nomad Light loop, 11.3 fps, and its 68.4 %)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.40"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41104,7 +40998,7 @@
    "id": "UGD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41129,7 +41023,7 @@
    "id": "UGD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41155,7 +41049,7 @@
    "id": "UGD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41181,7 +41075,7 @@
    "id": "UGD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41202,7 +41096,7 @@
    "id": "UGD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41227,7 +41121,7 @@
    "id": "UGD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41252,7 +41146,7 @@
    "id": "UGD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41277,7 +41171,7 @@
    "id": "UGD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41298,7 +41192,7 @@
    "id": "UGD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41319,7 +41213,7 @@
    "id": "UGD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41344,7 +41238,7 @@
    "id": "UGD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41365,7 +41259,7 @@
    "id": "UGD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41392,7 +41286,7 @@
    "id": "UGD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41417,7 +41311,7 @@
    "id": "UGD37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41442,7 +41336,7 @@
    "id": "UGD38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41463,7 +41357,7 @@
    "id": "UGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41487,7 +41381,7 @@
    "id": "UGL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41509,7 +41403,7 @@
    "id": "UGL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41531,7 +41425,7 @@
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:85",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:82",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41552,7 +41446,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:86",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:83",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41569,7 +41463,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:87",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:84",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41586,7 +41480,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:88",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:85",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41603,7 +41497,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:89",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:86",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45674,35 +45568,10 @@
    "from": ""
   },
   {
-   "id": "TSD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51: compare before folding in"
-   ],
-   "text": "GSMArena on the ROG Phone 9 Pro (Snapdragon 8 Elite) with its own Peltier cooler: it \"holds up for a good 10 minutes before it gets thermally saturated\".",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Verbatim quotes\"",
-   "belongs_to": "link 5; adds to D5.51 (a cooler's gain can fade within a session)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45725,267 +45594,10 @@
    "from": ""
   },
   {
-   "id": "TSD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51, D5.8: compare before folding in"
-   ],
-   "text": "Samsung's own figures for other phones' cooling (no mm² figure for any Samsung phone): the Galaxy S25 Edge's vapour chamber 10 % larger than the S25+'s, the S25 Ultra's cooling system \"40% larger\" than the S24 Ultra's; the RedMagic 10S Pro has a 12,000 mm² chamber and a 23,000 rpm fan (its maker).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.8 and D5.51 (the phones the Fold 7 is compared with)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51",
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "HotHardware's Wild Life (Unlimited) stress test: a Galaxy S25 Edge kept 58.5 % of its first score after 20 iterations (11 Jun 2025), against 45.4 % for a reviewer's Fold 7 in the same test.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.8",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "GSMArena's lab Wild Life Extreme stress test (published by GizmoChina, 2 Aug 2025): a reviewer's Fold 7 5,952 best and 3,302 lowest (55.5 %); Oppo Find N5 6,012 and 3,312 (55.1 %); Motorola Razr 60 Ultra 5,910 and 3,787 (64.1 %).",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.8 (the 55.5 % is one of its ten runs); another foldable keeps about the same share; overlaps TBD5 (Gizmochina's Fold 7 5,952 to 3,302 and Find N5 6,012 to 3,312); overlaps HD34 (GSMArena's 5,952 for the Fold 7)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD33",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:68",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40, D5.8: compare before folding in"
-   ],
-   "text": "Notebookcheck's lab, Wild Life stress test (best, lowest, mean fps): Galaxy S25 Ultra 138.4, 76.0, 91.0; Oppo Find N5 129.9, 72.8, 87.1 (56.1 %); Honor Magic7 Pro 129.7, 74.7, 96.0 (57.6 %); a reviewer's Fold 7 129.7, 66.8, 77.4. Steel Nomad Light: S25 Ultra 19.8, 10.0, 12.4; Fold 7 17.9, 10.3, 11.5.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.8 and D11.40; overlaps TQD31 (Magic7 Pro 129.7 / 74.7 / 96.0); overlaps TND5 (the Fold 7's 129.7 / 66.8 / 77.4); overlaps XUD6 (the same three Fold 7 figures); overlaps TQD32 (the shared best loop near 129.7 fps); overlaps TBD6 (S25 Ultra 91 / 76 against the Fold 7's 77.4 / 66.8)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.40",
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD34",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8, L5.3: compare before folding in"
-   ],
-   "text": "From those runs (one each, different dates): the Fold 7's lowest loop is 12 % under the S25 Ultra's in Wild Life (66.8 against 76.0 fps) and 3 % above it in Steel Nomad Light (10.3 against 10.0), while its 20-loop mean is 59.7 % of its best against 65.8 % (S25 Ultra) and 74.0 % (Magic7 Pro): the missing vapour chamber costs time to the floor more than the floor itself.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; refines D5.8 and L5.3; arithmetic re-done here (66.8 / 76.0 = 0.88; 77.4 / 129.7 = 0.597; 91.0 / 138.4 = 0.658; 96.0 / 129.7 = 0.740); overlaps TQD31 (mean as a share of best: Fold 7 59.7 %, S25 Ultra 65.8 %, Magic7 Pro 74.0 %); overlaps TND5 (the Fold 7's 66.8 fps lowest loop)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8",
-    "L5.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD35",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.13: compare before folding in"
-   ],
-   "text": "Fitting an exponential fall to the best, lowest and mean loops gives the Fold 7 a time constant of about 2.6–2.8 loops (Galaxy S25 Ultra 4.3–5.9, Magic7 Pro 7.9): modelled Wild Life about 98 fps at loop 3, 78 at loop 6, 69 at loop 10, 66.8 at loop 20. Android Authority's \"slowly tapers\" in Wild Life Extreme argues against it.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to XUD6 (staged) and L7.13 (cap from the first minute); overlaps TND5 (the decay fit: Fold 7 2.8, S25 Ultra 4.3, Magic7 Pro 7.9 loops); overlaps TQD32 (the same fit)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "L7.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD36",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android Authority's internal readings in a Wild Life Extreme stress test: a Motorola Razr Fold (Snapdragon 8 Gen 5) peaked at 37.9 °C (average 33.5 °C) and was ahead of the Fold 7 (39.2 / 37.2 °C) by the end; Samsung foldables \"hover around 40°C (104°F) well before the end of the test\" (the figures 28 May 2026, the quote 6 Jul 2026).",
-   "labels": [
-    "[F7-other]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to XUD8 (staged); overlaps TND3 (the Razr Fold 37.9 / 33.5 °C against the Fold 7's 39.2 / 37.2 °C)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TSD37",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "UL's crowd medians for the Fold 7 (read 2 Dec 2026, users' phones, conditions uncontrolled): Steel Nomad Light stability 66 % on-screen and 63 % Unlimited; Wild Life Extreme 4,957 (30 fps) on-screen against 5,897 (35 fps) Unlimited, about 17–19 % under the reviewers' best loops (5,952–6,126), which themselves spread 13 % (5,417–6,126).",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.8: a \"cold peak\" is reached only from a cold phone; overlaps TMD21 (UL's Steel Nomad Light 66 % and 63 %); overlaps XMD1 (Notebookcheck's on-screen 6,126)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD38",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:73",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "An AYN Odin 3 (Snapdragon 8 Elite, fan) on High Performance in an AnTuTu loop averaged about 38 °C, its fan at 52 dB (Smart) or 63 dB (Max), and ran 2 h 25 min from 8,000 mAh, about 12.8 W at an assumed 3.87 V nominal; Wild Life Extreme 6,684 (DroiX, 13 Mar 2026).",
-   "labels": [
-    "[8E]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.9: the fan-cooled reference sustains about three times the Fold 7's 3–4 W",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD39",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:74",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "Samsung's stated operating range for its phones is 32–95 °F (0–35 °C); with the Fold 7's ceiling near 40 °C, a linear heat-loss model leaves a rise of 18 K at 22 °C room, 15 K at 25, 10 K at 30 (−44 %) and 5 K at 35 (−72 %).",
-   "labels": [
-    "[vendor]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.9 (about 0.2 W lost per degree of room)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD40",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46010,7 +45622,7 @@
    "id": "TSD41",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46035,7 +45647,7 @@
    "id": "TSD42",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46057,57 +45669,10 @@
    "from": ""
   },
   {
-   "id": "TSD43",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:78",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "Trusted Reviews' \"30 minute gaming (light)\" test took 7 % of a reviewer's Fold 7 battery, about 2.4 W on average at an assumed 4.4 Ah and 3.88 V (17 Jul 2025).",
-   "labels": [
-    "[F7-other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.9 and XUD12 (staged: 2.37 W at 60 FPS); not the same test as D5.9's 7 % (a 20-minute Solar Bay run, Digital Trends)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD44",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:79",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Reviewers (Tech Advisor, T3) found the Fold 7 \"will throttle the brightness when the phone heats up, and it does so more readily than competing devices\", in direct sun in UK hot weather; no temperature given.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 5; adds to TAD12 (staged: Samsung's dimmer screen when hot)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TSD45",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46132,7 +45697,7 @@
    "id": "TSD46",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46157,7 +45722,7 @@
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:82",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46182,7 +45747,7 @@
    "id": "TSD48",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:83",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46209,7 +45774,7 @@
    "id": "TSD49",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:84",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46234,7 +45799,7 @@
    "id": "TSD50",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:85",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46259,7 +45824,7 @@
    "id": "TSD51",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:86",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:73",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46284,7 +45849,7 @@
    "id": "TSD52",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:87",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:74",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46311,7 +45876,7 @@
    "id": "TSD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:88",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:75",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46337,7 +45902,7 @@
    "id": "TSD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:89",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46360,91 +45925,10 @@
    "from": ""
   },
   {
-   "id": "TSD55",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:90",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53, L5.18: compare before folding in"
-   ],
-   "text": "Battery protection › Maximum stops charging at the chosen limit (80, 85, 90 or 95 % since One UI 7.0) and then \"the device runs directly on charger power\", for any app; charging resumes about 2 % below the limit (Samsung UK, 26 May 2026).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.53 and L5.18 (the 80 % limit as the fallback)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53",
-    "L5.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD56",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:91",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.37, D7.12: compare before folding in"
-   ],
-   "text": "Korea's Fair Trade Commission (27 Oct 2026, provisional fine of KRW 20.114 billion over GOS advertising) separated GOS's temperature-led policy from a game-specific one that set preset caps when listed games launched (82 games on the S21, 47 on the S22, 8 on the Tab S8; S22 example CPU 2.99 to 0.94 GHz, GPU 818 to 220 MHz); a March 2022 update removed those caps.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.37 and D7.12 (a per-title cap list is history; today's clamp is SSRM's)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.37",
-    "D7.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD57",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:92",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.4, D7.12: compare before folding in"
-   ],
-   "text": "On the same Tab S8 Ultra (DroidDeck 0.4.0, 15 Oct 2026) the ceilings in a match fell below the 62 % clamp: 1,209 / 1,497 / 350 MHz (mid, prime, GPU) in 42 % of samples, 1,324 / 1,612 / 421 in 26 %, with the GPU 99 % busy and thermal status 0 throughout; the match ran about 4 to 8 fps by eye.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Measurement tables\"",
-   "belongs_to": "link 5; adds to D7.12 and D4.4 (lower still under load, at status 0)",
-   "links": [
-    4,
-    5,
-    7
-   ],
-   "touches": [
-    "D4.4",
-    "D7.12"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:93",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46473,7 +45957,7 @@
    "id": "TSL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:99",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:83",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46497,7 +45981,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:100",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:84",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46520,7 +46004,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:106",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:90",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46543,7 +46027,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:107",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:91",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46564,7 +46048,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:108",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:92",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46582,58 +46066,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.52, O11.9: compare before folding in"
-   ],
-   "text": "No published watts were found (searches of 2 Dec 2026) for GTA V in GameNative or Winlator on any Adreno 830 device, for Ocarina in Banana Native on any device, for one Snapdragon 8 Elite phone at both 30 and 60 fps, or for 60 Hz against 120 Hz on the Fold 7 or any Samsung LTPO panel.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Dead ends\"",
-   "belongs_to": "link 5; adds to D5.52 and O11.9 (watts must come from the phone)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D5.52",
-    "O11.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Chinese-language round-ups dated 30 Nov 2026 that quote Fold 7 game watts were marked as machine-generated and attach MyDrivers' figures (2.37 W and 3.36 W, XUD12) to the wrong games; the note discarded them.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Dead ends\"",
-   "belongs_to": "link 5; a caution on the only Fold 7 watts (XUD12, staged)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TTD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46660,7 +46096,7 @@
    "id": "TTD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46685,7 +46121,7 @@
    "id": "TTD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46710,7 +46146,7 @@
    "id": "TTD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46737,7 +46173,7 @@
    "id": "TTD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46760,35 +46196,10 @@
    "from": ""
   },
   {
-   "id": "TTD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "The Fold 7's wired charging tops out at 25 W (spec sites, as report 01 lists them; the ledger grades it \"verified\" with no Samsung page).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"A. Hardware and firmware facts\"",
-   "belongs_to": "link 5; adds to D5.53 (Pause USB PD needs a 25 W PPS charger)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46809,7 +46220,7 @@
    "id": "TTD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46835,7 +46246,7 @@
    "id": "TTD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46860,7 +46271,7 @@
    "id": "TTD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46886,7 +46297,7 @@
    "id": "TTD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46911,7 +46322,7 @@
    "id": "TTD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46936,7 +46347,7 @@
    "id": "TTD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46964,7 +46375,7 @@
    "id": "TTD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46989,7 +46400,7 @@
    "id": "TTD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47014,7 +46425,7 @@
    "id": "TTD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47037,260 +46448,10 @@
    "from": ""
   },
   {
-   "id": "TTD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "UL's crowd medians for the Fold 7's Wild Life (users' phones, page \"Last updated: 2026-03-12\"): 17,344 (104 fps) on-screen and 21,972 (132 fps) Unlimited, against 26,398 Unlimited in Notebookcheck's lab.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; adds to TSD37 (staged: the Wild Life Extreme and Steel Nomad Light medians) and D5.8",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "Samsung Community (UK, 17 Sep 2025): an owner's Fold 7 Wild Life Extreme stress run at \"around 65%\" stability, best loop first, \"I haven't really found it to be hot\" in 20 minutes of the test or an hour of games; screenshots only.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; inside D5.8's range (45.4–66.9 %)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "HotHardware's Fold8 and Fold8 Ultra review reportedly gives 43.5 % and 51.8 % Wild Life stress stability and says the Fold8 behaved like the Fold7: seen only in a search summary; the page was not opened.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; adds to D5.8 (a successor's figures; needs the review opened)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "HotHardware's Razr Fold review reportedly gives the Motorola Razr Fold 71 % Wild Life stress stability against the Fold7's 45.4 %: seen only in a search summary.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; adds to D5.8 and TSD36 (staged: the Razr Fold's temperatures); needs the review opened",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Tom's Guide reportedly logged a Galaxy Fold 8's core rising from 95 °F to 113 °F (35 to 45 °C) in a 20-minute Wild Life Extreme loop: seen only in a search summary.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; a successor, Adreno 840; needs the article opened",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TTD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "Samsung Pakistan's \"Find Your Galaxy\" FAQ (17 Jun 2026) lumps the Fold7 with \"Vapor Chamber technology\", while the page's main text gives the chamber to the S26 Ultra only; Samsung's US launch release (9 Jul 2025) does not mention cooling.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; a stray vendor line against D5.8 (no vapour chamber, Samsung on the record)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "Nasi Lemak Tech (18 Jul 2025) found \"no signs of thermal throttling\" in its Fold 7 gaming test, with the numbers only in charts.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; against the throttling in D5.8 (game, load and length not given)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "UL's Android technical guide: Wild Life runs for one minute and its stress test loops it for twenty minutes; stability is the lowest loop score divided by the highest; the on-screen stress test is subject to vertical sync and display scaling.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; defines D5.8's percentages; backs TPL3 (staged: the shared best loop)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8, L11.18: compare before folding in"
-   ],
-   "text": "Android Headlines on a RedMagic 10S Pro (fan): Wild Life Extreme stress 6,613 best and 5,085 lowest (76.9 %), 127.4 °F after the test; a Galaxy S25 Ultra 104.1 °F in the same table (2 Jul 2025).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"New findings the researcher missed\"",
-   "belongs_to": "link 5; adds to D5.8 and L11.18 (what a fan buys on this chip)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D5.8",
-    "L11.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.15, D5.46, S5.5: compare before folding in"
-   ],
-   "text": "Thermal Guardian 9.0.07 supports One UI 9 (SamMobile, 8 Jul 2026); on a Galaxy S25 a reviewer found its extra panel sets how hard the phone restricts performance when hot, with options for brightness, CPU boosting and motion smoothness (MakeUseOf, 4 Nov 2026). No frame-rate measurement was found.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"Verdicts\"",
-   "belongs_to": "link 5; adds to D5.15, D5.46 and S5.5",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.15",
-    "D5.46",
-    "S5.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47312,36 +46473,10 @@
    "from": ""
   },
   {
-   "id": "TTD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.12: compare before folding in"
-   ],
-   "text": "The Galaxy S25 comment on DroidDeck issue 64 (31 Oct 2026), read in full: after the clock pin, 720p and HDR off, `droiddeckctl pacing --seconds 20` reported 87.7 fps on screen (1,759 frames, mostly 8 ms present intervals on the 120 Hz panel) at 1560x720, with the CPU ceilings still 0.96–1.4 GHz; the \"about 8 fps\" before is only in the comment's heading (its body says \"single-digit fps\", with no method).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 5; refines TED15 (staged: \"8 to 88 fps\") and adds to D7.12",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D7.12"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47362,7 +46497,7 @@
    "id": "TTD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47387,7 +46522,7 @@
    "id": "TTD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47414,7 +46549,7 @@
    "id": "TTD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -47442,7 +46577,7 @@
    "id": "TTL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47464,7 +46599,7 @@
    "id": "TTL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47487,7 +46622,7 @@
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47510,7 +46645,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -73655,13 +72790,13 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 111,
-   "nothing to fold in": 9
+   "staged": 110,
+   "nothing to fold in": 8
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 213,
+   "staged": 201,
    "nothing to fold in": 15
   },
   "research/gamenative": {

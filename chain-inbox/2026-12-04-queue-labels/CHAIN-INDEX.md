@@ -454,9 +454,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-01.md
 
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
-- **Labels used:** [F7-other] [8E] [doc] [vendor] [report] [lead]
+- **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 38 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 37 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
@@ -470,7 +470,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 38 data, 3 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 35 data, 3 logic, 5 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
@@ -559,16 +559,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link10-01.md
 
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 58 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 42 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
 - **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [lead]
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 34 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 20 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link11-01.md
 
