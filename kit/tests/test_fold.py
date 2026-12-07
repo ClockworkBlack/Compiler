@@ -167,6 +167,60 @@ class FoldTest(unittest.TestCase):
         res = run(root, [d], write=False)
         self.assertEqual(res.folded, [("TTD1", "D1.6")])
 
+    def test_only_ids_the_decisions_name_are_rewritten(self):
+        """A word shaped like a staged ID that happens to be some earlier fold's ID (MD5 became D18.85 on 5 Dec;
+        SL6 is also a check's name) stays as written in free text, unless this run's decisions name it: as a
+        decision's staged line, or in a From, Rests on or It decides cell. Those cells always take the chain ID."""
+        root = tree()
+        with open(root / fold.FOLDED, "a", encoding="utf-8") as f:
+            f.write("MD5\tD1.5\t2026-12-05\tan earlier fold\nSL6\tL1.1\t2026-12-05\tan earlier fold\n"
+                    "RD9\tD1.1\t2026-12-05\tan earlier fold\n")
+        d = dict(D1, cells=dict(D1["cells"], fact="An MD5 of the log matched; the phone read 46.0 °C",
+                                source="[notes](../../chain/notes.md), section 2.1 (and check SL6)"))
+        later = {"staged": "TTL1", "action": "fold", "link": 1, "kind": "L", "checked": "follows from TTD1 and RD9",
+                 "cells": {"from": "TTD1, RD9", "therefore": "As RD9 and TTD1 show, the limit holds on a second day"}}
+        res = run(root, [d, later,
+                         {"edit": "L1.2", "column": "therefore", "old": "Other phones agree",
+                          "new": "Other phones agree (their MD5 sums match)"},
+                         {"edit": "L1.2", "column": "from", "old": "D1.3, D1.5", "new": "D1.3, D1.5, RD9"}])
+        self.assertEqual(res.problems, [])
+        c = chain.Chain(root / "chain", root=root)
+        self.assertEqual(c.rows["D1.6"].cells["fact"], "An MD5 of the log matched; the phone read 46.0 °C. "
+                         "Refines D1.1: a second day, 1 °C higher.", "MD5 is a hash here, not a line")
+        self.assertEqual(c.rows["D1.6"].cells["source"], "[notes](notes.md), section 2.1 (and check SL6)")
+        self.assertEqual(c.rows["L1.4"].cells["from"], "D1.6, D1.1", "a From cell takes every chain ID")
+        self.assertEqual(c.rows["L1.4"].cells["therefore"], "As D1.1 and D1.6 show, the limit holds on a second day",
+                         "an ID a decision names is rewritten in the text too")
+        self.assertEqual(c.rows["L1.2"].cells["therefore"], "Other phones agree (their MD5 sums match)")
+        self.assertEqual(c.rows["L1.2"].cells["from"], "D1.3, D1.5, D1.1")
+        self.assertEqual(c.check(), [])
+
+    def test_text_in_backticks_keeps_its_spaces(self):
+        """A cell is one line with single spaces, except inside backticks, where log text is quoted as written
+        (gtest's `[  PASSED  ]`, DXVK's `Driver   :`); a line break there is a space, as in Markdown."""
+        self.assertEqual(fold.cell_text("DXVK logs  `Driver   : Turnip`\nand  `[  PASSED  ] 3 tests.`  "),
+                         "DXVK logs `Driver   : Turnip` and `[  PASSED  ] 3 tests.`")
+        self.assertEqual(fold.cell_text("`a  |  b`\n`c\n  d`"), "`a  \\|  b` `c   d`", "pipes escaped, breaks made spaces")
+        self.assertEqual(fold.cell_text("an odd ` backtick  here"), "an odd ` backtick here", "no span: collapsed")
+        self.assertEqual(fold.cell_text("``a ` b``   and  ``c  d``"), "``a ` b`` and ``c  d``")
+        root = tree()
+        d = dict(D1, cells=dict(D1["cells"], fact="DXVK wrote `Driver   : Turnip` and the phone read 46.0 °C"))
+        res = run(root, [d, {"edit": "L1.1", "column": "therefore", "old": "The phone sits at its limit",
+                             "new": "The phone sits at its limit (`[  PASSED  ]`)"}])
+        self.assertEqual(res.problems, [])
+        c = chain.Chain(root / "chain", root=root)
+        self.assertTrue(c.rows["D1.6"].cells["fact"].startswith("DXVK wrote `Driver   : Turnip` and the phone"))
+        self.assertTrue(c.rows["D1.1"].cells["fact"].endswith("Refined by D1.6."))
+        self.assertEqual(c.rows["L1.1"].cells["therefore"], "The phone sits at its limit (`[  PASSED  ]`)")
+        # a later mark rewrites the cell: the spaces survive it
+        res = run(root, [{"staged": "TTD2", "action": "fold", "link": 1, "kind": "D", "checked": "repo",
+                          "cells": {"fact": "The phone read 45.0 °C", "label": "[F7]", "source": "notes"},
+                          "marks": [{"id": "D1.6", "how": "refined", "note": "x"}]}])
+        self.assertEqual(res.problems, [])
+        c = chain.Chain(root / "chain", root=root)
+        self.assertTrue(c.rows["D1.6"].cells["fact"].startswith("DXVK wrote `Driver   : Turnip` and the phone"))
+        self.assertTrue(c.rows["D1.6"].cells["fact"].endswith("Refined by D1.7."))
+
     def test_a_write_that_fails_puts_everything_back(self):
         """All or nothing: marks and edits past a full page's reserve, or an edit that cannot apply, leave every
         file as it was."""

@@ -48,7 +48,7 @@ The marked line is often on a full page, and lines never move between pages, so 
 
 ### What counts as a staged ID
 
-A word shaped like a staged ID (a prefix, the kind D, L, C, O, S or B, a number: `RD1`, `WKD15`) counts as one only if it is a staged or folded line's ID, so names such as CRC32 or ARM64 are left alone and need no rewording.
+A word shaped like a staged ID (a prefix, the kind D, L, C, O, S or B, a number: `RD1`, `WKD15`) counts as one only if it is a staged or folded line's ID, so names such as CRC32 or ARM64 are left alone and need no rewording. In From, Rests on and It decides every such ID becomes its chain ID; in other cells, notes and edits only one this run's decisions name (a decision's staged line or same_as, or an ID in one of those three cells), so an earlier fold's ID used as a word (an MD5, a check named SL6) stays as written.
 
 ## The decision file
 

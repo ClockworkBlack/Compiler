@@ -5,8 +5,8 @@ checks the decisions and writes them, so the judgement and the writing stay apar
 
 - **fold**: the line goes in. The decision gives its kind, its link and its cells under the link's own column names.
   The module allocates the next free ID of that kind in that link, writes the row on the link's last page (opening
-  the next page when the row would pass the budget), rewrites every staged ID the cells name to the chain ID it became,
-  rebases every file link from the staged file's folder (or the repository's root) to chain/, and marks the chain
+  the next page when the row would pass the budget), rewrites the staged IDs the decisions name to the chain IDs
+  they became (ID_COLUMNS says which), rebases every file link from the staged file's folder (or the repository's root) to chain/, and marks the chain
   lines the decision contests ("Replaced by", "Partly replaced by", "Answered by", "Withdrawn by", "Refined by").
 - **held**: the fact is already a chain line (same_as): nothing is written, the staged line leaves the inbox.
 - **hold**: the line stays staged; its reason goes to chain-inbox/HELD.tsv, so the next session sees why.
@@ -45,6 +45,15 @@ HELD_COLUMNS = ["staged_id", "date", "reason"]
 # A staged ID: a prefix, its kind and a number (RD1, QAD12, SBD130; never the chain's D5.3 form). A word of this
 # shape counts only if it is a staged or folded line's ID, so names like CRC32 or ARM64 are never read as one.
 STAGED_REF = re.compile(r"\b[A-Z]{1,3}[DLCOSB]\d+\b")
+# The cells that hold IDs and nothing else (chain-inbox/FOLDING.md: "From / Rests on / It decides name chain IDs or
+# staged IDs"): every staged or folded ID in them becomes its chain ID. Elsewhere (a fact, a source, a note, an
+# edit's text) a word of that shape may be a name that happens to be some earlier fold's ID: "an MD5" (MD5 became
+# D18.85 on 5 Dec), a check named SL6. There it is rewritten only if the run's decisions name it: as a decision's
+# staged line or same_as, or in one of these cells (a fold's, or an edit's of that column).
+ID_COLUMNS = chainmod.GROUND_COLUMNS + ("it decides",)
+# A Markdown code span: a run of backticks, its text, the same run again. Its text is quoted as written (two spaces
+# in a gtest banner, DXVK's `Driver   :` log label), so a cell keeps its spaces there.
+CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.S)
 KIND_OF_SECTION = (("## Data", "D"), ("## Logic", "L"), ("## Conclusions", "C"), ("## Settings", "S"),
                    ("## Builds", "B"), ("## Open items", "O"), ("## Where the detail is", "M"))
 MARKS = {"replaced": "Replaced by", "partly replaced": "Partly replaced by", "answered": "Answered by",
@@ -111,9 +120,16 @@ def insert_row(text: str, kind: str, row: str) -> str:
 
 
 def cell_text(value: str) -> str:
-    """One cell: one line, pipes escaped."""
-    value = " ".join(str(value).split())
-    return re.sub(r"(?<!\\)\|", r"\\|", value)
+    """One cell: one line, pipes escaped. A table row cannot hold a line break, and a decision's wrapped or padded
+    text should make one tidy row, so runs of white space become one space; inside a code span the text is quoted as
+    written and keeps its spaces, and only a line break there becomes a space, as Markdown reads it."""
+    value, out, at = str(value), [], 0
+    for m in CODE_SPAN.finditer(value):
+        out.append(re.sub(r"\s+", " ", value[at:m.start()]))
+        out.append(re.sub(r"\r\n|\r|\n", " ", m.group(0)))
+        at = m.end()
+    out.append(re.sub(r"\s+", " ", value[at:]))
+    return re.sub(r"(?<!\\)\|", r"\\|", "".join(out).strip())
 
 
 @dataclass
@@ -287,9 +303,25 @@ class Folder:
                 why = demoted.get(twin) or hold_reasons.get(twin) or "it has no decision to fold it"
                 twin_holds.append((sid, f"held as the same fact as {twin}, which is held back: {why}"))
 
-        def resolve(text: str) -> str:
-            return STAGED_REF.sub(lambda m: mapped.get(m.group(0), m.group(0)) if self.is_staged_id(m.group(0))
-                                  else m.group(0), text)
+        # the staged and folded lines this run's decisions name: only these are rewritten outside ID_COLUMNS
+        named_here = {d.get("staged", "") for d in decisions if "staged" in d}
+        named_here |= {d.get("same_as", "") for d in helds}
+        for d in folds:
+            for part in parts(d):
+                for c, v in part["cells"].items():
+                    if c in ID_COLUMNS:
+                        named_here |= set(self.refs(str(v)))
+        for e in edits:
+            if e.get("column") in ID_COLUMNS:
+                named_here |= set(self.refs(str(e.get("new", ""))))
+
+        def resolve(text: str, column: Optional[str] = None) -> str:
+            def one(m):
+                w = m.group(0)
+                if not self.is_staged_id(w) or (column not in ID_COLUMNS and w not in named_here):
+                    return w
+                return mapped.get(w, w)
+            return STAGED_REF.sub(one, text)
 
         # rows
         rows: Dict[int, List[Tuple[str, str, str]]] = defaultdict(list)     # link -> (kind, row text, staged)
@@ -312,7 +344,7 @@ class Folder:
                         if not re.search(r"[.!?][\"')\]`*]*$", value):
                             value += "."          # the note starts a sentence of its own
                         value += " " + notes
-                    text, bad = self.rebase(resolve(value), base)
+                    text, bad = self.rebase(resolve(value, c), base)
                     problems += bad
                     cells.append(cell_text(text))
                 made.append((part["kind"], "| " + " | ".join([cid] + cells) + " |", sid))
@@ -371,7 +403,7 @@ class Folder:
                 if err:
                     res.problems.append(f"{d['_where']}: {err}")
         for e in edits:
-            err = self.edit(e["edit"], e["column"], resolve(e["old"]), resolve(e["new"]))
+            err = self.edit(e["edit"], e["column"], resolve(e["old"], e["column"]), resolve(e["new"], e["column"]))
             if err:
                 res.problems.append(f"{e['_where']}: {err}")
             else:

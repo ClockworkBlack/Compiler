@@ -81,7 +81,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `20-measurement.2.md` | 57,803 | 57,344 | -459 | **full** |
 | `20-measurement.3.md` | 3,966 | 57,344 | 53,378 |  |
 | `research/STATE.md` | 31,187 | 32,768 | 1,581 | **full** |
-| `research/STATE.fixes.md` | 7,491 | 57,344 | 49,853 |  |
+| `research/STATE.fixes.md` | 7,647 | 57,344 | 49,697 |  |
 | `research/STATE.open-items.md` | 14,040 | 57,344 | 43,304 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).
