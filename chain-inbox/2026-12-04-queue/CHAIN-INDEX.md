@@ -171,14 +171,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-fold7-runs, link 5: the phone's heat table, run A and run E (3–4 Dec)
 - **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 4 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 4 data, 1 logic, 2 open items (not in the chain yet)
 
 ### chain-inbox-2026-12-04-merged-branches-link16.md
 
 - **Title:** chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
 - **Labels used:** [F7] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 11 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 10 data, 3 logic, 4 open items (not in the chain yet)
 
 ### expert-dolphin-link1.md
 
@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [F7-other] [8E] [doc] [vendor] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 15 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 14 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 

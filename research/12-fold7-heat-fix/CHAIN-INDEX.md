@@ -396,7 +396,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W5: Chip power and the thermal budget
 - **Labels used:** [F7] [inferred] [lead]
-- **Cited as a whole by:** D5.136, D5.317
+- **Cited as a whole by:** D5.136, D5.317, D5.466
 
 | Section | Chain lines |
 |---|---|

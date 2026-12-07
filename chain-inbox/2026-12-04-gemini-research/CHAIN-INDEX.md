@@ -102,7 +102,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification T1: Topic 1 (Samsung's SKIN temperature), PDF pages 1-8 and S1 Topic 1
 - **Labels used:** [F7] [doc]
-- **Cited as a whole by:** D5.120, D5.121, D5.122, D10.65, D20.1, D20.2, D20.3, D20.4, D20.5
+- **Cited as a whole by:** D5.120, D5.121, D5.122, D5.464, D10.65, D20.1, D20.2, D20.3, D20.4, D20.5
 
 | Section | Chain lines |
 |---|---|

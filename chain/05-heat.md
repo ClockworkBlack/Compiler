@@ -16,7 +16,8 @@
 | [3](05-heat.3.md) | D5.148–D5.202 · L5.44–L5.63 · C5.21–C5.27 · B5.4 |
 | [4](05-heat.4.md) | D5.203–D5.283 · L5.64–L5.81 · C5.28–C5.30 |
 | [5](05-heat.5.md) | D5.284–D5.362 · L5.82–L5.93 |
-| [6](05-heat.6.md) | D5.363–D5.445 · L5.94–L5.99 |
+| [6](05-heat.6.md) | D5.363–D5.452 · L5.94–L5.99 |
+| [7](05-heat.7.md) | D5.453–D5.466 · L5.100–L5.102 |
 
 ## Data
 
@@ -134,7 +135,7 @@
 | ID | Setting | Where | Effect | State | From |
 |---|---|---|---|---|---|
 | S5.1 | The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec Refined by D5.141. Refined by L5.66. Refined by D5.347. Refined by D5.424. | On its own magnetic sheet on the camera-side back, case off; powered from its own 40 W charger; Intelligent mode, lights off (D5.87); a colder mode only after O9.20 (condensation); never to pre-chill the phone | A Peltier plate cools only what it touches: on the rugged case it would cool the case. Retailer listings claim a drop of up to 50 °C; on this phone it turned status 3 and 22 fps into status 0 and 29–30 fps in Link's house (L5.31), and clean gains elsewhere run ×1.0 to ×1.43 (L5.27). The outdoor target needs moving air or a cooler for 30 minutes | in use: run E (4 Dec, D5.91, D5.92, D5.93), its mount slid (D5.89, D5.90); the clean A/B is O9.14 | L5.4, L5.16, D5.31, D5.51, L5.27, L5.31, L5.35 |
-| S5.2 | Play and rest with the phone open Refined by L5.88. | Unfold it and play on the inner screen; between runs rest it unfolded and standing | The 2 Dec session ran folded on the cover screen. The cooling model gives open about twice the folded rate (half the excess gone in 4 minutes against 8); folded against open is unmeasured | untested: run D (O9.8) | D5.34, D5.31, D5.40, D5.44 |
+| S5.2 | Play and rest with the phone open Refined by L5.88. Refined by D5.462. | Unfold it and play on the inner screen; between runs rest it unfolded and standing | The 2 Dec session ran folded on the cover screen. The cooling model gives open about twice the folded rate (half the excess gone in 4 minutes against 8); folded against open is unmeasured | untested: run D (O9.8) | D5.34, D5.31, D5.40, D5.44 |
 | S5.3 | Force 4x MSAA, Disable HW overlays, Force peak refresh rate | Settings › Developer options, by AOSP's names (not seen on One UI 8.0): leave all three off | Each adds GPU or display work that the body has to shed | ruled out: leave off; reopen if a test needs one, as one change from a cool start | D5.45, L5.4 |
 | S5.4 | Samsung's AP clock limitation and per-game CPU and GPU settings | Good Lock › Game Booster+ › CPU/GPU Control › the game (as reported for One UI 8.5) | A per-game clock limiter that came with One UI 8.5; this phone runs One UI 8.0, so it is most likely not there | not available on One UI 8.0; reopen if the phone is updated after C5.5's baseline, or the switches turn up on 8.0 | D5.47, D10.1, C5.5 |
 | S5.5 | Thermal Guardian's threshold slider (a Good Guardians module, from the Galaxy Store) | Galaxy Store › Good Guardians › Thermal Guardian (not seen on this phone): leave the slider at 0, and look at it again after a system update or a restart, which users report resets it (report 12/05, section 3) | Samsung says it moves its own throttling threshold by up to 2 °C either way, not Android's skin line; nobody has measured what it does to the clocks. Report 12 calls raising it on a phone that reaches status 4 the one unsafe change, and lowering it by 1 or 2 (throttling earlier, staying cooler) a later test | untested: leave it at 0 until cool-start runs exist; lowering it is a later test, one change from a cool start after run A | D5.15, D5.46, L5.19 |

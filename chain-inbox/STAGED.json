@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 2080,
-  "logic": 262,
+  "data": 2055,
+  "logic": 256,
   "open": 147,
   "checked_src": 940,
-  "checked_repo": 216,
+  "checked_repo": 210,
   "contradictions": 5
  },
  "slices": [
@@ -269,42 +269,9 @@
      "contradicts": []
     },
     {
-     "id": "QAL2",
-     "kind": "L",
-     "line": 33,
-     "text": "The 1,996 / 1,958 MHz pair at status 0 came only in run E's house (0.73–0.80; corrected 5 Dec, as RL2): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's \"policy, not heat\" does not hold",
-     "from_chain": [
-      "D5.16",
-      "D5.42"
-     ],
-     "from_staged": [
-      "QAD8",
-      "QAD28"
-     ],
-     "belongs_to": "link 5: contradicts C5.13 and L5.26 (the chain lines are older)",
-     "links": [
-      5
-     ]
-    },
-    {
-     "id": "QAL3",
-     "kind": "L",
-     "line": 34,
-     "text": "A start at 0.70 buys 10–35 s under this game: status 1 came 10 s after the save loaded, status 2 at 35 s, and status 3 within 3 min; on the bare phone the session then sits at the severe line",
-     "from_chain": [],
-     "from_staged": [
-      "QAD19",
-      "QAD20"
-     ],
-     "belongs_to": "link 5: refines C5.4 and O9.2's expectation",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "QAL4",
      "kind": "L",
-     "line": 35,
+     "line": 33,
      "text": "In Link's house at a 30 cap the cooler turned status 3 and 21.9 fps into status 0 and 29–30 fps, from a cooler start (0.60 against 0.70) and before the AC minutes",
      "from_chain": [],
      "from_staged": [
@@ -319,26 +286,9 @@
      ]
     },
     {
-     "id": "QAL6",
-     "kind": "L",
-     "line": 36,
-     "text": "Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 0.9–1.1 GiB in both play runs, and 4.7 GiB was in swap minutes after a restart (corrected 5 Dec, as RL7)",
-     "from_chain": [],
-     "from_staged": [
-      "QAD5",
-      "QAD7",
-      "QAD24",
-      "QAD35"
-     ],
-     "belongs_to": "link 5: bears on C5.12's restart step (a restart does not keep the swap low)",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "QAO2",
      "kind": "O",
-     "line": 42,
+     "line": 39,
      "text": "The village view at Draw distance Medium (150) and Short (80) with Fog Light on a cool phone",
      "how": "Run C of the proof plan, porch view, one setting per session",
      "needs": "phone, cool start",
@@ -347,7 +297,7 @@
     {
      "id": "QAO3",
      "kind": "O",
-     "line": 43,
+     "line": 40,
      "text": "Whether the swap is zram only and whether RAM Plus off changes MemAvailable and heat",
      "how": "`/proc/swaps` is refused; read Settings › Device care › Memory › RAM Plus, test off for one session",
      "needs": "phone",
@@ -646,38 +596,9 @@
      "contradicts": []
     },
     {
-     "id": "QBD14",
-     "kind": "D",
-     "line": 28,
-     "text": "Report 13: report 12's \"about 20 fps at full clock\" is a lead, not a result: the 160 MHz windows read 210–305 ms and the 222 MHz windows 209–346 ms a frame, so the outer bound at 1,200 MHz is 28–64 ms (16–36 fps), 38–47 ms if the clock label lags a window; its 13 edits to reports 12, FPS 02 and FPS 07 are listed in `MERGE.md` section 3, not applied",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/13-measurement-gaps/README.md`, section 1 item 4; `MERGE.md` section 3",
-     "belongs_to": "link 5: D5.5 and L11.3 rest on it; run E's cool porch (QAD31, 48.6 ms at 1,200 MHz) now measures the dense case directly",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.5",
-      "L11.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QBD15",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Report 13 for the kit: add a Wilson interval and a late-event count to `floor_test()`; drop the 1 % low from `compare()` and `repeatability()` under a cap; print no winner below four runs per arm (three per arm cannot reach p < 0.10)",
      "label": "[doc]",
      "labels": [
@@ -705,7 +626,7 @@
     {
      "id": "QBL1",
      "kind": "L",
-     "line": 35,
+     "line": 34,
      "text": "Show CD key cannot yet tell whether Steam holds a Legacy key: the request timed out rather than failed. Until a logged rerun gets `Fail` or a key, D8.10 (`steam-cdkey`'s `Fail`) is the only answer from Steam",
      "from_chain": [
       "D8.10"
@@ -722,7 +643,7 @@
     {
      "id": "QBL2",
      "kind": "L",
-     "line": 36,
+     "line": 35,
      "text": "Route C moves the GTA V Legacy blocker from the client version to Valve's web helper on this Wine: the update is not the fault",
      "from_chain": [
       "C8.6"
@@ -738,7 +659,7 @@
     {
      "id": "QBL3",
      "kind": "L",
-     "line": 37,
+     "line": 36,
      "text": "The GPU clock over adb is refused but the KGSL power levels are not; with Perfetto's event untested, a GameNative or Dolphin run still has no logged GPU clock",
      "from_chain": [
       "C11.5"
@@ -756,7 +677,7 @@
     {
      "id": "QBO1",
      "kind": "O",
-     "line": 43,
+     "line": 42,
      "text": "Why Steam did not answer Show CD key",
      "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
      "needs": "phone, adb",
@@ -765,7 +686,7 @@
     {
      "id": "QBO2",
      "kind": "O",
-     "line": 44,
+     "line": 43,
      "text": "Whether Valve's updated client gets past its web helper",
      "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
      "needs": "phone",
@@ -774,7 +695,7 @@
     {
      "id": "QBO3",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "The Fold 7's real memory-map limit",
      "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
      "needs": "phone, adb",
@@ -783,7 +704,7 @@
     {
      "id": "QBO4",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
      "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
      "needs": "phone, adb",
@@ -44378,37 +44299,9 @@
      "contradicts": []
     },
     {
-     "id": "XOD2",
-     "kind": "D",
-     "line": 32,
-     "text": "Same-chip game power (secondary reports, standard Snapdragon 8 Elite at 1.1 GHz, most likely Qualcomm's reference phone): Honkai Impact 3 at \"very high\" for 30 minutes held about 60 fps at 6.2 W (Geekerwan via Notebookcheck, 23 Oct 2024); Wuthering Waves 58.4 fps at 5.3 W (Beebom, 22 Oct 2024); a game average of 4.1 W, and 3.3 W at 30 fps with frame doubling (IT Home). Neither of the first two says whether the watts are whole-phone or chip power.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Power and efficiency table",
-       "found_at_line": 461
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Power and efficiency table\"",
-     "belongs_to": "link 5; beside D5.9 (the Fold 7 sheds about 3.5 W): 60 fps games on this chip draw well over the Fold 7's budget",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XOD3",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "GFXBench Aztec Ruins Normal offscreen 1080p (Notebookcheck's meter, screen 150 cd/m²): Galaxy S25 Ultra 237 fps at 15.9 W (12.7–16.6), 67.1 mJ a frame; Honor Magic7 Pro (1,100 MHz) 257 fps at 11.4 W (11.1–11.7), 44.4 mJ; Galaxy Z Fold 7 review unit 196 fps, power not published.",
      "label": "[8E]",
      "labels": [
@@ -44437,7 +44330,7 @@
     {
      "id": "XOD4",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Notebookcheck's S25 review, 1,200 MHz Galaxy S25 against 1,100 MHz Xiaomi 15: ahead by 2 % (Aztec Normal offscreen), 18 % (Aztec High offscreen), 11 % (4K), 10 % (Car Chase offscreen) and 19 % (Manhattan 3.0 offscreen); behind by 13 % in Manhattan 3.1 offscreen (268 against 308 fps).",
      "label": "[8E]",
      "labels": [
@@ -44465,7 +44358,7 @@
     {
      "id": "XOD5",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Notebookcheck's 12 GB Fold 7 review unit (not this phone) in the two tests D11.40's set leaves out: 4K Aztec High 42 fps against a \"for Galaxy\" average of 49.6 (−15.3 %), Steel Nomad Light Unlimited 1,959 against 2,345 (n = 4, −16.5 %); its largest gaps are three Aztec runs (High on-screen −36.4 %, High offscreen 1440p −30.8 %, Normal offscreen 1080p −23.1 %), not the heaviest test.",
      "label": "[F7-other]",
      "labels": [
@@ -44493,7 +44386,7 @@
     {
      "id": "XOD6",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Read from a Galaxy S25 in Termux (same chip): `/sys/class/kgsl/kgsl-3d0/gpu_model` \"Adreno830v21200000000\", `gpufaults` \"0 0 0 0 0 0 0 0\", `ft_policy` \"0xC2\". In the S25+ source, KGSL's `temp` is the highest of zones gpuss-0…7, `ifpc_count` is read-only, Samsung's `/sys/kernel/gpu/gpu_info` is mode 0660, and devfreq's `mod_percent` scales busy time 10–1000 %.",
      "label": "[8E]",
      "labels": [
@@ -44521,7 +44414,7 @@
     {
      "id": "XOD7",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "A Galaxy S25 (SM-S931B, Android 17) owner's comment reads GPU devfreq `trans_stat` as \"no time above 832 MHz since boot\", so `/sys/class/kgsl/kgsl-3d0/devfreq/trans_stat` may give time per clock step [lead]; AOSP's `traced_probes` policy allows `sysfs_devfreq_cur` reads, a possible no-root path to the GPU clock if Samsung labels the GPU devfreq node that way [lead].",
      "label": "[lead]",
      "labels": [
@@ -44549,7 +44442,7 @@
     {
      "id": "XOD8",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "GameNative/mesa's Vulkan wrapper (`src/vulkan/wrapper`, HEAD): `WRAPPER_EMULATE_BCN` is 0 native/off, 1 basic, 2 full, 3 auto (3 when unset); auto emulates nothing on Turnip and nothing on Qualcomm 512.530 or newer with native BC. GameNative's BCn Emulation menu sets auto 3, full 2, none 0, other 1; its compute BCn path is never used on Adreno (`excludeBcnCompute`).",
      "label": "[doc]",
      "labels": [
@@ -44577,7 +44470,7 @@
     {
      "id": "XOD9",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Same wrapper: `WRAPPER_USE_BCN_CACHE` 1 (a disk cache of transcoded textures), `WRAPPER_BCN_CACHE_MB` 4,096 and `WRAPPER_BCN_CACHE_MIN_FREE_MB` 2,048; `WRAPPER_ASTC_BLOCK` 4x4 by default, 8x8 when GameNative's Quality is Low (its default; 8x8 is a quarter the size and softer); `WRAPPER_BCN_HQ` re-encodes at idle priority (SCHED_IDLE, nice 19) in the background, 256 MB, 4 Mtexel/s, quality 60, 2 threads.",
      "label": "[doc]",
      "labels": [
@@ -44603,7 +44496,7 @@
     {
      "id": "XOD10",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Same wrapper: `WRAPPER_MAX_IMAGE_COUNT` and `WRAPPER_BCN_GPU` (GameNative's Transcoder: GPU 1, CPU 0) are not read by the GameNative/mesa wrapper source; `WRAPPER_DISABLE_PLACED` stops it offering `VK_EXT_map_memory_placed` and `VK_KHR_map_memory2` (unset: offered); `WRAPPER_VK_VERSION` replaces the reported Vulkan version up or down; `WRAPPER_DEVICE_ID` and `WRAPPER_VENDOR_ID` are read as decimal (`atoi`); `WRAPPER_EXTENSION_BLACKLIST` hides extensions by substring (`strstr`). The package the Fold 7 runs may be another build.",
      "label": "[doc]",
      "labels": [
@@ -44632,7 +44525,7 @@
     {
      "id": "XOD12",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "GameNative's OpenGL defaults use Zink with `ZINK_DESCRIPTORS=lazy`, `ZINK_DEBUG=compact` and `mesa_glthread=true`; under Gamescope, Edit container › Graphics › OpenGL Driver picks Zink or Kopper.",
      "label": "[doc]",
      "labels": [
@@ -44658,7 +44551,7 @@
     {
      "id": "XOD13",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Per GameNative's own text, Kopper lets the frame limiter and frame generation reach OpenGL games.",
      "label": "[vendor]",
      "labels": [
@@ -44684,7 +44577,7 @@
     {
      "id": "XOD14",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "DXVK (pinned tree v3.2-16-g736e80be), `src/dxvk/dxvk_shader_cache.cpp`, `getDefaultFilePaths()` (lines 612–668): the cache folder is `DXVK_SHADER_CACHE_PATH`, else `%LOCALAPPDATA%` (Windows builds, so under Wine), else `XDG_CACHE_HOME`, else `$HOME/.cache`, each with `dxvk` appended; the files are `<16-hex FNV-1a hash of the executable's path from its parent folder>.dxvk.lut` and `.dxvk.bin`. With no path at all it logs \"No path found for shader cache, consider setting DXVK_SHADER_CACHE_PATH.\"",
      "label": "[doc]",
      "labels": [
@@ -44713,7 +44606,7 @@
     {
      "id": "XOD15",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Three Adreno 830 facts rest on weak sources: its N3E process node on a TechInsights page title only; the SKU code `FC_AC` meaning part SM8750-AC on matching suffix and clock alone (no document); its 1,536 ALU count on no primary source.",
      "label": "[doc]",
      "labels": [
@@ -44741,7 +44634,7 @@
     {
      "id": "XOD16",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "libadrenotools falls back to the system driver silently when a custom driver fails to load, so a run can use Qualcomm's driver while GameNative's menu shows a Turnip name; Turnip Gen8 names the adapter \"Adreno (TM) 830 ()\". The worst reported failure is K11MCH1's Adreno 840 crash that \"left the default driver unrecoverable until a reboot\".",
      "label": "[inferred]",
      "labels": [
@@ -44769,7 +44662,7 @@
     {
      "id": "XOL1",
      "kind": "L",
-     "line": 51,
+     "line": 50,
      "text": "On the Fold 7, BCn emulation is off with either driver (Turnip, and Qualcomm 512.800.39 above 512.530 with native BC), so the BCn cache, ASTC block, Quality and Transcoder settings do nothing for GTA V; changing them is not an A/B.",
      "from_chain": [
       "D11.39"
@@ -44787,7 +44680,7 @@
     {
      "id": "XOL2",
      "kind": "L",
-     "line": 52,
+     "line": 51,
      "text": "DXVK 3.x's own shader cache sits in the prefix under the executable's hashed path, so a DXVK 3.x A/B on GTA V must keep the game's folder fixed and discard each version's first run, as D14.19 already asks.",
      "from_chain": [
       "D14.19"
@@ -44803,7 +44696,7 @@
     {
      "id": "XOL3",
      "kind": "L",
-     "line": 53,
+     "line": 52,
      "text": "Same-chip games at about 60 fps draw 5.3–6.2 W, against the Fold 7's estimated 3–4 W sustained, so a 30 cap (about 3.3–4.1 W by the reference-phone figures) is the only frame rate near the budget for long sessions [inferred].",
      "from_chain": [
       "D5.9"
@@ -44819,7 +44712,7 @@
     {
      "id": "XOO1",
      "kind": "O",
-     "line": 59,
+     "line": 58,
      "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
      "how": "vkpeak or clpeak once, cool, unplugged",
      "needs": "A Vulkan or OpenCL benchmark app on the phone",
@@ -44828,7 +44721,7 @@
     {
      "id": "XOO2",
      "kind": "O",
-     "line": 60,
+     "line": 59,
      "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
      "how": "A teardown or the phone's own memory properties",
      "needs": "A source not yet found",
@@ -95941,66 +95834,9 @@
      "contradicts": []
     },
     {
-     "id": "TND20",
-     "kind": "D",
-     "line": 36,
-     "text": "Idle power from minimum to maximum manual brightness on Samsung OLED phones (Notebookcheck, home screen): Galaxy Z Fold 6 +0.61 W, S25 Edge +0.60 W, S25 +0.60 W, S25 Ultra +0.36 W. Game pictures are usually darker.",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 5; a measured span for XVD5's estimate (staged) and D5.44's brightness step",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.44"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND21",
-     "kind": "D",
-     "line": 37,
-     "text": "On a Galaxy S20 Ultra (pre-LTPO panel, black screen, airplane mode), 60 Hz drew 472 mW and 120 Hz 656 mW (+184 mW; SamMobile relaying AnandTech, 24 Mar 2020). No figure for an LTPO panel or a Fold 7 was found.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 5; the Standard (60 Hz) motion-smoothness mode would save at most about 0.2 W of a 3–4 W budget (D5.9)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TND22",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "AOSP's \"Measure device power\" page: a fuel gauge's resolution and update rate depend on the gauge chip, its sense resistor and the driver; \"Even with identical test environments, measurements are not guaranteed to be of high absolute accuracy\"; compare long A/B runs from the same starting charge, and a 1-minute window averages the noise (examples are Nexus devices with 175.8 ms or 3.5 s updates; nothing Samsung-specific).",
      "label": "[doc]",
      "labels": [
@@ -96028,7 +95864,7 @@
     {
      "id": "TND23",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "AOSP's `BatteryService.java` (GitHub mirror `aosp-mirror/platform_frameworks_base`, ref `main`, read 4 Dec 2026): `cmd battery get [-f]` offers `current_now` and `current_average`, in microamps, only when the flag `batteryServiceSupportCurrentAdbCommand` is on; `dumpsys battery` prints \"Charge counter\", \"voltage\" (mV) and \"temperature\" (tenths of °C) but no current; `unplug` is \"Force battery unplugged, freezing battery state.\"; `suspend_input` (\"Suspend charging even if plugged in.\") exists only on debuggable builds.",
      "label": "[doc]",
      "labels": [
@@ -96054,37 +95890,9 @@
      "contradicts": []
     },
     {
-     "id": "TND24",
-     "kind": "D",
-     "line": 40,
-     "text": "A rated 4,272 mAh in two cells (2,126 + 2,146 mAh) for the Fold 7 was seen only in a search summary; every watt conversion in the notes uses 4,400 mAh × 3.88 V ≈ 17.1 Wh, the 3.88 V taken from an aftermarket Galaxy S25 Ultra cell listing. Needs the cells' labels (a teardown or Samsung's battery part pages).",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 5; if rated, the 17.1 Wh of D5.9 would be about 16.6 Wh (3 % less); overlaps GD65 (the 2,126 + 2,146 = 4,272 mAh certification figure); overlaps HD48 (4,400 mAh at 3.88 V, about 17.1 Wh)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TND25",
      "kind": "D",
-     "line": 41,
+     "line": 38,
      "text": "An AYN Odin 3 (regular Snapdragon 8 Elite, fan) ran an AnTuTu loop on High Performance for 2 h 25 min from its 8,000 mAh battery at about 38 °C (Droix review, 13 Mar 2026): about 12.8 W on average at an assumed 3.87 V.",
      "label": "[inferred]",
      "labels": [
@@ -96113,67 +95921,9 @@
      "contradicts": []
     },
     {
-     "id": "TND26",
-     "kind": "D",
-     "line": 42,
-     "text": "Heat-spreading coefficient (mean surface rise over hottest-point rise) from Notebookcheck's surface grids under full load: reviewer's Fold 7 0.64 (mean 35.2 °C, hottest 42.5 °C, room 22 °C), Galaxy Z Fold 6 0.74, Galaxy S25 Ultra 0.81 (39.2 / 43.5 °C at 20.9 °C), S25 Edge 0.82 (40.75 / 44.9 °C at 22 °C), S25 0.82 (39.4 / 43.3 °C at 22 °C). Ratios are the note's; the temperatures and runtimes come from different runs.",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[8E]",
-      "[other]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "B. Heat balance from Notebookcheck's surface grids (inferred)",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"B. Heat balance from Notebookcheck's surface grids (inferred)\"",
-     "belongs_to": "link 5; the Fold 7 leaves about a third of its surface under-used: why S5.1 puts the cooler on the hot spot",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND27",
-     "kind": "D",
-     "line": 43,
-     "text": "In Notebookcheck's Fold 7 grid (22 °C room) the front's three columns average 14.5, 13.4 and 11.3 K above the room, so the far column is warm, not cold; the note reads this as heat reaching the second half at steady state if the grid was taken open. The review does not state the posture.",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "B. Heat balance from Notebookcheck's surface grids (inferred)",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"B. Heat balance from Notebookcheck's surface grids (inferred)\"",
-     "belongs_to": "link 5; contested by TBD3 (staged: heat stays in the camera half for ten minutes) and 163.com (see Corrections found)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TND28",
      "kind": "D",
-     "line": 44,
+     "line": 39,
      "text": "The notes' budget for a bare Fold 7 at 22 °C, by four methods: heat balance 3.0–4.4 W folded and 5.3–7.8 W open; hot-spot scaling from MyDrivers' two points 3.2–4.2 W; stress-floor parity with the S25 family 3.7–5.2 W; Qualcomm's figure scaled 2.9 W folded and 5.1 W open; giving about 4.5 W open (3.5–6) and 3.5 W folded (2.7–4.4), 5 % less per °C of warmer room. The verification file's corrected form: roughly 3–6 W, plan on about 4 W; the open against folded split is unsupported, and a straight line through MyDrivers' two points gives 7.5 W, which shows how weak the hot-spot method is.",
      "label": "[inferred]",
      "labels": [
@@ -96199,35 +95949,9 @@
      "contradicts": []
     },
     {
-     "id": "TND29",
-     "kind": "D",
-     "line": 45,
-     "text": "The notes' first-order heat model: about 190 J/K (215 g at an assumed 0.9 J/gK) and 0.48 W/K (the open area) give a time constant of about 400 s; a load 1.25 times the budget then throttles after about 10.7 minutes, 1.1 times after 16, 2 times after 4.6; after 5 minutes the shell has covered 53 % of its final rise (about 1.9 times the 5-minute rise to come). With the folded area the constant is about 700 s (35 % after 5 minutes, 2.9 times). Arithmetic re-run in the verification file, claim 48.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Rule for the first five minutes of a capped run (inferred)",
-       "found_at_line": 206
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Rule for the first five minutes of a capped run (inferred)\"",
-     "belongs_to": "link 5; a shorter constant than report 12's 6–11 minutes (TBD20, staged); the owner's measured cool-down fits about 9.2 min (GD86, staged)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TND30",
      "kind": "D",
-     "line": 46,
+     "line": 40,
      "text": "The kit's README (4 Dec 2026, lines 49 and 96) now says to measure over wireless debugging with the cable out, as \"a USB cable charges the phone, which adds heat and spoils the watt readings\", and `heat check` only notes a USB cable; the note's \"the README steers users to USB\" (claim 44, contradiction 6, read 2 Dec) is overtaken. `power_w_avg` still averages every sample whatever the charging flag says (`kit/f7kit/bench.py` lines 537–540).",
      "label": "[doc]",
      "labels": [
@@ -96253,44 +95977,9 @@
      "contradicts": []
     },
     {
-     "id": "TNL1",
-     "kind": "L",
-     "line": 52,
-     "text": "The temperature at which a phone of this chip family throttles is set by its maker, not by the silicon: the same ROG Phone 9 throttles hard at 34.9 °C in its default mode and runs steady at 55.8 °C in X-Mode, other 8 Elite phones run to 45.8–50.1 °C, and the Fold 7 is held near 39–40 °C inside and 42.5 °C on its shell, about 8.5 °C under its predecessor's shell. So nothing on the Fold 7 will let it run hotter for more speed without root; only removing heat (moving air, a cooler) raises its sustained power.",
-     "from_chain": [
-      "D5.51",
-      "D5.8"
-     ],
-     "from_staged": [
-      "TND4",
-      "TND11"
-     ],
-     "belongs_to": "link 5 (C5.5, S5.1)",
-     "links": [
-      5
-     ]
-    },
-    {
-     "id": "TNL2",
-     "kind": "L",
-     "line": 53,
-     "text": "The 13.8–16.7 W \"flat out\" figures that D5.9 and TBL1 set against the budget are plug-side readings at maximum brightness, a Samsung-wide ceiling rather than the chip's draw; the battery-side sustained mean of the same phones is 4.2–5.2 W. The conclusion that sustained play must sit near a quarter of full power stands, but the multiple (3.9–4.8 times) is an upper bound.",
-     "from_chain": [
-      "D5.9"
-     ],
-     "from_staged": [
-      "TND8",
-      "TND9"
-     ],
-     "belongs_to": "link 5 (refines D5.9)",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "TNL3",
      "kind": "L",
-     "line": 54,
+     "line": 46,
      "text": "At a planning budget of about 4 W and a 1.2 W base, a 30 fps cap may spend about 93 mJ a frame; a Fold 7 held Genshin at about 47 mJ a frame for 30 minutes, so a capped game at or under about 90 mJ a frame should hold, and the owner's minutes 2–5 of `f7 bench` unplugged give the game's own figure.",
      "from_chain": [
       "D5.52",
@@ -96308,7 +95997,7 @@
     {
      "id": "TNO1",
      "kind": "O",
-     "line": 60,
+     "line": 52,
      "text": "One game's whole-phone watts at a 30 and a 60 cap on the owner's Fold 7 (no such pair exists for any Snapdragon 8 Elite phone). Expected: well under double at 60, as Honor of Kings suggests (TND15), unless the game is near the GPU's top (TND16).",
      "how": "`f7 bench` unplugged over wireless debugging, the same scene at each cap from a cool start, minutes 2–5, cross-checked with the battery percentage",
      "needs": "phone, adb, cool start",
@@ -96317,7 +96006,7 @@
     {
      "id": "TNO2",
      "kind": "O",
-     "line": 61,
+     "line": 53,
      "text": "Whether `cmd battery get current_now` answers on the owner's firmware (AOSP gates it behind a flag). Expected: no output, as the flag is new and Samsung's `dumpsys battery` already prints its own current line (GD59, staged).",
      "how": "`adb shell cmd battery get current_now` and `-f`, once, unplugged",
      "needs": "phone, adb",
@@ -96920,210 +96609,9 @@
      "contradicts": []
     },
     {
-     "id": "TPD10",
-     "kind": "D",
-     "line": 40,
-     "text": "Clip-on phone coolers are too narrow for an open Fold 7: Cooler Master's Cryo takes phones up to 90 mm wide and KryoZon's S9 up to 92 mm, while the Fold 7 is 143.2 × 158.4 mm open and 72.8 mm wide folded (Notebookcheck and TechRadar), so a clip fits only the folded phone, by dimensions alone; tablet back-clip coolers are sold, their clip range unknown",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-cooling-charging.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 11
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"Verdicts\"",
-     "belongs_to": "link 5; adds to S5.1 (why the owner's cooler is a magnetic one on a ring plate); overlaps TMD7 (the 90 and 92 mm clip limits against 143.2 mm open, 72.8 mm folded)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD11",
-     "kind": "D",
-     "line": 41,
-     "text": "The ×1.43 cooler gain of D5.51 was measured on a Galaxy S24 FE, an Exynos 2400e phone with an Xclipse 940 GPU (UL's device list), in one run of each arm, room temperature not stated; so no Snapdragon or Adreno result stands behind the largest clean cooler gain",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-cooling-charging.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 11
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"Verdicts\"",
-     "belongs_to": "link 5; adds to D5.51 and L5.27; overlaps TMD6 (the 1.43 times gain was on an Exynos 2400e Galaxy S24 FE)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.51",
-      "L5.27"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD12",
-     "kind": "D",
-     "line": 42,
-     "text": "A cooler maker's blog (KryoZon, 2026) relays a Reddit test of a 48 W water chiller on a Galaxy Z Fold 6: \"50% performance increase\", internal temperatures near 30 °C, no throttling in long emulation. The original post was not opened: lead only, and a chiller that cold is what D5.51 warns against",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-cooling-charging.verify.md",
-       "section": "",
-       "heading": "New findings",
-       "found_at_line": 38
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-     "belongs_to": "link 5; beside D5.51 (the only cooler figure on a foldable, unverified); staged again as TMD10",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.51"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD13",
-     "kind": "D",
-     "line": 43,
-     "text": "The same blog relays a user who \"still saw early throttling with a 35W cooler and a 17°C battery\" (Reddit original not opened; device not given): a cold battery reading does not show the chip has stopped throttling",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-cooling-charging.verify.md",
-       "section": "",
-       "heading": "New findings",
-       "found_at_line": 38
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-     "belongs_to": "link 5; beside D5.51 and C5.13; staged again as TMD11",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "C5.13",
-      "D5.51"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD14",
-     "kind": "D",
-     "line": 44,
-     "text": "A relayed user report says bypass charging lowered the battery from 45 to 36 °C, sustained (KryoZon blog, 2026; the Reddit original not opened; device unknown); it contradicts the about 1 °C of the one readable test (OnePlus 13, staged as XZD5)",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-cooling-charging.verify.md",
-       "section": "",
-       "heading": "New findings",
-       "found_at_line": 38
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-     "belongs_to": "link 5; beside D5.53",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD15",
-     "kind": "D",
-     "line": 45,
-     "text": "KryoZon, a cooler maker, says no verified temperature or frame-rate result exists for Samsung's Pause USB PD charging combined with a cooler (Hebrew page, October 2026)",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-cooling-charging.verify.md",
-       "section": "",
-       "heading": "New findings",
-       "found_at_line": 38
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-     "belongs_to": "link 5; adds to D5.53 and O9.8",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53",
-      "O9.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TPD16",
-     "kind": "D",
-     "line": 46,
-     "text": "Notebookcheck's Galaxy Z Fold 8 review (Snapdragon 8 Elite Gen 5 for Galaxy, Adreno 840; Sep 2026, 22 °C room): stability 60.2 % in Wild Life (mean 100.6, range 91.1–151.4 fps) and 60.8 % in Wild Life Extreme, hottest surface 51.1 °C, against the Fold 7's 42.5 °C in the same lab at the same room temperature, so Samsung lets its next foldable run about 9 °C hotter on the surface",
-     "label": "[other]",
-     "labels": [
-      "[F7-other]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-fold7-thermal-envelope.verify.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"Claims\"",
-     "belongs_to": "link 5; beside D5.8 and D11.40 (the Fold 7's surface limit is Samsung's choice per model)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D11.40",
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TPL1",
      "kind": "L",
-     "line": 52,
+     "line": 45,
      "text": "On this phone the kit's thermal fail can never fire: adb is refused the GPU clock (C11.5), so `gpu_fail` stays empty, and even with a clock it would only add a sentence. A heat rule for a GameNative run has to come from the CPU caps, the skin reading or the app's own log, as FPS 07's gap 3 proposes",
      "from_chain": [
       "C11.5",
@@ -97140,7 +96628,7 @@
     {
      "id": "TPL2",
      "kind": "L",
-     "line": 53,
+     "line": 46,
      "text": "Notebookcheck's three Wild Life figures (best 129.7, mean 77.4, lowest 66.8 fps) bound the Fold 7's fall without a model, if the run falls steadily from a best first loop: at most 96.6 fps by loop 6, 83.4 by loop 10 (within a quarter of the floor) and 77.5 by loop 15. They do not show the curve's shape: a sharp drop after loop 1 and a straight taper fit the same numbers, and the fitted time constant is no property of a phone (the same fit gives a Magic7 Pro 7.9 loops in Wild Life and 3.6 in Steel Nomad Light). So \"most of the drop comes in the first minutes\" is a bound, not a measured timeline",
      "from_chain": [
       "D11.40"
@@ -97154,24 +96642,9 @@
      ]
     },
     {
-     "id": "TPL3",
-     "kind": "L",
-     "line": 54,
-     "text": "The Fold 7's best Wild Life loop (129.7 fps) equals the Honor Magic7 Pro's and is 0.2 fps from the Oppo Find N5's in the same lab, while the S25 Ultra reached 138.4: the first loop may be held by vsync or display scaling, not by GPU heat, in which case the Fold 7's cold-to-hot fall is larger than 51.5 % suggests [inferred]",
-     "from_chain": [
-      "D11.40",
-      "D5.8"
-     ],
-     "from_staged": [],
-     "belongs_to": "link 5 (L5.27)",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "TPO1",
      "kind": "O",
-     "line": 60,
+     "line": 52,
      "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
      "how": "Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it",
      "needs": "the video, or the phone and the owner's charger",
@@ -98352,38 +97825,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD27",
-     "kind": "D",
-     "line": 62,
-     "text": "Android's thermal headroom API: `PowerManager.getThermalHeadroom(forecast 0–60 s)` reads 1.0 at `THERMAL_STATUS_SEVERE`; calling it more often than about once a second brings no benefit (NaN when called far more often), and ADPF's guide says once every 10 s on older devices; its fallback marks are 0.85 light, 0.95 moderate and over 1.0 severe; a device's own map is `getThermalHeadroomThresholds()` (API 35), a headroom listener API 36 (developer.android.com, read 2 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.19 and D5.24 (the 0.85 and 1.0 marks are Google's generic fallbacks; this phone's own thresholds are open item 1)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.19",
-      "D5.24"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD28",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "`SystemHealthManager.getCpuHeadroom` and `getGpuHeadroom` (API 36) report 0–100, 0 meaning no more resources, and throw `UnsupportedOperationException` where the device lacks them; Samsung support was not found (developer.android.com, read 2 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -98409,7 +97853,7 @@
     {
      "id": "TQD29",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "Banana Native's release notes, as the note read them, date \"The GPU clock floor and the power hint follow an active frame rate cap, so there is less heat with a 30 or 40 fps cap\" to v0.3.50 (21 Nov 2026).",
      "label": "[doc]",
      "labels": [
@@ -98437,95 +97881,9 @@
      ]
     },
     {
-     "id": "TQD30",
-     "kind": "D",
-     "line": 65,
-     "text": "With Samsung's charging bypass on, a Galaxy S23 series phone's wall draw for the same game fell from 17 W to 6 W (PCMag, 8 Feb 2023, relaying a video measurement by NL Tech; a 2023 guide reads the 6 W as trickle charge).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Charging against not charging",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Charging against not charging\"",
-     "belongs_to": "link 5; adds to D5.53: the one figure of what bypass takes off the battery path; no Fold 7 or 8 Elite measurement",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD31",
-     "kind": "D",
-     "line": 66,
-     "text": "Notebookcheck's 20-loop Wild Life stress test on four Snapdragon 8 Elite phones: Honor Magic7 Pro 129.7 best / 74.7 lowest / 96.0 mean fps (57.6 % stability); its mean was 74.0 % of its best loop, against 67.1 % for the Oppo Find N5, 65.8 % for the Galaxy S25 Ultra and 59.7 % for a reviewer's Fold 7 (as quoted in the verification note, row 23).",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)",
-       "found_at_line": 122
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)\"",
-     "belongs_to": "link 5; adds to D5.8 and D11.40: the Fold 7 spends more of a 20-minute load near its floor than any of the three",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D11.40",
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD32",
-     "kind": "D",
-     "line": 67,
-     "text": "A decay fit to Notebookcheck's three published numbers (best, lowest, mean) gives the Fold 7 a time constant of about 2.8 loops in Wild Life (2.6 in Steel Nomad Light), against 4.3 for the Galaxy S25 Ultra, 4.6 for the Oppo Find N5 and 7.9 for the Honor Magic7 Pro; the fit is unstable (the Magic7 Pro gives 3.6 and the Find N5 6.5 in Steel Nomad Light), and three of the phones share a best loop of about 129.7 fps, so loop 1 may be limited by something other than heat (verification note, row 28 and new finding 5).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)",
-       "found_at_line": 122
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)\"",
-     "belongs_to": "link 5; adds to D5.8 (the fall is fast); not for ranking phones; overlaps TND5 (the decay fit: 2.8 against 4.3 loops, and its instability)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQL1",
      "kind": "L",
-     "line": 73,
+     "line": 69,
      "text": "The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1).",
      "from_chain": [
       "D10.14",
@@ -98543,7 +97901,7 @@
     {
      "id": "TQL2",
      "kind": "L",
-     "line": 74,
+     "line": 70,
      "text": "Only the phone's own read counts for its modes: GSMArena's \"down to 24 Hz\" is a launch-firmware review, while the doctor on the owner's phone read 10 Hz as well; the useful new fact is that Motion smoothness Standard holds 60 Hz, where a 40 cap judders.",
      "from_chain": [
       "D7.17",
@@ -98560,7 +97918,7 @@
     {
      "id": "TQO1",
      "kind": "O",
-     "line": 80,
+     "line": 76,
      "text": "Whether the phone imposes Android 17's memory limits after an update",
      "how": "`adb shell am memory-limiter status version` (2 on, 0 off) and `status`, once, after any update to One UI 9; expected 0 on Android 16, as the limiter is Android 17's",
      "needs": "phone, adb, an update the owner chooses",
@@ -98569,7 +97927,7 @@
     {
      "id": "TQO2",
      "kind": "O",
-     "line": 81,
+     "line": 77,
      "text": "The input delay of GameNative's FPS limiter at a 30 cap",
      "how": "A 240 fps camera on touch and screen, cap 30 against the game's own VSync arm, one cool session (FPS 05's open question 7); expected up to about one frame (33 ms) by TQD9, far less than the Steam Deck's 2022 figure",
      "needs": "phone, a camera with a 240 fps mode",
@@ -99081,67 +98439,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD3",
-     "kind": "D",
-     "line": 38,
-     "text": "A reviewer's Fold 7 (MyDrivers, 22 Jul 2025) ran the site's mixed battery tool at 300 nit from 100 to 20 %: 7 h 13 min 44 s on the cover screen against 5 h 53 min 18 s on the inner screen, about 1.89 W against 2.32 W (80 % of 17.07 Wh), so the inner screen costs about 0.43 W more.",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "D. Display share (measured and derived)",
-       "found_at_line": 167
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-     "belongs_to": "link 5; adds to S5.2 (playing open costs screen power); overlaps TND10 (MyDrivers' cover against inner runtimes, 1.89 against 2.32 W)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD4",
-     "kind": "D",
-     "line": 39,
-     "text": "GSMArena's Active Use Score for the Fold 7 (2025 review): 11 h 44 min on the inner screen against 12 h 56 min on the cover screen, about 1.46 W against 1.32 W, so the inner screen costs about 0.14 W more in a mix of calls, web, video and games.",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "D. Display share (measured and derived)",
-       "found_at_line": 167
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-     "belongs_to": "link 5; adds to S5.2; staged again as TND10",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD5",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Notebookcheck's Wi-Fi web-surfing runtimes at about 150 cd/m²: Fold 7 14 h 15 min (about 1.20 W), Galaxy S25 Ultra 22 h 11 min (0.88 W), S25 Edge 17 h 54 min (0.85 W), S25 18 h 02 min (0.86 W): the Fold 7's larger inner screen costs about 0.33 W more than a same-chip slab phone at the same brightness. Only the Fold 7's 1.20 W was re-derived in the verification (power-budget-31).",
      "label": "[inferred]",
      "labels": [
@@ -99169,7 +98469,7 @@
     {
      "id": "TRD6",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Notebookcheck's idle readings, minimum to maximum brightness: Galaxy S25 Edge +0.60 W, S25 +0.60 W, S25 Ultra +0.36 W, Galaxy Z Fold 6 +0.61 W; the Fold 6's inner screen idled at 0.932 W at 150 cd/m² against 0.83 W at minimum.",
      "label": "[other]",
      "labels": [
@@ -99196,7 +98496,7 @@
     {
      "id": "TRD7",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "A Galaxy S20 Ultra (a panel without LTPO) drew 472 mW at 60 Hz against 656 mW at 120 Hz on a black screen, 184 mW apart (SamMobile relaying AnandTech, 2020). No such reading exists for the Fold 7's LTPO panel.",
      "label": "[other]",
      "labels": [
@@ -99222,66 +98522,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD8",
-     "kind": "D",
-     "line": 43,
-     "text": "Notebookcheck's surface grids, read as a spreading ratio (mean rise over hottest rise, 22 °C room): the Fold 7 spreads its heat 0.64 against 0.81-0.82 for the S25 family and 0.74 for the Fold 6, and holds its hottest point at 42.5 °C where the Fold 6 reached 51 °C; the note works out that spreading the hot spot from 0.64 toward 0.8 (a plate or clip-on cooler on the camera half) would add about 25 % to the budget.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 219
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-     "belongs_to": "link 5; adds to D5.8 (the hot spot) and S5.1 (the cooler's plate); overlaps TND26 (the spreading ratios 0.64, 0.74, 0.81-0.82); overlaps TND11 (the Fold 6's 51 °C against the Fold 7's 42.5 °C hot spot)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.8",
-      "S5.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD9",
-     "kind": "D",
-     "line": 44,
-     "text": "The note's lever \"play unfolded, about +1 W of budget against folded\" and its split \"4.5 W unfolded, 3.5 W folded\" are not supported: the note's verification found two reviewers who say an open Fold 7's heat stays in the camera half (163.com: the cover-screen half \"basically takes no part in heat dissipation\"; a thermal camera, \"minimal transference over to the left half\"), and no folded-against-unfolded test exists.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 219
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-     "belongs_to": "link 5; adds to S5.2 (play open: untested) and TBD3 (staged); the verification is power-budget-20 and its new finding 5",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD10",
      "kind": "D",
-     "line": 45,
+     "line": 41,
      "text": "An emulator overlay doubled the watts: in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, liquid cooling, 24 GB) in Resident Evil Requiem at 80-90 fps in GameHub, the overlay showed a 48.3 W peak; Wccftech's update (4 Apr 2026) gives 24.1 W, half the overlay figure, not a second measurement. Read in the verification's quote (power-budget-32).",
      "label": "[other]",
      "labels": [
@@ -99309,7 +98552,7 @@
     {
      "id": "TRD11",
      "kind": "D",
-     "line": 46,
+     "line": 42,
      "text": "The kit's README now steers runs whose heat and watts matter to wireless debugging with the cable out, and explains `frame window overruns`: the PC polled slower than the game layer's 128-frame history; keep wireless debugging on a strong 5 GHz link near the router (kit/README.md, the line on the connection and the troubleshooting table).",
      "label": "[doc]",
      "labels": [
@@ -99337,7 +98580,7 @@
     {
      "id": "TRD12",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "GameNative's adaptive cap on master (AdaptiveFpsCap.kt, raw file read 4 Dec 2026): rungs are the cap, round(3/4) and round(1/2), never under 20, so 45 gives 45, 34, 23, 36 gives 36, 27 and 30 gives 30, 23. It steps up as well as down: after 60 cycles in a row within 1 fps of the cap while the clock tuner reports spare headroom, it probes one rung up and opens all clocks; it watches 15 cycles, and after 3 grace cycles one cycle more than 3 fps under the new cap steps back down and starts a backoff of 300, 600, then 1,200 cycles (`CYCLES_PER_MINUTE` 60: 5, 10, 20 min), during which no probe starts; a clean watch commits the rung. The downward step waits while a tuner holds the clocks back.",
      "label": "[doc]",
      "labels": [
@@ -99366,7 +98609,7 @@
     {
      "id": "TRD13",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "AYN Thor (Snapdragon 8 Gen 2, fan) after new thermal paste (11 Oct 2026), one run on 13 Oct, GTA V benchmark at 1280x720: pass 4 52.4 against 55.4 fps, overall 45.7 against 48.7, inside the run spread; CPU 85.7 °C average and 88 °C peak against 88.1 and 90 before; the CPU clocks already ran at their maximum, so a fan-cooled handheld shows no thermal penalty in this test (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`).",
      "label": "[other]",
      "labels": [
@@ -99395,7 +98638,7 @@
     {
      "id": "TRD14",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "On the Xiaomi 17T Pro (Dimensity 9500, cooling not stated), scripted driving at 38-40 fps held the big cores at 1.8-2.7 GHz of 3.5 / 4.2 GHz (0.43-0.64 of the prime core's top clock) with the CPU at 82-90 °C (GameNative discussion #2173, 17 Oct 2026, quoted in the verification).",
      "label": "[other]",
      "labels": [
@@ -99421,37 +98664,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD15",
-     "kind": "D",
-     "line": 50,
-     "text": "A OnePlus Pad 3 tablet (Snapdragon 8 Elite, 12 GB, Android 16) in GameHub 5.3.5 ran Tomb Raider (2013)'s benchmark at 4K Ultra 65 fps average (54 minimum) warm and 72 (58) in Performance mode after a 5-minute cool-down, +11 % (a user's figures relayed by gamegpu, 23 Dec 2025).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "D. Ratios",
-       "found_at_line": 166
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-     "belongs_to": "link 5; adds to C5.1 (a cool start pays, on a tablet in a GPU-bound test)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "C5.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD16",
      "kind": "D",
-     "line": 51,
+     "line": 46,
      "text": "A REDMAGIC 11 Pro (Snapdragon 8 Elite Gen 5, liquid cooling and fan) in Red Dead Redemption 2 at 720p low: its top \"Diablo\" power profile lifted the low 40s to the low 50s fps (about +25 %) at a shown 40 W (45 W peak), by the same GameHub overlay that doubled the watts in TRD10, so most likely about 20 W [inferred] (ETA Prime, 5 Apr 2026).",
      "label": "[other]",
      "labels": [
@@ -99477,7 +98692,7 @@
     {
      "id": "TRD17",
      "kind": "D",
-     "line": 52,
+     "line": 47,
      "text": "Swap2-Native 0.2.0-beta's notes: \"Without the grass and the fog, Hyrule Field goes from about 22 to 28 fps on a POCO F7 Ultra\" (Grass and plants none, Fog off; no method, run length or temperature given). Quoted in the verification of the note (banana-state-44).",
      "label": "[8E]",
      "labels": [
@@ -99505,7 +98720,7 @@
     {
      "id": "TRD18",
      "kind": "D",
-     "line": 53,
+     "line": 48,
      "text": "The nx2android fork with Switch 2 support (\"Switch 2 v1.0\", 10 Nov 2026) on an AYN Odin 3: Kokiri Forest a locked 30 fps over a 280 s walk (frame p50 33.3, p95 33.65, max 34.5 ms; GPU 20-20.6 ms); heavy views of 1,100-2,050 draws took 25-34 ms of GPU plus about 23 ms of replay CPU: \"Those stretches fall to 20 fps\"; about 8.1 GB PSS, no session longer than about 5 minutes (droidplay-core issue #195).",
      "label": "[8E]",
      "labels": [
@@ -99533,7 +98748,7 @@
     {
      "id": "TRD19",
      "kind": "D",
-     "line": 54,
+     "line": 49,
      "text": "GameNative's telemetry for GTA V Legacy (180 days to 29 Nov 2026), two bare phones of this chip: HONOR Magic V5 (foldable) 161 sessions, 83 % playable, median 31 fps; Galaxy S25 Edge 51 sessions, 90 %, median 46 (46 sessions and 89 % when read again on 1-2 Dec). Read in report 01's table, the first-hand record.",
      "label": "[8E]",
      "labels": [
@@ -99561,7 +98776,7 @@
     {
      "id": "TRD20",
      "kind": "D",
-     "line": 55,
+     "line": 50,
      "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
      "label": "[doc]",
      "labels": [
@@ -99589,7 +98804,7 @@
     {
      "id": "TRD21",
      "kind": "D",
-     "line": 56,
+     "line": 51,
      "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
      "label": "[8E]",
      "labels": [
@@ -99617,7 +98832,7 @@
     {
      "id": "TRD22",
      "kind": "D",
-     "line": 57,
+     "line": 52,
      "text": "Swap2-Native's README (main, read 4 Dec 2026), its frame-rate table \"on the POCO F7 Ultra\" (Snapdragon 8 Elite, Adreno 830): Ocarina \"about 30 fps in Kokiri Forest (the 30 fps cap); 17-18 fps in its heaviest views (Qualcomm 891.14)\", status \"In bring-up, gets into gameplay\". The earlier ledger listed this as unsourced (cited only as finding E8).",
      "label": "[8E]",
      "labels": [
@@ -99646,7 +98861,7 @@
     {
      "id": "TRD23",
      "kind": "D",
-     "line": 58,
+     "line": 53,
      "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
      "label": "[8E]",
      "labels": [
@@ -99675,7 +98890,7 @@
     {
      "id": "TRD24",
      "kind": "D",
-     "line": 59,
+     "line": 54,
      "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
      "label": "[doc]",
      "labels": [
@@ -99703,7 +98918,7 @@
     {
      "id": "TRL1",
      "kind": "L",
-     "line": 65,
+     "line": 60,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -99721,7 +98936,7 @@
     {
      "id": "TRL2",
      "kind": "L",
-     "line": 66,
+     "line": 61,
      "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
      "from_chain": [
       "D5.9"
@@ -99740,7 +98955,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 72,
+     "line": 67,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -99749,7 +98964,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 73,
+     "line": 68,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -99758,7 +98973,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 74,
+     "line": 69,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -107753,37 +106968,9 @@
    ],
    "lines": [
     {
-     "id": "KLD1",
-     "kind": "D",
-     "line": 19,
-     "text": "Android's NDK says `AThermal_getThermalHeadroom` returns NaN only \"if this function is called significantly faster than once per second\"; report 07's \"not more than about once a second\" agrees, and its proposed 2 s poll is within it (the NDK text as quoted in the checked heat reports' verification, T1, test S1 T3).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.5",
-       "heading": "",
-       "found_at_line": 299
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.5",
-     "belongs_to": "link 5; adds to GD4 and GD6 (staged: sampling once a second, cleared after 10 s idle) and D5.19",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.19"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KLD2",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "Report 07: Ocarina's frames are GPU-bound: Kokiri Forest's submission takes 5–8 ms a frame on a Mac, against 25–55 ms of GPU time a frame on phones; it advises pinning the replay thread to a prime core only if the pace line shows submission above 10 ms. Devices and runners not named; not re-read.",
      "label": "[report]",
      "labels": [
@@ -107812,7 +106999,7 @@
     {
      "id": "KLD3",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Raw report 10 gives the Nintendo Switch 2's GPU as 1.71 TFLOPS and 68 GB/s handheld and 3.072 TFLOPS and 102 GB/s docked, against its own (corrected) 3.69 TFLOPS for the Adreno 830; no source is given for the Switch 2 figures.",
      "label": "[lead]",
      "labels": [

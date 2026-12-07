@@ -643,30 +643,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-04.md
 
 - **Title:** research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
-- **Labels used:** [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 16 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 10 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link5-05.md
 
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred] [lead]
+- **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 16 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
 - **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 32 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 28 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link7-04.md
 
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 - **Labels used:** [F7-other] [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 24 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 19 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
@@ -790,9 +790,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link5-01.md
 
 - **Title:** research, link 5: thermal advice in reports 02 and 07, and raw report 10's memory and heat figures
-- **Labels used:** [doc] [report] [lead]
+- **Labels used:** [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link7.md
 

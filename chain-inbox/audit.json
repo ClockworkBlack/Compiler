@@ -2643,61 +2643,10 @@
    "from": ""
   },
   {
-   "id": "QAL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13"
-   ],
-   "text": "The 1,996 / 1,958 MHz pair at status 0 came only in run E's house (0.73–0.80; corrected 5 Dec, as RL2): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's \"policy, not heat\" does not hold",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: contradicts C5.13 and L5.26 (the chain lines are older)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.16",
-    "D5.42",
-    "L5.26"
-   ],
-   "from": "QAD8, QAD28, D5.42, D5.16"
-  },
-  {
-   "id": "QAL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.2"
-   ],
-   "text": "A start at 0.70 buys 10–35 s under this game: status 1 came 10 s after the save loaded, status 2 at 35 s, and status 3 within 3 min; on the bare phone the session then sits at the severe line",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: refines C5.4 and O9.2's expectation",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "C5.4",
-    "O9.2"
-   ],
-   "from": "QAD19, QAD20"
-  },
-  {
    "id": "QAL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:35",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2715,31 +2664,10 @@
    "from": "QAD21, QAD30, QAD28, QAD29"
   },
   {
-   "id": "QAL6",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 0.9–1.1 GiB in both play runs, and 4.7 GiB was in swap minutes after a restart (corrected 5 Dec, as RL7)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: bears on C5.12's restart step (a restart does not keep the swap low)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.12"
-   ],
-   "from": "QAD7, QAD24, QAD35, QAD5"
-  },
-  {
    "id": "QAO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:42",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2762,7 +2690,7 @@
    "id": "QAO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:43",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2985,37 +2913,10 @@
    "from": ""
   },
   {
-   "id": "QBD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.5, L11.3: compare before folding in"
-   ],
-   "text": "Report 13: report 12's \"about 20 fps at full clock\" is a lead, not a result: the 160 MHz windows read 210–305 ms and the 222 MHz windows 209–346 ms a frame, so the outer bound at 1,200 MHz is 28–64 ms (16–36 fps), 38–47 ms if the clock label lags a window; its 13 edits to reports 12, FPS 02 and FPS 07 are listed in `MERGE.md` section 3, not applied",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/13-measurement-gaps/README.md`, section 1 item 4; `MERGE.md` section 3",
-   "belongs_to": "link 5: D5.5 and L11.3 rest on it; run E's cool porch (QAD31, 48.6 ms at 1,200 MHz) now measures the dense case directly",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D5.5",
-    "L11.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "QBD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:29",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3040,7 +2941,7 @@
    "id": "QBL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3062,7 +2963,7 @@
    "id": "QBL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:36",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3083,7 +2984,7 @@
    "id": "QBL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:37",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3104,7 +3005,7 @@
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:43",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3125,7 +3026,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:44",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3146,7 +3047,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:45",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3167,7 +3068,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:46",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23824,35 +23725,10 @@
    "from": ""
   },
   {
-   "id": "XOD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "Same-chip game power (secondary reports, standard Snapdragon 8 Elite at 1.1 GHz, most likely Qualcomm's reference phone): Honkai Impact 3 at \"very high\" for 30 minutes held about 60 fps at 6.2 W (Geekerwan via Notebookcheck, 23 Oct 2024); Wuthering Waves 58.4 fps at 5.3 W (Beebom, 22 Oct 2024); a game average of 4.1 W, and 3.3 W at 30 fps with frame doubling (IT Home). Neither of the first two says whether the watts are whole-phone or chip power.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Power and efficiency table\"",
-   "belongs_to": "link 5; beside D5.9 (the Fold 7 sheds about 3.5 W): 60 fps games on this chip draw well over the Fold 7's budget",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23878,7 +23754,7 @@
    "id": "XOD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23903,7 +23779,7 @@
    "id": "XOD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23928,7 +23804,7 @@
    "id": "XOD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23953,7 +23829,7 @@
    "id": "XOD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23978,7 +23854,7 @@
    "id": "XOD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24003,7 +23879,7 @@
    "id": "XOD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24024,7 +23900,7 @@
    "id": "XOD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24050,7 +23926,7 @@
    "id": "XOD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24071,7 +23947,7 @@
    "id": "XOD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24092,7 +23968,7 @@
    "id": "XOD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24119,7 +23995,7 @@
    "id": "XOD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24144,7 +24020,7 @@
    "id": "XOD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24169,7 +24045,7 @@
    "id": "XOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24191,7 +24067,7 @@
    "id": "XOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:52",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24212,7 +24088,7 @@
    "id": "XOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:53",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24233,7 +24109,7 @@
    "id": "XOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:59",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24250,7 +24126,7 @@
    "id": "XOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:60",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50304,61 +50180,10 @@
    "from": ""
   },
   {
-   "id": "TND20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.44: compare before folding in"
-   ],
-   "text": "Idle power from minimum to maximum manual brightness on Samsung OLED phones (Notebookcheck, home screen): Galaxy Z Fold 6 +0.61 W, S25 Edge +0.60 W, S25 +0.60 W, S25 Ultra +0.36 W. Game pictures are usually darker.",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; a measured span for XVD5's estimate (staged) and D5.44's brightness step",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.44"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "On a Galaxy S20 Ultra (pre-LTPO panel, black screen, airplane mode), 60 Hz drew 472 mW and 120 Hz 656 mW (+184 mW; SamMobile relaying AnandTech, 24 Mar 2020). No figure for an LTPO panel or a Fold 7 was found.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; the Standard (60 Hz) motion-smoothness mode would save at most about 0.2 W of a 3–4 W budget (D5.9)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TND22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50383,7 +50208,7 @@
    "id": "TND23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50405,35 +50230,10 @@
    "from": ""
   },
   {
-   "id": "TND24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.9: compare before folding in"
-   ],
-   "text": "A rated 4,272 mAh in two cells (2,126 + 2,146 mAh) for the Fold 7 was seen only in a search summary; every watt conversion in the notes uses 4,400 mAh × 3.88 V ≈ 17.1 Wh, the 3.88 V taken from an aftermarket Galaxy S25 Ultra cell listing. Needs the cells' labels (a teardown or Samsung's battery part pages).",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 5; if rated, the 17.1 Wh of D5.9 would be about 16.6 Wh (3 % less); overlaps GD65 (the 2,126 + 2,146 = 4,272 mAh certification figure); overlaps HD48 (4,400 mAh at 3.88 V, about 17.1 Wh)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TND25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50460,60 +50260,10 @@
    "from": ""
   },
   {
-   "id": "TND26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "Heat-spreading coefficient (mean surface rise over hottest-point rise) from Notebookcheck's surface grids under full load: reviewer's Fold 7 0.64 (mean 35.2 °C, hottest 42.5 °C, room 22 °C), Galaxy Z Fold 6 0.74, Galaxy S25 Ultra 0.81 (39.2 / 43.5 °C at 20.9 °C), S25 Edge 0.82 (40.75 / 44.9 °C at 22 °C), S25 0.82 (39.4 / 43.3 °C at 22 °C). Ratios are the note's; the temperatures and runtimes come from different runs.",
-   "labels": [
-    "[F7-other]",
-    "[8E]",
-    "[other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"B. Heat balance from Notebookcheck's surface grids (inferred)\"",
-   "belongs_to": "link 5; the Fold 7 leaves about a third of its surface under-used: why S5.1 puts the cooler on the hot spot",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In Notebookcheck's Fold 7 grid (22 °C room) the front's three columns average 14.5, 13.4 and 11.3 K above the room, so the far column is warm, not cold; the note reads this as heat reaching the second half at steady state if the grid was taken open. The review does not state the posture.",
-   "labels": [
-    "[F7-other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"B. Heat balance from Notebookcheck's surface grids (inferred)\"",
-   "belongs_to": "link 5; contested by TBD3 (staged: heat stays in the camera half for ten minutes) and 163.com (see Corrections found)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TND28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50535,31 +50285,10 @@
    "from": ""
   },
   {
-   "id": "TND29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The notes' first-order heat model: about 190 J/K (215 g at an assumed 0.9 J/gK) and 0.48 W/K (the open area) give a time constant of about 400 s; a load 1.25 times the budget then throttles after about 10.7 minutes, 1.1 times after 16, 2 times after 4.6; after 5 minutes the shell has covered 53 % of its final rise (about 1.9 times the 5-minute rise to come). With the folded area the constant is about 700 s (35 % after 5 minutes, 2.9 times). Arithmetic re-run in the verification file, claim 48.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Rule for the first five minutes of a capped run (inferred)\"",
-   "belongs_to": "link 5; a shorter constant than report 12's 6–11 minutes (TBD20, staged); the owner's measured cool-down fits about 9.2 min (GD86, staged)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TND30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50581,55 +50310,10 @@
    "from": ""
   },
   {
-   "id": "TNL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The temperature at which a phone of this chip family throttles is set by its maker, not by the silicon: the same ROG Phone 9 throttles hard at 34.9 °C in its default mode and runs steady at 55.8 °C in X-Mode, other 8 Elite phones run to 45.8–50.1 °C, and the Fold 7 is held near 39–40 °C inside and 42.5 °C on its shell, about 8.5 °C under its predecessor's shell. So nothing on the Fold 7 will let it run hotter for more speed without root; only removing heat (moving air, a cooler) raises its sustained power.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (C5.5, S5.1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.5",
-    "D5.51",
-    "D5.8",
-    "S5.1"
-   ],
-   "from": "TND4, TND11, D5.8, D5.51"
-  },
-  {
-   "id": "TNL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The 13.8–16.7 W \"flat out\" figures that D5.9 and TBL1 set against the budget are plug-side readings at maximum brightness, a Samsung-wide ceiling rather than the chip's draw; the battery-side sustained mean of the same phones is 4.2–5.2 W. The conclusion that sustained play must sit near a quarter of full power stands, but the multiple (3.9–4.8 times) is an upper bound.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (refines D5.9)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.9"
-   ],
-   "from": "TND8, TND9, D5.9"
-  },
-  {
    "id": "TNL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50654,7 +50338,7 @@
    "id": "TNO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50675,7 +50359,7 @@
    "id": "TNO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50934,193 +50618,10 @@
    "from": ""
   },
   {
-   "id": "TPD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.1: compare before folding in"
-   ],
-   "text": "Clip-on phone coolers are too narrow for an open Fold 7: Cooler Master's Cryo takes phones up to 90 mm wide and KryoZon's S9 up to 92 mm, while the Fold 7 is 143.2 × 158.4 mm open and 72.8 mm wide folded (Notebookcheck and TechRadar), so a clip fits only the folded phone, by dimensions alone; tablet back-clip coolers are sold, their clip range unknown",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"Verdicts\"",
-   "belongs_to": "link 5; adds to S5.1 (why the owner's cooler is a magnetic one on a ring plate); overlaps TMD7 (the 90 and 92 mm clip limits against 143.2 mm open, 72.8 mm folded)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51, L5.27: compare before folding in"
-   ],
-   "text": "The ×1.43 cooler gain of D5.51 was measured on a Galaxy S24 FE, an Exynos 2400e phone with an Xclipse 940 GPU (UL's device list), in one run of each arm, room temperature not stated; so no Snapdragon or Adreno result stands behind the largest clean cooler gain",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"Verdicts\"",
-   "belongs_to": "link 5; adds to D5.51 and L5.27; overlaps TMD6 (the 1.43 times gain was on an Exynos 2400e Galaxy S24 FE)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51",
-    "L5.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.51: compare before folding in"
-   ],
-   "text": "A cooler maker's blog (KryoZon, 2026) relays a Reddit test of a 48 W water chiller on a Galaxy Z Fold 6: \"50% performance increase\", internal temperatures near 30 °C, no throttling in long emulation. The original post was not opened: lead only, and a chiller that cold is what D5.51 warns against",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-   "belongs_to": "link 5; beside D5.51 (the only cooler figure on a foldable, unverified); staged again as TMD10",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.51"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13",
-    "touches C5.13, D5.51: compare before folding in"
-   ],
-   "text": "The same blog relays a user who \"still saw early throttling with a 35W cooler and a 17°C battery\" (Reddit original not opened; device not given): a cold battery reading does not show the chip has stopped throttling",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-   "belongs_to": "link 5; beside D5.51 and C5.13; staged again as TMD11",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.51"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "A relayed user report says bypass charging lowered the battery from 45 to 36 °C, sustained (KryoZon blog, 2026; the Reddit original not opened; device unknown); it contradicts the about 1 °C of the one readable test (OnePlus 13, staged as XZD5)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-   "belongs_to": "link 5; beside D5.53",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53, O9.8: compare before folding in"
-   ],
-   "text": "KryoZon, a cooler maker, says no verified temperature or frame-rate result exists for Samsung's Pause USB PD charging combined with a cooler (Hebrew page, October 2026)",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/device-cooling-charging.verify](../../research/fps/notes/verification/device-cooling-charging.verify.md), \"New findings\"",
-   "belongs_to": "link 5; adds to D5.53 and O9.8",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "D5.53",
-    "O9.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TPD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40, D5.8: compare before folding in"
-   ],
-   "text": "Notebookcheck's Galaxy Z Fold 8 review (Snapdragon 8 Elite Gen 5 for Galaxy, Adreno 840; Sep 2026, 22 °C room): stability 60.2 % in Wild Life (mean 100.6, range 91.1–151.4 fps) and 60.8 % in Wild Life Extreme, hottest surface 51.1 °C, against the Fold 7's 42.5 °C in the same lab at the same room temperature, so Samsung lets its next foldable run about 9 °C hotter on the surface",
-   "labels": [
-    "[F7-other]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/device-fold7-thermal-envelope.verify](../../research/fps/notes/verification/device-fold7-thermal-envelope.verify.md), \"Claims\"",
-   "belongs_to": "link 5; beside D5.8 and D11.40 (the Fold 7's surface limit is Samsung's choice per model)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.40",
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51144,7 +50645,7 @@
    "id": "TPL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51164,34 +50665,10 @@
    "from": "D11.40, XUD6"
   },
   {
-   "id": "TPL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Fold 7's best Wild Life loop (129.7 fps) equals the Honor Magic7 Pro's and is 0.2 fps from the Oppo Find N5's in the same lab, while the S25 Ultra reached 138.4: the first loop may be held by vsync or display scaling, not by GPU heat, in which case the Fold 7's cold-to-hot fall is larger than 51.5 % suggests [inferred]",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.27)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.40",
-    "D5.8",
-    "L5.27"
-   ],
-   "from": "D11.40, D5.8"
-  },
-  {
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51850,36 +51327,10 @@
    "from": ""
   },
   {
-   "id": "TQD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:62",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.19, D5.24: compare before folding in"
-   ],
-   "text": "Android's thermal headroom API: `PowerManager.getThermalHeadroom(forecast 0–60 s)` reads 1.0 at `THERMAL_STATUS_SEVERE`; calling it more often than about once a second brings no benefit (NaN when called far more often), and ADPF's guide says once every 10 s on older devices; its fallback marks are 0.85 light, 0.95 moderate and over 1.0 severe; a device's own map is `getThermalHeadroomThresholds()` (API 35), a headroom listener API 36 (developer.android.com, read 2 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 5; adds to D5.19 and D5.24 (the 0.85 and 1.0 marks are Google's generic fallbacks; this phone's own thresholds are open item 1)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.19",
-    "D5.24"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51900,7 +51351,7 @@
    "id": "TQD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51922,88 +51373,10 @@
    "from": ""
   },
   {
-   "id": "TQD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "With Samsung's charging bypass on, a Galaxy S23 series phone's wall draw for the same game fell from 17 W to 6 W (PCMag, 8 Feb 2023, relaying a video measurement by NL Tech; a 2023 guide reads the 6 W as trickle charge).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Charging against not charging\"",
-   "belongs_to": "link 5; adds to D5.53: the one figure of what bypass takes off the battery path; no Fold 7 or 8 Elite measurement",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40, D5.8: compare before folding in"
-   ],
-   "text": "Notebookcheck's 20-loop Wild Life stress test on four Snapdragon 8 Elite phones: Honor Magic7 Pro 129.7 best / 74.7 lowest / 96.0 mean fps (57.6 % stability); its mean was 74.0 % of its best loop, against 67.1 % for the Oppo Find N5, 65.8 % for the Galaxy S25 Ultra and 59.7 % for a reviewer's Fold 7 (as quoted in the verification note, row 23).",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)\"",
-   "belongs_to": "link 5; adds to D5.8 and D11.40: the Fold 7 spends more of a 20-minute load near its floor than any of the three",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.40",
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8: compare before folding in"
-   ],
-   "text": "A decay fit to Notebookcheck's three published numbers (best, lowest, mean) gives the Fold 7 a time constant of about 2.8 loops in Wild Life (2.6 in Steel Nomad Light), against 4.3 for the Galaxy S25 Ultra, 4.6 for the Oppo Find N5 and 7.9 for the Honor Magic7 Pro; the fit is unstable (the Magic7 Pro gives 3.6 and the Find N5 6.5 in Steel Nomad Light), and three of the phones share a best loop of about 129.7 fps, so loop 1 may be limited by something other than heat (verification note, row 28 and new finding 5).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck)\"",
-   "belongs_to": "link 5; adds to D5.8 (the fall is fast); not for ranking phones; overlaps TND5 (the decay fit: 2.8 against 4.3 loops, and its instability)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52027,7 +51400,7 @@
    "id": "TQL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52051,7 +51424,7 @@
    "id": "TQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52068,7 +51441,7 @@
    "id": "TQO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52134,62 +51507,10 @@
    "from": ""
   },
   {
-   "id": "TRD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.2: compare before folding in"
-   ],
-   "text": "A reviewer's Fold 7 (MyDrivers, 22 Jul 2025) ran the site's mixed battery tool at 300 nit from 100 to 20 %: 7 h 13 min 44 s on the cover screen against 5 h 53 min 18 s on the inner screen, about 1.89 W against 2.32 W (80 % of 17.07 Wh), so the inner screen costs about 0.43 W more.",
-   "labels": [
-    "[F7-other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-   "belongs_to": "link 5; adds to S5.2 (playing open costs screen power); overlaps TND10 (MyDrivers' cover against inner runtimes, 1.89 against 2.32 W)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.2: compare before folding in"
-   ],
-   "text": "GSMArena's Active Use Score for the Fold 7 (2025 review): 11 h 44 min on the inner screen against 12 h 56 min on the cover screen, about 1.46 W against 1.32 W, so the inner screen costs about 0.14 W more in a mix of calls, web, video and games.",
-   "labels": [
-    "[F7-other]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-   "belongs_to": "link 5; adds to S5.2; staged again as TND10",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52212,7 +51533,7 @@
    "id": "TRD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52234,7 +51555,7 @@
    "id": "TRD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52256,61 +51577,10 @@
    "from": ""
   },
   {
-   "id": "TRD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.8, S5.1: compare before folding in"
-   ],
-   "text": "Notebookcheck's surface grids, read as a spreading ratio (mean rise over hottest rise, 22 °C room): the Fold 7 spreads its heat 0.64 against 0.81-0.82 for the S25 family and 0.74 for the Fold 6, and holds its hottest point at 42.5 °C where the Fold 6 reached 51 °C; the note works out that spreading the hot spot from 0.64 toward 0.8 (a plate or clip-on cooler on the camera half) would add about 25 % to the budget.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-   "belongs_to": "link 5; adds to D5.8 (the hot spot) and S5.1 (the cooler's plate); overlaps TND26 (the spreading ratios 0.64, 0.74, 0.81-0.82); overlaps TND11 (the Fold 6's 51 °C against the Fold 7's 42.5 °C hot spot)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.8",
-    "S5.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S5.2: compare before folding in"
-   ],
-   "text": "The note's lever \"play unfolded, about +1 W of budget against folded\" and its split \"4.5 W unfolded, 3.5 W folded\" are not supported: the note's verification found two reviewers who say an open Fold 7's heat stays in the camera half (163.com: the cover-screen half \"basically takes no part in heat dissipation\"; a thermal camera, \"minimal transference over to the left half\"), and no folded-against-unfolded test exists.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Levers\"",
-   "belongs_to": "link 5; adds to S5.2 (play open: untested) and TBD3 (staged); the verification is power-budget-20 and its new finding 5",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52335,7 +51605,7 @@
    "id": "TRD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52360,7 +51630,7 @@
    "id": "TRD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52387,7 +51657,7 @@
    "id": "TRD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52414,7 +51684,7 @@
    "id": "TRD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52436,35 +51706,10 @@
    "from": ""
   },
   {
-   "id": "TRD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C5.1: compare before folding in"
-   ],
-   "text": "A OnePlus Pad 3 tablet (Snapdragon 8 Elite, 12 GB, Android 16) in GameHub 5.3.5 ran Tomb Raider (2013)'s benchmark at 4K Ultra 65 fps average (54 minimum) warm and 72 (58) in Performance mode after a 5-minute cool-down, +11 % (a user's figures relayed by gamegpu, 23 Dec 2025).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"D. Ratios\"",
-   "belongs_to": "link 5; adds to C5.1 (a cool start pays, on a tablet in a GPU-bound test)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52485,7 +51730,7 @@
    "id": "TRD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52510,7 +51755,7 @@
    "id": "TRD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52536,7 +51781,7 @@
    "id": "TRD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52561,7 +51806,7 @@
    "id": "TRD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52586,7 +51831,7 @@
    "id": "TRD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52611,7 +51856,7 @@
    "id": "TRD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52638,7 +51883,7 @@
    "id": "TRD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52665,7 +51910,7 @@
    "id": "TRD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52691,7 +51936,7 @@
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52714,7 +51959,7 @@
    "id": "TRL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52737,7 +51982,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52758,7 +52003,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52779,7 +52024,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -57597,35 +56842,10 @@
    "from": "KKD2, D4.23, D18.37"
   },
   {
-   "id": "KLD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link5-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.19: compare before folding in"
-   ],
-   "text": "Android's NDK says `AThermal_getThermalHeadroom` returns NaN only \"if this function is called significantly faster than once per second\"; report 07's \"not more than about once a second\" agrees, and its proposed 2 s poll is within it (the NDK text as quoted in the checked heat reports' verification, T1, test S1 T3).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.5",
-   "belongs_to": "link 5; adds to GD4 and GD6 (staged: sampling once a second, cleared after 10 s idle) and D5.19",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.19"
-   ],
-   "from": ""
-  },
-  {
    "id": "KLD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link5-01.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link5-01.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -57651,7 +56871,7 @@
    "id": "KLD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link5-01.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link5-01.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -71869,7 +71089,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 103,
+   "staged": 102,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -71953,7 +71173,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 189,
+   "staged": 186,
    "nothing to fold in": 15
   },
   "research/gamenative": {

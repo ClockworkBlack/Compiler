@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 40; not cited: 6.
-- Sections: 494; in the chain: 290; not cited yet: 204.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 189 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 293; not cited yet: 201.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 186 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -355,7 +355,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | No-root measurement on Android 17 | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
 | · Recipe | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
 | Adaptive caps | D5.422 |
-| Claims | **not cited yet**; staged as TQD18, TQD19, TQD20, TQD21 … |
+| Claims | D5.457 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | D7.89, D7.90 |
 | Dead ends | **not cited yet**; staged as TSD26 |
@@ -376,7 +376,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Measurement tables | (inside it) |
 | · Cooler against no cooler (3DMark stress tests) | D5.431 |
 | · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet**; staged as TED19, TML2 |
-| · Charging against not charging | **not cited yet**; staged as TML2, TQD30 |
+| · Charging against not charging | D5.458 |
 | · Fold 7 surface temperatures at maximum load (Notebookcheck, room 22 °C) | **not cited yet**; staged as TBD2, TML2 |
 | Estimate (inferred; working shown) | D5.432 |
 | Levers | **not cited yet**; staged as TML2 |
@@ -399,7 +399,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Measurement tables | (inside it) |
 | · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet**; staged as TMD21 |
 | · CPU throttling tests | D5.433, D5.434 |
-| · Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck) | **not cited yet**; staged as TBD5, TQD31, TQD32 |
+| · Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck) | D5.459, D5.460 |
 | · Temperature ceilings under 3DMark stress | D5.435 |
 | Working for the derived figures (all inferred) | D5.436 |
 | Levers | **not cited yet**; staged as TED8 |
@@ -459,17 +459,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D5.437, D5.438, D5.439, D5.440, D5.441, D5.442, D5.443, D5.444, D5.445 |
+| Claims | D5.437, D5.438, D5.439, D5.440, D5.441, D5.442, D5.443, D5.444, D5.445, D5.446, D5.447, D5.448 |
 | Verbatim quotes | (the file as a whole) |
-| Measurement tables | (the file as a whole) |
+| Measurement tables | (inside it) |
 | · A. Measured watts (and watts derived from measured runtimes) | (the file as a whole) |
-| · B. Heat balance from Notebookcheck's surface grids (inferred) | (the file as a whole) |
+| · B. Heat balance from Notebookcheck's surface grids (inferred) | D5.449, D5.450 |
 | · C. Energy per frame (inferred) | (the file as a whole) |
 | · D. Display share (measured and derived) | (the file as a whole) |
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
 | Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | (the file as a whole) |
-| Rule for the first five minutes of a capped run (inferred) | (the file as a whole) |
-| Levers | (the file as a whole) |
+| Rule for the first five minutes of a capped run (inferred) | D5.451, D5.452 |
+| Levers | D5.461, D5.462 |
 | Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D5.403, D5.404 |
 | Open questions | (the file as a whole) |
@@ -508,11 +508,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | (the file as a whole) |
 | Claims | (the file as a whole) |
 | Verbatim quotes | (the file as a whole) |
-| Measurement tables | (the file as a whole) |
+| Measurement tables | (inside it) |
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | (the file as a whole) |
 | · B. Runs with stated settings | (the file as a whole) |
 | · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | (the file as a whole) |
-| · D. Ratios | (the file as a whole) |
+| · D. Ratios | D5.463 |
 | Levers | (the file as a whole) |
 | Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | (the file as a whole) |
@@ -781,20 +781,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | (the file as a whole) |
+| Verdicts | D5.453 |
 | Searches run to refute | (the file as a whole) |
-| New findings | (the file as a whole) |
+| New findings | D5.454, D5.455 |
 
 ### notes/verification/device-fold7-thermal-envelope.verify.md
 
 - **Title:** Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
 - **Labels used:** none
-- **Cited as a whole by:** D5.384, D5.388, D5.391, D5.392, D5.393, D5.394, D5.395, D5.436
+- **Cited as a whole by:** D5.384, D5.388, D5.391, D5.392, D5.393, D5.394, D5.395, D5.436, D5.459
 
 | Section | Chain lines |
 |---|---|
-| Claims | (the file as a whole) |
-| New findings the researcher missed | D5.406, D5.407, D5.408, D5.409, D5.410, D5.411, D5.412, D5.413, D5.414 |
+| Claims | D5.456 |
+| New findings the researcher missed | D5.406, D5.407, D5.408, D5.409, D5.410, D5.411, D5.412, D5.413, D5.414, D5.460 |
 | Tool notes | (the file as a whole) |
 
 ### notes/verification/device-samsung-software-levers.verify.md
@@ -826,7 +826,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-power-budget.md (Fold 7 sustained power budget; watts of frame-capped games)
 - **Labels used:** none
-- **Cited as a whole by:** D5.404, D5.437, D5.438, D5.439, D7.21
+- **Cited as a whole by:** D5.404, D5.437, D5.438, D5.439, D5.448, D5.451, D5.452, D5.462, D7.21
 
 | Section | Chain lines |
 |---|---|

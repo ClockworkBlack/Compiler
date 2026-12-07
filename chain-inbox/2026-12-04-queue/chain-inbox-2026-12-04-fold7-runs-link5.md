@@ -30,10 +30,7 @@ The first readings of the Fold 7's own heat table and the first two Ocarina sess
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| QAL2 | The 1,996 / 1,958 MHz pair at status 0 came only in run E's house (0.73–0.80; corrected 5 Dec, as RL2): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's "policy, not heat" does not hold | QAD8, QAD28, D5.42, D5.16 | link 5: contradicts C5.13 and L5.26 (the chain lines are older) |
-| QAL3 | A start at 0.70 buys 10–35 s under this game: status 1 came 10 s after the save loaded, status 2 at 35 s, and status 3 within 3 min; on the bare phone the session then sits at the severe line | QAD19, QAD20 | link 5: refines C5.4 and O9.2's expectation |
 | QAL4 | In Link's house at a 30 cap the cooler turned status 3 and 21.9 fps into status 0 and 29–30 fps, from a cooler start (0.60 against 0.70) and before the AC minutes | QAD21, QAD30, QAD28, QAD29 | link 7: first support for C7.1's 30 in light scenes, with a cooler |
-| QAL6 | Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 0.9–1.1 GiB in both play runs, and 4.7 GiB was in swap minutes after a restart (corrected 5 Dec, as RL7) | QAD7, QAD24, QAD35, QAD5 | link 5: bears on C5.12's restart step (a restart does not keep the swap low) |
 
 ## Open items
 
