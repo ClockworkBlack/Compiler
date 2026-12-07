@@ -25,3 +25,11 @@ TDD14	fold	5	D5.15, D5.46, S5.5	label [report] changed to [F7-other]; 'One UI 8'
 TDD16	fold	5	S5.2, O9.8	none	no: the 22 %/27 % figure has no readable origin; folded only as an unverified [lead]
 TDD17	fold	10	D10.1, C10.1, D5.37	none	yes
 TDD18	fold	5	D5.37, D10.6	none	yes
+TBL3	fold	5	S5.1, S5.2, D5.8, D5.87	the staged premise 'Folded' is an inference (the review states no fold state): written as a condition	no: rests on TBD2, TBD3, TBD9 of another batch, not decided here
+TBL4	fold	5	D5.31, D5.35, D5.43, D5.246	none	no: rests on TBD12 of another batch, not decided here
+TBL5	fold	5	D5.180, D5.85, D5.144, D5.159, D5.160, L5.43, S5.2, L5.81	none (staged IDs replaced by chain lines; TBD9 dropped from From)	yes
+TBL6	fold	5	L5.26, D7.12, D5.35, O10.9, D10.120	staged: the battery temperature 'is not the number the steps follow' for this phone; shown only for the S25+ board: written as a condition	no: rests on TBD14 of another batch, not decided here
+TCL1	fold	5	D5.2, D5.32, D5.44	none	yes
+TCL2	fold	5	L5.26, L5.37, C5.14, D5.161, D5.206, C5.22, L5.71	staged QAD8/QAL1 replaced by chain D5.161 and L5.37 (the load clause added, newer)	no: rests on TCD4 of another batch, not decided here
+TCL3	fold	5	L5.11, L5.63, C5.29, D5.192, B5.1, B5.4, S18.12	staged 'the start check's 0.70 is 36.0 °C': the mark is 0.55 (31.5 °C) since 6 Dec; B5.1 is replaced: clause dropped	no: rests on TCD14 of another batch, not decided here
+TCL4	fold	18	B18.7, L5.13, O9.5, D5.74, D5.75, D5.77, D5.79, D5.216, D18.102	none (staged run A IDs replaced by their chain lines)	no: rests on TAD23, TCD10, TCD16 of other batches, not decided here
