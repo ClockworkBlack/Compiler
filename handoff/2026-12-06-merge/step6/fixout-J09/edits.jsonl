@@ -19,3 +19,4 @@
 {"edit": "D5.185", "column": "fact", "old": "host CPU 24.8 ms", "new": "the replay thread's CPU 24.8 ms", "why": "as above"}
 {"edit": "D5.185", "column": "fact", "old": "3:15 and 3:21 Refined by", "new": "3:15 and 3:21. Refined by", "why": "a missing full stop before the mark"}
 {"edit": "D5.185", "column": "source", "old": "host_cpu_ms", "new": "replay_cpu_ms", "why": "timeline.tsv's header names replay_cpu_ms; there is no host_cpu_ms column"}
+{"edit": "D5.188", "column": "fact", "old": "has the user-space input: D5.188.", "new": "has the user-space input.", "why": "The note names the line itself: the fold copied D5.49's mark note ('... has the user-space input: FKD10', handoff/2026-12-05-fold/decisions/p1-sources.jsonl:37), whose FKD10 was renumbered to D5.188"}
