@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D6.71	ok	Banana Native PR #661 at the forge (read 7 Dec 2026), its Checked section (Measurements: GPU 27.6-27.9 ms on, 27.6-28.1 ms off, five readings each, standing still at the forest save; Turnip Banners-AIO v27.0.0-20261123 forced on: 22.7 against 22.6 ms; AYN Odin 3 Portal, Snapdragon 8 Elite (Adreno 830); system driver 0x80320048); research/objects/01 section 3.1 (L193-L201)	none	none
