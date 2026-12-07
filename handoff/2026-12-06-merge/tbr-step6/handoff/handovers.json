@@ -70,5 +70,16 @@
     "time": "2026-12-07T19:20:56",
     "session_id": null,
     "from_session_id": "session_01SzSEKwazSZw5efYNf4vTh5"
+  },
+  {
+    "n": 7,
+    "name": "compiler \u00b7 resume 7 \u00b7 Merge step 6, the rest of the wave-4 fixe\u2026 \u00b7 Opus 5.5/high",
+    "path": "/home/claude/compiler/.tbr/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-7.md",
+    "format": "document",
+    "model": "Opus 5.5",
+    "effort": "high",
+    "time": "2026-12-07T16:06:09",
+    "session_id": null,
+    "from_session_id": "session_01XRAVDTZ1ZxFravczdpRxyA"
   }
 ]
