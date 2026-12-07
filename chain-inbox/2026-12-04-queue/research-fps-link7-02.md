@@ -33,7 +33,6 @@ The most important finding: report 12's pass test, which FPS 07 makes half of ev
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XXL5 | The village figures of 3–4 Dec are for Draw distance Auto. Draw distance 150 is Medium, which FPS 03 finds works in Hyrule Field but barely changes the market, so whether 150 brings the village to 20 at the top clocks is unmeasured; the staged run C (RO1: Draw distance Short, Fog at the cut Light, Shadow range Medium) is the next read, and a run A at the plan's own settings is not needed for that question. | XXD6, D6.8, L7.16 | link 5: O9.2 (answered for Auto only); link 7: L7.16 |
 
 ## Open items
 

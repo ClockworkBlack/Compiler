@@ -42,7 +42,6 @@ Most of these sections are ledgers of the earlier reports (01–11) and fact che
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | TPL1 | On this phone the kit's thermal fail can never fire: adb is refused the GPU clock (C11.5), so `gpu_fail` stays empty, and even with a clock it would only add a sentence. A heat rule for a GameNative run has to come from the CPU caps, the skin reading or the app's own log, as FPS 07's gap 3 proposes | TPD8, C11.5, O9.6 | link 7 (O9.6, gap 3) |
-| TPL2 | Notebookcheck's three Wild Life figures (best 129.7, mean 77.4, lowest 66.8 fps) bound the Fold 7's fall without a model, if the run falls steadily from a best first loop: at most 96.6 fps by loop 6, 83.4 by loop 10 (within a quarter of the floor) and 77.5 by loop 15. They do not show the curve's shape: a sharp drop after loop 1 and a straight taper fit the same numbers, and the fitted time constant is no property of a phone (the same fit gives a Magic7 Pro 7.9 loops in Wild Life and 3.6 in Steel Nomad Light). So "most of the drop comes in the first minutes" is a bound, not a measured timeline | D11.40, XUD6 | link 5 (D5.8) |
 
 ## Open items
 

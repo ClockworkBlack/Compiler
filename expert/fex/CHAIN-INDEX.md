@@ -2,14 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 255; in the chain: 155; not cited yet: 100.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 100 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 13; not cited: 0.
+- Sections: 255; in the chain: 156; not cited yet: 99.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 99 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `12-recipes-and-pitfalls.md`: How FEX's developers make changes, and the bugs they fix
 
 ## Files
 
@@ -362,7 +358,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.9 A Windows-module fix: WOW64 syscall results (07a51e7f6, 20 Nov 2026) | **not cited yet**; staged as WFD19, WFD20 |
 | · 3.10 A syscall fix: 32-bit ftruncate (c7b6231cd, 26 Feb 2026) | **not cited yet**; staged as WGD3 |
 | 4. A taxonomy of real fixes, 2025–2026 | **not cited yet**; staged as WGD1, WGD2, WGD3 |
-| 5. Checklist: a private FEX patch for the owner's build | **not cited yet**; staged as WGD4 |
+| 5. Checklist: a private FEX patch for the owner's build | D13.292, D13.293 |
 | 6. Checklist: the facts for an upstream bug report the owner writes | **not cited yet**; staged as WGD5 |
 | Invariants | **not cited yet**; staged as WFD11 |
 | Pitfalls | **not cited yet**; staged as WGD6 |

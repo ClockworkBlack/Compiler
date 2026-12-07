@@ -1,6 +1,6 @@
 # research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 
-> **Slice:** `research-link11-01` · **Prefix:** `KC` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 26 data lines (as staged: 2 of 28) (marked `src`)
+> **Slice:** `research-link11-01` · **Prefix:** `KC` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 23 data lines (as staged: 2 of 28) (marked `src`)
 
 Most of these sections are already in the chain: the A830's missing extensions and mesh shaders (D3.9, D11.35), the driver order (C1.6, replaced), the Adreno 840 frame times (D3.8), the shader counts and cache (D3.12), the Draw distance figures (YFD1, YAD2), the 891.x draw skips (YFD21) and the system-driver gate (D3.7, YFD20). What is new is detail: two upscalers' licences re-read in their own repositories (Snapdragon GSR 2 is BSD 3-clause; Arm ASR is MIT and derived from FSR 2 v2.2.2), Qualcomm's Neural Fusion SDK needing an 8 Elite Gen 6, the runners' notes on why Turnip is slower (a blocking submit, spills at 48 registers, a private-memory field that wraps above 64 KiB), Banana Native's alias path for drivers without placed maps, and front-end versions from report 01. Outside pages are unreachable from here, so the rest stays `report`; four figures name no device and are leads.
 
@@ -21,9 +21,6 @@ Most of these sections are already in the chain: the A830's missing extensions a
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KCD1 | GameHub (GameSir, closed source) was at v6.3.2 on 21 Oct 2026 and on Google Play, with 5 million users (70–80 % in China) as of Nov 2025 per The Memory Core; its original APK asked for location, microphone, camera and contacts and bundled Firebase, Umeng and JPush trackers | [report] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 4; adds to D4.34 (GameHub does not change the choice) |
-| KCD2 | Official Winlator v11.2.0 beta (19 Aug 2026) added a Steam memory-saving option, a run-as-foreground-service option and an updated Turnip | [doc] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 4; adds to D4.34 (Winlator 11.2.0) |
-| KCD3 | A YouTube test on a Galaxy S25 Ultra called GTA V "completely unplayable" on official Winlator 11 | [8E] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 4; with D1.8 (the S25 Ultra's GameNative telemetry) |
 | KCD4 | DroidDeck v0.7.11 added the EA, Ubisoft and Rockstar launchers (report 01) | [doc] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 13; adds to D4.34 (DroidDeck 0.7.11 is the A/B app) and O13.6 |
 | KCD5 | Banners-Turnip's "A8xx (experimental)" package, for Adreno 810–840, reports Vulkan 1.4.368 on its recent builds (Nov 2026) | [doc] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 12; with ZID1 (staged: Turnip reports 1.4.<header>) and D19.54 |
 | KCD6 | One AYN Odin 3 owner tried more than 20 Turnip versions for GTA V; some raised the frame rate but added graphical glitches | [8E] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 12; with C12.3 (one driver A/B at a time) |

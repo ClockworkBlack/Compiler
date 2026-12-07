@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 60; not cited: 6.
-- Sections: 175; in the chain: 123; not cited yet: 52.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 44 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 175; in the chain: 124; not cited yet: 51.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 43 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -47,7 +47,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Why the start matters so much | **not cited yet**; staged as QAD8 |
 | Before a session | D5.44 |
-| The start check | D5.294, D10.179, D18.186 |
+| The start check | D5.294, D5.470, D10.179, D18.186 |
 | During a session | D5.265 |
 | After a session, and between test runs | D5.44 |
 | Safety lines | D5.296 |
@@ -97,8 +97,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. No setting removes the limits | D5.298 |
 | 3. Thermal Guardian | D5.15, D5.46 |
 | 4. Is the runner a game, to Samsung? | D5.275 |
-| 5. Settings worth using | D5.278, D5.279, D5.280, D5.281, D5.282, D5.283, D5.284, D10.177 |
-| 6. Settings to test, one at a time, after a cool-start baseline | D5.276, D5.277, D5.285, D10.178 |
+| 5. Settings worth using | D5.278, D5.279, D5.280, D5.281, D5.282, D5.283, D5.284, D5.471, D5.472, D10.177 |
+| 6. Settings to test, one at a time, after a cool-start baseline | D5.276, D5.277, D5.285, D5.473, D5.474, D10.178 |
 | 7. Settings to leave alone | D10.55 |
 | 8. Updating to One UI 9 | D10.54 |
 
@@ -110,12 +110,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. What the Fold 7's body can do | D5.299, D5.300, D5.301, D5.302, D5.303, D5.304, D5.305 |
+| 1. What the Fold 7's body can do | D5.299, D5.300, D5.301, D5.302, D5.303, D5.304, D5.305, D5.475 |
 | 2. Room | (the file as a whole) |
 | 3. Posture | D5.306, D5.307 |
 | 4. Case | (the file as a whole) |
 | 5. Coolers and fans | D5.51 |
-| 6. Charging | D5.308, D5.309, D5.310, D5.323, D5.324 |
+| 6. Charging | D5.308, D5.309, D5.310, D5.323, D5.324, D5.476, D5.477 |
 | 7. In order of worth | (the file as a whole) |
 
 ### 07-power-budget.md
@@ -127,9 +127,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. What the phone can shed | D5.9 |
-| 2. What the chip can produce | D5.311 |
+| 2. What the chip can produce | D5.311, D5.478 |
 | 3. What the game needs | D5.312, D5.313, D5.314 |
-| 4. The estimate | D5.352, D5.353, D5.354 |
+| 4. The estimate | D5.352, D5.353, D5.354, D5.479 |
 | 5. How fast the phone heats and cools | D5.315, D5.316, D5.317, D5.318 |
 | 6. Readings that replace the estimate | D18.193, D18.194 |
 
@@ -216,7 +216,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · (d) GPU clock floor | D18.212, D18.213, D18.214 |
 | · The sampler | D5.330, D5.331 |
 | 3. Files and functions | **not cited yet** |
-| 4. Switches | **not cited yet**; staged as TAD23, TCD18 |
+| 4. Switches | D18.216, D18.217 |
 | 5. What must not be touched, and what else the build needs | **not cited yet**; staged as TCD19 |
 | 6. Tests | **not cited yet**; staged as TAD23 |
 | 7. Risks | (inside it) |

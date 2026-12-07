@@ -1,6 +1,6 @@
 # research, link 4: components and licences, report 06's build list, and the runners' trust and maintenance
 
-> **Slice:** `research-link4` · **Prefix:** `KK` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 3 data lines (as staged: 4 of 5) (marked `src` or `repo`)
+> **Slice:** `research-link4` · **Prefix:** `KK` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 5) (marked `src` or `repo`)
 
 The most important finding, re-read in Anka Native's README: like Banana Native, Anka Native's Android app is GPL-3.0-or-later as a whole (most code MIT; its frame generation, its mesh drawing through compute, one shader translator file and the logo script GPL), which the chain records only for Banana Native (D4.23). The licences of the graphics parts report 05 lists were re-read at their sources: DXVK zlib/libpng, libadrenotools BSD 2-Clause, vkd3d-proton LGPL 2.1. Anka's README also confirms its Adreno 840 problems (device lost, issue #5; a black or wrong-coloured world on Qualcomm's driver). Report 06's ranked build list is held as rejected builds (B4.10, B4.13, D4.5, D12.15) and the hand-over procedure as S18.13.
 
@@ -16,15 +16,11 @@ The most important finding, re-read in Anka Native's README: like Banana Native,
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KKD1 | Licences of the graphics parts a combined tool would carry, re-read at their sources: DXVK zlib/libpng (`LICENSE` at the pinned DXVK `736e80be`), libadrenotools BSD 2-Clause (`LICENSE` on bylaws/libadrenotools master, read 5 Dec 2026), vkd3d-proton LGPL 2.1 (`LICENSE` on HansKristian-Work/vkd3d-proton master, read 5 Dec 2026). | [doc] | src | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 6.3 | link 4; adds to D4.23 (GameNative, Dolphin, Wine, FEX); none of the three forces GPL on a shell that calls them |
-| KKD2 | Anka Native's licence (EddizEge/AnkaNative README, main, read 5 Dec 2026): most code is MIT; the frame generation port, the mesh draws through compute, one shader translator file (`InstEmitAmpereMesh.cs`) and the logo script are GPL-3.0-or-later; "The Android app is GPL-3.0-or-later as a whole", its source being the repository at the app's build tag. | [doc] | src | [07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7 | link 4; adds to D4.23 and D18.37 (the same footing as Banana Native); corrects report 06's "MIT" for Anka |
-| KKD3 | Anka Native builds from its repository with `./gradlew --no-daemon -q -PnxGames=0400486024DEC000 -PnxApp=oot -PnxPackEngine=fake apk`, which writes `out/anka-native-oot.apk`; the fake pack engine needs no game data (README, main, read 5 Dec 2026). | [doc] | src | [07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7 | link 4; adds to B4.6 (engines kept as pinned upstream plus patches) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KKL1 | Any build that takes code from either Switch 2 runner's app (Banana Native or Anka Native) is GPL-3.0-or-later and must ship its Corresponding Source; only their MIT files can go elsewhere under MIT. | KKD2, D4.23, D18.37 | link 4 (C4.1) |
 
 ## Open items
 

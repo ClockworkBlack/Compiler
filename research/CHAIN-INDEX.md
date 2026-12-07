@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 194; not cited yet: 73.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 64 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 196; not cited yet: 71.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 62 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -31,7 +31,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Details | (inside it) |
 | · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39 |
 | · 2. Can a closed-source x86-64 Windows game be "recompiled" into an ARM64 APK? | D1.33, D1.34, D1.35, D1.36 |
-| · 3. Winlator-style compatibility layers in late 2026 | **not cited yet**; staged as KBD6, KCD1, KCD2, KCD3 … |
+| · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59 |
 | · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | **not cited yet**; staged as TRD19 |
 | · 5. "Massively downgrading": what you can and can't cut | D1.32 |
 | · 6. Galaxy Z Fold 7 specifics (verified) | **not cited yet**; staged as HD18, KBD1, KBD2, KBD3 … |
@@ -59,7 +59,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
 | · 2.4 Wrappers and architectures | (the file as a whole) |
-| · 2.5 OEM differences (Samsung) | (the file as a whole) |
+| · 2.5 OEM differences (Samsung) | D4.60 |
 | · 2.6 Recommended driver order for the Fold 7 | (the file as a whole) |
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
@@ -151,7 +151,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The recommended build (native Android APK) | D2.40, D2.41, D2.42, D2.43 |
 | Translator work | **not cited yet**; staged as VUD12 |
 | Measurement plan (experiment E-A4, Fold 7) | **not cited yet**; staged as research-link13-01 |
-| Roadmap, hygiene and legal notes | D2.44 |
+| Roadmap, hygiene and legal notes | D2.44, D4.61, D4.62 |
 | Caveats | **not cited yet**; staged as research-nolink |
 | Sources | **not cited yet** |
 
@@ -185,7 +185,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. The tool: architecture, components and roadmap | (inside it) |
 | · 6.1 Pipeline | **not cited yet**; staged as research-link16-01 |
 | · 6.2 Manifest extension (compiler/manifest@2, backward-compatible with @1) | D2.32 |
-| · 6.3 Components and licences | **not cited yet**; staged as KKD1 |
+| · 6.3 Components and licences | D4.63 |
 | · 6.4 Phased roadmap (effort estimates are inferences) | **not cited yet**; staged as research-link2 |
 | · 6.5 Walk-through: OoT: Recompiled v0.6.2 through the tool | D2.32 |
 | 7. Measurement plan | **not cited yet**; staged as research-link1 |
@@ -204,7 +204,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Bottom line | D2.70, D2.72, D2.73, D2.74 |
 | 2. The Android routes in depth | (inside it) |
 | · 2.1 Comparison table | D3.45 |
-| · 2.2 Notes per route | D3.26, D3.46, D3.47, D3.48, D3.49 |
+| · 2.2 Notes per route | D3.26, D3.46, D3.47, D3.48, D3.49, D4.66 |
 | · 2.3 Ranking for the Fold 7 | **not cited yet**; staged as YED7 |
 | 3. Why it is slow and what fixes it | (inside it) |
 | · 3.1 Bottlenecks (Ocarina remake on Adreno 830) | **not cited yet**; staged as KCD10, KCD11 |
@@ -241,7 +241,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
 | · 3.6 Frame generation and upscaling | D2.71 |
-| · 3.7 Stability, trust and maintenance | D3.56, D3.57 |
+| · 3.7 Stability, trust and maintenance | D3.56, D3.57, D4.64, D4.65 |
 | · 3.8 Fold 7 specifics | D3.54 |
 | 4. Build specifications | (inside it) |
 | · 4.1 Anka exported-alias memory (top priority) | **not cited yet**; staged as research-nolink |

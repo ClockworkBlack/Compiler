@@ -42,7 +42,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Small helpers a patch is expected to use | **not cited yet**; staged as VDD2 |
 | 6. Coding style, as the code shows it | **not cited yet**; staged as expert-dxvk-link14-01 |
 | 7. Contributing | **not cited yet**; staged as VED17, VED18 |
-| 8. Licence and third-party code | D4.48 |
+| 8. Licence and third-party code | D4.48, D4.54, D4.55 |
 | Invariants | **not cited yet**; staged as VED19 |
 | Pitfalls | **not cited yet**; staged as VDD2 |
 | How to change it | **not cited yet**; staged as VED20 |

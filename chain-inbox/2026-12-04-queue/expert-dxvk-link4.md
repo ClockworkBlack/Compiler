@@ -1,6 +1,6 @@
 # expert/dxvk, link 4: DXVK's licence and the third-party code in its tree
 
-> **Slice:** `expert-dxvk-link4` · **Prefix:** `VA` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 3 of 3)
+> **Slice:** `expert-dxvk-link4` · **Prefix:** `VA` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 3)
 
 > **Folded into the chain on 6 Dec 2026:** VAD1, VAD2 and VAD3 are chain D4.48; VAL1 is L4.19. VAD1's quotation beyond "plainly marked as such" and VAD2's remark on the BSD notice are not in the note and were left out.
 
@@ -16,8 +16,6 @@ Link 4's licence line (D4.23) names GameNative, Dolphin, Wine, FEX and Banana Na
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| VAD2 | Third-party code in DXVK's own tree: `src/util/sha1/sha1.c` (OpenBSD's SHA-1, '100% Public Domain') and `include/openvr/openvr.hpp` (Valve, a 3-clause BSD `LICENSE` beside it, which asks binary redistributions to reproduce its notice in their documentation). | [doc] | src | [expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 8 | link 4; adds to D4.23 |
-| VAD3 | DXVK's submodules (`.gitmodules`): the MinGW DirectX headers, Khronos Vulkan-Headers and SPIRV-Headers, libdisplay-info (DXVK's branch) and dxbc-spirv, whose `LICENSE` is MIT (Philip Rebohle, 2025); each keeps its own licence file. | [doc] | src | [expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 8 | link 4; adds to D4.23: none of DXVK's parts is GPL, so a DXVK package does not change the licence of GameNative F7 or of the shell |
 
 ## Logic
 

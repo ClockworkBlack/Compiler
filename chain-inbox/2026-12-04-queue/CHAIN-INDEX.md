@@ -171,7 +171,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-fold7-runs, link 5: the phone's heat table, run A and run E (3–4 Dec)
 - **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 4 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 3 data, 1 logic, 2 open items (not in the chain yet)
 
 ### chain-inbox-2026-12-04-merged-branches-link16.md
 
@@ -297,7 +297,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: the end of the 2026 note, the recipes for host-side changes, and the folder's index
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 20 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 19 data, 2 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link3.md
 
@@ -435,9 +435,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dxvk-link4.md
 
 - **Title:** expert/dxvk, link 4: DXVK's licence and the third-party code in its tree
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link10.md
 
@@ -542,7 +542,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
 - **Labels used:** [F7] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 12 data, 2 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link3.md
 
@@ -885,21 +885,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: telling heat from policy, posture, and the tools and open questions of a floor run
 - **Labels used:** [F7] [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-01.md
 
 - **Title:** research/fps, link 7: what to expect, the experiments, and the adaptive caps
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 0 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-02.md
 
 - **Title:** research/fps, link 7: counting, memory, the floor's definition and order, and the earlier ledgers
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link8.md
 

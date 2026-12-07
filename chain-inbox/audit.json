@@ -2569,38 +2569,10 @@
    "from": ""
   },
   {
-   "id": "QAD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.2",
-    "touches D5.33, O9.2: compare before folding in"
-   ],
-   "text": "Run A: thermal status 0 at the save load (headroom 0.71), status 1 10 s later (0.84), status 2 at 35 s (0.92), status 3 at 2 min 55 s (1.00)",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `timeline.tsv` run-a rows",
-   "belongs_to": "link 5: far faster than O9.2's expectation of status 2 within 20 min; compare D5.33 (other phones 2–8 min)",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "D5.33",
-    "O9.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "QAD37",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:26",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2621,7 +2593,7 @@
    "id": "QAD38",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:27",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2646,7 +2618,7 @@
    "id": "QAL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:33",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2667,7 +2639,7 @@
    "id": "QAO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:39",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2690,7 +2662,7 @@
    "id": "QAO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:40",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8679,32 +8651,10 @@
    "from": ""
   },
   {
-   "id": "QZD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `Contributing.md`: 'If a non-trivial part of your contribution is generated using AI, you need to disclose which parts are generated', and no use of LLMs 'to make changes related to the behavior of the emulated console or … to obtain information related to the console'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 1",
-   "belongs_to": "link 19; adds to link 4",
-   "links": [
-    4,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QZD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8725,7 +8675,7 @@
    "id": "QZD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8746,7 +8696,7 @@
    "id": "QZD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8767,7 +8717,7 @@
    "id": "QZD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8788,7 +8738,7 @@
    "id": "QZD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8809,7 +8759,7 @@
    "id": "QZD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8830,7 +8780,7 @@
    "id": "QZD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8851,7 +8801,7 @@
    "id": "QZD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8872,7 +8822,7 @@
    "id": "QZD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8897,7 +8847,7 @@
    "id": "QZD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8918,7 +8868,7 @@
    "id": "QZD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8939,7 +8889,7 @@
    "id": "QZD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8960,7 +8910,7 @@
    "id": "QZD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8981,7 +8931,7 @@
    "id": "QZD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9002,7 +8952,7 @@
    "id": "QZL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9024,7 +8974,7 @@
    "id": "QZL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9043,7 +8993,7 @@
    "id": "QZO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:67",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16032,56 +15982,6 @@
    "from": "VQD6, VOD2, C14.4"
   },
   {
-   "id": "VAD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link4.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "Third-party code in DXVK's own tree: `src/util/sha1/sha1.c` (OpenBSD's SHA-1, '100% Public Domain') and `include/openvr/openvr.hpp` (Valve, a 3-clause BSD `LICENSE` beside it, which asks binary redistributions to reproduce its notice in their documentation).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 8",
-   "belongs_to": "link 4; adds to D4.23",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VAD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link4.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "DXVK's submodules (`.gitmodules`): the MinGW DirectX headers, Khronos Vulkan-Headers and SPIRV-Headers, libdisplay-info (DXVK's branch) and dxbc-spirv, whose `LICENSE` is MIT (Philip Rebohle, 2025); each keeps its own licence file.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 8",
-   "belongs_to": "link 4; adds to D4.23: none of DXVK's parts is GPL, so a DXVK package does not change the licence of GameNative F7 or of the shell",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "VTD1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -19001,36 +18901,10 @@
    "from": ""
   },
   {
-   "id": "WGD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C13.5: compare before folding in"
-   ],
-   "text": "The note's checklist for a private FEX patch: it is marked AI-written, private and not for upstream; its version string carries a private suffix (FEX's version comes from `git describe` unless `OVERRIDE_VERSION` is set); its base (FEX-2611, 2611.1 or main) is named; a code-generation change bumps `FormatVersion`; a new option sets `AffectsCodeGen`; both Windows DLLs build with llvm-mingw; and it gets one run on the phone from a cool start.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 5",
-   "belongs_to": "link 13 (link 4); the form any F7 FEX patch would take; none is planned (C13.5)",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "C13.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "WGD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:35",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19059,7 +18933,7 @@
    "id": "WGD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19080,7 +18954,7 @@
    "id": "WGD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19105,7 +18979,7 @@
    "id": "WGD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19127,7 +19001,7 @@
    "id": "WGD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19152,7 +19026,7 @@
    "id": "WGD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19173,7 +19047,7 @@
    "id": "WGD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19194,7 +19068,7 @@
    "id": "WGD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19215,7 +19089,7 @@
    "id": "WGD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19242,7 +19116,7 @@
    "id": "WGL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19264,7 +19138,7 @@
    "id": "WGL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25343,58 +25217,10 @@
    "from": "Cool starts, build 4"
   },
   {
-   "id": "XVL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FPS README's \"Ocarina only from hot starts\" no longer holds: run A started at headroom 0.70 and still reached status 3 within about 3 minutes, Link's house at 21.9 fps median under a 30 cap (RD18–RD21); with a clip-on cooler the same room held 29–30 fps at status 0 (RD31). A light scene at 30 on the bare phone is therefore not \"likely\" as C5.4 says; it needs moving air or a cooler.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: contradicts C5.4's \"30 in light scenes (likely)\" (the chain line is older)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "C5.4",
-    "C7.1",
-    "L5.16"
-   ],
-   "from": "XVD9, C5.4, C7.1, L5.16"
-  },
-  {
-   "id": "XWL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "\"Start cool\" makes a run valid but does not keep the bare phone cool: from headroom 0.70 the game reached status 2 in 35 s and status 3 in under 3 minutes, and held it for the rest of a roughly 30-minute run (RD18–RD20, staged). So the reports' \"30 in interiors and light scenes is likely from a cool start\" (FPS 01 and 03, bottom lines) no longer holds on the bare phone (Link's house 21.9 fps, RD21); moving air or a cooler is what held 30 there (RD31). Same finding as XVL3 in this queue.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: contradicts C5.4's \"30 in light scenes (likely)\" (the chain line is older); link 7: C7.1",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "C5.4",
-    "C7.1",
-    "D5.6"
-   ],
-   "from": "XWD5, D5.6, C5.4, C7.1"
-  },
-  {
    "id": "XWL5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25411,34 +25237,6 @@
     "D6.23"
    ],
    "from": "XWD2, D6.23, C6.4"
-  },
-  {
-   "id": "XXL5",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.2"
-   ],
-   "text": "The village figures of 3–4 Dec are for Draw distance Auto. Draw distance 150 is Medium, which FPS 03 finds works in Hyrule Field but barely changes the market, so whether 150 brings the village to 20 at the top clocks is unmeasured; the staged run C (RO1: Draw distance Short, Fog at the cut Light, Shadow range Medium) is the next read, and a run A at the plan's own settings is not needed for that question.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5: O9.2 (answered for Auto only); link 7: L7.16",
-   "links": [
-    5,
-    6,
-    7,
-    9
-   ],
-   "touches": [
-    "D6.8",
-    "L7.16",
-    "O9.2"
-   ],
-   "from": "XXD6, D6.8, L7.16"
   },
   {
    "id": "WZD4",
@@ -30208,31 +30006,6 @@
    "from": ""
   },
   {
-   "id": "NXD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link13.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "The probe is the kit's own code, licensed LGPL 2.1 or later like Wine (the source file's header)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"How it is built\"",
-   "belongs_to": "link 4; adds to D4.23",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "NYD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -30627,38 +30400,10 @@
    "from": "TLD2, TLD7, TLD8, D18.46, D18.47, D5.27"
   },
   {
-   "id": "TJD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27: compare before folding in"
-   ],
-   "text": "Settings › Display › Motion smoothness set to Standard caps the panel at 60 Hz, not at 30 (GSMArena's Fold 7 review, 18 Jul 2025: \"The standard caps the refresh rate to 60Hz\"). On a Galaxy Z Fold 8 Ultra with One UI 9 the setting is made per screen, by one guide of 12 Nov 2026 (\"It only covers the main screen, so close the phone and repeat the change if you want the cover screen to match\"); evidence W2's re-check could not open that guide again, and nothing says how One UI 8.0 on the Fold 7 behaves. Read in evidence W10, \"Found by the re-check\", and evidence W2's notes on row W2-9.",
-   "labels": [
-    "[other]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 5, also link 7; new: the setting is in no chain line; it would hold the panel at 60 Hz where D18.27 read about 120; staged XUD2 records FPS 01's other advice (Adaptive)",
-   "links": [
-    5,
-    7,
-    18
-   ],
-   "touches": [
-    "D18.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TJD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30683,37 +30428,10 @@
    "from": ""
   },
   {
-   "id": "TJD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.47, S5.4: compare before folding in"
-   ],
-   "text": "More on Samsung's per-game clock limiter than D5.47 holds: Samsung's Good Lock team announced per-game CPU and GPU settings for One UI 8.5 on 21 Jan 2026; Game Booster+ 2.0.00.29, whose change list names \"AP clock limitation\", was reported rolling out \"to eligible Galaxy devices\" on 16 Apr 2026; a guide updated on 23 Oct 2026 says not every feature appears on every Galaxy and that \"Changing these settings can cause the game to restart when you save them\". No source shows the limiter on a Fold 7, Samsung does not say what the sliders mean in MHz, and \"ceiling\" is the press's word (Samsung's is a performance range). Read in evidence W2's notes on row W2-5.",
-   "labels": [
-    "[vendor]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 6",
-   "belongs_to": "link 5; adds the dates, the eligibility caveat and the restart on saving to D5.47 and S5.4",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.47",
-    "S5.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TJL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30739,7 +30457,7 @@
    "id": "TJL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30766,7 +30484,7 @@
    "id": "TJO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31171,35 +30889,10 @@
    "from": "a session that can reach the project's site; no phone"
   },
   {
-   "id": "TAD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.24: compare before folding in"
-   ],
-   "text": "Where the overlay dot's CPU marks come from, in the runner's own source comment (`Overlay.java`, lines 44–53, github.com/Kaoz625/BananaNative at tag v0.3.54): on the project's Honor PNM-N49 (an Adreno 840 phone; cpu0–5 up to 3.63 GHz, cpu6–7 up to 4.61 GHz) the game, which the comment does not name, runs 30 fps with the main cluster at 2.5 GHz or more and drops to 20 fps at the 2.0–2.23 GHz caps (55–61 %) that phone sets once warm while its thermal status still reads 1. The comment sets the yellow mark, headroom 0.85, beside that phone's 0.69–0.75 at full clocks.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"The start check\"",
-   "belongs_to": "link 5; adds to D5.24 (the dot's rules): the 65 % and 85 % marks were set on another phone's clock steps, one more reason not to go by the dot on this one",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.24"
-   ],
-   "from": ""
-  },
-  {
    "id": "TAD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31226,7 +30919,7 @@
    "id": "TAD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31254,7 +30947,7 @@
    "id": "TAD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31280,7 +30973,7 @@
    "id": "TAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31307,7 +31000,7 @@
    "id": "TAL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31333,7 +31026,7 @@
    "id": "TAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31354,7 +31047,7 @@
    "id": "TAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31371,7 +31064,7 @@
    "id": "TAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31394,7 +31087,7 @@
    "id": "TAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31417,89 +31110,10 @@
    "from": "the stored log of a later session"
   },
   {
-   "id": "TBD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O9.8, S5.2: compare before folding in"
-   ],
-   "text": "Tom's Guide (4 Aug 2026) filmed a reviewer's Fold 7 beside a Galaxy Z Fold 8 Ultra with a thermal camera in a stress test of about ten minutes. Open, the heat on both foldables began at the camera bar and stayed mostly on that side, \"with minimal transference over to the left half\" (\"the heat struggled to bypass the hinge\"), before \"slowly spreading out over both halves\". Folded, the cover screens read 30 °C at 4 minutes and 35–37 °C near 10, front face only, with no scores.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
-   "belongs_to": "link 5; quotes read in evidence W1 (row W1-2) and W10 (row W10-1); adds to XVD6 and XUD7 (staged: 40 °C at about 80 s open) that the hinge keeps the heat in one half for the first ten minutes; S5.2, run D (O9.8)",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "O9.8",
-    "S5.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, D5.35, D7.12, O10.9: compare before folding in"
-   ],
-   "text": "In Samsung's battery driver for the Galaxy S25+ (same chip; public mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfeb`, under `kernel_platform/msm-kernel/drivers/battery/common/`) the \"LRP\" temperature that the charge-current steps follow is not a sensor the driver reads. The header defines it as \"Linear Regression for Predicting Surface Temperature, this value is from SSRM\" (`sec_battery.h` line 1083). It arrives through the battery device's `lrp` attribute, whose store routine takes −20.0 to 90.0 °C (`sec_battery_sysfs.c` lines 323 and 4832–4838); the driver starts it at 0 and copies the battery temperature into it only on a board that sets `battery,lrpts_by_batts` (`sec_battery.c` lines 3789–3790 and 10324), which the S25+ board file does not. So the steps follow a surface estimate that Samsung's own service works out and writes into the kernel. Not the Fold 7's own source.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
-   "belongs_to": "link 5 and link 10; gives the meaning of \"LRP\" that GD24 and HD7 (staged) could not find, and shows the node HX22 (rejected) was after does exist in this driver; SSRM is the service D7.12 names (`com.sec.android.sdhms`); adds to D5.35 and run G (D5.31): the steps of TED4 (staged in this batch) follow that estimate, not the battery sensor; the Fold 7's own source waits on O10.9",
-   "links": [
-    5,
-    7,
-    10
-   ],
-   "touches": [
-    "D5.31",
-    "D5.35",
-    "D7.12",
-    "O10.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "One tuner's power table for the Snapdragon 8 Elite, read at its source (public repository `helloklf/scheduler`, ref `master`, `scene9/9.0/ep/sun/8GEN4`): its columns are clock and whole-device power. The performance-core table is headed `mix2 6t` (six threads; the file explains neither word) and runs from 1.7 W at 748,800 kHz to 4.8 W at 2,400,000 and \"10w+\" at 3,321,600. The prime-core table (1.4 W at 1,017,600 kHz, 3.5 W at 2,438,400, 10 W at 4,089,600) states no thread count. The clock lists are the standard chip's (prime cores up to 4,320,000 kHz, GPU up to 1,100 MHz), not the Galaxy part's 4,473 and 1,200 MHz, and the file names no phone, load or meter. A note in it says six cores at 748,800 kHz perform about like four at 1,152,000, the four drawing slightly less.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 2",
-   "belongs_to": "link 5; confirms the rows of GD75 and XGD12 (staged) at the source and corrects their \"prime pair\": XGD12's and XGL4's per-core watts rest on an assumed two threads; link 10; the same file's GPU clock list is staged in this batch as ULD12",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TBD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31527,7 +31141,7 @@
    "id": "TBD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31551,111 +31165,10 @@
    "from": ""
   },
   {
-   "id": "TBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Flat out, a phone with this chip draws 13.8 to 16.7 W (a Galaxy S25 Ultra), 3.9 to 4.8 times the body's best estimate of 3.5 W (3.5 to 5.6 times across 3 to 4 W). Sustained play therefore has to sit near a quarter of full power on any phone with this chip; the Fold 7's thin body leaves the smallest margin.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.4, C5.4); TND8 and TNL2 of this batch add that those watts were read at the plug at full brightness, so the multiple is an upper bound",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.4",
-    "D5.9",
-    "L5.4"
-   ],
-   "from": "D5.9"
-  },
-  {
-   "id": "TBL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At the Odin 3's 29 million GPU cycles a frame, 30 fps needs about 880 million cycles a second: 98 % of the 900 MHz step, 84 % of 1,050 MHz and 73 % of this phone's 1,200 MHz, all the time, which report 12 prices at about 10 W. The phone's own village view needs about twice that work a frame (56 to 58 million cycles; XVL1, staged), about 1.7 billion cycles a second at 30 fps, more than the top clock gives: there 30 fps is out of reach at any clock.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.14, C5.4); link 7 (C7.1)",
-   "links": [
-    5,
-    7,
-    11
-   ],
-   "touches": [
-    "C5.4",
-    "C7.1",
-    "D11.3",
-    "D5.10",
-    "D5.21",
-    "L5.14"
-   ],
-   "from": "D5.21, D5.10, D11.3"
-  },
-  {
-   "id": "TBL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Folded, both outer faces of the chip's half get hot (42.1 and 42.5 °C), so hands, clamps and a case must stay off the top of the cover screen as well as the back. Open, the heat stays in the camera-side half for the first ten minutes, so unfolding adds little shedding at first, but it frees both faces of the hot half and leaves the other half cool to hold. The hottest back cell is at the top on the hinge side, not the camera island: that is where a cooler's plate belongs, and a telescopic controller clamped over that edge covers the hot spot.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (S5.1, S5.2; run D of O9.8)",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "O9.8",
-    "S5.1",
-    "S5.2"
-   ],
-   "from": "TBD2, TBD3, TBD9, S5.1, S5.2"
-  },
-  {
-   "id": "TBL6",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the same-chip driver the kernel does not work out the temperature its charge steps follow: Samsung's service writes it in (TBD14). So a kernel source package for the Fold 7 can give this phone's step table but not how the estimate is made, and the battery temperature that `dumpsys battery` prints is not the number the steps follow. It is a second case, read in source, of the pattern the chain infers for the CPU caps: Samsung's heat manager in user space decides and the kernel carries it out.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.26, D5.35); link 10 (O10.9; TEO2 of this batch)",
-   "links": [
-    5,
-    7,
-    10
-   ],
-   "touches": [
-    "D5.35",
-    "D7.12",
-    "L5.26",
-    "O10.9"
-   ],
-   "from": "TBD14, TBD31, L5.26, D7.12"
-  },
-  {
    "id": "TBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31676,7 +31189,7 @@
    "id": "TBO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31697,7 +31210,7 @@
    "id": "TBO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31721,7 +31234,7 @@
    "id": "TBO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31924,39 +31437,10 @@
    "from": ""
   },
   {
-   "id": "TCD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.31, D6.29, S4.1: compare before folding in"
-   ],
-   "text": "Banana Native has a live control file that the chain, STATE.md and the kit do not mention. In v0.3.54 (`dm/gfx/vk_android/vka_ctl.c`, lines 1–10; `dm/host/hle_hid.c`, lines 207–262; `GameActivity.java`, line 823; `SidePanel.java`, lines 745 and 778–785; public mirror Kaoz625/BananaNative, tag `v0.3.54`) the launcher points the host at `ctl.txt` in the app's external files folder, beside `env.txt`. The host looks at the file every 100 ms and obeys each line appended to it while the game runs: `env KEY=VALUE` (a live switch changes at the next frame), `capture <n>` (one log line of counts for each of the next n frames), `stats`, `fps <n>` (the frame rate cap), button presses, `drag` and `screenshot`. Each answer is a log line that starts `[vk] ctl:`. The in-game panel's live rows write the same file; a line `DM_CTL=` in `env.txt` turns it off.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 4",
-   "belongs_to": "link 18, also link 4; adds to D4.31 and S4.1 (the switch files read at a start) and to D6.29 (the in-game panel): a third file, read during play, through which a computer could change a live switch or mark the log inside one cool session (TCO1); `research/objects/04-test-and-diagnosis.md` names upstream's script for it and calls it unverified on One UI",
-   "links": [
-    4,
-    6,
-    18
-   ],
-   "touches": [
-    "D4.31",
-    "D6.29",
-    "S4.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31985,7 +31469,7 @@
    "id": "TCL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32009,7 +31493,7 @@
    "id": "TCL7",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32036,7 +31520,7 @@
    "id": "TCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32053,7 +31537,7 @@
    "id": "TCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32648,36 +32132,10 @@
    "from": ""
   },
   {
-   "id": "TGD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10: compare before folding in"
-   ],
-   "text": "Report 12's watt estimate for the Fold 7 is a fixed part of about 0.9 W (screen at moderate brightness, radios, audio, memory) plus two shares per case, GPU with memory and CPU. Menus, title and movie at 30 fps: under 0.2 W and 0.5–1.0 W. Outdoors at 30 fps (GPU near 1,050 MHz, two threads near 3 GHz): 6–8 W and 2.6–3.6 W. Outdoors at a 20 cap with the clocks free (GPU 660–734 MHz, threads near 2 GHz): 1.4–2.7 W and 1.3–2.0 W. The same with 40 % less GPU work a frame (GPU 443–525 MHz): 0.8–1.4 W and 1.3–2.0 W. The parts add up to the totals the chain holds. The worked table is in research notes that are not stored, so only the report was read.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
-   "belongs_to": "link 5, also link 7; adds to D5.10 (the totals) where each total's watts sit, so a battery reading can be set against one part: the GPU with memory is 39–48 % of the 20-cap case and 63–64 % of the 30 fps case",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TGD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32705,7 +32163,7 @@
    "id": "TGD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32732,34 +32190,10 @@
    "from": ""
   },
   {
-   "id": "TGL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The estimate's 20-cap outdoor case assumed the GPU would settle at 660–734 MHz with 20 fps reached (TGD7). Neither happened in the phone's first session with a battery reading, run E: 27 % of the 17.1 Wh battery in 34 minutes is about 8.1 W (QAD35), the floor sat at `KGSL 100 % (0)` on every line of play (QAD23), the dense view ran about 12 fps with the GPU busy 48.6 ms a frame under a 1,200 MHz cap (QAD31), and about 13 of the 34 minutes were Link's house at a 30 cap (QAD30). So the 8.1 W, 1.5 to 2.3 times the case's 3.6–5.6 W and 2.3 times the 3.5 W budget, does not test the case: the session as played sat between the 20-cap and the 30 fps cases, with the cooler carrying the difference. A like-for-like check of the GPU share needs a battery reading per scene, with the clock the GPU really ran at beside it [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.4, D5.10); link 7",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.10",
-    "D5.9",
-    "L5.4"
-   ],
-   "from": "TGD7, TGD8, QAD35, QAD23, QAD30, QAD31, D5.9, D5.10"
-  },
-  {
    "id": "TGL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link7.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36170,35 +35604,10 @@
    "from": ""
   },
   {
-   "id": "LCD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.27: compare before folding in"
-   ],
-   "text": "Android 16's broadcast path adds `FLAG_EXCLUDE_STOPPED_PACKAGES` to every broadcast (\"By default broadcasts do not go to stopped apps\", `services/core/java/com/android/server/am/BroadcastController.java` line 921–922), and `Intent.FLAG_INCLUDE_STOPPED_PACKAGES`, set by the sender, overrides it (\"If both of these flags are set, this one wins … such as broadcasts\", `core/java/android/content/Intent.java` lines 7193–7203). Whether a component-addressed broadcast is filtered the same way was not read. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; untested on One UI",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"L1. Android 16 explicit broadcasts and certificate pinning\"",
-   "belongs_to": "link 4; adds to D4.27 and GMD8, GML6: an app that was never opened or was force-stopped (an F7 build installed but not yet started) may miss the status broadcast unless the sender sets the include flag",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "LCD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36219,7 +35628,7 @@
    "id": "LCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36240,7 +35649,7 @@
    "id": "LCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36267,7 +35676,7 @@
    "id": "LCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41880,56 +41289,6 @@
    "from": ""
   },
   {
-   "id": "USD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link13.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34: compare before folding in"
-   ],
-   "text": "Winlator Ludashi 5.0 came out on 13 Nov 2026 and its hotfix on 28 Nov 2026 (\"Fixed empty-window composition in X++ addressing black overlays in games\"), the newest release on 3 Dec 2026 (release feed quoted in the horizon verification, row horizon-44).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"5. Translation layers and the apps\", under Cited Findings",
-   "belongs_to": "link 4; adds to D4.34 (the other front-ends change nothing for the Fold 7)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "USD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link13.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34: compare before folding in"
-   ],
-   "text": "WinNative's newest release on 3 Dec 2026 was still v0.8.0-beta of 12 Oct 2026; its WN-Turnip builds later appear on Adreno 830 phones in FauxVkDB (release feed quoted in the horizon verification, row horizon-44).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"5. Translation layers and the apps\", under Cited Findings",
-   "belongs_to": "link 4; adds to D4.34",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "UUD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -47094,33 +46453,10 @@
    "from": "TPD8, C11.5, O9.6"
   },
   {
-   "id": "TPL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Notebookcheck's three Wild Life figures (best 129.7, mean 77.4, lowest 66.8 fps) bound the Fold 7's fall without a model, if the run falls steadily from a best first loop: at most 96.6 fps by loop 6, 83.4 by loop 10 (within a quarter of the floor) and 77.5 by loop 15. They do not show the curve's shape: a sharp drop after loop 1 and a straight taper fit the same numbers, and the fitted time constant is no property of a phone (the same fit gives a Magic7 Pro 7.9 loops in Wild Life and 3.6 in Steel Nomad Light). So \"most of the drop comes in the first minutes\" is a bound, not a measured timeline",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.8)",
-   "links": [
-    5,
-    11
-   ],
-   "touches": [
-    "D11.40",
-    "D5.8"
-   ],
-   "from": "D11.40, XUD6"
-  },
-  {
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48744,36 +48080,10 @@
    "from": ""
   },
   {
-   "id": "KBD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34, D4.4: compare before folding in"
-   ],
-   "text": "Winlator Cmod (coffincolors; Stredohori's build repository) shipped builds that spoof package names to trigger phones' hidden performance modes; that build repository was archived on 12 May 2026",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5",
-   "belongs_to": "link 4; adds to D4.34 (Cmod among the front-ends) and D4.4 (spoofing leaves Samsung's clamp)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.34",
-    "D4.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48798,7 +48108,7 @@
    "id": "KBD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48824,7 +48134,7 @@
    "id": "KBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48845,7 +48155,7 @@
    "id": "KBD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48866,7 +48176,7 @@
    "id": "KBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48892,7 +48202,7 @@
    "id": "KBD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48918,7 +48228,7 @@
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48943,7 +48253,7 @@
    "id": "KBD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48964,7 +48274,7 @@
    "id": "KBD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -48992,7 +48302,7 @@
    "id": "KBD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49018,7 +48328,7 @@
    "id": "KBD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49043,7 +48353,7 @@
    "id": "KBD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49070,7 +48380,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49095,7 +48405,7 @@
    "id": "KBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49118,7 +48428,7 @@
    "id": "KBL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49143,7 +48453,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49157,86 +48467,10 @@
    "from": "a desk read"
   },
   {
-   "id": "KCD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34: compare before folding in"
-   ],
-   "text": "GameHub (GameSir, closed source) was at v6.3.2 on 21 Oct 2026 and on Google Play, with 5 million users (70–80 % in China) as of Nov 2025 per The Memory Core; its original APK asked for location, microphone, camera and contacts and bundled Firebase, Umeng and JPush trackers",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-   "belongs_to": "link 4; adds to D4.34 (GameHub does not change the choice)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KCD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34: compare before folding in"
-   ],
-   "text": "Official Winlator v11.2.0 beta (19 Aug 2026) added a Steam memory-saving option, a run-as-foreground-service option and an updated Turnip",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-   "belongs_to": "link 4; adds to D4.34 (Winlator 11.2.0)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KCD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.8: compare before folding in"
-   ],
-   "text": "A YouTube test on a Galaxy S25 Ultra called GTA V \"completely unplayable\" on official Winlator 11",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-   "belongs_to": "link 4; with D1.8 (the S25 Ultra's GameNative telemetry)",
-   "links": [
-    1,
-    4
-   ],
-   "touches": [
-    "D1.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49263,7 +48497,7 @@
    "id": "KCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49289,7 +48523,7 @@
    "id": "KCD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49314,7 +48548,7 @@
    "id": "KCD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49339,7 +48573,7 @@
    "id": "KCD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49360,7 +48594,7 @@
    "id": "KCD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49386,7 +48620,7 @@
    "id": "KCD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49412,7 +48646,7 @@
    "id": "KCD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49439,7 +48673,7 @@
    "id": "KCD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49464,7 +48698,7 @@
    "id": "KCD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49485,7 +48719,7 @@
    "id": "KCD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49513,7 +48747,7 @@
    "id": "KCD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49538,7 +48772,7 @@
    "id": "KCD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49564,7 +48798,7 @@
    "id": "KCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49590,7 +48824,7 @@
    "id": "KCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49615,7 +48849,7 @@
    "id": "KCD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49641,7 +48875,7 @@
    "id": "KCD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49666,7 +48900,7 @@
    "id": "KCD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49693,7 +48927,7 @@
    "id": "KCD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49719,7 +48953,7 @@
    "id": "KCD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49745,7 +48979,7 @@
    "id": "KCD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49766,7 +49000,7 @@
    "id": "KCD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49787,7 +49021,7 @@
    "id": "KCD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49813,7 +49047,7 @@
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49839,7 +49073,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50514,35 +49748,10 @@
    "from": ""
   },
   {
-   "id": "KDD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.32: compare before folding in"
-   ],
-   "text": "Hokkaido, an Android Switch 2 emulator, carries Banana Native as a second engine since 0.7.0, sharing its screens, driver, saves and settings, and lists Ocarina as playable on a Galaxy S26 (Xclipse GPU)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 4; adds to D4.32 (Hokkaido's engine choice)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50569,7 +49778,7 @@
    "id": "KDD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50595,7 +49804,7 @@
    "id": "KDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50621,7 +49830,7 @@
    "id": "KDD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50647,7 +49856,7 @@
    "id": "KDD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50672,7 +49881,7 @@
    "id": "KDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50700,7 +49909,7 @@
    "id": "KDD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50721,7 +49930,7 @@
    "id": "KDD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50747,7 +49956,7 @@
    "id": "KDD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50768,7 +49977,7 @@
    "id": "KDD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50794,7 +50003,7 @@
    "id": "KDD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50820,7 +50029,7 @@
    "id": "KDL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50844,7 +50053,7 @@
    "id": "KDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51145,60 +50354,10 @@
    "from": ""
   },
   {
-   "id": "UZD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "Zelda64Recomp is licensed GPL version 3 (COPYING on its dev branch, read 4 Dec 2026), so a modified build that is distributed must carry its source",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"Roadmap, hygiene and legal notes\"",
-   "belongs_to": "link 4; adds to D4.23 (licences of the parts)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "The ReXGlue SDK's LICENSE (main, read 4 Dec 2026) is a BSD 3-clause licence, with portions derived from the Xenia project",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"Roadmap, hygiene and legal notes\"",
-   "belongs_to": "link 4; adds to D4.23",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51219,7 +50378,7 @@
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51240,7 +50399,7 @@
    "id": "UZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51263,7 +50422,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51378,107 +50537,6 @@
     "D1.12"
    ],
    "from": "KJD1, D1.12, D1.1"
-  },
-  {
-   "id": "KKD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ],
-   "text": "Licences of the graphics parts a combined tool would carry, re-read at their sources: DXVK zlib/libpng (`LICENSE` at the pinned DXVK `736e80be`), libadrenotools BSD 2-Clause (`LICENSE` on bylaws/libadrenotools master, read 5 Dec 2026), vkd3d-proton LGPL 2.1 (`LICENSE` on HansKristian-Work/vkd3d-proton master, read 5 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 6.3",
-   "belongs_to": "link 4; adds to D4.23 (GameNative, Dolphin, Wine, FEX); none of the three forces GPL on a shell that calls them",
-   "links": [
-    4
-   ],
-   "touches": [
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KKD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.37, D4.23: compare before folding in"
-   ],
-   "text": "Anka Native's licence (EddizEge/AnkaNative README, main, read 5 Dec 2026): most code is MIT; the frame generation port, the mesh draws through compute, one shader translator file (`InstEmitAmpereMesh.cs`) and the logo script are GPL-3.0-or-later; \"The Android app is GPL-3.0-or-later as a whole\", its source being the repository at the app's build tag.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7",
-   "belongs_to": "link 4; adds to D4.23 and D18.37 (the same footing as Banana Native); corrects report 06's \"MIT\" for Anka",
-   "links": [
-    4,
-    18
-   ],
-   "touches": [
-    "D18.37",
-    "D4.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KKD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B4.6: compare before folding in"
-   ],
-   "text": "Anka Native builds from its repository with `./gradlew --no-daemon -q -PnxGames=0400486024DEC000 -PnxApp=oot -PnxPackEngine=fake apk`, which writes `out/anka-native-oot.apk`; the fake pack engine needs no game data (README, main, read 5 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7",
-   "belongs_to": "link 4; adds to B4.6 (engines kept as pinned upstream plus patches)",
-   "links": [
-    4
-   ],
-   "touches": [
-    "B4.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KKL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Any build that takes code from either Switch 2 runner's app (Banana Native or Anka Native) is GPL-3.0-or-later and must ship its Corresponding Source; only their MIT files can go elsewhere under MIT.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 4 (C4.1)",
-   "links": [
-    4,
-    18
-   ],
-   "touches": [
-    "C4.1",
-    "D18.37",
-    "D4.23"
-   ],
-   "from": "KKD2, D4.23, D18.37"
   },
   {
    "id": "KLD2",
@@ -65524,13 +64582,13 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 64,
+   "staged": 62,
    "nothing to fold in": 7
   },
   "kit/wine": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 3,
+   "staged": 2,
    "nothing to fold in": 0
   },
   "kit/gamenative": {
@@ -65560,7 +64618,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 44,
+   "staged": 43,
    "nothing to fold in": 8
   },
   "research/13-banana-native": {
@@ -65596,13 +64654,13 @@
   "research/14-gemini-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 25,
+   "staged": 23,
    "nothing to fold in": 1
   },
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 110,
+   "staged": 105,
    "nothing to fold in": 8
   },
   "research/fps": {
@@ -65650,7 +64708,7 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 88,
+   "staged": 87,
    "nothing to fold in": 1
   },
   "expert/dxvk": {
@@ -65662,7 +64720,7 @@
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 100,
+   "staged": 99,
    "nothing to fold in": 0
   },
   "expert/mesa": {
