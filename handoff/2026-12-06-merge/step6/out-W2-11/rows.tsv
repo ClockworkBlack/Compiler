@@ -18,3 +18,4 @@ L14.5	ok	chain show D14.11, D14.12, D14.9, D17.3, D14.32, L14.31, L14.42, L14.56
 L14.6	ok	chain show D14.19, D14.22, L14.55	none	none
 L14.10	ok	chain show D14.14, L7.8, D14.13, D14.43, L14.47	none	none
 L14.14	ok	chain show D14.21, D14.22, D14.23, D14.24, D14.41, D14.25, D15.20, L12.44	none	none
+L14.15	stale	chain show D14.25, C7.8, L14.34, L14.70, L20.39, C20.12	The order checks out against D14.25, but "Each arm needs three runs (C7.8)" no longer matches its own ground: C7.8 now reads "an A/B needs at least four runs per arm, or six pairs, in ABBA or randomised order, each of 21 minutes or more (L7.19, L20.39)"; L20.39: "four runs per arm or more, not three: with three an exact two-sided rank test cannot go below p = 0.10". No mark on L14.15.	Replace "Each arm needs three runs (C7.8)." with "Each arm needs at least four runs, or six pairs, in ABBA or randomised order (C7.8)."
