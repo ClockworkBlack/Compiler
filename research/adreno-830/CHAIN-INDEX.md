@@ -153,7 +153,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D5.384 |
+| Claims | D3.61, D5.384 |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | (the file as a whole) |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |

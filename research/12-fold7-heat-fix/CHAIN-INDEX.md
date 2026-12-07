@@ -671,7 +671,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | L2: The runner's GPU clock floor | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | L3: What the runner does about heat on Android, and a heat governor for our build | **not cited yet** |
 | L4: Where the runner uses the CPU, and the cool profile | **not cited yet**; staged as research-12-fold7-heat-fix-link3 |
-| L5: The runner project's own guidance and device reports | D5.286, D5.287, D18.163, D18.164, D18.182, D18.183, D18.184 |
+| L5: The runner project's own guidance and device reports | D3.37, D5.286, D5.287, D18.163, D18.164, D18.182, D18.183, D18.184, D18.215 |
 | L6: What this repository already said and measured | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W1: The Fold 7 as hardware | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W2: Samsung's settings on One UI 8 | **not cited yet**; staged as TFD1 |
@@ -680,7 +680,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | W5: Chip power and the thermal budget | **not cited yet**; staged as TFD5 |
 | W6: Charging and battery heat | **not cited yet**; staged as TED1 |
 | W7: Coolers, fans, cases | D5.351 |
-| W8: What the emulation community does about heat | D5.288, D5.289, D5.290, D5.291, D5.292, D5.293, D18.185 |
+| W8: What the emulation community does about heat | D3.38, D3.39, D3.40, D3.41, D3.42, D5.288, D5.289, D5.290, D5.291, D5.292, D5.293, D18.185 |
 | W10: Folded against unfolded, and display power | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W11: Hidden heat sources and cooling down | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W12: Firmware and driver state of the SM-F966U1 | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |

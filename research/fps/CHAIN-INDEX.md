@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 43; not cited: 3.
-- Sections: 494; in the chain: 307; not cited yet: 187.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 172 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 308; not cited yet: 186.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 171 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -601,7 +601,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet**; staged as TWD5 |
 | · B. Lever effects | **not cited yet**; staged as TMD4, TYD5 |
 | · C. Sibling runners on Adreno 830 | **not cited yet**; staged as TRD17, UBD1, UBD2, UBD3 … |
-| Every frame-rate or pacing setting (exact names) | **not cited yet**; staged as TFD3, UCD1, UCD2, UCD3 … |
+| Every frame-rate or pacing setting (exact names) | D3.62 |
 | Levers | **not cited yet**; staged as TPD1, TPD2, TPD3, TPD4 |
 | Contradictions with the earlier reports | **not cited yet**; staged as XSD1 |
 | Dead ends | **not cited yet**; staged as TWD6, TWD7 |

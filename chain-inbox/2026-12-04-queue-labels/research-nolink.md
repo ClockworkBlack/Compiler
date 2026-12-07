@@ -1,6 +1,6 @@
 # research, no link: caveats, open questions and housekeeping of reports 01, 02, 04, 06, 07, 10 and 11
 
-> **Slice:** `research-nolink` · **Prefix:** `KA` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (marked `src` or `repo`)
+> **Slice:** `research-nolink` · **Prefix:** `KA` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 2) (marked `src` or `repo`)
 
 These sections are caveats, open questions, specs of rejected builds and repository housekeeping; nearly every fact in them is already in the chain or staged. Two small facts about Anka Native are new, one re-read in its README. Report 07's guess at the phone's driver version is overturned by the phone's own log.
 
@@ -28,8 +28,6 @@ These sections are caveats, open questions, specs of rejected builds and reposit
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KAD1 | Anka Native turned off its external control commands in 0.2.2 (its issue #7) for security, so a PC-side tool cannot drive it from outside; packs reach it by `adb push` and the in-app Import pack | [doc] | report | [research/07](../../research/07-closing-open-challenges-banana-anka.md), section 4.2 | link 3; adds to D4.5 (PC-side prepare) |
-| KAD2 | Anka Native's releases carry the APK (`anka-native-<version>.apk`, app id `dev.ankanative.android`) and a `SHA256SUMS.txt` to check it, and the README says to download only from the repository's Releases (EddizEge/AnkaNative README, main, read 4 Dec 2026) | [doc] | src | [research/07](../../research/07-closing-open-challenges-banana-anka.md), section 8 | link 3; adds to D3.18 |
 
 ## Logic
 

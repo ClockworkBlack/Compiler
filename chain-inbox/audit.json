@@ -29292,32 +29292,10 @@
    "from": ""
   },
   {
-   "id": "ZED20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK-native (upstreamed in 2.0) builds `libdxvk_d3d11.so` and siblings with soname version `0.` + major + two-digit minor + two-digit patch (3.2.0 → `.so.0.30200`); `DXVK_WSI_DRIVER` must be set off Windows (\"DXVK_WSI_DRIVER environment variable unset\" is fatal, `src/wsi/wsi_platform.cpp`); XCB and Wayland backends replaced Xlib on 18 Nov 2026, and the Wayland backend reports a fixed 1920×1080@60 mode. Releases up to 3.1.1 attach a Steam Runtime sniper native tarball; 3.2's assets show only the Windows tarball.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/15](../../research/upstream-dxvk/15-build-packaging-native-arm64x.md), section 5",
-   "belongs_to": "link 14, also link 2 (a native Linux ARM64 port could use DXVK-native)",
-   "links": [
-    2,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZED21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -29342,7 +29320,7 @@
    "id": "ZEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:57",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31248,38 +31226,10 @@
    "from": "the phone with an empty cache (not worth forcing: it comes with the next reinstall or firmware update); a computer to read the log"
   },
   {
-   "id": "THD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.16, D3.19: compare before folding in"
-   ],
-   "text": "A Galaxy S25 player wrote on Banana Native's issue 636 on 25 Nov 2026 that in Ocarina's Kokiri Forest \"i was getting 30fps and now between 9-17\". The quote gives no app version, driver, cap, thermal reading or log. Read in evidence L5's re-check notes (row L5-2 and \"Found by the re-check\"); the issue page was not opened for this slice.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 3, also link 5; beside D3.19 (Galaxy S25 log medians of 30 and 47.9 fps) and D18.16: a same-chip Samsung phone can also sit under 20 fps in the forest; the cause is not stated",
-   "links": [
-    3,
-    5,
-    18
-   ],
-   "touches": [
-    "D18.16",
-    "D3.19"
-   ],
-   "from": ""
-  },
-  {
    "id": "THD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31304,7 +31254,7 @@
    "id": "THD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31330,151 +31280,10 @@
    "from": ""
   },
   {
-   "id": "THD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.3, D3.18: compare before folding in"
-   ],
-   "text": "Upstream's wiki at v0.3.54 (the same mirror and tag, `wiki/Multiplayer.md`, line 8) names a second use of a Fold 7, in Pokémon Pokopia's experimental Link Play: \"One test on a Samsung Galaxy Z Fold 7 (Turnip driver) had two players in the same world for over 90 seconds, each seeing the other move.\" So Banana Native has run a game on a Galaxy Z Fold 7 with a Turnip driver loaded by the app; the page gives no Turnip build, frame rate, date or owner.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-   "belongs_to": "link 18, also link 3; adds to D3.18 (the device pages list no Fold 7) and D12.3 (Turnip only per app on a Fold 7): a sign that the app's own driver loading works on this model; no figure",
-   "links": [
-    3,
-    12,
-    18
-   ],
-   "touches": [
-    "D12.3",
-    "D3.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.47, D7.4, L18.7, L3.16, M3.5: compare before folding in"
-   ],
-   "text": "With no floor, Samsung's GPU governor let Ocarina settle at 20 fps on two Samsung phones in DroidPlay Core (the same file and branch, lines 158, 163, 180 and 181; runs of 18 Nov 2026). Galaxy S25 Edge, Kokiri Forest at Render scale 100 %, a 15-minute run from thermal status 0: 21.0 fps, \"hold 3 from minute 4 to the end, the cap back at 1,200 MHz and the GPU at 607 (the frame step's lock-in)\"; in another scene 20.0 fps with the GPU taking 37.5 ms a frame \"at 389 of 1,200 MHz\". Galaxy Z Fold 8, a 13-minute forest route at full settings: 20.4 and 21.1 fps for the first 12 minutes with the GPU at 500–612 MHz and 37–38 ms a frame, \"its governor keeping the clock low while the GPU waits between frames\", though at 826 MHz the same frame takes about 27 ms; in one 10-minute run 39 trials back to 30 fps failed before the clock rose. That project cured it in its frame pacing (a grace period for the trial back to 30 fps, 18–19 Nov 2026), not with a clock floor.",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 3 (the second runner: M3.5, L3.16), also link 18; explains D7.4's 21.0 fps at 100 %; the stuck 20 fps that D18.47 and L18.7 name, seen on a same-chip Samsung phone",
-   "links": [
-    3,
-    7,
-    18
-   ],
-   "touches": [
-    "D18.47",
-    "D7.4",
-    "L18.7",
-    "L3.16",
-    "M3.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23, L3.15: compare before folding in"
-   ],
-   "text": "Banana Native pull request 472 (shipped in v0.3.50, November 2026), Ocarina on a fan-cooled AYN Odin 3, about 20 s of play a run: Qualcomm's system driver v800.72 held 30 fps in 6 of 6 runs, while \"Mainline Turnip v32, OoT, 1 run: unchanged (20-21 fps, 40 ms GPU at 1050 MHz, as stock)\"; \"Power was not measured.\" Upstream's frame-rate reference at v0.3.54 (public mirror Kaoz625/BananaNative, `docs/reference/frame-rate.md`, line 578) gives the system driver 28 ms of GPU at 1,050 MHz in the same entry, so this Turnip needed 43 % more GPU time at the same clock (40 / 28 = 1.43). Read in evidence W8's notes on row W8-9; the 28 ms read again at the mirror.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 3; a second Turnip build behind L3.15 (Turnip v27.0.0-R3: 46 against about 38 ms, about 20 % slower); D18.23 holds the 6 of 6",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.23",
-    "L3.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L3.15: compare before folding in"
-   ],
-   "text": "Eden's user handbook (`docs/user/Architectures.md`, master branch, read 2 Dec 2026) says of Adreno phones that \"Stock\" (system) drivers \"will have better performance on Adreno, but compatibility will suffer\", and that \"A cooler is always recommended.\" Its setting to force the GPU's maximum clock (`renderer_force_max_clock`, `src/common/settings.h`) is off by default, and a search of its repository found no sustained-performance setting. Read in evidence W8's notes on rows W8-9 and W8-12.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 3; a second project's word for L3.15 (the system driver is the faster one) beside staged XTL2 (Eden still leans on Turnip for compatibility); no figure",
-   "links": [
-    3
-   ],
-   "touches": [
-    "L3.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "THD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.33, D5.8, D7.4: compare before folding in"
-   ],
-   "text": "The Galaxy S25 Edge, the phone behind the sibling runner's 15-minute figures (D7.4), has a vapour chamber; the Fold 7 has none (D5.8). The source is Samsung's launch page for the S25 Edge, which evidence W8's re-check of row W8-1 read only as a search summary; the page was not opened for this slice either.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-   "belongs_to": "link 5, also link 3; why D7.4's and D5.33's S25 Edge figures are an upper bound for a Fold 7",
-   "links": [
-    3,
-    5,
-    7
-   ],
-   "touches": [
-    "D5.33",
-    "D5.8",
-    "D7.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "THL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31497,37 +31306,10 @@
    "from": "THD3, THD5, THD12, QAD8, D5.42, D5.24, C5.13, L5.26"
   },
   {
-   "id": "THL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The sibling runner's lock-in (THD11) is the stuck 20 fps that L18.7 expects from a floor of 0 at a 60 cap, now seen under Samsung's own governor on a same-chip phone: the clock sat at 607 MHz under a 1,200 MHz cap from minute 4 to the end of a 15-minute run. Two things follow. If DroidPlay Core is tried here as the second runner (L3.16), a steady 20 fps with the GPU clock far under its cap is that runner's pacing, not this phone's limit: use a build of 19 Nov 2026 or later and Render scale 50 %. And in Banana Native the same state needs the frame to step to 3 vsyncs, which a 30 cap never does (D7.33, D7.34): at the owner's 30 cap a floor of 0 would show as late frames, not as a steady 20 fps [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 3 (L3.16); link 18 (L18.7)",
-   "links": [
-    3,
-    7,
-    18
-   ],
-   "touches": [
-    "D7.33",
-    "D7.34",
-    "D7.4",
-    "L18.7",
-    "L3.16"
-   ],
-   "from": "THD11, L18.7, L3.16, D7.4, D7.33, D7.34"
-  },
-  {
    "id": "THO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37625,31 +37407,10 @@
    "from": ""
   },
   {
-   "id": "UED4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A comparison page (heldgames, updated after 16 Nov 2026) calls Kenji NX \"the best choice for Snapdragon 8 Elite devices\" among Switch emulators and says Citron Neo has had no official download since 16 November 2026.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-   "belongs_to": "link 3; context only: Switch 1 emulators, not a runner for the Switch 2 Ocarina",
-   "links": [
-    3
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UED5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37674,7 +37435,7 @@
    "id": "UED6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37700,7 +37461,7 @@
    "id": "UED7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37727,7 +37488,7 @@
    "id": "UED8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37753,7 +37514,7 @@
    "id": "UED9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37779,7 +37540,7 @@
    "id": "UED10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37804,7 +37565,7 @@
    "id": "UED11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37825,7 +37586,7 @@
    "id": "UED12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37850,7 +37611,7 @@
    "id": "UED14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37875,7 +37636,7 @@
    "id": "UED15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37900,7 +37661,7 @@
    "id": "UED16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37925,7 +37686,7 @@
    "id": "UED17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37950,7 +37711,7 @@
    "id": "UED18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37975,7 +37736,7 @@
    "id": "UED19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38000,7 +37761,7 @@
    "id": "UED20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38025,7 +37786,7 @@
    "id": "UED21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38046,7 +37807,7 @@
    "id": "UED22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38072,7 +37833,7 @@
    "id": "UED23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38097,7 +37858,7 @@
    "id": "UED24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38122,7 +37883,7 @@
    "id": "UED25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38147,7 +37908,7 @@
    "id": "UED26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38173,7 +37934,7 @@
    "id": "UED27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38198,7 +37959,7 @@
    "id": "UED28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38224,7 +37985,7 @@
    "id": "UED29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38249,7 +38010,7 @@
    "id": "UED30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38270,7 +38031,7 @@
    "id": "UED31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38291,7 +38052,7 @@
    "id": "UED32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38317,7 +38078,7 @@
    "id": "UED33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38345,7 +38106,7 @@
    "id": "UED34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38371,7 +38132,7 @@
    "id": "UED35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38397,7 +38158,7 @@
    "id": "UED36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38423,7 +38184,7 @@
    "id": "UED37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38450,7 +38211,7 @@
    "id": "UED38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38478,7 +38239,7 @@
    "id": "UEL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38505,7 +38266,7 @@
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45643,37 +45404,10 @@
    "from": ""
   },
   {
-   "id": "UCD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.8, D6.9: compare before folding in"
-   ],
-   "text": "Ocarina's **Full vegetation** off measured 41.0 ms of GPU a frame against 42.7 ms on, at the Kokiri Forest path, Quality, on an Adreno 840 phone with Qualcomm 842.44 (12 Nov 2026, Banana Native's game note at v0.3.54, `dm/games/0400486024DEC000/README.md` lines 46 and 67, read 4 Dec 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
-   "belongs_to": "link 3; adds to D3.8 and D6.9; staged again as TYD1",
-   "links": [
-    3,
-    6
-   ],
-   "touches": [
-    "D3.8",
-    "D6.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "UCD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45698,7 +45432,7 @@
    "id": "UCD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45723,7 +45457,7 @@
    "id": "UCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45750,7 +45484,7 @@
    "id": "UCD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45776,7 +45510,7 @@
    "id": "UCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49466,86 +49200,10 @@
    "from": ""
   },
   {
-   "id": "KFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.10, D3.11: compare before folding in"
-   ],
-   "text": "Anka Native 0.3.0 (EddizEge/AnkaNative, README on its main branch, read 5 Dec 2026), on its one test phone, a 12 GB POCO F8 Pro (Adreno 830, Turnip): with the RAM saver on (the game's ⋯ › Game settings › RAM saver) Ocarina's total RAM use dropped to 9.6 GB; without it \"Android may close the game in heavy areas\", and the README's known problems add that on 12 GB phones Android may close it \"after a long session or in a heavy area\".",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-   "belongs_to": "link 3; adds to D3.10 (about 10 of 10.9 GiB in use) and D3.11",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.10",
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.1, D3.1, D3.19: compare before folding in"
-   ],
-   "text": "A lovegame.space news page (Nov 2026) says Banana Native holds a steady 30 fps in Ocarina by default and that the compute fallback for mesh shading in v0.3.12 fixed the foliage, grass and houses; no device, driver or method named.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-   "belongs_to": "link 3; weaker than D3.1 and D3.19 (measured medians); no phone shows a steady 30 outdoors (C7.1)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "D3.1",
-    "D3.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KFL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Every PC port of the Switch 2 Ocarina, the fastest fork included, needs AVX2, mesh shaders and 16 GB, so none is a route on the phone; Banana Native stays the runner.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 3 (C3.1)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "C3.1",
-    "D3.5"
-   ],
-   "from": "KFD1, KFD2, D3.5, C3.1"
-  },
-  {
    "id": "KFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49892,57 +49550,10 @@
    "from": ""
   },
   {
-   "id": "KBD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11, D3.4: compare before folding in"
-   ],
-   "text": "Anka Native uses 1.5 GB of its 4 GB alias region (beside the 6.20 GB reserved heap), and its `mem_reserve` and `app_pool` keys were copied from Mario Kart World, not measured (report 07, from Anka's source and issues)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 3; adds to D3.11 (the 6.20 GiB heap) and D3.4",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.11",
-    "D3.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KBD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A stale Anka Native pipeline cache holding the NDVE network cost 1.3 GB of GPU memory at every start (report 07, labelled measured; device not named)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 3; no chain line",
-   "links": [
-    3
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -49967,7 +49578,7 @@
    "id": "KBD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49988,7 +49599,7 @@
    "id": "KBD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50016,7 +49627,7 @@
    "id": "KBD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50042,7 +49653,7 @@
    "id": "KBD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50064,31 +49675,10 @@
    "from": ""
   },
   {
-   "id": "KBD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Anka Native's controller set-up (its step 5) filters out virtual input devices such as HyperOS's; whether Samsung's virtual input devices take player 1 is unchecked",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.8",
-   "belongs_to": "link 3; no chain line on controllers (KBD5)",
-   "links": [
-    3
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KBD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50115,7 +49705,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50140,7 +49730,7 @@
    "id": "KBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50163,7 +49753,7 @@
    "id": "KBL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50188,7 +49778,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50606,35 +50196,10 @@
    "from": ""
   },
   {
-   "id": "KCD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.4: compare before folding in"
-   ],
-   "text": "Anka Native PR #11 adds code that runs only on Qualcomm's own driver, and its maintainer reports measurements from a Galaxy S26 Ultra (Adreno 840) on its system driver: Anka runs on Qualcomm drivers that report `VK_EXT_map_memory_placed`",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.2",
-   "belongs_to": "link 3; narrows D3.4 (the gap is the Adreno 830's stock driver)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50660,7 +50225,7 @@
    "id": "KCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50685,7 +50250,7 @@
    "id": "KCD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50711,7 +50276,7 @@
    "id": "KCD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50736,7 +50301,7 @@
    "id": "KCD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50763,7 +50328,7 @@
    "id": "KCD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50789,7 +50354,7 @@
    "id": "KCD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50815,7 +50380,7 @@
    "id": "KCD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50836,7 +50401,7 @@
    "id": "KCD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50857,7 +50422,7 @@
    "id": "KCD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50883,7 +50448,7 @@
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50909,7 +50474,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51688,36 +51253,10 @@
    "from": ""
   },
   {
-   "id": "KDD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.16: compare before folding in"
-   ],
-   "text": "OoT Native bundles a Mesa Turnip 27.0.0-devel, and its APK cannot prepare a pack: packs are made on a PC (`scripts/pack_android.py`, 42,843 shaders), with on-phone Prepare tracked in its issue #6",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-   "belongs_to": "link 3; adds to YAD22 (staged) and D2.16",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D2.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51740,133 +51279,10 @@
    "from": ""
   },
   {
-   "id": "KDD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.10, D3.4: compare before folding in"
-   ],
-   "text": "Anka Native 0.3.0's known first-start issues: a white glow for about 10 s, and mesh-drawn plants appear after about 45 s",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 3; with D3.4 and D3.10",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.10",
-    "D3.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.12: compare before folding in"
-   ],
-   "text": "Anka Native's on-phone Prepare (0.2.0 notes): code rewrite about 3 min, shader scan about 35 min, then translation at about 5 shaders a second, so 2–2.5 hours for all 42,346 shaders",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 3; splits D3.12's 2–2.5 hours into its steps",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "OoT Native v0.2.0-beta.2 (21 Nov 2026): its issue #7 and its README give different sizes and SHA-256 hashes for the APK, so the build is unverified",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 3; with YAD22 (staged)",
-   "links": [
-    3
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KDD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.16: compare before folding in"
-   ],
-   "text": "OoT Native's issues record early 3D gameplay at 12–13 fps and 0.60–0.82× game speed; the device is not named (its target is the AYN Thor; needs the issue)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 3; older than D2.16 (about 15 fps on a Thor)",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D2.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L3.15: compare before folding in"
-   ],
-   "text": "A viewer's comment under a video, on a POCO F8 Ultra (16 GB) with the same Turnip build in both apps, found Anka Native smoother and close to 30 fps in places and Banana Native slow; anecdotal, and older than Banana's system-driver advice",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 3; outweighed by L3.15 (system driver over Turnip)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "L3.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51888,31 +51304,10 @@
    "from": ""
   },
   {
-   "id": "KDD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Anka Native offers a \"3D resolution › Lowest\" option",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.3",
-   "belongs_to": "link 3; Anka's counterpart to YAD19 (Banana's presets, staged)",
-   "links": [
-    3
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51940,7 +51335,7 @@
    "id": "KDD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51958,37 +51353,10 @@
    "from": ""
   },
   {
-   "id": "KDD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.20, D7.2: compare before folding in"
-   ],
-   "text": "Swap2-Native v0.2.0.2-beta (25 Nov 2026) on a POCO F7 Ultra (Snapdragon 8 Elite, Adreno 830): about 30 fps in Kokiri Forest (the cap), about 28 in Hyrule Field with foliage and fog off (about 22 with them on), and 17–18 fps in the heaviest views; report 11 confirms the 30 and the 17–18 from the project's docs (its E8)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)\"",
-   "belongs_to": "link 3; adds to D3.20, YAD1 (staged: 25.1–25.3 in Hyrule Field on 891.14) and D7.2 (about 20 outdoors on an Odin 3)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "D3.20",
-    "D7.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52014,7 +51382,7 @@
    "id": "KDD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52035,7 +51403,7 @@
    "id": "KDD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52061,7 +51429,7 @@
    "id": "KDD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52087,7 +51455,7 @@
    "id": "KDL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52111,7 +51479,7 @@
    "id": "KDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52462,35 +51830,10 @@
    "from": ""
   },
   {
-   "id": "UZD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.4: compare before folding in"
-   ],
-   "text": "Anka Native's on-phone Prepare rewrites the game's code and translates its shaders in the background and takes \"about an hour for Ocarina of Time\", which has about 42,000 shaders (EddizEge/AnkaNative README, main, read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), \"4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue)\"",
-   "belongs_to": "link 3; adds to D3.4",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52508,35 +51851,10 @@
    "from": ""
   },
   {
-   "id": "UZD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "Recompia (Pokopia) for Android, per its README (Dittobyte/Recompia, main, read 4 Dec 2026): one arm64 APK for Android 11 or later with Vulkan 1.3, which holds no game files and builds the game on the phone from the player's dump; on Adreno phones it uses the included Turnip because \"the phone's own driver shows a black picture in this game\"; translating its shaders on the phone takes about 1.5 to 2 hours on its test phone, a Snapdragon 8 Gen 3 (Adreno 750); 12 GB of RAM is recommended",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 7",
-   "belongs_to": "link 3; adds to D3.5 (Recompia, the one Android recompile APK)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52554,32 +51872,10 @@
    "from": ""
   },
   {
-   "id": "UZL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The ports that already run as native Android APKs (Rayman Origins at 60 fps on a Galaxy S23, Recompia on a Snapdragon 8 Gen 3) show the native-APK rung works on older Snapdragon phones; none has been run on the Fold 7, so rung 1 stays a plan here",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 2 (C2.1)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "C2.1",
-    "D2.12"
-   ],
-   "from": "UZD34, UZD31, D2.12, C2.1"
-  },
-  {
    "id": "UZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52602,7 +51898,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52669,37 +51965,10 @@
    "from": ""
   },
   {
-   "id": "KJD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.3, D3.4: compare before folding in"
-   ],
-   "text": "Anka Native installs one app (package ID) per game; report 06 found no package conflict between Anka, Banana Native and GameNative, and Banana Native's key change makes it install once as a second app.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2",
-   "belongs_to": "link 3; adds to D3.4; the key change is D18.3",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.3",
-    "D3.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "KJD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52726,7 +51995,7 @@
    "id": "KJL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52823,61 +52092,10 @@
    "from": ""
   },
   {
-   "id": "KKD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.18, L3.16: compare before folding in"
-   ],
-   "text": "Anka Native 0.3.0 on Adreno 840 phones (README, main, read 5 Dec 2026): with Anka Turnip the game may still lose the GPU device when gameplay starts (issue #5; 0.3.0 has a change for it, untested as the author has no Adreno 840), and with Qualcomm's own driver the world is black or wrong-coloured.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7",
-   "belongs_to": "link 3; adds to D3.18 (issues #12 and #16 on other phones) and L3.16 (Anka is no fallback here)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.18",
-    "L3.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KKD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.18: compare before folding in"
-   ],
-   "text": "Report 07's open-issue list: Banana Native's Thai-language crash (#290) fixed in 0.3.40, unverified; Anka Native's SMAA producing zero weights, its `prepo` hook unverified, and 19 shaders untranslated with 74 failing `spirv-val`. Not re-read.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7",
-   "belongs_to": "link 3; adds to D3.18 and TWD18 (staged: #397, #405)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "KKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link4.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53117,57 +52335,6 @@
    ],
    "touches": [
     "D10.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KAD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-nolink.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.5: compare before folding in"
-   ],
-   "text": "Anka Native turned off its external control commands in 0.2.2 (its issue #7) for security, so a PC-side tool cannot drive it from outside; packs reach it by `adb push` and the in-app Import pack",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 4.2",
-   "belongs_to": "link 3; adds to D4.5 (PC-side prepare)",
-   "links": [
-    3,
-    4
-   ],
-   "touches": [
-    "D4.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KAD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-nolink.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.18: compare before folding in"
-   ],
-   "text": "Anka Native's releases carry the APK (`anka-native-<version>.apk`, app id `dev.ankanative.android`) and a `SHA256SUMS.txt` to check it, and the README says to download only from the repository's Releases (EddizEge/AnkaNative README, main, read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 8",
-   "belongs_to": "link 3; adds to D3.18",
-   "links": [
-    3
-   ],
-   "touches": [
-    "D3.18"
    ],
    "from": ""
   },
@@ -67070,7 +66237,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 78,
+   "staged": 64,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -67154,7 +66321,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 172,
+   "staged": 171,
    "nothing to fold in": 15
   },
   "research/gamenative": {
@@ -67184,7 +66351,7 @@
   "research/upstream-dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 110,
+   "staged": 109,
    "nothing to fold in": 4
   },
   "research/vulkan": {

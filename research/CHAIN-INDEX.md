@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 180; not cited yet: 87.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 78 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 194; not cited yet: 73.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 64 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -168,14 +168,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. The Ocarina of Time recompile: what it actually is | (inside it) |
 | · 2.1 The premise, corrected | **not cited yet**; staged as research-link2 |
 | · 2.2 OoT: Recompiled (N64), the N64Recomp worked example | D2.29 |
-| · 2.3 The Switch 2 remake recompiles | D2.45, D2.46 |
+| · 2.3 The Switch 2 remake recompiles | D2.45, D2.46, D3.43, D3.44 |
 | 3. The release landscape: what a new recompile ships | (inside it) |
 | · 3.1 Build-artifact survey | D2.50, D2.51, D2.52, D2.53, D2.54 |
 | · 3.2 Upstream Android status of shared components | D2.55, D2.56 |
 | · 3.3 Day-one expectation for a recompile released next month (estimate) | **not cited yet**; staged as research-link1 |
 | 4. Option-by-option evaluation | (inside it) |
 | · 4a. Windows ARM64 / ARM64EC builds in ARM64EC Wine (deepest analysis) | D2.22, M2.1 |
-| · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | D2.57 |
+| · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | D2.57, D3.35 |
 | · 4c. Installing existing native APKs | D2.60, D2.61, D2.62, D2.63 |
 | · 4d. Linux ARM64 builds in Termux:X11 + Turnip | D2.25 |
 | · 4e. Baseline: the Windows x64 build in GameNative (FEX/Box64) | D2.30 |
@@ -203,20 +203,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | TL;DR | **not cited yet**; staged as research-link2 |
 | 1. Bottom line | D2.70, D2.72, D2.73, D2.74 |
 | 2. The Android routes in depth | (inside it) |
-| · 2.1 Comparison table | **not cited yet**; staged as KDD10, KDD11, KDD8, KDD9 |
-| · 2.2 Notes per route | D3.26 |
+| · 2.1 Comparison table | D3.45 |
+| · 2.2 Notes per route | D3.26, D3.46, D3.47, D3.48, D3.49 |
 | · 2.3 Ranking for the Fold 7 | **not cited yet**; staged as YED7 |
-| 3. Why it is slow and what fixes it | **not cited yet**; staged as KBD11, KBD9, KCD10, KCD11 … |
+| 3. Why it is slow and what fixes it | (inside it) |
 | · 3.1 Bottlenecks (Ocarina remake on Adreno 830) | **not cited yet**; staged as KCD10, KCD11 |
 | · 3.2 Mesh shaders on Adreno 8xx | **not cited yet**; staged as KCD12 |
-| · 3.3 Upscaling and frame generation | **not cited yet**; staged as KCL1, KDD18, KDD19 |
+| · 3.3 Upscaling and frame generation | D3.50 |
 | · 3.4 Memory on 12 GB vs 16 GB | **not cited yet**; staged as KBD11, KBD9 |
 | · 3.5 Expected frame rates on a Fold 7 (Kokiri Forest) | **not cited yet**; staged as research-nolink |
 | 4. All approaches compared (a–g) | D2.68, D2.69 |
 | 5. What to build (ranked) | **not cited yet**; staged as UBD6 |
-| 6. One system for everything | **not cited yet**; staged as KJD1, KJD2, KJD3, KJD4 … |
+| 6. One system for everything | (inside it) |
 | · 6.1 Architecture changes to report 05's tool | **not cited yet**; staged as research-link1 |
-| · 6.2 Coexistence checklist (Fold 7) | **not cited yet**; staged as KJD1, KJD2, KJD3 |
+| · 6.2 Coexistence checklist (Fold 7) | D3.51 |
 | · 6.3 Manifest example | **not cited yet**; staged as KJD4 |
 | · 6.4 GTA V regression check (after the Switch-side set-up) | **not cited yet**; staged as research-nolink |
 | 7. Measurement plan (Fold 7) | **not cited yet**; staged as research-link3 |
@@ -236,23 +236,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Status board | D3.24, D3.25, D3.26, D18.51 |
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2 |
-| · 3.2 Driver path | **not cited yet**; staged as KCD15, KCD16, KCD17, KCD18 … |
-| · 3.3 Memory on 12 GB | **not cited yet**; staged as KBD10, KBD12, KBD13, KBD14 … |
+| · 3.2 Driver path | D3.55 |
+| · 3.3 Memory on 12 GB | D3.52, D3.53 |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
 | · 3.6 Frame generation and upscaling | D2.71 |
-| · 3.7 Stability, trust and maintenance | **not cited yet**; staged as KKD2, KKD3, KKD4, KKD5 |
-| · 3.8 Fold 7 specifics | **not cited yet**; staged as KBD20, KBD21 |
-| 4. Build specifications | **not cited yet**; staged as KAD1, research-link18, research-nolink |
+| · 3.7 Stability, trust and maintenance | D3.56, D3.57 |
+| · 3.8 Fold 7 specifics | D3.54 |
+| 4. Build specifications | (inside it) |
 | · 4.1 Anka exported-alias memory (top priority) | **not cited yet**; staged as research-nolink |
-| · 4.2 Prepare farm | **not cited yet**; staged as KAD1 |
+| · 4.2 Prepare farm | D3.58 |
 | · 4.3 Per-driver prewarm service | **not cited yet**; staged as research-link18 |
 | · 4.4 Mesh dispatch merge and static cache | **not cited yet**; staged as research-nolink |
 | · 4.5 CI hardening | **not cited yet** |
 | 5. Roadmap | **not cited yet**; staged as research-link12 |
 | 6. Measurement plan updates (Fold 7) | **not cited yet**; staged as research-link10 |
-| 7. Secondary reading: a game-specific Android recompile APK | D2.75 |
-| 8. Risks, hygiene and open questions | **not cited yet**; staged as KAD2 |
+| 7. Secondary reading: a game-specific Android recompile APK | D2.75, D3.36 |
+| 8. Risks, hygiene and open questions | D3.59 |
 | Sources | **not cited yet** |
 
 ### 08-claude-build-plan-fold7-runtime-layer.md
@@ -299,8 +299,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1. Oryon V2 CPU Microarchitecture: ARMv8.7-A Without SVE or SVE2 | **not cited yet**; staged as UYD2 |
 | · 2. Permanent Non-Root Lockdown and Android 16 Userspace Rules | **not cited yet**; staged as KBD22, KBD23 |
 | · 3. Unified Memory Split (12 GB vs. 16 GB SKUs) and the 4.2 mm Thermal Envelope | **not cited yet**; staged as HD18, KLD3 |
-| Workload-Specific Execution Blueprints for the Three Flagship Titles | **not cited yet**; staged as KDD22, KDD23, KDD24, KDD25 … |
-| · 1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000) | **not cited yet**; staged as KDD22, KDD23, KDD24, KDD25 … |
+| Workload-Specific Execution Blueprints for the Three Flagship Titles | (inside it) |
+| · 1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000) | D3.60 |
 | · 2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod) | **not cited yet**; staged as KGD8 |
 | · 3. Grand Theft Auto V (Legacy DX11 vs. Enhanced DX12) | **not cited yet**; staged as TUD17, UYD6, UYD7 |
 | Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | (inside it) |
@@ -323,7 +323,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as YAD35 |
 | 2. Scorecard | **not cited yet**; staged as research-nolink |
-| 3. Claim-by-claim table | D2.27, D10.55 |
+| 3. Claim-by-claim table | D2.27, D3.60, D10.55 |
 | 4. The document's errors, and what it got right | **not cited yet**; staged as TPD9, XLD2, research-link16-01 |
 | · Errors | **not cited yet**; staged as TPD9 |
 | · What it got right that our reports missed or got wrong | **not cited yet**; staged as TPD9, XLD2 |

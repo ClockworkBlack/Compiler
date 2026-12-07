@@ -1,6 +1,6 @@
 # research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
 
-> **Slice:** `research-link1` · **Prefix:** `KF` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 4 of 8) (marked `src` or `repo`)
+> **Slice:** `research-link1` · **Prefix:** `KF` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 8) (marked `src` or `repo`)
 
 The most important finding, re-read in Anka Native's own README: on its one 12 GB test phone (POCO F8 Pro) the RAM saver brought Ocarina's total memory use to 9.6 GB, and the README warns that Android may close the game after a long session on 12 GB. HeyListen, the fastest PC port, needs the same AVX2, 16 GB and mesh-shader PC as Hookshot (its README, re-read). The release list, the Hookshot requirements and the takedowns are mostly held (D2.15, D2.16, D3.5, D2.21); the day-one estimate is D2.4. The measurement plans (report 05 section 7) and the tool's architecture (report 06 section 6.1) are method only. Hookshot's own repository is gone (staged PD17), so its "about 10 GB a run" could not be re-read.
 
@@ -19,14 +19,11 @@ The most important finding, re-read in Anka Native's own README: on its one 12 G
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KFD3 | Anka Native 0.3.0 (EddizEge/AnkaNative, README on its main branch, read 5 Dec 2026), on its one test phone, a 12 GB POCO F8 Pro (Adreno 830, Turnip): with the RAM saver on (the game's ⋯ › Game settings › RAM saver) Ocarina's total RAM use dropped to 9.6 GB; without it "Android may close the game in heavy areas", and the README's known problems add that on 12 GB phones Android may close it "after a long session or in a heavy area". | [8E] (POCO F8 Pro) | src | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3 | link 3; adds to D3.10 (about 10 of 10.9 GiB in use) and D3.11 |
-| KFD4 | A lovegame.space news page (Nov 2026) says Banana Native holds a steady 30 fps in Ocarina by default and that the compute fallback for mesh shading in v0.3.12 fixed the foliage, grass and houses; no device, driver or method named. | [report] | report | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3 | link 3; weaker than D3.1 and D3.19 (measured medians); no phone shows a steady 30 outdoors (C7.1) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KFL1 | Every PC port of the Switch 2 Ocarina, the fastest fork included, needs AVX2, mesh shaders and 16 GB, so none is a route on the phone; Banana Native stays the runner. | KFD1, KFD2, D3.5, C3.1 | link 3 (C3.1) |
 
 ## Open items
 

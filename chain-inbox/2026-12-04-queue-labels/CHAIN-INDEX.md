@@ -251,9 +251,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link3.md
 
 - **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred]
+- **Labels used:** [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-01.md
 
@@ -456,7 +456,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 37 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 36 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
@@ -610,7 +610,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
 - **Labels used:** [other] [doc] [vendor] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-01.md
 
@@ -706,23 +706,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link1.md
 
 - **Title:** research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
-- **Labels used:** [8E] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link10.md
 
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 23 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 20 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 - **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 27 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 26 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 
@@ -755,9 +755,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link18.md
 
 - **Title:** research, link 18: the Switch 2 runners as reports 06, 07 and 10 found them (versions, Prepare, Anka, Swap2-Native)
-- **Labels used:** [8E] [other] [doc] [report] [lead]
+- **Labels used:** [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 21 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 13 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link19.md
 
@@ -771,21 +771,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 
 - **Title:** research, link 3: report 06's coexistence checklist, manifest example and measurement plan
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link4.md
 
 - **Title:** research, link 4: components and licences, report 06's build list, and the runners' trust and maintenance
-- **Labels used:** [other] [doc] [report]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link5-01.md
 
@@ -825,9 +825,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-nolink.md
 
 - **Title:** research, no link: caveats, open questions and housekeeping of reports 01, 02, 04, 06, 07, 10 and 11
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link10.md
 

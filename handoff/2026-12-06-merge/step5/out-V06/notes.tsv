@@ -23,3 +23,13 @@ TRD5	fold	5	D5.211, D5.446, D5.307	none	yes
 TRD6	fold	5	D5.446, D5.211	none	yes
 KWD2	fold	5	C5.14, L5.37, D10.51, D5.288, D5.42	staged headroom 0.78 and 0.92, the 12 s and the exact pairs 1,996 / 3,532 and 1,958 / 4,473 MHz not in the cited section and not checkable here (left out)	no: the exact pair, the finding the slice stresses, could not be read; the lead may restore it from the #248 log
 KCD10	fold	6	D3.8, D6.9, D18.12, D18.124	none	yes
+TKL2	fold	6	D6.46, D6.47, D6.49, D11.63, L11.31, D6.33	the staged 75 windows and 70 of 75 at 3,532 MHz are 76 and 71 of 76 in run E's log	yes
+TKL3	fold	6	D6.33, D6.49, D6.50, D6.51, D11.63, O11.18	the clause on the Odin 3's 140 passes (staged TKD12, another batch) left out; staged 790.4 written as D6.50's 790.45	yes
+TKL4	fold	6	D6.47, D6.48, D6.49, D6.51	the Odin 3's 763 and 939 passes (staged TKD12, another batch) left out	yes
+TDL3	fold	18	L6.14, D6.40, D5.63, D5.91, B18.6, C6.7	the clause on the panel (staged TDD2, another batch) left out; the staged 124 lines not used (D5.63: 126)	yes
+KTL1	fold	6	D6.52, D6.16, D6.30, C6.1	the 33-descriptor root material (staged KTD11, another batch) left out	yes
+XWL5	held	6	L6.14, D6.40, D5.63, D6.23, C6.7, C5.27	none	yes
+TCL5	hold	18	B18.6, C6.4, D18.198, D7.85, L6.14	none	yes
+KTL2	hold	6	C6.1, D6.16, D6.52	none	yes
+KVL1	hold	6	D6.11	none	yes
+KPL1	hold	6	D6.53, D6.54, D6.16	none	yes

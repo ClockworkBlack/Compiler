@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1914,
-  "logic": 237,
+  "data": 1884,
+  "logic": 234,
   "open": 147,
-  "checked_src": 921,
-  "checked_repo": 199,
+  "checked_src": 912,
+  "checked_repo": 196,
   "contradictions": 5
  },
  "slices": [
@@ -57413,36 +57413,9 @@
      "contradicts": []
     },
     {
-     "id": "ZED20",
-     "kind": "D",
-     "line": 50,
-     "text": "DXVK-native (upstreamed in 2.0) builds `libdxvk_d3d11.so` and siblings with soname version `0.` + major + two-digit minor + two-digit patch (3.2.0 → `.so.0.30200`); `DXVK_WSI_DRIVER` must be set off Windows (\"DXVK_WSI_DRIVER environment variable unset\" is fatal, `src/wsi/wsi_platform.cpp`); XCB and Wayland backends replaced Xlib on 18 Nov 2026, and the Wayland backend reports a fixed 1920×1080@60 mode. Releases up to 3.1.1 attach a Steam Runtime sniper native tarball; 3.2's assets show only the Windows tarball.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/15-build-packaging-native-arm64x.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 74
-      }
-     ],
-     "source_text": "[upstream-dxvk/15](../../research/upstream-dxvk/15-build-packaging-native-arm64x.md), section 5",
-     "belongs_to": "link 14, also link 2 (a native Linux ARM64 port could use DXVK-native)",
-     "links": [
-      2,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZED21",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "DXVK's `artifacts.yml` runs on every push and pull request: an Arch Linux container with mingw-w64-gcc, glslang, meson and llvm-mingw runs `package-release.sh … --no-package --build-arm64x`, a Steam Runtime sniper container runs `package-native.sh`, and the merged artifact is `dxvk-<ref>-<sha>`, the README's \"development builds\"; `test-build-windows.yml` builds with MSVC.",
      "label": "[doc]",
      "labels": [
@@ -57470,7 +57443,7 @@
     {
      "id": "ZEL1",
      "kind": "L",
-     "line": 57,
+     "line": 56,
      "text": "A Direct3D 9 or 8 game on the phone (a later GTA IV or an older port) would differ more between GameNative's 2.4.1-gplasync and DXVK 3.x than GTA V does: 3.x brings dxbc-spirv's `sm3` front end, the fixed-function ubershaders that end per-state compiles, and on-demand buffer uploads, while sample-location and some feedback paths depend on extensions the stock A830 driver lacks. For such a game the DXVK version is the first variable to test, before the driver.",
      "from_chain": [
       "D14.22",
@@ -62625,39 +62598,9 @@
    ],
    "lines": [
     {
-     "id": "THD1",
-     "kind": "D",
-     "line": 19,
-     "text": "A Galaxy S25 player wrote on Banana Native's issue 636 on 25 Nov 2026 that in Ocarina's Kokiri Forest \"i was getting 30fps and now between 9-17\". The quote gives no app version, driver, cap, thermal reading or log. Read in evidence L5's re-check notes (row L5-2 and \"Found by the re-check\"); the issue page was not opened for this slice.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "L5: The runner project's own guidance and device reports",
-       "found_at_line": 53
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-     "belongs_to": "link 3, also link 5; beside D3.19 (Galaxy S25 log medians of 30 and 47.9 fps) and D18.16: a same-chip Samsung phone can also sit under 20 fps in the forest; the cause is not stated",
-     "links": [
-      3,
-      5
-     ],
-     "chain_ids": [
-      "D18.16",
-      "D3.19"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "THD2",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "Banana Native issue 53 (9 Nov 2026), a Galaxy Z Fold 8 owner's first full run of Ocarina (Snapdragon 8 Elite Gen 5, Adreno 840, 16 GB, Android 17; Banana Native v0.2.2, system driver, `DM_VK_PSO_ASYNC=3`): about 8 minutes at 20–48 fps while the pipeline cache filled, then \"The phone throttled at the end (thermal status 2, CPU capped at ~2.5 GHz), which explains the 20–25 fps dips\"; on v0.2.4 with a warm cache 20–45 fps. Evidence L5's re-check adds that the run had about 705 s of pipeline compiles. Read in `research/fps/notes/ocarina-measurements.md` (row 03) and in evidence L5's notes on row L5-7.",
      "label": "[other]",
      "labels": [
@@ -62685,7 +62628,7 @@
     {
      "id": "THD7",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "How far upstream has moved past the release the F7 builds start from: the project's releases page listed v0.3.54 (28 Nov 2026) first and counted \"678 commits to android since this release\" at the read quoted in evidence L5, then 696 and 702 at two reads of 2 Dec 2026 quoted in evidence W8 (\"count moves; was 696\"); the tags page showed nothing after 28 Nov. Read in evidence L5's notes on row L5-12 and evidence W8's on row W8-3.",
      "label": "[doc]",
      "labels": [
@@ -62713,160 +62656,9 @@
      "contradicts": []
     },
     {
-     "id": "THD9",
-     "kind": "D",
-     "line": 22,
-     "text": "Upstream's wiki at v0.3.54 (the same mirror and tag, `wiki/Multiplayer.md`, line 8) names a second use of a Fold 7, in Pokémon Pokopia's experimental Link Play: \"One test on a Samsung Galaxy Z Fold 7 (Turnip driver) had two players in the same world for over 90 seconds, each seeing the other move.\" So Banana Native has run a game on a Galaxy Z Fold 7 with a Turnip driver loaded by the app; the page gives no Turnip build, frame rate, date or owner.",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "L5: The runner project's own guidance and device reports",
-       "found_at_line": 53
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-     "belongs_to": "link 18, also link 3; adds to D3.18 (the device pages list no Fold 7) and D12.3 (Turnip only per app on a Fold 7): a sign that the app's own driver loading works on this model; no figure",
-     "links": [
-      3,
-      18
-     ],
-     "chain_ids": [
-      "D12.3",
-      "D3.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "THD11",
-     "kind": "D",
-     "line": 23,
-     "text": "With no floor, Samsung's GPU governor let Ocarina settle at 20 fps on two Samsung phones in DroidPlay Core (the same file and branch, lines 158, 163, 180 and 181; runs of 18 Nov 2026). Galaxy S25 Edge, Kokiri Forest at Render scale 100 %, a 15-minute run from thermal status 0: 21.0 fps, \"hold 3 from minute 4 to the end, the cap back at 1,200 MHz and the GPU at 607 (the frame step's lock-in)\"; in another scene 20.0 fps with the GPU taking 37.5 ms a frame \"at 389 of 1,200 MHz\". Galaxy Z Fold 8, a 13-minute forest route at full settings: 20.4 and 21.1 fps for the first 12 minutes with the GPU at 500–612 MHz and 37–38 ms a frame, \"its governor keeping the clock low while the GPU waits between frames\", though at 826 MHz the same frame takes about 27 ms; in one 10-minute run 39 trials back to 30 fps failed before the clock rose. That project cured it in its frame pacing (a grace period for the trial back to 30 fps, 18–19 Nov 2026), not with a clock floor.",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "W8: What the emulation community does about heat",
-       "found_at_line": 397
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-     "belongs_to": "link 3 (the second runner: M3.5, L3.16), also link 18; explains D7.4's 21.0 fps at 100 %; the stuck 20 fps that D18.47 and L18.7 name, seen on a same-chip Samsung phone",
-     "links": [
-      3,
-      18
-     ],
-     "chain_ids": [
-      "D18.47",
-      "D7.4",
-      "L18.7",
-      "L3.16",
-      "M3.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "THD16",
-     "kind": "D",
-     "line": 24,
-     "text": "Banana Native pull request 472 (shipped in v0.3.50, November 2026), Ocarina on a fan-cooled AYN Odin 3, about 20 s of play a run: Qualcomm's system driver v800.72 held 30 fps in 6 of 6 runs, while \"Mainline Turnip v32, OoT, 1 run: unchanged (20-21 fps, 40 ms GPU at 1050 MHz, as stock)\"; \"Power was not measured.\" Upstream's frame-rate reference at v0.3.54 (public mirror Kaoz625/BananaNative, `docs/reference/frame-rate.md`, line 578) gives the system driver 28 ms of GPU at 1,050 MHz in the same entry, so this Turnip needed 43 % more GPU time at the same clock (40 / 28 = 1.43). Read in evidence W8's notes on row W8-9; the 28 ms read again at the mirror.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "W8: What the emulation community does about heat",
-       "found_at_line": 397
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-     "belongs_to": "link 3; a second Turnip build behind L3.15 (Turnip v27.0.0-R3: 46 against about 38 ms, about 20 % slower); D18.23 holds the 6 of 6",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D18.23",
-      "L3.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "THD17",
-     "kind": "D",
-     "line": 25,
-     "text": "Eden's user handbook (`docs/user/Architectures.md`, master branch, read 2 Dec 2026) says of Adreno phones that \"Stock\" (system) drivers \"will have better performance on Adreno, but compatibility will suffer\", and that \"A cooler is always recommended.\" Its setting to force the GPU's maximum clock (`renderer_force_max_clock`, `src/common/settings.h`) is off by default, and a search of its repository found no sustained-performance setting. Read in evidence W8's notes on rows W8-9 and W8-12.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "W8: What the emulation community does about heat",
-       "found_at_line": 397
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-     "belongs_to": "link 3; a second project's word for L3.15 (the system driver is the faster one) beside staged XTL2 (Eden still leans on Turnip for compatibility); no figure",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "L3.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "THD20",
-     "kind": "D",
-     "line": 26,
-     "text": "The Galaxy S25 Edge, the phone behind the sibling runner's 15-minute figures (D7.4), has a vapour chamber; the Fold 7 has none (D5.8). The source is Samsung's launch page for the S25 Edge, which evidence W8's re-check of row W8-1 read only as a search summary; the page was not opened for this slice either.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "W8: What the emulation community does about heat",
-       "found_at_line": 397
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
-     "belongs_to": "link 5, also link 3; why D7.4's and D5.33's S25 Edge figures are an upper bound for a Fold 7",
-     "links": [
-      3,
-      5
-     ],
-     "chain_ids": [
-      "D5.33",
-      "D7.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "THL1",
      "kind": "L",
-     "line": 32,
+     "line": 26,
      "text": "CPU caps at a low thermal status are not peculiar to this phone. A Galaxy Z Fold 8 logged 2,227 MHz on both clusters, 61 % and 47 % of their top clocks, at status 1 (THD3); a Galaxy S25 fired the app's heat line at status 0 with a cooler on (THD12); upstream's own Honor phone fell from 30 to 20 fps at a cap of 55–61 % while its status read light (THD5). This phone's 1,996 / 1,958 MHz at status 0 is 57 % and 44 %. So C5.13's \"policy, not heat\" is better read with L5.26 and the staged runs (QAD8): the caps follow temperature below the status steps on every phone seen, and a cap near 57 % can by itself cost the step from 30 to 20 fps in a view that loads the CPU [inferred].",
      "from_chain": [
       "C5.13",
@@ -62886,30 +62678,9 @@
      ]
     },
     {
-     "id": "THL3",
-     "kind": "L",
-     "line": 33,
-     "text": "The sibling runner's lock-in (THD11) is the stuck 20 fps that L18.7 expects from a floor of 0 at a 60 cap, now seen under Samsung's own governor on a same-chip phone: the clock sat at 607 MHz under a 1,200 MHz cap from minute 4 to the end of a 15-minute run. Two things follow. If DroidPlay Core is tried here as the second runner (L3.16), a steady 20 fps with the GPU clock far under its cap is that runner's pacing, not this phone's limit: use a build of 19 Nov 2026 or later and Render scale 50 %. And in Banana Native the same state needs the frame to step to 3 vsyncs, which a 30 cap never does (D7.33, D7.34): at the owner's 30 cap a floor of 0 would show as late frames, not as a steady 20 fps [inferred].",
-     "from_chain": [
-      "D7.33",
-      "D7.34",
-      "D7.4",
-      "L18.7",
-      "L3.16"
-     ],
-     "from_staged": [
-      "THD11"
-     ],
-     "belongs_to": "link 3 (L3.16); link 18 (L18.7)",
-     "links": [
-      3,
-      18
-     ]
-    },
-    {
      "id": "THO1",
      "kind": "O",
-     "line": 39,
+     "line": 32,
      "text": "What upstream's memory reference says about a Galaxy Z Fold 7. Evidence L5's re-check names a second mention at `docs/reference/memory.md` line 880 on upstream's `android` branch of 2 Dec 2026; the page at v0.3.54, and the public mirror's branches read on 4 Dec 2026, have no Fold 7 line",
      "how": "Open upstream's `docs/reference/memory.md` on its `android` branch (the project's own site) and search it for \"Fold 7\"; note the figure, the driver and the date. Expected: a memory or map count from the same Fold 7 as THD8 and THD9, on a Turnip driver",
      "needs": "a session that can reach the project's site; no phone",
@@ -75764,35 +75535,9 @@
      "contradicts": []
     },
     {
-     "id": "UED4",
-     "kind": "D",
-     "line": 37,
-     "text": "A comparison page (heldgames, updated after 16 Nov 2026) calls Kenji NX \"the best choice for Snapdragon 8 Elite devices\" among Switch emulators and says Citron Neo has had no official download since 16 November 2026.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 3; context only: Switch 1 emulators, not a runner for the Switch 2 Ocarina",
-     "links": [
-      3
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "UED5",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "StevenMXZ's Qualcomm 891.7 for A8xx was posted on 5 Oct 2026 as \"extracted from Honor Firmware\" (FauxVkDB's build stamp on a Xiaomi 15 decodes to 7 Sep 2026), and 891.11 on 23 Oct 2026 as \"extracted from Xiaomi sources\" (release feed, quoted in the horizon fact-check).",
      "label": "[doc]",
      "labels": [
@@ -75820,7 +75565,7 @@
     {
      "id": "UED6",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Baldur's Gate 3 on a OnePlus PJZ110 (Adreno830v2, Android 17, DroidDeck 0.7.1, DD-Turnip v0.7.0): `noubwc` \"improves visible corruption but does not prevent device loss\", and `nolrz` and `nobin` still crash; Black Myth: Wukong runs normally on the same phone. On 2 Dec 2026 the reporter, on DroidDeck 0.7.11 with DD-Turnip v1.0.0, described a per-draw GPU wait as a local mitigation, not a fix (the fetch tool's summary).",
      "label": "[8E]",
      "labels": [
@@ -75849,7 +75594,7 @@
     {
      "id": "UED7",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "The VKD3D-Proton log of Hitman on an OPPO Find X8 Ultra (Android 17, DroidDeck 0.5.0, WN-Turnip-1.19-b) repeats \"Calibrated timestamps not supported by device\" (DroidDeck issue 1293, 22 Oct 2026).",
      "label": "[8E]",
      "labels": [
@@ -75878,7 +75623,7 @@
     {
      "id": "UED8",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Cyberpunk 2077 on a Lenovo Legion Y700 Gen 4 (Adreno 830, Android 15, DroidDeck) at 720p lowest \"holds roughly 30-41 FPS\", then hangs on a GPU fence (\"stuck due to an unsignaled fence\"), the same on WN-Turnip-1.19-b and Mesa Turnip v27.0.0-20261024-r2-A8xx (DroidDeck issue 1472, 24 Oct 2026); ATN says the reporter got past it with `flushall` and `syncdraw`.",
      "label": "[8E]",
      "labels": [
@@ -75907,7 +75652,7 @@
     {
      "id": "UED9",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "On an AYN Odin 3 Portal Max (fan, stock driver V@0800.72 in firmware), GameNative ran Dishonored at 28–35 fps against Winlator's 112–130 fps, its overlay saying the processor limited it; in a Cyberpunk benchmark GameNative averaged 8.18, then 3.33 fps (about 14–34 fps held) while DroidDeck's Turnip hit a GPU fault. ATN says GameNative \"draws through the stock driver\" but gives no version or driver setting (ATN fixes page, 30 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -75935,7 +75680,7 @@
     {
      "id": "UED10",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "A Linux-desktop-on-Android project (Azkali's phosh-termux-gpu, undated) writes that \"the brand-new Adreno 8xx Turnip has a rare post-unlock race that serializing GPU submission (flushall,syncdraw) tames\" and sets those flags itself on Adreno 8xx.",
      "label": "[report]",
      "labels": [
@@ -75963,7 +75708,7 @@
     {
      "id": "UED11",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "A reposted release note of an older Gen8 Turnip (a8xx-gen8-V20.2, undated) reads \"A830 – works (sysmem-only, GMEM hangs)\" and advises `TU_DEBUG=sysmem,nolrz`, `deck_emu` if a game will not start and `nolrz` if unstable; the repost (Telegram) was not linked or opened, so the build and its date are unchecked.",
      "label": "[lead]",
      "labels": [
@@ -75989,7 +75734,7 @@
     {
      "id": "UED12",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "An AYN Odin 3 Portal Max (fan, plugged in, stock driver V@0800.72, tested 29 Nov 2026): 3DMark Wild Life Extreme 6,658 points (39.87 fps), Steel Nomad Light 2,485 (18.41 fps), the 20-minute Wild Life Extreme stress test 6,625 best and 6,232 lowest loop (94.1 %, 23–26 °C battery sensor); Geekbench 7 2,310 single-core and 8,137 multi-core; AnTuTu v12 3,397,636 (ATN benchmarks page).",
      "label": "[8E]",
      "labels": [
@@ -76017,7 +75762,7 @@
     {
      "id": "UED14",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "PPSSPP at `a21c3f3` (2 Dec 2026), `Common/GPU/Vulkan/VulkanContext.cpp`: a Qualcomm Vulkan device starts as PerfClass SLOW but on Android is set to FAST when the system version is 30 or more (Android 11+), so a Fold 7 on Android 16 is rated FAST; the comment \"The roughest heuristic ever\" sits above that test (raw file of hrydgard/ppsspp at a21c3f3, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -76045,7 +75790,7 @@
     {
      "id": "UED15",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "PPSSPP master as fetched on 4 Dec 2026 (newer than the note's `a21c3f3`), `thin3d_vulkan.cpp`: Turnip is now detected by driver ID as well as by name, and none of the Qualcomm work-arounds, `SUBPASS_FEEDBACK_BROKEN` included, applies to it; a new entry sets `NO_DEPTH_CANNOT_DISCARD_STENCIL_ADRENO` on Qualcomm's own driver for Adreno 700–899 and X-series GPUs (\"Silent Hill: Origins lost its flashlight\", seen on an Adreno 840 with 512.842.19, the 7xx unchecked). At `a21c3f3` subpass feedback was marked broken for every Adreno, Turnip included, and nothing targeted the 7xx or 8xx.",
      "label": "[doc]",
      "labels": [
@@ -76073,7 +75818,7 @@
     {
      "id": "UED16",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "A Last of Us Remastered Android port on a RedMagic 10 Pro (Snapdragon 8 Elite) names \"Turnip Gen8 V38. Patched\" as its default Adreno 8xx driver (gamegpu, 6 Nov 2026).",
      "label": "[report]",
      "labels": [
@@ -76101,7 +75846,7 @@
     {
      "id": "UED17",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "A thin, unsourced guide (gamehelptech, 15 Oct 2026) says Watch Dogs \"fails to load when using Qualcomm's stock drivers\" and GTA 5 \"fails to display\" correctly in GameHub on an 8 Elite; no device, version or log is given.",
      "label": "[lead]",
      "labels": [
@@ -76129,7 +75874,7 @@
     {
      "id": "UED18",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "Qualcomm's Snapdragon Summit (22 Sep 2026): the 8 Elite Gen 6's \"rearchitected\" Adreno GPU claims 35 % more performance and 40 % better efficiency than Gen 5; the 8 Elite Extreme Gen 6 claims 44 % more GPU performance and has 18 MB of High Performance Memory (9to5Google, quoted in the horizon fact-check; no method given).",
      "label": "[vendor]",
      "labels": [
@@ -76157,7 +75902,7 @@
     {
      "id": "UED19",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "The Gen 6 Adreno uses three GPU slices (HotHardware), and on the Extreme its new matrix cores run Adreno Neural Fusion's AI super-resolution and frame generation, \"up to 40% power savings in supported games\" (9to5Google), both 22 Sep 2026.",
      "label": "[vendor]",
      "labels": [
@@ -76185,7 +75930,7 @@
     {
      "id": "UED20",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "Qualcomm's kernel patches of 23 Sep 2026 (cover letter as Phoronix quotes it): the Adreno 850 \"shares the ADRENO_8XX_GEN2 family and slice architecture with A840\" and adds a matrix-core block (MALU); the Adreno 845 \"is very similar to A850, except that it doesn't have the MALU block\"; Mesa support is to follow \"soon\". The Adreno 830 is not named.",
      "label": "[doc]",
      "labels": [
@@ -76213,7 +75958,7 @@
     {
      "id": "UED21",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "Qualcomm's XDC 2026 slides (late Sep): \"Gen8 (a8xx, x2-*) support!\", Rusticl on by default with OpenCL 3.1, a CI lab whose first device is an a702 (June 2026) with \"Upcoming devices: a8xx (prob a840?)\"; the platform table lists the a850, a845 and a840 and has no Adreno 830 row.",
      "label": "[doc]",
      "labels": [
@@ -76239,7 +75984,7 @@
     {
      "id": "UED22",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Samsung's SM-F966U1 page: F966U1UEUDCZJB (5 Nov 2026, October patch) lists only \"Stability and reliability\" and F966U1UESECZK2 (17 Nov, November patch) only \"Security\"; neither mentions the GPU.",
      "label": "[doc]",
      "labels": [
@@ -76267,7 +76012,7 @@
     {
      "id": "UED23",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "One UI 9's only Game Booster change is access: the tools open with a swipe from the left edge during play, the tools themselves unchanged (Engadget, 7 Nov 2026).",
      "label": "[report]",
      "labels": [
@@ -76295,7 +76040,7 @@
     {
      "id": "UED24",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "Press expectations (Nokia Power User, 19 Nov 2026): One UI 9.5 on Android 17 in \"Early 2027\", One UI 10 on Android 18 in \"July or August 2027\"; not Samsung dates.",
      "label": "[report]",
      "labels": [
@@ -76323,7 +76068,7 @@
     {
      "id": "UED25",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "Google's Android 17 QPR3 betas for Pixels: Beta 1 on 2 Oct 2026 (DP11.260918.005/.006), Beta 2 on 20 Oct (DP11.261002.005), Beta 3 on 29 Oct (DP11.261016.003/.004), Beta 4 on 12 Nov (DP11.261030.003, the build in GameNative's crash report) and Beta 5 on 1 Dec (DP11.261109.008); none of the fixed issues read concerns the GPU driver, Vulkan or the linker.",
      "label": "[doc]",
      "labels": [
@@ -76351,7 +76096,7 @@
     {
      "id": "UED26",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "Fixes for the Android 17 linker crash, app by app (3 Dec 2026): libadrenotools PR 27 is a draft and issue 26 open, with libadrenotools and liblinkernsbypass last changed on 10 Sep 2024; PPSSPP merged #23017, \"Stop linkernsbypass from running at load; no custom drivers on 17+\"; DroidDeck's fix (PR 3328) is a draft; ACNH-Universal merged its own copy on 2 Dec, neither compiled nor run on a device.",
      "label": "[doc]",
      "labels": [
@@ -76379,7 +76124,7 @@
     {
      "id": "UED27",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "Android 17 QPR3 is expected stable for Pixels in early 2027 (AndroidHeadlines, 20 Nov 2026; the article's \"Android 13 QPR3\" is a slip for 17, its title says 17).",
      "label": "[report]",
      "labels": [
@@ -76407,7 +76152,7 @@
     {
      "id": "UED28",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "Mesa's release calendar (`docs/release-calendar.csv` at Mesa main d6cc2dc2e4): 26.3.x every two weeks from 26.3.2 (2 Dec 2026) to 26.3.8 on 24 Feb 2027, \"the last planned release of the 26.3.x series\"; 27.0.0-rc1 on 13 Jan 2027 to rc4 on 3 Feb 2027, \"Or 27.0.0 final.\"",
      "label": "[doc]",
      "labels": [
@@ -76436,7 +76181,7 @@
     {
      "id": "UED29",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "Mesa 26.3.1 (18 Nov 2026) Turnip lines: \"tu: Advertise VK_KHR_shader_maximal_reconvergence\", \"tu: Lower terminate to demote in fragment shaders\", \"tu: Disable LRZ for imported depth images\" (`docs/relnotes/26.3.1.rst` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -76464,7 +76209,7 @@
     {
      "id": "UED30",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "Mesa 26.3.0 (9 Nov 2026) lines on Qualcomm hardware: \"freedreno: add 2 slice Adreno 840 chip id\", \"freedreno: Add support for Adreno 710 and 720\", \"ci: add Qualcomm LAVA lab\" and later \"ci: disable Qualcomm farm due to setup changes\" (`docs/relnotes/26.3.0.rst` at d6cc2dc2e4); no Adreno 830 line.",
      "label": "[doc]",
      "labels": [
@@ -76490,7 +76235,7 @@
     {
      "id": "UED31",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "Turnip exposes no device-local-only memory type by default, so VKD3D-Proton treats the GPU as unified memory; Mesa 26.3.0 added the drirc option `tu_expose_device_local_only_memory_type`, set only for Red Dead Redemption 2's native Vulkan renderer (application name \"Red Dead Redemption 2\"), while its Direct3D 12 path (\"RDR2.exe\") \"must keep UMA\" (`00-turnip-defaults.conf` and `tu_device.cc` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -76516,7 +76261,7 @@
     {
      "id": "UED32",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "Igalia (3 Nov 2026), on Valve's Steam Frame, where Turnip replaces Qualcomm's driver: \"in many cases Turnip is now faster than the proprietary driver\"; gpu-trace-perf snapshot tests run in Mesa's pre-merge CI; a user's Adreno 730 phone \"nearly doubled\" its frame rate from one register value. The note's \"168 changes to Mesa this year\" was not found by the fact-check.",
      "label": "[vendor]",
      "labels": [
@@ -76544,7 +76289,7 @@
     {
      "id": "UED33",
      "kind": "D",
-     "line": 65,
+     "line": 64,
      "text": "GameNative v1.4.1's notes (25 Nov 2026): \"Support for Adreno 85x\" (#2503, default the Rutabaga-26.10.10 Turnip there) and \"Keep the Samsung-only UBWC flag hint out of best configs on other devices\" (#2379); the follow-up #2392, which drops a saved hint at launch, was open when the note read it.",
      "label": "[doc]",
      "labels": [
@@ -76573,7 +76318,7 @@
     {
      "id": "UED34",
      "kind": "D",
-     "line": 66,
+     "line": 65,
      "text": "GameNative master pinned \"the Rockstar helper that starts Epic copies of GTA V\" (#2519, 26 Nov 2026), after v1.4.1; the commit was not re-checked by the fact-check.",
      "label": "[doc]",
      "labels": [
@@ -76601,7 +76346,7 @@
     {
      "id": "UED35",
      "kind": "D",
-     "line": 67,
+     "line": 66,
      "text": "FauxVkDB's Adreno 830 page (read twice on 3 Dec 2026): four Qualcomm packages loaded on other A830 phones, 891.14 (OnePlus 13, latest 14 Nov), Qualcomm 849, 891.7 (Xiaomi 15) and 891.11, but no report on 891.17; 29 community Turnips, among them WN-Turnip 1.19 and 1.16, Turnip-Rutabaga-v3, AnkaTurnip-1.0.0 and faux123 v1.2.10.",
      "label": "[8E]",
      "labels": [
@@ -76630,7 +76375,7 @@
     {
      "id": "UED36",
      "kind": "D",
-     "line": 68,
+     "line": 67,
      "text": "FauxVkDB rates faux123 Turnip \"Verified\" on the Adreno 830: an AYN Odin 3 on v1.2.8, \"76 checks passed, none failed\" (report 3607), and a OnePlus 13 (\"Adreno 830v1\") on v1.2.10, 72 passed, none failed (report 2437); v1.2.6 to v1.2.10 came 6–10 Nov 2026.",
      "label": "[8E]",
      "labels": [
@@ -76659,7 +76404,7 @@
     {
      "id": "UED37",
      "kind": "D",
-     "line": 69,
+     "line": 68,
      "text": "FauxVkDB's comparison of Samsung's One UI 9 driver (0603ba43d2) with Turnip Gen8 V39 (Mesa 27.0.0-devel 2648b2059f), each measured on different phones: Vulkan 1.3.284 against 1.4.367; 34 extensions only in V39 (graphics pipeline library, placed memory maps, memory budget, extended dynamic state 3, maintenance7, mutable descriptor type among them) and 25 only in the stock driver (present timing, present wait 2, swapchain maintenance 1, maximal reconvergence, device fault, QCOM tile properties among them); compute shared memory 32,768 against 65,536 bytes; V39 fails core.compute_udiv and stress.many_command_buffers_one_submit and crashes on compat.nested_map, all three of which the stock driver passes.",
      "label": "[8E]",
      "labels": [
@@ -76688,7 +76433,7 @@
     {
      "id": "UED38",
      "kind": "D",
-     "line": 70,
+     "line": 69,
      "text": "On Samsung's One UI 9 driver build (0603ba43d2, S25 family) FauxVkTest's present-wait check reads \"unsupported\": the build lists present wait 2 but not the original present wait; on the Android 16 build the check was \"untested\", as the older FauxVkTest had no such check.",
      "label": "[8E]",
      "labels": [
@@ -76717,7 +76462,7 @@
     {
      "id": "UEL1",
      "kind": "L",
-     "line": 76,
+     "line": 75,
      "text": "Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark.",
      "from_chain": [
       "D11.45",
@@ -76735,7 +76480,7 @@
     {
      "id": "UEL2",
      "kind": "L",
-     "line": 77,
+     "line": 76,
      "text": "What the Adreno 830 lacks against Qualcomm's newer GPUs cannot come by software: matrix cores (so no Neural Fusion upscaling or frame generation), a place in the ADRENO_8XX_GEN2 family, the Extreme's 18 MB of High Performance Memory against the 830's 12 MiB of GMEM, and, on the driver side, the 840 driver's mesh shaders and queue hint.",
      "from_chain": [
       "D11.35",
@@ -89618,38 +89363,9 @@
      "contradicts": []
     },
     {
-     "id": "UCD2",
-     "kind": "D",
-     "line": 19,
-     "text": "Ocarina's **Full vegetation** off measured 41.0 ms of GPU a frame against 42.7 ms on, at the Kokiri Forest path, Quality, on an Adreno 840 phone with Qualcomm 842.44 (12 Nov 2026, Banana Native's game note at v0.3.54, `dm/games/0400486024DEC000/README.md` lines 46 and 67, read 4 Dec 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "Every frame-rate or pacing setting (exact names)",
-       "found_at_line": 159
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
-     "belongs_to": "link 3; adds to D3.8 and D6.9; staged again as TYD1",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.8",
-      "D6.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UCD3",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "Banana Native has a fourth resolution level, \"Max performance\", not offered to players: 37.2 ms of GPU a frame (25.6 fps) against Performance 39.0 ms (24.4 fps) and Quality 42.7 ms (22 fps), same spot and phone as UCD2 (game note at v0.3.54, lines 46 and 67, read 4 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -89677,7 +89393,7 @@
     {
      "id": "UCD4",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Ocarina's **Unlocked frame rate** (Game options, off) \"does not raise fps\", so the profile keeps it off (game note at v0.3.54, line 46, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -89705,7 +89421,7 @@
     {
      "id": "UCD5",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "GTA V's `-frameLimit` start option, with VSync on, caps the frame rate at a fraction of the refresh rate (the 30 fps lock kind), so report 01 took `-frameLimit 2` out of its `commandline.txt`; no source for the option's behaviour is given in report 01 or the ledger: it needs a game-side reference or a test.",
      "label": "[lead]",
      "labels": [
@@ -89734,7 +89450,7 @@
     {
      "id": "UCD6",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "GTA V Enhanced's stated PC minimum includes a 4 GB GPU (GTX 1630 or RX 6400 class), beside 8 GB of RAM and 105 GB on an SSD (system requirements as report 01 read them, Nov 2026, via a third-party requirements page).",
      "label": "[vendor]",
      "labels": [
@@ -89762,7 +89478,7 @@
     {
      "id": "UCL1",
      "kind": "L",
-     "line": 29,
+     "line": 28,
      "text": "On the Fold 7 Ocarina has no switch that keeps game speed at low frame rates: where a scene runs under the 20 fps step (the porch at 11–12 fps in the runs of 3–4 Dec), the game itself runs slow, so a floor test there measures slow motion as well as low fps.",
      "from_chain": [],
      "from_staged": [
@@ -96785,86 +96501,9 @@
    ],
    "lines": [
     {
-     "id": "KFD3",
-     "kind": "D",
-     "line": 22,
-     "text": "Anka Native 0.3.0 (EddizEge/AnkaNative, README on its main branch, read 5 Dec 2026), on its one test phone, a 12 GB POCO F8 Pro (Adreno 830, Turnip): with the RAM saver on (the game's ⋯ › Game settings › RAM saver) Ocarina's total RAM use dropped to 9.6 GB; without it \"Android may close the game in heavy areas\", and the README's known problems add that on 12 GB phones Android may close it \"after a long session or in a heavy area\".",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "2.3",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-     "belongs_to": "link 3; adds to D3.10 (about 10 of 10.9 GiB in use) and D3.11",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.10",
-      "D3.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KFD4",
-     "kind": "D",
-     "line": 23,
-     "text": "A lovegame.space news page (Nov 2026) says Banana Native holds a steady 30 fps in Ocarina by default and that the compute fallback for mesh shading in v0.3.12 fixed the foliage, grass and houses; no device, driver or method named.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "2.3",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), section 2.3",
-     "belongs_to": "link 3; weaker than D3.1 and D3.19 (measured medians); no phone shows a steady 30 outdoors (C7.1)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "C7.1",
-      "D3.1",
-      "D3.19"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KFL1",
-     "kind": "L",
-     "line": 29,
-     "text": "Every PC port of the Switch 2 Ocarina, the fastest fork included, needs AVX2, mesh shaders and 16 GB, so none is a route on the phone; Banana Native stays the runner.",
-     "from_chain": [
-      "C3.1",
-      "D3.5"
-     ],
-     "from_staged": [
-      "KFD1",
-      "KFD2"
-     ],
-     "belongs_to": "link 3 (C3.1)",
-     "links": [
-      3
-     ]
-    },
-    {
      "id": "KFO1",
      "kind": "O",
-     "line": 35,
+     "line": 32,
      "text": "Whether the browser build of OoT: Recompiled starts and holds 60 in Chrome on the Fold 7 (expected: it starts, as WebGPU is on by default, but frame rate is unknown and D11.32's WebGPU defect may show on this driver)",
      "how": "Open the n64hub page in Chrome on the phone with the owner's own ROM, cool start, note the frame rate",
      "needs": "phone",
@@ -97475,64 +97114,9 @@
      "contradicts": []
     },
     {
-     "id": "KBD14",
-     "kind": "D",
-     "line": 39,
-     "text": "Anka Native uses 1.5 GB of its 4 GB alias region (beside the 6.20 GB reserved heap), and its `mem_reserve` and `app_pool` keys were copied from Mario Kart World, not measured (report 07, from Anka's source and issues)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 226
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-     "belongs_to": "link 3; adds to D3.11 (the 6.20 GiB heap) and D3.4",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.11",
-      "D3.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KBD15",
-     "kind": "D",
-     "line": 40,
-     "text": "A stale Anka Native pipeline cache holding the NDVE network cost 1.3 GB of GPU memory at every start (report 07, labelled measured; device not named)",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 226
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-     "belongs_to": "link 3; no chain line",
-     "links": [
-      3
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KBD16",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Turnip's shader compiler peaks at 0.9–2.7 GB for single Ocarina shaders, the mesh shader `73dc0b90c4082e43` at about 2.7 GB (report 07, labelled measured, from Anka's compile out-of-memory reports; device not named)",
      "label": "[lead]",
      "labels": [
@@ -97560,7 +97144,7 @@
     {
      "id": "KBD17",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "DroidPlay Core PR #296: the game's memory is anonymous, so untouched pages go to compressed swap, which still sits in RAM; backing Ocarina's about 2 GB of texture pools (written once per area load) with a file on phones under 14 GiB stopped the low-memory killer ending one scene on 12 GB phones",
      "label": "[report]",
      "labels": [
@@ -97586,7 +97170,7 @@
     {
      "id": "KBD18",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Android's lmkd ranks the foreground app at score 0 and cached processes at 900 and above, kills background first, and acts on memory-pressure stall; its default threshold for a complete stall is 700 ms (`ro.lmk.psi_complete_stall_ms`, AOSP lmkd README)",
      "label": "[doc]",
      "labels": [
@@ -97615,7 +97199,7 @@
     {
      "id": "KBD19",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Android Authority's test on a Galaxy S25 Ultra found no storage swap at all, and the total zram pool stayed at 16 GB whatever the RAM Plus setting",
      "label": "[8E]",
      "labels": [
@@ -97644,7 +97228,7 @@
     {
      "id": "KBD20",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "Banana Native 0.3.43 fixed audio going silent after a permanent audio-focus loss on a dual-screen device (report 07, from the release notes)",
      "label": "[doc]",
      "labels": [
@@ -97670,35 +97254,9 @@
      "contradicts": []
     },
     {
-     "id": "KBD21",
-     "kind": "D",
-     "line": 46,
-     "text": "Anka Native's controller set-up (its step 5) filters out virtual input devices such as HyperOS's; whether Samsung's virtual input devices take player 1 is unchecked",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.8",
-       "heading": "",
-       "found_at_line": 404
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.8",
-     "belongs_to": "link 3; no chain line on controllers (KBD5)",
-     "links": [
-      3
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KBD22",
      "kind": "D",
-     "line": 47,
+     "line": 44,
      "text": "Report 10 says Android's app seccomp filter kills `rseq`, `openat2`, `faccessat2` and `futex_waitv` with SIGSYS. Bionic's lists (AOSP mirror `aosp-mirror/platform_bionic`, branch main: `libc/SYSCALLS.TXT`, `SECCOMP_ALLOWLIST_COMMON.TXT`, `SECCOMP_ALLOWLIST_APP.TXT`) hold none of the four (only the older `faccessat`), and `seccomp_policy.cpp` answers an unlisted call with `SECCOMP_RET_TRAP`, a SIGSYS: so Wine's fsync path (`futex_waitv`) cannot run in an app",
      "label": "[doc]",
      "labels": [
@@ -97727,7 +97285,7 @@
     {
      "id": "KBD23",
      "kind": "D",
-     "line": 48,
+     "line": 45,
      "text": "Report 10 says Google Play enforced 16 KB load-segment alignment for native libraries on 31 May 2026; it gives no source",
      "label": "[lead]",
      "labels": [
@@ -97757,7 +97315,7 @@
     {
      "id": "KBL1",
      "kind": "L",
-     "line": 54,
+     "line": 51,
      "text": "The Galaxy S25 Edge is a Samsung phone and the most reliable of the four in GameNative's crowd data (90 % of 51 sessions), so the Fold 7's 67 % more likely comes from sample size and configuration (launcher and Proton versions when the sessions were logged) than from One UI itself; no source explains the gap",
      "from_chain": [
       "D1.8"
@@ -97773,7 +97331,7 @@
     {
      "id": "KBL2",
      "kind": "L",
-     "line": 55,
+     "line": 52,
      "text": "Developer options › Disable child process restrictions keeps Android from trimming Wine's child processes but does nothing against the low-memory killer, which ends a foreground game for memory alone: on 12 GB phones the levers stay memory ones (RAM saver, file-backed pools)",
      "from_chain": [
       "D13.32",
@@ -97790,7 +97348,7 @@
     {
      "id": "KBO1",
      "kind": "O",
-     "line": 61,
+     "line": 58,
      "text": "Which device KBD12, KBD13, KBD15 and KBD16's memory figures come from",
      "how": "Read Banana Native's Ocarina game note and Anka Native's compile reports when their pages can be opened",
      "needs": "a desk read",
@@ -98466,37 +98024,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD17",
-     "kind": "D",
-     "line": 40,
-     "text": "Anka Native PR #11 adds code that runs only on Qualcomm's own driver, and its maintainer reports measurements from a Galaxy S26 Ultra (Adreno 840) on its system driver: Anka runs on Qualcomm drivers that report `VK_EXT_map_memory_placed`",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 170
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.2",
-     "belongs_to": "link 3; narrows D3.4 (the gap is the Adreno 830's stock driver)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCD18",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Qualcomm's driver keeps its own CPU maps after `vkUnmapMemory`: Banana Native issue #265 counted 16,704 `/dev/kgsl` maps (report 07 does not name the device; needs the issue)",
      "label": "[lead]",
      "labels": [
@@ -98524,7 +98054,7 @@
     {
      "id": "KCD19",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Two outside descriptions place Banana Native's memory code in an MIT part: DroidPlay Core PR #296 calls Banana's RAM saver MIT, and OoT Native's README calls Banana an MIT core with GPL-3.0-or-later mesh, compute and frame-generation parts",
      "label": "[report]",
      "labels": [
@@ -98552,7 +98082,7 @@
     {
      "id": "KCD20",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "By the runners' notes, Turnip v32's `vkQueueSubmit` blocks about one GPU frame on emulated timelines, against 0.1 ms on Banners' A8xx r2 (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -98581,7 +98111,7 @@
     {
      "id": "KCD21",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "By the runners' notes, Turnip compiles raw global-memory helper loads to one block each (2 µs against 0.03 µs per vertex), ir3 spills at its 48-register cap, and large compiles take 6–22 s per shader (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -98609,7 +98139,7 @@
     {
      "id": "KCD22",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Anka Native's notes (step 13): Turnip's private-memory size field wraps above 64 KiB: 96,256 bytes round up to 128 KiB, the field becomes 0 and later programs lose their spills; Anka has a standalone reproducer",
      "label": "[report]",
      "labels": [
@@ -98638,7 +98168,7 @@
     {
      "id": "KCD23",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "Qualcomm's Adreno Neural Fusion SDK (super resolution and frame generation from colour, depth and motion vectors; public on GitHub) is supported, by Qualcomm, on Snapdragon 8 Elite Gen 6 and higher, so not on the Adreno 830",
      "label": "[vendor]",
      "labels": [
@@ -98667,7 +98197,7 @@
     {
      "id": "KCD24",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "Snapdragon Game Super Resolution 2 (SGSR 2) is Qualcomm's temporal upscaler for Adreno GPUs; its repository (`SnapdragonGameStudios/snapdragon-gsr`, branch main) carries a 3-clause BSD licence, copyright 2023 Qualcomm Innovation Center",
      "label": "[doc]",
      "labels": [
@@ -98696,7 +98226,7 @@
     {
      "id": "KCD25",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "Qualcomm measured SGSR 2's two-pass fragment variant at about 0.9–1.1 ms a frame on a Snapdragon 8 Gen 3 phone",
      "label": "[vendor]",
      "labels": [
@@ -98722,7 +98252,7 @@
     {
      "id": "KCD26",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "Arm Accuracy Super Resolution is a mobile temporal upscaler derived from AMD's FSR 2 v2.2.2 under the MIT licence (README of `arm/accuracy-super-resolution-generic-library`, branch main, SPDX MIT, copyright 2024–2025); report 07 dates it open since March 2025",
      "label": "[doc]",
      "labels": [
@@ -98748,7 +98278,7 @@
     {
      "id": "KCD28",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "Qualcomm says its own frame generation adds one extra rendered frame of input latency",
      "label": "[vendor]",
      "labels": [
@@ -98777,7 +98307,7 @@
     {
      "id": "KCL1",
      "kind": "L",
-     "line": 56,
+     "line": 55,
      "text": "One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor",
      "from_chain": [
       "D3.13",
@@ -98794,7 +98324,7 @@
     {
      "id": "KCO1",
      "kind": "O",
-     "line": 62,
+     "line": 61,
      "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
      "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
      "needs": "a desk read",
@@ -100700,37 +100230,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD11",
-     "kind": "D",
-     "line": 29,
-     "text": "OoT Native bundles a Mesa Turnip 27.0.0-devel, and its APK cannot prepare a pack: packs are made on a PC (`scripts/pack_android.py`, 42,843 shaders), with on-phone Prepare tracked in its issue #6",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.1",
-       "heading": "",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-     "belongs_to": "link 3; adds to YAD22 (staged) and D2.16",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D2.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KDD12",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Banana Native added inner and outer screen support for foldables in v0.3.40",
      "label": "[doc]",
      "labels": [
@@ -100757,148 +100259,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD13",
-     "kind": "D",
-     "line": 31,
-     "text": "Anka Native 0.3.0's known first-start issues: a white glow for about 10 s, and mesh-drawn plants appear after about 45 s",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-     "belongs_to": "link 3; with D3.4 and D3.10",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.10",
-      "D3.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD14",
-     "kind": "D",
-     "line": 32,
-     "text": "Anka Native's on-phone Prepare (0.2.0 notes): code rewrite about 3 min, shader scan about 35 min, then translation at about 5 shaders a second, so 2–2.5 hours for all 42,346 shaders",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-     "belongs_to": "link 3; splits D3.12's 2–2.5 hours into its steps",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD15",
-     "kind": "D",
-     "line": 33,
-     "text": "OoT Native v0.2.0-beta.2 (21 Nov 2026): its issue #7 and its README give different sizes and SHA-256 hashes for the APK, so the build is unverified",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-     "belongs_to": "link 3; with YAD22 (staged)",
-     "links": [
-      3
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KDD16",
-     "kind": "D",
-     "line": 34,
-     "text": "OoT Native's issues record early 3D gameplay at 12–13 fps and 0.60–0.82× game speed; the device is not named (its target is the AYN Thor; needs the issue)",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-     "belongs_to": "link 3; older than D2.16 (about 15 fps on a Thor)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D2.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD17",
-     "kind": "D",
-     "line": 35,
-     "text": "A viewer's comment under a video, on a POCO F8 Ultra (16 GB) with the same Turnip build in both apps, found Anka Native smoother and close to 30 fps in places and Banana Native slow; anecdotal, and older than Banana's system-driver advice",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-     "belongs_to": "link 3; outweighed by L3.15 (system driver over Turnip)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "L3.15"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KDD18",
      "kind": "D",
-     "line": 36,
+     "line": 30,
      "text": "Banana Native's frame generation pauses below 10 fps",
      "label": "[doc]",
      "labels": [
@@ -100924,35 +100287,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD19",
-     "kind": "D",
-     "line": 37,
-     "text": "Anka Native offers a \"3D resolution › Lowest\" option",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 182
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.3",
-     "belongs_to": "link 3; Anka's counterpart to YAD19 (Banana's presets, staged)",
-     "links": [
-      3
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KDD20",
      "kind": "D",
-     "line": 38,
+     "line": 31,
      "text": "Anka Native found that an app killed by Android keeps no pipelines made since the cache's last save; report 07 proposes saving every 5 s",
      "label": "[report]",
      "labels": [
@@ -100981,7 +100318,7 @@
     {
      "id": "KDD21",
      "kind": "D",
-     "line": 39,
+     "line": 32,
      "text": "Offline SPIR-V tuning gave mixed results: Banana Native's NoContraction and branchless helpers helped Turnip a lot, while Qualcomm's compiler rejects some valid SPIR-V, so the runner keeps per-driver adaptations rather than a blanket `spirv-opt -O`",
      "label": "[doc]",
      "labels": [
@@ -101005,38 +100342,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD22",
-     "kind": "D",
-     "line": 40,
-     "text": "Swap2-Native v0.2.0.2-beta (25 Nov 2026) on a POCO F7 Ultra (Snapdragon 8 Elite, Adreno 830): about 30 fps in Kokiri Forest (the cap), about 28 in Hyrule Field with foliage and fog off (about 22 with them on), and 17–18 fps in the heaviest views; report 11 confirms the 30 and the 17–18 from the project's docs (its E8)",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/10-gemini-fact-check-of-research-archive.md",
-       "section": "",
-       "heading": "1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)\"",
-     "belongs_to": "link 3; adds to D3.20, YAD1 (staged: 25.1–25.3 in Hyrule Field on 891.14) and D7.2 (about 20 outdoors on an Odin 3)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.20",
-      "D7.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KDD23",
      "kind": "D",
-     "line": 41,
+     "line": 33,
      "text": "Report 10 says Hookshot v2.1.0 built natively for ARM64 Linux (HOOKSHOT-ARM) ran about 5 fps on an 11 GB Snapdragon handheld: 190 ms of GPU and 140 ms of CPU-GPU memory sync per frame, all 11 GB in use; no source given",
      "label": "[lead]",
      "labels": [
@@ -101064,7 +100372,7 @@
     {
      "id": "KDD24",
      "kind": "D",
-     "line": 42,
+     "line": 34,
      "text": "Report 10 says HeyListen, another PC recompile, transcodes ASTC textures to BC1/BC7 with a system-RAM BC cache (decoded textures 3.0 to 1.1 GB) and syncs memory with a single compute scatter-copy (2.19 to 0.81 ms); no source given",
      "label": "[lead]",
      "labels": [
@@ -101090,7 +100398,7 @@
     {
      "id": "KDD25",
      "kind": "D",
-     "line": 43,
+     "line": 35,
      "text": "Report 10 says Prepare's translation of Ocarina's about 42,000 shaders takes about 10–15 min on a computer or about 57–77 min on the phone; no source given",
      "label": "[lead]",
      "labels": [
@@ -101120,7 +100428,7 @@
     {
      "id": "KDD26",
      "kind": "D",
-     "line": 44,
+     "line": 36,
      "text": "Report 10 credits Swap2-Native's speed to direct-write compute mesh shaders, coalesced write-tracking frees (fewer memory maps), a swap-aware texture-cache cap (ending sub-1 fps stalls in Castle Town), 3,666 pre-compiled pipelines, 1/20 s frame stepping under 30 fps and SGSR 2 upscaling; no source given",
      "label": "[lead]",
      "labels": [
@@ -101148,7 +100456,7 @@
     {
      "id": "KDL1",
      "kind": "L",
-     "line": 50,
+     "line": 42,
      "text": "The one Adreno 830 phone with a published Ocarina run on a Banana-family runner holds the 30 cap in Kokiri Forest and falls to 17–18 fps in the heaviest views, the same shape as the Odin 3's 30 at Kokiri and about 20 outdoors: on this chip the open areas, not Kokiri, set the floor",
      "from_chain": [
       "D3.20",
@@ -101165,7 +100473,7 @@
     {
      "id": "KDO1",
      "kind": "O",
-     "line": 56,
+     "line": 48,
      "text": "Where report 10's claims (KDD23–KDD27) come from",
      "how": "Look for them in report 11's evidence list and the named projects' pages when they can be opened",
      "needs": "a desk read",
@@ -102043,37 +101351,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD25",
-     "kind": "D",
-     "line": 38,
-     "text": "Anka Native's on-phone Prepare rewrites the game's code and translates its shaders in the background and takes \"about an hour for Ocarina of Time\", which has about 42,000 shaders (EddizEge/AnkaNative README, main, read 4 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue)",
-       "found_at_line": 232
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), \"4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue)\"",
-     "belongs_to": "link 3; adds to D3.4",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD28",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile",
      "label": "[doc]",
      "labels": [
@@ -102097,37 +101377,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD31",
-     "kind": "D",
-     "line": 40,
-     "text": "Recompia (Pokopia) for Android, per its README (Dittobyte/Recompia, main, read 4 Dec 2026): one arm64 APK for Android 11 or later with Vulkan 1.3, which holds no game files and builds the game on the phone from the player's dump; on Adreno phones it uses the included Turnip because \"the phone's own driver shows a black picture in this game\"; translating its shaders on the phone takes about 1.5 to 2 hours on its test phone, a Snapdragon 8 Gen 3 (Adreno 750); 12 GB of RAM is recommended",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 504
-      }
-     ],
-     "source_text": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 7",
-     "belongs_to": "link 3; adds to D3.5 (Recompia, the one Android recompile APK)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD35",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Report 10's counts of recompile projects (Xbox 360: 50 projects, 33 building for Android ARM64; XBE Recomp: 83 builds, 14 on Android; GameCube: 44 builds, 5 on Android) carry no source; needs the tracker they came from",
      "label": "[lead]",
      "labels": [
@@ -102151,27 +101403,9 @@
      "contradicts": []
     },
     {
-     "id": "UZL1",
-     "kind": "L",
-     "line": 47,
-     "text": "The ports that already run as native Android APKs (Rayman Origins at 60 fps on a Galaxy S23, Recompia on a Snapdragon 8 Gen 3) show the native-APK rung works on older Snapdragon phones; none has been run on the Fold 7, so rung 1 stays a plan here",
-     "from_chain": [
-      "C2.1",
-      "D2.12"
-     ],
-     "from_staged": [
-      "UZD31",
-      "UZD34"
-     ],
-     "belongs_to": "link 2 (C2.1)",
-     "links": [
-      2
-     ]
-    },
-    {
      "id": "UZL2",
      "kind": "L",
-     "line": 48,
+     "line": 45,
      "text": "Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows",
      "from_chain": [
       "C12.1",
@@ -102188,7 +101422,7 @@
     {
      "id": "UZO1",
      "kind": "O",
-     "line": 54,
+     "line": 51,
      "text": "Where report 10's recompile counts (UZD35) come from, and whether a current tracker agrees with UZD5's 24 Nov rule",
      "how": "Read the trackers report 02 and 05 sampled (heldgames, recomp.gg) once reachable",
      "needs": "desk, network",
@@ -102326,38 +101560,9 @@
      "contradicts": []
     },
     {
-     "id": "KJD3",
-     "kind": "D",
-     "line": 21,
-     "text": "Anka Native installs one app (package ID) per game; report 06 found no package conflict between Anka, Banana Native and GameNative, and Banana Native's key change makes it install once as a second app.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "6.2",
-       "heading": "",
-       "found_at_line": 291
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2",
-     "belongs_to": "link 3; adds to D3.4; the key change is D18.3",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D18.3",
-      "D3.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KJD4",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "Report 06's example manifest proposed passing an Ocarina profile at an average of 24 fps or more, 1 % lows of 15 or more, no low-memory kill, over 20 minutes on a route of Kokiri spawn, Kokiri loop and the Hyrule Field gate. The kit's `kit/manifests/oot-switch2.json` (re-read 5 Dec 2026) sets instead `targets` of 30 fps in light scenes and 20 outdoors for 30 minutes.",
      "label": "[doc]",
      "labels": [
@@ -102387,7 +101592,7 @@
     {
      "id": "KJL1",
      "kind": "L",
-     "line": 28,
+     "line": 27,
      "text": "Storage is no constraint on the owner's 1 TB phone: GTA V Legacy or Enhanced, GameNative's containers and one Switch runner's pack fit together, so report 06's \"one pack per game, prepare on the PC\" rule is a choice there, not a need.",
      "from_chain": [
       "D1.1",
@@ -102566,66 +101771,9 @@
      "contradicts": []
     },
     {
-     "id": "KKD4",
-     "kind": "D",
-     "line": 22,
-     "text": "Anka Native 0.3.0 on Adreno 840 phones (README, main, read 5 Dec 2026): with Anka Turnip the game may still lose the GPU device when gameplay starts (issue #5; 0.3.0 has a change for it, untested as the author has no Adreno 840), and with Qualcomm's own driver the world is black or wrong-coloured.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.7",
-       "heading": "",
-       "found_at_line": 349
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7",
-     "belongs_to": "link 3; adds to D3.18 (issues #12 and #16 on other phones) and L3.16 (Anka is no fallback here)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.18",
-      "L3.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KKD5",
-     "kind": "D",
-     "line": 23,
-     "text": "Report 07's open-issue list: Banana Native's Thai-language crash (#290) fixed in 0.3.40, unverified; Anka Native's SMAA producing zero weights, its `prepo` hook unverified, and 19 shaders untranslated with 74 failing `spirv-val`. Not re-read.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.7",
-       "heading": "",
-       "found_at_line": 349
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.7",
-     "belongs_to": "link 3; adds to D3.18 and TWD18 (staged: #397, #405)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KKL1",
      "kind": "L",
-     "line": 29,
+     "line": 27,
      "text": "Any build that takes code from either Switch 2 runner's app (Banana Native or Anka Native) is GPL-3.0-or-later and must ship its Corresponding Source; only their MIT files can go elsewhere under MIT.",
      "from_chain": [
       "D18.37",
@@ -103591,64 +102739,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "KAD1",
-     "kind": "D",
-     "line": 31,
-     "text": "Anka Native turned off its external control commands in 0.2.2 (its issue #7) for security, so a PC-side tool cannot drive it from outside; packs reach it by `adb push` and the in-app Import pack",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "4.2",
-       "heading": "",
-       "found_at_line": 427
-      }
-     ],
-     "source_text": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 4.2",
-     "belongs_to": "link 3; adds to D4.5 (PC-side prepare)",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D4.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KAD2",
-     "kind": "D",
-     "line": 32,
-     "text": "Anka Native's releases carry the APK (`anka-native-<version>.apk`, app id `dev.ankanative.android`) and a `SHA256SUMS.txt` to check it, and the README says to download only from the repository's Releases (EddizEge/AnkaNative README, main, read 4 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 529
-      }
-     ],
-     "source_text": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 8",
-     "belongs_to": "link 3; adds to D3.18",
-     "links": [
-      3
-     ],
-     "chain_ids": [
-      "D3.18"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md",

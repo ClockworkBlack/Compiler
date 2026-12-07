@@ -13,7 +13,7 @@ Drafted on 3 December 2026 from the DXVK track (DXVK master 736e80b; checked onl
 | Page | Holds |
 |---|---|
 | [2](14-dxvk.2.md) | D14.45–D14.146 · L14.22–L14.26 · O14.11–O14.13 |
-| [3](14-dxvk.3.md) | D14.147–D14.169 · L14.27–L14.42 · O14.14–O14.20 |
+| [3](14-dxvk.3.md) | D14.147–D14.171 · L14.27–L14.42 · O14.14–O14.20 |
 
 ## How it works
 
