@@ -26,3 +26,7 @@ L11.62	partly	research/adreno-830/notes/silicon-architecture.md:153,707 (Noteboo
 L11.63	ok	chain show D11.272, D12.109, D11.24, D12.44, L3.15, L12.15, L3.17 (community Turnips emulate mesh through compute; the runner's own lowering is the faster path), D12.73 (ray queries are not ray-tracing pipelines)	none	none
 L11.64	ok	research/adreno-830/notes/silicon-architecture.md:100,405-407; arithmetic rechecked (96 x 16 x 64 x 2 = 196,608 B; x 6 = 1,152 KiB; 128 vec4 = 262,144 B); chain show D12.446, D11.58, D11.35, D11.38	none	none
 L11.65	ok	src: mesa src/freedreno/common/freedreno_devices.py:747-752 (a7xx_base has_astc_hdr = True), src/freedreno/vulkan/tu_device.cc:415,595 at the pin; chain show D11.240, D11.241, D12.451, D11.219, D11.39, D11.25	none	none
+L12.6	ok	src: mesa git log at the pin (791d6d0faf "Implement QCTDD10982019 for gen8", baa85bd078 wait_any repair); chain show D12.11, D12.24, D12.25, D12.28, D12.29, D12.30, D12.31, D12.69, D12.473, D12.408, D12.331, D12.334, L12.46, L12.48 (the marks name lines that refine it as they say)	none	none
+L12.14	ok	src: mesa git show 82b868960e (authored 10 Apr, committed 23 Sep 2026) and no noconform in src/freedreno at d6cc2dc; chain show D12.37, D12.41, D17.9, D12.33, D12.181	none	none
+L12.18	ok	chain show D12.49, D12.50, D12.51, D12.58, L11.45 (it says it partly replaces L12.18), D11.106	none	none
+L12.23	ok	chain show D12.54, D12.353, D15.59, D12.55 (partly replaced by D12.107, which L12.23 names), D12.107, D12.344	none	none
