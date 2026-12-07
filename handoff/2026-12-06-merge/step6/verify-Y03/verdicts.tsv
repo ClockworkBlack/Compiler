@@ -1,0 +1,3 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-J01/edits.jsonl	1	D1.37	label	accept	research/01 section 1 'GTA V on PC' table (lines 99-108) and sources 'GTA V on PC, BattlEye and mods' (lines 402-404)	The report's table cites no Rockstar page; its requirement sources are Hone's and dor.gg's pages; [report] fits.	
+fixout-J01/edits.jsonl	2	D1.46	source	accept	tarikbc/gtav-android README.md on main, read 7 Dec (lines 31-35); research/fps/notes/prior-gtav.md 'Inconsistencies between reports' item 30; FOLDED.tsv TVD10	README line 35 under 'What you need': 'The download is 117 GB (about 120 GB on disk)'; item 30 holds the 125 GB.	
