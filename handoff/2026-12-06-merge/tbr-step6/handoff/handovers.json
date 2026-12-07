@@ -59,5 +59,16 @@
     "opened_checked_at": "2026-12-07T17:56:46",
     "opened_why": "status '' is not one this skill knows: treat as not yet open, check again once",
     "archived": "2026-12-07T18:15:58"
+  },
+  {
+    "n": 6,
+    "name": "Compiler \u00b7 resume 6 \u00b7 Merge step 6, the rest of the wave-4 fixes (o\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-6.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T19:20:56",
+    "session_id": null,
+    "from_session_id": "session_01SzSEKwazSZw5efYNf4vTh5"
   }
 ]
