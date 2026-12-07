@@ -1,0 +1,2 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-J02/edits.jsonl	1	D5.248	source	accept	chain show D5.248; kit/f7kit/heat.py lines 38-42, 60-65	Line 40 is MEM_OK_MIB = 8000; line 62 is @@MODEL (getprop ro.product.model); line 63 is @@MEM (MemAvailable, SwapTotal, SwapFree), the read the fact names	
