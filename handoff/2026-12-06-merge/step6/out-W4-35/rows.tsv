@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D11.33	ok	research/adreno-830/README.md section 3.1 "How it changes"; notes/verification/stock-driver.verify.md:L63 (stock-driver-71,-72, search 2026-12-03); research/13-wine-proton/02-open-questions-answered.md section 7; chain show D11.139	none	none

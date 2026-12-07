@@ -19,3 +19,11 @@ D10.274	wrong	research/fps/notes/cross-pacing-measurement.md: "Pacing on the Fol
 D10.275	ok	research/fps/notes/cross-pacing-measurement.md: "Adaptive caps" (L196); chain show D10.111	none	none
 D10.276	ok	research/fps/notes/cross-pacing-measurement.md: "Pacing on the Fold 7 panels" (L93); Claims row 16 (L223)	none	none
 D10.277	ok	research/fps/notes/verification/cross-pacing-measurement.verify.md: Verdicts row 18 (L16), "New findings" item 1 (L30); chain show D7.129	none	none
+D10.278	ok	research/fps/notes/device-cooling-charging.md: Claims row 28 (L52), summary item 7 (L13), quotes (L88-89); verification/device-cooling-charging.verify.md: cooling-charging-28 (L22)	none	none
+D10.279	ok	research/fps/notes/device-cooling-charging.md: Claims row 24 (L48), Sources (L242); chain show D5.53	none	none
+D10.280	ok	research/fps/notes/device-fold7-thermal-envelope.md: Claims row 40 (L64), quote (L85), Sources (L231)	none	none
+D10.281	ok	research/fps/notes/device-samsung-software-levers.md: Claims row 26 (L59), quote (L106), Sources (L257)	none	none
+D10.282	ok	research/fps/notes/device-samsung-software-levers.md: Claims row 27 (L60), Sources (L257)	none	none
+D10.283	ok	research/fps/notes/device-samsung-software-levers.md: Claims row 28 (L61); Levers row 14 (L167)	none	none
+D10.284	ok	research/fps/notes/device-samsung-software-levers.md: Claims rows 01 and 03 (L34, L36); Levers row 16 (L169); Sources (L255)	none	none
+D10.285	ok	research/fps/notes/prior-device.md: "D. Samsung software and clock controls", prior-device-48 (L94); "Claims never sourced" item 8 (L226)	none	none
