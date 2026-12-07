@@ -63,3 +63,24 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 - **Deferred lines:** TQL2 (V15; deferred-V13), TFL3 (V17; deferred-T04), TGL2 and TKL1 (V52; deferred-V05, -T04), WEL3 (V33; deferred-V13), UQL1 (V53; deferred-V03), UCL1 (V54; deferred-T14 again in deferred-V08).
 - **Kept staged for later premises** (`waiting-V.tsv`): KPL1 (V22), TQL1 (V66), QOL2 (V60, V61), NUL1 (V48), WFL2 (V33), WGL1 (V34), TCL5 (V52), KVL1 (V55).
 - **Twins in later batches** (`twins-V.tsv`): TCD9 (V52), TYD1 (V53), JAD7 and JBD7 (V18), UGD36 (V53).
+
+## Wave 3 (V15–V21), 7 Dec
+
+- **189 folded, 41 held, 6 kept staged** (230 rows added to `FOLDED.tsv`, 1,104 dated 7 Dec in all); 1,683 staged lines are left. `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after every batch; one commit a batch. Link 11 opened a new page.
+- **Budget:** weekly 52 % (04:28 UTC) to 54 % (04:55 UTC), MEASURED: about 2 points. Waves 1–3 together: 49 % to 54 %, about 5 points for 567 folded and 110 held (MEASURED), so about 0.75 points a hundred lines; the 1,683 left need about 12–13 more (ESTIMATED), inside the 28. The seven agents used 2.15 M tokens (MEASURED: 287K–324K each).
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V15 | 24 | 10 | 1 | TQL2 folded (deferred in V11) |
+| V16 | 16 | 3 | 2 | 13 logic lines deferred to V17–V29 |
+| V17 | 27 | 8 | 0 | TFL3 (T04) and NNL1 folded; the flagged lines read again in DXVK and Mesa at their pins |
+| V18 | 29 | 3 | 2 | JAD27 folds as its own line marking D5.374 refined, instead of an unmarked edit of D5.374 |
+| V19 | 28 | 8 | 2 | **`gpu_clock_stats` is busy time per step**, not time at each step (KGSL read again): D11.107, C11.15 and L11.44 partly replaced, O11.9 edited, STATE.md, `kit/f7kit/heat.py` (its output now `GPU busy time per step`), `kit/README.md` and a test corrected, STALE-FIXED row; UGD21 and UGD1 held as V18's twins, UGD23 cut |
+| V20 | 32 | 5 | 0 | UQD3–UQD5 held as D11.174, D11.175, D11.177 |
+| V21 | 33 | 4 | 0 | UJD14, UJD15, UJD23 held as V20's twins; UJD17 cut to the aggregators and its 'A8xx lacks 128-wide waves' corrected (upstream uses dual-wave dispatch; V30's fork turns them on) |
+
+### What waits after wave 3
+
+- **Deferred** (`deferred-V21.jsonl`, the newest): ZKL1 (V22), UHL7 and UKL1 (V28), TKL1 (V52); and TGL2 (V52; deferred-V05), WEL3 (V33; deferred-V15), UQL1 (V53; deferred-V03), UCL1 (V54; deferred-V08). Pass each file with the batch that folds its premise.
+- **Kept staged for later premises** (`waiting-V.tsv`): KPL1 (V22), TQL1 (V66), QOL2 (V60, V61), NUL1 (V48), WFL2 (V33), WGL1 (V34), TCL5 (V52), KVL1 (V55); UFD6 and UFD8, checkable at the S25+ kernel mirror's raw files (path in the file).
+- **Twins in later batches** (`twins-V.tsv`): TCD9 (V52), TYD1 and UGD36 (V53), TSD6, and any the duplicate check finds.
