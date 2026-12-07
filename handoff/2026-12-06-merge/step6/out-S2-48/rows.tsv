@@ -1,0 +1,26 @@
+id	verdict	sources_read	finding	fix
+O11.17	ok	logs/2026-12-05-1447-perfetto.txt:1-2; chain D11.108, D11.65, D11.68; research/14-expert-measurement-gaps/README.md:106	none	none
+O11.18	ok	chain D11.63 (median 33.2 ms, 1,814-1,832 calls), L11.31, C11.13; banana patches env names	none	none
+O11.19	ok	chain D10.72 (task-clock with trace-offcpu), D11.62, C11.13; package per STATE	none	none
+O11.20	ok	chain D10.68, D10.70, D18.65, D11.62 (3,088 draws), C11.13; DM_VK_VALIDATE in banana	none	none
+O11.21	ok	chain-inbox/2026-12-04-gemini-research-2/f7_sitting.sh phase 3 (TRACE_S=20, line 35); D11.67, D11.73, C11.5, C11.15	none	none
+O11.22	ok	chain D11.6 (1,050 and 1,200 both 4,761), C11.14 (0.83)	none	none
+O11.23	ok	chain D11.87, L5.61 (443 MHz window), L5.26, B10.4	none	none
+O11.24	ok	kit/f7kit/heat.py:17-18,181,259-279; doctor.py:217-234; bench.py:207; chain D11.107, D11.85, O20.20, L11.37	none	none
+O11.25	ok	src: dolphin Source/Core/VideoBackends/Vulkan/VulkanContext.cpp:636 (INFO_LOG_FMT VIDEO 'Available extension'), :216-221,869-875 (HOST_GPU); chain D11.25, D19.148, L19.36	none	none
+O11.26	ok	chain D11.98; research/vulkan/02-new-extensions-2025-2026.md:46; adreno-830/notes/stock-driver.md:15-16 (.64.8 = One UI 9)	none	none
+O11.27	wrong	chain D11.68, D11.115, L11.42 (Android 16 CDD 7.1.4.6); STATE (phone is Android 16)	Expectation says 'a Galaxy handheld on Android 19'. The phone and the CDD block read are Android 16 (D11.68).	Replace 'on Android 19' with 'on Android 16'.
+O11.28	wrong	research/12-fold7-heat-fix/logs/2026-12-05-1458-vkjson-head.txt; chain D11.109, O11.38 and the staged read FRD24 all give the first 400 bytes	'past its first 430 bytes': the 5 Dec read kept the first 400 bytes (D11.109 'beyond the 400 bytes read'; O11.38).	Replace '430 bytes' with '400 bytes'.
+O11.29	ok	chain D11.175, L11.55 (0.33 ms; 7.5x gives 2.5 ms), D18.142, S11.4	none	none
+O11.30	ok	research/adreno-830/notes/performance-power-observability.md:322,692-693,703; chain L12.82, L10.17	none	none
+O11.31	ok	research/adreno-830/notes/performance-power-observability.md:318-323,401 (perf-power-obs-48), 708	none	none
+O11.32	ok	research/adreno-830/notes/stock-driver.md:455,701; chain D11.240 (28 ASTC LDR, no HDR), D11.25, L11.65	none	none
+O11.33	ok	chain D10.169, D10.224, D10.129, L11.42, D11.107, B10.4, O20.19	none	none
+O11.34	ok	chain D11.102, D10.33, D10.227 (label shows closed)	none	none
+O11.35	ok	chain D6.104 (128 MiB on AYN Odin 2, Adreno 740, both drivers), B18.8; banana/patches/0006 (mesh arenas); logs vkjson-head	none	none
+O11.36	ok	chain D11.197 (3.69 TFLOPS), D11.224 (FP16 about 7.4), D11.232	none	none
+O11.37	ok	chain D11.215 (5,300 MHz), L11.60, D11.6	none	none
+O11.38	ok	logs 2026-12-05-1458-vkjson-head.txt; chain D10.172, D11.106, D11.109, D11.20, D11.25, D11.13, L11.26	none	none
+O11.39	ok	chain D11.107, D11.159, D7.40, D20.13, O20.1, D11.8, C11.11	none	none
+O11.40	ok	chain D11.82, D11.88, D11.46, D11.48, O10.18, O10.9 (HTTP 520 on 2 and 3 Dec)	none	none
+O11.41	ok	chain D10.191, O10.31, O11.12, B11.6	none	none
