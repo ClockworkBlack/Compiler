@@ -9,7 +9,7 @@ XTD4	fold	18	D19.29, D19.30, D12.432, D12.424, D3.42, D16.72	none (the note's ta
 XTD6	fold	18	D7.154, D3.39, D18.185, D12.363, D12.48	none	yes
 USD1	fold	18	D18.23, D18.179, D18.88, D18.210, D11.255	none (the horizon section gives only 'a GPU clock floor'; the other items and v0.3.45 are in the source pool's release record, added to the source)	yes
 ULD17	fold	18	D18.77, D18.30, D18.207, D18.234	none (v0.3.54 confirmed by the older F7 patch 0004, made on v0.3.54's files; added to the source)	yes
-ULD18	fold	18	D18.75, D18.28, D10.257, UHD1	the staged '…' in the quote is written out as the source gives it	yes
+ULD18	fold	18	D18.75, D18.28, D10.257, UHD1	none	yes
 UHD1	held	18	ULD18, D18.75, D18.28	none	yes
 UGD36	fold	18	D18.234, D18.77, D18.30	none (the L731 sentence and the zeros already stand, so only the L713-714 rule is written)	yes
 YED6	fold	18	D7.4, D5.208, D5.234, D3.38, D3.40	none (the cold runs' date, 18 Nov 2026, added from the table)	yes
@@ -30,3 +30,6 @@ TWD3	fold	18	D7.11, D7.62, D18.125, TWD2	none	yes
 TSD23	fold	18	D18.75, D18.27, D18.28, TQD24	none ('DKB' written out as Donkey Kong Bananza)	yes
 TQD24	fold	18	D18.27, D18.28, D18.75, TSD23	the staged 'after v0.3.54' is wrong: the hold is in v0.3.54 (patch 0010 context, the build-3 dossier)	yes
 TQD17	fold	18	D18.27, D18.129	none	yes
+TMD3	fold	18	D18.207, D11.255, D18.77, D18.210	the staged 'DM_VK_ADPF_SPAN defaults to 0 until phone-checked' differs from v0.3.54's switch table (100 when the ADPF session is the floor or with Keep GPU clock up, else 0): the table's version written	yes
+TYD4	fold	18	D7.162, D7.49	the staged 'on by default', 'the Mac reports none' and env_switches line 460 cannot be read here: left out	yes
+TYD5	fold	18	D7.196, D3.8, D3.28, D3.31	the staged 'Turnip was not run' is not in the fact-check: left out	yes

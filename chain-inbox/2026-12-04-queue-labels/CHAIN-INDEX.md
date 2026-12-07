@@ -300,9 +300,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-banana-native-link10.md
 
 - **Title:** research/13-banana-native, link 10: firmware, root and One UI settings in report 13
-- **Labels used:** [doc] [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link13.md
 
@@ -433,16 +433,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-14-gemini-measurement-gaps-ready.md
 
 - **Title:** research/14-gemini-measurement-gaps, link 7: what the hand-staged GM lines left out of report 14's check
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
 - **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
@@ -470,14 +470,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 1 data, 0 logic, 5 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 1 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -503,9 +503,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link13.md
 
 - **Title:** research/adreno-830, link 13: the horizon note's translation layers and apps (section 5)
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link14-01.md
 
@@ -540,7 +540,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5-01.md
 
@@ -559,9 +559,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link10-01.md
 
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 9 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
@@ -573,9 +573,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link11-01.md
 
 - **Title:** research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
-- **Labels used:** [other] [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link12.md
 
@@ -617,7 +617,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 9 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -636,9 +636,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-03.md
 
 - **Title:** research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-04.md
 
@@ -657,9 +657,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link7-03.md
 
 - **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
-- **Labels used:** [other] [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link7-04.md
 

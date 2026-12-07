@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 790,
-  "logic": 83,
+  "data": 756,
+  "logic": 81,
   "open": 147,
-  "checked_src": 418,
-  "checked_repo": 52,
+  "checked_src": 407,
+  "checked_repo": 44,
   "contradictions": 5
  },
  "slices": [
@@ -32956,38 +32956,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "XED7",
-     "kind": "D",
-     "line": 26,
-     "text": "This repository's `banana/pins.env` pins Banana Native's base at `BASE_COMMIT=41b24b42ee` (v0.3.54), the official APK by `OFFICIAL_APK_SHA256` (462157f5…) and the NDK at 28.2.13676358.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/13-banana-native/design-patterns-and-engines/01-design-patterns.md",
-       "section": "",
-       "heading": "P9. Pinned upstream + patch files + verified archives",
-       "found_at_line": 76
-      }
-     ],
-     "source_text": "[research/13-banana-native/design-patterns-and-engines/01](../../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), \"P9. Pinned upstream + patch files + verified archives\"",
-     "belongs_to": "link 18; the NDK is D10.23; the base commit is what D3.7 and D3.21 were read at",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D10.23",
-      "D3.21",
-      "D3.7"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-13-fold7-firmware-and-android-link10.md",
@@ -34915,64 +34884,9 @@
      "contradicts": []
     },
     {
-     "id": "XTD4",
-     "kind": "D",
-     "line": 20,
-     "text": "Eden (Switch) on the same AYN Odin 3 Portal: Hogwarts Legacy \"crashed in its opening cutscene\" on the stock driver, and on Turnip Gen8 V39 reached gameplay at 29–33 fps (ASTC decoded on the CPU, async shaders on); at 2x on V39 Metroid Dread and Celeste ran 60 fps and Super Mario Odyssey 58 (ATN, 30 Nov 2026).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Summary",
-       "found_at_line": 12
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-     "belongs_to": "link 18: Eden's preference is Turnip, the reverse of Banana Native's (L3.15); fan-cooled ceiling only (D11.45)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D11.45",
-      "L3.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "XTD6",
-     "kind": "D",
-     "line": 21,
-     "text": "Eden on a Galaxy Z Fold 8 (Snapdragon 8 Elite Gen 5, Adreno 840, Android 17, Qualcomm 842.8): \"Asynchronous GPU Emulation OFF\" stopped the full crashes, and Extended Dynamic State 3 on made the game fail to load (Eden issue reports #753, 26 Oct 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Summary",
-       "found_at_line": 12
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-     "belongs_to": "link 18: no Banana Native equivalent of either switch; not this GPU",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "XTL1",
      "kind": "L",
-     "line": 27,
+     "line": 25,
      "text": "Installing a Turnip in Dolphin needs no log read to know it was refused: the dialog names the reason. Whether a driver that installed is the one a game ran on still needs the log (custom drivers load only through Vulkan, D19.13).",
      "from_chain": [
       "D16.20",
@@ -34985,26 +34899,6 @@
      "belongs_to": "link 19: S19.3, O19.2",
      "links": [
       19
-     ]
-    },
-    {
-     "id": "XTL2",
-     "kind": "L",
-     "line": 28,
-     "text": "The Switch emulator nearest Banana Native prefers Turnip on this GPU while Banana Native measured faster on Qualcomm's driver; the difference is the emulator's own Qualcomm work-arounds and mesh path, so Eden's results carry over in kind (where the Qualcomm driver breaks), not as a driver choice for Ocarina, which stays C3.1.",
-     "from_chain": [
-      "C3.1",
-      "L3.15",
-      "L3.17"
-     ],
-     "from_staged": [
-      "XTD4",
-      "XTD5",
-      "XTD6"
-     ],
-     "belongs_to": "link 18: C12.2",
-     "links": [
-      18
      ]
     }
    ]
@@ -36127,97 +36021,9 @@
    ],
    "lines": [
     {
-     "id": "YED6",
-     "kind": "D",
-     "line": 22,
-     "text": "DroidPlay Core's render scale on a bare Galaxy S25 Edge beyond D7.4: at 100 % three development hosts ran 24.9, 21.0 and 25.6 fps from a cold start (the third with the GPU capped at 832–734 MHz from the first minutes); at 75 % 24.9, 29.2 and 28.1. A warm phone (12 Nov 2026, one run per level) ran 100 / 85 / 75 / 65 % at 20.4 / 19.9 / 20.6 / 20.7 fps with GPU clock medians of 734 / 525 / 607 / 566 MHz. Banana Native's default scene (about 960x540) is already near DroidPlay Core's 65 % step.",
-     "label": "[inferred]",
-     "labels": [
-      "[8E]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/05-frame-pacing-frame-generation-upscaling.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 150
-      }
-     ],
-     "source_text": "[fps/05](../../research/fps/05-frame-pacing-frame-generation-upscaling.md), section 6",
-     "belongs_to": "link 18; with D7.4: a lower render scale helped only on a cool phone; warm, the clock cap set the rate whatever the scale",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YED7",
-     "kind": "D",
-     "line": 23,
-     "text": "Banana Native's released memory switches for Ocarina: **RAM saver: Strong** (game page › Performance › Advanced) caps the texture cache at a sixth of MemTotal (1.8 GiB at 11 GiB), drops the two finest texture levels and needs gigabytes of free storage (on in all seven Odin 2 runs); **Soft textures** drops the finest level of large textures (unmeasured); **Max resolution**, **Texture pool x2** and frame generation all add memory; Preview's v0.3.55-preview carries \"lower memory caps for Ocarina of Time on 12 GB phones\" (PR #524, open). FPS 06 advises Strong off at first on 16 GB.",
-     "label": "[other]",
-     "labels": [
-      "[other]",
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 104
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2",
-     "belongs_to": "link 18; adds the switches beside D7.11 and D18.4",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.4",
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YED8",
-     "kind": "D",
-     "line": 24,
-     "text": "`DM_VK_IMG_RESERVE_MB=1536` pins Banana Native's texture-cache reserve; it was set in every Odin 2 run, so its own effect is not isolated, and a large permanent reserve gave 0.1–0.4 fps on a 15 GiB phone. The app's own shrink under memory pressure acts at 25 % pressure, but on the Odin 2 lmkd acted at 12–20 %, first.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 104
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2",
-     "belongs_to": "link 18; the app cannot outrun lmkd, so free memory at the start matters (D10.15, L10.13)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D10.15",
-      "L10.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YEO1",
      "kind": "O",
-     "line": 35,
+     "line": 32,
      "text": "Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it",
      "how": "At the first driver A/B: note `VideoCardDescription` and the resolution in `settings.xml` before and after the switch, once without and once with the switch",
      "needs": "A launch that reaches gameplay",
@@ -36478,37 +36284,9 @@
    ],
    "lines": [
     {
-     "id": "YFD7",
-     "kind": "D",
-     "line": 28,
-     "text": "PR #700's Odin 2 runs (Turnip, 27 Nov 2026): MemAvailable 0.7–1.0 GiB at the Lon Lon Ranch arrival in the killed runs, 595 and 851 MiB lowest in the two passing ones; median fps after the first minute 20.7–26.0 killed, 21.8–23.6 passing; total PSS peak 7.8–8.2 GB in both. Qualcomm's system driver was \"not checked\"; the fix \"removes the arrival spike, not the baseline\".",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 85
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.1",
-     "belongs_to": "link 18; refines D7.11",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YFO1",
      "kind": "O",
-     "line": 39,
+     "line": 38,
      "text": "Why each Banana Native session on the phone ended",
      "how": "`adb shell dumpsys activity exit-info dev.nxnative.android.f7` right after the exit (run A and every later run)",
      "needs": "Chromebook, wireless adb",
@@ -36517,7 +36295,7 @@
     {
      "id": "YFO2",
      "kind": "O",
-     "line": 40,
+     "line": 39,
      "text": "What Draw distance 150 and 80 give in fps on an Adreno 830 (only draw counts and Adreno 840 times exist)",
      "how": "Run A's settings, then the same route at Medium and Short, one per cool start, `f7 bench`",
      "needs": "Cool starts, build 4",
@@ -50607,91 +50385,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "JQD4",
-     "kind": "D",
-     "line": 21,
-     "text": "Banana Native's testers run it on Samsung phones on Android 17 (report 13, from the project's issue tracker; no issue named)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/03-fold7-hardware-thermals-oneui.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.2",
-     "belongs_to": "link 18; adds to D18.11 (Android 13 or later) and D4.37 (GameNative's Android 17 crash): an Android 17 update is not known to stop Banana Native",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.11",
-      "D4.37"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "JQD6",
-     "kind": "D",
-     "line": 22,
-     "text": "Banana Native's launcher card asks for All files access; with it, dumps and `.nup` files are read in place, without it a dump is copied into the app's own storage (report 13, from the project's docs)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/03-fold7-hardware-thermals-oneui.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 54
-      }
-     ],
-     "source_text": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6",
-     "belongs_to": "link 18; adds to D18.7 (the pack beside the dump): without the permission a game's storage use doubles",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "JQD7",
-     "kind": "D",
-     "line": 23,
-     "text": "Banana Native has its own ADB control switch, off by default, added in v0.2.8 (10 Nov 2026), so Developer options are not needed to play (report 13, from the release notes and the app)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/03-fold7-hardware-thermals-oneui.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 54
-      }
-     ],
-     "source_text": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6",
-     "belongs_to": "link 18; no chain line on the switch",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md",
@@ -54349,66 +54043,9 @@
    ],
    "lines": [
     {
-     "id": "LAD2",
-     "kind": "D",
-     "line": 36,
-     "text": "A public mirror of Banana Native at commit `41b24b42ee` (v0.3.54 per 13-banana-native/01, \"License\" row) opens at github.com/Kaoz625/BananaNative: its `android/NOTICE.md` at that commit was fetched from raw.githubusercontent.com on 4 Dec 2026 and begins \"Banana Native: license notice for the Android build\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/14-gemini-measurement-gaps/02-verification.md",
-       "section": "",
-       "heading": "L3. Banana Native's archives",
-       "found_at_line": 307
-      }
-     ],
-     "source_text": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"L3. Banana Native's archives\"",
-     "belongs_to": "link 18; adds to D18.2 (\"Mirrors and forks are not release channels\"): a source copy of v0.3.54 survives outside the moved home",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "LAD3",
-     "kind": "D",
-     "line": 37,
-     "text": "GPLv3 section 1: the Corresponding Source of object code is \"all the source code needed to generate, install, and (for an executable work) run the object code and to modify the work, including scripts to control those activities\", less the System Libraries and general-purpose tools or generally available free programs used unmodified. Re-read in spdx/license-list-data main, `text/GPL-3.0-or-later.txt`, 4 Dec 2026",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/14-gemini-measurement-gaps/02-verification.md",
-       "section": "",
-       "heading": "L2. GPLv3 Corresponding Source",
-       "found_at_line": 284
-      }
-     ],
-     "source_text": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"L2. GPLv3 Corresponding Source\"",
-     "belongs_to": "link 18; the licence text behind D18.39's list (tag, picks, patches, build scripts and CI) and D18.49",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.39",
-      "D18.49"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "LAL1",
      "kind": "L",
-     "line": 43,
+     "line": 41,
      "text": "When D18.2 is folded again, it should say the GitHub repository has been unreachable since 8 Nov 2026, not that the account is suspended, and may name that a public mirror of v0.3.54 exists while still not being a release channel",
      "from_chain": [
       "D18.2"
@@ -54936,65 +54573,9 @@
      "contradicts": []
     },
     {
-     "id": "ULD17",
-     "kind": "D",
-     "line": 37,
-     "text": "Banana Native's ADPF switches, in patch 0005's switch table (context lines from v0.3.54): `DM_VK_ADPF_GPU` (live, default 1: work-duration reports carry the frame's GPU time when the platform has `AWorkDuration`; 0 leaves it out) and `DM_VK_ADPF_PIPELINE` (restart, default 1: the session is made as part of the graphics pipeline, API 36, and plainly if the platform refuses; 0 makes it plainly).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom",
-       "found_at_line": 271
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Cited Findings",
-     "belongs_to": "link 18; adds to D18.30 (line 177's \"graphics pipeline\" session) and TMD3; read in `banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.30"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ULD18",
-     "kind": "D",
-     "line": 38,
-     "text": "`ANativeWindow_setFrameRate` (the three-argument call) is \"Same as ANativeWindow_setFrameRateWithChangeStrategy(…, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)\"; the other strategy, ALWAYS, \"Change the frame rate even if the transition is going to be non-seamless\", is available from API 31; the vote \"won't introduce frame rate throttling\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Claims table",
-       "found_at_line": 563
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-     "belongs_to": "link 18; a fourth untested panel route beside D18.28's three (Banana Native's vote is only-if-seamless); quoted in the platform fact-check, rows pv-15 and pv-72",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ULD19",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "Google's pre-rotation guide: on a Pixel 4 XL, after shipping titles pre-rotated, \"the GPU frequency drops 40%\" because the compositor's boosted clock is no longer needed, besides the \"1-3ms hits to frametimes\" the extra pass caused (page \"Last updated 2026-12-01\").",
      "label": "[other]",
      "labels": [
@@ -56749,37 +56330,9 @@
    ],
    "lines": [
     {
-     "id": "UGD36",
-     "kind": "D",
-     "line": 34,
-     "text": "Android 16's `performance_hint.h` (LineageOS lineage-23.0, read 4 Dec 2026): enabling automatic timing without graphics-pipeline mode \"will cause session creation to fail\" (line 714), and \"Trying to use automatic timing when it is unsupported will cause session creation to fail\" (line 731); this phone reports auto CPU 0, auto GPU 0 and graphics pipeline 0.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom",
-       "found_at_line": 271
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Inferences",
-     "belongs_to": "link 18; adds to D18.30 and TAD26 (staged): a runner must not ask for automatic timing here",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.30"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD38",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Dolphin at the pinned commit 44f6a703 (3 Dec 2026) opens no ADPF session: no file under `Source` names APerformanceHint, PerformanceHintManager, createHintSession, getThermalHeadroom or SystemHealthManager.",
      "label": "[doc]",
      "labels": [
@@ -56805,7 +56358,7 @@
     {
      "id": "UGO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
      "how": "`adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read)",
      "needs": "adb",
@@ -56814,7 +56367,7 @@
     {
      "id": "UGO2",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
      "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
      "needs": "a desk read",
@@ -56823,7 +56376,7 @@
     {
      "id": "UGO3",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
      "how": "Run both once during a session; read Winlator's HUD source",
      "needs": "adb; a desk read",
@@ -56832,7 +56385,7 @@
     {
      "id": "UGO4",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
      "how": "One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame",
      "needs": "the phone and a cool start; low priority, after run A",
@@ -56841,7 +56394,7 @@
     {
      "id": "UGO5",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
      "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
      "needs": "a desk read",
@@ -57266,37 +56819,9 @@
    ],
    "lines": [
     {
-     "id": "UHD1",
-     "kind": "D",
-     "line": 34,
-     "text": "Android's three-argument `ANativeWindow_setFrameRate` (API 30), the call Banana Native's runner makes, is the same as `ANativeWindow_setFrameRateWithChangeStrategy` with ONLY_IF_SEAMLESS: \"Change the frame rate only if the transition is going to be seamless\"; the other strategy, ALWAYS (API 31), changes it \"even if the transition is going to be non-seamless\". NDK Native Window reference, quoted in the platform fact-check (pv-15).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing",
-       "found_at_line": 381
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing\", under Takeaway",
-     "belongs_to": "link 18; adds to D18.28 (a lever its routes do not use) and TAD25 (the FIXED_SOURCE vote)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UHL1",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "Besides D18.28's two switches (DEFAULT compatibility, touch boost off), two levers on the vote are untried: the change strategy ALWAYS instead of the three-argument call's ONLY_IF_SEAMLESS, and a vote after every new swapchain (today one follows each new window but not a rotation without one). Android's source supports DEFAULT as the game value but does not show which lever keeps the inner panel at 30 Hz.",
      "from_chain": [
       "D18.27",
@@ -57314,7 +56839,7 @@
     {
      "id": "UHL2",
      "kind": "L",
-     "line": 41,
+     "line": 40,
      "text": "A possible, untested reason for the inner screen's return to 120 Hz: if its 120 to 30 Hz switch is not seamless, an ONLY_IF_SEAMLESS vote leaves it at 120. The first inner swapchains read 30 Hz, so this explains at most part of it.",
      "from_chain": [
       "D18.27"
@@ -57331,7 +56856,7 @@
     {
      "id": "UHO1",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26).",
      "how": "One cool session with Ocarina capped at 20, Developer options › Show refresh rate on, reading Banana Native's pace lines' panel value",
      "needs": "phone",
@@ -58547,36 +58072,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "USD1",
-     "kind": "D",
-     "line": 19,
-     "text": "Banana Native v0.3.44 (18 Nov 2026) lists \"a GPU clock floor\" among its changes (with a Mario Tennis Fever 30 fps cap and a wider Donkey Kong Bananza camera); v0.3.45 (19 Nov) \"Fixes v0.3.44's crash at boot in every game\". Release notes as the source pool records them (`research/pool/projects/banana-native.md`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "5. Translation layers and the apps",
-       "found_at_line": 316
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"5. Translation layers and the apps\", under Cited Findings",
-     "belongs_to": "link 18; adds to D18.23, which dates the cap-driven clock floor to v0.3.51 (22 Nov): a floor of some kind came four days earlier; whether it is the same mechanism is unread",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.23"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md",
@@ -59431,24 +58927,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "UQL1",
-     "kind": "L",
-     "line": 28,
-     "text": "Eden's crash fix on the Galaxy Z Fold 8, Asynchronous GPU Emulation off, does not carry over to Banana Native: it switches Eden's emulated GPU timing, and Banana Native runs recompiled code with no such setting.",
-     "from_chain": [
-      "C3.1"
-     ],
-     "from_staged": [
-      "XTD6"
-     ],
-     "belongs_to": "link 3 (C3.1)",
-     "links": [
-      3
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link5-01.md",
@@ -60120,230 +59599,9 @@
    ],
    "lines": [
     {
-     "id": "TSD3",
-     "kind": "D",
-     "line": 36,
-     "text": "Banana Native's v0.3.52-preview notes (23 Nov 2026) list \"lower memory caps for Ocarina of Time on 12 GB phones\"; v0.3.54 stable (28 Nov) \"has no other changes\" than the key notice, so the stable line most likely lacks those caps (the note's reading of the two release notes).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; adds to D3.11 (12 GB kills); the owner's 16 GB phone is outside the 12 GB class",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD4",
-     "kind": "D",
-     "line": 37,
-     "text": "Banana Native's v0.3.50 notes (21 Nov 2026) list \"Ocarina of Time can still run out of memory on some phones\" (#438) as a known issue; #438 was open, last touched by two commits on 30 Nov 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; adds to D7.11",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD5",
-     "kind": "D",
-     "line": 38,
-     "text": "In Banana Native PR #700's AYN Odin 2 runs (12 GB, Turnip, 27 Nov 2026) the GPU driver's share of the process (`Gfx dev`) grew from 1.7–1.9 GB to 2.3 GB in every run, with and without the fix.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; adds to XXD2 and YFD7 (staged): the driver's part of the 7.8–8.2 GB PSS peak",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TSD6",
-     "kind": "D",
-     "line": 39,
-     "text": "A Galaxy S25 SM-S931W (Android 17, system driver, Banana Native 0.3.25, 15 Nov 2026) also logged 54,975 maps before its 57,807 and abort; another of its logs read 54,322 (82 %) with an 838.9 ms frame at 412 s.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; adds to YAD5 (staged) and D7.23: a long frame comes before the map abort",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD7",
-     "kind": "D",
-     "line": 40,
-     "text": "Banana Native v0.3.54 (`41b24b42ee`, `docs/reference/memory.md`, \"The reserve follows measured pressure\"): on a device with MemTotal of 12 GiB or less the texture cache keeps an eighth of RAM free while `/proc/pressure/memory` says the system is stalling and a 32nd (at least 512 MiB) otherwise; `DM_VK_IMG_RESERVE_MB` pins it. A permanent eighth starved the cache on a Galaxy S24+ (MemTotal 11,203 MiB).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; adds to YED8 (staged); the owner's 15,103 MiB phone (D10.14) is outside the class",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D10.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD9",
-     "kind": "D",
-     "line": 41,
-     "text": "On an HONOR PNM-N49 (Snapdragon 8 Elite Gen 5, Adreno 840, 16 GB, 10 Nov 2026) Ocarina's New Game raised the process's PSS from 2.7 to 5.3 GB within 10 s (2 GB guest memory, 0.85 GB graphics) and held it through the opening movie, with MemAvailable down to 1.0–1.7 GB (Banana Native v0.3.54, the game's README).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; adds to YFD9 (staged: the owner's phone added about 6 GB after its first frame)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TSD10",
-     "kind": "D",
-     "line": 42,
-     "text": "In Banana Native v0.3.54 (`docs/reference/memory.md`) frame generation's images are separate allocations outside the texture cache, so RAM saver does not shrink them; RAM saver: Strong never turns frame generation on or off, and the log's `RAM saver: Strong` line says whether it stayed on. Their size is unmeasured.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 18; a memory reason beside C3.1's frame generation off",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "C3.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD23",
-     "kind": "D",
-     "line": 43,
-     "text": "Banana Native v0.3.54 (`docs/env_switches.tsv`): `DM_VK_FRAME_RATE_HOLD` (Android, live, default 5000 ms) gives the window the highest frame rate the game used in that time, up at once and down only after the lower rate has held that long, because 60/30 switches sent an LTPO panel to 30 Hz and back with a hitch each; `0` follows every change, and `DM_VK_FRAME_RATE=0` stops the vote.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Pacing on the Fold 7 panels",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-     "belongs_to": "link 18; adds to D18.27 and D18.28 (at a fixed 30 cap the vote stays 30)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27",
-      "D18.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD47",
      "kind": "D",
-     "line": 44,
+     "line": 36,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -60371,7 +59629,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 50,
+     "line": 42,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -60389,7 +59647,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 56,
+     "line": 48,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -60398,7 +59656,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 57,
+     "line": 49,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -60407,7 +59665,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 58,
+     "line": 50,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -61113,91 +60371,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "TYD1",
-     "kind": "D",
-     "line": 26,
-     "text": "Banana Native's game note (v0.3.54, line 67; an Adreno 840 phone, Qualcomm 842.44, Kokiri Forest path at Quality, started below 45 °C, 12 Nov 2026): Full vegetation off took the frame from 42.7 to 41.0 ms of GPU (−1.7 ms, about 4 %); Balanced changed nothing against Quality (line 46).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-framegen-upscaling.md",
-       "section": "",
-       "heading": "Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026)",
-       "found_at_line": 112
-      }
-     ],
-     "source_text": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026)\"",
-     "belongs_to": "link 18; adds to D3.8 (Quality against Performance) and D18.12 (Recommended turns Full vegetation off)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.12",
-      "D3.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TYD4",
-     "kind": "D",
-     "line": 27,
-     "text": "Banana Native has no thermal frame-rate cap on Android: `DM_THERMAL_CAP` (on by default) holds the frame step at 30 fps only while iOS reports a serious or critical thermal state; the Mac reports none, and Android has no such path (v0.3.54 `docs/env_switches.tsv` line 460; `docs/reference/frame-rate.md`, \"A thermally serious iPhone holds 30 fps\").",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "Summary",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Summary\"",
-     "belongs_to": "link 18; the gap F7 build 4's Automatic settings fills (patch 0015, in research/STATE.md)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TYD5",
-     "kind": "D",
-     "line": 28,
-     "text": "More draw-distance steps on the maintainers' Adreno 840 phone (system driver, 20 s standing windows; game note v0.3.54 line 81): Hyrule Field Auto 2,345 draws / 27.5 ms, 300 2,186 / 24.5 (the floating castle and far mountains gone), 50 692 / 14.9; Castle Town market Auto 3,018 / 33.4 ms, 25 1,386 / 19.7, and at 125 \"hardly any difference\". Turnip was not run.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/ocarina-banana-state.md",
-       "section": "",
-       "heading": "B. Lever effects",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"B. Lever effects\"",
-     "belongs_to": "link 18; adds to D3.8 (Auto and 100) and YFD1, YAD2 (staged: 150 and 50)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.8"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-fps-link12.md",
@@ -63093,93 +62267,9 @@
    ],
    "lines": [
     {
-     "id": "TWD1",
-     "kind": "D",
-     "line": 27,
-     "text": "Banana Native's games on the DLSS stand-in (Fire Emblem, Star Fox, Fast Fusion) offer GSR 2, FSR 1, Bilinear and FSR 3.1 as upscalers; Ocarina's stand-in is SGSR 1 by default, so report 07's proposed \"GSR 2 path\" for Ocarina has nothing left to gain (Banana Native wiki, Settings-Performance, read 2 Dec 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-framegen-upscaling.md",
-       "section": "",
-       "heading": "Contradictions with the earlier reports",
-       "found_at_line": 186
-      }
-     ],
-     "source_text": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Contradictions with the earlier reports\"",
-     "belongs_to": "link 18; adds to S11.4 and YAD20 (Bilinear against SGSR 1 changed nothing)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "S11.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TWD2",
-     "kind": "D",
-     "line": 28,
-     "text": "Banana Native PR #700's six killed runs (AYN Odin 2, 12 GB, Adreno 740, Android 13, Turnip, Ocarina at Lon Lon Ranch, 27 Nov 2026): at the arrival the game made 0.9–2.6 GiB of images in 10 s and the texture cache gave back only 26–800 MiB, so the images stayed at 1.1–1.8 GiB with MemAvailable at 0.7–1.0 GiB (the PR's text as quoted in the fact-check note, memory-stability-04)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026)",
-       "found_at_line": 100
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026)\"",
-     "belongs_to": "link 18; adds the arrival spike to D7.11 and YFD7",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TWD3",
-     "kind": "D",
-     "line": 29,
-     "text": "The same PR's two passing runs with the full switch set: 1.5–1.7 GiB of images made and 0.6–1.3 GiB given back in the 10 s of the arrival, 0.7 GiB of images 10 s later, against 1.2–1.4 GiB in the killed runs",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026)",
-       "found_at_line": 100
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026)\"",
-     "belongs_to": "link 18; adds to D7.11 and YFD6 (what the switches change: the cache gives back as much as is made)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TWD6",
      "kind": "D",
-     "line": 30,
+     "line": 27,
      "text": "On 2 Dec 2026 Banana Native had no pull request for multi-threaded replay or draw batching; only the nx2android fork has a \"Multithread replay\" option, for its own ports",
      "label": "[doc]",
      "labels": [
@@ -63205,7 +62295,7 @@
     {
      "id": "TWD7",
      "kind": "D",
-     "line": 31,
+     "line": 28,
      "text": "The `oot-perf`, `oot30-xlate`, `oot30-submit` and `oot-30fps` branches are not in Banana Native's public repository: they stayed in the previous lead's private repository",
      "label": "[doc]",
      "labels": [
@@ -63231,7 +62321,7 @@
     {
      "id": "TWD10",
      "kind": "D",
-     "line": 32,
+     "line": 29,
      "text": "With mesh draws off (`DM_VK_MESH=0`) on the maintainers' Adreno 840 phone (system driver, Banana's game note): Link's house 25.5 → 17.7–18.8 ms of GPU a frame, Kokiri Forest 50–55 → 36–38 ms; report 07 sums both as \"about 7 ms\", though the forest figures differ by 12–19 ms",
      "label": "[other]",
      "labels": [
@@ -63259,7 +62349,7 @@
     {
      "id": "TWD13",
      "kind": "D",
-     "line": 33,
+     "line": 30,
      "text": "Ocarina's submission time in Kokiri was 5–8 ms a frame on a Mac, against 25–55 ms of GPU time on phones, so report 07 ranks thread affinity low and pins the replay thread only if submission passes 10 ms",
      "label": "[other]",
      "labels": [
@@ -63287,7 +62377,7 @@
     {
      "id": "TWD18",
      "kind": "D",
-     "line": 34,
+     "line": 31,
      "text": "Banana Native issues #397 and #405 report crashes in Hyrule Field and Dodongo's Cavern, besides the memory kills, as risks to a 20–30 minute Ocarina session (issue list as report 07 read it)",
      "label": "[report]",
      "labels": [
@@ -63315,7 +62405,7 @@
     {
      "id": "TWD19",
      "kind": "D",
-     "line": 35,
+     "line": 32,
      "text": "Full vegetation off moved Kokiri Forest's GPU time from 42.7 to 41.0 ms on the maintainers' Adreno 840 phone (system driver, Banana's wiki), about 4 %",
      "label": "[other]",
      "labels": [
@@ -63344,7 +62434,7 @@
     {
      "id": "TWL2",
      "kind": "L",
-     "line": 41,
+     "line": 38,
      "text": "The replay's fixed costs (occlusion queries 6.9 ms, event waits 3.5 ms, mesh draws 7–19 ms on an Adreno 840) are each larger than the 2–3.7 ms the upscaling presets save, and their fixes sit in branches that are not public; so no setting or pickable patch is known to recover them, and the outdoor 20 cap stands [inferred]",
      "from_chain": [
       "D3.8"
@@ -63362,7 +62452,7 @@
     {
      "id": "TWO1",
      "kind": "O",
-     "line": 47,
+     "line": 44,
      "text": "What LSFG costs per game frame on the Fold 7's Adreno 830, on the system driver",
      "how": "Only if frame generation is ever wanted, after the floor runs: one cool session with `DM_LSFG_GPUTIME` set, which makes Banana Native log the generation pass's GPU time; expect about 2–3 ms at 2x, as on an Adreno 740 (YAD14)",
      "needs": "phone, Lossless.dll, a cool start",
@@ -64678,35 +63768,9 @@
    ],
    "lines": [
     {
-     "id": "TMD3",
-     "kind": "D",
-     "line": 31,
-     "text": "Banana Native's frame-rate notes (public mirror `Kaoz625/BananaNative`, branch `android`, `docs/reference/frame-rate.md`, \"ADPF reports that always read on target\"): with GPU time in the reports (`APerformanceHint_reportActualWorkDuration2`) each report's total was the present period, the same as the session's target, so every frame read as on target, a game dropped to 20 fps included (target 50 ms); the fix `DM_VK_ADPF_SPAN=p` defaults to 0 until phone-checked, and the note says \"no measured symptom yet\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Adaptive caps",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-     "belongs_to": "link 18; why the performance-hint session cannot be counted on to raise clocks for a late frame",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TMO1",
      "kind": "O",
-     "line": 42,
+     "line": 41,
      "text": "Whether a PPS charger's power passes through a cooler's pass-through port or a USB-C hub, so that adb by cable and a 25 W PPS charger can share the phone's one port during a bypass-charging run",
      "how": "With the charger on the hub, read `adb shell dumpsys battery` and Gaming Hub's Pause USB PD switch (greyed or not)",
      "needs": "phone, a USB-C hub, the PPS charger",
@@ -66078,64 +65142,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD17",
-     "kind": "D",
-     "line": 39,
-     "text": "Banana Native's own timing lines: a `present latency:` line (a frame's last submission to its first refresh on screen, p50/p90 every 300 frames) and a `[vk] pace` line every `DM_VK_PACE_LOG` ms (default 5,000; 0 off), which its reference headed \"diagnostic, not phone-checked\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 43). The owner's 1 Dec logs carry pace lines (D18.27).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "No-root measurement on Android 17",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-     "belongs_to": "link 18; the `present latency:` line is a delay figure no chain line reads yet",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TQD24",
-     "kind": "D",
-     "line": 40,
-     "text": "Banana Native's window frame rate after its fix (branch `android`, after v0.3.54): an LTPO panel on an Honor PNM-N49 (Adreno 840) followed the app's 30 fps request down to 30 Hz and hitched on the way back to 60, so the window now gets the highest rate used within `DM_VK_FRAME_RATE_HOLD` (5,000 ms); \"Not yet checked on the phone\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 32).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 18; adds to D18.27 and D18.28 (the owner's panel fell to about 30 Hz after each 30 fps vote); not in v0.3.54, so not in the F7 builds unless picked [inferred]",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27",
-      "D18.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD29",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "Banana Native's release notes, as the note read them, date \"The GPU clock floor and the power hint follow an active frame rate cap, so there is less heat with a 30 or 40 fps cap\" to v0.3.50 (21 Nov 2026).",
      "label": "[doc]",
      "labels": [
@@ -66165,7 +65174,7 @@
     {
      "id": "TQL1",
      "kind": "L",
-     "line": 47,
+     "line": 45,
      "text": "The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1).",
      "from_chain": [
       "D10.14",
@@ -66183,7 +65192,7 @@
     {
      "id": "TQO1",
      "kind": "O",
-     "line": 53,
+     "line": 51,
      "text": "Whether the phone imposes Android 17's memory limits after an update",
      "how": "`adb shell am memory-limiter status version` (2 on, 0 off) and `status`, once, after any update to One UI 9; expected 0 on Android 16, as the limiter is Android 17's",
      "needs": "phone, adb, an update the owner chooses",
@@ -66192,7 +65201,7 @@
     {
      "id": "TQO2",
      "kind": "O",
-     "line": 54,
+     "line": 52,
      "text": "The input delay of GameNative's FPS limiter at a 30 cap",
      "how": "A 240 fps camera on touch and screen, cap 30 against the game's own VSync arm, one cool session (FPS 05's open question 7); expected up to about one frame (33 ms) by TQD9, far less than the Steam Deck's 2022 figure",
      "needs": "phone, a camera with a 240 fps mode",

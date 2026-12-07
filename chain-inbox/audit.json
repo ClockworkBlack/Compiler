@@ -14306,35 +14306,6 @@
    "from": ""
   },
   {
-   "id": "XED7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-banana-native-link18.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.23, D3.21, D3.7: compare before folding in"
-   ],
-   "text": "This repository's `banana/pins.env` pins Banana Native's base at `BASE_COMMIT=41b24b42ee` (v0.3.54), the official APK by `OFFICIAL_APK_SHA256` (462157f5…) and the NDK at 28.2.13676358.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-banana-native/design-patterns-and-engines/01](../../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), \"P9. Pinned upstream + patch files + verified archives\"",
-   "belongs_to": "link 18; the NDK is D10.23; the base commit is what D3.7 and D3.21 were read at",
-   "links": [
-    3,
-    10,
-    18
-   ],
-   "touches": [
-    "D10.23",
-    "D3.21",
-    "D3.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "XGD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -14596,59 +14567,10 @@
    "from": ""
   },
   {
-   "id": "XTD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.45, L3.15: compare before folding in"
-   ],
-   "text": "Eden (Switch) on the same AYN Odin 3 Portal: Hogwarts Legacy \"crashed in its opening cutscene\" on the stock driver, and on Turnip Gen8 V39 reached gameplay at 29–33 fps (ASTC decoded on the CPU, async shaders on); at 2x on V39 Metroid Dread and Celeste ran 60 fps and Super Mario Odyssey 58 (ATN, 30 Nov 2026).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-   "belongs_to": "link 18: Eden's preference is Turnip, the reverse of Banana Native's (L3.15); fan-cooled ceiling only (D11.45)",
-   "links": [
-    3,
-    11,
-    18
-   ],
-   "touches": [
-    "D11.45",
-    "L3.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XTD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Eden on a Galaxy Z Fold 8 (Snapdragon 8 Elite Gen 5, Adreno 840, Android 17, Qualcomm 842.8): \"Asynchronous GPU Emulation OFF\" stopped the full crashes, and Extended Dynamic State 3 on made the game fail to load (Eden issue reports #753, 26 Oct 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-   "belongs_to": "link 18: no Banana Native equivalent of either switch; not this GPU",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "XTL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14669,32 +14591,6 @@
     "S19.3"
    ],
    "from": "XTD1, D19.10, D19.13, D16.20"
-  },
-  {
-   "id": "XTL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Switch emulator nearest Banana Native prefers Turnip on this GPU while Banana Native measured faster on Qualcomm's driver; the difference is the emulator's own Qualcomm work-arounds and mesh path, so Eden's results carry over in kind (where the Qualcomm driver breaks), not as a driver choice for Ocarina, which stays C3.1.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18: C12.2",
-   "links": [
-    3,
-    12,
-    18
-   ],
-   "touches": [
-    "C12.2",
-    "C3.1",
-    "L3.15",
-    "L3.17"
-   ],
-   "from": "XTD4, XTD5, XTD6, L3.15, L3.17, C3.1"
   },
   {
    "id": "YBD12",
@@ -14821,92 +14717,10 @@
    "from": "A launch that reaches gameplay"
   },
   {
-   "id": "YED6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.4: compare before folding in"
-   ],
-   "text": "DroidPlay Core's render scale on a bare Galaxy S25 Edge beyond D7.4: at 100 % three development hosts ran 24.9, 21.0 and 25.6 fps from a cold start (the third with the GPU capped at 832–734 MHz from the first minutes); at 75 % 24.9, 29.2 and 28.1. A warm phone (12 Nov 2026, one run per level) ran 100 / 85 / 75 / 65 % at 20.4 / 19.9 / 20.6 / 20.7 fps with GPU clock medians of 734 / 525 / 607 / 566 MHz. Banana Native's default scene (about 960x540) is already near DroidPlay Core's 65 % step.",
-   "labels": [
-    "[8E]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/05](../../research/fps/05-frame-pacing-frame-generation-upscaling.md), section 6",
-   "belongs_to": "link 18; with D7.4: a lower render scale helped only on a cool phone; warm, the clock cap set the rate whatever the scale",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YED7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.4, D7.11: compare before folding in"
-   ],
-   "text": "Banana Native's released memory switches for Ocarina: **RAM saver: Strong** (game page › Performance › Advanced) caps the texture cache at a sixth of MemTotal (1.8 GiB at 11 GiB), drops the two finest texture levels and needs gigabytes of free storage (on in all seven Odin 2 runs); **Soft textures** drops the finest level of large textures (unmeasured); **Max resolution**, **Texture pool x2** and frame generation all add memory; Preview's v0.3.55-preview carries \"lower memory caps for Ocarina of Time on 12 GB phones\" (PR #524, open). FPS 06 advises Strong off at first on 16 GB.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2",
-   "belongs_to": "link 18; adds the switches beside D7.11 and D18.4",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D18.4",
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YED8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.15, L10.13: compare before folding in"
-   ],
-   "text": "`DM_VK_IMG_RESERVE_MB=1536` pins Banana Native's texture-cache reserve; it was set in every Odin 2 run, so its own effect is not isolated, and a large permanent reserve gave 0.1–0.4 fps on a 15 GiB phone. The app's own shrink under memory pressure acts at 25 % pressure, but on the Odin 2 lmkd acted at 12–20 %, first.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2",
-   "belongs_to": "link 18; the app cannot outrun lmkd, so free memory at the start matters (D10.15, L10.13)",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D10.15",
-    "L10.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "YEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14920,36 +14734,10 @@
    "from": "A launch that reaches gameplay"
   },
   {
-   "id": "YFD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.11: compare before folding in"
-   ],
-   "text": "PR #700's Odin 2 runs (Turnip, 27 Nov 2026): MemAvailable 0.7–1.0 GiB at the Lon Lon Ranch arrival in the killed runs, 595 and 851 MiB lowest in the two passing ones; median fps after the first minute 20.7–26.0 killed, 21.8–23.6 passing; total PSS peak 7.8–8.2 GB in both. Qualcomm's system driver was \"not checked\"; the fix \"removes the arrival spike, not the baseline\".",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.1",
-   "belongs_to": "link 18; refines D7.11",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "YFO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14970,7 +14758,7 @@
    "id": "YFO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18093,79 +17881,6 @@
    "from": "TGD11, TGD12, QAD3, QAD19, QAD20, QAD23, THD11, D7.33, D18.46, B18.7, O9.5"
   },
   {
-   "id": "JQD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.11, D4.37: compare before folding in"
-   ],
-   "text": "Banana Native's testers run it on Samsung phones on Android 17 (report 13, from the project's issue tracker; no issue named)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.2",
-   "belongs_to": "link 18; adds to D18.11 (Android 13 or later) and D4.37 (GameNative's Android 17 crash): an Android 17 update is not known to stop Banana Native",
-   "links": [
-    4,
-    18
-   ],
-   "touches": [
-    "D18.11",
-    "D4.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JQD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.7: compare before folding in"
-   ],
-   "text": "Banana Native's launcher card asks for All files access; with it, dumps and `.nup` files are read in place, without it a dump is copied into the app's own storage (report 13, from the project's docs)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6",
-   "belongs_to": "link 18; adds to D18.7 (the pack beside the dump): without the permission a game's storage use doubles",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JQD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native has its own ADB control switch, off by default, added in v0.2.8 (10 Nov 2026), so Developer options are not needed to play (report 13, from the release notes and the app)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6",
-   "belongs_to": "link 18; no chain line on the switch",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JRD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -19037,61 +18752,10 @@
    "from": "a browser"
   },
   {
-   "id": "LAD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.2: compare before folding in"
-   ],
-   "text": "A public mirror of Banana Native at commit `41b24b42ee` (v0.3.54 per 13-banana-native/01, \"License\" row) opens at github.com/Kaoz625/BananaNative: its `android/NOTICE.md` at that commit was fetched from raw.githubusercontent.com on 4 Dec 2026 and begins \"Banana Native: license notice for the Android build\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"L3. Banana Native's archives\"",
-   "belongs_to": "link 18; adds to D18.2 (\"Mirrors and forks are not release channels\"): a source copy of v0.3.54 survives outside the moved home",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "LAD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.39, D18.49: compare before folding in"
-   ],
-   "text": "GPLv3 section 1: the Corresponding Source of object code is \"all the source code needed to generate, install, and (for an executable work) run the object code and to modify the work, including scripts to control those activities\", less the System Libraries and general-purpose tools or generally available free programs used unmodified. Re-read in spdx/license-list-data main, `text/GPL-3.0-or-later.txt`, 4 Dec 2026",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"L2. GPLv3 Corresponding Source\"",
-   "belongs_to": "link 18; the licence text behind D18.39's list (tag, picks, patches, build scripts and CI) and D18.49",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.39",
-    "D18.49"
-   ],
-   "from": ""
-  },
-  {
    "id": "LAL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19135,60 +18799,10 @@
    "from": ""
   },
   {
-   "id": "ULD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.30: compare before folding in"
-   ],
-   "text": "Banana Native's ADPF switches, in patch 0005's switch table (context lines from v0.3.54): `DM_VK_ADPF_GPU` (live, default 1: work-duration reports carry the frame's GPU time when the platform has `AWorkDuration`; 0 leaves it out) and `DM_VK_ADPF_PIPELINE` (restart, default 1: the session is made as part of the graphics pipeline, API 36, and plainly if the platform refuses; 0 makes it plainly).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Cited Findings",
-   "belongs_to": "link 18; adds to D18.30 (line 177's \"graphics pipeline\" session) and TMD3; read in `banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ULD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.28: compare before folding in"
-   ],
-   "text": "`ANativeWindow_setFrameRate` (the three-argument call) is \"Same as ANativeWindow_setFrameRateWithChangeStrategy(…, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)\"; the other strategy, ALWAYS, \"Change the frame rate even if the transition is going to be non-seamless\", is available from API 31; the vote \"won't introduce frame rate throttling\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-   "belongs_to": "link 18; a fourth untested panel route beside D18.28's three (Banana Native's vote is only-if-seamless); quoted in the platform fact-check, rows pv-15 and pv-72",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19537,35 +19151,10 @@
    "from": "desk"
   },
   {
-   "id": "UGD36",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.30: compare before folding in"
-   ],
-   "text": "Android 16's `performance_hint.h` (LineageOS lineage-23.0, read 4 Dec 2026): enabling automatic timing without graphics-pipeline mode \"will cause session creation to fail\" (line 714), and \"Trying to use automatic timing when it is unsupported will cause session creation to fail\" (line 731); this phone reports auto CPU 0, auto GPU 0 and graphics pipeline 0.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Inferences",
-   "belongs_to": "link 18; adds to D18.30 and TAD26 (staged): a runner must not ask for automatic timing here",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19586,7 +19175,7 @@
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19607,7 +19196,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19624,7 +19213,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19641,7 +19230,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19658,7 +19247,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19676,35 +19265,10 @@
    "from": "a desk read"
   },
   {
-   "id": "UHD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.28: compare before folding in"
-   ],
-   "text": "Android's three-argument `ANativeWindow_setFrameRate` (API 30), the call Banana Native's runner makes, is the same as `ANativeWindow_setFrameRateWithChangeStrategy` with ONLY_IF_SEAMLESS: \"Change the frame rate only if the transition is going to be seamless\"; the other strategy, ALWAYS (API 31), changes it \"even if the transition is going to be non-seamless\". NDK Native Window reference, quoted in the platform fact-check (pv-15).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing\", under Takeaway",
-   "belongs_to": "link 18; adds to D18.28 (a lever its routes do not use) and TAD25 (the FIXED_SOURCE vote)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "UHL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19727,7 +19291,7 @@
    "id": "UHL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19748,7 +19312,7 @@
    "id": "UHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19910,31 +19474,6 @@
     "D8.27"
    ],
    "from": "UND1, D15.5, D8.27"
-  },
-  {
-   "id": "USD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link13.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.44 (18 Nov 2026) lists \"a GPU clock floor\" among its changes (with a Mario Tennis Fever 30 fps cap and a wider Donkey Kong Bananza camera); v0.3.45 (19 Nov) \"Fixes v0.3.44's crash at boot in every game\". Release notes as the source pool records them (`research/pool/projects/banana-native.md`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"5. Translation layers and the apps\", under Cited Findings",
-   "belongs_to": "link 18; adds to D18.23, which dates the cap-driven clock floor to v0.3.51 (22 Nov): a floor of some kind came four days earlier; whether it is the same mechanism is unread",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.23"
-   ],
-   "from": ""
   },
   {
    "id": "UUD8",
@@ -20212,229 +19751,10 @@
    "from": "UPD3, UPD4, UPD5, UPD7, D18.29, D19.56"
   },
   {
-   "id": "UQL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Eden's crash fix on the Galaxy Z Fold 8, Asynchronous GPU Emulation off, does not carry over to Banana Native: it switches Eden's emulated GPU timing, and Banana Native runs recompiled code with no such setting.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 3 (C3.1)",
-   "links": [
-    3
-   ],
-   "touches": [
-    "C3.1"
-   ],
-   "from": "XTD6, C3.1"
-  },
-  {
-   "id": "TSD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11: compare before folding in"
-   ],
-   "text": "Banana Native's v0.3.52-preview notes (23 Nov 2026) list \"lower memory caps for Ocarina of Time on 12 GB phones\"; v0.3.54 stable (28 Nov) \"has no other changes\" than the key notice, so the stable line most likely lacks those caps (the note's reading of the two release notes).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; adds to D3.11 (12 GB kills); the owner's 16 GB phone is outside the 12 GB class",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.11: compare before folding in"
-   ],
-   "text": "Banana Native's v0.3.50 notes (21 Nov 2026) list \"Ocarina of Time can still run out of memory on some phones\" (#438) as a known issue; #438 was open, last touched by two commits on 30 Nov 2026.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; adds to D7.11",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In Banana Native PR #700's AYN Odin 2 runs (12 GB, Turnip, 27 Nov 2026) the GPU driver's share of the process (`Gfx dev`) grew from 1.7–1.9 GB to 2.3 GB in every run, with and without the fix.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; adds to XXD2 and YFD7 (staged): the driver's part of the 7.8–8.2 GB PSS peak",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TSD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.23: compare before folding in"
-   ],
-   "text": "A Galaxy S25 SM-S931W (Android 17, system driver, Banana Native 0.3.25, 15 Nov 2026) also logged 54,975 maps before its 57,807 and abort; another of its logs read 54,322 (82 %) with an 838.9 ms frame at 412 s.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; adds to YAD5 (staged) and D7.23: a long frame comes before the map abort",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.14: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54 (`41b24b42ee`, `docs/reference/memory.md`, \"The reserve follows measured pressure\"): on a device with MemTotal of 12 GiB or less the texture cache keeps an eighth of RAM free while `/proc/pressure/memory` says the system is stalling and a 32nd (at least 512 MiB) otherwise; `DM_VK_IMG_RESERVE_MB` pins it. A permanent eighth starved the cache on a Galaxy S24+ (MemTotal 11,203 MiB).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; adds to YED8 (staged); the owner's 15,103 MiB phone (D10.14) is outside the class",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D10.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On an HONOR PNM-N49 (Snapdragon 8 Elite Gen 5, Adreno 840, 16 GB, 10 Nov 2026) Ocarina's New Game raised the process's PSS from 2.7 to 5.3 GB within 10 s (2 GB guest memory, 0.85 GB graphics) and held it through the opening movie, with MemAvailable down to 1.0–1.7 GB (Banana Native v0.3.54, the game's README).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; adds to YFD9 (staged: the owner's phone added about 6 GB after its first frame)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TSD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C3.1: compare before folding in"
-   ],
-   "text": "In Banana Native v0.3.54 (`docs/reference/memory.md`) frame generation's images are separate allocations outside the texture cache, so RAM saver does not shrink them; RAM saver: Strong never turns frame generation on or off, and the log's `RAM saver: Strong` line says whether it stayed on. Their size is unmeasured.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 18; a memory reason beside C3.1's frame generation off",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "C3.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27, D18.28: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54 (`docs/env_switches.tsv`): `DM_VK_FRAME_RATE_HOLD` (Android, live, default 5000 ms) gives the window the highest frame rate the game used in that time, up at once and down only after the lower rate has held that long, because 60/30 switches sent an LTPO panel to 30 Hz and back with a hitch each; `0` follows every change, and `DM_VK_FRAME_RATE=0` stops the vote.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 18; adds to D18.27 and D18.28 (at a fixed 30 cap the vote stays 30)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27",
-    "D18.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20459,7 +19779,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20482,7 +19802,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20505,7 +19825,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20526,7 +19846,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20582,80 +19902,6 @@
    "links": [],
    "touches": [],
    "from": "phone, adb"
-  },
-  {
-   "id": "TYD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.12, D3.8: compare before folding in"
-   ],
-   "text": "Banana Native's game note (v0.3.54, line 67; an Adreno 840 phone, Qualcomm 842.44, Kokiri Forest path at Quality, started below 45 °C, 12 Nov 2026): Full vegetation off took the frame from 42.7 to 41.0 ms of GPU (−1.7 ms, about 4 %); Balanced changed nothing against Quality (line 46).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026)\"",
-   "belongs_to": "link 18; adds to D3.8 (Quality against Performance) and D18.12 (Recommended turns Full vegetation off)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.12",
-    "D3.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TYD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native has no thermal frame-rate cap on Android: `DM_THERMAL_CAP` (on by default) holds the frame step at 30 fps only while iOS reports a serious or critical thermal state; the Mac reports none, and Android has no such path (v0.3.54 `docs/env_switches.tsv` line 460; `docs/reference/frame-rate.md`, \"A thermally serious iPhone holds 30 fps\").",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Summary\"",
-   "belongs_to": "link 18; the gap F7 build 4's Automatic settings fills (patch 0015, in research/STATE.md)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TYD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.8: compare before folding in"
-   ],
-   "text": "More draw-distance steps on the maintainers' Adreno 840 phone (system driver, 20 s standing windows; game note v0.3.54 line 81): Hyrule Field Auto 2,345 draws / 27.5 ms, 300 2,186 / 24.5 (the floating castle and far mountains gone), 50 692 / 14.9; Castle Town market Auto 3,018 / 33.4 ms, 25 1,386 / 19.7, and at 125 \"hardly any difference\". Turnip was not run.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"B. Lever effects\"",
-   "belongs_to": "link 18; adds to D3.8 (Auto and 100) and YFD1, YAD2 (staged: 150 and 50)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.8"
-   ],
-   "from": ""
   },
   {
    "id": "TUD6",
@@ -21106,88 +20352,10 @@
    "from": "UCD1, XXL4, HD44"
   },
   {
-   "id": "TWD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S11.4: compare before folding in"
-   ],
-   "text": "Banana Native's games on the DLSS stand-in (Fire Emblem, Star Fox, Fast Fusion) offer GSR 2, FSR 1, Bilinear and FSR 3.1 as upscalers; Ocarina's stand-in is SGSR 1 by default, so report 07's proposed \"GSR 2 path\" for Ocarina has nothing left to gain (Banana Native wiki, Settings-Performance, read 2 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 18; adds to S11.4 and YAD20 (Bilinear against SGSR 1 changed nothing)",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [
-    "S11.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TWD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.11: compare before folding in"
-   ],
-   "text": "Banana Native PR #700's six killed runs (AYN Odin 2, 12 GB, Adreno 740, Android 13, Turnip, Ocarina at Lon Lon Ranch, 27 Nov 2026): at the arrival the game made 0.9–2.6 GiB of images in 10 s and the texture cache gave back only 26–800 MiB, so the images stayed at 1.1–1.8 GiB with MemAvailable at 0.7–1.0 GiB (the PR's text as quoted in the fact-check note, memory-stability-04)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026)\"",
-   "belongs_to": "link 18; adds the arrival spike to D7.11 and YFD7",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TWD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.11: compare before folding in"
-   ],
-   "text": "The same PR's two passing runs with the full switch set: 1.5–1.7 GiB of images made and 0.6–1.3 GiB given back in the 10 s of the arrival, 0.7 GiB of images 10 s later, against 1.2–1.4 GiB in the killed runs",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026)\"",
-   "belongs_to": "link 18; adds to D7.11 and YFD6 (what the switches change: the cache gives back as much as is made)",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21208,7 +20376,7 @@
    "id": "TWD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21229,7 +20397,7 @@
    "id": "TWD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21254,7 +20422,7 @@
    "id": "TWD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21280,7 +20448,7 @@
    "id": "TWD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21306,7 +20474,7 @@
    "id": "TWD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21333,7 +20501,7 @@
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21357,7 +20525,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21889,31 +21057,10 @@
    "from": "UBD5, C3.1, C18.3"
   },
   {
-   "id": "TMD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native's frame-rate notes (public mirror `Kaoz625/BananaNative`, branch `android`, `docs/reference/frame-rate.md`, \"ADPF reports that always read on target\"): with GPU time in the reports (`APerformanceHint_reportActualWorkDuration2`) each report's total was the present period, the same as the session's target, so every frame read as on target, a game dropped to 20 fps included (target 50 ms); the fix `DM_VK_ADPF_SPAN=p` defaults to 0 until phone-checked, and the note says \"no measured symptom yet\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-   "belongs_to": "link 18; why the performance-hint session cannot be counted on to raise clocks for a late frame",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22194,61 +21341,10 @@
    "from": ""
   },
   {
-   "id": "TQD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27: compare before folding in"
-   ],
-   "text": "Banana Native's own timing lines: a `present latency:` line (a frame's last submission to its first refresh on screen, p50/p90 every 300 frames) and a `[vk] pace` line every `DM_VK_PACE_LOG` ms (default 5,000; 0 off), which its reference headed \"diagnostic, not phone-checked\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 43). The owner's 1 Dec logs carry pace lines (D18.27).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-   "belongs_to": "link 18; the `present latency:` line is a delay figure no chain line reads yet",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27, D18.28: compare before folding in"
-   ],
-   "text": "Banana Native's window frame rate after its fix (branch `android`, after v0.3.54): an LTPO panel on an Honor PNM-N49 (Adreno 840) followed the app's 30 fps request down to 30 Hz and hitched on the way back to 60, so the window now gets the highest rate used within `DM_VK_FRAME_RATE_HOLD` (5,000 ms); \"Not yet checked on the phone\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 32).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 18; adds to D18.27 and D18.28 (the owner's panel fell to about 30 Hz after each 30 fps vote); not in v0.3.54, so not in the F7 builds unless picked [inferred]",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27",
-    "D18.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22273,7 +21369,7 @@
    "id": "TQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22297,7 +21393,7 @@
    "id": "TQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22314,7 +21410,7 @@
    "id": "TQO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35891,7 +34987,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 128,
+   "staged": 121,
    "nothing to fold in": 15
   },
   "research/gamenative": {

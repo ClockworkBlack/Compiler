@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 351; not cited yet: 143.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 128 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 358; not cited yet: 136.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 121 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -136,7 +136,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Where to cap, per stack | D7.32 |
 | 4. Adaptive caps | D6.41 |
 | 5. Frame generation | D7.61 |
-| 6. Upscaling and resolution | **not cited yet**; staged as YED6 |
+| 6. Upscaling and resolution | D18.267, D18.268 |
 | 7. Counting frames honestly | **not cited yet**; staged as research-fps-link7-02 |
 | What changes against the earlier reports | D3.27 |
 | Open questions and what would settle them | **not cited yet**; staged as TQO2 |
@@ -156,7 +156,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Android 17's per-app memory limit (only after an update) | D7.29 |
 | 3. Ocarina on 12 GB and on 16 GB | D5.248, D6.43 |
 | · 3.1 The measured kills | D7.62, D18.126 |
-| · 3.2 Settings in the released app | (by its parent section) |
+| · 3.2 Settings in the released app | D18.269, D18.270, D18.271 |
 | · 3.3 Merged but unreleased | D7.63, D18.125 |
 | · 3.4 The memory-map crash | D10.166, D18.132, D18.133, D18.134, D18.135, D18.136 |
 | · 3.5 What to watch | D7.75, D18.127 |
@@ -294,13 +294,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D3.32, D3.33, D3.34, D7.78, D7.79, D7.80, D7.81, D7.82, D7.83, D7.84, D10.167, D10.168, D16.73, D16.74, D17.60, D17.61, D17.62, D18.137, D18.138, D18.139, D18.140, D18.141, D18.142, D18.143 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as YAD10 |
 | Measurement tables | (inside it) |
-| · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | **not cited yet**; staged as TYD1 |
+| · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | D18.272 |
 | · Ocarina on the same SoC as the Fold 7 (AYN Odin 3, Adreno 830, 26 Nov 2026) | **not cited yet**; staged as YFD2 |
 | · Frame generation cost in Banana Native | **not cited yet**; staged as YAD11 |
 | · Ocarina with LSFG over 30 minutes (AYN Thor, Adreno 740, Turnip Gen8 V32, Banana 0.3.51, 30 cap, DM_LSFG_MULT=2 DM_LSFG_TARGET=60) | **not cited yet**; staged as YAD16 |
 | · Latency arithmetic (inferred) | D7.166 |
 | Levers | **not cited yet**; staged as YAD15 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TWD1 |
+| Contradictions with the earlier reports | D18.273 |
 | Dead ends | **not cited yet**; staged as YAD32 |
 | Open questions | **not cited yet**; staged as TWO1 |
 | Sources | **not cited yet** |
@@ -314,10 +314,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD3 |
-| Claims | D8.68, D10.265, D10.266, D10.267, D14.367, D16.96 |
+| Claims | D8.68, D10.265, D10.266, D10.267, D14.367, D16.96, D18.271, D18.274, D18.275, D18.276, D18.277, D18.278, D18.279, D18.280 |
 | Verbatim quotes (25 words or fewer) | D10.268 |
 | Measurement tables | (inside it) |
-| · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
+| · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | D18.281, D18.282 |
 | · B. Memory maps against the 65,530 limit | **not cited yet**; staged as TSD6 |
 | · C. Android 17 Memory Limiter platform limits (AOSP documentation) | D7.167, D7.168, D7.169 |
 | · D. GTA V memory in a Wine container | **not cited yet**; staged as XYD1 |
@@ -343,15 +343,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · What serious sources measure | D7.170, D7.171, D7.172 |
 | · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet**; staged as research-fps-link7-03 |
 | · Recommended definition of "maintains at least 30 fps" | **not cited yet**; staged as research-fps-link7-03 |
-| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122, D10.272, D10.273, D10.274, D10.276 |
+| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122, D10.272, D10.273, D10.274, D10.276, D18.283 |
 | Where to cap | (inside it) |
 | · PC and Linux evidence | D7.173, D7.174 |
 | · GameNative (GTA V) | **not cited yet**; staged as TQD11, TQD12, TQD13 |
 | · Banana Native (Ocarina) | D3.29, D5.249, D7.76, D18.128, D18.129 |
-| No-root measurement on Android 17 | D7.175, D7.176, D7.177 |
+| No-root measurement on Android 17 | D7.175, D7.176, D7.177, D18.285 |
 | · Recipe | (by its parent section) |
-| Adaptive caps | D5.422, D7.123, D10.275, D11.255 |
-| Claims | D5.457, D10.272, D10.273, D10.274, D10.276, D10.277 |
+| Adaptive caps | D5.422, D7.123, D10.275, D11.255, D18.286 |
+| Claims | D5.457, D10.272, D10.273, D10.274, D10.276, D10.277, D18.284 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | D7.89, D7.90 |
 | Dead ends | **not cited yet**; staged as TSD26 |
@@ -593,12 +593,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as TRD17, TYD4 |
+| Summary | D18.288 |
 | Claims | D4.31 |
 | Short verbatim quotes | D3.70, D3.71 |
 | Measurement tables | (inside it) |
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | D6.62 |
-| · B. Lever effects | **not cited yet**; staged as TMD4, TYD5 |
+| · B. Lever effects | D18.289 |
 | · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
 | Every frame-rate or pacing setting (exact names) | D3.62, D3.63 |
 | Levers | D3.69, D6.63 |
@@ -743,7 +743,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Claims | **not cited yet**; staged as YAD10 |
+| Claims | D18.272 |
 | New findings | D7.153, D16.100, D16.101 |
 
 ### notes/verification/cross-memory-stability.verify.md
@@ -754,7 +754,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | D7.158 |
+| Verdict table | D7.158, D18.274, D18.277, D18.281 |
 | New findings (not in the researcher's notes, or correcting them) | D3.68, D7.159, D10.270 |
 | Could not be opened | (the file as a whole) |
 
@@ -762,7 +762,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-pacing-measurement.md
 - **Labels used:** none
-- **Cited as a whole by:** D14.368, D18.29
+- **Cited as a whole by:** D14.368, D18.29, D18.284, D18.285
 
 | Section | Chain lines |
 |---|---|
@@ -902,7 +902,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdict table | (the file as a whole) |
+| Verdict table | D18.289 |
 | Corrections to carry into the report | (the file as a whole) |
 | New findings (missed by the researcher) | (the file as a whole) |
 | Pages that failed | (the file as a whole) |

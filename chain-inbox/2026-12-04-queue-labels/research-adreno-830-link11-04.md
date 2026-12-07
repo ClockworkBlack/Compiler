@@ -1,6 +1,6 @@
 # research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 
-> **Slice:** `research-adreno-830-link11-04` · **Prefix:** `UH` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 23 of 37) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link11-04` · **Prefix:** `UH` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 23 of 37) (marked `src` or `repo`)
 
 The most useful new fact is about the panel: the stored 1 Dec 2026 log shows Banana Native's runner did send its 30 fps vote again after each new window (UHD3), so the dossier's "does not resend" was wrong, and the inner panel stayed at 120 Hz despite a fresh vote; with the call's change strategy, ONLY_IF_SEAMLESS (UHD1), that leaves two untried levers beside D18.28's (UHL1). On the silicon, most of the notes is already held (D11.1 to D11.52, D12.9, D15.5, D15.6) or staged (Mesa's A830 entry as WSD30 and WID23, the 831 as WID20, the weak N3E and 1,536-ALU sources as XOD15, the 2^39 window as XPD27); what is new is mostly KGSL's feature flags and the AQE's details read again in Qualcomm's KGSL master and the Linux tree (UHD25 to UHD33), Mesa constants read at the pin, the preemption record that holds the whole GMEM (UHD34, UHL6), and a warning that a third-party Turnip with patches 0009 and 0014 would turn the untested native mesh path on by default on this phone (UHD30, UHL5). Vendor and press figures (16-bit rate, Tile Memory Heap's 29 %, 40 % claims, 3 nm, part numbers) could be read only in the notes.
 
@@ -31,7 +31,6 @@ The most useful new fact is about the panel: the stored 1 Dec 2026 log shows Ban
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UHD1 | Android's three-argument `ANativeWindow_setFrameRate` (API 30), the call Banana Native's runner makes, is the same as `ANativeWindow_setFrameRateWithChangeStrategy` with ONLY_IF_SEAMLESS: "Change the frame rate only if the transition is going to be seamless"; the other strategy, ALWAYS (API 31), changes it "even if the transition is going to be non-seamless". NDK Native Window reference, quoted in the platform fact-check (pv-15). | [doc] | repo | [adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), "Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing", under Takeaway | link 18; adds to D18.28 (a lever its routes do not use) and TAD25 (the FIXED_SOURCE vote) |
 
 ## Logic
 

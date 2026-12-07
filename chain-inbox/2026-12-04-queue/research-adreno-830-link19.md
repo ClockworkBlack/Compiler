@@ -1,6 +1,6 @@
 # research/adreno-830, link 19: Dolphin's driver menu and what other emulators found on the Adreno 830
 
-> **Slice:** `research-adreno-830-link19` · **Prefix:** `XT` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 4 data lines (as staged: 1 of 7)
+> **Slice:** `research-adreno-830-link19` · **Prefix:** `XT` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 1 of 7)
 
 Link 19 already holds the Dolphin core of both sections (2609b's colour work-around and its gate, the GPU Driver item, minApi, OpenGL first, NFL Street 2's INI, Reborn 3.0's PC fork, the Odin 3 Portal figures, libadrenotools at 8fae8ce). This slice adds what Dolphin's own strings say an install failure looks like, and the Eden and community reports the summary cites but the chain does not: they bear on Banana Native (a Switch runner on the same GPU) and on DXVK's version for Legacy. One older line: the Dolphin section's Turnip list (R3, faux123 v1.2.10 or a Banners A8xx build) predates C12.6, which picks Banners-AIO, not Banners' A8xx.
 
@@ -17,15 +17,12 @@ Link 19 already holds the Dolphin core of both sections (2609b's colour work-aro
 |---|---|---|---|---|---|
 | XTD1 | Dolphin's GPU Driver dialog ("Select the GPU driver for Dolphin") offers "Default" (the system driver) and "Install driver", and shows install failures on screen: "Failed to unzip the provided driver package", "…invalid due to missing metadata", "…contains invalid metadata", "Your device doesn't meet the minimum Android version requirements for the supplied driver" and "The supplied driver package is already installed." (Source/Android/app/src/main/res/values/strings.xml lines 937–949 at 44f6a703). | [doc] | src | [adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), "Dolphin: NFL Street Reborn" | link 19: adds the messages to D19.10 and D19.11; unlike GameNative (D16.20), a refused zip in Dolphin says why |
 | XTD2 | Weab-chan's driver-package builder writes `"minApi": 27` into meta.json; no other package's builder was read by the note. | [doc] | report | [adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), "Dolphin: NFL Street Reborn" | link 19: passes D19.11's check on SDK 36, but Weab-chan's builds lack the A8xx (XPD12 in this queue) |
-| XTD4 | Eden (Switch) on the same AYN Odin 3 Portal: Hogwarts Legacy "crashed in its opening cutscene" on the stock driver, and on Turnip Gen8 V39 reached gameplay at 29–33 fps (ASTC decoded on the CPU, async shaders on); at 2x on V39 Metroid Dread and Celeste ran 60 fps and Super Mario Odyssey 58 (ATN, 30 Nov 2026). | [8E] | report | [adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), "Summary" | link 18: Eden's preference is Turnip, the reverse of Banana Native's (L3.15); fan-cooled ceiling only (D11.45) |
-| XTD6 | Eden on a Galaxy Z Fold 8 (Snapdragon 8 Elite Gen 5, Adreno 840, Android 17, Qualcomm 842.8): "Asynchronous GPU Emulation OFF" stopped the full crashes, and Extended Dynamic State 3 on made the game fail to load (Eden issue reports #753, 26 Oct 2026). | [other] | report | [adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), "Summary" | link 18: no Banana Native equivalent of either switch; not this GPU |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | XTL1 | Installing a Turnip in Dolphin needs no log read to know it was refused: the dialog names the reason. Whether a driver that installed is the one a game ran on still needs the log (custom drivers load only through Vulkan, D19.13). | XTD1, D19.10, D19.13, D16.20 | link 19: S19.3, O19.2 |
-| XTL2 | The Switch emulator nearest Banana Native prefers Turnip on this GPU while Banana Native measured faster on Qualcomm's driver; the difference is the emulator's own Qualcomm work-arounds and mesh path, so Eden's results carry over in kind (where the Qualcomm driver breaks), not as a driver choice for Ocarina, which stays C3.1. | XTD4, XTD5, XTD6, L3.15, L3.17, C3.1 | link 18: C12.2 |
 
 ## Open items
 

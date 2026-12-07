@@ -25,7 +25,6 @@ The Switch-emulator findings are already staged from the note's Summary and Clai
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UQL1 | Eden's crash fix on the Galaxy Z Fold 8, Asynchronous GPU Emulation off, does not carry over to Banana Native: it switches Eden's emulated GPU timing, and Banana Native runs recompiled code with no such setting. | XTD6, C3.1 | link 3 (C3.1) |
 
 ## Open items
 

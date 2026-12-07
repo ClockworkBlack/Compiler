@@ -1,6 +1,6 @@
 # research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 
-> **Slice:** `research-adreno-830-link11-03` · **Prefix:** `UG` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 33 of 38) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link11-03` · **Prefix:** `UG` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 33 of 38) (marked `src` or `repo`)
 
 Most of the power note's 61 claims are already in the chain (D11.3–D11.12, D11.40–D11.42, D10.32–D10.34) or staged (XOD, XMD, XND, XJD, HD, TSD and TND lines); this slice stages the rest. The most useful new facts are the GPU throttles that the sysfs caps the kit reads do not show: a three-step battery-current (BCL) clock throttle of 25, 58 and 75 % and a GMU thermal profile with three throttle levels, both on for the Adreno 830 in the Galaxy S25+ kernel source, re-read there on 4 Dec 2026; with them, context-aware DCVS is off, the memory governor's thresholds, and the last-resort drop of the memory vote at the lowest step. From the vendor-features note: Qualcomm's own SGSR 1 and SGSR 2 timings (other chips), the "additional fee" sentence being only in the older Rev A brief, the rotated-copy extension's purpose (the note had not read it), Android 16's ADPF rules, and that Dolphin opens no ADPF session at all. Not traced to an origin: the Snapdragon Profiler snippets ([lead]), the Adreno 840's 12 W and the Perfetto UI quote (report only).
 
@@ -31,7 +31,6 @@ Most of the power note's 61 claims are already in the chain (D11.3–D11.12, D11
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UGD36 | Android 16's `performance_hint.h` (LineageOS lineage-23.0, read 4 Dec 2026): enabling automatic timing without graphics-pipeline mode "will cause session creation to fail" (line 714), and "Trying to use automatic timing when it is unsupported will cause session creation to fail" (line 731); this phone reports auto CPU 0, auto GPU 0 and graphics pipeline 0. | [doc] | src | [adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), "Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom", under Inferences | link 18; adds to D18.30 and TAD26 (staged): a runner must not ask for automatic timing here |
 | UGD38 | Dolphin at the pinned commit 44f6a703 (3 Dec 2026) opens no ADPF session: no file under `Source` names APerformanceHint, PerformanceHintManager, createHintSession, getThermalHeadroom or SystemHealthManager. | [doc] | src | [adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), "Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom", under Gaps | link 19; answers half of the note's gap ("whether GameNative or Dolphin use ADPF"); GameNative is UGO5 |
 
 ## Logic

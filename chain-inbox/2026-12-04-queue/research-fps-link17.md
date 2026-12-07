@@ -1,6 +1,6 @@
 # research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
 
-> **Slice:** `research-fps-link17` · **Prefix:** `YE` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines (as staged: 3 of 9)
+> **Slice:** `research-fps-link17` · **Prefix:** `YE` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 9)
 
 The GTA V settings themselves are already chain lines (D7.22, L7.24, D7.8, D17.33, D17.43). New here: the launch options and the settings file, and a source read behind the report's "silent reset" warning: DXVK reports the Vulkan driver's device name as the adapter description unless `dxgi.customDeviceDesc` is set, so a driver A/B (Turnip against Qualcomm's driver, O12.2) may reset GTA V's graphics settings, and `-ignoreDifferentVideoCard` or a fixed `dxgi.customDeviceDesc` are the guards. Banana Native's released memory switches and the warm-phone render-scale runs on a Galaxy S25 Edge are also new.
 
@@ -19,9 +19,6 @@ The GTA V settings themselves are already chain lines (D7.22, L7.24, D7.8, D17.3
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YED6 | DroidPlay Core's render scale on a bare Galaxy S25 Edge beyond D7.4: at 100 % three development hosts ran 24.9, 21.0 and 25.6 fps from a cold start (the third with the GPU capped at 832–734 MHz from the first minutes); at 75 % 24.9, 29.2 and 28.1. A warm phone (12 Nov 2026, one run per level) ran 100 / 85 / 75 / 65 % at 20.4 / 19.9 / 20.6 / 20.7 fps with GPU clock medians of 734 / 525 / 607 / 566 MHz. Banana Native's default scene (about 960x540) is already near DroidPlay Core's 65 % step. | [8E] (Galaxy S25 Edge); [inferred] (the size comparison) | report | [fps/05](../../research/fps/05-frame-pacing-frame-generation-upscaling.md), section 6 | link 18; with D7.4: a lower render scale helped only on a cool phone; warm, the clock cap set the rate whatever the scale |
-| YED7 | Banana Native's released memory switches for Ocarina: **RAM saver: Strong** (game page › Performance › Advanced) caps the texture cache at a sixth of MemTotal (1.8 GiB at 11 GiB), drops the two finest texture levels and needs gigabytes of free storage (on in all seven Odin 2 runs); **Soft textures** drops the finest level of large textures (unmeasured); **Max resolution**, **Texture pool x2** and frame generation all add memory; Preview's v0.3.55-preview carries "lower memory caps for Ocarina of Time on 12 GB phones" (PR #524, open). FPS 06 advises Strong off at first on 16 GB. | [doc]; [other] (AYN Odin 2) | report | [fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2 | link 18; adds the switches beside D7.11 and D18.4 |
-| YED8 | `DM_VK_IMG_RESERVE_MB=1536` pins Banana Native's texture-cache reserve; it was set in every Odin 2 run, so its own effect is not isolated, and a large permanent reserve gave 0.1–0.4 fps on a 15 GiB phone. The app's own shrink under memory pressure acts at 25 % pressure, but on the Odin 2 lmkd acted at 12–20 %, first. | [other] | report | [fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2 | link 18; the app cannot outrun lmkd, so free memory at the start matters (D10.15, L10.13) |
 
 ## Logic
 

@@ -152,7 +152,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | D12.432, D14.442, D18.236 |
+| Summary | D12.432, D14.442, D18.236, D18.261, D18.262 |
 | Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431, D14.441, D16.78 |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | (the file as a whole) |
@@ -218,7 +218,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
 | · Inferences | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
 | · Gaps | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
-| 5. Translation layers and the apps | D4.68, D4.69 |
+| 5. Translation layers and the apps | D4.68, D4.69, D18.263 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -309,7 +309,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D11.184, D18.234 |
+| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D11.184, D18.234, D18.264, D18.266 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -334,7 +334,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Claims table | D10.258, D10.259, D18.169 |
+| Claims table | D10.258, D10.259, D18.169, D18.265 |
 | Inventory table | (the file as a whole) |
 | What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | (the file as a whole) |
@@ -551,7 +551,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D19.24 |
+| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D18.265, D18.266, D19.24 |
 | Cross-note questions | (inside it) |
 | · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | D11.252, D11.253 |
 | · 2. What would an update to One UI 9 really add for apps? | D11.254 |

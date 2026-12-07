@@ -1,6 +1,6 @@
 # research/13-banana-native, link 18: Banana Native's engine patterns read in its source
 
-> **Slice:** `research-13-banana-native-link18` · **Prefix:** `XE` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 10 of 11)
+> **Slice:** `research-13-banana-native-link18` · **Prefix:** `XE` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 10 of 11)
 
 > **Folded into the chain on 6 Dec 2026:** XED1 is chain D18.115, XED2 is chain D18.116, XED3 is chain D18.117, XED4 is chain D18.117, XED5 is chain D18.118, XED6 is chain D18.119, XED8 is chain D18.120, XED9 is chain D18.121, XED10 is chain D18.122, XED11 is chain D18.123; XEL1 is L18.28, XEL2 is L18.29, XEO1 is O18.13; XED7 is held by D10.23 and B18.10 (cited from M26.5); sections P7 and "Caveats" staged nothing new and are cited from M26.5. XED6's secret is optional (the run's own token stands in), corrected in D18.119; XED5 holds: `layer_watch.py` is absent from the v0.3.54 tree and the watcher is `LayerWatch.java`.
 
@@ -23,7 +23,6 @@ Read against Banana Native v0.3.54 (41b24b42ee), the design-patterns note's lead
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XED7 | This repository's `banana/pins.env` pins Banana Native's base at `BASE_COMMIT=41b24b42ee` (v0.3.54), the official APK by `OFFICIAL_APK_SHA256` (462157f5…) and the NDK at 28.2.13676358. | [doc] | repo | [research/13-banana-native/design-patterns-and-engines/01](../../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), "P9. Pinned upstream + patch files + verified archives" | link 18; the NDK is D10.23; the base commit is what D3.7 and D3.21 were read at |
 
 ## Logic
 

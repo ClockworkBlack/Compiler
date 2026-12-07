@@ -715,9 +715,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-banana-native-link18.md
 
 - **Title:** research/13-banana-native, link 18: Banana Native's engine patterns read in its source
-- **Labels used:** [doc] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-fold7-firmware-and-android-link10.md
 
@@ -813,9 +813,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link19.md
 
 - **Title:** research/adreno-830, link 19: Dolphin's driver menu and what other emulators found on the Adreno 830
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 4 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5.md
 
@@ -862,16 +862,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link17.md
 
 - **Title:** research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
-- **Labels used:** [8E] [other] [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 3 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18.md
 
 - **Title:** research/fps, link 18: Banana Native's settings, memory on 12 and 16 GB, pacing and driver claims
-- **Labels used:** [F7] [8E] [other]
+- **Labels used:** [F7] [8E]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 1 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link5-01.md
 

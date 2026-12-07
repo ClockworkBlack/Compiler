@@ -1,6 +1,6 @@
 # research/13-banana-native, link 10: firmware, root and One UI settings in report 13
 
-> **Slice:** `research-13-banana-native-link10` · **Prefix:** `JQ` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines (as staged: 0 of 7) (marked `src` or `repo`)
+> **Slice:** `research-13-banana-native-link10` · **Prefix:** `JQ` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 7) (marked `src` or `repo`)
 
 Little here is new: the SM-F966U1's One UI 9 build and date, the unlock lock and the advice on RAM Plus and Game Mode are already chain lines (D10.4, D10.6, D10.7, D10.55, D18.29). What the chain lacks is small: the size of Korea's first One UI 9 download, the US carrier and global build names, the start of One UI 9.5's beta, and three Banana Native details from its wiki and history (battery saver cuts clocks, All files access lets dumps be read in place, an ADB control switch off by default). The report names no page per fact and the project's server cannot be opened from here, so every line stays `report`. The two source-list sections hold only addresses.
 
@@ -18,9 +18,6 @@ Little here is new: the SM-F966U1's One UI 9 build and date, the unlock lock and
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| JQD4 | Banana Native's testers run it on Samsung phones on Android 17 (report 13, from the project's issue tracker; no issue named) | [report] | report | [13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.2 | link 18; adds to D18.11 (Android 13 or later) and D4.37 (GameNative's Android 17 crash): an Android 17 update is not known to stop Banana Native |
-| JQD6 | Banana Native's launcher card asks for All files access; with it, dumps and `.nup` files are read in place, without it a dump is copied into the app's own storage (report 13, from the project's docs) | [doc] | report | [13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6 | link 18; adds to D18.7 (the pack beside the dump): without the permission a game's storage use doubles |
-| JQD7 | Banana Native has its own ADB control switch, off by default, added in v0.2.8 (10 Nov 2026), so Developer options are not needed to play (report 13, from the release notes and the app) | [doc] | report | [13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6 | link 18; no chain line on the switch |
 
 ## Logic
 

@@ -216,7 +216,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · (d) GPU clock floor | D18.212, D18.213, D18.214 |
 | · The sampler | D5.330, D5.331 |
 | 3. Files and functions | **not cited yet** |
-| 4. Switches | D18.216, D18.217 |
+| 4. Switches | D18.216, D18.217, D18.288 |
 | 5. What must not be touched, and what else the build needs | **not cited yet**; staged as TCD19 |
 | 6. Tests | **not cited yet**; staged as TAD23 |
 | 7. Risks | (inside it) |
@@ -444,7 +444,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D11.13, D11.18, D11.19, D11.80, D11.112, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D18.174, D18.175, D18.176, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D5.225, D5.242, D5.243, D6.46, D6.47, D6.48, D7.34, D10.51, D10.175, D10.176, D11.13, D11.18, D11.19, D11.80, D11.112, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D18.103, D18.156, D18.157, D18.158, D18.174, D18.175, D18.176, D18.266, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 

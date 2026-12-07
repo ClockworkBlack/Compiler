@@ -13,7 +13,7 @@ if [ "$MODE" = dry ]; then
   exit 0
 fi
 if [ "$MODE" = write ]; then
-  python3 kit/f7.py chain fold $S/final-$B.jsonl --write 2>&1 | grep -v "^held back" | tail -6
+  python3 kit/f7.py chain fold $S/final-$B.jsonl --write 2>&1 | grep -v "^held back" | grep -E "^(problem|written|Now)" | cut -c1-400
   python3 kit/f7.py chain index --write >/dev/null
   python3 kit/f7.py chain inbox --write >/dev/null
   python3 kit/f7.py chain prep >/dev/null

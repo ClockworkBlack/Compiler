@@ -12,7 +12,7 @@ Both reports are dated 30 November 2026, before any log from the phone. Neither 
 
 | Page | Holds |
 |---|---|
-| [2](03-ocarina-runner.2.md) | D3.24–D3.79 · L3.27–L3.28 |
+| [2](03-ocarina-runner.2.md) | D3.24–D3.79 · L3.27–L3.29 |
 
 ## Data
 

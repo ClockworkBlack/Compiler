@@ -1,6 +1,6 @@
 # research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
 
-> **Slice:** `research-fps-link11-01` · **Prefix:** `TY` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 3 data lines (as staged: 3 of 5) (marked `src` or `repo`)
+> **Slice:** `research-fps-link11-01` · **Prefix:** `TY` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 5) (marked `src` or `repo`)
 
 The one fact here with a bearing on the owner's next run is GameNative's own telemetry for GTA V Enhanced: other owners' Galaxy Z Fold 7s logged 67 sessions in the 180 days to 1 Dec 2026, 57 % of them "playable" at a median of 108 fps, but the counter includes launcher, menu and loading frames, so it says nothing about gameplay. Banana Native has no thermal cap on Android: `DM_THERMAL_CAP` acts only on an iPhone's thermal state. Almost everything else in these sections (the frame-generation costs, the 30-minute LSFG session, the Odin 3 tables, the map table, the summary's points and the contradictions) is already in the chain or staged by the frame-generation and memory slices. The telemetry page is not reachable from here, so its lines stay `report`; the Banana Native lines were re-read in its public mirror (Kaoz625/BananaNative at 41b24b42ee, v0.3.54).
 
@@ -23,9 +23,6 @@ The one fact here with a bearing on the owner's next run is GameNative's own tel
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TYD1 | Banana Native's game note (v0.3.54, line 67; an Adreno 840 phone, Qualcomm 842.44, Kokiri Forest path at Quality, started below 45 °C, 12 Nov 2026): Full vegetation off took the frame from 42.7 to 41.0 ms of GPU (−1.7 ms, about 4 %); Balanced changed nothing against Quality (line 46). | [other] (the maintainers' Adreno 840 phone) | src | [fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), "Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026)" | link 18; adds to D3.8 (Quality against Performance) and D18.12 (Recommended turns Full vegetation off) |
-| TYD4 | Banana Native has no thermal frame-rate cap on Android: `DM_THERMAL_CAP` (on by default) holds the frame step at 30 fps only while iOS reports a serious or critical thermal state; the Mac reports none, and Android has no such path (v0.3.54 `docs/env_switches.tsv` line 460; `docs/reference/frame-rate.md`, "A thermally serious iPhone holds 30 fps"). | [doc] | src | [fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), "Summary" | link 18; the gap F7 build 4's Automatic settings fills (patch 0015, in research/STATE.md) |
-| TYD5 | More draw-distance steps on the maintainers' Adreno 840 phone (system driver, 20 s standing windows; game note v0.3.54 line 81): Hyrule Field Auto 2,345 draws / 27.5 ms, 300 2,186 / 24.5 (the floating castle and far mountains gone), 50 692 / 14.9; Castle Town market Auto 3,018 / 33.4 ms, 25 1,386 / 19.7, and at 125 "hardly any difference". Turnip was not run. | [other] (the maintainers' Adreno 840 phone) | src | [fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), "B. Lever effects" | link 18; adds to D3.8 (Auto and 100) and YFD1, YAD2 (staged: 150 and 50) |
 
 ## Logic
 
