@@ -20,3 +20,6 @@ L19.42	ok	src: dolphin JitArm64/Jit.cpp:44-77,1085 (WARN_LOG DYNA_REC), LogManag
 L19.43	ok	src: dolphin Core.cpp:895-910, MainAndroid.cpp:130 (Host_UpdateTitle to logcat), Jit.h:60, CachedInterpreter.h:57, JitAsm.cpp:78	none	none
 L19.44	ok	src: dolphin Source/Android (no DebugModeEnabled/ENABLE_DEBUGGING match), JitBase.h:207; D19.192,D19.193,D19.370,L19.65	none	none
 L19.45	ok	src: dolphin Memmap.cpp:57-62 (SmallPages when page size <= HW_PAGE_SIZE); D19.106,D10.172,D10.58	none	none
+L19.46	ok	src: dolphin ConfigManager.cpp:279 (Active title NOTICE/CORE), SettingViewHolder.kt:39-40 (overridden -> Typeface.BOLD); D19.227,D19.240,D19.244,D19.245	none	none
+L19.47	ok	chain show D19.236,D19.237,O19.2 (report only for the FIFO claims)	none	none
+L19.48	wrong	chain show D19.246,D19.247,D19.250,D16.47; src: dolphin Source/Android/app/build.gradle.kts:82-87 (debug applicationIdSuffix .debug), versionCode at :193	"the official 2809b" is not a Dolphin release; the release is 2609b (D19.7). Also, as in L19.28, D16.47 shows the signer-lineage rule for GameNative's APKs, not for Dolphin's key	Replace "official 2809b" with "official 2609b"; replace "(D16.47, as L19.28 was corrected)" with "(the signer-lineage rule read in D16.47 for GameNative's APKs; for Dolphin it is [inferred], as L19.28 was corrected)"

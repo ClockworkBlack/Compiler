@@ -20,3 +20,17 @@ D4.31	partly	research/12-fold7-heat-fix/03-runner-cool-profile.md section 1 (l18
 D4.32	ok	design study 01 P13 (l107-113); D4.66 shown (Refines D4.32)	none	none
 D4.34	ok	research/13-wine-proton/02-open-questions-answered.md section 8 (l156-171); 01-deep-research-report.md section 7 (l152-165)	none	none
 D4.36	ok	D16.58 shown (Replaces D4.36); kit/gamenative/README.md l5; git log -S 'Five patches' (earlier text)	none	none
+D4.42	ok	research/14-gemini-measurement-gaps/02-verification.md section L1 (l266-282); D4.67 shown (Refines D4.42)	none	none
+D4.43	ok	research/14-gemini-measurement-gaps/02-verification.md l275-276	none	none
+D4.44	partly	research/pool/README.md l9-15, l19-47; .github/workflows/source-pool.yml l6,l16,l103	The gate (POOL_ENABLED, default branch) is right. 'reads every cited project, pull request, page and feed' overstates: the README lists sites it does not read (Mesa's GitLab, Wine's GitLab, dolphin-emu.org, SamMobile, Samsung Newsroom feed, Rockstar support, Reddit) and feeds only for 'items with our words'.	The source pool (kit/pool) reads the projects, pull requests, pages and feeds the research cites (except sites that refuse automated reading) and commits what changed. Its daily run is off until the repository variable POOL_ENABLED is true, and GitHub runs scheduled workflows only from the default branch
+D4.45	ok	research/pool/README.md 'How far to trust each line' (l48-58)	none	none
+D4.46	wrong	src: dolphin Source/ at 44f6a703cbf2: grep -rl SPDX-License-Identifier counts; expert/dolphin/01-tree-build-contributing.md section 10 (l233)	At the pin 2,357 files carry GPL-2.0-or-later, MIT 49, CC0-1.0 13 (not 19), MPL-2.0 5, BSD-3-Clause 3, Apache-2.0 2; the expert note says CC0-1.0 (13).	...others carry MIT (49), CC0-1.0 (13), MPL-2.0 (5), BSD-3-Clause (3) and Apache-2.0 (2).
+D4.47	ok	src: dolphin LICENSES/ (4 files), Tools/update-license-headers.sh (old 3-line 'Licensed under GPLv2+' header), Externals/licenses.md; expert/dolphin/01 l233-235	none	none
+D4.48	ok	src: dxvk LICENSE (zlib/libpng), src/util/sha1/sha1.c ('100% Public Domain', OpenBSD), include/openvr, .gitmodules at 736e80be; expert/dxvk/01 section 8 (l229-232); D4.54, D4.55 shown	none	none
+D4.49	ok	expert/CONVENTIONS.md section 2 (l13-29); expert/pins.json (mesa d6cc2dc2e495, fex efe2bb7c6373, dxvk 736e80be..., dolphin 44f6a703cbf2, verified_on 2026-12-03)	none	none
+D4.50	ok	expert/CONVENTIONS.md section 2 rules 3-7; expert/tools/check_anchors.py l337-338 (line numbers error)	none	none
+D4.51	ok	expert/tools/check_anchors.py docstring l5-10, code_like l204-212, use l353; expert/CONVENTIONS.md section 4	none	none
+D4.52	ok	expert/CONVENTIONS.md section 6 (l104-111) and l99 (25 lines)	none	none
+D4.53	ok	src: mesa docs/license.rst, licenses/ (Apache-2.0, BSL-1.0, GPL-1.0-or-later, GPL-2.0-only, MIT, SGI-B-2.0, exceptions), src/freedreno/vulkan/tu_lrz.cc line 3 (SPDX MIT) at d6cc2dc2e495	none	none
+D4.54	ok	src: dxvk include/openvr/LICENSE (Valve 2015, BSD 3-clause, clause 2), src/util/sha1/sha1.c at 736e80be	none	none
+D4.55	ok	src: dxvk .gitmodules (5 submodules), subprojects/dxbc-spirv/LICENSE (MIT 2025 Philip Rebohle) at 736e80be	none	none
