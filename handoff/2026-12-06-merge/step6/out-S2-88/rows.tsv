@@ -1,0 +1,4 @@
+id	verdict	sources_read	finding	fix
+D15.50	wrong	kit/wine/tools/d3d12probe/f7d3d12probe.c:835-1100 (tile_test, summary 1612-1617); kit/wine/ENHANCED.md step 2; chain show C15.5, O12.1	Date wrong: 'From 5 Dec 2020'; the probe's tile test came on 5 Dec 2026 (f5319b4, 5 Dec 2026 06:07 UTC; README and ENHANCED.md say 5 Dec 2026). Rest checks (64 KB tiles, RGBA8 texture, 5 s waits, summary strings).	Replace 'From 5 Dec 2020' with 'From 5 Dec 2026'.
+D15.51	ok	kit/wine/tools/d3d12probe/README.md 'The wave check' L47-58; wavecheck.hlsl L8-58; f7d3d12probe.c PROBE_VERSION 2	none	none
+D15.52	ok	src: mesa src/freedreno/vulkan/tu_knl_kgsl.cc:583,740,1760-1775 at the pin; expert/mesa/05-turnip-architecture.md L102,134,148,206; upstream-dxvk 04 L93, 05 L77; probe commit f5319b4 (not resolvable by hash in this history, claim supported by audit/2026-12-05/05-grading-exam.md)	none	none

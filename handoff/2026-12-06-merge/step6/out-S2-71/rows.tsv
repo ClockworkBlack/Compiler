@@ -1,0 +1,19 @@
+id	verdict	sources_read	finding	fix
+D13.319	ok	src: fex git log FEX-2611..FEX-2611.1 (7 commits: 6c0dcff0c, 8f8c19f00, 01bcd23c8, 16233b3b6, 0ec72ac1a, 5e18ae0dd, 4f9c1f1e3 dated 2026-11-11); tag message; expert/fex/11 section 5	none	none
+D13.320	ok	src: fex git: ba800514b 2026-11-16 and 63ff922e7 only in tag FEX-2612 (2026-12-04), ancestors of pin efe2bb7c6; expert/fex/11 section 5	none	none
+D13.321	ok	src: fex git: 9e860a852 (9 Nov), 65da98d64 (10 Nov), f00813de7 (10 Nov), 05293166c (4 Nov) all first in FEX-2612; expert/fex/11 section 5	none	none
+D13.322	ok	report only: expert/fex/11 section 6 (web, read 3 Dec); [lead] label fits the unknown	none	none
+D13.323	wrong	expert/fex/11 section 6 (and section 7 table: #6150 opened 22 Nov 2026); quotes match section 6	Row says PR #6150 was opened 29 Nov 2026; the source says 22 Nov 2026 (section 6 header and section 7 table; D13.324 of this batch also says 22 Nov)	Replace 'opened 29 Nov 2026' with 'opened 22 Nov 2026'
+D13.324	ok	expert/fex/11 section 7 (16 PRs, 272 issues, #6150 22 Nov, #6072 28 Oct, #6081 1 Nov, #6040 16 Oct, #6195 1 Dec)	none	none
+D13.325	ok	expert/fex/11 section 7 issue table (#6197 2 Dec, #6185 29 Nov)	none	none
+D13.326	ok	expert/fex/11 section 7 issue table (#6107 7 Nov, #6023 8 Oct, #6022 8 Oct)	none	none
+D13.327	ok	expert/fex/11 section 7 issue table (#6015 6 Oct, #6041 18 Oct, #6098 4 Nov FEX-2607)	none	none
+D13.328	partly	expert/fex/11 section 7 issue table: #5946 'Wine leaks non-canonical pointers to x86-64 processes' 10 Sep has no ARM64EC tag; #6164 is ARM64EC, 24 Nov	Only #6164's title says ARM64EC; the table does not say #5946 is an ARM64EC issue, so 'on ARM64EC' is unsupported for it	Change 'Two more open FEX issues on ARM64EC' to 'Two more open FEX issues on the Windows path': #5946 ... (10 Sep, Wine leaks non-canonical pointers to x86-64 processes) and #6164 (24 Nov, ARM64EC: x64 debug-register ...)
+D13.329	ok	src: fex git show f256d97dd (CPUID.cpp bit 14 0->1, group 7 /5, SerializeOp, DiskCache.h FormatVersion 31->32); d7b8e1497 #6043; tags FEX-2611, 2611.1; expert/fex/12 section 3.1	none	none
+D13.330	ok	src: fex git bfad5d692 (2026-11-09, only in FEX-2612); expert/fex/12 section 3.1	none	none
+D13.331	ok	src: fex git 059a623b4 (2026-11-11, first FEX-2612), message quoted exactly; expert/fex/12 section 3.2	none	none
+D13.332	ok	src: fex git 8ccc8dab4 (2026-08-28, first FEX-2609); FEXCore/Scripts/config_generator.py:424 assert text; expert/fex/12 section 3.4	none	none
+D13.333	ok	src: fex git 4e1ad46b1 (2026-10-29, Utkarsh Dalal; IR.json HasSideEffects on LoadMem, LoadMemTSO, VLoadVectorMasked and others), merge 46acbde3c, tags FEX-2611/2611.1; message names Necesse, Temurin 17	none	none
+D13.334	ok	src: fex git 604f0188f (2026-11-25, K1r0h; Vector.cpp SHUFOpImpl; message 15,976/6,554), merge 2498816b3, first FEX-2612	none	none
+D13.335	ok	src: fex git a69539e58 (2026-01-01, first FEX-2601, message quote exact); expert/fex/12 section 4 table (21 Windows fixes, 14 from May 2026)	none	none
+D13.336	ok	src: fex git 00f8181c3 (2025-04-15, FEX-2505), 573d0858a (Jul 2025, FEX-2508), 1fe17d55d (Jul 2025, FEX-2507); all ancestors of FEX-2611 and 2611.1 by tag --contains; quote is a substring of the message	none	none
