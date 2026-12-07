@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,166 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,146 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -69,10 +69,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.3.md` | 56,351 | 57,344 | 993 | **full** |
 | `18-banana-native.4.md` | 56,272 | 57,344 | 1,072 | **full** |
 | `18-banana-native.5.md` | 49,246 | 57,344 | 8,098 |  |
-| `19-dolphin-and-native-ports.md` | 58,220 | 57,344 | -876 | **full** |
-| `19-dolphin-and-native-ports.2.md` | 56,873 | 57,344 | 471 | **full** |
+| `19-dolphin-and-native-ports.md` | 58,280 | 57,344 | -936 | **full** |
+| `19-dolphin-and-native-ports.2.md` | 57,033 | 57,344 | 311 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 56,188 | 57,344 | 1,156 | **full** |
-| `19-dolphin-and-native-ports.4.md` | 28,718 | 57,344 | 28,626 |  |
+| `19-dolphin-and-native-ports.4.md` | 38,778 | 57,344 | 18,566 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
 | `20-measurement.2.md` | 55,518 | 57,344 | 1,826 | **full** |
 | `research/STATE.md` | 30,168 | 32,768 | 2,600 |  |
@@ -91,7 +91,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 4 | 5 | 3 · 1 · 1 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 40,730 B | - | D4.2, D4.4, D4.14, C4.2, B4.10 |
 | 5 | 67 | 16 · 18 · 31 | 2026-12-04-queue-labels (39), 2026-12-04-queue (9), 2026-12-04-gemini-research (7) | 25,053 B | 1 | D5.3, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24, D5.25 … |
 | 6 | 5 | 1 · 1 · 3 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 13,712 B | - | D6.2, C6.2 |
-| 7 | 39 | 13 · 11 · 15 | 2026-12-04-queue-labels (33), 2026-12-04-queue (3), 2026-12-05-expert-measurement-gaps (2) | 2,339 B | 1 | D7.5, D7.11, D7.12, D7.14, D7.15, D7.23, D7.25, D7.26 … |
+| 7 | 38 | 13 · 10 · 15 | 2026-12-04-queue-labels (33), 2026-12-04-queue (2), 2026-12-05-expert-measurement-gaps (2) | 2,339 B | 1 | D7.5, D7.11, D7.12, D7.14, D7.15, D7.23, D7.25, D7.26 … |
 | 8 | 14 | 10 · 2 · 2 | 2026-12-04-queue (8), 2026-12-04-queue-labels (5), pool (1) | 32,746 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9, C8.6 … |
 | 9 | 9 | 2 · 5 · 2 | 2026-12-04-queue-labels (5), 2026-12-04-queue (2), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 36 | 14 · 8 · 14 | 2026-12-04-queue-labels (21), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 7,943 B | 1 | D10.14, D10.17, D10.19, D10.20, D10.28, D10.38, D10.51, D10.55 … |
@@ -101,9 +101,9 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 14 | 155 | 119 · 12 · 24 | 2026-12-04-queue (134), 2026-12-04-queue-labels (12), pool (8) | 47,197 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 16 | 10 · 3 · 3 | 2026-12-04-queue (8), 2026-12-04-queue-labels (7), pool (1) | 30,908 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |
 | 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (4), pool (4) | 24,152 B | - | D16.20, D16.23 |
-| 17 | 7 | 6 · 0 · 1 | 2026-12-04-queue (5), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
+| 17 | 8 | 6 · 0 · 2 | 2026-12-04-queue (6), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
 | 18 | 51 | 29 · 8 · 14 | 2026-12-04-queue-labels (37), pool (10), 2026-12-04-queue (4) | 8,534 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.37 … |
-| 19 | 220 | 200 · 9 · 11 | 2026-12-04-queue (193), 2026-12-04-queue-labels (26), pool (1) | 29,377 B | 1 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
+| 19 | 199 | 182 · 7 · 10 | 2026-12-04-queue (172), 2026-12-04-queue-labels (26), pool (1) | 19,097 B | 1 | D19.2, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10, D19.11 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,727 B (full) | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.

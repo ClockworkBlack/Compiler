@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 569,
-  "logic": 48,
+  "data": 551,
+  "logic": 46,
   "open": 147,
-  "checked_src": 299,
+  "checked_src": 288,
   "checked_repo": 26,
   "contradictions": 5
  },
@@ -1977,169 +1977,9 @@
      "contradicts": []
     },
     {
-     "id": "QOD11",
-     "kind": "D",
-     "line": 39,
-     "text": "`EmulationActivity` declares no `android:configChanges` (only `SettingsActivity` declares `orientation|screenSize`, `AndroidManifest.xml`), so a fold, unfold or rotation recreates the game screen: the surface goes, the core is paused, and on the new surface it is resumed; the game is not rebooted unless the process died",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7",
-     "belongs_to": "link 19: on the Fold 7 a fold mid-game is a pause, not a restart; a fold during a timed run breaks the run",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD12",
-     "kind": "D",
-     "line": 40,
-     "text": "Dolphin has no foldable code: no `WindowLayoutInfo`, posture or hinge handling, no picture-in-picture; `android.max_aspect` is 2.1 and `resizeableActivity` is not set",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7",
-     "belongs_to": "link 19",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD13",
-     "kind": "D",
-     "line": 41,
-     "text": "Screen Orientation During Emulation (`[Android] EmulationOrientation`) defaults to landscape (`IntSetting.kt`); Expand to Cutout Area (`[Interface] ExpandToCutoutArea`) defaults to false (`BooleanSetting.kt`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7",
-     "belongs_to": "link 19: with D19.51, the cover screen needs a 90° turn for Dolphin's default landscape",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.51"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QOD14",
-     "kind": "D",
-     "line": 42,
-     "text": "Sending Dolphin to the background always pauses emulation, even in RetroAchievements hardcore mode (`c3be0495`, Jul 2025)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7",
-     "belongs_to": "link 19: a notification pulled over the game does not pause it, a switch to another app does [inferred]",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD15",
-     "kind": "D",
-     "line": 43,
-     "text": "Since `82c86221` (29 Oct 2025, \"Android: Save settings instantly after edits\") every settings item that reports a change saves at once (`SettingsActivityPresenter.onSettingChanged()` → `saveSettings()`); the settings screen also saves when it closes (`onStop(finishing)`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 8",
-     "belongs_to": "link 19: the commit is older than 2609a, so the Video Backend choice saves at once in 2609a and 2609b [inferred]",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD16",
-     "kind": "D",
-     "line": 44,
-     "text": "The GPU Driver dialog does not go through that path: `installDriver()` and `useSystemDriver()` in `SettingsFragmentPresenter.kt` call `libNameSetting.setString()` and never `onSettingChanged()`, so `DriverLibName` reaches GFX.ini only when the settings screen closes (Back), or when another item is changed afterwards",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 8 (read further at the pin)",
-     "belongs_to": "link 19: confirms D19.12's tester for the driver; a force-stop before leaving settings loses the driver choice while the unzipped driver stays installed",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QOD17",
      "kind": "D",
-     "line": 45,
+     "line": 39,
      "text": "A Kotlin setting's read returns the Kotlin default when no layer holds the key (`NativeConfig.cpp` `Get()`), so a Kotlin default that differs from C++ shows one value while the core uses another; `MAIN_CPU_THREAD`'s Kotlin default is true, matching C++ on Android",
      "label": "[doc]",
      "labels": [
@@ -2163,37 +2003,9 @@
      "contradicts": []
     },
     {
-     "id": "QOD18",
-     "kind": "D",
-     "line": 46,
-     "text": "Settings that exist in C++ but not in the Android UI at the pin, settable only by editing the INI: `PrecisionFrameTiming` (\"not yet exposed in the UI on Android\"), `RushFramePresentation`, `SmoothEarlyPresentation`, `CorrectTimeDrift`, `ShaderCompilerThreads`, `ShaderPrecompilerThreads`, `CommandBufferExecuteInterval`, `VertexLoaderType`, `LoadGameIntoMemory`",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/07-android-app.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 158
-      }
-     ],
-     "source_text": "[expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 8",
-     "belongs_to": "link 19: the kit's GN7E69.ini (B19.1) can set them",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "B19.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QOD28",
      "kind": "D",
-     "line": 47,
+     "line": 40,
      "text": "Patch and code sections (`[OnFrame]`, `[ActionReplay]`, `[Gecko]` and their `_Enabled` forms) are read by other code and change emulated behaviour",
      "label": "[doc]",
      "labels": [
@@ -2217,25 +2029,9 @@
      "contradicts": []
     },
     {
-     "id": "QOL2",
-     "kind": "L",
-     "line": 53,
-     "text": "A fold or unfold during an NFL Street session pauses and resumes the game on a new surface and swap chain; a timed floor run must stay on one screen, and a run that folds is void",
-     "from_chain": [],
-     "from_staged": [
-      "QOD11",
-      "QOD23"
-     ],
-     "belongs_to": "link 19, link 7",
-     "links": [
-      7,
-      19
-     ]
-    },
-    {
      "id": "QOO1",
      "kind": "O",
-     "line": 59,
+     "line": 51,
      "text": "Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save)",
      "how": "`git show 2609b:Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/settings/ui/SettingsFragmentPresenter.kt`, `installDriver`",
      "needs": "a PC",
@@ -6120,63 +5916,9 @@
      "contradicts": []
     },
     {
-     "id": "QVD10",
-     "kind": "D",
-     "line": 42,
-     "text": "Dolphin's Vulkan back end ends the EFB render pass at every submit, framebuffer bind, back-buffer bind, present, sampling of a texture not yet in SHADER_READ_ONLY ('Transitioning image in render pass'), `FinishedRendering()`, texture copy or resolve, compute bind, out-of-area clear, bounding-box read or write and perf-query readback. On a tiler such as the Adreno 830 each break and restart costs a full tile store and a full load (the note's inference).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 266
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 8",
-     "belongs_to": "link 19; adds to L19.12 (binning at 3x): pass breaks multiply the per-tile cost",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "L19.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QVD11",
-     "kind": "D",
-     "line": 43,
-     "text": "A Dolphin EFB copy on Vulkan ends the EFB pass, samples the EFB, draws into a discard pass and restarts the EFB with a load pass; `e599ae37` (18 Oct 2025, in release 2512) added a barrier when an attachment written since its last layout change starts another pass.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 266
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 8",
-     "belongs_to": "link 19; new: 2603a and 2609b both carry the barrier fix",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QVD12",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Dolphin's Vulkan stream buffers are host-preferred rings (`VMA_MEMORY_USAGE_AUTO_PREFER_HOST`, 'Host visible VRAM is slower in practice', `VKStreamBuffer.cpp`); the texture upload ring is 32 MiB (`TEXTURE_UPLOAD_BUFFER_SIZE`), and uploads above `STAGING_TEXTURE_UPLOAD_THRESHOLD` = 4 MiB get a temporary staging buffer, a limit kept for HD texture packs (`Constants.h`).",
      "label": "[doc]",
      "labels": [
@@ -6204,7 +5946,7 @@
     {
      "id": "QVD13",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "Dolphin's Vulkan textures are allocated with `VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE` and `VMA_ALLOCATION_CREATE_WITHIN_BUDGET_BIT`, priority 1.0 for render targets; on Qualcomm's Android driver readbacks add a blit through a linear image.",
      "label": "[doc]",
      "labels": [
@@ -6232,7 +5974,7 @@
     {
      "id": "QVD14",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "`~VKPipeline` calls `vkDestroyPipeline()` at once rather than deferring it; Dolphin relies on VideoCommon waiting for GPU idle before any shader reload. DXT1/3/5 map to BC1/2/3 and BPTC to BC7, and the swap chain maps sRGB formats to UNORM.",
      "label": "[doc]",
      "labels": [
@@ -6258,7 +6000,7 @@
     {
      "id": "QVD15",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "Dolphin's Vulkan shaders target SPIR-V 1.3 when the device has subgroup basic, arithmetic, ballot and shuffle in the fragment stage, else 1.0 (`ShaderCompiler.cpp`); a failed compile is dumped to the Dump folder and raises a panic.",
      "label": "[doc]",
      "labels": [
@@ -6282,197 +6024,9 @@
      "contradicts": []
     },
     {
-     "id": "QVD16",
-     "kind": "D",
-     "line": 48,
-     "text": "On Android, every surface change reaches Dolphin as a new window (`SurfaceChanged` → `Presenter::ChangeSurface()`; `ResizeSurface()` has no Android caller), and `SurfaceDestroyed` pauses emulation first; at the next `BindBackbuffer()` Dolphin submits, waits and recreates surface and swap chain, panicking 'Recreated surface does not support presenting.' if the queue cannot present.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 316
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 12",
-     "belongs_to": "link 19; new: each fold or unfold is a full surface re-creation",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QVD17",
-     "kind": "D",
-     "line": 49,
-     "text": "Dolphin's Vulkan swap chain prefers RGB10_A2 (A2B10G10R10) before RGBA8 even with HDR off, uses `minImageCount + 1` images, and picks FIFO with VSync on, else IMMEDIATE ('lowest latency') then MAILBOX (`VKSwapChain.cpp`); `Hardware/VSync` defaults to false.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 316
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 12",
-     "belongs_to": "link 19; agrees with D19.25",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.25"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QVD18",
-     "kind": "D",
-     "line": 50,
-     "text": "Dolphin ignores `VK_SUBOPTIMAL_KHR` only from the present on Android ('Android 10+ requires prerotation', `CommandBufferManager.cpp`); when `AcquireNextImage()` returns it, `VKGfx::BindBackbuffer()` submits and waits for the GPU, logs 'Resizing swap chain due to suboptimal/out-of-date' at Info level under VIDEO, and resizes the swap chain before acquiring again (`VKGfx.cpp`); the same branch is in tags 2603 and 2609.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 316
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 12",
-     "belongs_to": "link 19; refines D19.21 (the chain line is older and covers the present only): a SUBOPTIMAL acquire would rebuild the swap chain every frame",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QVD19",
-     "kind": "D",
-     "line": 51,
-     "text": "Dolphin's swap chain asks for the IDENTITY transform whenever the surface supports it, else `currentTransform`, and never pre-rotates.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 316
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 12",
-     "belongs_to": "link 19; agrees with D19.21",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QVD20",
-     "kind": "D",
-     "line": 52,
-     "text": "Dolphin's Vulkan caches in the user folder's Cache/Shaders are `Vulkan-Pipeline-<bits>.cache` (the `VkPipelineCache`, shared by all games), `Vulkan-uber-vs/ps-<bits>.cache` and `Vulkan-gs-<bits>.cache` (SPIR-V, shared) and `Vulkan-specialized-vs/ps-<game ID>-<bits>.cache` (SPIR-V, per game), with `<bits>` the shader host config in hex.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 332
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 13",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QVD21",
-     "kind": "D",
-     "line": 53,
-     "text": "Every Dolphin update empties all its shader caches (the `LinearDiskCache` header holds the build's revision string); a driver or device change deletes only the `VkPipelineCache` file (vendor, device and `pipelineCacheUUID` checked in `ValidatePipelineCache()`), keeping the SPIR-V. Qualcomm's driver and Turnip differ at least in `backend_reversed_depth_range`, so they keep separate files.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 332
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 13",
-     "belongs_to": "link 19; adds to QUL1 and QUL2 (staged in `expert-dolphin-link19-05`)",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QVD22",
-     "kind": "D",
-     "line": 54,
-     "text": "Dolphin's GFX `Settings/BackendMultithreading` defaults to true (the submission thread; read at back-end start; Android: Graphics Settings › Advanced › Misc › Backend Multithreading); `ShaderCompilerThreads` −1 means clamp(cores − 3, 1, 4) and the precompiler's automatic count is max(cores − 2, 1) (`GraphicsSettings.cpp`, `VideoConfig.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 332
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 13",
-     "belongs_to": "link 19; new: on the 8-core 8 Elite, −1 would give 4 compile workers instead of the default 1",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QVD23",
      "kind": "D",
-     "line": 55,
+     "line": 46,
      "text": "Dolphin's Vulkan bounding-box read ends the pass, copies to a readback buffer and waits for the GPU on every call; perf queries are precise only with `occlusionQueryPrecise` (else 'Perf queries will be inaccurate.'). Both are off by default (`Hacks/BBoxEnable`, `GameSpecific/PerfQueriesEnable`).",
      "label": "[doc]",
      "labels": [
@@ -6498,7 +6052,7 @@
     {
      "id": "QVD24",
      "kind": "D",
-     "line": 56,
+     "line": 47,
      "text": "Dolphin's Android custom-driver commits after release 2609: `a8fc326a` ('Allow custom drivers on Mali devices', 28 Oct 2026) and `847ac88a` ('Allow custom drivers regardless of GPU vendor', 27 Nov 2026); neither is an ancestor of tag 2609, and for an Adreno, which already had the option, they change nothing.",
      "label": "[doc]",
      "labels": [
@@ -6524,64 +6078,9 @@
      "contradicts": []
     },
     {
-     "id": "QVD25",
-     "kind": "D",
-     "line": 57,
-     "text": "Dolphin's `003c61b7` ('Vulkan: Fetch driverVersion', committed 30 Sep 2026) and `4ba37f1d` ('Work around Adreno TEV zero input miscompilation', committed 4 Oct 2026) are not ancestors of tag 2609; the notes call `4ba37f1d` the only Vulkan entry with a version range that can match on Android, and it depends on `003c61b7`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "16",
-       "heading": "",
-       "found_at_line": 377
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 16",
-     "belongs_to": "link 19; agrees with D19.2 and D19.3 (2609 and 2609a lack both; 2609b carries them)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.2",
-      "D19.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QVD26",
-     "kind": "D",
-     "line": 58,
-     "text": "Dolphin's Vulkan present semaphores are sized once from the first swap chain and never resized on re-creation, so a later swap chain with more images would index past the end (the note's inference); the bug table is matched in `VulkanContext::Create()` before device creation reads it.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/06-vulkan-backend.md",
-       "section": "",
-       "heading": "Invariants",
-       "found_at_line": 391
-      }
-     ],
-     "source_text": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), \"Invariants\"",
-     "belongs_to": "link 19; new: a fold or rotation that raises the image count is a crash candidate",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QVD27",
      "kind": "D",
-     "line": 59,
+     "line": 48,
      "text": "Latent quirks in Dolphin's Vulkan back end at the pin, none known to be hit: `BindBackbuffer()` ignores its clear colour and clears to opaque black; `UploadUtilityUniforms()` does not retry the reserve after submitting; `bSupportsSettingObjectNames` is reset by `PopulateBackendInfo()`, so object names are probably never set; `ReloadPipelineCache()` does not destroy the old `VkPipelineCache` handle.",
      "label": "[inferred]",
      "labels": [
@@ -6607,7 +6106,7 @@
     {
      "id": "QVD28",
      "kind": "D",
-     "line": 60,
+     "line": 49,
      "text": "Dolphin's own advice for a swap-chain fix: test rotation, folding, leaving and returning to the app, and toggling VSync, with the validation layer on before and after; for a new submit trigger prefer `VKGfx::Flush()` (no wait) over `WaitForGPUIdle()`.",
      "label": "[doc]",
      "labels": [
@@ -6633,7 +6132,7 @@
     {
      "id": "QVD29",
      "kind": "D",
-     "line": 61,
+     "line": 50,
      "text": "Not covered by the Vulkan note: libadrenotools itself (a submodule not checked out at the pin), the other back ends, `VKPerfQuery.cpp` beyond flush and readback; nothing was measured on a Fold 7.",
      "label": "[doc]",
      "labels": [
@@ -6661,7 +6160,7 @@
     {
      "id": "QVD30",
      "kind": "D",
-     "line": 62,
+     "line": 51,
      "text": "Dolphin for Android's Gradle project has two modules, `:app` and `:benchmark` (baseline profiles, run on a Gradle-managed `pixel6Api31` with `useConnectedDevices = false`); no generated baseline profile is checked in (no baseline-prof.txt in the tree).",
      "label": "[doc]",
      "labels": [
@@ -6687,7 +6186,7 @@
     {
      "id": "QVD33",
      "kind": "D",
-     "line": 63,
+     "line": 52,
      "text": "Dolphin for Android's native CMake step copies `Data/Sys` into the app's assets (without Sys/Themes), so a Gradle build without it ships stale or no Sys data; lint does not fail the build (`abortOnError = false`).",
      "label": "[doc]",
      "labels": [
@@ -6711,29 +6210,9 @@
      "contradicts": []
     },
     {
-     "id": "QVL1",
-     "kind": "L",
-     "line": 69,
-     "text": "On the cover screen a landscape game needs a 90° or 270° turn (D19.51) and Dolphin asks for IDENTITY; if the phone's driver then returns `VK_SUBOPTIMAL_KHR` from the acquire, Dolphin waits for the GPU and resizes its swap chain on every frame, a far larger cost than the 1–3 ms compositor pass of D19.22. C19.4 (play on the inner screen, held the way that needs no turn) avoids both.",
-     "from_chain": [
-      "C19.4",
-      "D19.21",
-      "D19.22",
-      "D19.51"
-     ],
-     "from_staged": [
-      "QVD18",
-      "QVD19"
-     ],
-     "belongs_to": "link 19; strengthens C19.4",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QVO1",
      "kind": "O",
-     "line": 75,
+     "line": 63,
      "text": "Whether Qualcomm's 512.800.39 (and Turnip) return `VK_SUBOPTIMAL_KHR` from `vkAcquireNextImageKHR` when Dolphin's IDENTITY swap chain is shown on a rotated surface",
      "how": "Turn on Dolphin's Video log at Info level, play a minute on the cover screen in landscape, and count 'Resizing swap chain due to suboptimal/out-of-date' lines in logcat",
      "needs": "adb, Dolphin 2609b, a game",
@@ -6742,7 +6221,7 @@
     {
      "id": "QVO2",
      "kind": "O",
-     "line": 76,
+     "line": 64,
      "text": "Whether `ShaderCompilerThreads = -1` (up to 4 workers on the 8 Elite) shortens NFL Street's compile stutter without heat cost",
      "how": "One cool session each with 1 and −1, Hybrid Ubershaders, with Show Frame Times on",
      "needs": "Dolphin 2609b on the phone",

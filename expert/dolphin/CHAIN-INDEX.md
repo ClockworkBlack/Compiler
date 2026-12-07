@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 193; not cited yet: 74.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 73 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 194; not cited yet: 73.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 72 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -198,16 +198,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Command buffers and submission | D19.315 |
 | 6. When the back end submits, and why | (the file as a whole) |
 | 7. State tracking and binding | (the file as a whole) |
-| 8. Render passes, and what a tiled GPU pays | (the file as a whole) |
+| 8. Render passes, and what a tiled GPU pays | D19.316, D19.317 |
 | 9. Memory: rings, staging, uploads, readbacks | (the file as a whole) |
 | 10. Textures, framebuffers, pipelines | (the file as a whole) |
 | 11. Shaders: GLSL to SPIR-V | (the file as a whole) |
-| 12. Swap chain and presentation on Android | (the file as a whole) |
-| 13. On-disk caches | (the file as a whole) |
+| 12. Swap chain and presentation on Android | D19.318, D19.319, D19.320, D19.321 |
+| 13. On-disk caches | D19.322, D19.323 |
 | 14. Multithreading options and their defaults | D19.312, D19.313 |
 | 15. Bounding box and perf queries | (the file as a whole) |
-| 16. History, January 2025 to the pin | (the file as a whole) |
-| Invariants | (the file as a whole) |
+| 16. History, January 2025 to the pin | D19.324 |
+| Invariants | D19.325 |
 | Pitfalls | (the file as a whole) |
 | How to change it | (the file as a whole) |
 | How to check | D19.314 |
@@ -229,8 +229,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Start-up and directory initialisation | D19.266, D19.267 |
 | 5. The JNI bridge | D19.268 |
 | 6. Threads: who calls what | D19.269, D19.270 |
-| 7. The emulation screen and its lifecycle | **not cited yet**; staged as QOD11, QOD12, QOD13, QOD14 |
-| 8. Settings: how an item reaches the core | D19.67, D19.70, D19.171, D19.256 |
+| 7. The emulation screen and its lifecycle | D19.326, D19.327, D19.328, D19.329 |
+| 8. Settings: how an item reaches the core | D19.67, D19.70, D19.171, D19.256, D19.330, D19.331, D19.332 |
 | 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet**; staged as QOD19 |
 | 10. Storage | D19.271, D19.272, D19.273 |
 | 11. Input | D19.274 |
