@@ -1,6 +1,6 @@
 # research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 
-> **Slice:** `research-link10` · **Prefix:** `KB` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 12 data lines (as staged: 1 of 23) (marked `src`)
+> **Slice:** `research-link10` · **Prefix:** `KB` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 11 data lines (as staged: 1 of 23) (marked `src`)
 
 The one fact re-read at its origin is report 10's claim that Android's app seccomp filter traps `futex_waitv`, `rseq` and `openat2`: none of them is in Bionic's app syscall lists (AOSP's GitHub mirror), and a call outside them returns `SECCOMP_RET_TRAP`, a SIGSYS. Report 10 also dates Google Play's 16 KB rule to 31 May 2026, against the chain's 1 Feb 2027 (D10.38), with no source. The rest is small detail the chain lacks, from the early reports (01, 02, 06, 07): the phone's storage and charging, the Fold 8's launch, an XDA report of a Fold 5 fixed by a Turnip switch, Banana Native's memory breakdown and its v0.3.43 memory and audio changes, DroidPlay Core's file-backed pools, lmkd's defaults and a press test of RAM Plus on an S25 Ultra. Outside pages cannot be opened from here, so those lines stay `report`; three figures name no device and are leads. Most of the phone's specs, the phantom-process limit, the Samsung GOS fine, the unlock lock and the crowd data are already held or staged.
 
@@ -23,7 +23,6 @@ The one fact re-read at its origin is report 10's claim that Android's app secco
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KBD6 | XDA (May 2026): phones with the same chip can work well on one maker's Android and badly on another's; on a Galaxy Z Fold 5 (Snapdragon 8 Gen 2) on One UI 8.5, switching to Turnip `turnip_v26.2.0_b3` fixed the problem | [other] | report | [02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5 | link 12; the source of the v26.2.0_b3 rung in C1.6 (replaced); a Fold 5, not this phone's GPU |
 | KBD8 | GameNative v1.4.0 fixed game launches on ColorOS 17 (report 02) | [report] | report | [02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5 | link 16; adds to D16.2 (v1.4.0's contents) |
 | KBD9 | Banana Native's Donkey Kong Bananza wiki page shows 6.3–8.1 GB resident on a 16 GB phone; the phone is not named in report 06 (needs the wiki page) | [lead] | report | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.4 | link 18; another game's memory, beside D3.11 and XZD27 (staged) |
 | KBD10 | Banana Native v0.3.43 brought RAM saver's Strong level, a texture-cache cap and a per-category `[mem] rss:` log line (its release notes, as reports 06 and 07 read them) | [doc] | report | [07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3 | link 18; dates XED9 (staged: Strong caps at a sixth of MemTotal) |

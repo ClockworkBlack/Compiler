@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 16; not cited: 0.
-- Sections: 296; in the chain: 150; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 146 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 296; in the chain: 152; not cited yet: 144.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -367,12 +367,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | (the file as a whole) |
 | 3. A TU_DEBUG flag | D12.119 |
 | 4. A drirc option and a per-application workaround | D12.117, D12.118, D12.120, D12.369 |
-| 5. Exposing an extension or feature | (the file as a whole) |
+| 5. Exposing an extension or feature | D12.378, D12.379 |
 | 6. A dynamic state | D12.121 |
 | 7. A device id or a hardware quirk | D12.360 |
 | 8. A register definition fix | D12.122 |
 | 9. A NIR lowering pass in the Turnip/ir3 path | D12.123, D12.124 |
-| 10. An ir3 optimisation, with statistics | D12.284 |
+| 10. An ir3 optimisation, with statistics | D12.284, D12.380 |
 | 11. A tracepoint | D12.125 |
 | 12. A tiling or LRZ bug fix | D12.126 |
 | 13. A CI expectation or flake | (the file as a whole) |
@@ -421,14 +421,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | D12.133 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-14 |
 | 3. Building for Android with the NDK | D12.134, D12.135 |
-| 4. The Android allow list: why a package can hide KHR extensions | **not cited yet**; staged as WJD20, WJD21, WJD22 |
-| 5. The KGSL back end, from the Android side | **not cited yet**; staged as WJD23, WJD24, WJD25 |
+| 4. The Android allow list: why a package can hide KHR extensions | D12.381, D12.382 |
+| 5. The KGSL back end, from the Android side | D12.383, D12.384, D12.385 |
 | 6. Window-system integration and buffers on Android | D12.137, D12.138 |
 | 7. libadrenotools: how a package is loaded without root [web] | D12.139 |
 | 8. Options, logs and caches on a phone | D12.140, D12.141 |
 | 9. The Adreno 830 at the pin, and this phone | D12.142, D12.360 |
 | 10. Who builds packages, and what cannot be verified [web] | D12.143, D12.144 |
-| Invariants | **not cited yet**; staged as WID3, WJD26 |
+| Invariants | **not cited yet**; staged as WID3 |
 | Pitfalls | D12.136, D12.145 |
 | How to change it | **not cited yet**; staged as WJD27 |
 | How to check | D12.146 |

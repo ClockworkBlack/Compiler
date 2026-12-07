@@ -1,6 +1,6 @@
 # research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
 
-> **Slice:** `research-link2` · **Prefix:** `UZ` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 4 data lines (as staged: 9 of 35) (marked `src` or `repo`)
+> **Slice:** `research-link2` · **Prefix:** `UZ` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines (as staged: 9 of 35) (marked `src` or `repo`)
 
 Most of these sections are already in links 1 and 2; what is new is detail around them: toolchain pins and licences re-read in the upstream files (XenonRecomp, ReXGlue, Zelda64Recomp), two native Android recompiles re-read in their READMEs (Recompia, Rayman Origins), and the trackers' counts of builds per platform. Report 10's recompile counts have no source and stand against report 02's GameCube tracker. Outside pages other than raw files could not be opened, so most lines are read in the report only.
 
@@ -32,7 +32,6 @@ Most of these sections are already in links 1 and 2; what is new is detail aroun
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | UZD6 | Box64 needed a special mode, DIRTY=2, just for heavy self-modifying code: report 02's example of why self-modifying code and embedded JITs defeat static translation (no Box64 page re-read) | [doc] | report | [research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 6.1 | link 13; adds to D1.17 |
-| UZD13 | On an Adreno 830 the SansNope UnleashedRecomp-Android fork selects by itself a bundled Mesa 26.3 Turnip with `TU_DEBUG=sysmem,nobin`; report 04 says to check the fork has the `dmb` barrier, FPSCR and `memmove` fixes before shipping a build | [doc] | report | [research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), "The recommended build (native Android APK)" | link 12 (a per-app Turnip, D12.3); adds to D2.2 |
 | UZD28 | Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile | [doc] | report | [research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4 | link 18 |
 | UZD35 | Report 10's counts of recompile projects (Xbox 360: 50 projects, 33 building for Android ARM64; XBE Recomp: 83 builds, 14 on Android; GameCube: 44 builds, 5 on Android) carry no source; needs the tracker they came from | [lead] | report | [research/10](../../research/10-gemini-fact-check-of-research-archive.md), "Day-One System for Console Static Recompilations: RecompForge-ARM64" | link 2; contradicts UZD5 (no GameCube project counts as a static recompile on 24 Nov 2026) |
 

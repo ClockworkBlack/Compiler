@@ -20064,99 +20064,10 @@
    "from": ""
   },
   {
-   "id": "WJD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip exposes `VK_KHR_shader_maximal_reconvergence` and `VK_KHR_shader_quad_control` only where the device's `has_getfiberid` is set, and the feature bit uses the same condition (`get_device_extensions()`, `tu_get_features()` in `tu_device.cc`; `64adb6a1bf7`, landed 8 Nov 2026, not in `26.3-branchpoint`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/13](../../expert/mesa/13-recipes.md), section 5",
-   "belongs_to": "link 12",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WJD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.10: compare before folding in"
-   ],
-   "text": "`64adb6a1bf7` carries `Fixes: 825523d2eac`, so it was picked into 26.3.1 as `01fdb126c01` (the pick is not in the pinned clone).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/13](../../expert/mesa/13-recipes.md), section 5",
-   "belongs_to": "link 12; not an A8xx line, so D12.10's \"26.3.1 has no A8xx line\" stands",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "ir3's per-shader statistics are defined in `src/util/shader_stats.xml` (for example \"Max Waves Per Core\", shown as MaxWaves, and \"STP Count\") and Turnip returns them through `tu_GetPipelineExecutableStatisticsKHR()`, so any Vulkan tool that reads pipeline executable statistics gets them. The exemplar `9e285a37f99` (25 Nov 2026) limits early address writes with `addr0_scheduled_uses < 4` and `addr1_scheduled_uses < 1` (`ir3_sched.c`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/13](../../expert/mesa/13-recipes.md), section 10",
-   "belongs_to": "link 12",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WJD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's Android allow list (`src/vulkan/util/vk_extensions.py`): with `android-strict`, every extension whose name starts `VK_KHX`, `VK_KHR`, `VK_GOOGLE` or `VK_ANDROID` is hidden unless `ALLOWED_ANDROID_VERSION` lists it at or below the build's API level; EXT and vendor extensions always pass. Levels at the pin: `load_store_op_none`, `maintenance5`, `maintenance6` 35; `maintenance7`, `pipeline_binary`, `compute_shader_derivatives` 36; `robustness2`, `maintenance8`, `maintenance9`, `maintenance10`, `unified_image_layouts`, `depth_clamp_zero_one` 37 (`078f58e7252`, landed 25 Mar 2026); `VK_KHR_performance_query` is commented out.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 4",
-   "belongs_to": "link 12 (link 14)",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WJD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20179,124 +20090,10 @@
    "from": ""
   },
   {
-   "id": "WJD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's `android-strict` option defaults to true (\"Disabling may cause CTS failures\", `meson.options`), and `docs/android.rst` shows a build with `-Dplatform-sdk-version=34`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 4",
-   "belongs_to": "link 12; with WJD20",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WJD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.46: compare before folding in"
-   ],
-   "text": "Turnip finds KGSL by opening `/dev/kgsl-3d0` before any DRM scan; a missing node (`ENOENT`) returns `VK_ERROR_INCOMPATIBLE_DRIVER` and the DRM scan runs (`tu_knl.cc`). The A830 is matched by the KGSL chip id `0x44050001` (`GPUId(chip_id=0x44050001, name=\"Adreno (TM) 830\"), # KGSL`, `freedreno_devices.py`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
-   "belongs_to": "link 12; with D11.46, WIL4",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.46"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On KGSL each Turnip submit is one `IOCTL_KGSL_GPU_COMMAND` with `KGSL_CMDBATCH_SUBMIT_IB_LIST` and at most one syncpoint; all waits are folded into one, sync files merged as \"tu_sync\" (`tu_knl_kgsl.cc`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
-   "belongs_to": "link 12; the merge that `1da50a1b940` fixed (WJD15)",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WJD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.41: compare before folding in"
-   ],
-   "text": "Turnip's KGSL start: it opens `/dev/dma_heap/system`, else `/dev/ion`, and only warns if neither opens (\"Unable to open neither %s nor %s, VK_KHR_external_memory_fd would be unavailable\"); a missing trap-base property falls back to `0x1fffffffff000`; an unknown UBWC version fails with \"unknown UBWC version 0x%x\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
-   "belongs_to": "link 12; with D12.41 (the A830 uses UBWC 5, supported since `75fad9e2c4e`)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.41"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An Android-platform Mesa build exports only `HMI` (`src/vulkan/vulkan-android.sym`), the HAL module symbol Android's loader looks up; an ICD-style loader cannot use it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), \"Invariants\"",
-   "belongs_to": "link 12; a Linux Turnip and an Android Turnip package are not interchangeable",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WJD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20317,7 +20114,7 @@
    "id": "WJD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20338,7 +20135,7 @@
    "id": "WJL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20360,7 +20157,7 @@
    "id": "WJL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20384,7 +20181,7 @@
    "id": "WJL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20406,7 +20203,7 @@
    "id": "WJL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20429,7 +20226,7 @@
    "id": "WJL5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20451,7 +20248,7 @@
    "id": "WJO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37188,37 +36985,10 @@
    "from": "phone"
   },
   {
-   "id": "KBD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C1.6",
-    "touches C1.6: compare before folding in"
-   ],
-   "text": "XDA (May 2026): phones with the same chip can work well on one maker's Android and badly on another's; on a Galaxy Z Fold 5 (Snapdragon 8 Gen 2) on One UI 8.5, switching to Turnip `turnip_v26.2.0_b3` fixed the problem",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5",
-   "belongs_to": "link 12; the source of the v26.2.0_b3 rung in C1.6 (replaced); a Fold 5, not this phone's GPU",
-   "links": [
-    1,
-    12
-   ],
-   "touches": [
-    "C1.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37243,7 +37013,7 @@
    "id": "KBD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37269,7 +37039,7 @@
    "id": "KBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37290,7 +37060,7 @@
    "id": "KBD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37311,7 +37081,7 @@
    "id": "KBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37337,7 +37107,7 @@
    "id": "KBD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37363,7 +37133,7 @@
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37388,7 +37158,7 @@
    "id": "KBD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37409,7 +37179,7 @@
    "id": "KBD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37434,7 +37204,7 @@
    "id": "KBD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37461,7 +37231,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37486,7 +37256,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37527,61 +37297,10 @@
    "from": ""
   },
   {
-   "id": "KCD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.54: compare before folding in"
-   ],
-   "text": "Banners-Turnip's \"A8xx (experimental)\" package, for Adreno 810–840, reports Vulkan 1.4.368 on its recent builds (Nov 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-   "belongs_to": "link 12; with ZID1 (staged: Turnip reports 1.4.<header>) and D19.54",
-   "links": [
-    12,
-    19
-   ],
-   "touches": [
-    "D19.54"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KCD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C12.3: compare before folding in"
-   ],
-   "text": "One AYN Odin 3 owner tried more than 20 Turnip versions for GTA V; some raised the frame rate but added graphical glitches",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-   "belongs_to": "link 12; with C12.3 (one driver A/B at a time)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "C12.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37603,36 +37322,10 @@
    "from": ""
   },
   {
-   "id": "KCD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.48, L12.9: compare before folding in"
-   ],
-   "text": "ArmSX3 ranks the community-packaged Qualcomm 842.6 first for the Adreno 830 (unofficial, provenance unclear)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.6",
-   "belongs_to": "link 12; overruled by D12.48 and L12.9 (842.x out by its age)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.48",
-    "L12.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37659,7 +37352,7 @@
    "id": "KCD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37680,7 +37373,7 @@
    "id": "KCD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37708,7 +37401,7 @@
    "id": "KCD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37733,7 +37426,7 @@
    "id": "KCD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37759,7 +37452,7 @@
    "id": "KCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37785,7 +37478,7 @@
    "id": "KCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37810,7 +37503,7 @@
    "id": "KCD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37836,7 +37529,7 @@
    "id": "KCD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37858,37 +37551,10 @@
    "from": ""
   },
   {
-   "id": "KCD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C3.5, D12.11: compare before folding in"
-   ],
-   "text": "Anka Native's notes (step 13): Turnip's private-memory size field wraps above 64 KiB: 96,256 bytes round up to 128 KiB, the field becomes 0 and later programs lose their spills; Anka has a standalone reproducer",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.2",
-   "belongs_to": "link 12; behind C3.5 (report the bug to Mesa); compare D12.11 (Mesa's 24 Nov A830 private-memory fix): whether it touches the wrap is unread",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.5",
-    "D12.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37914,7 +37580,7 @@
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37940,7 +37606,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39067,36 +38733,10 @@
    "from": ""
   },
   {
-   "id": "KGD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13: compare before folding in"
-   ],
-   "text": "Mesa commit `1da50a1b94` (\"tu/kgsl: Correctly merge timestamps and sync files\", authored 1 Oct 2026, merged 8 Oct with MR 44838; in the 26.3 branch point) says it fixes two cases: merging timestamps from different queues, and merging a timestamp with a sync file. It names no Dolphin crash and no first frame, which report 10 claims for it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod)\"",
-   "belongs_to": "link 12; the commit is staged as part of the KGSL sync rework (WJD15, WID18); for Dolphin only D19.13 applies (Turnip only through the GPU Driver item)",
-   "links": [
-    12,
-    19
-   ],
-   "touches": [
-    "D19.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "KGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39141,37 +38781,10 @@
    "from": ""
   },
   {
-   "id": "UZD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.3, D2.2: compare before folding in"
-   ],
-   "text": "On an Adreno 830 the SansNope UnleashedRecomp-Android fork selects by itself a bundled Mesa 26.3 Turnip with `TU_DEBUG=sysmem,nobin`; report 04 says to check the fork has the `dmb` barrier, FPSCR and `memmove` fixes before shipping a build",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-   "belongs_to": "link 12 (a per-app Turnip, D12.3); adds to D2.2",
-   "links": [
-    2,
-    12
-   ],
-   "touches": [
-    "D12.3",
-    "D2.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39192,7 +38805,7 @@
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39213,7 +38826,7 @@
    "id": "UZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39236,7 +38849,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51959,7 +51572,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 146,
+   "staged": 144,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {

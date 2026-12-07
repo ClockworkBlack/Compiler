@@ -591,7 +591,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 27 data, 5 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 18 data, 5 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 

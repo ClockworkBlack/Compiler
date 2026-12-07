@@ -31,7 +31,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Details | (inside it) |
 | · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39, D8.67 |
 | · 2. Can a closed-source x86-64 Windows game be "recompiled" into an ARM64 APK? | D1.33, D1.34, D1.35, D1.36 |
-| · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59 |
+| · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59, D12.386, D12.387 |
 | · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | D7.190 |
 | · 5. "Massively downgrading": what you can and can't cut | D1.32 |
 | · 6. Galaxy Z Fold 7 specifics (verified) | D10.181, D10.182, D10.183, D10.184 |
@@ -59,8 +59,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
 | · 2.4 Wrappers and architectures | D11.116 |
-| · 2.5 OEM differences (Samsung) | D4.60 |
-| · 2.6 Recommended driver order for the Fold 7 | (the file as a whole) |
+| · 2.5 OEM differences (Samsung) | D4.60, D12.390 |
+| · 2.6 Recommended driver order for the Fold 7 | D12.388 |
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
@@ -148,7 +148,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2. How the translators implement AVX on a NEON-only host | **not cited yet**; staged as UXD12, UXD4, UXD5, UXD6 … |
 | · 3. Avoiding translation: the forms native ARM64 builds can take | D2.47, D2.48, D2.49 |
 | Options compared | D2.39 |
-| The recommended build (native Android APK) | D2.40, D2.41, D2.42, D2.43 |
+| The recommended build (native Android APK) | D2.40, D2.41, D2.42, D2.43, D12.391 |
 | Translator work | **not cited yet**; staged as VUD12 |
 | Measurement plan (experiment E-A4, Fold 7) | **not cited yet**; staged as research-link13-01 |
 | Roadmap, hygiene and legal notes | D2.44, D4.61, D4.62 |
@@ -236,7 +236,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Status board | D3.24, D3.25, D3.26, D18.51 |
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2, D18.218 |
-| · 3.2 Driver path | D3.55 |
+| · 3.2 Driver path | D3.55, D12.389 |
 | · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186, D10.187 |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |

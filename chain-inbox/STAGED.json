@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1362,
+  "data": 1346,
   "logic": 172,
   "open": 147,
-  "checked_src": 726,
+  "checked_src": 717,
   "checked_repo": 85,
   "contradictions": 5
  },
@@ -34230,116 +34230,9 @@
      "contradicts": []
     },
     {
-     "id": "WJD17",
-     "kind": "D",
-     "line": 44,
-     "text": "Turnip exposes `VK_KHR_shader_maximal_reconvergence` and `VK_KHR_shader_quad_control` only where the device's `has_getfiberid` is set, and the feature bit uses the same condition (`get_device_extensions()`, `tu_get_features()` in `tu_device.cc`; `64adb6a1bf7`, landed 8 Nov 2026, not in `26.3-branchpoint`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/13-recipes.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[expert/mesa/13](../../expert/mesa/13-recipes.md), section 5",
-     "belongs_to": "link 12",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WJD18",
-     "kind": "D",
-     "line": 45,
-     "text": "`64adb6a1bf7` carries `Fixes: 825523d2eac`, so it was picked into 26.3.1 as `01fdb126c01` (the pick is not in the pinned clone).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/13-recipes.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[expert/mesa/13](../../expert/mesa/13-recipes.md), section 5",
-     "belongs_to": "link 12; not an A8xx line, so D12.10's \"26.3.1 has no A8xx line\" stands",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD19",
-     "kind": "D",
-     "line": 46,
-     "text": "ir3's per-shader statistics are defined in `src/util/shader_stats.xml` (for example \"Max Waves Per Core\", shown as MaxWaves, and \"STP Count\") and Turnip returns them through `tu_GetPipelineExecutableStatisticsKHR()`, so any Vulkan tool that reads pipeline executable statistics gets them. The exemplar `9e285a37f99` (25 Nov 2026) limits early address writes with `addr0_scheduled_uses < 4` and `addr1_scheduled_uses < 1` (`ir3_sched.c`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/13-recipes.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[expert/mesa/13](../../expert/mesa/13-recipes.md), section 10",
-     "belongs_to": "link 12",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WJD20",
-     "kind": "D",
-     "line": 47,
-     "text": "Mesa's Android allow list (`src/vulkan/util/vk_extensions.py`): with `android-strict`, every extension whose name starts `VK_KHX`, `VK_KHR`, `VK_GOOGLE` or `VK_ANDROID` is hidden unless `ALLOWED_ANDROID_VERSION` lists it at or below the build's API level; EXT and vendor extensions always pass. Levels at the pin: `load_store_op_none`, `maintenance5`, `maintenance6` 35; `maintenance7`, `pipeline_binary`, `compute_shader_derivatives` 36; `robustness2`, `maintenance8`, `maintenance9`, `maintenance10`, `unified_image_layouts`, `depth_clamp_zero_one` 37 (`078f58e7252`, landed 25 Mar 2026); `VK_KHR_performance_query` is commented out.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 4",
-     "belongs_to": "link 12 (link 14)",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WJD21",
      "kind": "D",
-     "line": 48,
+     "line": 44,
      "text": "DXVK at its pin requires `khrLoadStoreOpNone`, `khrMaintenance5`, `khrMaintenance6` and `khrSwapchain` (`ENABLE_EXT(..., true)` in `src/dxvk/dxvk_device_info.cpp`) and otherwise refuses the device with \"Device does not support required feature '…'\"; `khrMaintenance7` to `11` are optional.",
      "label": "[doc]",
      "labels": [
@@ -34366,143 +34259,9 @@
      "contradicts": []
     },
     {
-     "id": "WJD22",
-     "kind": "D",
-     "line": 49,
-     "text": "Mesa's `android-strict` option defaults to true (\"Disabling may cause CTS failures\", `meson.options`), and `docs/android.rst` shows a build with `-Dplatform-sdk-version=34`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 4",
-     "belongs_to": "link 12; with WJD20",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WJD23",
-     "kind": "D",
-     "line": 50,
-     "text": "Turnip finds KGSL by opening `/dev/kgsl-3d0` before any DRM scan; a missing node (`ENOENT`) returns `VK_ERROR_INCOMPATIBLE_DRIVER` and the DRM scan runs (`tu_knl.cc`). The A830 is matched by the KGSL chip id `0x44050001` (`GPUId(chip_id=0x44050001, name=\"Adreno (TM) 830\"), # KGSL`, `freedreno_devices.py`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 125
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
-     "belongs_to": "link 12; with D11.46, WIL4",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.46"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD24",
-     "kind": "D",
-     "line": 51,
-     "text": "On KGSL each Turnip submit is one `IOCTL_KGSL_GPU_COMMAND` with `KGSL_CMDBATCH_SUBMIT_IB_LIST` and at most one syncpoint; all waits are folded into one, sync files merged as \"tu_sync\" (`tu_knl_kgsl.cc`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 125
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
-     "belongs_to": "link 12; the merge that `1da50a1b940` fixed (WJD15)",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WJD25",
-     "kind": "D",
-     "line": 52,
-     "text": "Turnip's KGSL start: it opens `/dev/dma_heap/system`, else `/dev/ion`, and only warns if neither opens (\"Unable to open neither %s nor %s, VK_KHR_external_memory_fd would be unavailable\"); a missing trap-base property falls back to `0x1fffffffff000`; an unknown UBWC version fails with \"unknown UBWC version 0x%x\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 125
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
-     "belongs_to": "link 12; with D12.41 (the A830 uses UBWC 5, supported since `75fad9e2c4e`)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.41"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD26",
-     "kind": "D",
-     "line": 53,
-     "text": "An Android-platform Mesa build exports only `HMI` (`src/vulkan/vulkan-android.sym`), the HAL module symbol Android's loader looks up; an ICD-style loader cannot use it.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "",
-       "heading": "Invariants",
-       "found_at_line": 292
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), \"Invariants\"",
-     "belongs_to": "link 12; a Linux Turnip and an Android Turnip package are not interchangeable",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WJD27",
      "kind": "D",
-     "line": 54,
+     "line": 45,
      "text": "Mesa's route for a KGSL change: edit `tu_knl_kgsl.cc` only, behind a probe in `tu_knl_kgsl_load()`, keep msm untouched, and say in the merge request that it was tested on a device, since no CI job runs KGSL.",
      "label": "[doc]",
      "labels": [
@@ -34528,7 +34287,7 @@
     {
      "id": "WJD28",
      "kind": "D",
-     "line": 55,
+     "line": 46,
      "text": "Mesa reworked its extension generator on 20 Nov 2026 (`20781acc45e` \"vulkan: Convert vk_extensions.py to use data classes\", `3895a783982` \"Drop beta extensions from vk_device_extension_table\"); the allow-list mechanics of WJD20 need a re-read at any newer pin.",
      "label": "[doc]",
      "labels": [
@@ -34554,7 +34313,7 @@
     {
      "id": "WJL1",
      "kind": "L",
-     "line": 61,
+     "line": 52,
      "text": "No Mesa release up to 26.3.1 applies the firmware rollover workaround on KGSL, and its working form reaches a release only with 27.0 unless someone adds a trailer or picks it by hand; a Turnip built from `main` after 12 Nov 2026 is the only package that has it [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -34569,7 +34328,7 @@
     {
      "id": "WJL2",
      "kind": "L",
-     "line": 62,
+     "line": 53,
      "text": "D12.67's \"only a VPC typo fix has a stable trailer\" is true of main's Oct–Nov A8xx fixes that were not yet released: `5b2db4b8e3e` (the 1 GiB descriptor fix) also carries `Fixes:` and is already in 26.3.0 (D12.10), and the KGSL repair `baa85bd0782` carries one too (D12.66's staged fix).",
      "from_chain": [],
      "from_staged": [
@@ -34584,7 +34343,7 @@
     {
      "id": "WJL3",
      "kind": "L",
-     "line": 63,
+     "line": 54,
      "text": "The allow list uses the API level the package was built for, not the phone's: a strict Turnip package built below 35 hides `maintenance5`, `maintenance6` and `load_store_op_none` and so cannot run current DXVK (GTA V Legacy), and one built for 36 still hides `maintenance8` and `maintenance9`; `-Dandroid-strict=false` removes the filter [inferred from both sources].",
      "from_chain": [],
      "from_staged": [
@@ -34601,7 +34360,7 @@
     {
      "id": "WJL4",
      "kind": "L",
-     "line": 64,
+     "line": 55,
      "text": "A Turnip device loss in a GameNative game leaves only the KGSL reset status and errno; `MESA_VK_ABORT_ON_DEVICE_LOSS=1` in the container's environment would turn the first loss into an abort with a native backtrace, a cheaper first step than flushall for locating it [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -34618,7 +34377,7 @@
     {
      "id": "WJL5",
      "kind": "L",
-     "line": 65,
+     "line": 56,
      "text": "Under KGSL the phone has no GPU performance counters (WID6), so the ir3 statistics from pipeline executable properties are the only per-shader cost numbers a Turnip A/B can read, and they are proxies, not frame times [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -34633,7 +34392,7 @@
     {
      "id": "WJO2",
      "kind": "O",
-     "line": 71,
+     "line": 62,
      "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
      "how": "Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28)",
      "needs": "phone, wireless adb",
@@ -83643,37 +83402,9 @@
    ],
    "lines": [
     {
-     "id": "KBD6",
-     "kind": "D",
-     "line": 26,
-     "text": "XDA (May 2026): phones with the same chip can work well on one maker's Android and badly on another's; on a Galaxy Z Fold 5 (Snapdragon 8 Gen 2) on One UI 8.5, switching to Turnip `turnip_v26.2.0_b3` fixed the problem",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-       "section": "2.5",
-       "heading": "",
-       "found_at_line": 102
-      }
-     ],
-     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.5",
-     "belongs_to": "link 12; the source of the v26.2.0_b3 rung in C1.6 (replaced); a Fold 5, not this phone's GPU",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C1.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KBD8",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "GameNative v1.4.0 fixed game launches on ColorOS 17 (report 02)",
      "label": "[report]",
      "labels": [
@@ -83701,7 +83432,7 @@
     {
      "id": "KBD9",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "Banana Native's Donkey Kong Bananza wiki page shows 6.3–8.1 GB resident on a 16 GB phone; the phone is not named in report 06 (needs the wiki page)",
      "label": "[lead]",
      "labels": [
@@ -83729,7 +83460,7 @@
     {
      "id": "KBD10",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Banana Native v0.3.43 brought RAM saver's Strong level, a texture-cache cap and a per-category `[mem] rss:` log line (its release notes, as reports 06 and 07 read them)",
      "label": "[doc]",
      "labels": [
@@ -83755,7 +83486,7 @@
     {
      "id": "KBD11",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Banana Native has a low-memory mode for Fire Emblem (`DM_VK_LOW_RAM`); it is not confirmed for Ocarina (report 06, from the Fire Emblem wiki page)",
      "label": "[doc]",
      "labels": [
@@ -83781,7 +83512,7 @@
     {
      "id": "KBD12",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Banana Native's Ocarina game note splits the memory: texture pools of 1,737 and 232 MiB, shader-code pools of 345 MiB (file-backed by default), driver Vulkan images about 1.6–3.6 GiB, guest heap about 2 GiB; report 07 does not name the device (needs the game note)",
      "label": "[lead]",
      "labels": [
@@ -83809,7 +83540,7 @@
     {
      "id": "KBD13",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Starting a New Game raises Ocarina's PSS from 2.7 to 5.3 GB (report 07, labelled measured; no device or runner named, needs its source)",
      "label": "[lead]",
      "labels": [
@@ -83837,7 +83568,7 @@
     {
      "id": "KBD16",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "Turnip's shader compiler peaks at 0.9–2.7 GB for single Ocarina shaders, the mesh shader `73dc0b90c4082e43` at about 2.7 GB (report 07, labelled measured, from Anka's compile out-of-memory reports; device not named)",
      "label": "[lead]",
      "labels": [
@@ -83865,7 +83596,7 @@
     {
      "id": "KBD17",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "DroidPlay Core PR #296: the game's memory is anonymous, so untouched pages go to compressed swap, which still sits in RAM; backing Ocarina's about 2 GB of texture pools (written once per area load) with a file on phones under 14 GiB stopped the low-memory killer ending one scene on 12 GB phones",
      "label": "[report]",
      "labels": [
@@ -83891,7 +83622,7 @@
     {
      "id": "KBD20",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Banana Native 0.3.43 fixed audio going silent after a permanent audio-focus loss on a dual-screen device (report 07, from the release notes)",
      "label": "[doc]",
      "labels": [
@@ -83919,7 +83650,7 @@
     {
      "id": "KBD22",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Report 10 says Android's app seccomp filter kills `rseq`, `openat2`, `faccessat2` and `futex_waitv` with SIGSYS. Bionic's lists (AOSP mirror `aosp-mirror/platform_bionic`, branch main: `libc/SYSCALLS.TXT`, `SECCOMP_ALLOWLIST_COMMON.TXT`, `SECCOMP_ALLOWLIST_APP.TXT`) hold none of the four (only the older `faccessat`), and `seccomp_policy.cpp` answers an unlisted call with `SECCOMP_RET_TRAP`, a SIGSYS: so Wine's fsync path (`futex_waitv`) cannot run in an app",
      "label": "[doc]",
      "labels": [
@@ -83948,7 +83679,7 @@
     {
      "id": "KBD23",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Report 10 says Google Play enforced 16 KB load-segment alignment for native libraries on 31 May 2026; it gives no source",
      "label": "[lead]",
      "labels": [
@@ -83978,7 +83709,7 @@
     {
      "id": "KBO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Which device KBD12, KBD13, KBD15 and KBD16's memory figures come from",
      "how": "Read Banana Native's Ocarina game note and Anka Native's compile reports when their pages can be opened",
      "needs": "a desk read",
@@ -84235,65 +83966,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD5",
-     "kind": "D",
-     "line": 25,
-     "text": "Banners-Turnip's \"A8xx (experimental)\" package, for Adreno 810–840, reports Vulkan 1.4.368 on its recent builds (Nov 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 155
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-     "belongs_to": "link 12; with ZID1 (staged: Turnip reports 1.4.<header>) and D19.54",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D19.54"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KCD6",
-     "kind": "D",
-     "line": 26,
-     "text": "One AYN Odin 3 owner tried more than 20 Turnip versions for GTA V; some raised the frame rate but added graphical glitches",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 155
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-     "belongs_to": "link 12; with C12.3 (one driver A/B at a time)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C12.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCD7",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "GameNative v1.4.1 rewrote its \"wrapper-gamenative\" driver wrapper for Mali, PowerVR and Xclipse GPUs; Adreno is not affected (report 02)",
      "label": "[doc]",
      "labels": [
@@ -84319,38 +83994,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD9",
-     "kind": "D",
-     "line": 28,
-     "text": "ArmSX3 ranks the community-packaged Qualcomm 842.6 first for the Adreno 830 (unofficial, provenance unclear)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-       "section": "2.6",
-       "heading": "",
-       "found_at_line": 109
-      }
-     ],
-     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.6",
-     "belongs_to": "link 12; overruled by D12.48 and L12.9 (842.x out by its age)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.48",
-      "L12.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCD11",
      "kind": "D",
-     "line": 29,
+     "line": 26,
      "text": "Banana Native builds shaders in the background since v0.3.40, and v0.3.52-preview added a \"Compiling shaders\" screen capped at 90 s",
      "label": "[doc]",
      "labels": [
@@ -84379,7 +84025,7 @@
     {
      "id": "KCD13",
      "kind": "D",
-     "line": 30,
+     "line": 27,
      "text": "Banana Native and DroidPlay Core's merged `oot-perf` work (mesh look-ahead, narrower barriers) cut about 446 to about 200 full barriers a frame with fewer split passes; the project claims no frame-time gain yet",
      "label": "[doc]",
      "labels": [
@@ -84405,7 +84051,7 @@
     {
      "id": "KCD14",
      "kind": "D",
-     "line": 31,
+     "line": 28,
      "text": "Banana Native's release notes keep \"Ocarina of Time can still run out of memory on some phones\" (#438) as a known issue (late Nov 2026)",
      "label": "[doc]",
      "labels": [
@@ -84434,7 +84080,7 @@
     {
      "id": "KCD15",
      "kind": "D",
-     "line": 32,
+     "line": 29,
      "text": "SamFW lists an Android 17 / One UI 9 build for the SM-F966U dated September 2026, and SamMobile lists Android 17 builds for it in October and November 2026",
      "label": "[report]",
      "labels": [
@@ -84462,7 +84108,7 @@
     {
      "id": "KCD16",
      "kind": "D",
-     "line": 33,
+     "line": 30,
      "text": "Banana Native's path for drivers without placed maps (report 07 names `vka_fd_alias.h`; report 11 places the Android hardware buffer path in `vka_ahb_alias.h` and calls `vka_fd_alias.h` the opaque-fd one, both in Banana and Swap2-Native): guest pools are allocated as exportable memory and the host maps the memory's file descriptor at the guest address; joins and compaction have their own paths (`join_alias`); compaction must skip alias segments (fixed after v0.3.1), and alias pieces are never merged again (open)",
      "label": "[doc]",
      "labels": [
@@ -84490,7 +84136,7 @@
     {
      "id": "KCD18",
      "kind": "D",
-     "line": 34,
+     "line": 31,
      "text": "Qualcomm's driver keeps its own CPU maps after `vkUnmapMemory`: Banana Native issue #265 counted 16,704 `/dev/kgsl` maps (report 07 does not name the device; needs the issue)",
      "label": "[lead]",
      "labels": [
@@ -84518,7 +84164,7 @@
     {
      "id": "KCD19",
      "kind": "D",
-     "line": 35,
+     "line": 32,
      "text": "Two outside descriptions place Banana Native's memory code in an MIT part: DroidPlay Core PR #296 calls Banana's RAM saver MIT, and OoT Native's README calls Banana an MIT core with GPL-3.0-or-later mesh, compute and frame-generation parts",
      "label": "[report]",
      "labels": [
@@ -84546,7 +84192,7 @@
     {
      "id": "KCD20",
      "kind": "D",
-     "line": 36,
+     "line": 33,
      "text": "By the runners' notes, Turnip v32's `vkQueueSubmit` blocks about one GPU frame on emulated timelines, against 0.1 ms on Banners' A8xx r2 (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -84575,7 +84221,7 @@
     {
      "id": "KCD21",
      "kind": "D",
-     "line": 37,
+     "line": 34,
      "text": "By the runners' notes, Turnip compiles raw global-memory helper loads to one block each (2 µs against 0.03 µs per vertex), ir3 spills at its 48-register cap, and large compiles take 6–22 s per shader (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -84601,38 +84247,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD22",
-     "kind": "D",
-     "line": 38,
-     "text": "Anka Native's notes (step 13): Turnip's private-memory size field wraps above 64 KiB: 96,256 bytes round up to 128 KiB, the field becomes 0 and later programs lose their spills; Anka has a standalone reproducer",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 170
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.2",
-     "belongs_to": "link 12; behind C3.5 (report the bug to Mesa); compare D12.11 (Mesa's 24 Nov A830 private-memory fix): whether it touches the wrap is unread",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C3.5",
-      "D12.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCD28",
      "kind": "D",
-     "line": 39,
+     "line": 35,
      "text": "Qualcomm says its own frame generation adds one extra rendered frame of input latency",
      "label": "[vendor]",
      "labels": [
@@ -84661,7 +84278,7 @@
     {
      "id": "KCL1",
      "kind": "L",
-     "line": 45,
+     "line": 41,
      "text": "One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor",
      "from_chain": [
       "D3.13",
@@ -84678,7 +84295,7 @@
     {
      "id": "KCO1",
      "kind": "O",
-     "line": 51,
+     "line": 47,
      "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
      "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
      "needs": "a desk read",
@@ -87103,37 +86720,9 @@
      "contradicts": []
     },
     {
-     "id": "KGD8",
-     "kind": "D",
-     "line": 28,
-     "text": "Mesa commit `1da50a1b94` (\"tu/kgsl: Correctly merge timestamps and sync files\", authored 1 Oct 2026, merged 8 Oct with MR 44838; in the 26.3 branch point) says it fixes two cases: merging timestamps from different queues, and merging a timestamp with a sync file. It names no Dolphin crash and no first frame, which report 10 claims for it.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/10-gemini-fact-check-of-research-archive.md",
-       "section": "",
-       "heading": "2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod)",
-       "found_at_line": 69
-      }
-     ],
-     "source_text": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod)\"",
-     "belongs_to": "link 12; the commit is staged as part of the KGSL sync rework (WJD15, WID18); for Dolphin only D19.13 applies (Turnip only through the GPU Driver item)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D19.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KGL1",
      "kind": "L",
-     "line": 34,
+     "line": 33,
      "text": "To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
      "from_chain": [
       "D19.37",
@@ -87544,38 +87133,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD13",
-     "kind": "D",
-     "line": 35,
-     "text": "On an Adreno 830 the SansNope UnleashedRecomp-Android fork selects by itself a bundled Mesa 26.3 Turnip with `TU_DEBUG=sysmem,nobin`; report 04 says to check the fork has the `dmb` barrier, FPSCR and `memmove` fixes before shipping a build",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/04-native-arm64-builds-vs-avx-translation.md",
-       "section": "",
-       "heading": "The recommended build (native Android APK)",
-       "found_at_line": 105
-      }
-     ],
-     "source_text": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), \"The recommended build (native Android APK)\"",
-     "belongs_to": "link 12 (a per-app Turnip, D12.3); adds to D2.2",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.3",
-      "D2.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD28",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile",
      "label": "[doc]",
      "labels": [
@@ -87601,7 +87161,7 @@
     {
      "id": "UZD35",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Report 10's counts of recompile projects (Xbox 360: 50 projects, 33 building for Android ARM64; XBE Recomp: 83 builds, 14 on Android; GameCube: 44 builds, 5 on Android) carry no source; needs the tracker they came from",
      "label": "[lead]",
      "labels": [
@@ -87627,7 +87187,7 @@
     {
      "id": "UZL2",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows",
      "from_chain": [
       "C12.1",
@@ -87644,7 +87204,7 @@
     {
      "id": "UZO1",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "Where report 10's recompile counts (UZD35) come from, and whether a current tracker agrees with UZD5's 24 Nov rule",
      "how": "Read the trackers report 02 and 05 sampled (heldgames, recomp.gg) once reachable",
      "needs": "desk, network",

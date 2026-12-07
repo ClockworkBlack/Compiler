@@ -713,16 +713,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link10.md
 
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
-- **Labels used:** [other] [doc] [report] [lead]
+- **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 12 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 11 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
-- **Labels used:** [8E] [doc] [vendor] [report] [lead]
+- **Labels used:** [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 12 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 
@@ -764,14 +764,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 7 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link2.md
 
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+WJD17	fold	12	D12.110, D12.165, D12.109	none	yes
+WJD18	fold	12	D12.165, D12.10	none	yes
+WJD19	fold	12	D12.284	none (STPs display name added from the XML)	yes
+WJD20	fold	12	D12.136, D12.134, L12.32	report gives 078f58e7252's author date (16 Mar), staged its landing (25 Mar); both written	yes
+WJD22	held	12	D12.134, D12.87	none	yes
+WJD23	fold	12	D12.146, D12.133, D12.168, D12.373	none (the no-fallback and other-error cases added from the source)	yes
+WJD24	fold	12	D12.318	none	yes
+WJD25	fold	12	D12.33, D12.317, D12.101, D12.41	none	yes
+WJD26	held	12	D12.133	none	yes
+WJD27	hold	12	B12.5, D12.92, D12.99	none	yes
+WJD28	fold	12	D12.136, D12.134	report dates the rework 18-19 Nov (written), staged 20 Nov (landed); both written	no: a generator refactor with no phone consequence; may be judged out of scope
+WUD19	hold	12	B12.5	none (cd876c445d8 landed 22 Oct 2026, f015600c89a 6 Apr 2026, as staged)	yes
+WUD20	hold	12	—	staged names Zan Dobersek, whom section 12 does not name	yes
+WWD1	hold	12	L12.8	none (275 of 286 parseable, ir3 86, Turnip 167 as in sections 1, 3 and 7)	yes
+WWD2	hold	12	L12.8	none	yes
+WWD9	hold	12	L12.3	none	yes
+WWD10	hold	12	L12.8	none	yes
+WXD15	hold	12	D12.136	none	yes
+KCD5	fold	12	D19.54, D12.350, D12.26	none	yes
+KCD6	fold	12	D12.34, D12.52, C12.3	none	yes
+KCD9	fold	12	D12.48, L12.9, S12.10, C1.6	none	yes
+KCD20	hold	12	D12.10, D12.318, D15.20	none	yes
+KCD21	hold	12	D12.46, D12.262	none	yes
+KCD22	fold	12	C3.5, D12.11	none	yes
+KBD6	fold	12	C1.6, L12.9	none	yes
+KBD16	hold	12	D12.46, D18.107	source says 'single shaders', staged 'single Ocarina shaders'	yes
+KED2	hold	12	D12.108, D12.350	staged 'file last changed 9 Oct 2025' is the last commit's author date (landed 6 Apr 2026)	yes
+KED3	hold	12	—	none	yes
+KED5	hold	12	C12.6, L12.9, S12.10	none	yes
+KED8	hold	12	L3.15	none	yes
+KGD8	held	12	D12.313, D12.10, D12.312	none	yes
+UZD13	fold	12	D2.2, D2.49, D12.3	none	yes
+LDD1	hold	12	B12.5	none (written 13 Aug 2025, landed 11 Dec 2025 at the pin)	yes
+LDD3	hold	12	B12.5	none (written 18 Feb 2025, landed 3 Aug 2025 at the pin)	yes
