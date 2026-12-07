@@ -114,7 +114,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. What has been measured | D7.38, D13.363 |
 | 4. The cap: 30 against 40 | D17.27 |
 | 5. Stack settings | D17.80 |
-| 6. In-game settings | D7.165, D14.60, D17.81, D17.82, D17.83, D17.84 |
+| 6. In-game settings | D7.165, D14.60, D14.447, D17.81, D17.82, D17.83, D17.84 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
 | 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
@@ -519,7 +519,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V settings, files and launch options ranked by the CPU and GPU work they remove
 - **Labels used:** none
-- **Cited as a whole by:** D7.22, D14.53, D17.102
+- **Cited as a whole by:** D7.22, D14.53, D14.447, D17.102
 
 | Section | Chain lines |
 |---|---|

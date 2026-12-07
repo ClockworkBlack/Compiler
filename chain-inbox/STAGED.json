@@ -2,8 +2,8 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 279,
-  "sections": 2479,
+  "slices": 281,
+  "sections": 2481,
   "data": 486,
   "logic": 37,
   "open": 21,
@@ -66835,6 +66835,33 @@
    "lines": []
   },
   {
+   "file": "chain-inbox/2026-12-07-step6/research-link14-step6-w4.md",
+   "slice": "research-link14-step6-w4",
+   "prefix": "ZU",
+   "title": "Step 6's corrections, link 14: wave 4's new lines from groups J29–J47",
+   "sections": [
+    {
+     "section": "Wave 4's new lines, groups J29–J47",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/WAVE-4.md",
+       "section": "",
+       "heading": "The fixes, third part",
+       "found_at_line": 139
+      }
+     ],
+     "staged_as": [
+      "ZUD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D14.60"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
    "file": "chain-inbox/2026-12-07-step6/research-link14-step6.md",
    "slice": "research-link14-step6",
    "prefix": "ZQ",
@@ -66879,6 +66906,35 @@
       "D14.251",
       "D14.446",
       "L14.73"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-step6/research-link19-step6-w4.md",
+   "slice": "research-link19-step6-w4",
+   "prefix": "ZV",
+   "title": "Step 6's corrections, link 19: wave 4's new lines from groups J29–J47",
+   "sections": [
+    {
+     "section": "Wave 4's new lines, groups J29–J47",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/WAVE-4.md",
+       "section": "",
+       "heading": "The fixes, third part",
+       "found_at_line": 139
+      }
+     ],
+     "staged_as": [
+      "ZVD1",
+      "ZVD2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D19.199",
+      "D19.263"
      ]
     }
    ],
