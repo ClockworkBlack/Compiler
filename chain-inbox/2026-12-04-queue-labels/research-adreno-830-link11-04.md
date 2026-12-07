@@ -41,7 +41,6 @@ The most useful new fact is about the panel: the stored 1 Dec 2026 log shows Ban
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UHO1 | The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26). | One cool session with Ocarina capped at 20, Developer options › Show refresh rate on, reading Banana Native's pace lines' panel value | phone | Whether a 20 cap is shown on an even grid (D18.28's note that 20 does not divide a 30 Hz panel) |
 
 ## Corrections found
 

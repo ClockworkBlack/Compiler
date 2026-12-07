@@ -41,10 +41,7 @@ Most of the power note's 61 claims are already in the chain (D11.3–D11.12, D11
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UGO1 | Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged) | `adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read) | adb | Whether GPU counters reach an app through Vulkan on the system driver without root |
 | UGO2 | The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20) | Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree) | a desk read | Whether `tj_limit` 900 means 90.0 °C, the junction temperature where the GPU throttles itself |
-| UGO3 | What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads | Run both once during a session; read Winlator's HUD source | adb; a desk read | Whether GPU memory per app can be logged beside the run |
-| UGO4 | An SGSR 1 timing on the Adreno 830 (none is published or measured) | One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame | the phone and a cool start; low priority, after run A | Whether UGL1's 0.33 ms holds |
 | UGO5 | Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38) | Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager | a desk read | Whether D10.28's `dumpsys performance_hint` can show anything for a GTA V run |
 
 ## Corrections found

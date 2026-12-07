@@ -108,6 +108,7 @@ Page 3 of [link 7](07-thirty-fps-floor.md), whose first page holds the question,
 | L7.60 | D5.491, D5.446, D5.440, D5.447 | Screen power is a large share of a bare Fold 7's planning budget of about 4 W (D5.491): maximum brightness costs 0.36–0.61 W more than minimum at idle on same-chip phones and a Fold 6 (D5.446), and the inner screen 0.14–0.43 W more than the cover on reviewers' Fold 7s (D5.440), each about 3.5–15 % of it. So an A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W, by a non-LTPO phone's 184 mW (D5.447) [inferred] |
 | L7.61 | D5.379, D10.228 | A traced run is a separate arm: until one A/B on the phone shows the same temperature slope with and without the 30-minute low-overhead Perfetto trace, a floor verdict from a traced run does not stand for an untraced one [inferred]. |
 | L7.62 | D18.290, L7.39, D20.36 | On the Fold 7 Ocarina has no switch that keeps game speed at low frame rates: where a scene runs under the 20 fps step (the porch view at about 12 fps in runs A and E of 4 Dec), the game itself runs slow, so a floor test there measures slow motion as well as low fps. |
+| L7.63 | D7.168, D7.167, D10.14, D7.29, O7.6 | The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier (D7.168), so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (O7.6) [inferred]. |
 
 ## Conclusions
 
@@ -128,6 +129,8 @@ Page 3 of [link 7](07-thirty-fps-floor.md), whose first page holds the question,
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O7.5 | The input delay GameNative's FPS limiter adds at a 30 and at a 40 cap; no figure exists from any phone | A 240 fps camera filming a button press and the screen, capped at 30 and at 40, from a cool start | phone, a camera with a 240 fps mode, a game running | More than a game's own cap, which adds none: on a PC, limiters outside the game added up to 1 frame (RTSS) or 2 or more (NVIDIA's legacy one) (D7.173); a Steam Deck's Gamescope limiter in 2022 took input latency from 31.8 ms uncapped to 145.9 ms at a 30 cap (D7.174), which may not describe today's [inferred] | L7.28, O17.11: whether 40 is worth its experiment beyond the 30 floor |
+| O7.6 | Whether the phone imposes Android 17's memory limits after an update to One UI 9 | Once, after any update to One UI 9: `adb shell am memory-limiter status`, which at One UI 9's base prints 'disabled', or 'enabled' with the four limits (D7.136); `status version` (2 on, 0 off) exists only on a later base (D10.263) | phone, adb, an update the owner chooses (C10.1 holds it) | No basis for One UI 9: on its base the limiter is per process and applies only if Samsung ships its configuration file (D7.29), and Samsung has not said when it will use it (D10.268) | D7.168, D7.29: whether the 16 GB tier's ceilings apply to Ocarina and GTA V sessions |
 
 ## Where the detail is
 

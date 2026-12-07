@@ -5,8 +5,8 @@
   "slices": 271,
   "sections": 2469,
   "data": 486,
-  "logic": 39,
-  "open": 139,
+  "logic": 38,
+  "open": 114,
   "checked_src": 252,
   "checked_repo": 21,
   "contradictions": 5
@@ -49645,24 +49645,6 @@
      "how": "One Banana Native F7 session at the 20 cap, cool start; read patch 0010's live panel line, or Developer options › Show refresh rate",
      "needs": "the phone, a 20 cap session",
      "decides": "whether a 20 cap frame waits on an even refresh; with YFD19 and D18.28"
-    },
-    {
-     "id": "UMO2",
-     "kind": "O",
-     "line": 36,
-     "text": "SGSR 1's GPU time on the Adreno 830 (Qualcomm's figures are for Snapdragon 888 to 8 Gen 2 only, S11.4). Expected: under 0.5 ms a frame, as on 8 Gen 2 at top clock; more at the clocks a warm phone runs [inferred]",
-     "how": "One logged Banana Native session with Upscaler sgsr1 against bilinear, same scene and cap, from a cool start",
-     "needs": "the phone, two cool sessions",
-     "decides": "whether SGSR 1 stays the default under heat (S11.4, S18.4)"
-    },
-    {
-     "id": "UMO3",
-     "kind": "O",
-     "line": 37,
-     "text": "Whether adding Dolphin in Gaming Hub, or in Game Booster+ › Game category settings, makes Android's `cmd game` accept it (a category override, ULD23). Expected: no, as Samsung's game list need not set Android's category [inferred]",
-     "how": "Add Dolphin there, then `adb shell cmd game list-modes org.dolphinemu.dolphinemu`",
-     "needs": "adb, the phone",
-     "decides": "whether Game Mode can reach Dolphin at all (L19.16, O11.4)"
     }
    ]
   },
@@ -50600,18 +50582,9 @@
    ],
    "lines": [
     {
-     "id": "UFO1",
-     "kind": "O",
-     "line": 44,
-     "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
-     "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
-     "needs": "phone, adb",
-     "decides": "whether any no-root GPU counter path exists on this phone"
-    },
-    {
      "id": "UFO2",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
      "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
      "needs": "desk",
@@ -51020,45 +50993,18 @@
    ],
    "lines": [
     {
-     "id": "UGO1",
-     "kind": "O",
-     "line": 44,
-     "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
-     "how": "`adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read)",
-     "needs": "adb",
-     "decides": "Whether GPU counters reach an app through Vulkan on the system driver without root"
-    },
-    {
      "id": "UGO2",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
      "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
      "needs": "a desk read",
      "decides": "Whether `tj_limit` 900 means 90.0 °C, the junction temperature where the GPU throttles itself"
     },
     {
-     "id": "UGO3",
-     "kind": "O",
-     "line": 46,
-     "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
-     "how": "Run both once during a session; read Winlator's HUD source",
-     "needs": "adb; a desk read",
-     "decides": "Whether GPU memory per app can be logged beside the run"
-    },
-    {
-     "id": "UGO4",
-     "kind": "O",
-     "line": 47,
-     "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
-     "how": "One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame",
-     "needs": "the phone and a cool start; low priority, after run A",
-     "decides": "Whether UGL1's 0.33 ms holds"
-    },
-    {
      "id": "UGO5",
      "kind": "O",
-     "line": 48,
+     "line": 45,
      "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
      "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
      "needs": "a desk read",
@@ -51481,17 +51427,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "UHO1",
-     "kind": "O",
-     "line": 44,
-     "text": "The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26).",
-     "how": "One cool session with Ocarina capped at 20, Developer options › Show refresh rate on, reading Banana Native's pace lines' panel value",
-     "needs": "phone",
-     "decides": "Whether a 20 cap is shown on an even grid (D18.28's note that 20 does not divide a 30 Hz panel)"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md",
@@ -52223,17 +52159,7 @@
      "already_in_chain": []
     }
    ],
-   "lines": [
-    {
-     "id": "UKO1",
-     "kind": "O",
-     "line": 40,
-     "text": "Whether the phone's 512.800.39 lists any ASTC HDR (SFLOAT) format, though the Vulkan 1.3 feature reads \"yes\" on the 2026 builds. We expect no ASTC HDR format, as FauxVkDB's June table has none and formats did not change across builds.",
-     "how": "`adb shell cmd gpu vkjson` (O11.1) and look for `ASTC_*_SFLOAT_BLOCK` format properties, or a FauxVkTest report (O11.7)",
-     "needs": "phone, adb, no game running",
-     "decides": "whether ASTC HDR textures are usable on the system driver (UKL1)"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
@@ -53986,35 +53912,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "TSO1",
-     "kind": "O",
-     "line": 46,
-     "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
-     "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
-     "needs": "One UI 9 or later (C10.1 holds the update)",
-     "decides": "Whether 10,240 MiB per app leaves Ocarina's margin as D7.29 assumes"
-    },
-    {
-     "id": "TSO2",
-     "kind": "O",
-     "line": 47,
-     "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
-     "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
-     "needs": "phone, a high-speed camera, a game running",
-     "decides": "Whether 40 is worth its experiment beyond the 30 floor (L7.28)"
-    },
-    {
-     "id": "TSO3",
-     "kind": "O",
-     "line": 48,
-     "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
-     "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
-     "needs": "phone, adb",
-     "decides": "Whether a 30 cap can hold the panel at 30 Hz (D18.28's routes)"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md",
@@ -54463,26 +54361,7 @@
      "already_in_chain": []
     }
    ],
-   "lines": [
-    {
-     "id": "TTO1",
-     "kind": "O",
-     "line": 44,
-     "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
-     "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
-     "needs": "phone, adb",
-     "decides": "whether a clamp seen in play is the app's own request before it is blamed on Samsung (D7.12)"
-    },
-    {
-     "id": "TTO2",
-     "kind": "O",
-     "line": 45,
-     "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
-     "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
-     "needs": "phone, adb",
-     "decides": "whether Game Booster's mode reaches a runner at all"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-fps-link11-01.md",
@@ -56261,15 +56140,6 @@
      "links": [
       18
      ]
-    },
-    {
-     "id": "TWO1",
-     "kind": "O",
-     "line": 39,
-     "text": "What LSFG costs per game frame on the Fold 7's Adreno 830, on the system driver",
-     "how": "Only if frame generation is ever wanted, after the floor runs: one cool session with `DM_LSFG_GPUTIME` set, which makes Banana Native log the generation pass's GPU time; expect about 2–3 ms at 2x, as on an Adreno 740 (YAD14)",
-     "needs": "phone, Lossless.dll, a cool start",
-     "decides": "Whether 2x generation fits inside a 33.3 ms frame in light scenes"
     }
    ]
   },
@@ -57579,15 +57449,6 @@
      "how": "`f7 bench` unplugged over wireless debugging, the same scene at each cap from a cool start, minutes 2–5, cross-checked with the battery percentage",
      "needs": "phone, adb, cool start",
      "decides": "Whether a 30 cap saves enough power to matter (L7.13), and TNL3's per-frame allowance"
-    },
-    {
-     "id": "TNO2",
-     "kind": "O",
-     "line": 44,
-     "text": "Whether `cmd battery get current_now` answers on the owner's firmware (AOSP gates it behind a flag). Expected: no output, as the flag is new and Samsung's `dumpsys battery` already prints its own current line (GD59, staged).",
-     "how": "`adb shell cmd battery get current_now` and `-f`, once, unplugged",
-     "needs": "phone, adb",
-     "decides": "A second current source for the kit beside `dumpsys battery` (D7.37)"
     }
    ]
   },
@@ -57941,15 +57802,6 @@
      "links": [
       7
      ]
-    },
-    {
-     "id": "TPO1",
-     "kind": "O",
-     "line": 42,
-     "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
-     "how": "Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it",
-     "needs": "the video, or the phone and the owner's charger",
-     "decides": "Whether the bypass arm is worth a session at all; expected: within a few per cent of battery play, as on the OnePlus 13 (XZD5)"
     }
    ]
   },
@@ -58430,42 +58282,6 @@
      "contradicts": [
       "D18.23"
      ]
-    },
-    {
-     "id": "TQL1",
-     "kind": "L",
-     "line": 42,
-     "text": "The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1).",
-     "from_chain": [
-      "D10.14",
-      "D7.29"
-     ],
-     "from_staged": [
-      "TQD2",
-      "TQD3"
-     ],
-     "belongs_to": "link 7 (L7.8, the stay-in-the-game rule)",
-     "links": [
-      7
-     ]
-    },
-    {
-     "id": "TQO1",
-     "kind": "O",
-     "line": 48,
-     "text": "Whether the phone imposes Android 17's memory limits after an update",
-     "how": "`adb shell am memory-limiter status version` (2 on, 0 off) and `status`, once, after any update to One UI 9; expected 0 on Android 16, as the limiter is Android 17's",
-     "needs": "phone, adb, an update the owner chooses",
-     "decides": "whether TQL1's ceilings apply to Ocarina and GTA V sessions"
-    },
-    {
-     "id": "TQO2",
-     "kind": "O",
-     "line": 49,
-     "text": "The input delay of GameNative's FPS limiter at a 30 cap",
-     "how": "A 240 fps camera on touch and screen, cap 30 against the game's own VSync arm, one cool session (FPS 05's open question 7); expected up to about one frame (33 ms) by TQD9, far less than the Steam Deck's 2022 figure",
-     "needs": "phone, a camera with a 240 fps mode",
-     "decides": "whether the cap's delay matters for GTA V play; no figure exists on any phone"
     }
    ]
   },
@@ -58932,33 +58748,6 @@
      "links": [
       5
      ]
-    },
-    {
-     "id": "TRO1",
-     "kind": "O",
-     "line": 47,
-     "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
-     "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
-     "needs": "phone, adb, 30 min unplugged",
-     "decides": "Whether the kit's watts can be trusted (D7.37) and TRD1's per-frame figures read on this phone. Expected: within about 10 % of the percentage, as the battery reading is the only one the kit has"
-    },
-    {
-     "id": "TRO2",
-     "kind": "O",
-     "line": 48,
-     "text": "Watts and skin temperature folded against open at one cap and one scene",
-     "how": "Two cool-start runs, one per posture, unplugged, same brightness",
-     "needs": "phone, adb, two cool sessions",
-     "decides": "Whether S5.2 (play open) gains budget (TRD9 expects little, as the heat stays in the camera half)"
-    },
-    {
-     "id": "TRO3",
-     "kind": "O",
-     "line": 49,
-     "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
-     "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
-     "needs": "phone, adb",
-     "decides": "Whether a 60 Hz mode is worth its pacing limits (TRD7 gives at most about 0.2 W on an older panel)"
     }
    ]
   },
@@ -59576,17 +59365,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "KFO1",
-     "kind": "O",
-     "line": 32,
-     "text": "Whether the browser build of OoT: Recompiled starts and holds 60 in Chrome on the Fold 7 (expected: it starts, as WebGPU is on by default, but frame rate is unknown and D11.32's WebGPU defect may show on this driver)",
-     "how": "Open the n64hub page in Chrome on the phone with the owner's own ROM, cool start, note the frame rate",
-     "needs": "phone",
-     "decides": "Whether a zero-install N64 Ocarina rung belongs beside Ship of Harkinian (C2.7)"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-link10.md",
@@ -60639,15 +60418,6 @@
       "L3.15"
      ],
      "contradicts": []
-    },
-    {
-     "id": "KEO1",
-     "kind": "O",
-     "line": 37,
-     "text": "Where the two Adreno 750 figures for MR 44838 come from (588 to 3,449 fps on Wayland in report 10; 378 to 1,422 on X11 in FPS 04)",
-     "how": "Read MR 44838's discussion and Banners-Turnip's notes when they can be opened",
-     "needs": "a desk read",
-     "decides": "which figure, if either, a chain line may carry"
     }
    ]
   },
@@ -61491,15 +61261,6 @@
      "links": [
       13
      ]
-    },
-    {
-     "id": "UYO1",
-     "kind": "O",
-     "line": 46,
-     "text": "Whether GameNative's Wine on the phone tries fsync and what it does when `futex_waitv` is refused. Expected: no fsync in use (the Wine log shows ntsync or a fallback, never a SIGSYS kill), because of UYD1.",
-     "how": "One launch with `WINEFSYNC=1` and Wine's debug log on, reading its sync lines",
-     "needs": "phone, adb",
-     "decides": "Whether D13.35's \"fsync\" is real on Android or can be dropped from the sync A/B"
     }
    ]
   },
@@ -63769,15 +63530,6 @@
       "D6.2"
      ],
      "contradicts": []
-    },
-    {
-     "id": "KTO1",
-     "kind": "O",
-     "line": 38,
-     "text": "Whether driver `0x80320027` shows #661's Kokiri shards. Expected: yes, as it is an earlier build of the same 512.800 branch with the same 32 push descriptors",
-     "how": "At a save between the big Kokiri roots on F7 build 4, screenshot pairs with `DM_VK_PUSH_AFTER_SET=0` and `=1` (each a restart through the game's switch file), on a warm cache",
-     "needs": "Phone",
-     "decides": "Whether the workaround matters on this phone, and whether shards seen with it on need another cause"
     }
    ]
   },

@@ -41,7 +41,6 @@ The most important finding is about the watts the chain leans on: Notebookcheck'
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
 | TNO1 | One game's whole-phone watts at a 30 and a 60 cap on the owner's Fold 7 (no such pair exists for any Snapdragon 8 Elite phone). Expected: well under double at 60, as Honor of Kings suggests (TND15), unless the game is near the GPU's top (TND16). | `f7 bench` unplugged over wireless debugging, the same scene at each cap from a cool start, minutes 2–5, cross-checked with the battery percentage | phone, adb, cool start | Whether a 30 cap saves enough power to matter (L7.13), and TNL3's per-frame allowance |
-| TNO2 | Whether `cmd battery get current_now` answers on the owner's firmware (AOSP gates it behind a flag). Expected: no output, as the flag is new and Samsung's `dumpsys battery` already prints its own current line (GD59, staged). | `adb shell cmd battery get current_now` and `-f`, once, unplugged | phone, adb | A second current source for the kit beside `dumpsys battery` (D7.37) |
 
 ## Corrections found
 

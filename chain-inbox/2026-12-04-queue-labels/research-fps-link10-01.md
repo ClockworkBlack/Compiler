@@ -43,9 +43,6 @@ Most of what these notes found is already in the chain or staged from the report
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TSO1 | Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say | Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory | One UI 9 or later (C10.1 holds the update) | Whether 10,240 MiB per app leaves Ocarina's margin as D7.29 assumes |
-| TSO2 | The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure) | A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start | phone, a high-speed camera, a game running | Whether 40 is worth its experiment beyond the 30 floor (L7.28) |
-| TSO3 | Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0 | Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen | phone, adb | Whether a 30 cap can hold the panel at 30 Hz (D18.28's routes) |
 
 ## Corrections found
 

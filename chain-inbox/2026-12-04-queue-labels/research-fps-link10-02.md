@@ -41,8 +41,6 @@ The most useful new facts are about Android 17's first base, the one One UI 9 sh
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TTO1 | Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4) | `adb shell dumpsys power` with each app in play, looking for a sustained-performance entry | phone, adb | whether a clamp seen in play is the app's own request before it is blamed on Samsung (D7.12) |
-| TTO2 | Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says | `adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs | phone, adb | whether Game Booster's mode reaches a runner at all |
 
 ## Corrections found
 

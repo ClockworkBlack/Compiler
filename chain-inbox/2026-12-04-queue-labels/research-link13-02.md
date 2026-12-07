@@ -43,7 +43,6 @@ The most important finding, read in Android's own Bionic sources: `futex_waitv`,
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UYO1 | Whether GameNative's Wine on the phone tries fsync and what it does when `futex_waitv` is refused. Expected: no fsync in use (the Wine log shows ntsync or a fallback, never a SIGSYS kill), because of UYD1. | One launch with `WINEFSYNC=1` and Wine's debug log on, reading its sync lines | phone, adb | Whether D13.35's "fsync" is real on Android or can be dropped from the sync A/B |
 
 ## Corrections found
 

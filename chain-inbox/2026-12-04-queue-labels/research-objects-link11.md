@@ -35,7 +35,6 @@ The most important finding is on this phone: all five stored Ocarina logs print 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KTO1 | Whether driver `0x80320027` shows #661's Kokiri shards. Expected: yes, as it is an earlier build of the same 512.800 branch with the same 32 push descriptors | At a save between the big Kokiri roots on F7 build 4, screenshot pairs with `DM_VK_PUSH_AFTER_SET=0` and `=1` (each a restart through the game's switch file), on a warm cache | Phone | Whether the workaround matters on this phone, and whether shards seen with it on need another cause |
 
 ## Corrections found
 

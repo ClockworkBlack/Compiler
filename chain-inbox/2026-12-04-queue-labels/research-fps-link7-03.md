@@ -39,14 +39,11 @@ The most useful new facts are about measuring and capping, not about the phone: 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| TQL1 | The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1). | TQD2, TQD3, D10.14, D7.29 | link 7 (L7.8, the stay-in-the-game rule) |
 
 ## Open items
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TQO1 | Whether the phone imposes Android 17's memory limits after an update | `adb shell am memory-limiter status version` (2 on, 0 off) and `status`, once, after any update to One UI 9; expected 0 on Android 16, as the limiter is Android 17's | phone, adb, an update the owner chooses | whether TQL1's ceilings apply to Ocarina and GTA V sessions |
-| TQO2 | The input delay of GameNative's FPS limiter at a 30 cap | A 240 fps camera on touch and screen, cap 30 against the game's own VSync arm, one cool session (FPS 05's open question 7); expected up to about one frame (33 ms) by TQD9, far less than the Steam Deck's 2022 figure | phone, a camera with a 240 fps mode | whether the cap's delay matters for GTA V play; no figure exists on any phone |
 
 ## Corrections found
 

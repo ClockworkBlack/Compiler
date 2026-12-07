@@ -37,7 +37,6 @@ The stock-driver note's tables add detail to link 11 rather than new conclusions
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UKO1 | Whether the phone's 512.800.39 lists any ASTC HDR (SFLOAT) format, though the Vulkan 1.3 feature reads "yes" on the 2026 builds. We expect no ASTC HDR format, as FauxVkDB's June table has none and formats did not change across builds. | `adb shell cmd gpu vkjson` (O11.1) and look for `ASTC_*_SFLOAT_BLOCK` format properties, or a FauxVkTest report (O11.7) | phone, adb, no game running | whether ASTC HDR textures are usable on the system driver (UKL1) |
 
 ## Corrections found
 

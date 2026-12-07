@@ -14093,52 +14093,6 @@
    "from": "the phone, a 20 cap session"
   },
   {
-   "id": "UMO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "SGSR 1's GPU time on the Adreno 830 (Qualcomm's figures are for Snapdragon 888 to 8 Gen 2 only, S11.4). Expected: under 0.5 ms a frame, as on 8 Gen 2 at top clock; more at the clocks a warm phone runs [inferred]",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [
-    "S11.4",
-    "S18.4"
-   ],
-   "from": "the phone, two cool sessions"
-  },
-  {
-   "id": "UMO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether adding Dolphin in Gaming Hub, or in Game Booster+ › Game category settings, makes Android's `cmd game` accept it (a category override, ULD23). Expected: no, as Samsung's game list need not set Android's category [inferred]",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11,
-    19
-   ],
-   "touches": [
-    "L19.16",
-    "O11.4"
-   ],
-   "from": "adb, the phone"
-  },
-  {
    "id": "UED14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -14233,31 +14187,10 @@
    "from": "UED18, UED19, UED20, D11.35, D11.37"
   },
   {
-   "id": "UFO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.1"
-   ],
-   "from": "phone, adb"
-  },
-  {
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14271,31 +14204,10 @@
    "from": "desk"
   },
   {
-   "id": "UGO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11
-   ],
-   "touches": [
-    "O11.1"
-   ],
-   "from": "adb"
-  },
-  {
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14309,44 +14221,10 @@
    "from": "a desk read"
   },
   {
-   "id": "UGO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "adb; a desk read"
-  },
-  {
-   "id": "UGO4",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "the phone and a cool start; low priority, after run A"
-  },
-  {
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14362,29 +14240,6 @@
     "D10.28"
    ],
    "from": "a desk read"
-  },
-  {
-   "id": "UHO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D18.28",
-    "D7.26"
-   ],
-   "from": "phone"
   },
   {
    "id": "UJD11",
@@ -14431,28 +14286,6 @@
    "links": [],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "UKO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the phone's 512.800.39 lists any ASTC HDR (SFLOAT) format, though the Vulkan 1.3 feature reads \"yes\" on the 2026 builds. We expect no ASTC HDR format, as FauxVkDB's June table has none and formats did not change across builds.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11
-   ],
-   "touches": [
-    "O11.1",
-    "O11.7"
-   ],
-   "from": "phone, adb, no game running"
   },
   {
    "id": "UND1",
@@ -14579,111 +14412,6 @@
    "from": ""
   },
   {
-   "id": "TSO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "C10.1",
-    "D7.29"
-   ],
-   "from": "One UI 9 or later (C10.1 holds the update)"
-  },
-  {
-   "id": "TSO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    7
-   ],
-   "touches": [
-    "L7.28"
-   ],
-   "from": "phone, a high-speed camera, a game running"
-  },
-  {
-   "id": "TSO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.28"
-   ],
-   "from": "phone, adb"
-  },
-  {
-   "id": "TTO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    4,
-    7
-   ],
-   "touches": [
-    "D4.4",
-    "D7.12"
-   ],
-   "from": "phone, adb"
-  },
-  {
-   "id": "TTO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb"
-  },
-  {
    "id": "TUD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -14803,23 +14531,6 @@
     "D3.8"
    ],
    "from": "TWD10, TWD11, TWD7, D3.8"
-  },
-  {
-   "id": "TWO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What LSFG costs per game frame on the Fold 7's Adreno 830, on the system driver",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, Lossless.dll, a cool start"
   },
   {
    "id": "TXD9",
@@ -15054,27 +14765,6 @@
    "from": "phone, adb, cool start"
   },
   {
-   "id": "TNO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `cmd battery get current_now` answers on the owner's firmware (AOSP gates it behind a flag). Expected: no output, as the flag is new and Samsung's `dumpsys battery` already prints its own current line (GD59, staged).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": "phone, adb"
-  },
-  {
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
@@ -15097,23 +14787,6 @@
     "O9.6"
    ],
    "from": "TPD8, C11.5, O9.6"
-  },
-  {
-   "id": "TPO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "the video, or the phone and the owner's charger"
   },
   {
    "id": "TQD29",
@@ -15141,64 +14814,6 @@
    "from": ""
   },
   {
-   "id": "TQL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (L7.8, the stay-in-the-game rule)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D10.14",
-    "D7.29",
-    "L7.8"
-   ],
-   "from": "TQD2, TQD3, D10.14, D7.29"
-  },
-  {
-   "id": "TQO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the phone imposes Android 17's memory limits after an update",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb, an update the owner chooses"
-  },
-  {
-   "id": "TQO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The input delay of GameNative's FPS limiter at a 30 cap",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, a camera with a 240 fps mode"
-  },
-  {
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
@@ -15220,65 +14835,6 @@
     "D5.9"
    ],
    "from": "TRD1, TRD2, D5.9, D5.10"
-  },
-  {
-   "id": "TRO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": "phone, adb, 30 min unplugged"
-  },
-  {
-   "id": "TRO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Watts and skin temperature folded against open at one cap and one scene",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.2"
-   ],
-   "from": "phone, adb, two cool sessions"
-  },
-  {
-   "id": "TRO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb"
   },
   {
    "id": "NED1",
@@ -15356,29 +14912,6 @@
     "D12.29"
    ],
    "from": ""
-  },
-  {
-   "id": "KFO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the browser build of OoT: Recompiled starts and holds 60 in Chrome on the Fold 7 (expected: it starts, as WebGPU is on by default, but frame rate is unknown and D11.32's WebGPU defect may show on this driver)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    2,
-    11
-   ],
-   "touches": [
-    "C2.7",
-    "D11.32"
-   ],
-   "from": "phone"
   },
   {
    "id": "KBD9",
@@ -15768,23 +15301,6 @@
    "from": ""
   },
   {
-   "id": "KEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link12.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Where the two Adreno 750 figures for MR 44838 come from (588 to 3,449 fps on Wayland in report 10; 378 to 1,422 on X11 in FPS 04)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "a desk read"
-  },
-  {
    "id": "UXD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -16015,27 +15531,6 @@
     "D4.14"
    ],
    "from": "WAD2, D13.18"
-  },
-  {
-   "id": "UYO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative's Wine on the phone tries fsync and what it does when `futex_waitv` is refused. Expected: no fsync in use (the Wine log shows ntsync or a fallback, never a SIGSYS kill), because of UYD1.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.35"
-   ],
-   "from": "phone, adb"
   },
   {
    "id": "KDD18",
@@ -16317,23 +15812,6 @@
     "D6.2"
    ],
    "from": ""
-  },
-  {
-   "id": "KTO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether driver `0x80320027` shows #661's Kokiri shards. Expected: yes, as it is an earlier build of the same 512.800 branch with the same 32 push descriptors",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "Phone"
   },
   {
    "id": "KUD4",

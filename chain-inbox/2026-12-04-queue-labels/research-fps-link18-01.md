@@ -36,7 +36,6 @@ The most useful new fact: Banana Native PR #629's 30 fps readings at every third
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TWO1 | What LSFG costs per game frame on the Fold 7's Adreno 830, on the system driver | Only if frame generation is ever wanted, after the floor runs: one cool session with `DM_LSFG_GPUTIME` set, which makes Banana Native log the generation pass's GPU time; expect about 2–3 ms at 2x, as on an Adreno 740 (YAD14) | phone, Lossless.dll, a cool start | Whether 2x generation fits inside a 33.3 ms frame in light scenes |
 
 ## Corrections found
 

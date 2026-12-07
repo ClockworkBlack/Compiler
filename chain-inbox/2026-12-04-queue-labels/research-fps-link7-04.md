@@ -44,9 +44,6 @@ The most useful new fact is the energy a frame may cost: at the chain's 3.5 W bu
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TRO1 | Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware | One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh) | phone, adb, 30 min unplugged | Whether the kit's watts can be trusted (D7.37) and TRD1's per-frame figures read on this phone. Expected: within about 10 % of the percentage, as the battery reading is the only one the kit has |
-| TRO2 | Watts and skin temperature folded against open at one cap and one scene | Two cool-start runs, one per posture, unplugged, same brightness | phone, adb, two cool sessions | Whether S5.2 (play open) gains budget (TRD9 expects little, as the heat stays in the camera half) |
-| TRO3 | What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap | Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage | phone, adb | Whether a 60 Hz mode is worth its pacing limits (TRD7 gives at most about 0.2 W on an older panel) |
 
 ## Corrections found
 

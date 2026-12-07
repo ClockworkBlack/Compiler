@@ -72,6 +72,7 @@ Page 5 of [link 13](13-wine-proton-fex.md), whose first page holds the question,
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O13.30 | Whether GameNative's Wine on the phone tries fsync, and what it does when `futex_waitv` is refused | One launch with `WINEFSYNC=1` in the container's environment variables and Wine's debug log on, reading its sync lines | phone, adb | No fsync in use: the log shows ntsync or the wineserver fallback (D13.56), as an app process cannot make `futex_waitv` (D13.351); whether the refused call falls back cleanly or ends in a SIGSYS is unread [inferred] | L13.75, D13.35: whether the fsync GameNative's Proton notes list is real on Android or can be dropped from the sync A/B |
 
 ## Where the detail is
 

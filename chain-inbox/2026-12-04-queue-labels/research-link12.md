@@ -34,7 +34,6 @@ Three lines were re-read in the pinned Mesa tree (`d6cc2dc2e495`): Mesa's own fr
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KEO1 | Where the two Adreno 750 figures for MR 44838 come from (588 to 3,449 fps on Wayland in report 10; 378 to 1,422 on X11 in FPS 04) | Read MR 44838's discussion and Banners-Turnip's notes when they can be opened | a desk read | which figure, if either, a chain line may carry |
 
 ## Corrections found
 

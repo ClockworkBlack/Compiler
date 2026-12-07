@@ -14,7 +14,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 |---|---|
 | [2](10-phone-platform.2.md) | D10.57–D10.130 · L10.24–L10.36 · C10.12–C10.15 · B10.11 · O10.11–O10.16 |
 | [3](10-phone-platform.3.md) | D10.131–D10.217 · L10.37–L10.47 · C10.16 · O10.17–O10.23 |
-| [4](10-phone-platform.4.md) | D10.218–D10.303 · L10.48–L10.50 · O10.24–O10.25 |
+| [4](10-phone-platform.4.md) | D10.218–D10.303 · L10.48–L10.50 · O10.24–O10.30 |
 
 ## How it works
 

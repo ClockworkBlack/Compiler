@@ -449,7 +449,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
 - **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-01.md
 
@@ -463,21 +463,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -491,7 +491,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link12-01.md
 
@@ -561,14 +561,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
 - **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link11-01.md
 
@@ -617,7 +617,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [other] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -645,28 +645,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
 - **Labels used:** [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-05.md
 
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 0 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
 - **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-04.md
 
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 0 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
@@ -708,7 +708,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link10.md
 
@@ -729,7 +729,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 12: Turnip upstream and community builds, the runners' status board and report 10's driver plan
 - **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link13-01.md
 
@@ -743,7 +743,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 13: raw report 10, report 11's fact-check and STATE.md's open items
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 7 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link16-01.md
 
@@ -841,7 +841,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
 - **Labels used:** [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link12.md
 

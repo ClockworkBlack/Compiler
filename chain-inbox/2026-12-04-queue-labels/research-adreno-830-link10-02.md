@@ -33,8 +33,6 @@ The newest facts here come from Qualcomm's own KGSL tree, read again at its sour
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
 | UMO1 | Which panel rate a 20 fps vote gives on this phone: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the doctor's modes (120, 80, 60, 48, 30, 24, 10) [inferred] | One Banana Native F7 session at the 20 cap, cool start; read patch 0010's live panel line, or Developer options › Show refresh rate | the phone, a 20 cap session | whether a 20 cap frame waits on an even refresh; with YFD19 and D18.28 |
-| UMO2 | SGSR 1's GPU time on the Adreno 830 (Qualcomm's figures are for Snapdragon 888 to 8 Gen 2 only, S11.4). Expected: under 0.5 ms a frame, as on 8 Gen 2 at top clock; more at the clocks a warm phone runs [inferred] | One logged Banana Native session with Upscaler sgsr1 against bilinear, same scene and cap, from a cool start | the phone, two cool sessions | whether SGSR 1 stays the default under heat (S11.4, S18.4) |
-| UMO3 | Whether adding Dolphin in Gaming Hub, or in Game Booster+ › Game category settings, makes Android's `cmd game` accept it (a category override, ULD23). Expected: no, as Samsung's game list need not set Android's category [inferred] | Add Dolphin there, then `adb shell cmd game list-modes org.dolphinemu.dolphinemu` | adb, the phone | whether Game Mode can reach Dolphin at all (L19.16, O11.4) |
 
 ## Corrections found
 

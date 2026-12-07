@@ -29,7 +29,6 @@ The most important finding, re-read in Anka Native's own README: on its one 12 G
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KFO1 | Whether the browser build of OoT: Recompiled starts and holds 60 in Chrome on the Fold 7 (expected: it starts, as WebGPU is on by default, but frame rate is unknown and D11.32's WebGPU defect may show on this driver) | Open the n64hub page in Chrome on the phone with the owner's own ROM, cool start, note the frame rate | phone | Whether a zero-install N64 Ocarina rung belongs beside Ship of Harkinian (C2.7) |
 
 ## Corrections found
 

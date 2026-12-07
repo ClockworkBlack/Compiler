@@ -39,7 +39,6 @@ Most of these sections are ledgers of the earlier reports (01–11) and fact che
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TPO1 | Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here | Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it | the video, or the phone and the owner's charger | Whether the bypass arm is worth a session at all; expected: within a few per cent of battery play, as on the OnePlus 13 (XZD5) |
 
 ## Corrections found
 
