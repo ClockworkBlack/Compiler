@@ -97,3 +97,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V24 | 2 | 0 | 32 | none (31 Mesa process and compiler lines out of scope, B12.5) |
 | V25 | 11 | 4 | 19 | WHD6 and WID9 kept staged as out of scope (they add only code names to D12.339, D12.199); WID10 folds as D12.399 refining D12.201 |
 | V27 | 13 | 3 | 18 | WJD19 folds only its statistics sentence; WJD28 kept staged as out of scope |
+| V26 | 19 | 4 | 11 | WJD9 kept staged as wrong in part (26.1.0 already dropped the forced flushall: D12.8, D12.210); WJD16 kept staged as out of scope (as WUD20); WJD13's seven commits recomputed at the pin |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 16; not cited: 0.
-- Sections: 296; in the chain: 153; not cited yet: 143.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 143 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 296; in the chain: 160; not cited yet: 136.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 136 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -138,7 +138,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | (the file as a whole) |
 | 2. Map | (the file as a whole) |
-| 3. Objects, and creating them | D12.194 |
+| 3. Objects, and creating them | D12.194, D12.405 |
 | 4. The kernel back ends | D12.394 |
 | · KGSL in depth | D12.395, D12.396, D12.397, D12.398 |
 | · msm and virtio, briefly | (by its parent section) |
@@ -147,10 +147,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Features and properties | D12.372, D12.402 |
 | 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199, D12.359 |
 | 9. TU_DEBUG and the other variables | (the file as a whole) |
-| 10. Tracing: u_trace, perfetto and RMV | (the file as a whole) |
+| 10. Tracing: u_trace, perfetto and RMV | D12.406 |
 | 11. One source, three generations | (the file as a whole) |
 | Invariants | (the file as a whole) |
-| Pitfalls | (the file as a whole) |
+| Pitfalls | D12.403, D12.404 |
 | How to change it | (the file as a whole) |
 | How to check | D12.200 |
 | In flux at the pin | D12.201 |
@@ -280,21 +280,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | D12.285 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-09 |
-| 3. Identifying the GPU | D12.279, D12.371, D12.373, D12.374 |
+| 3. Identifying the GPU | D12.279, D12.371, D12.373, D12.374, D12.407 |
 | 4. The device table | D12.286, D12.287, D12.369 |
 | 5. The generations as the code sees them | D12.375 |
-| 6. The Adreno 830's entry, and who reads it | **not cited yet**; staged as WID23, WID24, WID25 |
-| 7. Quirks | **not cited yet**; staged as WID26 |
+| 6. The Adreno 830's entry, and who reads it | D12.408, D12.409 |
+| 7. Quirks | D12.410 |
 | 8. The register database | D12.288 |
 | 9. Packets | D12.289 |
 | 10. Concepts the driver code assumes | D12.290, D12.291 |
 | 11. Tools around the driver | D12.292 |
 | 12. The A8xx bring-up, by date | D12.293 |
 | Invariants | D12.294 |
-| Pitfalls | **not cited yet**; staged as WID27 |
+| Pitfalls | D12.411 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-10 |
 | How to check | **not cited yet**; staged as WTD11 |
-| In flux at the pin | **not cited yet**; staged as WJD1 |
+| In flux at the pin | D12.412 |
 | Terms | **not cited yet**; staged as WJD2 |
 | Not covered | **not cited yet**; staged as WTO1 |
 
@@ -315,7 +315,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Locating a bug, layer by layer | D12.303 |
 | 8. Shaders: dump, replace, bisect, and the caches in the way | D12.304 |
 | 9. Command-stream capture: rd files and the decode tools | D12.305, D12.306 |
-| 10. Faults, hangs and device loss | **not cited yet**; staged as WJD3, WJD4, WJD5, WJD6 |
+| 10. Faults, hangs and device loss | D12.413, D12.414, D12.415, D12.416 |
 | 11. Performance: u_trace, Perfetto, counters and autotune | D12.307, D12.308 |
 | 12. Tests | D12.99, D12.100 |
 | 13. Bisecting a driver package on a phone | D12.101 |
@@ -336,13 +336,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WJD7, WJD8 |
+| 1. The model in one screen | D12.417 |
 | 2. Map | D12.103 |
 | 3. The release train, and what each release brought Turnip | D12.104, D12.105, D12.106 |
-| 4. Adreno 8xx at the pin | D12.368 |
+| 4. Adreno 8xx at the pin | D12.368, D12.418, D12.419, D12.420 |
 | 5. Features: what Turnip has, and what it lacks | D12.107, D12.108, D12.109, D12.110 |
 | 6. Tiling, the autotuner and LRZ in 2026 | D12.111, D12.112, D12.113 |
-| 7. The KGSL back end in 2026 | **not cited yet**; staged as WJD15, WJD16 |
+| 7. The KGSL back end in 2026 | D12.421, D12.422 |
 | 8. ir3 in 2026 | **not cited yet**; staged as WSD7 |
 | 9. NIR's core API: what an older patch has to change | **not cited yet**; staged as WUD17 |
 | 10. The Vulkan runtime and its generators | D12.114 |

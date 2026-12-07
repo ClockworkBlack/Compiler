@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1300,
+  "data": 1277,
   "logic": 170,
   "open": 147,
-  "checked_src": 692,
+  "checked_src": 677,
   "checked_repo": 82,
   "contradictions": 5
  },
@@ -32842,266 +32842,9 @@
      "contradicts": []
     },
     {
-     "id": "WID17",
-     "kind": "D",
-     "line": 30,
-     "text": "Turnip's pipeline-cache UUID (`tu_device_get_cache_uuid()`) hashes the driver's build id, the low 32 bits of the chip id, `uche_trap_base` and the device's compiler-options bitfield, so any Turnip build change empties the app's Turnip pipeline cache.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "Invariants",
-       "found_at_line": 375
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Invariants\"",
-     "belongs_to": "link 12 (link 14); a driver swap in GameNative costs a cold DXVK/VKD3D pipeline cache, like D18.32's rule",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [
-      "D18.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID18",
-     "kind": "D",
-     "line": 31,
-     "text": "Mesa `e984ef294ea` (8 Oct 2026) and `1da50a1b940` (8 Oct) fixed KGSL zero-timeout waits (\"wait forever\") and lost sync objects on merge; `baa85bd0782` (21 Nov 2026) fixed `kgsl_syncobj_wait_any()` reading an uninitialised vector and carries \"Assisted-by: LLM\", as do several KGSL fixes of autumn 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 388
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Pitfalls\"",
-     "belongs_to": "link 12; refines D12.10, D12.69",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.10",
-      "D12.69"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID19",
-     "kind": "D",
-     "line": 32,
-     "text": "Turnip's `queue_submit()` returns from early error paths with `submit_mutex` still held (a failed `tu_insert_dynamic_cmdbufs()`, a failed `tu_submit_create()` that then returns `VK_SUCCESS`, a failed patchpoint resolve), so after such an out-of-memory failure the next submit on that device deadlocks.",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 388
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Pitfalls\"",
-     "belongs_to": "link 12; a hang under memory pressure, with WID12",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID21",
-     "kind": "D",
-     "line": 33,
-     "text": "`FD_DEV_FEATURES=name=value:…` accepts every property and quirk name any entry sets (quirks by full field name, such as `QCTDD13523866_dummy_alu`); an unknown name logs \"Invalid feature\" and calls `exit(1)` inside the app that loaded the driver; top-level sizes (`gmem_size`, `num_ccu`) cannot be overridden.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 46
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 3",
-     "belongs_to": "link 12 (link 17); the mechanism behind D17.15 and S17.21",
-     "links": [
-      12,
-      17
-     ],
-     "chain_ids": [
-      "D17.15",
-      "S17.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID23",
-     "kind": "D",
-     "line": 34,
-     "text": "Mesa's Adreno 830 entry (`add_gpus()` for \"Adreno (TM) 830\"): GMEM 12 MiB, 6 CCUs, 3 slices, tiles aligned 96 × 32 and at most 16416 × 16384, 32 VSC pipes, `cs_shared_mem_size` 32 KiB, `wave_granularity` 2, `fibers_per_sp` 4096 (64 × 2 × 32).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
-     "belongs_to": "link 12; agrees with D11.37 (12 MiB GMEM); the 32 KiB compute shared memory D12.25 and D12.26 compare against",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.37",
-      "D12.25",
-      "D12.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID24",
-     "kind": "D",
-     "line": 35,
-     "text": "On the Adreno 830 the quirk `QCTDD10982019_double_pvtmem_size` doubles per-wave private memory (\"Hw calculates pvtmem address using wave128\", `791d6d0fafe`, 24 Nov 2026), and `QCTDD12766770_r8g8_fc_alignment` keeps R8G8 images out of the generic clear, which \"may lead to a GPU fault\" (`use_generic_clear_for_image_clear()`, `tu_clear_blit.cc`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
-     "belongs_to": "link 12; the first is D12.11's private-memory fix in Mesa's form",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID25",
-     "kind": "D",
-     "line": 36,
-     "text": "Turnip offers the A830's ray-tracing extensions (`KHR_acceleration_structure`, `KHR_ray_query`, no ray-tracing pipelines) only when `has_sw_fuse` is set and KGSL's `KGSL_PROP_IS_RAYTRACING_ENABLED` says so (`tu_kgsl_get_raytracing()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
-     "belongs_to": "link 12; agrees with D12.73",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.73"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID26",
-     "kind": "D",
-     "line": 37,
-     "text": "Mesa's named Qualcomm quirks (`QCTDD…`, tested with `FD_QUIRK()` or `IR3_QUIRK()`) were introduced by `a3c6dff67a6` (Rob Clark, 28 Jul 2026), and older `*_quirk` properties were converted over the following weeks; builds based on Mesa before August 2026 carry the same workarounds under older property names.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 137
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 7",
-     "belongs_to": "link 12; reading V30's (April 2026) source needs the old names",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID27",
-     "kind": "D",
-     "line": 38,
-     "text": "Mesa's A830 properties (`9da2ebf09c0`, 17 Feb 2026) had a wrong `reg_size_vec4` on `a8xx_gen1` until `36109534948` (authored 23 Feb, landed 20 Mar 2026), and VPC position-cache sizes until `901c006e67b` (20 Nov 2026); a wrong property is a silent misrender, not an error.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 242
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), \"Pitfalls\"",
-     "belongs_to": "link 12; with D12.67 (the VPC typo fix): builds based before 20 Nov 2026, V30, V38 and V39 included, lack the VPC fix [inferred from their bases, D12.60, D12.69]",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.60",
-      "D12.67",
-      "D12.69"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WIL1",
      "kind": "L",
-     "line": 44,
+     "line": 35,
      "text": "A `DEVICE_LOST` in GTA V on Turnip can be sorted from the log alone: \"GPU faulted or hung\" (a reset charged to this context), \"KGSL timestamp wait failed\" with `EPROTO`/`ENOENT`, or \"submit failed\"; an innocent reset caused by another app does not lose the device [inferred].",
      "from_chain": [
       "D12.36"
@@ -33119,7 +32862,7 @@
     {
      "id": "WIL2",
      "kind": "L",
-     "line": 45,
+     "line": 36,
      "text": "The probe's 11,327 MB heap (D12.56) is exactly upstream Turnip's 75 % rule on the phone's 15,103 MiB with no KGSL address-space cap, which confirms it came from Turnip's heap code; GTA V Enhanced on Turnip therefore has a hard GPU-allocation ceiling about 3.7 GiB below the stock driver's heap [inferred].",
      "from_chain": [
       "D11.21",
@@ -33138,7 +32881,7 @@
     {
      "id": "WIL3",
      "kind": "L",
-     "line": 46,
+     "line": 37,
      "text": "Turnip builds based on Mesa main between 25 Aug and 12 Nov 2026 ran on KGSL with the rollover flag silently dropped, so no 4 GiB workaround acted; V38 (base 19 Oct) and V39 (base 7 Nov) fall in that window, V30 (base 25 Apr) predates it, and only builds after 12 Nov carry both the working flag and its IB1-only scope [inferred]. A rare preemption-time wrong-IB hang is possible on V38/V39, not shown on any phone.",
      "from_chain": [
       "D12.60",
@@ -33155,7 +32898,7 @@
     {
      "id": "WIO1",
      "kind": "O",
-     "line": 52,
+     "line": 43,
      "text": "The full 32-bit `deviceID` Turnip reports on the phone, and whether KGSL offers cached-coherent memory there",
      "how": "`adb shell cmd gpu vkjson` cannot load Turnip; instead run the DirectX 12 probe or a Vulkan info tool inside a GameNative container on V30 with `TU_DEBUG=startup`, and read `deviceID` and the memory types (a type with HOST_CACHED and HOST_COHERENT)",
      "needs": "phone",
@@ -33437,175 +33180,9 @@
    ],
    "lines": [
     {
-     "id": "WJD1",
-     "kind": "D",
-     "line": 29,
-     "text": "Mesa's A8xx device table was still changing at the pin (`d6cc2dc2e4`, 3 Dec 2026): the A829 entry carries `shading_rate_matches_vk = True,  # TODO confirm this` (`src/freedreno/common/freedreno_devices.py`), and quirks keep moving into the `quirks` struct, the latest `15d4459ec6d` (landed 2 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/10-adreno-hardware-generations.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 271
-      }
-     ],
-     "source_text": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), \"In flux at the pin\"",
-     "belongs_to": "link 12; with D12.67: the A830's entry may change again before Mesa 27.0",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.67"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD3",
-     "kind": "D",
-     "line": 30,
-     "text": "Mesa's Vulkan runtime reads `MESA_VK_ABORT_ON_DEVICE_LOSS` (`vk_device.c`, `vk_queue.c`), which turns the first device loss into an abort, and `MESA_VK_MAX_TIMEOUT` (`vk_sync.c`), which turns an endless wait into a loss; both are plain environment options, read in release builds too.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/11-debugging-and-testing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-     "belongs_to": "link 12 (link 17); S12.8 has no such switch yet",
-     "links": [
-      12,
-      17
-     ],
-     "chain_ids": [
-      "S12.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD4",
-     "kind": "D",
-     "line": 31,
-     "text": "Turnip's command-stream breadcrumbs are compiled out at the pin (`#define TU_BREADCRUMBS_ENABLED 0`, `src/freedreno/vulkan/tu_cs.h`), so `TU_BREADCRUMBS` does nothing in any package until it is rebuilt; its stdin prompt makes it a Linux-board tool.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/11-debugging-and-testing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-     "belongs_to": "link 12; not a phone tool",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WJD5",
-     "kind": "D",
-     "line": 32,
-     "text": "Turnip's stale-register stomper (`TU_DEBUG_STALE_REGS_RANGE`, `TU_DEBUG_STALE_REGS_FLAGS`, `tu_device.cc`) overwrites registers to expose state the driver forgot to emit; Mesa's A750 CI run of it is commented out, \"Disabled due to constant gpu hangs\" (`src/freedreno/ci/deqp-freedreno-a750-vk.toml`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/11-debugging-and-testing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-     "belongs_to": "link 12; a developer switch, not for a game session",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WJD6",
-     "kind": "D",
-     "line": 33,
-     "text": "Mesa's crash-dump tools (`crashdec` on drm/msm's devcoredump, the kernel's rd and hangrd files) serve the msm kernel only; nothing in the tree reads a KGSL crash dump, so on the phone a GPU hang leaves only the reset status and errno [inferred]; whether an unrooted adb shell can read any KGSL crash state is [lead].",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/11-debugging-and-testing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-     "belongs_to": "link 12; with WID7, WID8, L12.11",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "L12.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD7",
-     "kind": "D",
-     "line": 34,
-     "text": "Mesa's 2026 release train at the pin: branch-point tags 26.0 (21 Jan), 26.1 (15 Apr), 26.2 (15 Jul), 26.3 (15 Oct 2026); `docs/release-calendar.csv` lists 26.3.2 on 2 Dec, 26.3.3 on 16 Dec 2026, 27.0.0-rc1 on 13 Jan 2027 and rc4 \"Or 27.0.0 final\" on 3 Feb 2027.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 10
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 1",
-     "belongs_to": "link 12; agrees with D12.13",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WJD8",
      "kind": "D",
-     "line": 35,
+     "line": 29,
      "text": "Turnip's gen8 support (`a9f05399ae4` \"tu: gen8 support\", landed 20 Jan 2026) is an ancestor of `26.0-branchpoint`, so Mesa 26.0 is the first release that can start the Adreno 830.",
      "label": "[doc]",
      "labels": [
@@ -33633,7 +33210,7 @@
     {
      "id": "WJD9",
      "kind": "D",
-     "line": 36,
+     "line": 30,
      "text": "The A830's own properties (`9da2ebf09c0`, 17 Feb 2026) are first in 26.1, and the removal of the enforced `TU_DEBUG_FLUSHALL` on A8xx (`9931034dca0`, 20 Apr 2026) first in 26.2: a 26.0 Turnip ran the A830 without its properties and every 26.0 or 26.1 Turnip flushed after every draw (ancestry against the branch-point tags).",
      "label": "[doc]",
      "labels": [
@@ -33657,179 +33234,9 @@
      "contradicts": []
     },
     {
-     "id": "WJD10",
-     "kind": "D",
-     "line": 37,
-     "text": "The firmware rollover workaround `118ec7f45b1` (25 Aug 2026) is in 26.3; its two KGSL repairs, `df911094d36` \"tu/kgsl: Actually pass KGSL_MEMFLAGS_FORCE_32BIT to the kernel\" and `cc656a6ce1e` (limits the flag to IB1 BOs, because low-4 GiB placement of shader-read data \"breaks rendering and compute\"), both landed 12 Nov 2026, are not in `26.3-branchpoint` and carry no `Fixes:`, `Cc:` or `Backport-to:` trailer (only `Assisted-by: LLM`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-     "belongs_to": "link 12; with WID10, WIL3, L12.3",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "L12.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD11",
-     "kind": "D",
-     "line": 38,
-     "text": "`2ce86eedc5d` \"tu/lrz: Fix partial LRZ fast-clear on A8XX\" (4 Nov 2026) says \"Fixes e.g. \"Conan Exiles\" game.\" in its body, which is not a `Fixes:` trailer, so Mesa's pick script does not nominate it for 26.3.x.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-     "belongs_to": "link 12; agrees with D12.12 (partial LRZ fast clears only on main)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD12",
-     "kind": "D",
-     "line": 39,
-     "text": "`5b2db4b8e3e` (A8XX buffer descriptors wrapped at 2^30 elements, so a 2 GiB SSBO \"as vkd3d-proton creates\" read zeros past 1 GiB; landed 4 Nov 2026, after the 26.3 branch point) carries `Fixes: f448ad3adf7` and was picked into 26.3.0 as `25248e6de63` and 26.2.7 as `2d2b3a986e8` (the picks are not in the pinned clone, which has no release branches).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-     "belongs_to": "link 12; D12.10's 1 GiB fix; qualifies D12.67 (WJL2)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.10",
-      "D12.67"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD13",
-     "kind": "D",
-     "line": 40,
-     "text": "Mesa commits on `main` from 1 Oct to 30 Nov 2026 under `src/freedreno/` that name A8xx, gen8, A830 or KGSL and carry a `Fixes:` trailer (checked 4 Dec against the pin): `901c006e67` (A8XX VPC position cache typos), `5b2db4b8e3` (A8XX buffer descriptors), `baa85bd078` (KGSL single-queue waits), `31f1ceddff` (A635 macrotile), `a1e9f88842` (KGSL capture/replay), and two drm-shim fixes, `63feb84b01` and `9a10382cec`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-     "belongs_to": "link 12; qualifies D12.67 (WJL2)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.67"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD14",
-     "kind": "D",
-     "line": 41,
-     "text": "No A8xx board and no KGSL job runs in Mesa's CI; every A8xx claim in a commit message was tested only on its author's own device.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-     "belongs_to": "link 12; with D12.24 (\"checked by CI, not tested on a device\")",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.24"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WJD15",
-     "kind": "D",
-     "line": 42,
-     "text": "Turnip's KGSL back end in 2026, by landing date: probes that check what the kernel did, `f23e88108d4` (sparse, 16 Mar) and `7395ae7494d` (memory types, 22 May); `75fad9e2c4e` UBWC 5 and 6 (2 Apr); `9f955af118d` dma-buf fd leak (24 Jul); the sync rework `9dea49d1334`, `1da50a1b940`, `e984ef294ea` (8 Oct) and `baa85bd0782` (21 Nov); `a1e9f888421` capture/replay address collisions (22 Oct); `e4415d24616` calibrated timestamps (11 Nov); `b10b47de3d9` the 256 GiB VA fallback (20 Nov); `458b5869369` Perfetto clock sync (23 Nov).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/12-bleeding-edge-2026.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 122
-      }
-     ],
-     "source_text": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 7",
-     "belongs_to": "link 12; with D12.10, D12.69",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.10",
-      "D12.69"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WJD16",
      "kind": "D",
-     "line": 43,
+     "line": 31,
      "text": "46 commits of 2026 touch `src/freedreno/vulkan/tu_knl_kgsl.cc` up to the pin, and 21 of them carry an AI trailer (`Assisted-by` or `Generated-by`).",
      "label": "[doc]",
      "labels": [
@@ -33855,7 +33262,7 @@
     {
      "id": "WJD21",
      "kind": "D",
-     "line": 44,
+     "line": 32,
      "text": "DXVK at its pin requires `khrLoadStoreOpNone`, `khrMaintenance5`, `khrMaintenance6` and `khrSwapchain` (`ENABLE_EXT(..., true)` in `src/dxvk/dxvk_device_info.cpp`) and otherwise refuses the device with \"Device does not support required feature '…'\"; `khrMaintenance7` to `11` are optional.",
      "label": "[doc]",
      "labels": [
@@ -33884,7 +33291,7 @@
     {
      "id": "WJD27",
      "kind": "D",
-     "line": 45,
+     "line": 33,
      "text": "Mesa's route for a KGSL change: edit `tu_knl_kgsl.cc` only, behind a probe in `tu_knl_kgsl_load()`, keep msm untouched, and say in the merge request that it was tested on a device, since no CI job runs KGSL.",
      "label": "[doc]",
      "labels": [
@@ -33910,7 +33317,7 @@
     {
      "id": "WJD28",
      "kind": "D",
-     "line": 46,
+     "line": 34,
      "text": "Mesa reworked its extension generator on 20 Nov 2026 (`20781acc45e` \"vulkan: Convert vk_extensions.py to use data classes\", `3895a783982` \"Drop beta extensions from vk_device_extension_table\"); the allow-list mechanics of WJD20 need a re-read at any newer pin.",
      "label": "[doc]",
      "labels": [
@@ -33936,7 +33343,7 @@
     {
      "id": "WJL1",
      "kind": "L",
-     "line": 52,
+     "line": 40,
      "text": "No Mesa release up to 26.3.1 applies the firmware rollover workaround on KGSL, and its working form reaches a release only with 27.0 unless someone adds a trailer or picks it by hand; a Turnip built from `main` after 12 Nov 2026 is the only package that has it [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -33951,7 +33358,7 @@
     {
      "id": "WJL2",
      "kind": "L",
-     "line": 53,
+     "line": 41,
      "text": "D12.67's \"only a VPC typo fix has a stable trailer\" is true of main's Oct–Nov A8xx fixes that were not yet released: `5b2db4b8e3e` (the 1 GiB descriptor fix) also carries `Fixes:` and is already in 26.3.0 (D12.10), and the KGSL repair `baa85bd0782` carries one too (D12.66's staged fix).",
      "from_chain": [],
      "from_staged": [
@@ -33966,7 +33373,7 @@
     {
      "id": "WJL3",
      "kind": "L",
-     "line": 54,
+     "line": 42,
      "text": "The allow list uses the API level the package was built for, not the phone's: a strict Turnip package built below 35 hides `maintenance5`, `maintenance6` and `load_store_op_none` and so cannot run current DXVK (GTA V Legacy), and one built for 36 still hides `maintenance8` and `maintenance9`; `-Dandroid-strict=false` removes the filter [inferred from both sources].",
      "from_chain": [],
      "from_staged": [
@@ -33983,7 +33390,7 @@
     {
      "id": "WJL4",
      "kind": "L",
-     "line": 55,
+     "line": 43,
      "text": "A Turnip device loss in a GameNative game leaves only the KGSL reset status and errno; `MESA_VK_ABORT_ON_DEVICE_LOSS=1` in the container's environment would turn the first loss into an abort with a native backtrace, a cheaper first step than flushall for locating it [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -34000,7 +33407,7 @@
     {
      "id": "WJL5",
      "kind": "L",
-     "line": 56,
+     "line": 44,
      "text": "Under KGSL the phone has no GPU performance counters (WID6), so the ir3 statistics from pipeline executable properties are the only per-shader cost numbers a Turnip A/B can read, and they are proxies, not frame times [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -34015,7 +33422,7 @@
     {
      "id": "WJO2",
      "kind": "O",
-     "line": 62,
+     "line": 50,
      "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
      "how": "Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28)",
      "needs": "phone, wireless adb",
@@ -37015,36 +36422,9 @@
    ],
    "lines": [
     {
-     "id": "WOD4",
-     "kind": "D",
-     "line": 35,
-     "text": "Turnip's memory types (`tu_physical_device_init()`, `tu_device.cc`): device-local + host-visible + coherent first, then cached-coherent if the kernel supports it, cached non-coherent, a device-local-only type only with drirc `tu_expose_device_local_only_memory_type` (hidden by default so vkd3d-proton sees a unified-memory device), then lazily allocated memory if the kernel has lazy BOs.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 3",
-     "belongs_to": "link 12 and link 15: VKD3D-Proton treats Turnip on the A830 as unified memory",
-     "links": [
-      12,
-      15
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WOD7",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "KGSL gives Turnip one priority level (`submitqueue_priority_count = 1`, `tu_knl_kgsl.cc`) and the draw context passes none, so every queue runs at priority 0 and `TU_DEBUG=hiprio` changes only the autotuner's preemption choice.",
      "label": "[doc]",
      "labels": [
@@ -37070,7 +36450,7 @@
     {
      "id": "WOD8",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "drirc `tu_emulate_second_queue`, set by `00-turnip-defaults.conf` for the engine \"android framework\", exposes a second graphics queue that shares the first's kernel context (`vk_queue_set_emulated()`).",
      "label": "[doc]",
      "labels": [
@@ -37094,35 +36474,9 @@
      "contradicts": []
     },
     {
-     "id": "WOD17",
-     "kind": "D",
-     "line": 38,
-     "text": "Turnip's GPU tracepoints are enabled with `TU_GPU_TRACEPOINT` and sent to perfetto or a file with `MESA_GPU_TRACES` and `MESA_GPU_TRACEFILE`; tracepoints inside render passes are copied per tile with a wait for the RB, WFI and `CP_WAIT_FOR_ME`, so they add a stall per tile [inferred] and change the timing measured.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 330
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 10",
-     "belongs_to": "link 12: a Turnip timing trace on the phone perturbs the frame time it measures",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WOD18",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "`TU_TESS` sizes tessellation buffers per generation (`tu_device.h`): 8K factor and 128K parameter buffers up to A7xx, 0x4040 and 0x40000 bytes from A8xx, \"sized for two draws\".",
      "label": "[doc]",
      "labels": [
@@ -37148,7 +36502,7 @@
     {
      "id": "WOD22",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Turnip pre-builds rarely changing state into small IBs (\"draw states\") that the CP replays per group with `CP_SET_DRAW_STATE`; `TU_CMD_DIRTY_DRAW_STATE` makes the next draw re-send every group, and it is set at command-buffer start, at the end of each render pass, by 3D resolves and by some GMEM loads and stores.",
      "label": "[doc]",
      "labels": [
@@ -37174,7 +36528,7 @@
     {
      "id": "WOD23",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "A `tu_cs` allocation failure points the stream at a 16,384-dword sink (`TU_CS_FAIL_SINK_SIZE`, `tu_cs.h`) so the error surfaces at `vkEndCommandBuffer`; this came with `584a0997c8e` (merged 12 Jul 2026), after V30's base. A single IB is limited to 0x0fffff dwords (`tu_cs.cc`).",
      "label": "[doc]",
      "labels": [
@@ -37200,7 +36554,7 @@
     {
      "id": "WOD24",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "In a release Turnip, register-packing checks do not stop a bad packet: `tu_cs_emit_regs` with non-consecutive registers prints \"assert failed\" and emits anyway, and an oversized field value in a per-generation packer spills into the next field (debug builds abort).",
      "label": "[doc]",
      "labels": [

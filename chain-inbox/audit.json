@@ -19067,238 +19067,10 @@
    "from": ""
   },
   {
-   "id": "WID17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.32: compare before folding in"
-   ],
-   "text": "Turnip's pipeline-cache UUID (`tu_device_get_cache_uuid()`) hashes the driver's build id, the low 32 bits of the chip id, `uche_trap_base` and the device's compiler-options bitfield, so any Turnip build change empties the app's Turnip pipeline cache.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Invariants\"",
-   "belongs_to": "link 12 (link 14); a driver swap in GameNative costs a cold DXVK/VKD3D pipeline cache, like D18.32's rule",
-   "links": [
-    12,
-    14,
-    18
-   ],
-   "touches": [
-    "D18.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.10, D12.69: compare before folding in"
-   ],
-   "text": "Mesa `e984ef294ea` (8 Oct 2026) and `1da50a1b940` (8 Oct) fixed KGSL zero-timeout waits (\"wait forever\") and lost sync objects on merge; `baa85bd0782` (21 Nov 2026) fixed `kgsl_syncobj_wait_any()` reading an uninitialised vector and carries \"Assisted-by: LLM\", as do several KGSL fixes of autumn 2026.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Pitfalls\"",
-   "belongs_to": "link 12; refines D12.10, D12.69",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.10",
-    "D12.69"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's `queue_submit()` returns from early error paths with `submit_mutex` still held (a failed `tu_insert_dynamic_cmdbufs()`, a failed `tu_submit_create()` that then returns `VK_SUCCESS`, a failed patchpoint resolve), so after such an out-of-memory failure the next submit on that device deadlocks.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Pitfalls\"",
-   "belongs_to": "link 12; a hang under memory pressure, with WID12",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.15, S17.21: compare before folding in"
-   ],
-   "text": "`FD_DEV_FEATURES=name=value:…` accepts every property and quirk name any entry sets (quirks by full field name, such as `QCTDD13523866_dummy_alu`); an unknown name logs \"Invalid feature\" and calls `exit(1)` inside the app that loaded the driver; top-level sizes (`gmem_size`, `num_ccu`) cannot be overridden.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 3",
-   "belongs_to": "link 12 (link 17); the mechanism behind D17.15 and S17.21",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "D17.15",
-    "S17.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.37, D12.25, D12.26: compare before folding in"
-   ],
-   "text": "Mesa's Adreno 830 entry (`add_gpus()` for \"Adreno (TM) 830\"): GMEM 12 MiB, 6 CCUs, 3 slices, tiles aligned 96 × 32 and at most 16416 × 16384, 32 VSC pipes, `cs_shared_mem_size` 32 KiB, `wave_granularity` 2, `fibers_per_sp` 4096 (64 × 2 × 32).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
-   "belongs_to": "link 12; agrees with D11.37 (12 MiB GMEM); the 32 KiB compute shared memory D12.25 and D12.26 compare against",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.37",
-    "D12.25",
-    "D12.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID24",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.11: compare before folding in"
-   ],
-   "text": "On the Adreno 830 the quirk `QCTDD10982019_double_pvtmem_size` doubles per-wave private memory (\"Hw calculates pvtmem address using wave128\", `791d6d0fafe`, 24 Nov 2026), and `QCTDD12766770_r8g8_fc_alignment` keeps R8G8 images out of the generic clear, which \"may lead to a GPU fault\" (`use_generic_clear_for_image_clear()`, `tu_clear_blit.cc`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
-   "belongs_to": "link 12; the first is D12.11's private-memory fix in Mesa's form",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID25",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.73: compare before folding in"
-   ],
-   "text": "Turnip offers the A830's ray-tracing extensions (`KHR_acceleration_structure`, `KHR_ray_query`, no ray-tracing pipelines) only when `has_sw_fuse` is set and KGSL's `KGSL_PROP_IS_RAYTRACING_ENABLED` says so (`tu_kgsl_get_raytracing()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
-   "belongs_to": "link 12; agrees with D12.73",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.73"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID26",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's named Qualcomm quirks (`QCTDD…`, tested with `FD_QUIRK()` or `IR3_QUIRK()`) were introduced by `a3c6dff67a6` (Rob Clark, 28 Jul 2026), and older `*_quirk` properties were converted over the following weeks; builds based on Mesa before August 2026 carry the same workarounds under older property names.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 7",
-   "belongs_to": "link 12; reading V30's (April 2026) source needs the old names",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID27",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.60, D12.67, D12.69: compare before folding in"
-   ],
-   "text": "Mesa's A830 properties (`9da2ebf09c0`, 17 Feb 2026) had a wrong `reg_size_vec4` on `a8xx_gen1` until `36109534948` (authored 23 Feb, landed 20 Mar 2026), and VPC position-cache sizes until `901c006e67b` (20 Nov 2026); a wrong property is a silent misrender, not an error.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), \"Pitfalls\"",
-   "belongs_to": "link 12; with D12.67 (the VPC typo fix): builds based before 20 Nov 2026, V30, V38 and V39 included, lack the VPC fix [inferred from their bases, D12.60, D12.69]",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.60",
-    "D12.67",
-    "D12.69"
-   ],
-   "from": ""
-  },
-  {
    "id": "WIL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19321,7 +19093,7 @@
    "id": "WIL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19345,7 +19117,7 @@
    "id": "WIL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19368,7 +19140,7 @@
    "id": "WIO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19382,154 +19154,10 @@
    "from": "phone"
   },
   {
-   "id": "WJD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.67: compare before folding in"
-   ],
-   "text": "Mesa's A8xx device table was still changing at the pin (`d6cc2dc2e4`, 3 Dec 2026): the A829 entry carries `shading_rate_matches_vk = True,  # TODO confirm this` (`src/freedreno/common/freedreno_devices.py`), and quirks keep moving into the `quirks` struct, the latest `15d4459ec6d` (landed 2 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), \"In flux at the pin\"",
-   "belongs_to": "link 12; with D12.67: the A830's entry may change again before Mesa 27.0",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.67"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S12.8: compare before folding in"
-   ],
-   "text": "Mesa's Vulkan runtime reads `MESA_VK_ABORT_ON_DEVICE_LOSS` (`vk_device.c`, `vk_queue.c`), which turns the first device loss into an abort, and `MESA_VK_MAX_TIMEOUT` (`vk_sync.c`), which turns an endless wait into a loss; both are plain environment options, read in release builds too.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-   "belongs_to": "link 12 (link 17); S12.8 has no such switch yet",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "S12.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's command-stream breadcrumbs are compiled out at the pin (`#define TU_BREADCRUMBS_ENABLED 0`, `src/freedreno/vulkan/tu_cs.h`), so `TU_BREADCRUMBS` does nothing in any package until it is rebuilt; its stdin prompt makes it a Linux-board tool.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-   "belongs_to": "link 12; not a phone tool",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WJD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's stale-register stomper (`TU_DEBUG_STALE_REGS_RANGE`, `TU_DEBUG_STALE_REGS_FLAGS`, `tu_device.cc`) overwrites registers to expose state the driver forgot to emit; Mesa's A750 CI run of it is commented out, \"Disabled due to constant gpu hangs\" (`src/freedreno/ci/deqp-freedreno-a750-vk.toml`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-   "belongs_to": "link 12; a developer switch, not for a game session",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WJD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L12.11: compare before folding in"
-   ],
-   "text": "Mesa's crash-dump tools (`crashdec` on drm/msm's devcoredump, the kernel's rd and hangrd files) serve the msm kernel only; nothing in the tree reads a KGSL crash dump, so on the phone a GPU hang leaves only the reset status and errno [inferred]; whether an unrooted adb shell can read any KGSL crash state is [lead].",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 10",
-   "belongs_to": "link 12; with WID7, WID8, L12.11",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.13: compare before folding in"
-   ],
-   "text": "Mesa's 2026 release train at the pin: branch-point tags 26.0 (21 Jan), 26.1 (15 Apr), 26.2 (15 Jul), 26.3 (15 Oct 2026); `docs/release-calendar.csv` lists 26.3.2 on 2 Dec, 26.3.3 on 16 Dec 2026, 27.0.0-rc1 on 13 Jan 2027 and rc4 \"Or 27.0.0 final\" on 3 Feb 2027.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 1",
-   "belongs_to": "link 12; agrees with D12.13",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "WJD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19554,7 +19182,7 @@
    "id": "WJD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19572,162 +19200,10 @@
    "from": ""
   },
   {
-   "id": "WJD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L12.3: compare before folding in"
-   ],
-   "text": "The firmware rollover workaround `118ec7f45b1` (25 Aug 2026) is in 26.3; its two KGSL repairs, `df911094d36` \"tu/kgsl: Actually pass KGSL_MEMFLAGS_FORCE_32BIT to the kernel\" and `cc656a6ce1e` (limits the flag to IB1 BOs, because low-4 GiB placement of shader-read data \"breaks rendering and compute\"), both landed 12 Nov 2026, are not in `26.3-branchpoint` and carry no `Fixes:`, `Cc:` or `Backport-to:` trailer (only `Assisted-by: LLM`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 12; with WID10, WIL3, L12.3",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.12: compare before folding in"
-   ],
-   "text": "`2ce86eedc5d` \"tu/lrz: Fix partial LRZ fast-clear on A8XX\" (4 Nov 2026) says \"Fixes e.g. \"Conan Exiles\" game.\" in its body, which is not a `Fixes:` trailer, so Mesa's pick script does not nominate it for 26.3.x.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 12; agrees with D12.12 (partial LRZ fast clears only on main)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.10, D12.67: compare before folding in"
-   ],
-   "text": "`5b2db4b8e3e` (A8XX buffer descriptors wrapped at 2^30 elements, so a 2 GiB SSBO \"as vkd3d-proton creates\" read zeros past 1 GiB; landed 4 Nov 2026, after the 26.3 branch point) carries `Fixes: f448ad3adf7` and was picked into 26.3.0 as `25248e6de63` and 26.2.7 as `2d2b3a986e8` (the picks are not in the pinned clone, which has no release branches).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 12; D12.10's 1 GiB fix; qualifies D12.67 (WJL2)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.10",
-    "D12.67"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.67: compare before folding in"
-   ],
-   "text": "Mesa commits on `main` from 1 Oct to 30 Nov 2026 under `src/freedreno/` that name A8xx, gen8, A830 or KGSL and carry a `Fixes:` trailer (checked 4 Dec against the pin): `901c006e67` (A8XX VPC position cache typos), `5b2db4b8e3` (A8XX buffer descriptors), `baa85bd078` (KGSL single-queue waits), `31f1ceddff` (A635 macrotile), `a1e9f88842` (KGSL capture/replay), and two drm-shim fixes, `63feb84b01` and `9a10382cec`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 12; qualifies D12.67 (WJL2)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.67"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.24: compare before folding in"
-   ],
-   "text": "No A8xx board and no KGSL job runs in Mesa's CI; every A8xx claim in a commit message was tested only on its author's own device.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 4",
-   "belongs_to": "link 12; with D12.24 (\"checked by CI, not tested on a device\")",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.24"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WJD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.10, D12.69: compare before folding in"
-   ],
-   "text": "Turnip's KGSL back end in 2026, by landing date: probes that check what the kernel did, `f23e88108d4` (sparse, 16 Mar) and `7395ae7494d` (memory types, 22 May); `75fad9e2c4e` UBWC 5 and 6 (2 Apr); `9f955af118d` dma-buf fd leak (24 Jul); the sync rework `9dea49d1334`, `1da50a1b940`, `e984ef294ea` (8 Oct) and `baa85bd0782` (21 Nov); `a1e9f888421` capture/replay address collisions (22 Oct); `e4415d24616` calibrated timestamps (11 Nov); `b10b47de3d9` the 256 GiB VA fallback (20 Nov); `458b5869369` Perfetto clock sync (23 Nov).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 7",
-   "belongs_to": "link 12; with D12.10, D12.69",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.10",
-    "D12.69"
-   ],
-   "from": ""
-  },
-  {
    "id": "WJD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19748,7 +19224,7 @@
    "id": "WJD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19774,7 +19250,7 @@
    "id": "WJD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19795,7 +19271,7 @@
    "id": "WJD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19816,7 +19292,7 @@
    "id": "WJL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19838,7 +19314,7 @@
    "id": "WJL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19862,7 +19338,7 @@
    "id": "WJL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19884,7 +19360,7 @@
    "id": "WJL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19907,7 +19383,7 @@
    "id": "WJL5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19929,7 +19405,7 @@
    "id": "WJO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21081,32 +20557,10 @@
    "from": ""
   },
   {
-   "id": "WOD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's memory types (`tu_physical_device_init()`, `tu_device.cc`): device-local + host-visible + coherent first, then cached-coherent if the kernel supports it, cached non-coherent, a device-local-only type only with drirc `tu_expose_device_local_only_memory_type` (hidden by default so vkd3d-proton sees a unified-memory device), then lazily allocated memory if the kernel has lazy BOs.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 3",
-   "belongs_to": "link 12 and link 15: VKD3D-Proton treats Turnip on the A830 as unified memory",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WOD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21127,7 +20581,7 @@
    "id": "WOD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21145,31 +20599,10 @@
    "from": ""
   },
   {
-   "id": "WOD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's GPU tracepoints are enabled with `TU_GPU_TRACEPOINT` and sent to perfetto or a file with `MESA_GPU_TRACES` and `MESA_GPU_TRACEFILE`; tracepoints inside render passes are copied per tile with a wait for the RB, WFI and `CP_WAIT_FOR_ME`, so they add a stall per tile [inferred] and change the timing measured.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 10",
-   "belongs_to": "link 12: a Turnip timing trace on the phone perturbs the frame time it measures",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WOD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21190,7 +20623,7 @@
    "id": "WOD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21211,7 +20644,7 @@
    "id": "WOD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21232,7 +20665,7 @@
    "id": "WOD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50420,7 +49853,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 143,
+   "staged": 136,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {

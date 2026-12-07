@@ -584,14 +584,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 10 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 1 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link11-02.md
 
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 18 data, 5 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 6 data, 5 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 
@@ -626,7 +626,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12: Turnip's architecture on KGSL: device set-up, submission, drirc, TU_DEBUG, tracing and command streams
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-06.md
 
