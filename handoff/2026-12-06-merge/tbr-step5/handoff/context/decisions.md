@@ -31,3 +31,9 @@ Owner, 7 Dec ~07:50 UTC, after updating the token-budget-runner skill (the uploa
 
 --- 2026-12-07T08:09:50+00:00 ---
 Owner, 7 Dec ~08:10 UTC, after wave 8's V50, V51, V53 and V54 were folded (context 29 % of the window, MEASURED; weekly 62 % to 64 %), in answer to cards: 'Hand over now (Recommended)': a fresh Opus/high session finishes wave 8 (V55, V52, V56) and runs waves 9-10; old chat: 'Archive automatically (Recommended)', once nothing runs in it. Earlier the owner uploaded token-budget-runner version 14 and asked for it to be installed: done (the old copy kept in the session's scratch).
+
+--- 2026-12-07T13:30:14+00:00 ---
+Mode switched from Make It Go to Make It Go at 2026-12-07T13:30:14+00:00, kept for this project (saved settings in force; nothing re-asked).
+
+--- 2026-12-07T13:30:15+00:00 ---
+Owner, 7 Dec ~09:25-09:40 UTC: 'Why are You asking questions and why didnt You go automatically on Make It Go mode', then 'Wait You arent doing any of this token budget stuff at all. Why didnt You make different session either? Run this budget skill', then 'Literally run our skill. Use it.' Read as: Make It Go stands for this project (the rest of the merge); run the skill at every step (preflight, gate, check, log, fresh-session handover); the lead continues without cards. The fresh session for resume 10 was written and pushed (338a5c4c) but create_session is refused at lineage depth 8 of 8, so the owner was given its name and prompt; until the owner opens it, the lead continues here under the skill's gates.
