@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D19.289	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.290	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.291	wrong	expert/dolphin/05 section 5.3; src: dolphin git log 4fb368cf (author 2026-10-04, commit 2026-10-31); merge-base --is-ancestor against tags 2512, 2603, 2606, 2609	The line says the commit is not an ancestor of 'tag 2109, the base of the 2609b hotfix'. There is no tag 2109 in the clone; the base of 2609b is tag 2609 (the commit is in no tag up to 2609, as checked).	Replace 'tag 2109' with 'tag 2609'.
+D19.292	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.293	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.294	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.295	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.296	partly	expert/dolphin/05 section 8.4 (start-up, ShaderCache default true); src: GraphicsSettings.cpp:107 (ShaderCache true), :112 ShaderCompilerThreads 1, :114 ShaderPrecompilerThreads -1; Android SettingsFragmentPresenter.kt has no item for any of the three	Substance and values check out, but the source pointer 'section 8.0' does not exist in expert/dolphin/05 (sections are 8.1 to 8.5); the ShaderCache default is in section 8.4.	In the Source cell write 'section 8.4' in place of 'section 8.0'.
+D19.297	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.298	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.299	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.300	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.301	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.302	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.303	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.304	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.305	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.306	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.307	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.308	ok	expert/dolphin/05-videocommon.md; src: dolphin tree at the pin	none	none
+D19.309	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.310	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.311	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.312	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.313	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.314	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.315	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.316	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.317	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.318	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.319	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.320	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.321	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
+D19.322	ok	expert/dolphin/06-vulkan-backend.md; src: dolphin tree at the pin	none	none
