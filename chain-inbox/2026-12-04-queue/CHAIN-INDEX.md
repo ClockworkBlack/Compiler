@@ -346,7 +346,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's tree, build, shared utility code and how changes are made
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 22 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 14 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-02.md
 
@@ -365,9 +365,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dxvk-link14-04.md
 
 - **Title:** expert/dxvk, link 14: DXVK's descriptors, shader cache and pipeline paths, and where a draw still stalls
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 14 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-05.md
 

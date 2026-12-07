@@ -9144,61 +9144,10 @@
    "from": ""
   },
   {
-   "id": "VED6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.15, D14.32: compare before folding in"
-   ],
-   "text": "DXVK's `version.h` takes `DXVK_VERSION` from `git describe --dirty=+`, and the instance logs it first, at info level, as 'DXVK: <version>' (`dxvk_instance.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"What is generated\"",
-   "belongs_to": "link 14; adds to D14.15 and D14.32: an info-level run names the DXVK version that ran (2.4.1-gplasync or another)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.15",
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VED7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.20: compare before folding in"
-   ],
-   "text": "DXVK's own GLSL shaders are compiled at build time with `glslang --target-env vulkan1.3`; most internal shaders (clears, copies, blits, resolves) were rewritten in February 2026 to be built at run time with the dxbc-spirv IR (`756c3246`, first in 3.0); only present, cursor, mip generation, a dummy fragment shader and the HUD remain GLSL.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"What is generated\"",
-   "belongs_to": "link 14; adds to D14.20",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9219,7 +9168,7 @@
    "id": "VED9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9237,35 +9186,10 @@
    "from": ""
   },
   {
-   "id": "VED10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.18: compare before folding in"
-   ],
-   "text": "In DXVK's Windows builds `dxvk::thread` wraps Win32 threads, `dxvk::mutex` is an SRW lock ('implemented with futex in wine') and `ThreadPriority::Lowest` becomes `THREAD_PRIORITY_LOWEST`; only native Linux builds map it to `SCHED_IDLE` (`thread.cpp`, `thread.h`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Threads and locks\"",
-   "belongs_to": "link 14; refines D14.18: on the phone the compile workers' priority is whatever Wine makes of Win32's lowest priority [inferred]",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9286,7 +9210,7 @@
    "id": "VED12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9304,35 +9228,10 @@
    "from": ""
   },
   {
-   "id": "VED13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.31: compare before folding in"
-   ],
-   "text": "`DXVK_LOG_LEVEL` takes `trace`, `debug`, `info` (the default), `warn`, `error` and `none` (`Logger::getMinLogLevel()`, the same six in 2.4.1); each line carries a prefix such as 'info:  ' or 'warn:  '.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Logging\"",
-   "belongs_to": "link 14; corrects D14.31, which lists five levels and leaves out `trace`",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9354,36 +9253,10 @@
    "from": ""
   },
   {
-   "id": "VED15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.30, S14.3: compare before folding in"
-   ],
-   "text": "DXVK reads user options from `$DXVK_CONFIG_FILE`, else `dxvk.conf` in the working directory, then the `;`-separated `DXVK_CONFIG`; built-in profiles match the executable path by case-insensitive extended regular expression, Steam Deck profiles first when `SteamDeck=1`, and log 'Found built-in config:'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"The config store\"",
-   "belongs_to": "link 14; adds to D14.30 and S14.3",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.30",
-    "S14.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9405,61 +9278,10 @@
    "from": ""
   },
   {
-   "id": "VED17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.7, D14.34: compare before folding in"
-   ],
-   "text": "DXVK's issue forms disable blank issues and require the tick 'I have not copy-pasted an LLM-generated response into the description.'; the bug form asks for GPU, driver, Wine version, DXVK version, an apitrace and a full Proton or Wine log.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 7",
-   "belongs_to": "link 14; adds to D14.34 and B14.7: what the owner's report of the four slips must carry",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.7",
-    "D14.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VED18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.42: compare before folding in"
-   ],
-   "text": "DXVK's CI (`artifacts.yml`, `test-build-windows.yml`) builds on every push and pull request and runs no tests: green CI means it compiles.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 7",
-   "belongs_to": "link 14; new: a CI artifact (D14.42) is untested by DXVK itself",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.42"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9480,7 +9302,7 @@
    "id": "VED20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9502,36 +9324,10 @@
    "from": ""
   },
   {
-   "id": "VED21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.1, S14.1: compare before folding in"
-   ],
-   "text": "The note's check for which Vulkan DLL DXVK loaded and which version ran is `DXVK_LOG_LEVEL=info`, filtering lines that begin 'info:  DXVK' or 'info:  Vulkan'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"How to check\"",
-   "belongs_to": "link 14; adds to S14.1 and B14.1",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.1",
-    "S14.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9556,7 +9352,7 @@
    "id": "VEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9580,7 +9376,7 @@
    "id": "VEL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9602,7 +9398,7 @@
    "id": "VEL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9624,7 +9420,7 @@
    "id": "VEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9713,107 +9509,10 @@
    "from": ""
   },
   {
-   "id": "VHD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.7: compare before folding in"
-   ],
-   "text": "`dxvk.enableDescriptorUpdateTemplates` (a137f784, 13 Jul 2026, first in 3.0.2) switches DXVK's legacy descriptor writes to update templates; `dxvk_options.cpp` reads it with a default of false, so the header's `env::is32BitHostPlatform()` initialiser in `dxvk_options.h` never takes effect.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 11.1",
-   "belongs_to": "link 14; a legacy-path option for both Adreno drivers (D14.7); off unless set; untested on the phone",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VHD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's legacy descriptor pools (`createDescriptorPool()`, pin 736e80bedeb4) hold 1,024 sets each, with 2,048 uniform buffers, 512 sampled images, uniform texel buffers and storage buffers, and 256 storage images and storage texel buffers; 84c34155 (28 Jun 2026, first in 3.0.1) raised the storage-image and storage-texel-buffer counts from a sixty-fourth to a quarter. Pools are reset whole once the command lists that used them complete; DXVK_HUD's `descriptors` item shows pools and sets.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 11.2",
-   "belongs_to": "link 14; the pool sizing both Adreno drivers get; a UAV-heavy game makes fewer pools on 3.0.1 and later",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VHD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.7: compare before folding in"
-   ],
-   "text": "On DXVK's legacy path every descriptor set dirtied since the last draw is allocated fresh and written in full (`updateDescriptorSetsBindings()`), so a game that changes one texture slot pays for the whole set of that stage; `dxvk.enableImplicitResolves` (default true) resolves a multisampled view bound to a single-sample binding.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 11.3",
-   "belongs_to": "link 14; the dxvk-cs cost both Adreno drivers carry for binding changes (legacy model, D14.7)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VHD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S14.2, S14.6: compare before folding in"
-   ],
-   "text": "DXVK_HUD's memory items (pin 736e80bedeb4): `memory` (each heap as Vidmem or Sysmem with MB and percent of budget; one Vidmem heap on a phone), `allocations` (every chunk and its used pages: fragmentation and dead chunks), `descriptors` (legacy pools and sets). One-fault switches: `dxvk.enableMemoryDefrag = False`, `dxvk.zeroMappedMemory = True`, `dxvk.enableUnifiedImageLayouts = False`. A `DXVK_DEBUG=capture` capture labels defragmentation copies 'Memory defrag'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"How to check\"",
-   "belongs_to": "link 14; adds to S14.2 and S14.6: a memory HUD string and three switches for a memory or corruption fault",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.2",
-    "S14.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "VHD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9835,60 +9534,10 @@
    "from": ""
   },
   {
-   "id": "VHD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.20: compare before folding in"
-   ],
-   "text": "A DXVK 3.x shader (`DxvkIrShader`) is converted from DXBC to dxbc-spirv IR once, on a worker or, if the CS thread needs it first, on the CS thread (logged at debug level as '<name>: Early compile: …'); SPIR-V is generated anew for every pipeline that uses it and never stored.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 3",
-   "belongs_to": "link 14; refines D14.20: translation leaves the game thread, but per-pipeline SPIR-V generation stays on whichever thread compiles the pipeline",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VHD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.4: compare before folding in"
-   ],
-   "text": "DXVK's device shader options (`determineShaderOptions()`, pin 736e80bedeb4): `LowerFtoI` and `LowerF32toF16` on every driver except RADV, `LowerConstantArrays` on every driver except RADV, NVK, Turnip, Honeykrisp, llvmpipe and ANV; Turnip at the Mesa pin reports `minStorageBufferOffsetAlignment` 4, so raw and structured buffers stay storage buffers.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 3",
-   "belongs_to": "link 14; refines D14.4 (Qualcomm's driver gets constant-array lowering, Turnip not); float-to-int lowering applies on both Adreno drivers",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "VHD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9906,110 +9555,10 @@
    "from": ""
   },
   {
-   "id": "VHD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.19, D14.38: compare before folding in"
-   ],
-   "text": "DXVK 3.x's shader cache directory is `DXVK_SHADER_CACHE_PATH`, else `%LOCALAPPDATA%` (Windows builds, so the Wine prefix's), else `$XDG_CACHE_HOME`, else `$HOME/.cache`, each with `dxvk` appended unless the variable was given; the files are `<16 hex digits>.dxvk.lut` and `.dxvk.bin`, named by an FNV-1a hash of the executable's name (`getDefaultFilePaths()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-   "belongs_to": "link 14; refines D14.19 (path) and D14.38 (the name hashes only `\\GTA5.exe`, confirmed: the second `find_last_of` starts at the slash it found)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.19",
-    "D14.38"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VHD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.19: compare before folding in"
-   ],
-   "text": "DXVK opens both shader-cache files exclusively (`util::FileFlag::Exclusive`); if that fails, or the header's DXVK version differs ('Cache was created with DXVK version …, but current version is …. Discarding old cache.'), it truncates them and starts again; a second process with the same executable name therefore gets no cache. A read or checksum failure ('Failed to load cached shader') also truncates both files.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-   "belongs_to": "link 14; confirms D14.19 (another version discards the cache) with the log lines to look for",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VHD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's shader-cache writer thread (`dxvk-cache`) collects converted shaders in a local queue of 32 (`small_vector<…, 32u>` in `runWriter()`) and writes and flushes only when it is full or at shutdown; a 'flush on timeout' (9fbbc689) was reverted (788b37e1). A process that is killed loses up to 31 converted shaders plus whatever was still queued.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-   "belongs_to": "link 14; on the phone Android killing GameNative is a normal way for a session to end, so the 3.x cache fills more slowly than one run suggests (VHL1)",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VHD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L14.6: compare before folding in"
-   ],
-   "text": "DXVK takes the shader cache only if `DXVK_SHADER_CACHE` is not `0` and `DXVK_SHADER_DUMP_PATH` is empty (`dxvk_device.cpp`). A cache entry's key includes the device-derived shader options, so a driver change that flips one feature bit makes every old entry a miss; the files only grow by appending, with no pruning.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-   "belongs_to": "link 14; refines L14.6: a switch between V30 and Qualcomm's driver starts the IR cache over too, and the old entries stay on disk",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "VHD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10035,7 +9584,7 @@
    "id": "VHL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10058,7 +9607,7 @@
    "id": "VHL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10082,7 +9631,7 @@
    "id": "VHL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10104,7 +9653,7 @@
    "id": "VHO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10126,7 +9675,7 @@
    "id": "VHO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -43859,7 +43408,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 182,
+   "staged": 168,
    "nothing to fold in": 0
   },
   "expert/fex": {

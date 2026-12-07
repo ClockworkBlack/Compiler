@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VED5	hold	14	D14.160, D14.161, D14.188	none: meson.build lines 13-16 and 191-192, util_bit.h line 16 match	yes
+VED6	fold	14	D14.73, D14.162, L14.29, S14.1, D14.31	staged 'logs it first': the code logs 'Game:' first; folded as the code has it	yes
+VED7	fold	14	D14.20, D14.78, D14.67	none	yes
+VED8	hold	14	D14.67, D14.74	not recounted (held)	yes
+VED9	hold	14	none (grep: private count, m_refPrivate)	none	yes
+VED10	fold	14	D14.18, D14.83, D14.121, L14.8	none; the SRW-lock clause left out as an internal	yes
+VED11	hold	14	none (grep: _mm_pause, spin)	none: sync_spinlock.h line 58 (200), sync_recursive.cpp line 7 (2,000)	no: a CPU-side lock detail the phone meets under FEX; held as an internal
+VED12	hold	14	none (grep: RtlDllShutdownInProgress)	none: dxvk_device.cpp:57, d3d11_context_imm.cpp:46, d3d11_swapchain.cpp:82, d3d9_device.cpp:163	yes
+VED13	fold	14	D14.31, D14.63	the staged 'such as info and warn' given in full from the code (five prefixes); trace already D14.63	yes
+VED14	hold	14	D14.31, D17.42	none: log.cpp lines 58-112 and 124-142	yes
+VED15	fold	14	D14.30, D14.158, D14.159, D14.69, D17.19, S14.3	none; the profile clauses left to D14.158 and D14.159; the override of the file by DXVK_CONFIG added from the code	yes
+VED16	hold	14	D14.30, L14.16, D14.134, D14.66	none: config.cpp lines 1551-1554, config.h lines 154-157	no: the Tristate rule is a fact about DXVK's options; held as a code helper whose effects the chain states per option
+VED17	fold	14	D14.34, D14.74, D14.183, B14.7, D13.176	'a full Proton or Wine log' is 'Proton or Wine logs' in the form	yes
+VED18	fold	14	D14.42, D2.34	none	yes
+VED19	hold	14	D14.7	none	yes
+VED20	hold	14	D14.74, D14.158, D14.30, D14.159	none: report only	no: the comment convention is a small fact about DXVK's contribution rules
+VED21	fold	14	S14.1, D14.73, D14.193, B14.1	none	yes
+VED22	hold	14	D14.188, D14.189, D14.190, D14.47, D2.34	'between 1015c599 (17 Sep) and 9e57fa0b (21 Nov)': 17 Sep is 1015c599's author date; both committed 21 Nov	yes
+VFD9	hold	14	D14.16, D14.94, D14.101	none: dxvk_cs.h line 185	yes
+VFD24	hold	14	D14.6	none: dxvk_barrier.h lines 199 and 415	yes
+VHD1	hold	14	none (grep: format support, getFormatFeatures)	none: dxvk_format.h line 90, dxvk_adapter.cpp lines 139-151	no: a DXVK behaviour GTA V meets; held as an internal whose cost nothing measures
+VHD2	fold	14	D14.150, D14.7	the staged line implies the default false since 3.0.2; v3.0.2 defaults to true and c96835ba (3.1) made it false: added from the tree	yes
+VHD3	fold	14	D14.150, D14.157, D14.7	none	yes
+VHD4	fold	14	D14.7, D14.150, D14.142	none; the option's 'else empty' added from the code	yes
+VHD5	fold	14	D14.157, S14.2, S14.6, D14.134, D14.128, D14.138	none	yes
+VHD7	hold	14	D14.19, D14.86	none	yes
+VHD8	fold	14	D14.20, D14.67, D14.80	none	yes
+VHD9	fold	14	D14.4, D14.59, D14.77, D12.402, D11.270	none; cut to the float lowering	yes
+VHD10	hold	14	VED7, D14.78, D14.186, D14.187	none	no: the no-float-controls detail could be read as a fact about DXVK on Turnip; held as an internal
+VHD11	fold	14	D14.19, D16.16, D14.38, D14.75	none	yes
+VHD12	fold	14	D14.75, D14.19	none; the version clause left to D14.75	yes
+VHD13	fold	14	D14.19, D14.75, L14.6	none; the releases of the two commits added from the tree (3.0 keeps the timeout flush)	yes
+VHD14	fold	14	D14.75, D14.69, D14.78, L14.6, D14.59	none; the driver example named from D14.59	yes
+VHD15	hold	14	D14.1, D14.3	none	yes

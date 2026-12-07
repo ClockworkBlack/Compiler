@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 98; not cited yet: 182.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 182 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 112; not cited yet: 168.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 168 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -29,22 +29,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · MSVC | **not cited yet**; staged as expert-dxvk-link14-01 |
 | · ARM64X (for ARM64EC Wine) | D14.188, D14.189 |
 | · Native (non-Windows) build | **not cited yet**; staged as expert-dxvk-link14-01 |
-| · What is generated | **not cited yet**; staged as VED6, VED7 |
+| · What is generated | D14.258, D14.259 |
 | · Installing into a Wine prefix | D14.192, D14.193 |
 | 4. Commit history at a glance | **not cited yet**; staged as VED8 |
-| 5. Shared utility code (src/util/) | **not cited yet**; staged as VDD2, VED10, VED11, VED12 … |
+| 5. Shared utility code (src/util/) | (inside it) |
 | · Reference counting | **not cited yet**; staged as VED9 |
-| · Threads and locks | **not cited yet**; staged as VED10, VED11, VED12 |
-| · Logging | **not cited yet**; staged as VED13, VED14 |
-| · The config store | **not cited yet**; staged as VED15, VED16 |
+| · Threads and locks | D14.260 |
+| · Logging | D14.261 |
+| · The config store | D14.262 |
 | · Small helpers a patch is expected to use | **not cited yet**; staged as VDD2 |
 | 6. Coding style, as the code shows it | **not cited yet**; staged as expert-dxvk-link14-01 |
-| 7. Contributing | **not cited yet**; staged as VED17, VED18 |
+| 7. Contributing | D14.263, D14.264 |
 | 8. Licence and third-party code | D4.48, D4.54, D4.55 |
 | Invariants | **not cited yet**; staged as VED19 |
 | Pitfalls | **not cited yet**; staged as VDD2 |
 | How to change it | **not cited yet**; staged as VED20 |
-| How to check | **not cited yet**; staged as VED21 |
+| How to check | D14.265 |
 | In flux at the pin | **not cited yet**; staged as VED22 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-02 |
 | Not covered | **not cited yet**; staged as expert-dxvk-link14-02 |
@@ -109,14 +109,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. Uploads: staging and the unbound buffer | D14.141, D14.142 |
 | 9. Samplers | D14.143, D14.144 |
 | 10. Formats | **not cited yet**; staged as VHD1 |
-| 11. Descriptors, the resource side | **not cited yet**; staged as VHD2, VHD3, VHD4 |
-| · 11.1 Which binding model | **not cited yet**; staged as VHD2 |
-| · 11.2 Legacy pools | **not cited yet**; staged as VHD3 |
-| · 11.3 How a draw writes descriptors | **not cited yet**; staged as VHD4 |
+| 11. Descriptors, the resource side | (inside it) |
+| · 11.1 Which binding model | D14.266 |
+| · 11.2 Legacy pools | D14.267 |
+| · 11.3 How a draw writes descriptors | D14.268, D14.269 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-04 |
 | Pitfalls | D12.178, D14.14, D14.46 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-04 |
-| How to check | **not cited yet**; staged as VHD5 |
+| How to check | D14.270, D14.271 |
 | In flux at the pin | **not cited yet**; staged as VGD3 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-04 |
 | Not covered | D12.455 |
@@ -131,8 +131,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as VHD7 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-04 |
-| 3. What a shader is at the pin | **not cited yet**; staged as VHD10, VHD8, VHD9 |
-| 4. The shader cache (dxvk_shader_cache.cpp) | **not cited yet**; staged as VHD11, VHD12, VHD13, VHD14 |
+| 3. What a shader is at the pin | D14.272 |
+| 4. The shader cache (dxvk_shader_cache.cpp) | D14.273, D14.274, D14.275, D14.276 |
 | 5. Pipeline layouts and the binding model (dxvk_pipelayout.) | D14.228 |
 | 6. Graphics pipelines: state, instances, libraries | D14.229, D14.230, D14.231 |
 | 7. When a draw stalls | D14.232, D14.233, D14.234 |

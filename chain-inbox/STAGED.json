@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1064,
+  "data": 1046,
   "logic": 131,
   "open": 147,
-  "checked_src": 549,
+  "checked_src": 532,
   "checked_repo": 70,
   "contradictions": 5
  },
@@ -12872,66 +12872,9 @@
      "contradicts": []
     },
     {
-     "id": "VED6",
-     "kind": "D",
-     "line": 41,
-     "text": "DXVK's `version.h` takes `DXVK_VERSION` from `git describe --dirty=+`, and the instance logs it first, at info level, as 'DXVK: <version>' (`dxvk_instance.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "What is generated",
-       "found_at_line": 110
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"What is generated\"",
-     "belongs_to": "link 14; adds to D14.15 and D14.32: an info-level run names the DXVK version that ran (2.4.1-gplasync or another)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.15",
-      "D14.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VED7",
-     "kind": "D",
-     "line": 42,
-     "text": "DXVK's own GLSL shaders are compiled at build time with `glslang --target-env vulkan1.3`; most internal shaders (clears, copies, blits, resolves) were rewritten in February 2026 to be built at run time with the dxbc-spirv IR (`756c3246`, first in 3.0); only present, cursor, mip generation, a dummy fragment shader and the HUD remain GLSL.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "What is generated",
-       "found_at_line": 110
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"What is generated\"",
-     "belongs_to": "link 14; adds to D14.20",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.20"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED8",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "DXVK's history from 1 Jan to 2 Dec 2026: 901 commits and no merge commits; prefixes `[dxvk]` 416, `[d3d9]` 217, `[meta]` 96 (68 of them 'Update dxbc-spirv'), `[d3d11]` 46, `[util]` 42, `[dxgi]` 21, `[d3d8]` 17; one author wrote 688, the next two 82 and 40.",
      "label": "[doc]",
      "labels": [
@@ -12957,7 +12900,7 @@
     {
      "id": "VED9",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "DXVK's COM objects keep two counts, the one the game sees and a private one; an object is deleted only when the private count reaches zero, so DXVK can keep objects the game has released (`com_object.h`).",
      "label": "[doc]",
      "labels": [
@@ -12981,37 +12924,9 @@
      "contradicts": []
     },
     {
-     "id": "VED10",
-     "kind": "D",
-     "line": 45,
-     "text": "In DXVK's Windows builds `dxvk::thread` wraps Win32 threads, `dxvk::mutex` is an SRW lock ('implemented with futex in wine') and `ThreadPriority::Lowest` becomes `THREAD_PRIORITY_LOWEST`; only native Linux builds map it to `SCHED_IDLE` (`thread.cpp`, `thread.h`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "Threads and locks",
-       "found_at_line": 163
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Threads and locks\"",
-     "belongs_to": "link 14; refines D14.18: on the phone the compile workers' priority is whatever Wine makes of Win32's lowest priority [inferred]",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED11",
      "kind": "D",
-     "line": 46,
+     "line": 43,
      "text": "DXVK's spin locks probe 200 times between yields (2,000 for the recursive lock), using `_mm_pause` on x86 and the `yield` instruction on ARM64 (`sync_spinlock.h`).",
      "label": "[doc]",
      "labels": [
@@ -13037,7 +12952,7 @@
     {
      "id": "VED12",
      "kind": "D",
-     "line": 47,
+     "line": 44,
      "text": "DXVK's device, Direct3D 11 immediate context, swap chain and Direct3D 9 device destructors return early when `RtlDllShutdownInProgress` says the process is exiting, because their worker threads are already gone.",
      "label": "[doc]",
      "labels": [
@@ -13061,37 +12976,9 @@
      "contradicts": []
     },
     {
-     "id": "VED13",
-     "kind": "D",
-     "line": 48,
-     "text": "`DXVK_LOG_LEVEL` takes `trace`, `debug`, `info` (the default), `warn`, `error` and `none` (`Logger::getMinLogLevel()`, the same six in 2.4.1); each line carries a prefix such as 'info:  ' or 'warn:  '.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "Logging",
-       "found_at_line": 181
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Logging\"",
-     "belongs_to": "link 14; corrects D14.31, which lists five levels and leaves out `trace`",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.31"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED14",
      "kind": "D",
-     "line": 49,
+     "line": 45,
      "text": "Under Wine DXVK writes its log through ntdll's `__wine_dbg_output`; it writes a file `<exe>_<component>.log` only when `DXVK_LOG_PATH` names a folder (or, outside Wine, always), `DXVK_LOG_PATH=none` disables files, and on Windows without Wine it writes nothing to stderr.",
      "label": "[doc]",
      "labels": [
@@ -13117,38 +13004,9 @@
      "contradicts": []
     },
     {
-     "id": "VED15",
-     "kind": "D",
-     "line": 50,
-     "text": "DXVK reads user options from `$DXVK_CONFIG_FILE`, else `dxvk.conf` in the working directory, then the `;`-separated `DXVK_CONFIG`; built-in profiles match the executable path by case-insensitive extended regular expression, Steam Deck profiles first when `SteamDeck=1`, and log 'Found built-in config:'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "The config store",
-       "found_at_line": 185
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"The config store\"",
-     "belongs_to": "link 14; adds to D14.30 and S14.3",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.30",
-      "S14.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED16",
      "kind": "D",
-     "line": 51,
+     "line": 46,
      "text": "DXVK's `Config::merge()` inserts without overwriting, so the configuration merged first wins; a `Tristate` option forces a detected default only when the user set True or False.",
      "label": "[doc]",
      "labels": [
@@ -13174,66 +13032,9 @@
      "contradicts": []
     },
     {
-     "id": "VED17",
-     "kind": "D",
-     "line": 52,
-     "text": "DXVK's issue forms disable blank issues and require the tick 'I have not copy-pasted an LLM-generated response into the description.'; the bug form asks for GPU, driver, Wine version, DXVK version, an apitrace and a full Proton or Wine log.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 221
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 7",
-     "belongs_to": "link 14; adds to D14.34 and B14.7: what the owner's report of the four slips must carry",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "B14.7",
-      "D14.34"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VED18",
-     "kind": "D",
-     "line": 53,
-     "text": "DXVK's CI (`artifacts.yml`, `test-build-windows.yml`) builds on every push and pull request and runs no tests: green CI means it compiles.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 221
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 7",
-     "belongs_to": "link 14; new: a CI artifact (D14.42) is untested by DXVK itself",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.42"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED19",
      "kind": "D",
-     "line": 54,
+     "line": 47,
      "text": "One DXVK class holds a `std::thread` rather than `dxvk::thread`: `DxvkDescriptorCopyWorker` (`dxvk_descriptor_worker.h`); every other shared thread or lock uses the `dxvk::` types.",
      "label": "[doc]",
      "labels": [
@@ -13259,7 +13060,7 @@
     {
      "id": "VED20",
      "kind": "D",
-     "line": 55,
+     "line": 48,
      "text": "A DXVK app profile is an entry in `g_profiles` in `src/util/config/config.cpp`, committed as `[util] …` with a comment naming the game; an info-level log then shows 'Found built-in config:' and its options.",
      "label": "[doc]",
      "labels": [
@@ -13285,38 +13086,9 @@
      "contradicts": []
     },
     {
-     "id": "VED21",
-     "kind": "D",
-     "line": 56,
-     "text": "The note's check for which Vulkan DLL DXVK loaded and which version ran is `DXVK_LOG_LEVEL=info`, filtering lines that begin 'info:  DXVK' or 'info:  Vulkan'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 258
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"How to check\"",
-     "belongs_to": "link 14; adds to S14.1 and B14.1",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "B14.1",
-      "S14.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED22",
      "kind": "D",
-     "line": 57,
+     "line": 49,
      "text": "DXVK's ARM64EC work came in autumn 2026 (cross file and CI 17 Sep; hot-patch marks 20 Aug and Nov; architecture detection and NEON 20 Nov); the 64-bit package folder was `x86/` only between `1015c599` (17 Sep) and `9e57fa0b` (21 Nov), so the 3.1.1 and 3.2 tags both ship `x64/`.",
      "label": "[doc]",
      "labels": [
@@ -13344,7 +13116,7 @@
     {
      "id": "VEL1",
      "kind": "L",
-     "line": 63,
+     "line": 55,
      "text": "The first info-level DXVK run on the phone (S14.1) settles which DXVK version GameNative unpacked, which D14.15 could only infer: the 'DXVK:' line comes before any device line.",
      "from_chain": [
       "D14.15",
@@ -13363,7 +13135,7 @@
     {
      "id": "VEL2",
      "kind": "L",
-     "line": 64,
+     "line": 56,
      "text": "A `dxvk.conf` or `DXVK_CONFIG` entry for GTA V beats the built-in 'GTA V performance issues' profile, so an A/B of `d3d11.cachedDynamicResources` must state the user value on both arms.",
      "from_chain": [
       "D14.30",
@@ -13381,7 +13153,7 @@
     {
      "id": "VEL3",
      "kind": "L",
-     "line": 65,
+     "line": 57,
      "text": "Whether the compile workers run truly in the background on the phone depends on how Wine maps `THREAD_PRIORITY_LOWEST` to Linux; D14.18's 'lowest priority' is the Win32 request, not a measured scheduling class.",
      "from_chain": [
       "D14.18"
@@ -13397,7 +13169,7 @@
     {
      "id": "VEO1",
      "kind": "O",
-     "line": 71,
+     "line": 63,
      "text": "What scheduling priority DXVK's compile workers get on the phone under GameNative's Wine (nice value or class of the `dxvk-shader-*` threads)",
      "how": "During a GTA V session, `adb shell ps -T -o tid,ni,cls,name -p <wine pid>` and look at the DXVK worker threads",
      "needs": "the phone, wireless adb",
@@ -14578,120 +14350,9 @@
      "contradicts": []
     },
     {
-     "id": "VHD2",
-     "kind": "D",
-     "line": 37,
-     "text": "`dxvk.enableDescriptorUpdateTemplates` (a137f784, 13 Jul 2026, first in 3.0.2) switches DXVK's legacy descriptor writes to update templates; `dxvk_options.cpp` reads it with a default of false, so the header's `env::is32BitHostPlatform()` initialiser in `dxvk_options.h` never takes effect.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/03-memory-and-resources.md",
-       "section": "11.1",
-       "heading": "",
-       "found_at_line": 214
-      }
-     ],
-     "source_text": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 11.1",
-     "belongs_to": "link 14; a legacy-path option for both Adreno drivers (D14.7); off unless set; untested on the phone",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD3",
-     "kind": "D",
-     "line": 38,
-     "text": "DXVK's legacy descriptor pools (`createDescriptorPool()`, pin 736e80bedeb4) hold 1,024 sets each, with 2,048 uniform buffers, 512 sampled images, uniform texel buffers and storage buffers, and 256 storage images and storage texel buffers; 84c34155 (28 Jun 2026, first in 3.0.1) raised the storage-image and storage-texel-buffer counts from a sixty-fourth to a quarter. Pools are reset whole once the command lists that used them complete; DXVK_HUD's `descriptors` item shows pools and sets.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/03-memory-and-resources.md",
-       "section": "11.2",
-       "heading": "",
-       "found_at_line": 218
-      }
-     ],
-     "source_text": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 11.2",
-     "belongs_to": "link 14; the pool sizing both Adreno drivers get; a UAV-heavy game makes fewer pools on 3.0.1 and later",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD4",
-     "kind": "D",
-     "line": 39,
-     "text": "On DXVK's legacy path every descriptor set dirtied since the last draw is allocated fresh and written in full (`updateDescriptorSetsBindings()`), so a game that changes one texture slot pays for the whole set of that stage; `dxvk.enableImplicitResolves` (default true) resolves a multisampled view bound to a single-sample binding.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/03-memory-and-resources.md",
-       "section": "11.3",
-       "heading": "",
-       "found_at_line": 222
-      }
-     ],
-     "source_text": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 11.3",
-     "belongs_to": "link 14; the dxvk-cs cost both Adreno drivers carry for binding changes (legacy model, D14.7)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD5",
-     "kind": "D",
-     "line": 40,
-     "text": "DXVK_HUD's memory items (pin 736e80bedeb4): `memory` (each heap as Vidmem or Sysmem with MB and percent of budget; one Vidmem heap on a phone), `allocations` (every chunk and its used pages: fragmentation and dead chunks), `descriptors` (legacy pools and sets). One-fault switches: `dxvk.enableMemoryDefrag = False`, `dxvk.zeroMappedMemory = True`, `dxvk.enableUnifiedImageLayouts = False`. A `DXVK_DEBUG=capture` capture labels defragmentation copies 'Memory defrag'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/03-memory-and-resources.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 257
-      }
-     ],
-     "source_text": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"How to check\"",
-     "belongs_to": "link 14; adds to S14.2 and S14.6: a memory HUD string and three switches for a memory or corruption fault",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.2",
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VHD7",
      "kind": "D",
-     "line": 41,
+     "line": 37,
      "text": "DXVK (pin 736e80bedeb4) passes `VK_NULL_HANDLE` as the pipeline cache to every `vkCreateGraphicsPipelines` and `vkCreateComputePipelines` call (`dxvk_graphics.cpp`, `dxvk_compute.cpp`); compiled pipelines persist only in the driver's own disk cache.",
      "label": "[doc]",
      "labels": [
@@ -14717,65 +14378,9 @@
      "contradicts": []
     },
     {
-     "id": "VHD8",
-     "kind": "D",
-     "line": 42,
-     "text": "A DXVK 3.x shader (`DxvkIrShader`) is converted from DXBC to dxbc-spirv IR once, on a worker or, if the CS thread needs it first, on the CS thread (logged at debug level as '<name>: Early compile: …'); SPIR-V is generated anew for every pipeline that uses it and never stored.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 51
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 3",
-     "belongs_to": "link 14; refines D14.20: translation leaves the game thread, but per-pipeline SPIR-V generation stays on whichever thread compiles the pipeline",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.20"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD9",
-     "kind": "D",
-     "line": 43,
-     "text": "DXVK's device shader options (`determineShaderOptions()`, pin 736e80bedeb4): `LowerFtoI` and `LowerF32toF16` on every driver except RADV, `LowerConstantArrays` on every driver except RADV, NVK, Turnip, Honeykrisp, llvmpipe and ANV; Turnip at the Mesa pin reports `minStorageBufferOffsetAlignment` 4, so raw and structured buffers stay storage buffers.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 51
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 3",
-     "belongs_to": "link 14; refines D14.4 (Qualcomm's driver gets constant-array lowering, Turnip not); float-to-int lowering applies on both Adreno drivers",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VHD10",
      "kind": "D",
-     "line": 44,
+     "line": 38,
      "text": "Since February 2026 (first in 3.0) DXVK builds its copy, clear, blit and resolve meta shaders at run time in dxbc-spirv IR (`DxvkBuiltInShader`), with no float-control options; the present, cursor, mip-generation, HUD and dummy fragment shaders are still GLSL built at compile time.",
      "label": "[doc]",
      "labels": [
@@ -14799,123 +14404,9 @@
      "contradicts": []
     },
     {
-     "id": "VHD11",
-     "kind": "D",
-     "line": 45,
-     "text": "DXVK 3.x's shader cache directory is `DXVK_SHADER_CACHE_PATH`, else `%LOCALAPPDATA%` (Windows builds, so the Wine prefix's), else `$XDG_CACHE_HOME`, else `$HOME/.cache`, each with `dxvk` appended unless the variable was given; the files are `<16 hex digits>.dxvk.lut` and `.dxvk.bin`, named by an FNV-1a hash of the executable's name (`getDefaultFilePaths()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-     "belongs_to": "link 14; refines D14.19 (path) and D14.38 (the name hashes only `\\GTA5.exe`, confirmed: the second `find_last_of` starts at the slash it found)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.19",
-      "D14.38"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD12",
-     "kind": "D",
-     "line": 46,
-     "text": "DXVK opens both shader-cache files exclusively (`util::FileFlag::Exclusive`); if that fails, or the header's DXVK version differs ('Cache was created with DXVK version …, but current version is …. Discarding old cache.'), it truncates them and starts again; a second process with the same executable name therefore gets no cache. A read or checksum failure ('Failed to load cached shader') also truncates both files.",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-     "belongs_to": "link 14; confirms D14.19 (another version discards the cache) with the log lines to look for",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.19"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VHD13",
-     "kind": "D",
-     "line": 47,
-     "text": "DXVK's shader-cache writer thread (`dxvk-cache`) collects converted shaders in a local queue of 32 (`small_vector<…, 32u>` in `runWriter()`) and writes and flushes only when it is full or at shutdown; a 'flush on timeout' (9fbbc689) was reverted (788b37e1). A process that is killed loses up to 31 converted shaders plus whatever was still queued.",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-     "belongs_to": "link 14; on the phone Android killing GameNative is a normal way for a session to end, so the 3.x cache fills more slowly than one run suggests (VHL1)",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VHD14",
-     "kind": "D",
-     "line": 48,
-     "text": "DXVK takes the shader cache only if `DXVK_SHADER_CACHE` is not `0` and `DXVK_SHADER_DUMP_PATH` is empty (`dxvk_device.cpp`). A cache entry's key includes the device-derived shader options, so a driver change that flips one feature bit makes every old entry a miss; the files only grow by appending, with no pruning.",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 4",
-     "belongs_to": "link 14; refines L14.6: a switch between V30 and Qualcomm's driver starts the IR cache over too, and the old entries stay on disk",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "L14.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VHD15",
      "kind": "D",
-     "line": 49,
+     "line": 39,
      "text": "DXVK's push-data limits (`src/dxvk/dxvk_limits.h`, pin 736e80bedeb4): 256 bytes in total (`MaxTotalPushDataSize`), 32 shared by all graphics stages, 40 per stage, 16 reserved; in an Independent (GPL library) layout each stage's block is reserved at its maximum, in a Merged (optimised) layout the blocks are packed; samplers become 16-bit indices in push data when 8- and 16-bit push constants are supported.",
      "label": "[doc]",
      "labels": [
@@ -14944,7 +14435,7 @@
     {
      "id": "VHL1",
      "kind": "L",
-     "line": 55,
+     "line": 45,
      "text": "On the phone DXVK 3.x's IR cache fills more slowly than one run suggests: a session Android ends by killing GameNative loses up to the last 31 converted shaders, and a switch of driver or DXVK version starts the cache over. L14.6's 'judge each change on its second run' holds for the driver's pipeline cache; for 3.x's IR cache the second run after a clean exit is the safe one.",
      "from_chain": [
       "D14.19",
@@ -14963,7 +14454,7 @@
     {
      "id": "VHL2",
      "kind": "L",
-     "line": 56,
+     "line": 46,
      "text": "Upstream Turnip gives DXVK usable GPL (both properties), so with it a new state costs a fast link on dxvk-cs and the optimised pipeline follows on a worker; Qualcomm's stock driver has no GPL, so every new state and every compute shader's first dispatch compiles on dxvk-cs. Even on Turnip, GTA V's tessellated or geometry-shader draws and the fast-link exceptions still compile on dxvk-cs at first use.",
      "from_chain": [
       "D14.8",
@@ -14984,7 +14475,7 @@
     {
      "id": "VHL3",
      "kind": "L",
-     "line": 57,
+     "line": 47,
      "text": "`dxvk.enableGraphicsPipelineLibrary = True` on Turnip would stop all background optimised compiles (less worker heat, VHD18) at the price of slower fast-linked pipelines; it is the one DXVK switch that trades compile heat for GPU time, and nothing measures either side on the Adreno 830.",
      "from_chain": [
       "C14.8",
@@ -15001,7 +14492,7 @@
     {
      "id": "VHO1",
      "kind": "O",
-     "line": 63,
+     "line": 53,
      "text": "How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended.",
      "how": "List the file in the container's `drive_c/users/…/AppData/Local/dxvk` after each kind of exit, on a 3.x arm of O14.6.",
      "needs": "phone, a 3.x DXVK arm",
@@ -15010,7 +14501,7 @@
     {
      "id": "VHO2",
      "kind": "O",
-     "line": 64,
+     "line": 54,
      "text": "Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL.",
      "how": "The info-level log's 'Graphics pipeline libraries supported' line (O14.2), then DXVK_HUD's `compiler` item over a first pass of one area (O14.5).",
      "needs": "phone, game running",

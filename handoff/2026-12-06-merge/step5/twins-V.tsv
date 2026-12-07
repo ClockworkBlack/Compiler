@@ -14,3 +14,8 @@ UGD34	V20	UEL2, UED19	(staged)	same subject (Neural Fusion), not compared by V20
 TSD6	batch-V53.tsv	KPD8	(V16)	both give the 54,975 map count; keep one
 UGD21	V19	ULD7	(V18)	overlap named by V18's agent; fold only one
 UGD1	V19	ULD8	(V18)	overlap named by V18's agent; fold only one
+VND1	V42	VHD9, VID16	D14.249	the LowerFtoI and LowerF32toF16 flags; named by V38's agent
+ZBD18	V45	VHD9, VID16	D14.249	the same flags; named by V38's agent
+VND23	V42	VHD2	D14.266	enableDescriptorUpdateTemplates' commits and defaults; named by V38's agent
+YZD10	V47	VED17, QFD3	D14.263	DXVK's bug-form tick box; named by V37's and V38's agents
+YZD11	V47	QFD1	(V37)	DXVK's AGENTS.md; named by V37's agent
