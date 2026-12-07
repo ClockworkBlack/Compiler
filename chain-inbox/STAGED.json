@@ -2,8 +2,8 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 276,
-  "sections": 2476,
+  "slices": 277,
+  "sections": 2477,
   "data": 486,
   "logic": 37,
   "open": 21,
@@ -66668,6 +66668,39 @@
       "D18.154",
       "D18.155",
       "D18.72"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-step6/research-link11-step6.md",
+   "slice": "research-link11-step6",
+   "prefix": "ZR",
+   "title": "Step 6's corrections, link 11: four open items no first page had room for",
+   "sections": [
+    {
+     "section": "Wave 3's corrections",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/WAVE-3.md",
+       "section": "",
+       "heading": "The corrections",
+       "found_at_line": 19
+      }
+     ],
+     "staged_as": [
+      "ZRO1",
+      "ZRO2",
+      "ZRO3",
+      "ZRO4"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "O11.1",
+      "O11.10",
+      "O11.12",
+      "O11.9"
      ]
     }
    ],

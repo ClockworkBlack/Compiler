@@ -9,3 +9,5 @@
 /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-3.md
 /home/user/Compiler/handoff/2026-12-06-merge/step6/flagged-W3.tsv
 /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W3.json
+/home/user/Compiler/handoff/2026-12-06-merge/step6/W3-final-edits.jsonl
+/home/user/Compiler/handoff/2026-12-06-merge/step6/W3-new-lines.jsonl

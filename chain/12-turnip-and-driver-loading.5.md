@@ -145,7 +145,7 @@ Page 5 of [link 12](12-turnip-and-driver-loading.md), whose first page holds the
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
-| O12.33 | Each candidate Turnip's `platform-sdk-version`. Refines O12.13. | Each package's build recipe, or its extension list | desk; phone | 35 or more for V30 and V38 | D12.136, O12.1 |
+| O12.33 | Each candidate Turnip's `platform-sdk-version`. Refines O12.13. | Each package's build recipe, or its extension list | desk; phone | 35 or more for V30 and V38 [inferred]: Meson's default is 35 (D12.87), and whitebelyash's builder script passes 36 last (D12.144); but V30 and V38 are StevenMXZ's builds (D17.6, D12.28), whose recipes and build logs are unread | L12.32 and L12.81 (whether a zip hides maintenance5 and 6), O12.1 |
 | O12.34 | Whether GameNative's wrapper or the V30 build only cuts the device id to 16 bits, or replaces it. Refines O12.14. | Read the wrapper's source and V30's patches for `deviceID`; or a Vulkan device list with Turnip loaded without the wrapper, during test 1 | a desk read, or the phone with no game running | A cut to 16 bits is the simplest reading of 0x0001, but nothing read supports it yet [inferred] | Which layer set the probe's 0x0001 (L11.40); the revision itself is read (L11.26) |
 
 ## Where the detail is
