@@ -91,5 +91,16 @@
     "effort": "high",
     "time": "2026-12-07T21:55:32",
     "session_id": null
+  },
+  {
+    "n": 9,
+    "name": "Compiler \u00b7 resume 9 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-9.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T22:49:24",
+    "session_id": null,
+    "from_session_id": "session_01XRAVDPheNXdZPrY4a4MakN"
   }
 ]

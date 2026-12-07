@@ -23,6 +23,8 @@ The Max row is the one in force. It comes from one wave in a cloud container tha
 | 3 | 7 Dec, 22:12–22:21 | Claude Code, cloud session (resume 19) | wave B: 5 Opus/high verifiers, Y20–Y24 (J39–J47), all at once; the lead only waited and committed | 5 | notices 1,139,734 (194,427–256,167 each); logs 64,404,167 raw, 5,532,608 effective, $22.13 at list price, 388 requests (the lead 15 requests, 3,091,649 raw) | 53 % → 65 % (probe); the owner's check 65 % | 8 % → 10 % (probe); the owner's check 10 % (9 % after wave A) | notices 94,978 (87,672–103,612); effective 461,051 (425,585–502,964) | not trusted (2 points) | 2.4 five-hour (2.2–2.6), about 0.4 weekly |
 | 2+3 | 7 Dec, 22:01–22:21 | the two Claude Code waves together | 10 Opus/high verifiers | 10 | notices 2,339,183; effective 11,803,905; $47.21 | 39 % → 65 % | 6 % → 10 % (probe) | notices 89,968 (86,636–93,567); effective 453,996 (437,182–472,156) | not trusted (4 points, under 5): about 2.95M effective (2.36M–3.93M), ESTIMATED | 2.6 five-hour, about 0.4 weekly |
 | 4 | 7 Dec, 22:21–22:36 | Claude Code, cloud session (resume 19) | the lead alone, no agent: merge of the verdicts, two folds, 37 outside changes, check V42, regenerations, 376 tests, commits | 0 | logs 14,948,472 raw, 1,086,066 effective, $4.34 at list price, 61 requests (about 18,400 effective a request at a 250,000-token context) | 65 % → 67 % (probe) | 10 % → 10 % (probe) | effective about 543,000 (362,000–1,086,000 for a 2-point rise read as 1–3): too small a rise to calibrate, but inside rows 2–3's range | — | — |
+| 5 | 7 Dec, 22:37–22:47 | Claude Code, cloud session (resume 19) | wave C: fixer J48 (the verifiers' 18 notes) and one kit agent (fold.py's two faults, test first), both Opus/high | 2 | notices 397,727 (204,205 and 193,522); logs 23,099,996 raw, 2,104,300 effective, $8.42 at list price, 145 requests (the lead 16) | 67 % → 72 % (probe) | 10 % → 11 % (probe) | notices 79,545 (66,288–99,432); effective 420,860 (350,717–526,075) | — | 2.5 five-hour |
+| all | 7 Dec, 22:01–22:47 | the whole Claude Code span, waves A–C and the lead | 12 Opus/high agents and the lead's write | 12 | logs 15,286,755 effective (MEASURED, one span) | 39 % → 72 % (probe) | 6 % → 11 % (probe) | effective 463,235 (449,610–477,711) | **effective about 3.06M (2.55M–3.82M): the first weekly figure the skill trusts (5 points)** | 2.6 five-hour, about 0.4 weekly |
 
 The lead's own turns fall inside each row and are not counted in the tokens column, so each per-point figure is a little high (ESTIMATED: under 10 %). A weekly rise of 7 points is just above the 5 points the skill needs before it trusts a plan-% change; the 5-hour rise of 37 points is firm.
 
@@ -44,6 +46,11 @@ The lead's own turns fall inside each row and are not counted in the tokens colu
 ### What row 4 adds (ESTIMATED from MEASURED counts)
 
 - **The lead's own work is cheap beside an agent's**: 61 requests for the whole write cost about 1.1M effective tokens, about 2.4 five-hour points at the calibrated 454,000 a point (the probe read 2), less than one Opus verifier (2.6). Each lead request re-reads the lead's context (about 250,000 tokens here) at a tenth of the price, so a long lead session grows dearer request by request; the skill's fresh-session check weighs that against the cost of a new session's first reads.
+
+### What row 5 and the whole span add (ESTIMATED from MEASURED counts)
+
+- **The weekly window has now risen 5 points** (6 % → 11 % by the probe over 22:01–22:47 UTC): one weekly point holds about 3.06M effective tokens (2.55M–3.82M), so the week about 306M on Max. One weekly point is about 6.6 five-hour points, and a full 5-hour window (about 46M) about 15 weekly points: five full windows would use three quarters of the week.
+- **The 5-hour figure is steady across four spans**: 447,950, 461,051, about 543,000 (2 points, loose) and 420,860 effective tokens a point; the whole span gives 463,235. No significant difference between the waves (n = 2–4 a side, under the n ≥ 5 that `stats.py compare` needs).
 
 ## The test in Claude Code (next session)
 
