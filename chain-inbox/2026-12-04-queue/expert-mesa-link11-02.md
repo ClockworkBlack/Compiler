@@ -37,11 +37,6 @@ The finding that matters most for GTA V: a Turnip package built the way Mesa's A
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| WJL1 | No Mesa release up to 26.3.1 applies the firmware rollover workaround on KGSL, and its working form reaches a release only with 27.0 unless someone adds a trailer or picks it by hand; a Turnip built from `main` after 12 Nov 2026 is the only package that has it [inferred]. | WJD10, WJD13 | link 12; adds to L12.3, L12.21 |
-| WJL2 | D12.67's "only a VPC typo fix has a stable trailer" is true of main's Oct–Nov A8xx fixes that were not yet released: `5b2db4b8e3e` (the 1 GiB descriptor fix) also carries `Fixes:` and is already in 26.3.0 (D12.10), and the KGSL repair `baa85bd0782` carries one too (D12.66's staged fix). | WJD12, WJD13 | link 12; qualifies D12.67; L12.3 stands |
-| WJL3 | The allow list uses the API level the package was built for, not the phone's: a strict Turnip package built below 35 hides `maintenance5`, `maintenance6` and `load_store_op_none` and so cannot run current DXVK (GTA V Legacy), and one built for 36 still hides `maintenance8` and `maintenance9`; `-Dandroid-strict=false` removes the filter [inferred from both sources]. | WJD20, WJD21, WJD22 | link 12 (link 14); a must line for O12.1's probes |
-| WJL4 | A Turnip device loss in a GameNative game leaves only the KGSL reset status and errno; `MESA_VK_ABORT_ON_DEVICE_LOSS=1` in the container's environment would turn the first loss into an abort with a native backtrace, a cheaper first step than flushall for locating it [inferred]. | WJD3, WJD6, WID8 | link 12 (link 17); adds to L12.11, S12.8 |
-| WJL5 | Under KGSL the phone has no GPU performance counters (WID6), so the ir3 statistics from pipeline executable properties are the only per-shader cost numbers a Turnip A/B can read, and they are proxies, not frame times [inferred]. | WJD19, WID6 | link 12; with O11.13 |
 
 ## Open items
 

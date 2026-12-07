@@ -162,7 +162,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-link19.md
 
@@ -463,7 +463,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 3 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 3 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
@@ -477,7 +477,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 1 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 1 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -771,7 +771,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 3 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 

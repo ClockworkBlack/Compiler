@@ -36,7 +36,6 @@ How Dolphin brings up Vulkan on the Fold 7 and which of its driver-bug rows matc
 |---|---|---|---|
 | QKL1 | After a driver A/B in Dolphin (system driver against Turnip, or a driver update across `0x802bc000`), the specialised-shader cache of the other arm can be reused when the host-config bits agree; delete the game's files in `Cache/Shaders` before judging colours or stutter on the new arm | QKD17, QKD12, D19.2 | link 19: a step for O19.2's driver A/B |
 | QKL2 | Dolphin's unrestricted depth range is off on the Fold 7 whichever driver runs, by the extension lists of other Adreno 830 devices: neither driver offers both extensions. A depth difference between the two drivers in NFL Street comes from D32F against D24_S8 (QKD6), not from this path | QKD21, QKD24, QKD25, QKD6 | link 19: narrows L19.4's sources of a driver difference |
-| QKL3 | Dolphin asks for Vulkan 1.2 only, so a Turnip build's Android strictness or SDK level (QFD9 of `expert-link14`) cannot hide anything Dolphin needs | QKD1 | link 19, link 12: unlike DXVK, Dolphin is safe on any Turnip that loads |
 
 ## Open items
 

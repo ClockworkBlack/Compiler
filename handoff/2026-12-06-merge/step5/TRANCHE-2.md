@@ -85,10 +85,10 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 - **Kept staged for later premises** (`waiting-V.tsv`): KPL1 (V22), TQL1 (V66), QOL2 (V60, V61), NUL1 (V48), WFL2 (V33), WGL1 (V34), TCL5 (V52), KVL1 (V55); UFD6 and UFD8, checkable at the S25+ kernel mirror's raw files (path in the file).
 - **Twins in later batches** (`twins-V.tsv`): TCD9 (V52), TYD1 and UGD36 (V53), TSD6, and any the duplicate check finds.
 
-## Wave 4 (V22–V28), 7 Dec: in progress
+## Wave 4 (V22–V28), 7 Dec
 
-- **Folded so far:** V22, V24, V25 and V27, one commit a batch; `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after each. **Reviewed and folded next:** V23, V26 and V28 (their agents have finished; decision files in `out-V23`, `out-V26`, `out-V28`).
-- **Budget:** weekly 54 % (start of the session) to 56 % after all seven agents and four folds, MEASURED by `token_counter.py limits --probe`: about 2 points, under the wave's 4. The owner chose Make It Go for waves 4–10 with the whole-queue budget (28 points).
+- **Result:** 120 folded, 29 held as standing lines, 93 kept staged, one commit a batch; `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after each. V22, V24, V25 and V27 were folded in the first session, V26, V28 and V23 in the next (resume 5), whose fix to `lead-commit.sh` moved the session-link check out of the commit message's heredoc (an apostrophe there had stopped the commit).
+- **Budget:** weekly 54 % (start of the session) to 56 % after all seven agents and four folds, and still 56 % after the last three folds (resume 5), MEASURED by `token_counter.py limits --probe`: about 2 points, under the wave's 4. The owner chose Make It Go for waves 4–10 with the whole-queue budget (28 points).
 - **The lead's scripts** are now kept here: `lead-fold.sh` (`dry B [deferred files]`, then `write B`) and `lead-commit.sh B` (message on stdin; set `CLAUDE_SESSION_URL` first).
 
 | Batch | Folded | Held | Kept staged | Lead's changes |
@@ -99,3 +99,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V27 | 13 | 3 | 18 | WJD19 folds only its statistics sentence; WJD28 kept staged as out of scope |
 | V26 | 19 | 4 | 11 | WJD9 kept staged as wrong in part (26.1.0 already dropped the forced flushall: D12.8, D12.210); WJD16 kept staged as out of scope (as WUD20); WJD13's seven commits recomputed at the pin |
 | V28 | 29 | 4 | 3 | UHD12 folds as a refinement of D11.226 (the GMEM-mode 16 KiB colour cache was in the chain only as an unnamed term of D11.53); UHL7 and UKL1 folded from deferred-V22; TKL1 deferred again (deferred-V28, waits for TKD1 in V52) |
+| V23 | 17 | 10 | 7 | QFD9 kept staged as out of scope (it adds only `c_android_condition()` to D12.136); UFL2, UHL5 and WKL4 fold now that UED5, UHD30, UHD31, WJD10 and WJD12 are in |

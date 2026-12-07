@@ -3089,26 +3089,6 @@
    "from": "QKD21, QKD24, QKD25, QKD6"
   },
   {
-   "id": "QKL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin asks for Vulkan 1.2 only, so a Turnip build's Android strictness or SDK level (QFD9 of `expert-link14`) cannot hide anything Dolphin needs",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19, link 12: unlike DXVK, Dolphin is safe on any Turnip that loads",
-   "links": [
-    12,
-    19
-   ],
-   "touches": [],
-   "from": "QKD1"
-  },
-  {
    "id": "QLD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -9972,39 +9952,10 @@
    "from": ""
   },
   {
-   "id": "VHD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.10, D8.27, L14.18: compare before folding in"
-   ],
-   "text": "Turnip on Android (Mesa pin d6cc2dc2e495) reports sparse binding, buffer and image residency and aliasing only when the kgsl kernel supports virtual buffer objects (`has_sparse = kgsl_is_virtual_bo_supported(fd)`, `has_sparse_prr = has_sparse` in `tu_knl_kgsl.cc`), and then also exposes a sparse-capable queue family.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"Not covered\"",
-   "belongs_to": "link 14 and links 12, 15; the probe's working tiled resources on Turnip (D8.27) imply the Fold 7's kgsl supports virtual objects, which also lets DXVK keep its sparse features (D14.10, L14.18)",
-   "links": [
-    8,
-    12,
-    14
-   ],
-   "touches": [
-    "D14.10",
-    "D8.27",
-    "L14.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "VHD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10029,7 +9980,7 @@
    "id": "VHD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10054,7 +10005,7 @@
    "id": "VHD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10079,7 +10030,7 @@
    "id": "VHD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10100,7 +10051,7 @@
    "id": "VHD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10126,7 +10077,7 @@
    "id": "VHD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10152,7 +10103,7 @@
    "id": "VHD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10174,7 +10125,7 @@
    "id": "VHD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10200,7 +10151,7 @@
    "id": "VHD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10226,7 +10177,7 @@
    "id": "VHD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10247,7 +10198,7 @@
    "id": "VHD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10268,7 +10219,7 @@
    "id": "VHD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10293,7 +10244,7 @@
    "id": "VHD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10311,38 +10262,10 @@
    "from": ""
   },
   {
-   "id": "VHD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.32, L14.5, O14.2: compare before folding in"
-   ],
-   "text": "DXVK can use GPL only when the driver has `graphicsPipelineLibrary`, reports `graphicsPipelineLibraryIndependentInterpolationDecoration` ('no client API provides interpolation qualifiers in vertex shaders') and the option is not False (`DxvkDevice::canUseGraphicsPipelineLibrary()`). Turnip at the Mesa pin d6cc2dc2e495 sets both properties (`tu_device.cc`: fast linking and independent interpolation true).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 7",
-   "belongs_to": "link 14 and link 12; refines L14.5: upstream Turnip passes; whether V30 does is the log line of D14.32 (O14.2)",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.32",
-    "L14.5",
-    "O14.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "VHD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10368,7 +10291,7 @@
    "id": "VHD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10389,7 +10312,7 @@
    "id": "VHD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10416,7 +10339,7 @@
    "id": "VHD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10437,7 +10360,7 @@
    "id": "VHD25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10458,7 +10381,7 @@
    "id": "VHD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10479,7 +10402,7 @@
    "id": "VHL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10502,7 +10425,7 @@
    "id": "VHL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10526,7 +10449,7 @@
    "id": "VHL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10548,7 +10471,7 @@
    "id": "VHO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:75",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:73",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10570,7 +10493,7 @@
    "id": "VHO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:76",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10614,36 +10537,10 @@
    "from": ""
   },
   {
-   "id": "VID2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.9: compare before folding in"
-   ],
-   "text": "Upstream Turnip (Mesa pin d6cc2dc2e495, `tu_device.cc`) offers `extendedDynamicState3DepthClipEnable`, `…SampleMask`, `…RasterizationSamples` and `…AlphaToCoverageEnable`, so the EDS3 cases that stop DXVK from fast-linking (VHD21 of `expert-dxvk-link14-04`) do not arise there; it also offers `pipelineCreationCacheControl` and `shaderModuleIdentifier`, with which DXVK rebuilds a library from its module identifier first (`VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT`), skipping SPIR-V generation when the driver's cache has it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 12",
-   "belongs_to": "link 14 and link 12; refines D14.9 (Turnip lists EDS3) with the four states DXVK uses; Qualcomm's stock builds lack EDS3 (D14.9)",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "VID3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10669,7 +10566,7 @@
    "id": "VID4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10695,7 +10592,7 @@
    "id": "VID5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10716,7 +10613,7 @@
    "id": "VID6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10741,7 +10638,7 @@
    "id": "VID7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10762,7 +10659,7 @@
    "id": "VID8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10787,7 +10684,7 @@
    "id": "VID9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10812,7 +10709,7 @@
    "id": "VID10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10830,32 +10727,10 @@
    "from": ""
   },
   {
-   "id": "VID11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK passes float rounding and denormal modes to dxbc-spirv only when the device has independent denormal modes, round-to-nearest-even for f32 and f32 denormal flush (`DxvkIrShader::getCode()`; the comment cites a ~20 % loss on Nvidia from RTE alone), and float_controls2 only inside that case. Turnip at the Mesa pin advertises independence ALL, RTE and flush for f32, `shaderFloatControls2` and `shaderFloat16`; on A8XX chips, the A830 among them (`freedreno_devices.py`), it preserves f16 denormals instead of flushing them.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), section 6",
-   "belongs_to": "link 14 and link 12; on upstream Turnip DXVK 3.x's shaders carry explicit float modes; Qualcomm's .39 properties unread (VIO2)",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VID12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10880,7 +10755,7 @@
    "id": "VID13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10901,7 +10776,7 @@
    "id": "VID14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -10926,7 +10801,7 @@
    "id": "VID15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10947,7 +10822,7 @@
    "id": "VID16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10968,7 +10843,7 @@
    "id": "VID17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10989,7 +10864,7 @@
    "id": "VIL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11013,7 +10888,7 @@
    "id": "VIL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11036,7 +10911,7 @@
    "id": "VIL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11060,7 +10935,7 @@
    "id": "VIL4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11082,7 +10957,7 @@
    "id": "VIO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:67",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11103,7 +10978,7 @@
    "id": "VIO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18545,32 +18420,10 @@
    "from": ""
   },
   {
-   "id": "QED7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX's `SetupEnvironmentVariableValues()` (`Source/Windows/Common/EnvironmentVariablesHandling.cpp`, called from both modules' process start) sets `tu_override_uncached_as_cache_coherent=true` through Wine's `__wine_set_unix_env` when that variable is unset; the variable therefore lives on the Unix side and is not in the Windows environment a probe prints",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-   "belongs_to": "link 12, link 13: a Turnip option the container never shows",
-   "links": [
-    12,
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:24",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18588,52 +18441,10 @@
    "from": ""
   },
   {
-   "id": "QED9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On KGSL, Turnip's `has_cached_coherent_memory` is probed with `kgsl_is_memory_type_supported()` using `KGSL_MEMFLAGS_IOCOHERENT` (`src/freedreno/vulkan/tu_knl_kgsl.cc`); if the kernel refuses, the option has no effect. It never affects Qualcomm's own driver",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-   "belongs_to": "link 12: whether the Fold 7's KGSL accepts IOCOHERENT is unread",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QED10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Mesa option came in commit `103887766cb` (authored 1 May 2026, committed 8 May 2026) and moved to the generated drirc in `aa26be6ea94` (committed 2 Jun 2026); both are in the 26.2 branch point. FEX began setting it in `b7bfbc3fc` (8 May 2026, \"Windows: Setup `tu_override_uncached_as_cache_coherent` inside of dlls\")",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5 (gives the author date 1 May)",
-   "belongs_to": "link 12: a Turnip needs Mesa main of 8 May 2026 or later, or 26.2, for the option",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QED11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:27",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18651,33 +18462,10 @@
    "from": ""
   },
   {
-   "id": "QEL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's default Turnip Gen8 V30 is Mesa main of 25 Apr 2026 plus 15 fork commits; the uncached override was committed on 8 May, so V30 most likely ignores FEX's `tu_override_uncached_as_cache_coherent` unless a fork commit carries it, while a Banners-AIO of late November or V38 on a newer base would honour it. A driver A/B in GameNative therefore also changes how DXVK's host-visible memory is mapped",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12: adds a fourth difference to L12.4's list; O12.2 should note it",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.60",
-    "L12.4",
-    "O12.2"
-   ],
-   "from": "QED7, QED8, QED10, D12.60"
-  },
-  {
    "id": "QEL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:34",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18699,7 +18487,7 @@
    "id": "QEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18716,7 +18504,7 @@
    "id": "QEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18759,32 +18547,10 @@
    "from": ""
   },
   {
-   "id": "QFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's `AGENTS.md` forbids any trailer naming a tool or model (`Assisted-by:`, `Co-authored-by:`, `Co-developed-by:` or similar) and asks the agent to remind the author to disclose AI help in the merge request description; Mesa's `AGENTS.md` asks the opposite, the trailer `Assisted-by: LLM` on AI-developed commits",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-   "belongs_to": "link 14, link 12: a patch for DXVK and one for Mesa need opposite commit trailers",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QFD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18805,7 +18571,7 @@
    "id": "QFD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18826,7 +18592,7 @@
    "id": "QFD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:23",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18847,7 +18613,7 @@
    "id": "QFD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:24",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18873,7 +18639,7 @@
    "id": "QFD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:25",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18898,7 +18664,7 @@
    "id": "QFD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:26",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18923,7 +18689,7 @@
    "id": "QFD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:27",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18941,31 +18707,10 @@
    "from": ""
   },
   {
-   "id": "QFD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip enables `textureCompressionBC` on every chip except the A702 (`features->textureCompressionBC = !pdevice->info->props.is_a702`, `src/freedreno/vulkan/tu_device.cc`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-   "belongs_to": "link 12: the Adreno 830 passes DXVK's BC row natively on Turnip",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QFD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:29",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18990,7 +18735,7 @@
    "id": "QFL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:35",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19013,7 +18758,7 @@
    "id": "QFO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19032,7 +18777,7 @@
    "id": "QFO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19067,80 +18812,10 @@
    "from": ""
   },
   {
-   "id": "WIL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A `DEVICE_LOST` in GTA V on Turnip can be sorted from the log alone: \"GPU faulted or hung\" (a reset charged to this context), \"KGSL timestamp wait failed\" with `EPROTO`/`ENOENT`, or \"submit failed\"; an innocent reset caused by another app does not lose the device [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (link 15); what to read before any TU_DEBUG A/B (C12.7)",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [
-    "C12.7",
-    "D12.36"
-   ],
-   "from": "WID7, WID8, D12.36"
-  },
-  {
-   "id": "WIL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The probe's 11,327 MB heap (D12.56) is exactly upstream Turnip's 75 % rule on the phone's 15,103 MiB with no KGSL address-space cap, which confirms it came from Turnip's heap code; GTA V Enhanced on Turnip therefore has a hard GPU-allocation ceiling about 3.7 GiB below the stock driver's heap [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (link 15); turns D12.56's heap point from [inferred] into arithmetic on source",
-   "links": [
-    11,
-    12,
-    15
-   ],
-   "touches": [
-    "D11.21",
-    "D12.56"
-   ],
-   "from": "WID11, WID12, D12.56, D11.21"
-  },
-  {
-   "id": "WIL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip builds based on Mesa main between 25 Aug and 12 Nov 2026 ran on KGSL with the rollover flag silently dropped, so no 4 GiB workaround acted; V38 (base 19 Oct) and V39 (base 7 Nov) fall in that window, V30 (base 25 Apr) predates it, and only builds after 12 Nov carry both the working flag and its IB1-only scope [inferred]. A rare preemption-time wrong-IB hang is possible on V38/V39, not shown on any phone.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12; one more difference between V30 and V38 for O12.1's A/B",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.60",
-    "D12.69",
-    "O12.1"
-   ],
-   "from": "WID10, D12.60, D12.69"
-  },
-  {
    "id": "WIO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19289,123 +18964,10 @@
    "from": ""
   },
   {
-   "id": "WJL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "No Mesa release up to 26.3.1 applies the firmware rollover workaround on KGSL, and its working form reaches a release only with 27.0 unless someone adds a trailer or picks it by hand; a Turnip built from `main` after 12 Nov 2026 is the only package that has it [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12; adds to L12.3, L12.21",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.21",
-    "L12.3"
-   ],
-   "from": "WJD10, WJD13"
-  },
-  {
-   "id": "WJL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "D12.67's \"only a VPC typo fix has a stable trailer\" is true of main's Oct–Nov A8xx fixes that were not yet released: `5b2db4b8e3e` (the 1 GiB descriptor fix) also carries `Fixes:` and is already in 26.3.0 (D12.10), and the KGSL repair `baa85bd0782` carries one too (D12.66's staged fix).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12; qualifies D12.67; L12.3 stands",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.10",
-    "D12.66",
-    "D12.67",
-    "L12.3"
-   ],
-   "from": "WJD12, WJD13"
-  },
-  {
-   "id": "WJL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The allow list uses the API level the package was built for, not the phone's: a strict Turnip package built below 35 hides `maintenance5`, `maintenance6` and `load_store_op_none` and so cannot run current DXVK (GTA V Legacy), and one built for 36 still hides `maintenance8` and `maintenance9`; `-Dandroid-strict=false` removes the filter [inferred from both sources].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (link 14); a must line for O12.1's probes",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "O12.1"
-   ],
-   "from": "WJD20, WJD21, WJD22"
-  },
-  {
-   "id": "WJL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Turnip device loss in a GameNative game leaves only the KGSL reset status and errno; `MESA_VK_ABORT_ON_DEVICE_LOSS=1` in the container's environment would turn the first loss into an abort with a native backtrace, a cheaper first step than flushall for locating it [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (link 17); adds to L12.11, S12.8",
-   "links": [
-    12,
-    17
-   ],
-   "touches": [
-    "L12.11",
-    "S12.8"
-   ],
-   "from": "WJD3, WJD6, WID8"
-  },
-  {
-   "id": "WJL5",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Under KGSL the phone has no GPU performance counters (WID6), so the ir3 statistics from pipeline executable properties are the only per-shader cost numbers a Turnip A/B can read, and they are proxies, not frame times [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12; with O11.13",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "O11.13"
-   ],
-   "from": "WJD19, WID6"
-  },
-  {
    "id": "WJO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19528,47 +19090,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "WKL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A strict Turnip package built at Meson's default level (35) keeps `maintenance5`, `maintenance6` and `load_store_op_none` and can run current DXVK; the hiding of WJL3 needs a build that copied the documented 34 or set a lower level, so WJO1 reduces to reading each recipe's `platform-sdk-version` [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (link 14); narrows WJL3, WJO1",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [],
-   "from": "WKD8, WJD20, WJD21"
-  },
-  {
-   "id": "WKL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The pick rule explains the release gaps: `5b2db4b8e3e` names `f448ad3adf7`, which is in `26.3-branchpoint` (checked), so it was nominated and reached 26.3.0; `df911094d36` and `cc656a6ce1e` carry no trailer and are never nominated, so they reach 26.3.x only through a hand backport merge request, as L12.3 says for the others [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12; supports L12.3, WJL1",
-   "links": [
-    12
-   ],
-   "touches": [
-    "L12.3"
-   ],
-   "from": "WKD22, WJD10, WJD12"
   },
   {
    "id": "WLD1",
@@ -22255,33 +21776,10 @@
    "from": ""
   },
   {
-   "id": "YBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Turnip driver A/B for GTA V (V30 against a Banners-AIO or V38, O12.2) may also change how host memory is cached: FEX asks every Turnip for cached-coherent uncached memory, but only a Turnip built after Mesa's 1 May 2026 commit has the option, and V30 was built that day. Until V30's tree is read, a difference in that A/B cannot be put on the KGSL wait fix (YBD10) alone.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [
-    "D15.20",
-    "O12.2"
-   ],
-   "from": "YBD15, YBD10, D15.20, O12.2"
-  },
-  {
    "id": "YBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22298,7 +21796,7 @@
    "id": "YBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22315,7 +21813,7 @@
    "id": "YBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:52",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22605,34 +22103,10 @@
    "from": ""
   },
   {
-   "id": "YEL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A GTA V driver A/B (Turnip V30 against a Banners-AIO, or against Qualcomm's driver) changes the adapter description DXVK reports, and the game may then reset `settings.xml` to its defaults (800x600, VSync Half). Either add `-ignoreDifferentVideoCard` to the exec arguments, or pin the name with `DXVK_CONFIG` `dxgi.customDeviceDesc=…`, and in any case open Settings › Graphics after each driver change, or the A/B compares two different game settings.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 17 (and link 12)",
-   "links": [
-    7,
-    12,
-    17
-   ],
-   "touches": [
-    "D7.8",
-    "O12.2"
-   ],
-   "from": "YED1, YED2, D7.8, O12.2"
-  },
-  {
    "id": "YEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26697,36 +26171,10 @@
    "from": ""
   },
   {
-   "id": "JMD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.60, D12.66: compare before folding in"
-   ],
-   "text": "Mesa commits `1eda96238b` (\"tu: use struct u_cnd_monotonic for timeline_cond\", updating `kgsl_syncobj_wait()`) and `03cb1ebc72` (\"tu: use mtx_t for submit_mutex\"), both from merge request 47007 and both touching `src/freedreno/vulkan/tu_knl_kgsl.cc`, were written on 18 Nov 2026 but landed on Mesa main on 3 Dec 2026, the day of the pin (`d6cc2dc2e495`); no Mesa tag holds them yet. Their messages call them \"More cross-platform friendly\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), \"In flux at the pin\"",
-   "belongs_to": "link 12; adds to D12.60 (V30's base of 25 Apr has neither) and D12.66 (26.3.2's queue)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.60",
-    "D12.66"
-   ],
-   "from": ""
-  },
-  {
    "id": "JML1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26747,7 +26195,7 @@
    "id": "JMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30304,33 +29752,10 @@
    "from": ""
   },
   {
-   "id": "UFL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (D12.47)",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "D12.47",
-    "L3.22"
-   ],
-   "from": "D12.47, L3.22"
-  },
-  {
    "id": "UFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30351,7 +29776,7 @@
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30599,36 +30024,10 @@
    "from": "UHD1, UHD3, D18.27"
   },
   {
-   "id": "UHL5",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B12.6"
-   ],
-   "text": "A third-party Turnip carrying patches 0009 and 0014 would run the native mesh path by default on the Fold 7, never tested on an 830, through the 830's AQE firmware (`gen80000_aqe.fw`, not the 840's `gen80200_aqe.fw`), which nothing read shows accepts the mesh packet; the patch itself says a missing AQE path hangs the GPU. Such a build is not for this phone without `TU_EXPERIMENTAL` set to leave `mesh_native` out.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (B12.6)",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "B12.6",
-    "D11.36",
-    "D12.15"
-   ],
-   "from": "UHD30, UHD31, D12.15, D11.36"
-  },
-  {
    "id": "UHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36460,33 +35859,10 @@
    "from": ""
   },
   {
-   "id": "UZL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 12 (C12.1)",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C12.1",
-    "C3.1"
-   ],
-   "from": "UZD31, C12.1, C3.1"
-  },
-  {
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -48924,7 +48300,7 @@
   "expert": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 31,
+   "staged": 20,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
@@ -49026,7 +48402,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 222,
+   "staged": 219,
    "nothing to fold in": 0
   },
   "expert/fex": {

@@ -32,9 +32,6 @@ These sections describe how upstream Turnip (Mesa main at `d6cc2dc2e4`, 3 Dec 20
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| WIL1 | A `DEVICE_LOST` in GTA V on Turnip can be sorted from the log alone: "GPU faulted or hung" (a reset charged to this context), "KGSL timestamp wait failed" with `EPROTO`/`ENOENT`, or "submit failed"; an innocent reset caused by another app does not lose the device [inferred]. | WID7, WID8, D12.36 | link 12 (link 15); what to read before any TU_DEBUG A/B (C12.7) |
-| WIL2 | The probe's 11,327 MB heap (D12.56) is exactly upstream Turnip's 75 % rule on the phone's 15,103 MiB with no KGSL address-space cap, which confirms it came from Turnip's heap code; GTA V Enhanced on Turnip therefore has a hard GPU-allocation ceiling about 3.7 GiB below the stock driver's heap [inferred]. | WID11, WID12, D12.56, D11.21 | link 12 (link 15); turns D12.56's heap point from [inferred] into arithmetic on source |
-| WIL3 | Turnip builds based on Mesa main between 25 Aug and 12 Nov 2026 ran on KGSL with the rollover flag silently dropped, so no 4 GiB workaround acted; V38 (base 19 Oct) and V39 (base 7 Nov) fall in that window, V30 (base 25 Apr) predates it, and only builds after 12 Nov carry both the working flag and its IB1-only scope [inferred]. A rare preemption-time wrong-IB hang is possible on V38/V39, not shown on any phone. | WID10, D12.60, D12.69 | link 12; one more difference between V30 and V38 for O12.1's A/B |
 
 ## Open items
 

@@ -14,7 +14,7 @@ Drafted on 3 Dec 2026 from readers' extracts and checked line by line at the sou
 |---|---|
 | [2](13-wine-proton-fex.2.md) | D13.58–D13.167 · L13.25–L13.34 · O13.11–O13.15 |
 | [3](13-wine-proton-fex.3.md) | D13.168–D13.259 · L13.35–L13.53 · O13.16–O13.24 |
-| [4](13-wine-proton-fex.4.md) | D13.260–D13.298 · L13.54–L13.68 · O13.25–O13.29 |
+| [4](13-wine-proton-fex.4.md) | D13.260–D13.299 · L13.54–L13.68 · O13.25–O13.29 |
 
 ## How it works
 

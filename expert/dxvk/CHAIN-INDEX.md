@@ -2,15 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 10; not cited: 3.
-- Sections: 280; in the chain: 58; not cited yet: 222.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 222 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 12; not cited: 1.
+- Sections: 280; in the chain: 61; not cited yet: 219.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 219 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `04-pipelines-and-shaders.md`: Pipelines and shaders: how a D3D shader becomes a Vulkan pipeline, and when that stalls
-- `05-dxbc-spirv-compiler.md`: The dxbc-spirv shader compiler: DXBC and Shader Model 1–3 to IR to SPIR-V
 - `07-d3d9-and-d3d8.md`: The Direct3D 9 and Direct3D 8 front ends
 
 ## Files
@@ -121,7 +119,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to check | **not cited yet**; staged as VHD5 |
 | In flux at the pin | **not cited yet**; staged as VGD3 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-04 |
-| Not covered | **not cited yet**; staged as VHD6 |
+| Not covered | D12.455 |
 
 ### 04-pipelines-and-shaders.md
 
@@ -142,7 +140,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. Stage interface matching and the fix-ups | **not cited yet**; staged as VHD25 |
 | 10. Compute pipelines (dxvk_compute.cpp) | **not cited yet**; staged as VHD26 |
 | 11. Compiler workers (dxvk_pipemanager.cpp) | **not cited yet**; staged as VID1 |
-| 12. On a tile-based mobile driver | **not cited yet**; staged as VID2, VID3 |
+| 12. On a tile-based mobile driver | D14.184, D14.185 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-05 |
 | Pitfalls | **not cited yet**; staged as VID4, VID5 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-05 |
@@ -164,7 +162,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. What it replaced, and what changed for users | **not cited yet**; staged as VID10, VID9 |
 | 4. The IR (subprojects/dxbc-spirv/ir/ir.h, subprojects/dxbc-spirv/ir/ir.md) | **not cited yet**; staged as expert-dxvk-link14-05 |
 | 5. The passes, in the order legalizeIr() runs them | **not cited yet**; staged as VHD8 |
-| 6. The options DXVK passes, and why | **not cited yet**; staged as VID11, VID12 |
+| 6. The options DXVK passes, and why | D14.186, D14.187 |
 | 7. Hard semantics, as the code handles them | **not cited yet**; staged as VID12, VID13, VID14, VID15 … |
 | · Floating point, denormals, NaN | **not cited yet**; staged as VID13, VID14 |
 | · Integer division | **not cited yet**; staged as VID15 |

@@ -31,7 +31,6 @@ The GTA V settings themselves are already chain lines (D7.22, L7.24, D7.8, D17.3
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YEL1 | A GTA V driver A/B (Turnip V30 against a Banners-AIO, or against Qualcomm's driver) changes the adapter description DXVK reports, and the game may then reset `settings.xml` to its defaults (800x600, VSync Half). Either add `-ignoreDifferentVideoCard` to the exec arguments, or pin the name with `DXVK_CONFIG` `dxgi.customDeviceDesc=…`, and in any case open Settings › Graphics after each driver change, or the A/B compares two different game settings. | YED1, YED2, D7.8, O12.2 | link 17 (and link 12) |
 
 ## Open items
 

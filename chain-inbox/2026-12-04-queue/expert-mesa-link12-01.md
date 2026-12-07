@@ -44,8 +44,6 @@ Terms is not in this slice's plan; the glossary adds no phone fact.
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| WKL1 | A strict Turnip package built at Meson's default level (35) keeps `maintenance5`, `maintenance6` and `load_store_op_none` and can run current DXVK; the hiding of WJL3 needs a build that copied the documented 34 or set a lower level, so WJO1 reduces to reading each recipe's `platform-sdk-version` [inferred]. | WKD8, WJD20, WJD21 | link 12 (link 14); narrows WJL3, WJO1 |
-| WKL4 | The pick rule explains the release gaps: `5b2db4b8e3e` names `f448ad3adf7`, which is in `26.3-branchpoint` (checked), so it was nominated and reached 26.3.0; `df911094d36` and `cc656a6ce1e` carry no trailer and are never nominated, so they reach 26.3.x only through a hand backport merge request, as L12.3 says for the others [inferred]. | WKD22, WJD10, WJD12 | link 12; supports L12.3, WJL1 |
 
 ## Open items
 

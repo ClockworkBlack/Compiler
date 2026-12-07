@@ -192,7 +192,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 11): Dolphin's Vulkan start-up, its driver-bug table and the 2026 driver work
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 7 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 7 data, 2 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link12.md
 
@@ -367,14 +367,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's descriptors, shader cache and pipeline paths, and where a draw still stalls
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 26 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 24 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-05.md
 
 - **Title:** expert/dxvk, link 14: DXVK's compile workers on a tiler, its pipeline checks, and dxbc-spirv's options and shader math on Turnip
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 17 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 15 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-06.md
 
@@ -570,35 +570,35 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
 - **Labels used:** [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 10 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 7 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-link14.md
 
 - **Title:** expert, link 14: DXVK's rules for AI help, what DXVK at the pin needs from a driver, and the stack's invariants
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 11 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 9 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-mesa-link11-01.md
 
 - **Title:** expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 1 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link11-02.md
 
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 6 data, 5 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 
 - **Title:** expert/mesa, link 12: Mesa's tree, build options, CI and stable releases, as they bear on a Turnip package for the phone
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-02.md
 
@@ -843,7 +843,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 16 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 16 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
@@ -864,7 +864,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18.md
 

@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1246,
-  "logic": 168,
+  "data": 1236,
+  "logic": 151,
   "open": 147,
-  "checked_src": 665,
+  "checked_src": 655,
   "checked_repo": 75,
   "contradictions": 5
  },
@@ -915,21 +915,6 @@
      ],
      "belongs_to": "link 19: narrows L19.4's sources of a driver difference",
      "links": [
-      19
-     ]
-    },
-    {
-     "id": "QKL3",
-     "kind": "L",
-     "line": 39,
-     "text": "Dolphin asks for Vulkan 1.2 only, so a Turnip build's Android strictness or SDK level (QFD9 of `expert-link14`) cannot hide anything Dolphin needs",
-     "from_chain": [],
-     "from_staged": [
-      "QKD1"
-     ],
-     "belongs_to": "link 19, link 12: unlike DXVK, Dolphin is safe on any Turnip that loads",
-     "links": [
-      12,
       19
      ]
     }
@@ -14860,40 +14845,9 @@
      "contradicts": []
     },
     {
-     "id": "VHD6",
-     "kind": "D",
-     "line": 41,
-     "text": "Turnip on Android (Mesa pin d6cc2dc2e495) reports sparse binding, buffer and image residency and aliasing only when the kgsl kernel supports virtual buffer objects (`has_sparse = kgsl_is_virtual_bo_supported(fd)`, `has_sparse_prr = has_sparse` in `tu_knl_kgsl.cc`), and then also exposes a sparse-capable queue family.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/03-memory-and-resources.md",
-       "section": "",
-       "heading": "Not covered",
-       "found_at_line": 296
-      }
-     ],
-     "source_text": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"Not covered\"",
-     "belongs_to": "link 14 and links 12, 15; the probe's working tiled resources on Turnip (D8.27) imply the Fold 7's kgsl supports virtual objects, which also lets DXVK keep its sparse features (D14.10, L14.18)",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [
-      "D14.10",
-      "D8.27",
-      "L14.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VHD7",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "DXVK (pin 736e80bedeb4) passes `VK_NULL_HANDLE` as the pipeline cache to every `vkCreateGraphicsPipelines` and `vkCreateComputePipelines` call (`dxvk_graphics.cpp`, `dxvk_compute.cpp`); compiled pipelines persist only in the driver's own disk cache.",
      "label": "[doc]",
      "labels": [
@@ -14921,7 +14875,7 @@
     {
      "id": "VHD8",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "A DXVK 3.x shader (`DxvkIrShader`) is converted from DXBC to dxbc-spirv IR once, on a worker or, if the CS thread needs it first, on the CS thread (logged at debug level as '<name>: Early compile: …'); SPIR-V is generated anew for every pipeline that uses it and never stored.",
      "label": "[doc]",
      "labels": [
@@ -14949,7 +14903,7 @@
     {
      "id": "VHD9",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "DXVK's device shader options (`determineShaderOptions()`, pin 736e80bedeb4): `LowerFtoI` and `LowerF32toF16` on every driver except RADV, `LowerConstantArrays` on every driver except RADV, NVK, Turnip, Honeykrisp, llvmpipe and ANV; Turnip at the Mesa pin reports `minStorageBufferOffsetAlignment` 4, so raw and structured buffers stay storage buffers.",
      "label": "[doc]",
      "labels": [
@@ -14977,7 +14931,7 @@
     {
      "id": "VHD10",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Since February 2026 (first in 3.0) DXVK builds its copy, clear, blit and resolve meta shaders at run time in dxbc-spirv IR (`DxvkBuiltInShader`), with no float-control options; the present, cursor, mip-generation, HUD and dummy fragment shaders are still GLSL built at compile time.",
      "label": "[doc]",
      "labels": [
@@ -15003,7 +14957,7 @@
     {
      "id": "VHD11",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "DXVK 3.x's shader cache directory is `DXVK_SHADER_CACHE_PATH`, else `%LOCALAPPDATA%` (Windows builds, so the Wine prefix's), else `$XDG_CACHE_HOME`, else `$HOME/.cache`, each with `dxvk` appended unless the variable was given; the files are `<16 hex digits>.dxvk.lut` and `.dxvk.bin`, named by an FNV-1a hash of the executable's name (`getDefaultFilePaths()`).",
      "label": "[doc]",
      "labels": [
@@ -15032,7 +14986,7 @@
     {
      "id": "VHD12",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "DXVK opens both shader-cache files exclusively (`util::FileFlag::Exclusive`); if that fails, or the header's DXVK version differs ('Cache was created with DXVK version …, but current version is …. Discarding old cache.'), it truncates them and starts again; a second process with the same executable name therefore gets no cache. A read or checksum failure ('Failed to load cached shader') also truncates both files.",
      "label": "[inferred]",
      "labels": [
@@ -15061,7 +15015,7 @@
     {
      "id": "VHD13",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "DXVK's shader-cache writer thread (`dxvk-cache`) collects converted shaders in a local queue of 32 (`small_vector<…, 32u>` in `runWriter()`) and writes and flushes only when it is full or at shutdown; a 'flush on timeout' (9fbbc689) was reverted (788b37e1). A process that is killed loses up to 31 converted shaders plus whatever was still queued.",
      "label": "[inferred]",
      "labels": [
@@ -15088,7 +15042,7 @@
     {
      "id": "VHD14",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "DXVK takes the shader cache only if `DXVK_SHADER_CACHE` is not `0` and `DXVK_SHADER_DUMP_PATH` is empty (`dxvk_device.cpp`). A cache entry's key includes the device-derived shader options, so a driver change that flips one feature bit makes every old entry a miss; the files only grow by appending, with no pruning.",
      "label": "[inferred]",
      "labels": [
@@ -15117,7 +15071,7 @@
     {
      "id": "VHD15",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "DXVK's push-data limits (`src/dxvk/dxvk_limits.h`, pin 736e80bedeb4): 256 bytes in total (`MaxTotalPushDataSize`), 32 shared by all graphics stages, 40 per stage, 16 reserved; in an Independent (GPL library) layout each stage's block is reserved at its maximum, in a Merged (optimised) layout the blocks are packed; samplers become 16-bit indices in push data when 8- and 16-bit push constants are supported.",
      "label": "[doc]",
      "labels": [
@@ -15146,7 +15100,7 @@
     {
      "id": "VHD16",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "When the bound pipeline changes between a fast-linked base pipeline (Independent layout) and its optimised pipeline (Merged layout), DXVK's `updateGraphicsPipelineState()` re-dirties every graphics descriptor and the spec-data block.",
      "label": "[doc]",
      "labels": [
@@ -15172,7 +15126,7 @@
     {
      "id": "VHD17",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "DXVK's graphics pipeline state vector (`DxvkGraphicsPipelineStateInfo`) is compared and FNV-1a-hashed over every byte, including 20 spec-constant words, 32 vertex attributes and 32 bindings; instances live in a lock-free variant table (linear scan below 4 slots, then a 32-way hash trie), so the CS thread's look-ups never block on a compiling worker.",
      "label": "[doc]",
      "labels": [
@@ -15198,7 +15152,7 @@
     {
      "id": "VHD18",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "`dxvk.enableGraphicsPipelineLibrary` (Tristate, default Auto): False turns GPL off; True keeps GPL but builds no optimised pipelines in the background, so draws stay on fast-linked pipelines (a state GPL refuses is still compiled on the CS thread); `dxvk.conf` warns that either change 'will likely result in increased stutter or degraded performance'.",
      "label": "[doc]",
      "labels": [
@@ -15226,7 +15180,7 @@
     {
      "id": "VHD19",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "`dxvk.trackPipelineLifetime` (default Auto) destroys libraries and unused base pipelines only in 32-bit processes with GPL (`mustTrackPipelineLifetime()`); since cc418519 (first in 3.0) two threads asking for the same optimised pipeline compile it once, and several optimised variants of one pipeline may compile at once.",
      "label": "[doc]",
      "labels": [
@@ -15250,40 +15204,9 @@
      "contradicts": []
     },
     {
-     "id": "VHD20",
-     "kind": "D",
-     "line": 55,
-     "text": "DXVK can use GPL only when the driver has `graphicsPipelineLibrary`, reports `graphicsPipelineLibraryIndependentInterpolationDecoration` ('no client API provides interpolation qualifiers in vertex shaders') and the option is not False (`DxvkDevice::canUseGraphicsPipelineLibrary()`). Turnip at the Mesa pin d6cc2dc2e495 sets both properties (`tu_device.cc`: fast linking and independent interpolation true).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 7",
-     "belongs_to": "link 14 and link 12; refines L14.5: upstream Turnip passes; whether V30 does is the log line of D14.32 (O14.2)",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [
-      "D14.32",
-      "L14.5",
-      "O14.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VHD21",
      "kind": "D",
-     "line": 56,
+     "line": 54,
      "text": "Even with GPL, DXVK compiles a full pipeline on the CS thread at the first draw when the base pipeline cannot be fast-linked: wireframe or conservative rasterisation, a non-default line mode, depth clip off without EDS3's depth-clip enable, a vertex input the layout lacks, a geometry-shader topology fix-up, a mismatched tessellation patch count, a pixel shader reading what the last pre-raster stage does not write, dual-source blending, flat shading with flat inputs, some sample-rate-shading and alpha-to-coverage cases without EDS3, or a written render target with a swizzle (format emulation).",
      "label": "[doc]",
      "labels": [
@@ -15312,7 +15235,7 @@
     {
      "id": "VHD22",
      "kind": "D",
-     "line": 57,
+     "line": 55,
      "text": "DXVK deliberately does not queue pre-rasterisation libraries for a vertex shader combined with a geometry or tessellation shader ('it should be compiled on demand anyway', `dxvk_pipemanager.cpp`), so they compile on the CS thread at the first draw that uses them; a shader bound before its worker job ran is compiled on the calling thread, which bind-time `requestCompileShader()` raises to High priority to shorten.",
      "label": "[doc]",
      "labels": [
@@ -15338,7 +15261,7 @@
     {
      "id": "VHD23",
      "kind": "D",
-     "line": 58,
+     "line": 56,
      "text": "Without GPL (Qualcomm's stock driver, D14.8), DXVK compiles every new shader-and-state combination monolithically on the CS thread and builds compute pipelines at their first dispatch; workers still convert shaders to IR in the background. DXVK_HUD's 'Compiling shaders...' counts library, high-priority and optimised-pipeline jobs (`PipeTasksDone` against `PipeTasksTotal`), so it can show while no draw waits.",
      "label": "[inferred]",
      "labels": [
@@ -15367,7 +15290,7 @@
     {
      "id": "VHD24",
      "kind": "D",
-     "line": 59,
+     "line": 57,
      "text": "DXVK's state carries up to 20 spec constants (`MaxNumSpecConstants`, `dxvk_limits.h`); GPL libraries read them from a spec-data buffer, optimised pipelines get real spec constants; compute shaders with spec constants never get a library and are compiled per spec-constant state at their first dispatch (`canCreatePipelineLibraryForShader()`).",
      "label": "[doc]",
      "labels": [
@@ -15393,7 +15316,7 @@
     {
      "id": "VHD25",
      "kind": "D",
-     "line": 60,
+     "line": 58,
      "text": "DXVK rewrites a shader's IR per pipeline when stages do not match (`LowerIoPass`: undefined inputs read 0, flat shading, GS input topology, dual-source outputs, render-target swizzles, patch constants, sample-rate shading); each fix-up driven by `DxvkShaderLinkage` is part of the optimised pipeline key, so such a state difference gets its own SPIR-V.",
      "label": "[doc]",
      "labels": [
@@ -15419,7 +15342,7 @@
     {
      "id": "VHD26",
      "kind": "D",
-     "line": 61,
+     "line": 59,
      "text": "A DXVK compute pipeline without spec constants takes its library's handle at first use and is lock-free afterwards ('always pre-compiled'); without GPL, or with spec constants, it is compiled per state under a mutex on the CS thread.",
      "label": "[doc]",
      "labels": [
@@ -15445,7 +15368,7 @@
     {
      "id": "VHL1",
      "kind": "L",
-     "line": 67,
+     "line": 65,
      "text": "On the phone DXVK 3.x's IR cache fills more slowly than one run suggests: a session Android ends by killing GameNative loses up to the last 31 converted shaders, and a switch of driver or DXVK version starts the cache over. L14.6's 'judge each change on its second run' holds for the driver's pipeline cache; for 3.x's IR cache the second run after a clean exit is the safe one.",
      "from_chain": [
       "D14.19",
@@ -15464,7 +15387,7 @@
     {
      "id": "VHL2",
      "kind": "L",
-     "line": 68,
+     "line": 66,
      "text": "Upstream Turnip gives DXVK usable GPL (both properties), so with it a new state costs a fast link on dxvk-cs and the optimised pipeline follows on a worker; Qualcomm's stock driver has no GPL, so every new state and every compute shader's first dispatch compiles on dxvk-cs. Even on Turnip, GTA V's tessellated or geometry-shader draws and the fast-link exceptions still compile on dxvk-cs at first use.",
      "from_chain": [
       "D14.8",
@@ -15485,7 +15408,7 @@
     {
      "id": "VHL3",
      "kind": "L",
-     "line": 69,
+     "line": 67,
      "text": "`dxvk.enableGraphicsPipelineLibrary = True` on Turnip would stop all background optimised compiles (less worker heat, VHD18) at the price of slower fast-linked pipelines; it is the one DXVK switch that trades compile heat for GPU time, and nothing measures either side on the Adreno 830.",
      "from_chain": [
       "C14.8",
@@ -15502,7 +15425,7 @@
     {
      "id": "VHO1",
      "kind": "O",
-     "line": 75,
+     "line": 73,
      "text": "How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended.",
      "how": "List the file in the container's `drive_c/users/…/AppData/Local/dxvk` after each kind of exit, on a 3.x arm of O14.6.",
      "needs": "phone, a 3.x DXVK arm",
@@ -15511,7 +15434,7 @@
     {
      "id": "VHO2",
      "kind": "O",
-     "line": 76,
+     "line": 74,
      "text": "Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL.",
      "how": "The info-level log's 'Graphics pipeline libraries supported' line (O14.2), then DXVK_HUD's `compiler` item over a first pass of one area (O14.5).",
      "needs": "phone, game running",
@@ -15888,38 +15811,9 @@
      "contradicts": []
     },
     {
-     "id": "VID2",
-     "kind": "D",
-     "line": 37,
-     "text": "Upstream Turnip (Mesa pin d6cc2dc2e495, `tu_device.cc`) offers `extendedDynamicState3DepthClipEnable`, `…SampleMask`, `…RasterizationSamples` and `…AlphaToCoverageEnable`, so the EDS3 cases that stop DXVK from fast-linking (VHD21 of `expert-dxvk-link14-04`) do not arise there; it also offers `pipelineCreationCacheControl` and `shaderModuleIdentifier`, with which DXVK rebuilds a library from its module identifier first (`VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT`), skipping SPIR-V generation when the driver's cache has it.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/04-pipelines-and-shaders.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 224
-      }
-     ],
-     "source_text": "[expert/dxvk/04](../../expert/dxvk/04-pipelines-and-shaders.md), section 12",
-     "belongs_to": "link 14 and link 12; refines D14.9 (Turnip lists EDS3) with the four states DXVK uses; Qualcomm's stock builds lack EDS3 (D14.9)",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [
-      "D14.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VID3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "DXVK's only pipeline cache is the driver's own: a GPU driver update, a driver switch, or anything that clears the app's cache directory makes every pipeline a cold compile; DXVK 3.x's IR cache survives those and is emptied only by a DXVK version change.",
      "label": "[doc]",
      "labels": [
@@ -15948,7 +15842,7 @@
     {
      "id": "VID4",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "DXVK's shader cache is keyed on `DXVK_VERSION`, which `meson.build` takes from `git describe --dirty=+`; every DXVK build from a different commit, including a dxbc-spirv bump, starts with an empty cache, and `DXVK_SHADER_DUMP_PATH` silently turns the cache off. `dxvk.numCompilerThreads` only sizes the worker pool, so without GPL it cannot speed up the compiles that stall draws.",
      "label": "[doc]",
      "labels": [
@@ -15977,7 +15871,7 @@
     {
      "id": "VID5",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "DXVK's fragment-output pipeline library throws 'Failed to create vertex input pipeline library' on failure, the same text as the vertex-input library (both `throw` sites in `dxvk_graphics.cpp`, pin 736e80bedeb4); a log with that message may be either library.",
      "label": "[doc]",
      "labels": [
@@ -16003,7 +15897,7 @@
     {
      "id": "VID6",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "DXVK's pipeline and cache log lines (pin 736e80bedeb4): 'Graphics pipeline libraries supported' or 'not supported'; 'DXVK: Using N compiler threads'; 'Found cache file:' or 'Created cache file:' and 'Cache: N shaders (… MB)' at info level; 'Shader cache hit:' and 'Shader cache miss:' at debug level; 'DxvkGraphicsPipeline: Failed to compile pipeline:' with the state. DXVK_HUD's `pipelines` item shows graphics pipelines, graphics shaders and compute shaders; 'Compiling shaders...' shows a percentage after 300 ms.",
      "label": "[doc]",
      "labels": [
@@ -16031,7 +15925,7 @@
     {
      "id": "VID7",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "At the pin DXVK is three dxbc-spirv bumps past 3.2 (3ae9055e, 39c40ec7, 5621b786, last week of November 2026); `1b2d99b1` (rasteriser discard for monolithic pipelines, 25 Nov) is in 3.2; `dxvk_pipelayout.cpp` has had no commit since 30 June 2026.",
      "label": "[doc]",
      "labels": [
@@ -16057,7 +15951,7 @@
     {
      "id": "VID8",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "dxbc-spirv is a separate project by DXVK's maintainer, used as a meson subproject and pinned in DXVK at ffb2ce3d (29 Nov 2026); it replaced DXVK's `src/dxbc` (Direct3D 10 and 11, switched in September 2025) and `src/dxso` (Direct3D 9, switched in May 2026); both are first released in 3.0. Parsing, conversion and legalisation run once per shader; only I/O fix-ups and SPIR-V emission run per pipeline.",
      "label": "[doc]",
      "labels": [
@@ -16085,7 +15979,7 @@
     {
      "id": "VID9",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "DXVK 3.0 removed the options `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d11.invariantPosition`, `d3d11.floatControls` (34a37f3c), `d3d9.strictConstantCopies`, `d3d9.strictPow` and `d3d9.invariantPosition` (0b600963); a `dxvk.conf` or DXVK_CONFIG that sets them is ignored for those keys with no warning, though they still show under 'Effective configuration'. `d3d11.forceVolatileTgsmAccess` became `d3d11.forceComputeLdsBarriers` (default false).",
      "label": "[doc]",
      "labels": [
@@ -16113,7 +16007,7 @@
     {
      "id": "VID10",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "`d3d9.useFP16` defaults to False since 94c313b5 (first in 3.0: 'Games are dumb and require mediump to actually be highp in too many places'), so DXVK 3.x runs Direct3D 9 shaders in 32-bit float unless it is set.",
      "label": "[doc]",
      "labels": [
@@ -16137,36 +16031,9 @@
      "contradicts": []
     },
     {
-     "id": "VID11",
-     "kind": "D",
-     "line": 46,
-     "text": "DXVK passes float rounding and denormal modes to dxbc-spirv only when the device has independent denormal modes, round-to-nearest-even for f32 and f32 denormal flush (`DxvkIrShader::getCode()`; the comment cites a ~20 % loss on Nvidia from RTE alone), and float_controls2 only inside that case. Turnip at the Mesa pin advertises independence ALL, RTE and flush for f32, `shaderFloatControls2` and `shaderFloat16`; on A8XX chips, the A830 among them (`freedreno_devices.py`), it preserves f16 denormals instead of flushing them.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/05-dxbc-spirv-compiler.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[expert/dxvk/05](../../expert/dxvk/05-dxbc-spirv-compiler.md), section 6",
-     "belongs_to": "link 14 and link 12; on upstream Turnip DXVK 3.x's shaders carry explicit float modes; Qualcomm's .39 properties unread (VIO2)",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VID12",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "DXVK lowers a Direct3D 11 immediate constant buffer to a uniform buffer at register 14 only with `LowerConstantArrays` and when it is over 64 bytes (`MaxEmbeddedIcbSize`, `d3d11_shader.cpp`); the flag is off for Mesa drivers, Turnip included, because 'Mesa drivers generally optimize large constant arrays to a buffer'. Integer division is always lowered (`lowerUdiv` true); raw and structured buffers stay storage buffers when `minStorageBufferOffsetAlignment` is at most 4.",
      "label": "[doc]",
      "labels": [
@@ -16194,7 +16061,7 @@
     {
      "id": "VID13",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "dxbc-spirv's DXBC front end declares f32 as round-to-nearest-even with denormal flush and f16 and f64 as round-to-nearest-even with denormals preserved; instructions are `Precise` unless the shader allows refactoring, which adds `NoSz` instead; saturate flushes NaN to zero as Direct3D requires.",
      "label": "[doc]",
      "labels": [
@@ -16220,7 +16087,7 @@
     {
      "id": "VID14",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "`d3d9.floatEmulation` (DXVK, pin 736e80bedeb4): Auto is Strict on drivers DXVK trusts with 'mulz' (RADV, NVK, AMD open source from 2.0.316, Nvidia from 565.57.1) and the fast Enabled path elsewhere, Turnip and Qualcomm's driver included; `False` maps to `D3D9FloatEmulation::Disabled`, which no code tests, so it behaves like Strict although `dxvk.conf` says it will 'Disable float emulation completely'.",
      "label": "[doc]",
      "labels": [
@@ -16248,7 +16115,7 @@
     {
      "id": "VID15",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "dxbc-spirv always rewrites unsigned division and modulo: a zero divisor gives −1, computed in a helper with control flow because 'some drivers will optimize any trivial checks for the divisor being zero' (`ir_pass_arithmetic.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -16274,7 +16141,7 @@
     {
      "id": "VID16",
      "kind": "D",
-     "line": 51,
+     "line": 49,
      "text": "With `lowerConvertFtoI` (set on every driver except RADV, so on both Adreno drivers) dxbc-spirv clamps float-to-int conversions to the target range, as Direct3D requires and SPIR-V leaves undefined; `lowerF32toF16` replaces packed f32-to-f16 conversion with a helper for correct round-to-zero.",
      "label": "[doc]",
      "labels": [
@@ -16300,7 +16167,7 @@
     {
      "id": "VID17",
      "kind": "D",
-     "line": 52,
+     "line": 50,
      "text": "dxbc-spirv turns `min16float` and `min10float` into f16, and min-precision integers into 16-bit, only when DXVK sets `Supports16BitArithmetic` (from `shaderFloat16`); otherwise they run as 32-bit. Direct3D 9 clears it unless `d3d9.useFP16`.",
      "label": "[doc]",
      "labels": [
@@ -16326,7 +16193,7 @@
     {
      "id": "VIL1",
      "kind": "L",
-     "line": 58,
+     "line": 56,
      "text": "On upstream Turnip DXVK's remaining first-draw compiles reduce to the non-EDS3 cases (wireframe, conservative rasterisation, dual-source blending, interface mismatches, format-emulation swizzles) and the unqueued geometry or tessellation libraries; a library rebuild skips SPIR-V through module identifiers. On Qualcomm's stock driver none of this applies: no GPL, no EDS3.",
      "from_chain": [
       "D14.8",
@@ -16344,7 +16211,7 @@
     {
      "id": "VIL2",
      "kind": "L",
-     "line": 59,
+     "line": 57,
      "text": "DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK.",
      "from_chain": [],
      "from_staged": [
@@ -16361,7 +16228,7 @@
     {
      "id": "VIL3",
      "kind": "L",
-     "line": 60,
+     "line": 58,
      "text": "Moving GTA V's DXVK_CONFIG from 2.4.1-gplasync to a 3.x arm needs one check: keys that 3.0 removed are ignored without warning yet still listed under 'Effective configuration', so the log line alone does not prove an option acts.",
      "from_chain": [
       "D14.32",
@@ -16378,7 +16245,7 @@
     {
      "id": "VIL4",
      "kind": "L",
-     "line": 61,
+     "line": 59,
      "text": "Every DXVK build from a new commit (a WCP of master, a gplasync release) starts with an empty IR cache and, after a driver change, empty driver pipelines; so each arm of the DXVK A/B (D14.25) and each driver switch pays a full first-run compile, and only runs after it compare.",
      "from_chain": [
       "D14.25",
@@ -16396,7 +16263,7 @@
     {
      "id": "VIO1",
      "kind": "O",
-     "line": 67,
+     "line": 65,
      "text": "Whether Turnip V30 and Qualcomm's .39 keep DXVK's pipelines across runs (their disk caches and module identifiers), and how long GTA V's first pass of an area compiles on each; no DXVK pipeline compile time has been measured on the phone.",
      "how": "Two runs of the same pass on one driver: DXVK_HUD `compiler,pipelines` and the late-frame verdict on the first and second pass; repeat on the other driver.",
      "needs": "phone, game running",
@@ -16405,7 +16272,7 @@
     {
      "id": "VIO2",
      "kind": "O",
-     "line": 68,
+     "line": 66,
      "text": "Qualcomm's 512.800.39 float-control properties (denormal independence, RTE and flush for f32, f16 denormals) and `shaderFloat16`.",
      "how": "A Vulkan Hardware Capability Viewer report on the phone's own driver, or its Banana Native log lines if it prints them.",
      "needs": "phone, an app",
@@ -31947,36 +31814,9 @@
      "contradicts": []
     },
     {
-     "id": "QED7",
-     "kind": "D",
-     "line": 23,
-     "text": "FEX's `SetupEnvironmentVariableValues()` (`Source/Windows/Common/EnvironmentVariablesHandling.cpp`, called from both modules' process start) sets `tu_override_uncached_as_cache_coherent=true` through Wine's `__wine_set_unix_env` when that variable is unset; the variable therefore lives on the Unix side and is not in the Windows environment a probe prints",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-     "belongs_to": "link 12, link 13: a Turnip option the container never shows",
-     "links": [
-      12,
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QED8",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "In Mesa (pin `d6cc2dc2e495`) `tu_override_uncached_as_cache_coherent` is a drirc option, default false (\"Only useful under x86 emulation where memory accesses tend to be atomic\", `src/freedreno/vulkan/tu_drirc_gen.py`). When it is on and the device has cached-coherent memory, `tu_device.cc` records `preferred_uncached_as_cached_index`, and `tu_knl.cc` allocates each request whose flags are DEVICE_LOCAL, HOST_VISIBLE and HOST_COHERENT without HOST_CACHED as that cached-coherent type",
      "label": "[doc]",
      "labels": [
@@ -32000,61 +31840,9 @@
      "contradicts": []
     },
     {
-     "id": "QED9",
-     "kind": "D",
-     "line": 25,
-     "text": "On KGSL, Turnip's `has_cached_coherent_memory` is probed with `kgsl_is_memory_type_supported()` using `KGSL_MEMFLAGS_IOCOHERENT` (`src/freedreno/vulkan/tu_knl_kgsl.cc`); if the kernel refuses, the option has no effect. It never affects Qualcomm's own driver",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-     "belongs_to": "link 12: whether the Fold 7's KGSL accepts IOCOHERENT is unread",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QED10",
-     "kind": "D",
-     "line": 26,
-     "text": "The Mesa option came in commit `103887766cb` (authored 1 May 2026, committed 8 May 2026) and moved to the generated drirc in `aa26be6ea94` (committed 2 Jun 2026); both are in the 26.2 branch point. FEX began setting it in `b7bfbc3fc` (8 May 2026, \"Windows: Setup `tu_override_uncached_as_cache_coherent` inside of dlls\")",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5 (gives the author date 1 May)",
-     "belongs_to": "link 12: a Turnip needs Mesa main of 8 May 2026 or later, or 26.2, for the option",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QED11",
      "kind": "D",
-     "line": 27,
+     "line": 24,
      "text": "FEX's comment gives the reason: on ARM, uncached memory has \"marked overhead due to atomic memory usage\" because translated x86 code uses load-acquire and store-release accesses; the cost is that the GPU may have to snoop CPU cache lines",
      "label": "[doc]",
      "labels": [
@@ -32078,27 +31866,9 @@
      "contradicts": []
     },
     {
-     "id": "QEL1",
-     "kind": "L",
-     "line": 33,
-     "text": "GameNative's default Turnip Gen8 V30 is Mesa main of 25 Apr 2026 plus 15 fork commits; the uncached override was committed on 8 May, so V30 most likely ignores FEX's `tu_override_uncached_as_cache_coherent` unless a fork commit carries it, while a Banners-AIO of late November or V38 on a newer base would honour it. A driver A/B in GameNative therefore also changes how DXVK's host-visible memory is mapped",
-     "from_chain": [
-      "D12.60"
-     ],
-     "from_staged": [
-      "QED7",
-      "QED8",
-      "QED10"
-     ],
-     "belongs_to": "link 12: adds a fourth difference to L12.4's list; O12.2 should note it",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "QEL2",
      "kind": "L",
-     "line": 34,
+     "line": 30,
      "text": "Under Wine, FEX's AVX is always 128-bit Neon pairs, so no Fold 7 measurement can depend on whether the Oryon cores have SVE",
      "from_chain": [
       "D2.9"
@@ -32115,7 +31885,7 @@
     {
      "id": "QEO1",
      "kind": "O",
-     "line": 40,
+     "line": 36,
      "text": "Whether Turnip Gen8 V30's 15 fork commits include the uncached override",
      "how": "`git log` of StevenMXZ's mesa-tu8 at `d185f62a24` for `override_uncached` or `tu_drirc`",
      "needs": "a PC",
@@ -32124,7 +31894,7 @@
     {
      "id": "QEO2",
      "kind": "O",
-     "line": 41,
+     "line": 37,
      "text": "Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64",
      "how": "Read the PE machine field of `d3d11.dll` in each package (`file` or `objdump -f`)",
      "needs": "a PC",
@@ -32245,36 +32015,9 @@
      "contradicts": []
     },
     {
-     "id": "QFD2",
-     "kind": "D",
-     "line": 20,
-     "text": "DXVK's `AGENTS.md` forbids any trailer naming a tool or model (`Assisted-by:`, `Co-authored-by:`, `Co-developed-by:` or similar) and asks the agent to remind the author to disclose AI help in the merge request description; Mesa's `AGENTS.md` asks the opposite, the trailer `Assisted-by: LLM` on AI-developed commits",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/00-ai-rules.md",
-       "section": "",
-       "heading": "DXVK",
-       "found_at_line": 1
-      }
-     ],
-     "source_text": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-     "belongs_to": "link 14, link 12: a patch for DXVK and one for Mesa need opposite commit trailers",
-     "links": [
-      12,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QFD3",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "DXVK's pull-request template (`.github/PULL_REQUEST_TEMPLATE/pull_request_template.md`) says \"AI slop will be ignored. If you can't explain yourself what the code does, don't submit it. This includes AI-generated summaries\"; its bug-report form (`.github/ISSUE_TEMPLATE/bug_report.yml`) has the tick box \"I have not copy-pasted an LLM-generated response into the description.\"",
      "label": "[doc]",
      "labels": [
@@ -32300,7 +32043,7 @@
     {
      "id": "QFD4",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "History of those rules: the pull-request template `a9bdb298` (5 May 2026), the LLM tick box `23b07e9b` (31 Oct 2026), `AGENTS.md` `626ca91f` (1 Dec 2026), whose message says \"Stolen from vkd3d-proton\"",
      "label": "[doc]",
      "labels": [
@@ -32326,7 +32069,7 @@
     {
      "id": "QFD5",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "The expert rule for this repository: a session may triage, reproduce, bisect and write a patch the owner understands for DXVK, keeping commit messages short and about why; it must not open or draft an upstream issue or pull request",
      "label": "[inferred]",
      "labels": [
@@ -32352,7 +32095,7 @@
     {
      "id": "QFD6",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "DXVK at the pin refuses a device below Vulkan 1.3 in `DxvkDeviceCapabilities::checkDeviceCompatibility()` with \"Device does not support Vulkan 1.3\" (`DxvkVulkanApiVersion` is `VK_API_VERSION_1_3`, `src/dxvk/dxvk_instance.h`), then one without a graphics queue, then one missing a required row of `getFeatureList()` (53 rows end in `true` in `src/dxvk/dxvk_device_info.cpp`)",
      "label": "[doc]",
      "labels": [
@@ -32381,7 +32124,7 @@
     {
      "id": "QFD7",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Among DXVK's required rows at the pin: `geometryShader`, `textureCompressionBC`, `depthClipEnable`, robustness2's `robustBufferAccess2` and `nullDescriptor`, `khrLoadStoreOpNone`, `maintenance5` and `maintenance6` (`ENABLE_EXT_FEATURE(khrMaintenance5, maintenance5, true)` and the same for 6)",
      "label": "[doc]",
      "labels": [
@@ -32409,7 +32152,7 @@
     {
      "id": "QFD8",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "`maintenance5` and `maintenance6` are members of `VkPhysicalDeviceVulkan14Features` (`include/vulkan/vulkan_core.h` in DXVK's tree): core in Vulkan 1.4. \"DXVK needs Vulkan 1.4 features\" means a 1.3 device with these two extensions",
      "label": "[doc]",
      "labels": [
@@ -32437,7 +32180,7 @@
     {
      "id": "QFD9",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Mesa's meson option `android-strict` defaults to true (`meson.options`); with it, each KHR extension is exposed only when `ANDROID_API_LEVEL` (set from `-Dplatform-sdk-version`) reaches its entry in `ALLOWED_ANDROID_VERSION` (`src/vulkan/util/vk_extensions.py`, `c_android_condition()`); `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none` are at 35",
      "label": "[doc]",
      "labels": [
@@ -32461,35 +32204,9 @@
      "contradicts": []
     },
     {
-     "id": "QFD10",
-     "kind": "D",
-     "line": 28,
-     "text": "Turnip enables `textureCompressionBC` on every chip except the A702 (`features->textureCompressionBC = !pdevice->info->props.is_a702`, `src/freedreno/vulkan/tu_device.cc`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-     "belongs_to": "link 12: the Adreno 830 passes DXVK's BC row natively on Turnip",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QFD12",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Whether GameNative's Wrapper hides extensions above the Vulkan version it reports (1.3.284) is unread; if it did, DXVK at the pin would refuse the device",
      "label": "[lead]",
      "labels": [
@@ -32517,7 +32234,7 @@
     {
      "id": "QFL1",
      "kind": "L",
-     "line": 35,
+     "line": 33,
      "text": "A DXVK newer than 2.6 in GameNative needs `VK_KHR_maintenance5` through the Wrapper; on a strict Turnip built for SDK 34 or lower it would refuse the Adreno 830 with a \"Skipping:\" line, whatever the GPU supports. The Turnip build's strict setting and SDK level belong in any DXVK version A/B",
      "from_chain": [
       "D14.1",
@@ -32536,7 +32253,7 @@
     {
      "id": "QFO1",
      "kind": "O",
-     "line": 41,
+     "line": 39,
      "text": "Whether vkd3d-proton's `AGENTS.md` carries the same rules",
      "how": "Read `AGENTS.md` in vkd3d-proton at v3.1 and at master",
      "needs": "a PC",
@@ -32545,7 +32262,7 @@
     {
      "id": "QFO2",
      "kind": "O",
-     "line": 42,
+     "line": 40,
      "text": "Whether GameNative's Wrapper filters device extensions by its reported 1.3.284",
      "how": "Read the Wrapper's source in GameNative, or a DXVK 2.7+ log on the phone (`Enabled extensions:` and any `Skipping:` line)",
      "needs": "a PC, or phone with GTA V",
@@ -32842,63 +32559,9 @@
      "contradicts": []
     },
     {
-     "id": "WIL1",
-     "kind": "L",
-     "line": 35,
-     "text": "A `DEVICE_LOST` in GTA V on Turnip can be sorted from the log alone: \"GPU faulted or hung\" (a reset charged to this context), \"KGSL timestamp wait failed\" with `EPROTO`/`ENOENT`, or \"submit failed\"; an innocent reset caused by another app does not lose the device [inferred].",
-     "from_chain": [
-      "D12.36"
-     ],
-     "from_staged": [
-      "WID7",
-      "WID8"
-     ],
-     "belongs_to": "link 12 (link 15); what to read before any TU_DEBUG A/B (C12.7)",
-     "links": [
-      12,
-      15
-     ]
-    },
-    {
-     "id": "WIL2",
-     "kind": "L",
-     "line": 36,
-     "text": "The probe's 11,327 MB heap (D12.56) is exactly upstream Turnip's 75 % rule on the phone's 15,103 MiB with no KGSL address-space cap, which confirms it came from Turnip's heap code; GTA V Enhanced on Turnip therefore has a hard GPU-allocation ceiling about 3.7 GiB below the stock driver's heap [inferred].",
-     "from_chain": [
-      "D11.21",
-      "D12.56"
-     ],
-     "from_staged": [
-      "WID11",
-      "WID12"
-     ],
-     "belongs_to": "link 12 (link 15); turns D12.56's heap point from [inferred] into arithmetic on source",
-     "links": [
-      12,
-      15
-     ]
-    },
-    {
-     "id": "WIL3",
-     "kind": "L",
-     "line": 37,
-     "text": "Turnip builds based on Mesa main between 25 Aug and 12 Nov 2026 ran on KGSL with the rollover flag silently dropped, so no 4 GiB workaround acted; V38 (base 19 Oct) and V39 (base 7 Nov) fall in that window, V30 (base 25 Apr) predates it, and only builds after 12 Nov carry both the working flag and its IB1-only scope [inferred]. A rare preemption-time wrong-IB hang is possible on V38/V39, not shown on any phone.",
-     "from_chain": [
-      "D12.60",
-      "D12.69"
-     ],
-     "from_staged": [
-      "WID10"
-     ],
-     "belongs_to": "link 12; one more difference between V30 and V38 for O12.1's A/B",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "WIO1",
      "kind": "O",
-     "line": 43,
+     "line": 40,
      "text": "The full 32-bit `deviceID` Turnip reports on the phone, and whether KGSL offers cached-coherent memory there",
      "how": "`adb shell cmd gpu vkjson` cannot load Turnip; instead run the DirectX 12 probe or a Vulkan info tool inside a GameNative container on V30 with `TU_DEBUG=startup`, and read `deviceID` and the memory types (a type with HOST_CACHED and HOST_COHERENT)",
      "needs": "phone",
@@ -33341,88 +33004,9 @@
      "contradicts": []
     },
     {
-     "id": "WJL1",
-     "kind": "L",
-     "line": 40,
-     "text": "No Mesa release up to 26.3.1 applies the firmware rollover workaround on KGSL, and its working form reaches a release only with 27.0 unless someone adds a trailer or picks it by hand; a Turnip built from `main` after 12 Nov 2026 is the only package that has it [inferred].",
-     "from_chain": [],
-     "from_staged": [
-      "WJD10",
-      "WJD13"
-     ],
-     "belongs_to": "link 12; adds to L12.3, L12.21",
-     "links": [
-      12
-     ]
-    },
-    {
-     "id": "WJL2",
-     "kind": "L",
-     "line": 41,
-     "text": "D12.67's \"only a VPC typo fix has a stable trailer\" is true of main's Oct–Nov A8xx fixes that were not yet released: `5b2db4b8e3e` (the 1 GiB descriptor fix) also carries `Fixes:` and is already in 26.3.0 (D12.10), and the KGSL repair `baa85bd0782` carries one too (D12.66's staged fix).",
-     "from_chain": [],
-     "from_staged": [
-      "WJD12",
-      "WJD13"
-     ],
-     "belongs_to": "link 12; qualifies D12.67; L12.3 stands",
-     "links": [
-      12
-     ]
-    },
-    {
-     "id": "WJL3",
-     "kind": "L",
-     "line": 42,
-     "text": "The allow list uses the API level the package was built for, not the phone's: a strict Turnip package built below 35 hides `maintenance5`, `maintenance6` and `load_store_op_none` and so cannot run current DXVK (GTA V Legacy), and one built for 36 still hides `maintenance8` and `maintenance9`; `-Dandroid-strict=false` removes the filter [inferred from both sources].",
-     "from_chain": [],
-     "from_staged": [
-      "WJD20",
-      "WJD21",
-      "WJD22"
-     ],
-     "belongs_to": "link 12 (link 14); a must line for O12.1's probes",
-     "links": [
-      12,
-      14
-     ]
-    },
-    {
-     "id": "WJL4",
-     "kind": "L",
-     "line": 43,
-     "text": "A Turnip device loss in a GameNative game leaves only the KGSL reset status and errno; `MESA_VK_ABORT_ON_DEVICE_LOSS=1` in the container's environment would turn the first loss into an abort with a native backtrace, a cheaper first step than flushall for locating it [inferred].",
-     "from_chain": [],
-     "from_staged": [
-      "WID8",
-      "WJD3",
-      "WJD6"
-     ],
-     "belongs_to": "link 12 (link 17); adds to L12.11, S12.8",
-     "links": [
-      12,
-      17
-     ]
-    },
-    {
-     "id": "WJL5",
-     "kind": "L",
-     "line": 44,
-     "text": "Under KGSL the phone has no GPU performance counters (WID6), so the ir3 statistics from pipeline executable properties are the only per-shader cost numbers a Turnip A/B can read, and they are proxies, not frame times [inferred].",
-     "from_chain": [],
-     "from_staged": [
-      "WID6",
-      "WJD19"
-     ],
-     "belongs_to": "link 12; with O11.13",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "WJO2",
      "kind": "O",
-     "line": 50,
+     "line": 45,
      "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
      "how": "Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28)",
      "needs": "phone, wireless adb",
@@ -33907,39 +33491,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "WKL1",
-     "kind": "L",
-     "line": 47,
-     "text": "A strict Turnip package built at Meson's default level (35) keeps `maintenance5`, `maintenance6` and `load_store_op_none` and can run current DXVK; the hiding of WJL3 needs a build that copied the documented 34 or set a lower level, so WJO1 reduces to reading each recipe's `platform-sdk-version` [inferred].",
-     "from_chain": [],
-     "from_staged": [
-      "WJD20",
-      "WJD21",
-      "WKD8"
-     ],
-     "belongs_to": "link 12 (link 14); narrows WJL3, WJO1",
-     "links": [
-      12,
-      14
-     ]
-    },
-    {
-     "id": "WKL4",
-     "kind": "L",
-     "line": 48,
-     "text": "The pick rule explains the release gaps: `5b2db4b8e3e` names `f448ad3adf7`, which is in `26.3-branchpoint` (checked), so it was nominated and reached 26.3.0; `df911094d36` and `cc656a6ce1e` carry no trailer and are never nominated, so they reach 26.3.x only through a hand backport merge request, as L12.3 says for the others [inferred].",
-     "from_chain": [],
-     "from_staged": [
-      "WJD10",
-      "WJD12",
-      "WKD22"
-     ],
-     "belongs_to": "link 12; supports L12.3, WJL1",
-     "links": [
-      12
-     ]
     }
    ]
   },
@@ -43962,27 +43513,9 @@
      "contradicts": []
     },
     {
-     "id": "YBL1",
-     "kind": "L",
-     "line": 44,
-     "text": "A Turnip driver A/B for GTA V (V30 against a Banners-AIO or V38, O12.2) may also change how host memory is cached: FEX asks every Turnip for cached-coherent uncached memory, but only a Turnip built after Mesa's 1 May 2026 commit has the option, and V30 was built that day. Until V30's tree is read, a difference in that A/B cannot be put on the KGSL wait fix (YBD10) alone.",
-     "from_chain": [
-      "D15.20",
-      "O12.2"
-     ],
-     "from_staged": [
-      "YBD10",
-      "YBD15"
-     ],
-     "belongs_to": "link 12",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "YBO1",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
      "how": "One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2)",
      "needs": "A launch that reaches gameplay",
@@ -43991,7 +43524,7 @@
     {
      "id": "YBO2",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
      "how": "`git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed",
      "needs": "Clones of both trees",
@@ -44000,7 +43533,7 @@
     {
      "id": "YBO3",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
      "how": "A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature",
      "needs": "A launch that reaches gameplay",
@@ -44588,28 +44121,9 @@
      "contradicts": []
     },
     {
-     "id": "YEL1",
-     "kind": "L",
-     "line": 34,
-     "text": "A GTA V driver A/B (Turnip V30 against a Banners-AIO, or against Qualcomm's driver) changes the adapter description DXVK reports, and the game may then reset `settings.xml` to its defaults (800x600, VSync Half). Either add `-ignoreDifferentVideoCard` to the exec arguments, or pin the name with `DXVK_CONFIG` `dxgi.customDeviceDesc=…`, and in any case open Settings › Graphics after each driver change, or the A/B compares two different game settings.",
-     "from_chain": [
-      "D7.8",
-      "O12.2"
-     ],
-     "from_staged": [
-      "YED1",
-      "YED2"
-     ],
-     "belongs_to": "link 17 (and link 12)",
-     "links": [
-      12,
-      17
-     ]
-    },
-    {
      "id": "YEO1",
      "kind": "O",
-     "line": 40,
+     "line": 39,
      "text": "Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it",
      "how": "At the first driver A/B: note `VideoCardDescription` and the resolution in `settings.xml` before and after the switch, once without and once with the switch",
      "needs": "A launch that reaches gameplay",
@@ -56739,38 +56253,9 @@
      "contradicts": []
     },
     {
-     "id": "JMD2",
-     "kind": "D",
-     "line": 20,
-     "text": "Mesa commits `1eda96238b` (\"tu: use struct u_cnd_monotonic for timeline_cond\", updating `kgsl_syncobj_wait()`) and `03cb1ebc72` (\"tu: use mtx_t for submit_mutex\"), both from merge request 47007 and both touching `src/freedreno/vulkan/tu_knl_kgsl.cc`, were written on 18 Nov 2026 but landed on Mesa main on 3 Dec 2026, the day of the pin (`d6cc2dc2e495`); no Mesa tag holds them yet. Their messages call them \"More cross-platform friendly\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 176
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), \"In flux at the pin\"",
-     "belongs_to": "link 12; adds to D12.60 (V30's base of 25 Apr has neither) and D12.66 (26.3.2's queue)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.60",
-      "D12.66"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JML1",
      "kind": "L",
-     "line": 26,
+     "line": 25,
      "text": "To know whether a DXVK arm's code was translated by FEX, the DXVK log is not enough on 2.4.1-gplasync; the package itself (the PE machine type of its `d3d11.dll` and `dxgi.dll`) has to be read, or the comparison arm has to be 2.5 or newer on both sides",
      "from_chain": [
       "C14.4"
@@ -56787,7 +56272,7 @@
     {
      "id": "JMO1",
      "kind": "O",
-     "line": 32,
+     "line": 31,
      "text": "The machine type (x86-64 or ARM64EC) of the `d3d11.dll` and `dxgi.dll` in each DXVK package GameNative offers, 2.4.1-gplasync first",
      "how": "Read the PE header of each DLL from the container's system folders, or from GameNative's downloaded component archive, on a pc (`file` or `objdump -f`). Expected: x86-64 for 2.4.1-gplasync, as on the AYN Thor (QED4)",
      "needs": "the phone or the component archive; a pc",
@@ -68116,24 +67601,9 @@
      "contradicts": []
     },
     {
-     "id": "UFL2",
-     "kind": "L",
-     "line": 42,
-     "text": "Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver.",
-     "from_chain": [
-      "D12.47",
-      "L3.22"
-     ],
-     "from_staged": [],
-     "belongs_to": "link 12 (D12.47)",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "UFO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
      "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
      "needs": "phone, adb",
@@ -68142,7 +67612,7 @@
     {
      "id": "UFO2",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
      "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
      "needs": "desk",
@@ -69159,27 +68629,9 @@
      ]
     },
     {
-     "id": "UHL5",
-     "kind": "L",
-     "line": 42,
-     "text": "A third-party Turnip carrying patches 0009 and 0014 would run the native mesh path by default on the Fold 7, never tested on an 830, through the 830's AQE firmware (`gen80000_aqe.fw`, not the 840's `gen80200_aqe.fw`), which nothing read shows accepts the mesh packet; the patch itself says a missing AQE path hangs the GPU. Such a build is not for this phone without `TU_EXPERIMENTAL` set to leave `mesh_native` out.",
-     "from_chain": [
-      "D11.36",
-      "D12.15"
-     ],
-     "from_staged": [
-      "UHD30",
-      "UHD31"
-     ],
-     "belongs_to": "link 12 (B12.6)",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "UHO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26).",
      "how": "One cool session with Ocarina capped at 20, Developer options › Show refresh rate on, reading Banana Native's pace lines' panel value",
      "needs": "phone",
@@ -84504,26 +83956,9 @@
      "contradicts": []
     },
     {
-     "id": "UZL2",
-     "kind": "L",
-     "line": 42,
-     "text": "Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows",
-     "from_chain": [
-      "C12.1",
-      "C3.1"
-     ],
-     "from_staged": [
-      "UZD31"
-     ],
-     "belongs_to": "link 12 (C12.1)",
-     "links": [
-      12
-     ]
-    },
-    {
      "id": "UZO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Where report 10's recompile counts (UZD35) come from, and whether a current tracker agrees with UZD5's 24 Nov rule",
      "how": "Read the trackers report 02 and 05 sampled (heldgames, recomp.gg) once reachable",
      "needs": "desk, network",

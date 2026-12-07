@@ -39,7 +39,6 @@ The new facts are in the GPU's own throttling and clock code, re-read in the Gal
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UFL2 | Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver. | D12.47, L3.22 | link 12 (D12.47) |
 
 ## Open items
 

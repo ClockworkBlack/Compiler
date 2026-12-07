@@ -41,7 +41,6 @@ Links 13, 14 and 17 already hold the container defaults, the measured costs of n
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YBL1 | A Turnip driver A/B for GTA V (V30 against a Banners-AIO or V38, O12.2) may also change how host memory is cached: FEX asks every Turnip for cached-coherent uncached memory, but only a Turnip built after Mesa's 1 May 2026 commit has the option, and V30 was built that day. Until V30's tree is read, a difference in that A/B cannot be put on the KGSL wait fix (YBD10) alone. | YBD15, YBD10, D15.20, O12.2 | link 12 |
 
 ## Open items
 

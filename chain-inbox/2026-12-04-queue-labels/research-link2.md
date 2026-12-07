@@ -39,7 +39,6 @@ Most of these sections are already in links 1 and 2; what is new is detail aroun
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UZL2 | Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows | UZD31, C12.1, C3.1 | link 12 (C12.1) |
 
 ## Open items
 
