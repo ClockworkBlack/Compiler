@@ -22,3 +22,14 @@ D3.14	unsure	research/06 L166 (51 -> 62-64 C), research/07 L102, L303-311; Banan
 D3.18	unsure	research/07 L25, L91, L104; research/06 L123; D5.1 (0x80320027)	Checks: no Fold 7 data (L104), source pass web-search only (L25), #16 POCO F7 on Turnip Gen8 V38, readiness passed, maintainer reads game-code crash, link to #12 HONOR Magic7 Pro Turnip v32, both open (L91, 06 L123). Not found in any local source and the GitHub issue pages are blocked here: "Android 16", "about a second after start", "asked for a retry on Anka Turnip", "every number is from one POCO F8 Pro" (README)	Re-read Anka issues #16 and #12 for those four details
 D3.19	ok	research/fps/notes/ocarina-measurements.md claims 08 (L38), 09 (L39), M1 (L136-137); research/12-fold7-heat-fix/evidence/W12 L146-147 (SM-S931W Android 17, 0.3.13, 47.9); adreno-830 horizon.verify.md L169 (f61dec9117 = 512.800.64, 26 Mar 2026)	none	none
 D3.20	ok	research/fps/03 L104, L106; fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md rows 21, 24, 25 (L21-25)	none	none
+D3.22	ok	Banana v0.3.54 41b24b42ee fetched: GameSettings.java L45-48, 325-330, 353, 427, 1031-1046; MainActivity.java L827-828, 893-894, 1539, 1793; Prefs.java L260-271; GpuDriver.java L93-101, 206-235; strings.xml L294, 304, 368, 1051, 1114-1115, 1136, 1138, 1185-1186	none	none
+D3.24	ok	research/07 sec 2 row A (L90)	none	none
+D3.25	ok	research/07 sec 2 L93, L397	none	none
+D3.26	ok	research/07 L99; research/06 L121 (3 + 35 + 42,346/5/60 = about 141 min, total about 179 min)	none	none
+D3.27	ok	research/fps/05 L192 (Orbitals 19 to 15 fps; 1.75-2.5 ms); D3.13 shown	none	none
+D3.28	wrong	research/fps/01-action-plan.md sec 2.2 L105: "Hyrule Field walk 2,600 -> 1,445 draws and 21.6 -> 26.5 fps at 150; market 33.4 -> 24.7 ms at 50"; research/fps/03 L132 (21.6 fps at Auto against 26.5 at 150)	The fps before is 21.6, not 26.6: "26.6 to 26.5 fps" would show no gain	"at Medium (150) a Hyrule Field walk went from 2,600 to 1,445 draws and 21.6 to 26.5 fps"
+D3.29	partly	research/fps/notes/cross-pacing-measurement.md L156-159 (table "Banana Native (Ocarina)"), L252, L270	Figures match. Label: the 25,000-draw scene is "an Adreno 830", game and device not named in the source, so it is not an [8E] line naming a device	Label: "[other]; [other] (the 25,000-draw scene: an Adreno 830, device and game not named)"
+D3.30	ok	research/fps/03 L83 (25.1-25.3 fps, about 14.5 fps, last sentence); D3.20, D7.191 shown (D7.191 does refine it)	none	none
+D3.31	ok	research/fps/03 L258	none	none
+D3.32	ok	research/fps/notes/cross-framegen-upscaling.md rows 15-17 (L47-49); D7.79, D7.81 shown (21-26 fps = 38-48 ms, 14.7 = 68 ms checked)	none	none
+D3.33	ok	research/fps/notes/cross-framegen-upscaling.md rows 26-28 (L58-60)	none	none

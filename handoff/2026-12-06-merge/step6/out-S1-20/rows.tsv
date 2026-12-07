@@ -20,3 +20,7 @@ L18.49	ok	chain D18.325, D18.102, D18.165, D18.166, D3.21; 2026-12-04-013335 run
 L18.50	ok	chain D18.152-155, D18.160-162, D18.359, D18.360, D18.53, D5.28, C5.8, D3.21; prewarm end lines in logs of 2 Dec (65.3 s), 3 Dec (4.7 s), runs A, E, A2 (3.5 s)	none	none
 L18.51	ok	chain D18.200, D18.222, D18.223, D18.378, D7.85, D7.86, L6.14, D6.23, C6.4; research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md s0 (lines 9-22) and s6 (t_fpslock passes on the drafting machine with stubs; output not stored)	none	none
 L18.52	ok	chain D18.347, D18.356, D18.398, D18.3, D18.95, C6.1; research/objects/05-upstream-work.md s1-2 (rows #629 #660 #659 #697 #575/#576 #700 #776; #653 #640 #772)	none	none
+S18.2	ok	chain D18.12, D18.13, D18.18, D18.19, D12.42, L12.16, L18.4, O12.6, O18.5; D18.13's ratios 1.2, 2.24, 1.9, 1.1-1.2, 1.14 give 1.1-2.2x	none	none
+S18.8	ok	chain D18.20, D18.22, D18.43, D6.22, D18.341, L18.29; research/objects/03-settings-profile.md lines 22, 26, 76; research/13-banana-native/04-setup-guide.md line 69	none	none
+S18.12	ok	chain D18.44, D18.32, D18.52, D18.53, D5.192, D5.115, D5.43, D5.248, D18.220, L5.11, L5.12; kit/f7kit/heat.py lines 40, 45 (MEM_OK_MIB, SWAP_BUSY_MIB), 289-306 (charger rules)	none	none
+S18.16	ok	chain D5.87, S5.1, L5.31, D5.91-D5.93; research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md line 8	none	none
