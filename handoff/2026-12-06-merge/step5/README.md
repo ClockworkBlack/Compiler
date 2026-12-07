@@ -15,3 +15,5 @@ The scripts were run from the session's scratch folder and name it. They are cop
 | `review.py` | the lead's view of a batch: a word diff of each fold against its staged line, label and source changes, marks, edits, and the lines the agent was not sure of |
 | `lead-<B>.jsonl` | the lead's overrides, each read again at its sources: a decision replaced, a cell fixed, a label changed, marks dropped or set, an edit dropped or added |
 | `merge5.py` | writes `final-<B>.jsonl` (what `chain fold --write` ran) from the agent's decisions and the lead's overrides. A line that names a staged line not yet folded moves to `deferred-<B>.jsonl` and runs with a later batch. |
+| `dupcheck.py` | the lead's duplicate check: for each fold, the standing lines that share at least 60 % of its distinctive figures (run against the chain as it stands, after the batches before it are folded) |
+| [`TRANCHE-1.md`](TRANCHE-1.md) | tranche 1 (T01–T14, 7 Dec): its result, the lead's changes, what waits, its budget |

@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `19-dolphin-and-native-ports.3.md` | 45,590 | 57,344 | 11,754 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
 | `20-measurement.2.md` | 54,367 | 57,344 | 2,977 |  |
-| `research/STATE.md` | 29,778 | 32,768 | 2,990 |  |
+| `research/STATE.md` | 29,960 | 32,768 | 2,808 |  |
 | `research/STATE.fixes.md` | 7,406 | 57,344 | 49,938 |  |
 | `research/STATE.open-items.md` | 14,040 | 57,344 | 43,304 |  |
 
