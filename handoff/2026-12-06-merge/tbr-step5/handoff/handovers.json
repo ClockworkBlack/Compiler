@@ -100,5 +100,15 @@
     "effort": "high",
     "time": "2026-12-07T13:27:41",
     "session_id": null
+  },
+  {
+    "n": 11,
+    "name": "Compiler \u00b7 resume 11 \u00b7 Fold the remaining staged lines into the cha\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step5/handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-11.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T14:01:34",
+    "session_id": null
   }
 ]

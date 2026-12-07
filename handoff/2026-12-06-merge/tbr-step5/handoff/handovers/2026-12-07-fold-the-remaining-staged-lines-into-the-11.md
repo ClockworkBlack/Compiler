@@ -1,9 +1,9 @@
 # Handover: Fold the remaining staged lines into the chain (merge step 5)
-Written 2026-12-07 13:27 for the session named: Compiler · resume 10 · Fold the remaining staged lines into the cha… · opus/high
+Written 2026-12-07 14:01 for the session named: Compiler · resume 11 · Fold the remaining staged lines into the cha… · opus/high
 Run the next session as opus / high.
 
 ## Why a fresh session
-MEASURED context 531,921 tokens per request now; about 6 requests ahead (ESTIMATED). Continuing here ~378,788 weighted tokens, a fresh session ~178,327: saves about 200,460 tokens (53%). Threshold: at least 15% and 50,000 tokens (change: `handover.py threshold`).
+MEASURED context 53.1% of your window (531,113 tokens) per request now; about 6 requests ahead (ESTIMATED). Continuing here ~353,240 weighted tokens, a fresh session ~153,183: saves about 200,056 tokens (57%). Window size 1,000,000 tokens (your setting). Threshold: suggest at 30% of the window filled, or a saving of 25% and 50,000 tokens; a different session opens by itself when a fresh session saves 25% and 50,000 tokens (change: `handover.py threshold`).
 
 ## Original request (verbatim)
 Using above parameters, continue work to fold All remaining data into The Chain. If things dont have proper labeling or formatting yet, label and format Them to proper Chain standards with focus premium on accuracy and precision.  If things should be change like link budget or state or documents do so and ensure everything is congruent logical organized easily readable and retrievable by AI. We must be 100% accurate and precise and make no mistakes.
@@ -48,6 +48,12 @@ Owner, 7 Dec ~07:50 UTC, after updating the token-budget-runner skill (the uploa
 --- 2026-12-07T08:09:50+00:00 ---
 Owner, 7 Dec ~08:10 UTC, after wave 8's V50, V51, V53 and V54 were folded (context 29 % of the window, MEASURED; weekly 62 % to 64 %), in answer to cards: 'Hand over now (Recommended)': a fresh Opus/high session finishes wave 8 (V55, V52, V56) and runs waves 9-10; old chat: 'Archive automatically (Recommended)', once nothing runs in it. Earlier the owner uploaded token-budget-runner version 14 and asked for it to be installed: done (the old copy kept in the session's scratch).
 
+--- 2026-12-07T13:30:14+00:00 ---
+Mode switched from Make It Go to Make It Go at 2026-12-07T13:30:14+00:00, kept for this project (saved settings in force; nothing re-asked).
+
+--- 2026-12-07T13:30:15+00:00 ---
+Owner, 7 Dec ~09:25-09:40 UTC: 'Why are You asking questions and why didnt You go automatically on Make It Go mode', then 'Wait You arent doing any of this token budget stuff at all. Why didnt You make different session either? Run this budget skill', then 'Literally run our skill. Use it.' Read as: Make It Go stands for this project (the rest of the merge); run the skill at every step (preflight, gate, check, log, fresh-session handover); the lead continues without cards. The fresh session for resume 10 was written and pushed (338a5c4c) but create_session is refused at lineage depth 8 of 8, so the owner was given its name and prompt; until the owner opens it, the lead continues here under the skill's gates.
+
 ## State (from `tbr.py status`: plan against ledger, checkpoint, next step)
 ```
 Task: Fold the remaining staged lines into the chain (merge step 5)
@@ -79,7 +85,7 @@ Decisions (verbatim, handoff/context/decisions.md):
   
   --- 2026-12-07T03:31:47+00:00 ---
   Owner, 7 Dec, in answer to the skill's cards for tranche 2: budget "the whole queue, 28 points" (about 510 usd at the recalibrated 18.1 usd a point, ESTIMATED; weekly 25% at 21:10 UTC 6 Dec to 49% at 03:27 UTC 7 Dec over at least 434.8 usd logged, a lower bound; step5/CALIBRATION.md); mode Interactive (ask before changing the plan or the budget; report after each wave); the lead's checks back on Opus at high effort (the session had been switched to Sonnet); fold agents stay Opus at high effort. Then: "Use our skill" for the fresh-session handover: write the handover and open a fresh session, as a document in this task's handoff folder, ask again next time. Tranche 1 is done: 366 folded, 61 held as standing lines, 24 kept staged, 11 deferred (step5/TRANCHE-1.md). Tranche 2 is 2,325 lines in
-  ... (2280 more characters in the file: read it)
+  ... (3209 more characters in the file: read it)
 Plan (handoff/PLAN.md) against the ledger:
   1 | done | draw a 36-line sample by script: 12 src, 12 report, 6 repo, 6 with a hold reason, plus 4 planted wrong lines
   2 | done | Opus agent folds the sample (the brief as written, chosen effort: it ran at medium)
@@ -102,8 +108,8 @@ Ledger rows outside the plan:
   5b | paused | MEASURED weekly 62% to 64% (07:42 to 08:27 UTC) for wave 8 (V50-V56, resumes 8 and 9): 181 folded, 25 held, 29 kept staged; waves 9-10 (V57-V69) left | /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md, handoff/handovers.json
   5b | paused | MEASURED weekly 64% to 66% (08:27 to 08:52 UTC) for wave 9 (V57-V63): 117 folded, 23 held, 111 kept staged; wave 10 (V64-V69) left | /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
   5b | done | MEASURED weekly 66% to 67% (08:52 to 09:15 UTC) for wave 10 (V64-V69): 115 folded, 34 held, 40 kept staged. Tranche 2 done: 69 batches, 1,518 folded, 294 held, 538 kept staged; weekly 49% to 67% (18 of 28 points); 548 staged lines left, none waiting | /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md, /home/user/Compiler/research/STATE.md
-Checkpoint: 1 of 33 recorded files DO NOT VERIFY. Resolve these before any new work:
-  CHANGED  handoff/HANDOFF.md  -> a record changed outside tbr.py; check it against the ledger before going on
+  5b | done | MEASURED weekly 66% to 67% (08:52 to 09:15 UTC) for wave 10; tranche 2 done (re-logged to record HANDOFF.md and the resume-10 handover) | /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md, /home/user/Compiler/research/STATE.md, handoff/HANDOFF.md, handoff/handovers.json
+Checkpoint: 34 recorded files verify.
 Handoff: none sealed. Continue from the plan and ledger above.
 ```
 
@@ -155,3 +161,4 @@ NEXT ACTION: tbr.py status; take the weekly reading (token_counter.py limits --p
 OPEN QUESTIONS (owner's calls, never acted on by a session): merge into the default branch; a history rewrite; sending the two GameNative reports; f7 heat log's 0.70 advice (start mark is 0.55); tbr.py complete for step 5. research/objects/01 section 1.3 misreads issue #183's driver (chain KPD6 is right). The handoff is unsealed only because tbr.py seal wants the skill's absolute path (it holds an organisation ID) in the committed resume prompt: keep such paths out of the public repository.
 AVOID: git add .claude/ or git add -A at the root; model names, personal details, time zones or organisation IDs in repository files; running chain fold --write while another runs; recording a batch before its write shows 'written:' with 0 problems and the counts rose; waiting on a test run by grepping for 'problem' (the first line says '0 problems'): wait for '^OK' or '^FAILED'; sed replacements on lead files whose old and new texts share the pattern (V59's first dry run failed that way).
 BUDGET: weekly 67 % at 09:15 UTC 7 Dec (MEASURED); the tranche budget (28 points from 49 %) leaves about 10 points, to about 77 %; stop before 80 %. Resets 13 Dec 11:00 UTC.
+UPDATE (resume 9, after the handover above was first written): the owner uploaded token-budget-runner version 16 and it is installed in resume 9's container (the synced skills folder; a fresh container loads the owner's own copy, so check `handover.py depth --help` exists). It reads the session depth: resume 9 is depth 8 of 8, so it could not open resume 10 (create_session, scheduled tasks and reminders are refused; archiving does not lower it); the owner opens resume 10 by hand, which has depth 0 and can fan out later: with the skill's depth rules, once within two levels of the limit one orchestrator session opens every later session instead of chaining. FIRST ACTIONS in resume 10: `get_session` (no id), then `handover.py depth --set N`; `tbr.py setup --apply --scope project --mode go --budget 10% --unit usage_percent --calibrate on --verbosity normal --auto-archive on` (these project answers live in the uncommitted .claude/ folder, so a fresh clone lacks them); then `handover.py preflight`; `handover.py cleanup` should list resume 9's and 8's chats for archiving (auto-archive is on, per the owner's 7 Dec answer: old chats archived automatically once idle). The model on resume 9 was switched by the owner to Sonnet; resume 10 runs on Opus/high (the owner's decision for the lead's checks).
