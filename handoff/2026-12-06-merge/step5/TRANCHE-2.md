@@ -40,3 +40,26 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 - **Deferred lines and the batch that folds their premises:** TWL1 (deferred-T14, TWD5 folded in V07: runs with V08), LCL1 and JAL5 (V13; deferred-V06, -T13), TFL3 (V17; deferred-T04), TGL2 and TKL1 (V52; deferred-V05, -T04), UQL1 (V53; deferred-V03), UCL1 (V54; deferred-T14).
 - **Kept staged for a premise in a later batch** (`waiting-V.tsv`): KPL1 (V08, V22), TCL5 (V52), KVL1 (V55). The lead decides each when its premise folds.
 - **Twins in later batches** (`twins-V.tsv`): TCD9 (V52, twin of TDD8), TYD1 (V53, twin of D3.62).
+
+## Wave 2 (V08–V14), 7 Dec
+
+- **176 folded, 45 held, 18 kept staged** (221 rows added to `FOLDED.tsv`, 874 dated 7 Dec in all); 1,913 staged lines are left. `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after every batch; one commit a batch. Link 10 opened its fourth page.
+- **Budget:** weekly 51 % (04:02 UTC) to 52 % (04:28 UTC), MEASURED; the reading may lag the agents' use, so wave 3's reading is the check. The seven agents used 2.10 M tokens (MEASURED by the harness: 266K–349K each).
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V08 | 24 | 6 | 5 | TWL1 folded (deferred in T14); five logic lines kept staged for premises in later batches |
+| V09 | 24 | 7 | 4 | TNL3 folded on TRD1 (without the kit's 'minutes 2–5', which the kit lacks); TQD3 drops D10.14's MemTotal |
+| V10 | 22 | 7 | 6 | TRL2 folded on the corrected 4 W budget (3.5–15 %, not 4–17 %); TRD10 held as D7.181; TPL1 stays staged (premise overturned by C11.15) |
+| V11 | 19 | 7 | 3 | TUD28 cut to what D1.45 and D1.29 lack; 5 logic lines deferred |
+| V12 | 28 | 6 | 1 | TJL3 folded (deferred in V11) |
+| V13 | 31 | 6 | 1 | JCL2, JBL2, LCL1, JAL5 folded; JAD12 held as D10.206 (twin of V12's KZD1); LCD1: the event is untested on the phone, its kernel version is read |
+| V14 | 28 | 6 | 0 | TSD8 held as D7.169 (twin of V09's TQD4) |
+
+- **The agents' web reads:** the proxy refused Banana Native's forge for V08 and V10 (V07 had read it), web.archive.org, SamFW and Rockstar's support pages; each line whose figures only those pages hold was cut to its report's version or kept staged, and `checked` names the drop. The lead re-read the KYD1 mirror line, the Mesa KGSL header and DroidPlay's notes behind the gate's flags; each matched.
+
+### What waits after wave 2
+
+- **Deferred lines:** TQL2 (V15; deferred-V13), TFL3 (V17; deferred-T04), TGL2 and TKL1 (V52; deferred-V05, -T04), WEL3 (V33; deferred-V13), UQL1 (V53; deferred-V03), UCL1 (V54; deferred-T14 again in deferred-V08).
+- **Kept staged for later premises** (`waiting-V.tsv`): KPL1 (V22), TQL1 (V66), QOL2 (V60, V61), NUL1 (V48), WFL2 (V33), WGL1 (V34), TCL5 (V52), KVL1 (V55).
+- **Twins in later batches** (`twins-V.tsv`): TCD9 (V52), TYD1 (V53), JAD7 and JBD7 (V18), UGD36 (V53).
