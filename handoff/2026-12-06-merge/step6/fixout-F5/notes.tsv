@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+B10.11	edit	chain show B10.11, D7.44, D10.115, D10.116, D10.132; kit/f7kit/log.py L43-44; kit/f7kit/verify.py L498; kit/f7kit/cli.py L602-607; .github/workflows/ (10 files)	Plan still fits the code (nothing built; _now() writes the local offset; V14 tests +14:00); its CI job rests on D10.116's replaced part (no check over tracked files), now D10.132; written as the chain's '(partly replaced)', not the checker's '(replaced in part)'	

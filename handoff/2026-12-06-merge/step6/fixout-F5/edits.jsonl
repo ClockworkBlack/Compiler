@@ -1,0 +1,1 @@
+{"edit": "B10.11", "column": "rests on", "old": "D7.44, D10.115, D10.116", "new": "D7.44, D10.115, D10.116 (partly replaced), D10.132", "why": "D10.116 is partly replaced by D10.132 (which files the check covers, which workflows run it); the build's CI job rests on that part, so it names the new line (kit/f7kit/prep.py, .github/workflows/, ten files)"}

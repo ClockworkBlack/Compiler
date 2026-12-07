@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+L16.23	ok	research/gamenative/04-features-and-settings.md:L64 (section 5); research/gamenative/01-builds-and-versions.md via D16.9; chain show D16.62 D16.9	none	none

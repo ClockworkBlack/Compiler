@@ -1,0 +1,46 @@
+B18.7  build  chain/18-banana-native.md:148  (rejected)
+  Build: The heat governor's host parts: a held prewarm and a 20 fps step on heat
+  Rests on: D18.32, L5.13
+  Proof: Not applicable while rejected
+  Status: rejected by the F7 README (patch 0005's floor covers the GPU clock in menus; a held prewarm moves compiles onto the frame path); reopen if a finished warm-up still leaves the title screen hot
+
+C18.2  conclusion  chain/18-banana-native.md:109  (live)
+  From: L18.2, L18.4, L18.12, C5.8
+  Conclusion: The first session on a new cache is a warm-up, never a test: after an install, a driver's first start or a firmware update, finish the warm-up once, then cool again.
+  Status: Holds, narrowed by D3.21; no log shows a finished warm-up (O18.2)
+
+C19.6  conclusion  chain/19-dolphin-and-native-ports.md:125  (live)
+  From: L19.9, L19.11, C7.4
+  Conclusion: 60 fps for NFL Street (C7.4) has no basis on this phone yet: no Dolphin figure from a bare 8 Elite phone was found, the same-chip figures come from a fan-cooled handheld and bound only the first minutes (a hot bare Fold 7 keeps about half its GPU speed, L19.9), and one Wii game ran 19–21 there, by the note's reading at both resolutions and backends. Measure it for 30 minutes from a cool start (O19.3).
+  Status: Unproven; nothing run (O9.9, O19.3).
+
+C3.1  conclusion  chain/03-ocarina-runner.md:80  (live)
+  From: L3.16, L3.15, L3.3
+  Conclusion: Banana Native on the system driver, frame generation off
+  Status: Holds, now on same-chip data: on an AYN Odin 3, Qualcomm's driver drew Kokiri in about 38 ms of GPU time against 46 ms on the best Turnip (L3.15), and the phone's driver passes Banana's gate (D3.7, D5.1), so Recommended starts Ocarina on it by itself (D18.12). On the game's page (tap its tile), Performance › Speed › GPU driver: leave it on Recommended (System) or pick System (the phone's own driver), and keep it for run A (O9.2). Settings › System › GPU driver does not reach Ocarina while that recommendation applies, so a later speed A/B, only Qualcomm's 891.14 or 891.17 (L3.22), is picked on the same page (D3.22, S18.1). Frame generation off, C7.5
+
+C5.8  conclusion  chain/05-heat.md:126  (live)
+  From: L5.12, L5.5, D5.28, D5.29, L5.24
+  Conclusion: Warm up once per install and after any driver change, with `DM_VK_PREWARM=0` until then, and cool again before a measured run
+  Status: Holds; the warm-up finished on 3 Dec and in run A, with no slow compile in runs A and E (D18.52, D18.53). On 2 Dec the list was still unfinished, and its compiles, with the cable and swapping, took the phone to status 2 at the title screen in 122 s (L5.24)
+
+C6.1  conclusion  chain/06-ocarina-picture-and-build.md:89  (live)
+  From: L6.13, L6.2, L6.8, L18.7 (partly replaced), L5.11, D6.5, D6.16, D7.23, D6.27
+  Conclusion: F7 build 3: v0.3.54 plus upstream #629, #776, #661, #697 and the four bounded-wait commits of 24 Nov, and patches 0001–0014: the GPU clock floor follows the frame, larger shared mesh arenas, the mist NaN fix, uniform words read as the GPU sees them, occlusion flip counters, four live test sliders, the warm-start notice
+  Status: Built in CI on 2 Dec (D6.26). Build 3 by itself has no log; its patches ran once inside build 4 (D6.25), a warm start whose record has nothing on the picture, so none of its picture fixes or flicker tools was seen at work (L6.11). Run A and the flicker A/B (O9.2, O9.3) are still its first real tests
+
+C6.4  conclusion  chain/06-ocarina-picture-and-build.md:92  (live)
+  From: L6.6, D6.23, C5.3
+  Conclusion: F7 build 4: build 3 plus patch 0015, Settings › Display › Automatic settings, off by default; keep it off for run A and the A/B
+  Status: Built in CI on 2 Dec (D6.26) and ran on the phone once, with Automatic settings off (D6.25): a warm start whose record has nothing on the picture, and of patch 0015 only that, left off, it wrote no line (L6.11). Runs A and E (4 Dec, D5.74, D5.91, D5.92, D5.93) ran it from cool starts, with nothing on the picture; the flicker A/B (O9.3) is its first test of the picture. Every push that changes `banana/` rebuilds its APK on `refs/builds/banana-f7` under a new name; on 5 Dec the ref held in turn build 5 (no patch 0005; PR #710's floor), build 4's tree, and build 4 plus patch 0016 (D6.39): read build-info.txt before signing. Its warm mark, headroom 0.85 (D6.23), sits above the 0.80 at which C5.3 puts the heat step; the phone's own lines (D5.56, D5.57: light 0.83, moderate 0.90) put 0.80 under the light line and 0.85 above it
+
+C7.5  conclusion  chain/07-thirty-fps-floor.md:104  (live)
+  From: L7.7
+  Conclusion: Frame generation off while proving a floor
+  Status: Holds
+
+C7.6  conclusion  chain/07-thirty-fps-floor.md:105  (partly replaced: see D11.89, D7.51)
+  From: L7.35, L7.6, L7.34
+  Conclusion: **Report 13 adds an interval and a late-event count (D20.76).** The proof: `f7 bench` gives a late-frame verdict per minute (strict, practical, fail or void)
+  Status: **Partly replaced by D11.89, D7.51.** Was: "Built 2 Dec; since 4 Dec an interval over 1 s fails it (D7.14); no `f7 bench` run on the phone yet (D7.31). It voids no warm start, late kill or external power off the charging state (L7.11); `f7 repeat` and `f7 ab` still decide on medians, and a GameNative run gets no GPU clock on this firmware (L7.27). The other kit gaps are O9.6"
+

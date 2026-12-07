@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+B18.6	edit	chain show D6.23, C6.4, D18.31, D6.25, D5.40, D5.103, D5.171, D18.52, D18.200, L6.14, C6.7; logs/2026-12-04-run-a-notes.md line 3; run-e-notes.md line 3	Finding holds: build 4 ran many times with Automatic settings off (14:39 session D5.40, runs A and E by their notes), no stored log has a 0015 line (D18.200); status and Rests on updated. Cited D5.40 and D18.200 instead of the checker's D5.171/D18.52, which do not state the setting	

@@ -1,0 +1,55 @@
+B14.1  build  chain/14-dxvk.md:139  (live)
+  Build: Kit: read DXVK's info log after a run and print what DXVK decided: driver, gate, pipeline libraries, binding model, present mode, limiter, effective configuration. Refined by L14.49.
+  Rests on: D14.32, D14.31
+  Proof: On the first info-level log the kit prints what a person reads in the two files.
+  Status: idea
+  Open items that would move it: O14.37
+
+B14.2  build  chain/14-dxvk.md:140  (live)
+  Build: Kit: check a saved Vulkan capability report of each driver against DXVK's 53 required rows (data/vulkan-features.tsv), and keep the phone's own extension list. Refined by L14.51.
+  Rests on: D14.1, D14.2
+  Proof: Its verdict matches the 'Skipping:' or device lines of an info-level log on the same driver.
+  Status: idea
+
+B14.4  build  chain/14-dxvk.md:142  (live)
+  Build: A cap recipe: DXVK's own limiter (S14.3) against GameNative's limiter at 30, with the same DXVK, one arm each.
+  Rests on: D14.26, L14.13
+  Proof: f7 bench's late-frame verdict and DXVK_HUD frame times per arm; the limiter line in the DXVK arm's log.
+  Status: idea
+  Open items that would move it: O14.3, O14.33
+
+C7.3  conclusion  chain/07-thirty-fps-floor.md:102  (live)
+  From: L7.20, L7.23, L7.21, L7.5, L7.13, L7.15
+  Conclusion: GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on
+  Status: A standing decision; unmeasured: neither edition has reached gameplay on the phone (C8.3, C8.4). Cap from the first minute (L7.13); 40 only as the cap A/B (O17.4), on a panel read at 120 Hz (L7.20), judged by L7.28. Its cap route is settled in code: `DXVK_FRAME_RATE` reaches no DXVK version (D17.8, D17.42) and DXVK 3.2's pacing is out of reach, so GameNative's limiter is the cap, `DXVK_CONFIG` only a fallback (L7.21). TSO on means the Intermediate preset for play (L13.14); keep 1.4.2's **Enable Anti-Cheat** (the game's menu › Edit container › General) off in GTA V's container: a slower, unmeasured fallback for a container of its own; only CI builds of the 1–2 Dec code also turn ntsync off with it, not the prerelease APK (L13.23)
+  Rests on it in all: 24 lines (f7 chain uses C7.3)
+  Open items that would move it: O7.3, O9.4, O17.2, O17.11
+
+C14.3  conclusion  chain/14-dxvk.md:111  (live)
+  From: L14.3, L14.5, L14.18
+  Conclusion: Turnip, GameNative's default V30, stays the driver for DXVK, for pipeline libraries and a live memory budget; Qualcomm's driver is the Direct3D 11 fallback for black screens, with more first-draw stutter.
+  Status: Holds from the code and other phones' lists; V30's library property is unread (O14.2)
+  Open items that would move it: O14.1, O14.2, O14.5, O14.13
+
+C14.4  conclusion  chain/14-dxvk.md:112  (live)
+  From: L14.14, L14.15, L14.6, L14.21, L14.23
+  Conclusion: Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at least equal. If 2.7.1-1 loses, stay on 2.4.1-gplasync and repeat the pair on a Banners-AIO of 24 Nov 2026 or later before blaming DXVK (L14.23). Refined by L14.27.
+  Status: A plan; nothing run (O14.6)
+  Open items that would move it: O14.4, O14.6, O14.14, O14.40
+
+C14.5  conclusion  chain/14-dxvk.md:113  (live)
+  From: L14.13, L14.11
+  Conclusion: The cap stays GameNative's FPS limiter at 30. DXVK's own limiter is reached only through DXVK_CONFIG, as a fallback: GameNative 1.4.1 has no DXVK frame-rate field, and no DXVK_FRAME_RATE reaches the game, whatever sets it.
+  Status: Holds (its field clause corrected 3 Dec, L14.13); whether DXVK_CONFIG arrives is unread (O14.3)
+  Open items that would move it: O14.3, O14.10
+
+C14.8  conclusion  chain/14-dxvk.md:116  (live)
+  From: L14.4, L14.8, L14.16, D14.33, D14.26
+  Conclusion: Leave DXVK's internals at their defaults (tiler mode, compiler threads, frame latency, binding model) and GTA V's profile alone; each switch is for chasing one fault at a time.
+  Status: Holds; no measurement asks for a change
+
+D7.64  data  chain/07-thirty-fps-floor.2.md:33  (live)
+  Fact: Under Gamescope, GameNative's limiter holds a cap below the panel's rate "on the real vblank grid" (payload 20261103.1, PR #2327); a regression that let a 20 cap run at 40–50 fps on 120 Hz was fixed in payload 20261103.7; v1.4.1 (25 Nov 2026) carries one more fps-limit fix (PR #2484). Refines D17.26. Refined by D14.368.
+  Label: [doc]
+  Source: [fps/notes/cross-pacing-measurement](../research/fps/notes/cross-pacing-measurement.md), "Summary" and the gamescope paragraph
+

@@ -1,0 +1,33 @@
+D19.7  data  chain/19-dolphin-and-native-ports.md:39  (live)
+  Fact: 2609b is Dolphin's newest release on 3 December 2026; its tag is dated the evening of 7 November in the tagger's time, 01:16 UTC on 8 November (one release). Refined by D19.157. Refined by D19.353.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), section 8.4; [emulator check](../research/adreno-830/notes/verification/emulator-ecosystem.verify.md), "Verdicts"
+  Named as grounds by: L19.38, L19.41
+  Open items that would move it: O19.16, O19.26
+
+D19.156  data  chain/19-dolphin-and-native-ports.2.md:107  (live)
+  Fact: At the pin `CMake/ScmRevGen.cmake` sets `DOLPHIN_VERSION_MAJOR` "2609", `MINOR` "0". The clone's tags are 2407, 2409, 2412, 2503, 2503a, 2506, 2506a, 2509, 2512, 2603, 2606 and 2609: no 2603a, 2606a, 2609a or 2609b, since hotfix tags sit on release-prep branches. Any "read at 2609b" claim needs that tag fetched Refined by D19.354.
+  Label: [doc]
+  Source: [expert/dolphin/01](../expert/dolphin/01-tree-build-contributing.md), section 9
+  Named as grounds by: L19.38
+
+D19.158  data  chain/19-dolphin-and-native-ports.2.md:109  (live)
+  Fact: Some Dolphin tag names are also valid abbreviated hashes, so `git log 2609` warns "refname is ambiguous" (confirmed 6 Dec on the pinned clone); use `refs/tags/2609`
+  Label: [doc]
+  Source: [expert/dolphin/01](../expert/dolphin/01-tree-build-contributing.md), "Pitfalls" (P4)
+  Named as grounds by: L19.38
+
+D19.9  data  chain/19-dolphin-and-native-ports.md:41  (live)
+  Fact: Dolphin's defaults in 2609b: V-Sync off, Internal Resolution 1x, Shader Compilation Mode Specialized, Compile Shaders Before Starting off, EFB access off, custom textures off. The kit's ShaderCompilationMode 2 is Hybrid Ubershaders (0 is Specialized, 1 Exclusive Ubershaders, 3 Skip Drawing). Refined by D19.110. Refined by D19.116. Refined by D19.286. Refined by D19.302, D19.303. Refined by D19.348.
+  Label: [doc]
+  Source: [emulator check](../research/adreno-830/notes/verification/emulator-ecosystem.verify.md), "Verdicts"
+  Named as grounds by: L19.2, L19.5, S19.4, S19.6, S19.8
+  Rests on it in all: 13 lines (f7 chain uses D19.9)
+
+D19.10  data  chain/19-dolphin-and-native-ports.md:42  (live)
+  Fact: The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or later and the Adreno kernel device. Its condition names no backend; the driver is used only when a game runs on Vulkan. Refined by D19.61. Refined by D19.67. Refined by D19.375.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), section 4.4
+  Named as grounds by: C12.2, L19.4, S19.3
+  Rests on it in all: 8 lines (f7 chain uses D19.10)
+
