@@ -14,7 +14,7 @@ A TSV in this folder, `batch-<name>.tsv`, with the columns `id`, `page`, `kind` 
 
 ## Per line
 
-1. **Read its source.** The Source cell (data) gives a report and section, a log, a manifest, the kit's code or a patch; links resolve from the chain page's folder (`chain/`). Read the cited section itself. Check every number, unit, date, version, commit hash, name and menu path.
+1. **Read its source.** The Source cell (data) gives a report and section, a log, a manifest, the kit's code or a patch; links resolve from the chain page's folder (`chain/`). Read the cited section itself. Check every number, unit, date, version, commit hash, name and menu path, including those inside a "Was:" quote (the replaced text a marked line keeps: check it against the replaced line's own sources) and chip or model names (wave 2 missed figures in both).
    - Upstream code, read-only (`git log`, `git show`, `grep`; never fetch or check out): Mesa, DXVK, FEX and Dolphin at the pins in `expert/pins.json`, in `~/.cache/expert-src/{mesa,dxvk,fex,dolphin}` where present. If a tree is missing, check the line in its report and write "report only".
    - A source you cannot open or find: verdict `unreadable`, saying what you tried.
 2. **Check the label.** It is the weakest of the line's parts: [F7] only for the owner's phone's own logs and reads; another person's Fold 7 is [F7-other], saying whose; [8E] another 8 Elite device, naming it; the lead's or a report's arithmetic is [inferred]; a raw Gemini figure (reports 09, 10) never stands unchecked.
