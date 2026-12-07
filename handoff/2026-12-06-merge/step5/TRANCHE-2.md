@@ -101,8 +101,10 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V28 | 29 | 4 | 3 | UHD12 folds as a refinement of D11.226 (the GMEM-mode 16 KiB colour cache was in the chain only as an unnamed term of D11.53); UHL7 and UKL1 folded from deferred-V22; TKL1 deferred again (deferred-V28, waits for TKD1 in V52) |
 | V23 | 17 | 10 | 7 | QFD9 kept staged as out of scope (it adds only `c_android_condition()` to D12.136); UFL2, UHL5 and WKL4 fold now that UED5, UHD30, UHD31, WJD10 and WJD12 are in |
 
-## Wave 5 (V29–V35), 7 Dec: in progress
+## Wave 5 (V29–V35), 7 Dec
 
+- **Result:** 109 folded, 30 held as standing lines, 101 kept staged, in the seven batches' commits (the counts include waiting and deferred lines of earlier batches folded with them); `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after each.
+- **Budget:** weekly 56 % to 57 % for the whole wave, agents and folds, MEASURED by `token_counter.py limits --probe`.
 - Seven Opus/high agents, launched by resume 5 after wave 4 closed (weekly 56 %, MEASURED), with the waves' lessons added to the prompt (held needs every name; a code name that only spells a stated effect is kept staged; fold only what twins lack).
 
 | Batch | Folded | Held | Kept staged | Lead's changes |
@@ -113,3 +115,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V29 | 15 | 1 | 15 | none; JFL1 kept staged as wrong (its Sleep(0) lever is 0.1–0.2 W, not a tenth or less); TUL1, TUL2 and UXL2 deferred (deferred-V29) until V34 and V35 |
 | V33 | 25 | 4 | 9 | WED30 kept staged as out of scope (authorship counts, as WUD20); WFD9 kept staged as out of scope (an SHLD flag fix in every shipped FEX); WEL1 and WFL1 (deferred-V30) folded with standing premises in place of WED21 and WFD1, which stay staged; WEL3 (deferred-V15) folded; WFL2 decided from waiting-V (From cut to WFD7 and WFD8, 'only from FEX-2612'); UYL1 and YZL1 deferred again (deferred-V33) |
 | V34 | 20 | 5 | 11 | WFD17, WFD18, WFD19 kept staged as out of scope (FEX test internals and code names for D13.118's effect); WGD1 kept staged (the project note's own classification of FEX fixes); WGL1 decided from waiting-V, cut to 'can show' (one documented case); UXL2 (deferred-V29) folded; TUL1 and TUL2 deferred again until V35 |
+| V35 | 30 | 5 | 2 | none to its own lines; TUL1, TUL2 (deferred-V34) and UYL1 (deferred-V33) folded, and the doubled D17.50 the tool wrote in TUL1's and TUL2's From (both premises held as D17.50) removed by hand (L13.76, L13.77); YZL1 deferred again (deferred-V35, waits for YZD3 in V36) |

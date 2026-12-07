@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1149,
-  "logic": 134,
+  "data": 1117,
+  "logic": 131,
   "open": 147,
-  "checked_src": 592,
+  "checked_src": 582,
   "checked_repo": 70,
   "contradictions": 5
  },
@@ -38737,37 +38737,9 @@
    ],
    "lines": [
     {
-     "id": "XLD1",
-     "kind": "D",
-     "line": 24,
-     "text": "FEX's release tags (pinned tree efe2bb7, 2 Dec 2026): FEX-2609 at 395b132f3 (committed 7 Sep 2026), FEX-2610 at 14c92681f (7 Oct), FEX-2611 at 8f92e80dc (5 Nov), FEX-2611.1 at 4f9c1f1e3 (11 Nov); there is no FEX-2612 tag at the pin.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 4",
-     "belongs_to": "link 13; adds the commits to D13.18; GameNative's 2611-gn packs start from FEX-2611.1",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XLD3",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "DXVK's v3.2 tag is commit 1011dd97, dated 26 Nov 2026 (pinned DXVK tree).",
      "label": "[doc]",
      "labels": [
@@ -38793,123 +38765,9 @@
      "contradicts": []
     },
     {
-     "id": "XLD4",
-     "kind": "D",
-     "line": 26,
-     "text": "Wine development releases: 11.21 (30 Oct 2026) better WoW64 OpenGL performance [report]; 11.22 (13 Nov) AVX in x86 emulation on ARM64 for 64-bit code, address-space randomisation, Unicode CLDR 49; 11.23 (27 Nov) AVX in 32-bit emulation on ARM64, vkd3d 2.2, ARM64 macOS, and \"ntdll: Skip missing page protection tables in get_vprot_range_size\". The AVX work is Wine-side plumbing (register state in thread contexts, exception handling for ARM64EC/WoW64 emulators), not translation, which FEX already does.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 37
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 1",
-     "belongs_to": "link 13; adds contents to D13.46 and D13.47; none is in Proton 11 [inferred]",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.46",
-      "D13.47"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "XLD5",
-     "kind": "D",
-     "line": 27,
-     "text": "Valve's Proton 11.0-3 (24 Nov 2026): FEX 2610, Wine Mono 11.3.0, Xalia 0.5.0.1, the Proton 11 branches of DXVK and vkd3d-proton, the FFXIV launcher fixed on Steam Frame, early 32-bit OpenXR; it is the base of GameNative's 11.0-3 builds.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 2",
-     "belongs_to": "link 13; adds to D13.15 and D13.14",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.14",
-      "D13.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "XLD6",
-     "kind": "D",
-     "line": 28,
-     "text": "Other Proton forks for Android: The412Banner/proton-wine publishes bionic arm64ec ports of GE-Proton 11.0-3, -5, -6, -7 and -7.1 and Proton-CachyOS 11 (release \"versionCode 12\", 3 Oct 2026); Vauzi-17/proton-wine ships proton-cachyos 11 with userspace ntsync (26 Sep 2026) and a fix for a wait-lifetime bug in the userspace backend; mihsian77/wine-proton-builder builds GameNative's proton_11.0-3 automatically (`proton-11.0-3-auto-20261130`, arm64ec with xtajit64). No official GE-Proton ARM64 build exists.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 2",
-     "belongs_to": "link 13; candidate bases for an F7 Wine besides GameNative's (D13.35)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.35"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "XLD7",
-     "kind": "D",
-     "line": 29,
-     "text": "GameNative's proton-wine tags after proton-11.0-2-20261120: proton-11.0-3-20261126 (the first 11.0-3; ntsync-android v0.2.0; `PROTON_NO_KERNEL_NTSYNC=1`; a v9→v10 shared-memory layout break), -20261127 (built from db338ed, x86_64 and arm64ec, SDK 28, 16 KB pages), -20261130 (marked Latest when checked), -20261201 (pinned by GameNative PR #2548 as proton-11.0-3-arm64ec-1 and x86_64-1; the default Proton does not change).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 65
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 3",
-     "belongs_to": "link 13; adds to D13.10; an old prefix moved to 11.0-3 meets the v10 layout, so its ntsync shm file goes first",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XLD8",
      "kind": "D",
-     "line": 30,
+     "line": 25,
      "text": "GameNative changes by number: v1.4.1 (25 Nov) brought shared shader and FEX caching (#2356), \"Optimize\" (#2363), FEX overrides applied correctly (#2430), Gamescope fixes (#2393) and Rockstar launch without internet (#2491); #2515 makes Bionic Steam find the bundled lsteamclient by the \"proton-11.0-2 / 11.0-3\" prefix, so new Proton rebuilds need no app update; #2454 set 2611-gn-7 (built on FEX-2611.1) as the default.",
      "label": "[doc]",
      "labels": [
@@ -38936,35 +38794,9 @@
      "contradicts": []
     },
     {
-     "id": "XLD10",
-     "kind": "D",
-     "line": 31,
-     "text": "WinNative-Emu/Components publishes automated FEXCore nightlies (for example `fex-nightly-2610-e9c103412`, 13 Oct 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 4",
-     "belongs_to": "link 13; a source of FEX newer than GameNative's packs, untested on the phone",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "XLD11",
      "kind": "D",
-     "line": 32,
+     "line": 26,
      "text": "Community graphics builds for the Adreno 830: VKD3D-Proton master 3.1-30b0eb9b (SeaNaxxx build, 24 Nov 2026) and an arm64ec 3.1-bfdb811c (17 Nov); weltenaichaos/FEX-D2-reforged 3.0b-arm64ec-fex (Oct 2026, frame-pacing and latency patches for GameNative); ShineeX1/A8xx-Mesa-Turnip \"A830 Tuned\" (Sep–Oct 2026, Vulkan 1.4.363, \"EXPERIMENTAL\"), which by date can only be a Mesa 26.3.0-devel snapshot.",
      "label": "[doc]",
      "labels": [
@@ -38990,7 +38822,7 @@
     {
      "id": "XLL2",
      "kind": "L",
-     "line": 38,
+     "line": 32,
      "text": "A container moved from Proton 11.0-2 to an 11.0-3 build meets ntsync-android's v10 shared-memory layout, so it is a new prefix in effect; a frame-rate comparison across that move mixes the Proton change with the sync change.",
      "from_chain": [
       "D13.35",
@@ -41316,66 +41148,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD2",
-     "kind": "D",
-     "line": 24,
-     "text": "The AYN Thor's profile beyond D7.5 (GameNative 1.3.0, Legacy, all Low, 1280x720, 10 Oct 2026): the render thread used 49–59 % of a core, one worker in a sleep loop 42–49 %, the whole CPU about 380–400 % of one core, and no thread filled a core; 1920x1080 against 1280x720 gave 50.1 against 55.4 fps in the driving pass, one run each (10 % for 2.25 times the pixels).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 51
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2",
-     "belongs_to": "link 13; refines D7.5 (where the CPU time goes)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D7.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YBD3",
-     "kind": "D",
-     "line": 25,
-     "text": "Two weaker reports agree that GTA V is CPU-bound on phones: a Motorola Edge 50 Pro user saw \"CPU 87-100 %, GPU only 50-66 %\" and no gain from a lower resolution; on the Xiaomi 17T Pro \"the frame rate follows the CPU clock\".",
-     "label": "[report]",
-     "labels": [
-      "[other]",
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 51
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2",
-     "belongs_to": "link 13; supports D7.5's reading; unmeasured on an Adreno 830",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D7.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD4",
      "kind": "D",
-     "line": 26,
+     "line": 24,
      "text": "GameNative's **Use FEX code caches (experimental)** on made GTA V about 8 fps slower on the Xiaomi 17T Pro (GameNative 1.3.0, benchmark, single runs); the caches need Upload FEX code data on, take a few hundred MB per game and are rebuilt when the FEX version changes.",
      "label": "[other]",
      "labels": [
@@ -41415,68 +41190,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD5",
-     "kind": "D",
-     "line": 27,
-     "text": "On an AYN Odin 3 a Wine patch merged on 20 Nov 2026 (GameNative's semaphore recycling, #142) took a Unity game from 30–31 to 40–44 fps; setting `PROTON_NO_NTSYNC=1` also disables it.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-     "belongs_to": "link 13; adds the measured gain to D7.39 and C13.2 (F7 Wine 7014 lacks #142, D13.2)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "C13.2",
-      "D13.2",
-      "D7.39"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YBD6",
-     "kind": "D",
-     "line": 28,
-     "text": "Pinning: on an AYN Odin 3, moving one worker thread of DOOM (2016) to the prime cores gave 52.1 against 51.5 fps and +9 °C, with the main thread not pinned; on an AYN Thor GTA V pinned by hand gave 43.5 against 42.1 fps.",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-     "belongs_to": "link 13; Processor Affinity stays on all cores (D1.9's 3 % is noise)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D1.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD7",
      "kind": "D",
-     "line": 29,
+     "line": 25,
      "text": "An ARM64EC DXVK was about 4 % slower than the x86-64 one on the AYN Thor.",
      "label": "[other]",
      "labels": [
@@ -41503,43 +41219,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD8",
-     "kind": "D",
-     "line": 30,
-     "text": "`WINE_SLEEP0_THROTTLE=100,50` took a render thread from 64.0 % to 42.8 % of a core at a locked 60 fps in another game on an AYN Odin 3, one launch each on a test build, with no temperature gain shown; whether GTA V's sleeping worker calls Sleep(0) (caught) or Sleep(1) (not caught) is unknown.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 130
-      },
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "Open questions",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5; [fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 2",
-     "belongs_to": "link 13; adds the measured effect to L13.20; read as temperature and long frames at the same cap",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "L13.20"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD9",
      "kind": "D",
-     "line": 31,
+     "line": 26,
      "text": "GameNative's In-Game Power Control, on a Samsung phone, sends Performance SDK levels with a timeout of 0.",
      "label": "[doc]",
      "labels": [
@@ -41568,7 +41250,7 @@
     {
      "id": "YBD11",
      "kind": "D",
-     "line": 32,
+     "line": 27,
      "text": "In the Enhanced note's decision table, option B (the default VKD3D 2.14.1) lacks at least the distant-texture fix and is only a one-launch comparison; option F, another app such as GameHub, rests on video titles showing Enhanced on Snapdragon 8 Elite Gen 5 phones, with no settings and no Adreno 830 run.",
      "label": "[lead]",
      "labels": [
@@ -41597,7 +41279,7 @@
     {
      "id": "YBD12",
      "kind": "D",
-     "line": 33,
+     "line": 28,
      "text": "GameNative's Display Server A/B: Gamescope (default) or X11, and on X11 Compatibility Mode off can give inverted colours or crashes; the release notes claim lower latency and less memory and CPU for Gamescope, with no numbers.",
      "label": "[doc]",
      "labels": [
@@ -41623,7 +41305,7 @@
     {
      "id": "YBD13",
      "kind": "D",
-     "line": 34,
+     "line": 29,
      "text": "GameNative offers community configs sorted by \"Same device\" and a \"use known config\" action; a config can pin old components.",
      "label": "[doc]",
      "labels": [
@@ -41650,38 +41332,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD14",
-     "kind": "D",
-     "line": 35,
-     "text": "Upstream FEX (FEX-2611 + 149, `efe2bb7`) names Qualcomm CPU part 0x001 \"Oryon-1\" and 0x002 \"Oryon-3\" (`FEXCore/Source/Interface/Core/CPUID.cpp`, lines 204–205), and on both turns the RAND extension off, because RNDRRS never returns a random number (`Source/Common/HostFeatures.cpp`, lines 472–479). The Fold 7's cores report part 0x001 (D10.19).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "Open questions",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 9; FEX at `efe2bb7`",
-     "belongs_to": "link 13; answers the first half of question 9: in FEX's naming the 8 Elite is Oryon-1; with D2.9 and D10.19",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D10.19",
-      "D2.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD16",
      "kind": "D",
-     "line": 36,
+     "line": 30,
      "text": "Upstream FEX's `DiskCache` option (\"Enables disk caching for code blocks\") defaults to false (`FEXCore/Source/Interface/Config/Config.json.in`), with DiskCachePath, DiskCacheMemorySize and other sub-options beside it; whether `FEX_DISKCACHE=1` works in GameNative's FEX 2611-gn-13 ARM64EC containers, and whether it collides with GameNative's own code cache, is open.",
      "label": "[doc]",
      "labels": [
@@ -41709,7 +41362,7 @@
     {
      "id": "YBD17",
      "kind": "D",
-     "line": 37,
+     "line": 31,
      "text": "GameNative's frame limiter, read in its source: under Gamescope it is a gate at swapchain acquire in GameNative's Vulkan shim; on X11 it delays the Present extension's idle notification; it never acts through DXVK.",
      "label": "[doc]",
      "labels": [
@@ -41738,7 +41391,7 @@
     {
      "id": "YBO1",
      "kind": "O",
-     "line": 48,
+     "line": 42,
      "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
      "how": "One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2)",
      "needs": "A launch that reaches gameplay",
@@ -41747,7 +41400,7 @@
     {
      "id": "YBO2",
      "kind": "O",
-     "line": 49,
+     "line": 43,
      "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
      "how": "`git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed",
      "needs": "Clones of both trees",
@@ -41756,7 +41409,7 @@
     {
      "id": "YBO3",
      "kind": "O",
-     "line": 50,
+     "line": 44,
      "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
      "how": "A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature",
      "needs": "A launch that reaches gameplay",
@@ -46391,38 +46044,9 @@
    ],
    "lines": [
     {
-     "id": "YYD4",
-     "kind": "D",
-     "line": 17,
-     "text": "DXVK's README at master (736e80b) lists \"wine 10.0 or newer\" as a build requirement, raised on 9 Jan 2026 (commit 525d54b6, \"[meta] Update minimum wine version in readme\"); the DXVK wiki asks for Wine 10.1+ for winevulkan.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 14
-      }
-     ],
-     "source_text": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1",
-     "belongs_to": "link 13 and link 14; F7 Wine 7013/7014 (Proton 11.0-2, Wine 11 base, D13.1) clears both",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [
-      "D13.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YYL1",
      "kind": "L",
-     "line": 23,
+     "line": 22,
      "text": "The first info-level DXVK log on the phone answers the gate in one line per Vulkan device: \"Found device: … (… <version>)\" names the driver the Wrapper exposed, and either nothing or a single \"Skipping:\" reason follows. A driver missing two required rows shows only the first, so a failed gate on one driver needs a fixed rerun before a second gap is known.",
      "from_chain": [
       "D14.32",
@@ -46564,64 +46188,9 @@
    ],
    "lines": [
     {
-     "id": "YZD1",
-     "kind": "D",
-     "line": 22,
-     "text": "A manual DXVK install copies the x64 DLLs to the prefix's `system32` and the x32 DLLs to `syswow64` and sets native overrides for d3d8, d3d9, d3d10core, d3d11 and dxgi (DXVK README at 736e80b); `wineboot -u` undoes it. The helper `setup_dxvk.sh` was removed by commit 64cb1ad2 (25 Nov 2022), first missing in v2.1.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/16-deployment-wine-proton-windows.md",
-       "section": "",
-       "heading": "The short version",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), \"The short version\"",
-     "belongs_to": "link 13 and link 14; the five overrides are what a GameNative container's DX Wrapper sets and what the launcher's container-wide override took away (L14.19)",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [
-      "L14.19"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YZD2",
-     "kind": "D",
-     "line": 23,
-     "text": "Valve's Proton 11.0 pins upstream DXVK's `proton-11` branch at 4ea31ab2, 3 commits behind the branch tip 05c76893 (24 Nov 2026, \"[dxvk] Disable compute mip gen on Nvidia\"); the branch's merge base with master is 3731c2f5 (9 Feb 2026) and it carries 56 commits after it. Its `RELEASE` and `meson.build` say 2.7.1.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/16-deployment-wine-proton-windows.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 40
-      }
-     ],
-     "source_text": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
-     "belongs_to": "link 13; Proton's DXVK is a branch snapshot between 2.7.1 and 3.0, so its \"2.7.1\" names no release; the pin 4ea31ab2 is the report's (Proton's tree not re-read)",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YZD3",
      "kind": "D",
-     "line": 24,
+     "line": 22,
      "text": "DXVK's `proton-11` branch (tip 05c76893) holds `subprojects/dxbc-spirv`, `dxvk_descriptor_heap.cpp`, `dxvk_shader_cache.cpp` and no state cache, but still `src/dxso` and a 3,016-line `d3d9_fixed_function.cpp` (149 lines on master): Direct3D 10 and 11 shaders go through dxbc-spirv, Direct3D 9 shader-model 1–3 shaders through the old DXSO compiler, unlike DXVK 3.0 and later.",
      "label": "[doc]",
      "labels": [
@@ -46650,7 +46219,7 @@
     {
      "id": "YZD4",
      "kind": "D",
-     "line": 25,
+     "line": 23,
      "text": "DXVK loads `winevulkan.dll` directly where possible since 2.1; under Wine it writes its log to stderr and, since 2.2, no log file unless `DXVK_LOG_PATH` is set (`wine game.exe > game.log 2>&1` captures it).",
      "label": "[doc]",
      "labels": [
@@ -46678,7 +46247,7 @@
     {
      "id": "YZD5",
      "kind": "D",
-     "line": 26,
+     "line": 24,
      "text": "A visible DXVK_HUD (for example `DXVK_HUD=1`) shows DXVK is drawing; without it Wine's own wined3d is. A pure 32-bit prefix takes the x32 DLLs in `system32`.",
      "label": "[doc]",
      "labels": [
@@ -46706,7 +46275,7 @@
     {
      "id": "YZD6",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "Upstream DXVK keeps maintenance branches `v2.6.x` and `v3.0.x` and Proton branches `proton-9.0-4` and `proton-11` (DXVK clone at 736e80b: 331 remote branches, most short-lived topic branches).",
      "label": "[doc]",
      "labels": [
@@ -46732,7 +46301,7 @@
     {
      "id": "YZD7",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "Proton switches named by DXVK's wiki and README: `PROTON_USE_WINED3D=1` (wined3d in place of DXVK), `PROTON_ENABLE_NVAPI=1` (dxvk-nvapi, and DXVK stops hiding NVIDIA GPUs through `DXVK_ENABLE_NVAPI`), `PROTON_LOG=1` (writes `steam-<appid>.log`); all `DXVK_*` variables pass through Proton.",
      "label": "[doc]",
      "labels": [
@@ -46760,7 +46329,7 @@
     {
      "id": "YZD8",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "DXVK release-note couplings: DXVK 2.1 and later need vkd3d-proton 2.8 or later; Direct3D 11-on-12 (2.2) needs vkd3d-proton 26c4fed or later; dxvk-nvapi before ac00a42 broke Red Dead Redemption 2 with DXVK 2.1; NVAPI HDR (2.3) needs dxvk-nvapi c3a1c48 or later; Reflex (2.6) needed Proton Experimental at the time.",
      "label": "[doc]",
      "labels": [
@@ -46789,7 +46358,7 @@
     {
      "id": "YZD9",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "DXVK's README (master 736e80b): changing Direct3D libraries \"in multi-player games may be considered cheating and can get your account banned\", also for single-player games with a multiplayer part; the 3.0.2 and 3.1.1 notes record anti-virus tools flagging DXVK's 32-bit builds. Windows is unsupported but works on clean systems, exclusive fullscreen off by default.",
      "label": "[doc]",
      "labels": [
@@ -46815,7 +46384,7 @@
     {
      "id": "YZD10",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "DXVK's bug template (`.github/ISSUE_TEMPLATE/bug_report.yml`, master 736e80b) makes the reporter confirm \"I have not copy-pasted an LLM-generated response into the description\", and asks for description, game and settings, GPU, driver, Wine and DXVK versions, an apitrace file when possible, and logs (`PROTON_LOG=1 %command%` and its `steam-xxxxx.log` under Proton).",
      "label": "[doc]",
      "labels": [
@@ -46845,7 +46414,7 @@
     {
      "id": "YZD11",
      "kind": "D",
-     "line": 32,
+     "line": 30,
      "text": "DXVK's `AGENTS.md` (present at master 736e80b) asks AI-assisted triage for a clear reproducer and debug info, uploaded by the user through the template; agents must not open issues or pull requests or write their descriptions, should bisect regressions and not speculate about fixes before a reproducer exists.",
      "label": "[doc]",
      "labels": [
@@ -46875,7 +46444,7 @@
     {
      "id": "YZD12",
      "kind": "D",
-     "line": 33,
+     "line": 31,
      "text": "`ValveSoftware/dxvk` holds only historical branches (`proton_3.7` to `proton_7.0`, `experimental_5.13` to `experimental_7.0`, `d9vk-release-*`), by `git ls-remote` on 2 Dec 2026; Proton 10.0's `.gitmodules` points DXVK at upstream directly.",
      "label": "[doc]",
      "labels": [
@@ -46904,7 +46473,7 @@
     {
      "id": "YZL1",
      "kind": "L",
-     "line": 39,
+     "line": 37,
      "text": "A DXVK arm taken from Valve's Proton 11 (for example D15.43's ARM64X build) is neither 2.7.1 nor 3.x: it has 3.x's Direct3D 10/11 compiler, heaps and shader cache on a February base, so a result from it cannot be credited to a tagged DXVK version in C14.4's order, and its log's \"2.7.1\" must not be read as gplasync 2.7.1-1's base.",
      "from_chain": [
       "D14.25",
@@ -46924,7 +46493,7 @@
     {
      "id": "YZO1",
      "kind": "O",
-     "line": 45,
+     "line": 43,
      "text": "Which DXVK commit Valve's Proton 11.0-3 ARM64 build (D15.43) bundles: the `proton-11` pin 4ea31ab2 or a later one.",
      "how": "Read `.gitmodules` and the `dxvk` submodule pointer at Proton's 11.0-3 tag.",
      "needs": "nothing but reading",
@@ -48606,36 +48175,9 @@
      "contradicts": []
     },
     {
-     "id": "ZBD9",
-     "kind": "D",
-     "line": 43,
-     "text": "Since 3.0 DXVK's shared resources (DXGI shared handles, keyed mutexes) work on upstream Wine without Proton patches (PR #5257), through Win32 external-memory extensions and D3DKMT handles; interop interfaces give dxvk-nvapi, VR runtimes and vkd3d-proton (Direct3D 11-on-12) the Vulkan objects, and imported objects are never renamed or relocated.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 86
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 8",
-     "belongs_to": "link 14 and link 13; a 2.4.1-era DXVK needs Proton's patches for shared resources, which Wine-based front ends may lack",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZBD10",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "`DXVK_HUD=memory` shows each heap's allocated (chunks from the driver) against used (given to resources) memory, a gap meaning fragmentation or cache; `DXVK_HUD=allocations` draws each chunk's page use; for Direct3D 9 `memory` also shows the `GetAvailableTextureMem` counter.",
      "label": "[doc]",
      "labels": [
@@ -48664,7 +48206,7 @@
     {
      "id": "ZBD11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "DXVK's shader compilers: `src/dxbc` (one-pass DXBC → SPIR-V) removed by fcc91dc8 on 19 Sep 2025; `src/dxso` (Direct3D 9, from D9VK, DXVK 1.5) removed by aeb0f217 on 29 May 2026; dxbc-spirv (SSA IR, SPIR-V 1.6), started 29 Jun 2025, serves both since 3.0 (25 Jun 2026). The new SPIR-V saves about 1 GiB in Overwatch and God of War by the 3.0 notes.",
      "label": "[doc]",
      "labels": [
@@ -48692,7 +48234,7 @@
     {
      "id": "ZBD12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "dxbc-spirv (pinned ffb2ce3, 29 Nov 2026) has DXBC and SM1–3 front ends, an IR of about 218 opcodes with D3D9 \"legacy\" ops (`FMulLegacy`, `FMadLegacy`, `FDotLegacy`, `FPowLegacy`, `FLog2Legacy`) and fixed-function built-ins (alpha test, fog, clip planes, point sprites, texture stages), a compact IR serialisation (what DXVK's disk cache stores), and a back end that targets only SPIR-V 1.6 with the Vulkan memory model (optionally `SPV_KHR_float_controls2`).",
      "label": "[doc]",
      "labels": [
@@ -48718,7 +48260,7 @@
     {
      "id": "ZBD13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "dxbc-spirv's `legalizeIr()` runs, in order: structured control flow and SSA construction; min-precision lowering (to 16-bit if the device has 16-bit arithmetic, else 32-bit); scalarisation; scratch (indexable-temp) cleanup, \"because drivers often have trouble with them\"; type and resource-type propagation; arithmetic lowering; an optimisation loop (constant folding, CSE, CFG cleanup) with derivative hoisting; late lowering; and a final sync pass (ROV locks, optional extra barriers).",
      "label": "[doc]",
      "labels": [
@@ -48746,7 +48288,7 @@
     {
      "id": "ZBD14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "DXVK master (736e80b) `d3d11_shader.cpp`: with `LowerConstantArrays` set and an immediate constant buffer over 64 bytes (`MaxEmbeddedIcbSize` = 64), DXVK makes a uniform buffer for it and the shader reads it from slot 14 instead of an embedded constant array. A shader's name is its stage and a hash of the DXBC container's own 16-byte checksum (for example `vs.<32 hex digits>`).",
      "label": "[doc]",
      "labels": [
@@ -48774,7 +48316,7 @@
     {
      "id": "ZBD15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "In DXVK 3.x shader creation on the game's thread only hashes, deduplicates and checks the disk cache; on a miss a converter holding a copy of the bytecode is wrapped in a `DxvkIrShader` and handed to the pipeline manager; Direct3D 9 does the same through the `sm3` front end, with `fastFloatEmulation`, `isSWVP` and `forceDynamicTextureType` options.",
      "label": "[doc]",
      "labels": [
@@ -48802,7 +48344,7 @@
     {
      "id": "ZBD16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "`DxvkIrShader::convertIr()` runs on the first consumer (normally a `dxvk-shader-*` worker): optional dump, front-end conversion (or a pass-through geometry shader for stream output without one), DXVK's built-in lowering, optional stream-output and `d3d11.disableMsaa` passes, `legalizeIr()`, DXVK's own `DxvkIrLowerBindingModelPass` (bindings, metadata, pipeline layout, a spec-data buffer binding), then serialisation; the bytecode copy is then freed.",
      "label": "[doc]",
      "labels": [
@@ -48828,7 +48370,7 @@
     {
      "id": "ZBD17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "DXVK 3.x emits final SPIR-V per pipeline in `getCode(bindings, linkage)`: it deserialises the IR and runs a `LowerIoPass` that fixes inter-stage I/O, swizzles render-target outputs, matches the geometry-shader input to the topology and, on the library path, lowers specialization constants to a uniform buffer.",
      "label": "[doc]",
      "labels": [
@@ -48854,7 +48396,7 @@
     {
      "id": "ZBD18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "DXVK master (736e80b) `DxvkDevice::determineShaderOptions()`: `LowerFtoI` and `LowerF32toF16` for every driver except RADV; `LowerConstantArrays` for every driver except RADV, NVK, Turnip, Honeykrisp, llvmpipe and Intel's Mesa ANV; `Supports16BitArithmetic` when `shaderFloat16`; `SupportsSubDwordPushData` with 8- and 16-bit push-constant storage; `LowerInBoundsCbvToBda` only on AMD drivers; `LowerItoF` on NVIDIA below 580; `LowerSinCos` on Intel only.",
      "label": "[doc]",
      "labels": [
@@ -48882,7 +48424,7 @@
     {
      "id": "ZBD20",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "DXVK flattens Direct3D 11's per-stage slots into binding indices: 16 constant buffers (14 API slots, the ICB, class instances), 16 samplers and 128 SRVs per stage, 64 UAVs shared by graphics stages and 64 for compute, UAV counters at UAV index + 64; the total, 1,024, equals `MaxNumResourceSlots` (`dxvk_limits.h`).",
      "label": "[doc]",
      "labels": [
@@ -48910,7 +48452,7 @@
     {
      "id": "ZBD21",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "`DXVK_SHADER_DUMP_PATH=<dir>` writes each shader's bytecode (`.dxbc`, `.sm3_dxbc`) and SPIR-V (`.spv`) and turns the IR cache off; dxbc-spirv's tools (`dxbc_disasm`, `dxbc_compiler --spv`, `--ir-asm`) read them. DXVK has no shader replacement on master; `DXVK_SHADER_READ_PATH` was removed by bf06654a (30 Jul 2018).",
      "label": "[doc]",
      "labels": [
@@ -48936,7 +48478,7 @@
     {
      "id": "ZBD22",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "DXVK master (736e80b) `d3d9_options.cpp`: `d3d9.floatEmulation` Auto picks Strict only on drivers with native \"mulz\" (RADV, NVK, AMDVLK 2.0.316+, NVIDIA 565.57.1+), otherwise the fast emulation; `d3d9.useFP16` defaults to False, and on Auto is used only without mulz. Turnip and Qualcomm's driver are not on the list.",
      "label": "[doc]",
      "labels": [
@@ -48962,7 +48504,7 @@
     {
      "id": "ZBD23",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "DXVK correctness changes: since 2.7 every Direct3D 11 shader zero-initialises locals and groupshared memory (`d3d11.zeroWorkgroupMemory` gone); 2.4.1 changed `mad` code generation to stop flicker between shaders drawing the same geometry and changed dot products to match native drivers; I/O and constant-buffer indexing are bound-checked (2.3.1); `d3d11.forceComputeLdsBarriers`/`forceComputeUavBarriers` add barriers for a few games; ROVs use `VK_EXT_fragment_shader_interlock`.",
      "label": "[doc]",
      "labels": [
@@ -48988,7 +48530,7 @@
     {
      "id": "ZBD24",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "DXVK 3.x builds its helper shaders (copies, blits, clears, resolves, format conversions) at run time with dxbc-spirv's IR builder (`dxvk_shader_builtin.cpp`); GLSL remains for compute mip generation (RADV), the presentation blitter and cursor, the HUD, and Direct3D 9's fixed-function ubershaders and video converters.",
      "label": "[doc]",
      "labels": [
@@ -49014,7 +48556,7 @@
     {
      "id": "ZBL1",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "The same DXVK version emits different shader code on the phone's two drivers: on Qualcomm's driver every immediate constant buffer over 64 bytes becomes a uniform-buffer read from slot 14, on Turnip it stays a constant array for Mesa to place. A shader fault or speed gap that appears on only one driver may come from this DXVK choice, not from the driver alone; DXVK has no option to change it.",
      "from_chain": [
       "D14.4"
@@ -49031,7 +48573,7 @@
     {
      "id": "ZBL2",
      "kind": "L",
-     "line": 64,
+     "line": 63,
      "text": "GameNative's 2.4.1-gplasync differs from 3.x in shader behaviour the chain did not list: no zero-initialised shader memory (2.7), no implicit resolves (2.6), no dxbc-spirv scratch cleanup; a picture fault that appears on 2.4.1-gplasync and goes away on 3.1.1 may be any of these, not the async model.",
      "from_chain": [
       "D14.22",
@@ -49050,7 +48592,7 @@
     {
      "id": "ZBO1",
      "kind": "O",
-     "line": 70,
+     "line": 69,
      "text": "Whether the phone's two drivers list `VK_KHR_unified_image_layouts`, and their `minStorageBufferOffsetAlignment`.",
      "how": "Read both in a Vulkan capability report of each driver (O14.1's report), or in FauxVkDB's A830 lists.",
      "needs": "phone, adb; or reading",
@@ -59524,34 +59066,6 @@
       "D16.1"
      ],
      "contradicts": []
-    },
-    {
-     "id": "JVD3",
-     "kind": "D",
-     "line": 18,
-     "text": "GameHub was at v5.3.5 in DroiX's comparison, a closed app with its own tuned DXVK and VKD3D and FSR 3 (report 13, from DroiX's blog)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-banana-native/07-alternatives-comparison.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7",
-     "belongs_to": "link 13; adds to D4.34 (GameHub read at its newest version on 2–3 Dec 2026, which is later than 5.3.5)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D4.34"
-     ],
-     "contradicts": []
     }
    ]
   },
@@ -60765,66 +60279,9 @@
    ],
    "lines": [
     {
-     "id": "JFD3",
-     "kind": "D",
-     "line": 17,
-     "text": "Estimate: `WINE_SLEEP0_THROTTLE=100,50` would save about 0.1–0.2 W at the 2 GHz clamp and 0.3 W or more at free clocks, scaling the AYN Odin 3's 64.0 → 42.8 % of a core (staged YBD8, another game) by the tuner's per-core watts; whether GTA V's sleeping worker calls Sleep(0) is unknown (staged YBO1).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 189
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Levers\"",
-     "belongs_to": "link 13; adds a watt figure to S13.3 (untested)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "S13.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "JFD4",
-     "kind": "D",
-     "line": 18,
-     "text": "Estimate: TSO costs about 0.1 W at a fixed 30 cap on the Fold 7: the AYN Thor's 57.1 fps with TSO off against 52.5 on (about 9 % more CPU time per frame, D1.9) applied to the CPU's 1.0–1.7 W at the clamp (JED4).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 189
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Levers\"",
-     "belongs_to": "link 13 (and 7); supports C7.3's \"TSO on\" (TSO off crashed on a Xiaomi 17T Pro, D7.7)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "C7.3",
-      "D7.7"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JFL1",
      "kind": "L",
-     "line": 24,
+     "line": 22,
      "text": "Of the CPU levers, the cap and finishing compiles each save about half a watt or more, keeping threads off the prime cores up to about 0.8 W outdoors, while TSO, the Sleep(0) throttle and the spin switch save a tenth of a watt or less; so a heat A/B slot is worth spending on the affinity mask before any of the small switches, and TSO stays on [inferred; every figure an estimate from one tuner's table].",
      "from_chain": [
       "C7.3",
@@ -61212,65 +60669,9 @@
    ],
    "lines": [
     {
-     "id": "KZD26",
-     "kind": "D",
-     "line": 29,
-     "text": "TSO on costs GTA V about 9 % more CPU time for the same frames at a fixed 30 cap (57.1 against 52.5 fps on an AYN Thor, D1.9), about 0.1 W at a 2 GHz ceiling by the tuner's per-core watts.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 13; supports keeping TSO on (STATE's GTA V decisions); rests on D1.9 and XGD12",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D1.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KZD27",
-     "kind": "D",
-     "line": 30,
-     "text": "GTA V's sleep-loop worker (42–49 % of a core on an AYN Thor, D7.5's profile) would cost about 0.19–0.22 W on a performance core at 2.0 GHz or 0.36–0.42 W on a prime core, if it behaves the same on this chip; `WINE_SLEEP0_THROTTLE`'s 0.21 core saving (YBD8) is about 0.10 W and 0.18 W at those clocks.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-     "belongs_to": "link 13; S13.3's A/B is worth 0.1–0.2 W at the clamp; whether the loop exists under Proton 11 is unknown",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "S13.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD31",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "What the kit reads from the CPU (read 4 Dec 2026): `f7 bench` samples only `scaling_cur_freq` per policy (`kit/f7kit/bench.py`, `SAMPLE_SCRIPT`); `f7 doctor` reads `related_cpus`, `cpuinfo_max_freq`, each CPU's `cpu_capacity` and `dumpsys performance_hint` (`kit/f7kit/doctor.py` lines 41–42, 53). Neither reads `scaling_max_freq`, `time_in_state` or per-thread CPU time, so neither can tell a ceiling from an idle governor.",
      "label": "[doc]",
      "labels": [
@@ -61298,7 +60699,7 @@
     {
      "id": "KZD32",
      "kind": "D",
-     "line": 32,
+     "line": 30,
      "text": "No CPU power or clock figure for Dolphin on Android was found; search summaries alone say it splits its work over two threads and keeps that mode on by default on Android (forum and review pages not opened: HTTP 403 and time-outs).",
      "label": "[lead]",
      "labels": [
@@ -61324,7 +60725,7 @@
     {
      "id": "KZD54",
      "kind": "D",
-     "line": 33,
+     "line": 31,
      "text": "In Banana Native one step-up costs at least about 30 frames at 50 ms (about 1.7 % of a minute), so a minute holds about 60 independent chances of lateness, not 1,800; with late frames in runs of 5, a true late share of 0.4 % fails 83 % of 30-minute runs under the strict rule (verification note's calculation).",
      "label": "[inferred]",
      "labels": [
@@ -61352,7 +60753,7 @@
     {
      "id": "KZL2",
      "kind": "L",
-     "line": 39,
+     "line": 37,
      "text": "Under a cap, `f7 repeat` and `f7 compare` on the 1 % low judge a three-valued number, so repeats and A/Bs must be judged on late-frame counts per minute (D7.14), and at least five cool sessions per arm are the least that give a usable spread.",
      "from_chain": [
       "D7.30",
@@ -61371,7 +60772,7 @@
     {
      "id": "KZO1",
      "kind": "O",
-     "line": 45,
+     "line": 43,
      "text": "Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time",
      "how": "Twice, 60 s apart, in play: `adb shell 'P=$(pidof dev.nxnative.android.f7); cd /proc/$P/task && for t in *; do echo \"$t $(cat $t/comm) $(sed \"s/.*) //\" $t/stat | cut -d\" \" -f12,13,37)\"; done'` (user ticks, kernel ticks, last CPU; 0–5 performance, 6–7 prime). Expect the frame threads busy most of the time outdoors, on either cluster",
      "needs": "The phone, cool, game in front, adb",
@@ -61380,7 +60781,7 @@
     {
      "id": "KZO2",
      "kind": "O",
-     "line": 46,
+     "line": 44,
      "text": "Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after five minutes of play; `adb shell 'dumpsys batterystats --power-profile | grep -i -E \"cpu|cluster\"'`. Expect both to answer (KZD17); expect real per-step values only if Samsung measured them (KZD23)",
      "needs": "The phone, adb",
@@ -61389,7 +60790,7 @@
     {
      "id": "KZO3",
      "kind": "O",
-     "line": 47,
+     "line": 45,
      "text": "The watts of one busy core at each step on this phone, the 4.47 GHz prime step included",
      "how": "A one-thread load pinned from inside an app at two or three ceilings, read with `f7 bench --sample-s 1` (mean `power_w`, A B B A); no kit tool does it yet. Expect about 0.45 W (performance) and 0.85 W (prime) near 2 GHz if the tuner's table holds",
      "needs": "A build change (an app-side load), the phone",
@@ -61398,7 +60799,7 @@
     {
      "id": "KZO4",
      "kind": "O",
-     "line": 48,
+     "line": 46,
      "text": "Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points",
      "how": "Samsung's open-source kernel package for the Fold 7 (`sun.dtsi` and `sun-thermal.dtsi`); expected the same as the reference, as the S25 releases' GPU items matched (D11.48)",
      "needs": "The Fold 7 kernel package (O10.9)",
@@ -62412,38 +61813,9 @@
    ],
    "lines": [
     {
-     "id": "NPD1",
-     "kind": "D",
-     "line": 20,
-     "text": "GameNative's default Wine package as its own server serves it, `proton-11.0-2-arm64ec-13.wcp` (last modified 20 Nov 2026): 100,059,303 bytes, sha256 starting `2c53d73c0e2f762d`, versionCode 13; its `ntdll.so` holds `WINE_SEMAPHORE_RECYCLE` and `WINE_SLEEP0_THROTTLE` and no `WINE_F7_` string (downloaded and searched as an archive on 3 Dec 2026, not run; report 13's file 03, part B)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-wine-proton/sources.md",
-       "section": "",
-       "heading": "Added for 03",
-       "found_at_line": 76
-      }
-     ],
-     "source_text": "[13-wine-proton/sources](../../research/13-wine-proton/sources.md), \"Added for 03\"",
-     "belongs_to": "link 13; adds the checksum to D16.17 (file for file the GitHub release, D13.5, but for its versionCode): a hash to compare a later download against, as the manifest carries none",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.5",
-      "D16.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "NPD2",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "GameNative pull request #2483 added \"Proton 11.0-2 rebuild 13\" to the component manifest on 20 Nov 2026, two days before #2488 made it the default for new containers (report 13's file 03, part B, from GameNative's git history)",
      "label": "[doc]",
      "labels": [
@@ -71725,235 +71097,6 @@
       "D17.45"
      ],
      "contradicts": []
-    },
-    {
-     "id": "TUD12",
-     "kind": "D",
-     "line": 42,
-     "text": "GameNative v1.4.1's FEXCore presets set `FEX_X87REDUCEDPRECISION=1` in Intermediate (the default), Performance, Extreme and Denuvo, and `0` in Stability and Compatibility (`FEXCorePresetManager.java` lines 23–78, raw file at tag v1.4.1, read 4 Dec 2026); FEX's own default is false (`Config.json.in` at the pin `efe2bb7`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "FEXCore presets (FEXCorePresetManager.java, master)",
-       "found_at_line": 154
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"FEXCore presets (FEXCorePresetManager.java, master)\"",
-     "belongs_to": "link 13; adds the x87 column to D17.21; answers VWO2 (staged); every GTA V run on Intermediate (C13.8) has used 64-bit x87",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "C13.8",
-      "D17.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD13",
-     "kind": "D",
-     "line": 43,
-     "text": "GameNative v1.4.1's Extreme preset is Performance plus `FEX_SMALLTSCSCALE=1` and `FEX_VOLATILEMETADATA=1`, and Denuvo is Extreme plus `FEX_SMCCHECKS=full` and `FEX_HIDEHYPERVISORBIT=1` (`FEXCorePresetManager.java` lines 55–78, tag v1.4.1); in FEX at the pin `efe2bb7` `SmallTSCScale` and `VolatileMetadata` already default to true and `HideHypervisorBit` to false (`FEXCore/Source/Interface/Config/Config.json.in`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "FEXCore presets (FEXCorePresetManager.java, master)",
-       "found_at_line": 154
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"FEXCore presets (FEXCorePresetManager.java, master)\"",
-     "belongs_to": "link 13; adds to D17.21 (\"Extreme and Denuvo build on Performance\") and D8.17 (Denuvo's SMC checks)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D17.21",
-      "D8.17"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD21",
-     "kind": "D",
-     "line": 44,
-     "text": "On the AYN Thor (GameNative 1.3.0, GTA V Legacy benchmark, a FEX build with exception counters) FEX read zero fast traps and zero continues per second and 35 SMC queries per second: GTA V has no exception storm for FEX patches to fix (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 13; adds to D7.5 (where the main thread's time goes: sync, not FEX faults)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D7.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD25",
-     "kind": "D",
-     "line": 45,
-     "text": "Native C++ `.asi` plugins (the Script Hook V kind an autodrive route needs) load in GTA V Legacy under Proton 11.0-1 ARM64EC with FEXCore, while ScriptHookVDotNet crashes (FEX issue #6118, 10 Nov 2026; Winlator Ludashi on a Snapdragon 7+ Gen 2, FEXCore 2610, Turnip 27.0.0-R2, DXVK 3.1.1-1-gplasync-arm64ec).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 13; adds the working half to WED27 (staged, the .NET crash): a C++ autodrive script is possible for a fixed route",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TUD29",
-     "kind": "D",
-     "line": 46,
-     "text": "ntsync-android's `NTSYNC_SPIN_TAIL_US` (default 0, capped at 2000) spins the last microseconds before a wait's deadline instead of parking; on an idle Snapdragon 8 Elite (Android 15, 1 ms frame budget) it cut the overshoot from p50 106 us to 1.1 us and p99 132 us to 1.4 us; the README calls it a quiet-device optimisation that burns its tail in CPU each frame (GameNative/ntsync-android, branch master, `README.md`, raw file read 4 Dec 2026).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose)",
-       "found_at_line": 127
-      }
-     ],
-     "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose)\"",
-     "belongs_to": "link 13; beside D4.14 (the spin option): 106 us is 0.3 % of a 33.3 ms frame, so no 30 fps lever",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D4.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD30",
-     "kind": "D",
-     "line": 47,
-     "text": "The note gives the cost of `WINE_SLEEP0_THROTTLE=100,50`: a throttled thread may wake up to about 110 us later, and code that relies on a fast Sleep(0) turns coarser.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 154
-      }
-     ],
-     "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Levers\"",
-     "belongs_to": "link 13; adds the risk to YBD8 (staged) and L13.20",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "L13.20"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD31",
-     "kind": "D",
-     "line": 48,
-     "text": "GameNative's proton-wine release page for proton-11.0-3-20261130, read on 2 Dec 2026, says \"Built from commit: `c1c93ec`\", while report 11 and the README's corrections log give `adeddb9`; the feed dates that release late on 30 Nov, so the earlier value may come from an earlier run of the same tag.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "Contradictions with the earlier reports",
-       "found_at_line": 170
-      }
-     ],
-     "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Contradictions with the earlier reports\"",
-     "belongs_to": "link 13; adds to D13.9 (11.0-3 tags and branch heads differ): pin a Proton build by its asset hash, not by a quoted commit",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUL1",
-     "kind": "L",
-     "line": 54,
-     "text": "GameNative's Extreme preset runs as Performance: its two extra variables set what FEX already does by default, so an Extreme-against-Performance A/B measures nothing, and Denuvo differs from Performance only by full SMC checks and the hidden hypervisor bit.",
-     "from_chain": [
-      "D17.21"
-     ],
-     "from_staged": [
-      "TUD13"
-     ],
-     "belongs_to": "link 13 (S17.15)",
-     "links": [
-      13
-     ]
-    },
-    {
-     "id": "TUL2",
-     "kind": "L",
-     "line": 55,
-     "text": "Only Stability and Compatibility give full 80-bit x87, and both also turn vector TSO on, FEX's \"HUGE\" cost; so a GTA V picture or physics fault suspected of x87 precision is tested with a custom preset copied from Intermediate with `FEX_X87REDUCEDPRECISION=0`, not by switching presets, which changes TSO too. GTA V is x86-64 code whose floating point is mostly SSE, so the default's 64-bit x87 most likely touches little [inferred].",
-     "from_chain": [
-      "D13.57",
-      "D17.21"
-     ],
-     "from_staged": [
-      "TUD12"
-     ],
-     "belongs_to": "link 13 (C13.8)",
-     "links": [
-      13
-     ]
     }
    ]
   },
@@ -72159,65 +71302,9 @@
    ],
    "lines": [
     {
-     "id": "TVD3",
-     "kind": "D",
-     "line": 24,
-     "text": "A GameNative fork's pull request (niceandeevee/GameNative #54) measured startup falling from 46 s to 33 s with FEX's disk cache (`FEX_DISKCACHE`) together with a listing cache; report 11 relays it as \"measured elsewhere\", and the repository names neither the device nor the game",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-     "belongs_to": "link 13; adds to D4.14 (`FEX_DISKCACHE` exists) and to the manifest's fex-cache A/B: a start-time gain, not a frame-rate one",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D4.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TVD6",
-     "kind": "D",
-     "line": 25,
-     "text": "A YouTube comparison of FEX 2510 against Box64 0.3.8 in Winlator Ludashi on a Snapdragon 8 Gen 3 phone exists (report 03, B4), but its method and figures could not be verified: no source with numbers was found",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 73
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 3",
-     "belongs_to": "link 13; adds to D2.17 (no documented FEX against Box64 comparison on this chip); needs the video's settings and figures",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D2.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TVD7",
      "kind": "D",
-     "line": 26,
+     "line": 24,
      "text": "Raw report 10 says \"community tests\" on Snapdragon 8 Elite devices ran GTA V Legacy at 40–55 fps uncooled in a \"Balance\" mode with two performance cores off (GameHub 6.2.1, Turnip v26.2.0, a 27-minute test without crashes) and up to 60 fps in \"Performance\" mode at 1280x720, in a 4–6 GB process; the two cited videos were not opened and the claim is tied to no passage",
      "label": "[lead]",
      "labels": [
@@ -72247,7 +71334,7 @@
     {
      "id": "TVD8",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "Raw report 10 says that ending `GTAVLauncher.exe` in the middle of a game triggers an anti-tamper crash within 30 minutes; no source is tied to it",
      "label": "[lead]",
      "labels": [
@@ -72268,35 +71355,6 @@
       8
      ],
      "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TVD9",
-     "kind": "D",
-     "line": 28,
-     "text": "Raw report 10's \"x87 14x speedup\" for FEX-2605 has no match in FEX's commit log at `efe2bb7` (no commit message names 14x or a speed-up for x87); FEX-2605 (8 May 2026) holds JIT-inlining of reduced-precision x87 operations (F64SCALE, F2XM1, ATAN, FYL2X), and the FPREM inlining of 14 Apr first appears in FEX-2607",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "14",
-       "heading": "",
-       "found_at_line": 220
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 14",
-     "belongs_to": "link 13; next to D13.21 (FEX-2611's own Arxan note); the reduced-precision path matters only with x87 reduced precision on (Intermediate sets it, D17.21); overlaps WED8 (the reduced-precision x87 inlining of FEX-2604 to FEX-2607)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.21",
-      "D17.21"
-     ],
      "contradicts": []
     }
    ]
@@ -79871,27 +78929,9 @@
      "contradicts": []
     },
     {
-     "id": "UYL1",
-     "kind": "L",
-     "line": 40,
-     "text": "As an app process cannot make `futex_waitv`, Wine's fsync most likely cannot run inside GameNative on any Android kernel, so the \"fsync\" GameNative's Proton notes list is at best a fallback, and the fast sync path on the phone is ntsync-android [inferred]; this also fits the Thor's esync-off run having no fast path (D1.10).",
-     "from_chain": [
-      "D1.10",
-      "D13.35",
-      "D7.39"
-     ],
-     "from_staged": [
-      "UYD1"
-     ],
-     "belongs_to": "link 13 (D13.35)",
-     "links": [
-      13
-     ]
-    },
-    {
      "id": "UYL2",
      "kind": "L",
-     "line": 41,
+     "line": 40,
      "text": "Report 11's error 7 (\"It invents FormatVersion 43\") is wrong: FEX-2611.1 raised the disk cache's `FormatVersion` from 42 to 43, read in FEX's tree.",
      "from_chain": [
       "D13.18"
@@ -79907,7 +78947,7 @@
     {
      "id": "UYO1",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Whether GameNative's Wine on the phone tries fsync and what it does when `futex_waitv` is refused. Expected: no fsync in use (the Wine log shows ntsync or a fallback, never a SIGSYS kill), because of UYD1.",
      "how": "One launch with `WINEFSYNC=1` and Wine's debug log on, reading its sync lines",
      "needs": "phone, adb",

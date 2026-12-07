@@ -79,14 +79,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.355 |
-| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102, D10.207, D10.208, D10.209, D10.210, D10.211, D10.212, D10.213, D10.214, D10.215, D10.216 |
+| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102, D10.207, D10.208, D10.209, D10.210, D10.211, D10.212, D10.213, D10.214, D10.215, D10.216, D13.354 |
 | Verbatim quotes | D5.368 |
 | Measurement and working tables | (inside it) |
 | · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369, D5.487 |
 | · B. Device-tree model against the tuner's table (inferred) | D5.359 |
 | · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | D5.364 |
 | · D. Worked estimates (inferred; every input labelled) | D5.467, D5.468, D5.469 |
-| Levers | D6.61, D7.101 |
+| Levers | D6.61, D7.101, D13.353, D13.355 |
 | Readings to take once, on a cool phone | (the file as a whole) |
 | Contradictions with the earlier reports | D5.370, D7.103 |
 | Dead ends | (the file as a whole) |

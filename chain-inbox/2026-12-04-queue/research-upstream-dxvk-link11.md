@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 11: DXVK's version and feature gate, as the phone's drivers meet it
 
-> **Slice:** `research-upstream-dxvk-link11` · **Prefix:** `YY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 4)
+> **Slice:** `research-upstream-dxvk-link11` · **Prefix:** `YY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 4)
 
 D14.1 already holds the gate; this section adds the exact log strings a reader will see on the phone, the rule that skips software drivers, and DXVK's Wine minimum. Read again in DXVK master (736e80b): the queue test asks for one family with both graphics and compute, and a CPU driver is skipped only when a hardware GPU is also present and no name or UUID filter is set.
 
@@ -14,7 +14,6 @@ D14.1 already holds the gate; this section adds the exact log strings a reader w
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YYD4 | DXVK's README at master (736e80b) lists "wine 10.0 or newer" as a build requirement, raised on 9 Jan 2026 (commit 525d54b6, "[meta] Update minimum wine version in readme"); the DXVK wiki asks for Wine 10.1+ for winevulkan. | [doc] | src | [upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1 | link 13 and link 14; F7 Wine 7013/7014 (Proton 11.0-2, Wine 11 base, D13.1) clears both |
 
 ## Logic
 

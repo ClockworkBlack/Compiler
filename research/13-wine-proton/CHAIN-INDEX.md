@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 5; not cited: 0.
-- Sections: 58; in the chain: 45; not cited yet: 13.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 58; in the chain: 49; not cited yet: 9.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 6 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -20,10 +20,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | TL;DR | D13.277 |
 | Key Findings | D13.15 |
 | Details | (inside it) |
-| · 1. Upstream Wine | **not cited yet**; staged as XLD4 |
-| · 2. Valve Proton | **not cited yet**; staged as XLD5, XLD6 |
-| · 3. GameNative's Wine/Proton line and the app | **not cited yet**; staged as XLD7, XLD8 |
-| · 4. x86-64 to ARM64 translation | D13.266, D13.269 |
+| · 1. Upstream Wine | D13.357 |
+| · 2. Valve Proton | D13.358, D13.359 |
+| · 3. GameNative's Wine/Proton line and the app | D13.360 |
+| · 4. x86-64 to ARM64 translation | D13.266, D13.269, D13.356, D13.361 |
 | · 5. GTA V Enhanced (DX12) and GTA V Legacy on ARM64EC | D15.31, D15.36, M15.8 |
 | · 6. Graphics layers for the Adreno 830 | **not cited yet**; staged as XLD11, XLD3 |
 | · 7. Other Android front-ends | D4.34 |
@@ -79,7 +79,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · If you file it (the owner's call; STATE.md, open item 4) | D13.41 |
 | B. What GameNative's default proton-11.0-2-arm64ec-13 is | (inside it) |
 | · The default, in GameNative's source [doc] | D16.17 |
-| · The package itself [doc] | D13.2, D13.4, D13.5, D13.34, M13.9 |
+| · The package itself [doc] | D13.2, D13.4, D13.5, D13.34, D13.362, M13.9 |
 | Sources | **not cited yet** |
 
 ### README.md
@@ -109,5 +109,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Release pages, documentation and vendor pages | D11.139 |
 | News and user reports | D10.236, D10.237 |
 | Repository sources relied on | **not cited yet**; staged as research-13-wine-proton-link13-01 |
-| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | **not cited yet**; staged as NPD1, NPD2 |
+| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | D13.362 |
 | Could not be read | D13.22 |

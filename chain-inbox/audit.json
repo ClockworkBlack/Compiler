@@ -18977,35 +18977,10 @@
    "from": "The phone, cool"
   },
   {
-   "id": "XLD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.18: compare before folding in"
-   ],
-   "text": "FEX's release tags (pinned tree efe2bb7, 2 Dec 2026): FEX-2609 at 395b132f3 (committed 7 Sep 2026), FEX-2610 at 14c92681f (7 Oct), FEX-2611 at 8f92e80dc (5 Nov), FEX-2611.1 at 4f9c1f1e3 (11 Nov); there is no FEX-2612 tag at the pin.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 4",
-   "belongs_to": "link 13; adds the commits to D13.18; GameNative's 2611-gn packs start from FEX-2611.1",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "XLD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:25",
+   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19027,112 +19002,10 @@
    "from": ""
   },
   {
-   "id": "XLD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.46, D13.47: compare before folding in"
-   ],
-   "text": "Wine development releases: 11.21 (30 Oct 2026) better WoW64 OpenGL performance [report]; 11.22 (13 Nov) AVX in x86 emulation on ARM64 for 64-bit code, address-space randomisation, Unicode CLDR 49; 11.23 (27 Nov) AVX in 32-bit emulation on ARM64, vkd3d 2.2, ARM64 macOS, and \"ntdll: Skip missing page protection tables in get_vprot_range_size\". The AVX work is Wine-side plumbing (register state in thread contexts, exception handling for ARM64EC/WoW64 emulators), not translation, which FEX already does.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 1",
-   "belongs_to": "link 13; adds contents to D13.46 and D13.47; none is in Proton 11 [inferred]",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.46",
-    "D13.47"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XLD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.14, D13.15: compare before folding in"
-   ],
-   "text": "Valve's Proton 11.0-3 (24 Nov 2026): FEX 2610, Wine Mono 11.3.0, Xalia 0.5.0.1, the Proton 11 branches of DXVK and vkd3d-proton, the FFXIV launcher fixed on Steam Frame, early 32-bit OpenXR; it is the base of GameNative's 11.0-3 builds.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 2",
-   "belongs_to": "link 13; adds to D13.15 and D13.14",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.14",
-    "D13.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XLD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.35: compare before folding in"
-   ],
-   "text": "Other Proton forks for Android: The412Banner/proton-wine publishes bionic arm64ec ports of GE-Proton 11.0-3, -5, -6, -7 and -7.1 and Proton-CachyOS 11 (release \"versionCode 12\", 3 Oct 2026); Vauzi-17/proton-wine ships proton-cachyos 11 with userspace ntsync (26 Sep 2026) and a fix for a wait-lifetime bug in the userspace backend; mihsian77/wine-proton-builder builds GameNative's proton_11.0-3 automatically (`proton-11.0-3-auto-20261130`, arm64ec with xtajit64). No official GE-Proton ARM64 build exists.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 2",
-   "belongs_to": "link 13; candidate bases for an F7 Wine besides GameNative's (D13.35)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.35"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XLD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.10: compare before folding in"
-   ],
-   "text": "GameNative's proton-wine tags after proton-11.0-2-20261120: proton-11.0-3-20261126 (the first 11.0-3; ntsync-android v0.2.0; `PROTON_NO_KERNEL_NTSYNC=1`; a v9→v10 shared-memory layout break), -20261127 (built from db338ed, x86_64 and arm64ec, SDK 28, 16 KB pages), -20261130 (marked Latest when checked), -20261201 (pinned by GameNative PR #2548 as proton-11.0-3-arm64ec-1 and x86_64-1; the default Proton does not change).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 3",
-   "belongs_to": "link 13; adds to D13.10; an old prefix moved to 11.0-3 meets the v10 layout, so its ntsync shm file goes first",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "XLD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:30",
+   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19156,31 +19029,10 @@
    "from": ""
   },
   {
-   "id": "XLD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "WinNative-Emu/Components publishes automated FEXCore nightlies (for example `fex-nightly-2610-e9c103412`, 13 Oct 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 4",
-   "belongs_to": "link 13; a source of FEX newer than GameNative's packs, untested on the phone",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "XLD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19201,7 +19053,7 @@
    "id": "XLL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19790,63 +19642,10 @@
    "from": ""
   },
   {
-   "id": "YBD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.5: compare before folding in"
-   ],
-   "text": "The AYN Thor's profile beyond D7.5 (GameNative 1.3.0, Legacy, all Low, 1280x720, 10 Oct 2026): the render thread used 49–59 % of a core, one worker in a sleep loop 42–49 %, the whole CPU about 380–400 % of one core, and no thread filled a core; 1920x1080 against 1280x720 gave 50.1 against 55.4 fps in the driving pass, one run each (10 % for 2.25 times the pixels).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2",
-   "belongs_to": "link 13; refines D7.5 (where the CPU time goes)",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "D7.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YBD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.5: compare before folding in"
-   ],
-   "text": "Two weaker reports agree that GTA V is CPU-bound on phones: a Motorola Edge 50 Pro user saw \"CPU 87-100 %, GPU only 50-66 %\" and no gain from a lower resolution; on the Xiaomi 17T Pro \"the frame rate follows the CPU clock\".",
-   "labels": [
-    "[other]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2",
-   "belongs_to": "link 13; supports D7.5's reading; unmeasured on an Adreno 830",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "D7.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19870,65 +19669,10 @@
    "from": ""
   },
   {
-   "id": "YBD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C13.2, D13.2, D7.39: compare before folding in"
-   ],
-   "text": "On an AYN Odin 3 a Wine patch merged on 20 Nov 2026 (GameNative's semaphore recycling, #142) took a Unity game from 30–31 to 40–44 fps; setting `PROTON_NO_NTSYNC=1` also disables it.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-   "belongs_to": "link 13; adds the measured gain to D7.39 and C13.2 (F7 Wine 7014 lacks #142, D13.2)",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "C13.2",
-    "D13.2",
-    "D7.39"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YBD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.9: compare before folding in"
-   ],
-   "text": "Pinning: on an AYN Odin 3, moving one worker thread of DOOM (2016) to the prime cores gave 52.1 against 51.5 fps and +9 °C, with the main thread not pinned; on an AYN Thor GTA V pinned by hand gave 43.5 against 42.1 fps.",
-   "labels": [
-    "[8E]",
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-   "belongs_to": "link 13; Processor Affinity stays on all cores (D1.9's 3 % is noise)",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:29",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19953,35 +19697,10 @@
    "from": ""
   },
   {
-   "id": "YBD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L13.20: compare before folding in"
-   ],
-   "text": "`WINE_SLEEP0_THROTTLE=100,50` took a render thread from 64.0 % to 42.8 % of a core at a locked 60 fps in another game on an AYN Odin 3, one launch each on a test build, with no temperature gain shown; whether GTA V's sleeping worker calls Sleep(0) (caught) or Sleep(1) (not caught) is unknown.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5; [fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 2",
-   "belongs_to": "link 13; adds the measured effect to L13.20; read as temperature and long frames at the same cap",
-   "links": [
-    13
-   ],
-   "touches": [
-    "L13.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:31",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20007,7 +19726,7 @@
    "id": "YBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20033,7 +19752,7 @@
    "id": "YBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20054,7 +19773,7 @@
    "id": "YBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20077,38 +19796,10 @@
    "from": ""
   },
   {
-   "id": "YBD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.19, D2.9: compare before folding in"
-   ],
-   "text": "Upstream FEX (FEX-2611 + 149, `efe2bb7`) names Qualcomm CPU part 0x001 \"Oryon-1\" and 0x002 \"Oryon-3\" (`FEXCore/Source/Interface/Core/CPUID.cpp`, lines 204–205), and on both turns the RAND extension off, because RNDRRS never returns a random number (`Source/Common/HostFeatures.cpp`, lines 472–479). The Fold 7's cores report part 0x001 (D10.19).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 9; FEX at `efe2bb7`",
-   "belongs_to": "link 13; answers the first half of question 9: in FEX's naming the 8 Elite is Oryon-1; with D2.9 and D10.19",
-   "links": [
-    2,
-    10,
-    13
-   ],
-   "touches": [
-    "D10.19",
-    "D2.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20134,7 +19825,7 @@
    "id": "YBD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20160,7 +19851,7 @@
    "id": "YBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20177,7 +19868,7 @@
    "id": "YBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20194,7 +19885,7 @@
    "id": "YBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21042,36 +20733,10 @@
    "from": "YWD1, D19.43, D12.2"
   },
   {
-   "id": "YYD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.1: compare before folding in"
-   ],
-   "text": "DXVK's README at master (736e80b) lists \"wine 10.0 or newer\" as a build requirement, raised on 9 Jan 2026 (commit 525d54b6, \"[meta] Update minimum wine version in readme\"); the DXVK wiki asks for Wine 10.1+ for winevulkan.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1",
-   "belongs_to": "link 13 and link 14; F7 Wine 7013/7014 (Proton 11.0-2, Wine 11 base, D13.1) clears both",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [
-    "D13.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "YYL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:23",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21091,57 +20756,10 @@
    "from": "YYD1, YYD2, D14.32, O14.1"
   },
   {
-   "id": "YZD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L14.19: compare before folding in"
-   ],
-   "text": "A manual DXVK install copies the x64 DLLs to the prefix's `system32` and the x32 DLLs to `syswow64` and sets native overrides for d3d8, d3d9, d3d10core, d3d11 and dxgi (DXVK README at 736e80b); `wineboot -u` undoes it. The helper `setup_dxvk.sh` was removed by commit 64cb1ad2 (25 Nov 2022), first missing in v2.1.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), \"The short version\"",
-   "belongs_to": "link 13 and link 14; the five overrides are what a GameNative container's DX Wrapper sets and what the launcher's container-wide override took away (L14.19)",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [
-    "L14.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YZD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Valve's Proton 11.0 pins upstream DXVK's `proton-11` branch at 4ea31ab2, 3 commits behind the branch tip 05c76893 (24 Nov 2026, \"[dxvk] Disable compute mip gen on Nvidia\"); the branch's merge base with master is 3731c2f5 (9 Feb 2026) and it carries 56 commits after it. Its `RELEASE` and `meson.build` say 2.7.1.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
-   "belongs_to": "link 13; Proton's DXVK is a branch snapshot between 2.7.1 and 3.0, so its \"2.7.1\" names no release; the pin 4ea31ab2 is the report's (Proton's tree not re-read)",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YZD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:24",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21167,7 +20785,7 @@
    "id": "YZD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:25",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21192,7 +20810,7 @@
    "id": "YZD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21217,7 +20835,7 @@
    "id": "YZD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21238,7 +20856,7 @@
    "id": "YZD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:28",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21264,7 +20882,7 @@
    "id": "YZD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:29",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21291,7 +20909,7 @@
    "id": "YZD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:30",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21312,7 +20930,7 @@
    "id": "YZD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:31",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21339,7 +20957,7 @@
    "id": "YZD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21366,7 +20984,7 @@
    "id": "YZD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21394,7 +21012,7 @@
    "id": "YZL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21423,7 +21041,7 @@
    "id": "YZO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22298,32 +21916,10 @@
    "from": ""
   },
   {
-   "id": "ZBD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since 3.0 DXVK's shared resources (DXGI shared handles, keyed mutexes) work on upstream Wine without Proton patches (PR #5257), through Win32 external-memory extensions and D3DKMT handles; interop interfaces give dxvk-nvapi, VR runtimes and vkd3d-proton (Direct3D 11-on-12) the Vulkan objects, and imported objects are never renamed or relocated.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 8",
-   "belongs_to": "link 14 and link 13; a 2.4.1-era DXVK needs Proton's patches for shared resources, which Wine-based front ends may lack",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZBD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22349,7 +21945,7 @@
    "id": "ZBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22374,7 +21970,7 @@
    "id": "ZBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22395,7 +21991,7 @@
    "id": "ZBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22421,7 +22017,7 @@
    "id": "ZBD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22446,7 +22042,7 @@
    "id": "ZBD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22471,7 +22067,7 @@
    "id": "ZBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22492,7 +22088,7 @@
    "id": "ZBD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22513,7 +22109,7 @@
    "id": "ZBD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22538,7 +22134,7 @@
    "id": "ZBD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22563,7 +22159,7 @@
    "id": "ZBD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22584,7 +22180,7 @@
    "id": "ZBD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22605,7 +22201,7 @@
    "id": "ZBD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22626,7 +22222,7 @@
    "id": "ZBD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22647,7 +22243,7 @@
    "id": "ZBL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22670,7 +22266,7 @@
    "id": "ZBL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:64",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22692,7 +22288,7 @@
    "id": "ZBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:70",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26144,32 +25740,6 @@
    "from": ""
   },
   {
-   "id": "JVD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34: compare before folding in"
-   ],
-   "text": "GameHub was at v5.3.5 in DroiX's comparison, a closed app with its own tuned DXVK and VKD3D and FSR 3 (report 13, from DroiX's blog)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7",
-   "belongs_to": "link 13; adds to D4.34 (GameHub read at its newest version on 2–3 Dec 2026, which is later than 5.3.5)",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "D4.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "JRD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -26586,64 +26156,10 @@
    "from": "phone, adb, two cool starts"
   },
   {
-   "id": "JFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S13.3: compare before folding in"
-   ],
-   "text": "Estimate: `WINE_SLEEP0_THROTTLE=100,50` would save about 0.1–0.2 W at the 2 GHz clamp and 0.3 W or more at free clocks, scaling the AYN Odin 3's 64.0 → 42.8 % of a core (staged YBD8, another game) by the tuner's per-core watts; whether GTA V's sleeping worker calls Sleep(0) is unknown (staged YBO1).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Levers\"",
-   "belongs_to": "link 13; adds a watt figure to S13.3 (untested)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "S13.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.3, D1.9, D7.7: compare before folding in"
-   ],
-   "text": "Estimate: TSO costs about 0.1 W at a fixed 30 cap on the Fold 7: the AYN Thor's 57.1 fps with TSO off against 52.5 on (about 9 % more CPU time per frame, D1.9) applied to the CPU's 1.0–1.7 W at the clamp (JED4).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Levers\"",
-   "belongs_to": "link 13 (and 7); supports C7.3's \"TSO on\" (TSO off crashed on a Xiaomi 17T Pro, D7.7)",
-   "links": [
-    1,
-    7,
-    13
-   ],
-   "touches": [
-    "C7.3",
-    "D1.9",
-    "D7.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "JFL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link13.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26664,63 +26180,10 @@
    "from": "JFD1, JFD3, JFD4, D1.9, C7.3"
   },
   {
-   "id": "KZD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.9: compare before folding in"
-   ],
-   "text": "TSO on costs GTA V about 9 % more CPU time for the same frames at a fixed 30 cap (57.1 against 52.5 fps on an AYN Thor, D1.9), about 0.1 W at a 2 GHz ceiling by the tuner's per-core watts.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 13; supports keeping TSO on (STATE's GTA V decisions); rests on D1.9 and XGD12",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.5, S13.3: compare before folding in"
-   ],
-   "text": "GTA V's sleep-loop worker (42–49 % of a core on an AYN Thor, D7.5's profile) would cost about 0.19–0.22 W on a performance core at 2.0 GHz or 0.36–0.42 W on a prime core, if it behaves the same on this chip; `WINE_SLEEP0_THROTTLE`'s 0.21 core saving (YBD8) is about 0.10 W and 0.18 W at those clocks.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 13; S13.3's A/B is worth 0.1–0.2 W at the clamp; whether the loop exists under Proton 11 is unknown",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "D7.5",
-    "S13.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -26746,7 +26209,7 @@
    "id": "KZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26767,7 +26230,7 @@
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -26792,7 +26255,7 @@
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26815,7 +26278,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26832,7 +26295,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26849,7 +26312,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -26866,7 +26329,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -27138,37 +26601,10 @@
    "from": "The phone only"
   },
   {
-   "id": "NPD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.5, D16.17: compare before folding in"
-   ],
-   "text": "GameNative's default Wine package as its own server serves it, `proton-11.0-2-arm64ec-13.wcp` (last modified 20 Nov 2026): 100,059,303 bytes, sha256 starting `2c53d73c0e2f762d`, versionCode 13; its `ntdll.so` holds `WINE_SEMAPHORE_RECYCLE` and `WINE_SLEEP0_THROTTLE` and no `WINE_F7_` string (downloaded and searched as an archive on 3 Dec 2026, not run; report 13's file 03, part B)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-wine-proton/sources](../../research/13-wine-proton/sources.md), \"Added for 03\"",
-   "belongs_to": "link 13; adds the checksum to D16.17 (file for file the GitHub release, D13.5, but for its versionCode): a hash to compare a later download against, as the manifest carries none",
-   "links": [
-    13,
-    16
-   ],
-   "touches": [
-    "D13.5",
-    "D16.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "NPD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:21",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -29699,287 +29135,10 @@
    "from": ""
   },
   {
-   "id": "TUD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C13.8, D17.21: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1's FEXCore presets set `FEX_X87REDUCEDPRECISION=1` in Intermediate (the default), Performance, Extreme and Denuvo, and `0` in Stability and Compatibility (`FEXCorePresetManager.java` lines 23–78, raw file at tag v1.4.1, read 4 Dec 2026); FEX's own default is false (`Config.json.in` at the pin `efe2bb7`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"FEXCore presets (FEXCorePresetManager.java, master)\"",
-   "belongs_to": "link 13; adds the x87 column to D17.21; answers VWO2 (staged); every GTA V run on Intermediate (C13.8) has used 64-bit x87",
-   "links": [
-    13,
-    17
-   ],
-   "touches": [
-    "C13.8",
-    "D17.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.21, D8.17: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1's Extreme preset is Performance plus `FEX_SMALLTSCSCALE=1` and `FEX_VOLATILEMETADATA=1`, and Denuvo is Extreme plus `FEX_SMCCHECKS=full` and `FEX_HIDEHYPERVISORBIT=1` (`FEXCorePresetManager.java` lines 55–78, tag v1.4.1); in FEX at the pin `efe2bb7` `SmallTSCScale` and `VolatileMetadata` already default to true and `HideHypervisorBit` to false (`FEXCore/Source/Interface/Config/Config.json.in`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"FEXCore presets (FEXCorePresetManager.java, master)\"",
-   "belongs_to": "link 13; adds to D17.21 (\"Extreme and Denuvo build on Performance\") and D8.17 (Denuvo's SMC checks)",
-   "links": [
-    8,
-    13,
-    17
-   ],
-   "touches": [
-    "D17.21",
-    "D8.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.5: compare before folding in"
-   ],
-   "text": "On the AYN Thor (GameNative 1.3.0, GTA V Legacy benchmark, a FEX build with exception counters) FEX read zero fast traps and zero continues per second and 35 SMC queries per second: GTA V has no exception storm for FEX patches to fix (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 13; adds to D7.5 (where the main thread's time goes: sync, not FEX faults)",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "D7.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Native C++ `.asi` plugins (the Script Hook V kind an autodrive route needs) load in GTA V Legacy under Proton 11.0-1 ARM64EC with FEXCore, while ScriptHookVDotNet crashes (FEX issue #6118, 10 Nov 2026; Winlator Ludashi on a Snapdragon 7+ Gen 2, FEXCore 2610, Turnip 27.0.0-R2, DXVK 3.1.1-1-gplasync-arm64ec).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-   "belongs_to": "link 13; adds the working half to WED27 (staged, the .NET crash): a C++ autodrive script is possible for a fixed route",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TUD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.14: compare before folding in"
-   ],
-   "text": "ntsync-android's `NTSYNC_SPIN_TAIL_US` (default 0, capped at 2000) spins the last microseconds before a wait's deadline instead of parking; on an idle Snapdragon 8 Elite (Android 15, 1 ms frame budget) it cut the overshoot from p50 106 us to 1.1 us and p99 132 us to 1.4 us; the README calls it a quiet-device optimisation that burns its tail in CPU each frame (GameNative/ntsync-android, branch master, `README.md`, raw file read 4 Dec 2026).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose)\"",
-   "belongs_to": "link 13; beside D4.14 (the spin option): 106 us is 0.3 % of a 33.3 ms frame, so no 30 fps lever",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "D4.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L13.20: compare before folding in"
-   ],
-   "text": "The note gives the cost of `WINE_SLEEP0_THROTTLE=100,50`: a throttled thread may wake up to about 110 us later, and code that relies on a fast Sleep(0) turns coarser.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Levers\"",
-   "belongs_to": "link 13; adds the risk to YBD8 (staged) and L13.20",
-   "links": [
-    13
-   ],
-   "touches": [
-    "L13.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.9: compare before folding in"
-   ],
-   "text": "GameNative's proton-wine release page for proton-11.0-3-20261130, read on 2 Dec 2026, says \"Built from commit: `c1c93ec`\", while report 11 and the README's corrections log give `adeddb9`; the feed dates that release late on 30 Nov, so the earlier value may come from an earlier run of the same tag.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Contradictions with the earlier reports\"",
-   "belongs_to": "link 13; adds to D13.9 (11.0-3 tags and branch heads differ): pin a Proton build by its asset hash, not by a quoted commit",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TUL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's Extreme preset runs as Performance: its two extra variables set what FEX already does by default, so an Extreme-against-Performance A/B measures nothing, and Denuvo differs from Performance only by full SMC checks and the hidden hypervisor bit.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (S17.15)",
-   "links": [
-    13,
-    17
-   ],
-   "touches": [
-    "D17.21",
-    "S17.15"
-   ],
-   "from": "TUD13, D17.21"
-  },
-  {
-   "id": "TUL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Only Stability and Compatibility give full 80-bit x87, and both also turn vector TSO on, FEX's \"HUGE\" cost; so a GTA V picture or physics fault suspected of x87 precision is tested with a custom preset copied from Intermediate with `FEX_X87REDUCEDPRECISION=0`, not by switching presets, which changes TSO too. GTA V is x86-64 code whose floating point is mostly SSE, so the default's 64-bit x87 most likely touches little [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (C13.8)",
-   "links": [
-    13,
-    17
-   ],
-   "touches": [
-    "C13.8",
-    "D13.57",
-    "D17.21"
-   ],
-   "from": "TUD12, D17.21, D13.57"
-  },
-  {
-   "id": "TVD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.14: compare before folding in"
-   ],
-   "text": "A GameNative fork's pull request (niceandeevee/GameNative #54) measured startup falling from 46 s to 33 s with FEX's disk cache (`FEX_DISKCACHE`) together with a listing cache; report 11 relays it as \"measured elsewhere\", and the repository names neither the device nor the game",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 2",
-   "belongs_to": "link 13; adds to D4.14 (`FEX_DISKCACHE` exists) and to the manifest's fex-cache A/B: a start-time gain, not a frame-rate one",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "D4.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TVD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.17: compare before folding in"
-   ],
-   "text": "A YouTube comparison of FEX 2510 against Box64 0.3.8 in Winlator Ludashi on a Snapdragon 8 Gen 3 phone exists (report 03, B4), but its method and figures could not be verified: no source with numbers was found",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 3",
-   "belongs_to": "link 13; adds to D2.17 (no documented FEX against Box64 comparison on this chip); needs the video's settings and figures",
-   "links": [
-    2,
-    13
-   ],
-   "touches": [
-    "D2.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "TVD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30004,7 +29163,7 @@
    "id": "TVD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30019,33 +29178,6 @@
     8
    ],
    "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TVD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.21, D17.21: compare before folding in"
-   ],
-   "text": "Raw report 10's \"x87 14x speedup\" for FEX-2605 has no match in FEX's commit log at `efe2bb7` (no commit message names 14x or a speed-up for x87); FEX-2605 (8 May 2026) holds JIT-inlining of reduced-precision x87 operations (F64SCALE, F2XM1, ATAN, FYL2X), and the FPREM inlining of 14 Apr first appears in FEX-2607",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 14",
-   "belongs_to": "link 13; next to D13.21 (FEX-2611's own Arxan note); the reduced-precision path matters only with x87 reduced precision on (Intermediate sets it, D17.21); overlaps WED8 (the reduced-precision x87 inlining of FEX-2604 to FEX-2607)",
-   "links": [
-    13,
-    17
-   ],
-   "touches": [
-    "D13.21",
-    "D17.21"
-   ],
    "from": ""
   },
   {
@@ -32862,35 +31994,10 @@
    "from": ""
   },
   {
-   "id": "UYL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "As an app process cannot make `futex_waitv`, Wine's fsync most likely cannot run inside GameNative on any Android kernel, so the \"fsync\" GameNative's Proton notes list is at best a fallback, and the fast sync path on the phone is ntsync-android [inferred]; this also fits the Thor's esync-off run having no fast path (D1.10).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (D13.35)",
-   "links": [
-    1,
-    7,
-    13
-   ],
-   "touches": [
-    "D1.10",
-    "D13.35",
-    "D7.39"
-   ],
-   "from": "UYD1, D13.35, D1.10, D7.39"
-  },
-  {
    "id": "UYL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32913,7 +32020,7 @@
    "id": "UYO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45841,8 +44948,8 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 53,
-   "nothing to fold in": 7
+   "staged": 42,
+   "nothing to fold in": 6
   },
   "kit/wine": {
    "ready": 0,
@@ -45901,7 +45008,7 @@
   "research/13-wine-proton": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 10,
+   "staged": 6,
    "nothing to fold in": 3
   },
   "research/14-expert-measurement-gaps": {
@@ -45925,7 +45032,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 138,
+   "staged": 135,
    "nothing to fold in": 15
   },
   "research/gamenative": {
@@ -45955,7 +45062,7 @@
   "research/upstream-dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 105,
+   "staged": 103,
    "nothing to fold in": 4
   },
   "research/vulkan": {

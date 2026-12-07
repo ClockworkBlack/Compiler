@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 205; not cited yet: 62.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 53 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 217; not cited yet: 50.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 42 staged in `chain-inbox/` (read, waiting to be folded in), 6 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -317,25 +317,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Report 11 (Claude): fact-check of Gemini's F7RK-Unified document and reconciled build plan
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.370
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | **not cited yet**; staged as YAD35 |
-| 2. Scorecard | **not cited yet**; staged as research-nolink |
+| 1. Bottom line | (the file as a whole) |
+| 2. Scorecard | (the file as a whole) |
 | 3. Claim-by-claim table | D2.27, D3.60, D10.55 |
-| 4. The document's errors, and what it got right | **not cited yet**; staged as TPD9, XLD2, research-link16-01 |
-| · Errors | **not cited yet**; staged as TPD9 |
-| · What it got right that our reports missed or got wrong | **not cited yet**; staged as TPD9, XLD2 |
-| · Report 08 items now out of date | **not cited yet**; staged as TPD9, research-link16-01 |
+| 4. The document's errors, and what it got right | (the file as a whole) |
+| · Errors | (the file as a whole) |
+| · What it got right that our reports missed or got wrong | (the file as a whole) |
+| · Report 08 items now out of date | (the file as a whole) |
 | 5. Architecture decision | D4.23 |
-| 6. Ranked build list | **not cited yet**; staged as TVD3 |
-| 7. What not to build | **not cited yet**; staged as research-nolink |
+| 6. Ranked build list | (the file as a whole) |
+| 7. What not to build | (the file as a whole) |
 | 8. Honest sustained targets (bare 16 GB SM-F966U1, 20–30 min) | D7.164 |
-| 9. No-root day-one measurement plan | **not cited yet**; staged as research-link13-02 |
-| 10. Risk register and 30/60/90-day roadmap | **not cited yet**; staged as XZD23 |
-| 11. Corrections log lines | **not cited yet**; staged as TUD31 |
-| 12. Sources with dates | **not cited yet** |
+| 9. No-root day-one measurement plan | (the file as a whole) |
+| 10. Risk register and 30/60/90-day roadmap | (the file as a whole) |
+| 11. Corrections log lines | (the file as a whole) |
+| 12. Sources with dates | (the file as a whole) |
 
 ### README.md
 

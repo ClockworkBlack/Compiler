@@ -1,6 +1,6 @@
 # research/13-banana-native, link 13: the alternatives table of report 13
 
-> **Slice:** `research-13-banana-native-link13` · **Prefix:** `JV` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 1 of 3) (marked `src` or `repo`)
+> **Slice:** `research-13-banana-native-link13` · **Prefix:** `JV` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 1 of 3) (marked `src` or `repo`)
 
 The table's Bannerlator row is out of date: Bannerlator's own README (The412Banner/Bannerlator, branch `main`, read 4 Dec 2026) gives version 3.3.1, built from Star "marcescence", not v2.7.1. Its GameNative row describes the old v0.8 line, whose v0.8.1 added Steam achievements and a performance HUD; the repository tracks 1.4.1 (D16.1). The other rows are held: Hokkaido's engines (D4.32, staged KDD7), Peanuts Native (D4.24, JRD2), the other front-ends (D4.34), Dolphin for NFL Street (C1.3), the front-end launch (D18.50).
 
@@ -15,7 +15,6 @@ The table's Bannerlator row is out of date: Bannerlator's own README (The412Bann
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | JVD2 | GameNative v0.8.1 added Steam achievements and a performance HUD (report 13, from GameNative's release page) | [doc] | report | [13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7 | link 16; history only: the phone runs 1.4.1 (D16.1) |
-| JVD3 | GameHub was at v5.3.5 in DroiX's comparison, a closed app with its own tuned DXVK and VKD3D and FSR 3 (report 13, from DroiX's blog) | [report] | report | [13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7 | link 13; adds to D4.34 (GameHub read at its newest version on 2–3 Dec 2026, which is later than 5.3.5) |
 
 ## Logic
 

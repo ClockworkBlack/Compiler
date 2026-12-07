@@ -307,9 +307,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-banana-native-link13.md
 
 - **Title:** research/13-banana-native, link 13: the alternatives table of report 13
-- **Labels used:** [doc] [report]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link16.md
 
@@ -370,16 +370,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link13.md
 
 - **Title:** research/13-measurement-gaps, link 13: the CPU-heat levers in watts
-- **Labels used:** [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-01.md
 
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 5 data, 1 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 3 data, 1 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
@@ -421,7 +421,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-wine-proton, link 13: how report 13 (Wine and Proton) was checked, and its source lists
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-14-gemini-measurement-gaps-raw.md
 
@@ -587,16 +587,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13-01.md
 
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
-- **Labels used:** [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13-02.md
 
 - **Title:** research/fps, link 13: the translation stack's dead ends and the earlier GTA V ledger (time, measurements, settings, FEX, A/B list, raw leads, inconsistencies)
-- **Labels used:** [doc] [report] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link16-01.md
 
@@ -741,9 +741,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link13-02.md
 
 - **Title:** research, link 13: raw report 10, report 11's fact-check and STATE.md's open items
-- **Labels used:** [inferred] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 7 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link16-01.md
 

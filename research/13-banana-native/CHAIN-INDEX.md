@@ -106,7 +106,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 7. Alternatives on the Fold 7 | D13.352 |
+| 7. Alternatives on the Fold 7 | D4.70, D13.352 |
 
 ### 08-troubleshooting.md
 

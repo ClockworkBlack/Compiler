@@ -37,7 +37,6 @@ The most important finding, read in Android's own Bionic sources: `futex_waitv`,
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UYL1 | As an app process cannot make `futex_waitv`, Wine's fsync most likely cannot run inside GameNative on any Android kernel, so the "fsync" GameNative's Proton notes list is at best a fallback, and the fast sync path on the phone is ntsync-android [inferred]; this also fits the Thor's esync-off run having no fast path (D1.10). | UYD1, D13.35, D1.10, D7.39 | link 13 (D13.35) |
 | UYL2 | Report 11's error 7 ("It invents FormatVersion 43") is wrong: FEX-2611.1 raised the disk cache's `FormatVersion` from 42 to 43, read in FEX's tree. | WAD2, D13.18 | link 13 (D4.14) |
 
 ## Open items

@@ -764,9 +764,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-wine-proton-link13.md
 
 - **Title:** research/13-wine-proton, link 13: Wine, Proton, FEX, Box64 and graphics-layer versions to December 2026
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 9 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10.md
 
@@ -841,9 +841,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13.md
 
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
-- **Labels used:** [8E] [other] [doc] [report] [lead]
+- **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 15 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 9 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
@@ -1058,16 +1058,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-upstream-dxvk-link11.md
 
 - **Title:** research/upstream-dxvk, link 11: DXVK's version and feature gate, as the phone's drivers meet it
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link13.md
 
 - **Title:** research/upstream-dxvk, link 13: how DXVK is deployed in Wine and Proton, Proton 11's DXVK, and reporting upstream
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 12 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-01.md
 
@@ -1081,7 +1081,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 2): DXVK's allocator, memory types, images, sparse pages, staging, and the dxbc-spirv shader compiler
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 22 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-03.md
 

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 119; not cited yet: 109.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 105 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 121; not cited yet: 107.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 103 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -67,7 +67,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D14.1 |
-| 1. The version and feature gate | D11.267, D11.268 |
+| 1. The version and feature gate | D11.267, D11.268, D13.373 |
 | 2. The 53 required features, grouped, and what DXVK uses them for | D14.2, M14.2 |
 | · Vulkan 1.0 core (22) | (by its parent section) |
 | · Vulkan 1.1 (2) | (by its parent section) |
@@ -122,7 +122,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Images: layouts, views and usage | D11.269 |
 | 6. Sparse (tiled) resources | (the file as a whole) |
 | 7. Staging and uploads | (the file as a whole) |
-| 8. Shared resources and interop | (the file as a whole) |
+| 8. Shared resources and interop | D14.194 |
 | 9. Reading the HUD's memory items | (the file as a whole) |
 
 ### 06-shader-compilation-dxbc-spirv.md
@@ -342,10 +342,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as YZD1, YZD9 |
+| The short version | D13.374 |
 | 1. Which DLLs an API needs | D15.30 |
 | 2. A plain Wine prefix | **not cited yet**; staged as YZD4, YZD5 |
-| 3. Proton | **not cited yet**; staged as YZD2, YZD3, YZD6, YZD7 … |
+| 3. Proton | D13.375 |
 | 4. Launchers | **not cited yet**; staged as research-upstream-dxvk-link13 |
 | 5. Windows | **not cited yet**; staged as ZFD1 |
 | 6. Checking what is actually running | D14.36 |

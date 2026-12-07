@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 341; not cited yet: 153.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 138 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 344; not cited yet: 150.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 135 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -110,10 +110,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Bottom line | **not cited yet**; staged as research-fps-link17 |
 | 1. Where things stand | D1.14, D16.8 |
-| 2. What limits the frame rate | **not cited yet**; staged as YBD2, YBD3 |
+| 2. What limits the frame rate | D7.197, D7.198 |
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
-| 5. Stack settings | **not cited yet**; staged as YBD4, YBD5, YBD6, YBD7 … |
+| 5. Stack settings | D13.363, D13.364 |
 | 6. In-game settings | D7.165, D14.60 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
@@ -485,7 +485,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
-| · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12, TUD13 |
+| · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12 |
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
 | Levers | **not cited yet**; staged as YBD12, YBD13, YBD4 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TZD3 |
@@ -502,7 +502,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146, D8.77, D12.462 |
+| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146, D8.77, D12.462, D13.365, D13.366 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134, D7.161 |
@@ -555,12 +555,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | D8.78 |
 | · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (the file as a whole) |
 | · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (the file as a whole) |
-| · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | (the file as a whole) |
+| · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | D13.367 |
 | Candidate A/B items for GTA V, ranked by evidence | (the file as a whole) |
-| Levers | (the file as a whole) |
-| Contradictions with the earlier reports | (the file as a whole) |
+| Levers | D13.368 |
+| Contradictions with the earlier reports | D13.369 |
 | Dead ends | (the file as a whole) |
-| Open questions | (the file as a whole) |
+| Open questions | D13.364 |
 | Sources | (the file as a whole) |
 
 ### notes/ocarina-adreno830-driver-mesh.md
@@ -670,8 +670,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as research-fps-link8-01 |
 | Ledger | (inside it) |
 | · 1. Position on holding 30 fps, targets and edition choice | **not cited yet**; staged as research-fps-link7-04 |
-| · 2. Where the time goes | D1.45, D5.419 |
-| · 3. Measurements and database figures | D7.147 |
+| · 2. Where the time goes | D1.45, D5.419, D13.370 |
+| · 3. Measurements and database figures | D7.147, D13.371 |
 | · 4. Container, Wine and launcher settings | **not cited yet**; staged as TSD12 |
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
 | · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3, YCD4, YCD5 |
@@ -682,7 +682,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 11. A/B list, protocols and pass/fail rules | **not cited yet**; staged as research-fps-link13-02 |
 | · 12. Reliability and crash causes | **not cited yet**; staged as TRD19 |
 | · 13. Status of the owner's copy | **not cited yet**; staged as research-fps-link8-01 |
-| · 14. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet**; staged as TVD7, TVD8, TVD9 |
+| · 14. Leads in reports 09 and 10 that report 11 did not judge | D13.372 |
 | Inconsistencies between reports | D1.46 |
 | Claims never sourced | D8.79 |
 | Open questions and planned experiments | **not cited yet**; staged as research-fps-link16-01 |

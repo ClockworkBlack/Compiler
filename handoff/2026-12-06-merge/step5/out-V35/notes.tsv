@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+JVD3	fold	4	D4.34, D4.57, D5.463	'its own tuned DXVK and VKD3D' is 'proprietary-leaning tuned DXVK/VKD3D' in the source	yes
+JFD3	fold	13	S13.3, L13.20, D13.263, D5.230, D7.101	none; the per-core figures added from claim cpu-heat-50	yes
+KZD27	fold	13	D13.263, D7.5, D5.230, S13.3	none; the throttle half left to JFD3	yes
+JFD4	fold	13	D1.9, D1.29, D7.7, C7.3, D5.468, D7.102	none	yes
+KZD26	held		JFD4, D1.9, D1.29	none	yes
+XLD1	fold	13	D13.18, D13.267	none	yes
+XLD4	fold	13	D13.46, D13.47, D13.18	none	yes
+XLD5	fold	13	D13.15, D13.277, D13.268, D13.14	none	yes
+XLD6	fold	13	D13.35, D13.278	none	yes
+XLD7	fold	13	D13.10, D13.9, D13.49, O13.7, D13.35	the staged 'pinned by #2548 as' the 20261201 assets is not shown in the source code read; left out	no: most of it rests only on the raw report, folded as [lead]
+XLD10	fold	13	D13.18, D13.267	none; the commit's date and first tag added from the FEX tree	yes
+NPD1	fold	13	D16.17, D13.5, D13.4, D17.2	none	yes
+YBD2	fold	7	D7.5, D7.22, D1.31, D13.263, D14.53	none	yes
+YBD3	fold	7	D7.5, D7.6, D7.22	none	yes
+YBD5	held		D13.3, D13.2, D7.39, C13.2	none	yes
+YBD6	fold	13	D13.264, D1.29, D1.9, D1.31	none; the Odin 3 half held by D13.264	yes
+YBD8	fold	13	D13.263, S13.3, L13.20, L7.31	none; the measured half held by D13.263	yes
+TUD12	held		D17.50, D17.21, D13.75, D13.191	none	yes
+TUD13	held		D17.50, D13.123, D17.21	none	yes
+TUD21	fold	13	D7.5, D14.53, D1.29	none; 'a FEX build with exception counters' is written as the build's name	yes
+TUD25	fold	13	D13.296	none; 1.0.3337 added from the source	yes
+TUD29	fold	13	D4.14	none	yes
+TUD30	fold	13	L13.20, S13.3, D13.263	none	yes
+TUD31	fold	13	D13.9, D13.10	none	yes
+YBD14	held		D13.228, D13.230, D13.143, D10.173	none	yes
+YBD16	hold		D13.60, D13.62, D13.266, D13.84, L13.26, O13.11, O17.5	none	no: could be held instead; its only new words are FEX's option text and the GameNative version in the open question
+TVD3	fold	13	D13.84, L13.26, D4.14, D4.13	none; the date and 'per game' added from report 11	yes
+TVD6	fold	13	D2.17, D13.18	none	yes
+TVD9	fold	13	D13.221, D13.21, D13.191	staged 'F2XM1, ATAN, FYL2X' are F64F2XM1, F64ATAN, F64FYL2X in the commit subjects; ATAN and FYL2X merged 23 Apr	no: overlaps WED8 in another batch; if WED8 folds too, one is a twin
+ZAD5	hold		D14.96, D14.170	none	yes
+YYD4	fold	13	D14.1, D14.96, D13.1	none	yes
+ZBD9	fold	14	D14.14, D14.4	none	yes
+YZD1	fold	13	L14.19, D14.39	none	yes
+YZD2	fold	13	D13.14, D13.277, D14.28	none	yes
