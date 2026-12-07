@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 194; not cited yet: 73.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 72 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 197; not cited yet: 70.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 69 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -120,11 +120,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. Block exits and linking | D19.218, D19.219 |
 | 10. Fast-memory code paths and back-patching | D19.220, D19.221, D19.222 |
 | 11. Block-local optimisations as mechanisms | D19.223, D19.224 |
-| 12. Host CPU features and the host floating-point environment | **not cited yet**; staged as QTD1, QTD2, QTD3 |
-| 13. What the JIT tells you about host performance | **not cited yet**; staged as QTD4, QTD5 |
+| 12. Host CPU features and the host floating-point environment | D19.337, D19.338 |
+| 13. What the JIT tells you about host performance | D19.339 |
 | 14. 2025–2026 history of this directory, by theme | **not cited yet**; staged as QTD6 |
 | Invariants | **not cited yet**; staged as QTD7 |
-| Pitfalls | **not cited yet**; staged as QTD8 |
+| Pitfalls | D19.340 |
 | How to change it | **not cited yet**; staged as QTD9 |
 | How to check | **not cited yet**; staged as QTD10 |
 | In flux at the pin | **not cited yet**; staged as QSD18 |
@@ -141,7 +141,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | (the file as a whole) |
 | 2. Map | (the file as a whole) |
-| 3. Back-end selection and start-up | (the file as a whole) |
+| 3. Back-end selection and start-up | D19.341, D19.342 |
 | 4. Threads, queues and where the CPU waits | (inside it) |
 | · 4.1 Threading modes | D19.284 |
 | · 4.2 AsyncRequests: the CPU thread's way in | D19.285 |
@@ -156,7 +156,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. Shaders and pipelines | (inside it) |
 | · 8.1 Unique IDs | D19.295 |
 | · 8.2 Compilation modes | D19.110, D19.111 |
-| · 8.3 The asynchronous compiler | D19.73, D19.74, D19.75, D19.76 |
+| · 8.3 The asynchronous compiler | D19.73, D19.74, D19.75, D19.76, D19.334 |
 | · 8.4 Start-up, reload and waiting | D19.296, D19.297 |
 | · 8.5 What causes a compile stall, and what trades it | D19.298, D19.299 |
 | 9. On-disk shader caches | D19.300, D19.301 |
@@ -165,12 +165,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 12. CPU access to the frame (EFB peeks and pokes) | (the file as a whole) |
 | 13. Custom textures, assets and graphics mods | D19.116, D19.117, D19.118, D19.119 |
 | 14. Presentation | D19.306, D19.307 |
-| 15. Performance metrics and statistics | D19.120, D19.121, D19.122, D19.123 |
+| 15. Performance metrics and statistics | D19.120, D19.121, D19.122, D19.123, D19.333 |
 | 16. History, January 2025 to the pin | (the file as a whole) |
 | Invariants | (the file as a whole) |
 | Pitfalls | D19.308 |
 | How to change it | (the file as a whole) |
-| How to check | (the file as a whole) |
+| How to check | D19.335, D19.336 |
 | In flux at the pin | (the file as a whole) |
 | Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |

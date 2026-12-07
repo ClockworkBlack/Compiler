@@ -461,9 +461,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-02.md
 
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
-- **Labels used:** [doc] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 

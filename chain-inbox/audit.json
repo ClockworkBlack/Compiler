@@ -2760,35 +2760,10 @@
    "from": ""
   },
   {
-   "id": "QGD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.18: compare before folding in"
-   ],
-   "text": "`Settings/ShaderPrecompilerThreads` defaults to −1 and applies only while `WaitForShadersBeforeStarting` is on (otherwise the compiler thread count is used): automatic is `max(cores − 2, 1)`, but 1 when `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` matches (`GetShaderPrecompilerThreads()`, `VideoConfig.cpp`), which `DriverDetails.cpp` sets for every Android driver on OpenGL and Vulkan",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.3",
-   "belongs_to": "link 19: held as D19.18; adds that a set count overrides the bug row",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "QGD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2806,31 +2781,6 @@
    ],
    "touches": [
     "S19.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QGD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.37: compare before folding in"
-   ],
-   "text": "Dolphin's Android app at the pin has no menu item for either thread count: `ShaderCompilerThreads` and `ShaderPrecompilerThreads` do not occur under `Source/Android/`, so on the phone they are set only in `GFX.ini` `[Settings]` or a game INI `[Video_Settings]`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.3",
-   "belongs_to": "link 19: the kit's `f7 nfl prepare` INI (D19.37) is the way to set it",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.37"
    ],
    "from": ""
   },
@@ -3125,31 +3075,10 @@
    "from": ""
   },
   {
-   "id": "QND41",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "\"Show Frame Times\" prints the average frame time, its standard deviation and \"ofs\", the latest actual present time minus the intended one (`bf61c890`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 15",
-   "belongs_to": "link 19",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QND43",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3170,7 +3099,7 @@
    "id": "QND44",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3188,56 +3117,10 @@
    "from": ""
   },
   {
-   "id": "QOD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's shader-cache log lines (log type VIDEO): \"Loaded {} cached shaders from {}\" (`ShaderCache.cpp`); on screen \"Compiling shaders: n/m\" and, after a graphics change that needs it, \"Video config changed, reloading shaders.\" (`VideoConfig.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), \"How to check\"",
-   "belongs_to": "link 19: a second NFL Street start should log the cached count, which shows the cache works on the phone",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QOD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S19.4: compare before folding in"
-   ],
-   "text": "The expert's stutter test for Dolphin: Show Frame Times on, Synchronous against Hybrid Ubershaders on the same scene from a cool start, with Log Render Time to File for the per-frame record",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), \"How to check\"",
-   "belongs_to": "link 19: a method for an S19.4 A/B, under C5's cool-start rule",
-   "links": [
-    19
-   ],
-   "touches": [
-    "S19.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "QOD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3258,7 +3141,7 @@
    "id": "QOD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3283,7 +3166,7 @@
    "id": "QOD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3308,7 +3191,7 @@
    "id": "QOD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3329,7 +3212,7 @@
    "id": "QOD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3350,7 +3233,7 @@
    "id": "QOD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3371,7 +3254,7 @@
    "id": "QOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3625,52 +3508,10 @@
    "from": "phone"
   },
   {
-   "id": "QTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's ARM64 CPU detection (`CPUInfo::Detect()`, `Source/Core/Common/ArmCPUDetect.cpp`) reads AES, CRC32, SHA1 and SHA2 from `AT_HWCAP` and `bAFP` from `AT_HWCAP2` (`HWCAP2_AFP`, when the headers define it) on Linux and Android; at master `44f6a703` only `bAFP` changes JitArm64's code, at one site in `JitArm64_FloatingPoint.cpp` and one in `JitAsm.cpp`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
-   "belongs_to": "link 19; new: the only CPU feature on the 8 Elite that changes Dolphin's generated code",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QTD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Without FEAT_AFP, the first request for non-IEEE floating-point mode makes Dolphin log 'Non-IEEE mode was requested, but host CPU is not known to support FEAT_AFP' once (`Source/Core/Common/ArmFPURoundMode.cpp`). Whether the Snapdragon 8 Elite reports `HWCAP2_AFP` under Android 16 was not read.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
-   "belongs_to": "link 19; new, see QTO1",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QTD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3691,7 +3532,7 @@
    "id": "QTD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3709,31 +3550,10 @@
    "from": ""
   },
   {
-   "id": "QTD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's fault handler on Linux and Android catches `SIGSEGV` only (plus `SIGBUS` on Apple) (`EMM::InstallExceptionHandler()`, `Source/Core/Core/MemTools.cpp`), so a crash on a JIT `BRK` (0xD4200000 poison or padding, `BRK #0x123` a destroyed block, `BRK #101` stub padding) gives no 'Unhandled fault' dump and goes to the system's crash handling.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 13",
-   "belongs_to": "link 19; new: a Dolphin crash with no 'Unhandled fault' line may still be in JIT code",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QTD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3754,7 +3574,7 @@
    "id": "QTD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3772,35 +3592,10 @@
    "from": ""
   },
   {
-   "id": "QTD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O19.3: compare before folding in"
-   ],
-   "text": "Dolphin settings that move JIT work to the interpreter or the slow memory path, and so must be at their defaults before a speed measurement: each JIT-off debug switch, Float Exceptions, Divide-by-Zero Exceptions, Accurate CPU Cache and any memory watchpoint.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"Pitfalls\"",
-   "belongs_to": "link 19; adds to O19.3: check these are off before the 60 fps run",
-   "links": [
-    19
-   ],
-   "touches": [
-    "O19.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "QTD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3818,35 +3613,10 @@
    "from": ""
   },
   {
-   "id": "QTD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.8: compare before folding in"
-   ],
-   "text": "Dolphin for Android's CPU core is chosen at Config › Advanced › CPU Options › CPU Core, where the cached interpreter is listed as 'Cached Interpreter (slower)'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"How to check\"",
-   "belongs_to": "link 19; adds a menu path to D19.8",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "QTD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3867,7 +3637,7 @@
    "id": "QTD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3892,7 +3662,7 @@
    "id": "QTD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3913,7 +3683,7 @@
    "id": "QTD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3935,57 +3705,10 @@
    "from": ""
   },
   {
-   "id": "QTD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.16, L19.3: compare before folding in"
-   ],
-   "text": "Dolphin for Android's default for Dolphin.ini `Core/GFXBackend` is the first back end in that list (`NativeLibrary.GetDefaultGraphicsBackendConfigName()`, `Source/Android/jni/MainAndroid.cpp`), so a fresh install runs `OGL` until Vulkan is chosen.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
-   "belongs_to": "link 19; agrees with D19.16, L19.3",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.16",
-    "L19.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QTD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's capability probe (`PopulateBackendInfo()`) runs only while no game runs, resets `g_backend_info` before the back end fills it, and `VerifyValidity()` then resets MSAA to 1 when the mode is not offered and stereo to off without geometry shaders.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
-   "belongs_to": "link 19; new: an unsupported MSAA value falls back silently",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QTD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4006,7 +3729,7 @@
    "id": "QTD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4027,7 +3750,7 @@
    "id": "QTD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4048,7 +3771,7 @@
    "id": "QTD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4069,7 +3792,7 @@
    "id": "QTD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4090,7 +3813,7 @@
    "id": "QTD29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4111,7 +3834,7 @@
    "id": "QTD30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4132,7 +3855,7 @@
    "id": "QTD31",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4153,7 +3876,7 @@
    "id": "QTD32",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4174,7 +3897,7 @@
    "id": "QTO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15630,61 +15353,10 @@
    "from": "UED18, UED19, UED20, D11.35, D11.37"
   },
   {
-   "id": "UFD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.10, D11.6: compare before folding in"
-   ],
-   "text": "Same source, `kgsl_pwrscale.c` lines 485–505: when the heat cap (`thermal_pwrlevel`) or the PM QoS cap sits at the lowest GPU step, KGSL drops the GPU's average-bandwidth (AB) vote, \"as a last resort to lower CX voltage and to prevent thermal reset\"; at any other cap it keeps the vote.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.6 and D11.10",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.10",
-    "D11.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UFD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.49: compare before folding in"
-   ],
-   "text": "Same source, `adreno-gpulist.h` lines 2902–2920 and `adreno_gen8_hwsched_hfi.c` lines 2218–2240: the A830 entries send the GPU's microcontroller a thermal profile, `therm_profile_8_0_0` (`tj_limit` 900, `tskin_limit` 0, sensor limits 1130 and 10 with margins 30 and 20, hysteresis 250, three throttle levels 50, 37 and 20), only when the GMU thermal-mitigation flag is set; its struct is defined in none of `adreno_hfi.h`, `adreno_gen8.h` or `adreno_gen8_hfi.h`, so the units stay unknown (900 reads like 90.0 °C, unconfirmed).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.49; the units are UFO2",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.49"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15705,7 +15377,7 @@
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29324,7 +28996,7 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 72,
+   "staged": 69,
    "nothing to fold in": 1
   },
   "expert/dxvk": {

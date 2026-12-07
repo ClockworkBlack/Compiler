@@ -253,7 +253,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| DCVS and the power machinery that sets the clock | D11.154, D11.155, D11.156 |
+| DCVS and the power machinery that sets the clock | D11.154, D11.155, D11.156, D11.275 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |

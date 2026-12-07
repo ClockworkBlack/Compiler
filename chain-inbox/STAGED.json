@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 551,
+  "data": 537,
   "logic": 46,
   "open": 147,
-  "checked_src": 288,
+  "checked_src": 280,
   "checked_repo": 26,
   "contradictions": 5
  },
@@ -401,37 +401,9 @@
      "contradicts": []
     },
     {
-     "id": "QGD5",
-     "kind": "D",
-     "line": 20,
-     "text": "`Settings/ShaderPrecompilerThreads` defaults to −1 and applies only while `WaitForShadersBeforeStarting` is on (otherwise the compiler thread count is used): automatic is `max(cores − 2, 1)`, but 1 when `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` matches (`GetShaderPrecompilerThreads()`, `VideoConfig.cpp`), which `DriverDetails.cpp` sets for every Android driver on OpenGL and Vulkan",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.3",
-       "heading": "",
-       "found_at_line": 249
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.3",
-     "belongs_to": "link 19: held as D19.18; adds that a set count overrides the bug row",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.18"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QGD6",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Vulkan in Dolphin declares background compiling supported (`bSupportsBackgroundCompiling = true`, \"Assumed support\", `Source/Core/VideoBackends/Vulkan/VulkanContext.cpp`)",
      "label": "[doc]",
      "labels": [
@@ -453,34 +425,6 @@
      ],
      "chain_ids": [
       "S19.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QGD8",
-     "kind": "D",
-     "line": 22,
-     "text": "Dolphin's Android app at the pin has no menu item for either thread count: `ShaderCompilerThreads` and `ShaderPrecompilerThreads` do not occur under `Source/Android/`, so on the phone they are set only in `GFX.ini` `[Settings]` or a game INI `[Video_Settings]`",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.3",
-       "heading": "",
-       "found_at_line": 249
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.3",
-     "belongs_to": "link 19: the kit's `f7 nfl prepare` INI (D19.37) is the way to set it",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.37"
      ],
      "contradicts": []
     }
@@ -1424,35 +1368,9 @@
      "contradicts": []
     },
     {
-     "id": "QND41",
-     "kind": "D",
-     "line": 40,
-     "text": "\"Show Frame Times\" prints the average frame time, its standard deviation and \"ofs\", the latest actual present time minus the intended one (`bf61c890`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "15",
-       "heading": "",
-       "found_at_line": 395
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 15",
-     "belongs_to": "link 19",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QND43",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Adding a Dolphin graphics setting: an `Info` in `GraphicsSettings.cpp`, a member read in `VideoConfig::Refresh()`, the use, the UI; a change that rebuilds something is compared in `CheckForConfigChanges()`; exemplar `fb4ff3e5`",
      "label": "[doc]",
      "labels": [
@@ -1478,7 +1396,7 @@
     {
      "id": "QND44",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Test a change to Dolphin's async compiler with `Settings/ShaderCompilerThreads` at 0 (synchronous fallback), 1 and −1; changing a UID struct bumps `GX_PIPELINE_UID_VERSION` (`e5eabd08`)",
      "label": "[doc]",
      "labels": [
@@ -1815,63 +1733,9 @@
    ],
    "lines": [
     {
-     "id": "QOD1",
-     "kind": "D",
-     "line": 33,
-     "text": "Dolphin's shader-cache log lines (log type VIDEO): \"Loaded {} cached shaders from {}\" (`ShaderCache.cpp`); on screen \"Compiling shaders: n/m\" and, after a graphics change that needs it, \"Video config changed, reloading shaders.\" (`VideoConfig.cpp`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 465
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), \"How to check\"",
-     "belongs_to": "link 19: a second NFL Street start should log the cached count, which shows the cache works on the phone",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QOD2",
-     "kind": "D",
-     "line": 34,
-     "text": "The expert's stutter test for Dolphin: Show Frame Times on, Synchronous against Hybrid Ubershaders on the same scene from a cool start, with Log Render Time to File for the per-frame record",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 465
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), \"How to check\"",
-     "belongs_to": "link 19: a method for an S19.4 A/B, under C5's cool-start rule",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "S19.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QOD4",
      "kind": "D",
-     "line": 35,
+     "line": 33,
      "text": "`GFX [Settings] DriverLibName` defaults to empty (`GraphicsSettings.cpp`); the folders are `GPUDrivers/Extracted`, `Tmp` and `FileRedirect` in the app's files folder, the hook folder is the APK's native library folder (`DirectoryInitialization.kt`, `FileUtil.cpp`); the unused `GPU_DRIVERS` macro spells \"GpuDrivers\"",
      "label": "[doc]",
      "labels": [
@@ -1897,7 +1761,7 @@
     {
      "id": "QOD5",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "`847ac88a` (27 Nov 2026, \"Android: Allow custom drivers regardless of GPU vendor\", merged in `6b78bcf3` on 2 Dec, pull request 15071) removed the KGSL and Mali device checks: on master any arm64 device on API 28 or later is offered the GPU Driver item",
      "label": "[doc]",
      "labels": [
@@ -1925,7 +1789,7 @@
     {
      "id": "QOD6",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "Dolphin's libadrenotools is a submodule not in the pinned checkout; its search and hook behaviour is unread there",
      "label": "[lead]",
      "labels": [
@@ -1953,7 +1817,7 @@
     {
      "id": "QOD10",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "Dolphin for Android is one process with one native library (`libmain.so`); the emulation runs on a thread named \"NativeEmulation\" that outlives the activity",
      "label": "[doc]",
      "labels": [
@@ -1979,7 +1843,7 @@
     {
      "id": "QOD17",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "A Kotlin setting's read returns the Kotlin default when no layer holds the key (`NativeConfig.cpp` `Get()`), so a Kotlin default that differs from C++ shows one value while the core uses another; `MAIN_CPU_THREAD`'s Kotlin default is true, matching C++ on Android",
      "label": "[doc]",
      "labels": [
@@ -2005,7 +1869,7 @@
     {
      "id": "QOD28",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Patch and code sections (`[OnFrame]`, `[ActionReplay]`, `[Gecko]` and their `_Enabled` forms) are read by other code and change emulated behaviour",
      "label": "[doc]",
      "labels": [
@@ -2031,7 +1895,7 @@
     {
      "id": "QOO1",
      "kind": "O",
-     "line": 51,
+     "line": 49,
      "text": "Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save)",
      "how": "`git show 2609b:Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/settings/ui/SettingsFragmentPresenter.kt`, `installDriver`",
      "needs": "a PC",
@@ -3878,61 +3742,9 @@
    ],
    "lines": [
     {
-     "id": "QTD1",
-     "kind": "D",
-     "line": 35,
-     "text": "Dolphin's ARM64 CPU detection (`CPUInfo::Detect()`, `Source/Core/Common/ArmCPUDetect.cpp`) reads AES, CRC32, SHA1 and SHA2 from `AT_HWCAP` and `bAFP` from `AT_HWCAP2` (`HWCAP2_AFP`, when the headers define it) on Linux and Android; at master `44f6a703` only `bAFP` changes JitArm64's code, at one site in `JitArm64_FloatingPoint.cpp` and one in `JitAsm.cpp`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/04-jitarm64.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 223
-      }
-     ],
-     "source_text": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
-     "belongs_to": "link 19; new: the only CPU feature on the 8 Elite that changes Dolphin's generated code",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QTD2",
-     "kind": "D",
-     "line": 36,
-     "text": "Without FEAT_AFP, the first request for non-IEEE floating-point mode makes Dolphin log 'Non-IEEE mode was requested, but host CPU is not known to support FEAT_AFP' once (`Source/Core/Common/ArmFPURoundMode.cpp`). Whether the Snapdragon 8 Elite reports `HWCAP2_AFP` under Android 16 was not read.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/04-jitarm64.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 223
-      }
-     ],
-     "source_text": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
-     "belongs_to": "link 19; new, see QTO1",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QTD3",
      "kind": "D",
-     "line": 37,
+     "line": 35,
      "text": "Dolphin's host FPCR is per thread: `PowerPC::RoundingModeUpdated()` asserts it runs on the CPU thread, and in single-core mode `FifoManager::RunGpuOnCpu()` saves the CPU thread's SIMD state, loads the default for video work and restores it afterwards (`Source/Core/VideoCommon/Fifo.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -3958,7 +3770,7 @@
     {
      "id": "QTD4",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "JitArm64's code-space warnings, all under `DYNA_REC` in `JitArm64/Jit.cpp`: 'flushing code caches, please report if this happens a lot', 'Failed to find free memory region in near code regions.' / 'far code regions.', 'JIT ran out of space in near code region during code generation.' / 'far code region'.",
      "label": "[doc]",
      "labels": [
@@ -3982,35 +3794,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD5",
-     "kind": "D",
-     "line": 39,
-     "text": "Dolphin's fault handler on Linux and Android catches `SIGSEGV` only (plus `SIGBUS` on Apple) (`EMM::InstallExceptionHandler()`, `Source/Core/Core/MemTools.cpp`), so a crash on a JIT `BRK` (0xD4200000 poison or padding, `BRK #0x123` a destroyed block, `BRK #101` stub padding) gives no 'Unhandled fault' dump and goes to the system's crash handling.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/04-jitarm64.md",
-       "section": "13",
-       "heading": "",
-       "found_at_line": 233
-      }
-     ],
-     "source_text": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 13",
-     "belongs_to": "link 19; new: a Dolphin crash with no 'Unhandled fault' line may still be in JIT code",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QTD6",
      "kind": "D",
-     "line": 40,
+     "line": 37,
      "text": "About 100 commits touched Dolphin's `Source/Core/Core/PowerPC/JitArm64/` from 1 Jan 2025 to the pin, mostly by JosJuice, then Sintendo and Martino Fontana; the host-side themes are the register cache and constants, the code-cache data structures, the emitter and the cost of debug features, and the rest (integer and floating-point handlers) is emulated behaviour.",
      "label": "[doc]",
      "labels": [
@@ -4036,7 +3822,7 @@
     {
      "id": "QTD7",
      "kind": "D",
-     "line": 41,
+     "line": 38,
      "text": "JitArm64 invariants that a crash can break: a link stub is exactly `BLOCK_LINK_SIZE` bytes with a call stub's `BL` last; nothing between `DoDownCount()` and the stub may change flags; every block entry is in near code; X30 holds no guest value across an `Auto` fastmem access; `HasWriteFailed()` is checked for both emitters before a block is finalised.",
      "label": "[doc]",
      "labels": [
@@ -4060,37 +3846,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD8",
-     "kind": "D",
-     "line": 42,
-     "text": "Dolphin settings that move JIT work to the interpreter or the slow memory path, and so must be at their defaults before a speed measurement: each JIT-off debug switch, Float Exceptions, Divide-by-Zero Exceptions, Accurate CPU Cache and any memory watchpoint.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/04-jitarm64.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 270
-      }
-     ],
-     "source_text": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"Pitfalls\"",
-     "belongs_to": "link 19; adds to O19.3: check these are off before the 60 fps run",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "O19.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QTD9",
      "kind": "D",
-     "line": 43,
+     "line": 39,
      "text": "`Arm64EmitterTest` is built only on ARM64 hosts (`Source/UnitTests/Common/CMakeLists.txt`), and `PowerPCTest`'s ARM64 sources are `ConvertSingleDouble.cpp`, `FPRF.cpp`, `Fres.cpp`, `Frsqrte.cpp` and `MovI2R.cpp`.",
      "label": "[doc]",
      "labels": [
@@ -4114,37 +3872,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD10",
-     "kind": "D",
-     "line": 44,
-     "text": "Dolphin for Android's CPU core is chosen at Config › Advanced › CPU Options › CPU Core, where the cached interpreter is listed as 'Cached Interpreter (slower)'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/04-jitarm64.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 289
-      }
-     ],
-     "source_text": "[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"How to check\"",
-     "belongs_to": "link 19; adds a menu path to D19.8",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QTD11",
      "kind": "D",
-     "line": 45,
+     "line": 40,
      "text": "Dolphin's graphics code reads `g_ActiveConfig`, a copy of the UI's `g_Config` taken once per frame by `CheckForConfigChanges()`, so a settings change takes effect at the next frame boundary, and the frame boundary is the XFB copy, not the present.",
      "label": "[doc]",
      "labels": [
@@ -4170,7 +3900,7 @@
     {
      "id": "QTD12",
      "kind": "D",
-     "line": 46,
+     "line": 41,
      "text": "Dolphin keys pipelines by plain structs compared with `memcmp` (UIDs); a missing pipeline is compiled on the video thread, or by worker threads whose results are taken only at frame end.",
      "label": "[doc]",
      "labels": [
@@ -4198,7 +3928,7 @@
     {
      "id": "QTD13",
      "kind": "D",
-     "line": 47,
+     "line": 42,
      "text": "Dolphin's arm64 code in VideoCommon beyond the CPU JIT: a vertex-loader JIT (`VertexLoaderARM64.cpp`) and an ARM64 texture decoder (`TextureDecoder_ARM64.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -4224,7 +3954,7 @@
     {
      "id": "QTD14",
      "kind": "D",
-     "line": 48,
+     "line": 43,
      "text": "Dolphin's back-end list (`VideoBackendBase::GetAvailableBackends()`) is Vulkan, OpenGL, Software, Null after the Windows ones, and on Android OpenGL is moved to the front with the comment 'we prefer OpenGL over Vulkan due to OpenGL supporting more features'; the first entry is the default. Commit `f708ac2b` (31 Aug 2026), which makes Linux prefer Vulkan, is not in tag 2609.",
      "label": "[doc]",
      "labels": [
@@ -4250,64 +3980,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD15",
-     "kind": "D",
-     "line": 49,
-     "text": "Dolphin for Android's default for Dolphin.ini `Core/GFXBackend` is the first back end in that list (`NativeLibrary.GetDefaultGraphicsBackendConfigName()`, `Source/Android/jni/MainAndroid.cpp`), so a fresh install runs `OGL` until Vulkan is chosen.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
-     "belongs_to": "link 19; agrees with D19.16, L19.3",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.16",
-      "L19.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QTD16",
-     "kind": "D",
-     "line": 50,
-     "text": "Dolphin's capability probe (`PopulateBackendInfo()`) runs only while no game runs, resets `g_backend_info` before the back end fills it, and `VerifyValidity()` then resets MSAA to 1 when the mode is not offered and stereo to off without geometry shaders.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
-     "belongs_to": "link 19; new: an unsupported MSAA value falls back silently",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QTD17",
      "kind": "D",
-     "line": 51,
+     "line": 44,
      "text": "Dolphin's dual core (Dolphin.ini `Core/CPUThread`) defaults to true only on Android ('Currently enabled by default on Android because the performance boost is really needed', `DEFAULT_CPU_THREAD` in `MainSettings.cpp`) and false elsewhere; in dual core a thread named 'Video thread' runs `FifoManager::RunGpuLoop()`.",
      "label": "[doc]",
      "labels": [
@@ -4333,7 +4008,7 @@
     {
      "id": "QTD18",
      "kind": "D",
-     "line": 52,
+     "line": 45,
      "text": "In Dolphin's single-core mode the CPU thread, renamed 'CPU-GPU thread', runs video in slots of `GPU_TIME_SLOT_SIZE` = 1000 ticks from the CoreTiming event `SyncGPUCallback` (`Source/Core/VideoCommon/Fifo.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -4359,7 +4034,7 @@
     {
      "id": "QTD20",
      "kind": "D",
-     "line": 53,
+     "line": 46,
      "text": "Dolphin's video loop (`RunGpuLoop()`) wakes at least every 100 ms (`WaitYield(std::chrono::milliseconds(100), …)` in `Fifo.cpp`), runs queued requests, and once the FIFO is empty flushes the current batch and refreshes the EFB peek cache.",
      "label": "[doc]",
      "labels": [
@@ -4385,7 +4060,7 @@
     {
      "id": "QTD21",
      "kind": "D",
-     "line": 54,
+     "line": 47,
      "text": "Dolphin's CPU thread reaches the video thread through `AsyncRequests`: a single-producer queue in dual core, run at once on the caller in single core (`SetPassthrough(!system.IsDualCoreMode())`); `PullEvents()` first flushes the current batch, so every request also ends a draw batch.",
      "label": "[doc]",
      "labels": [
@@ -4411,7 +4086,7 @@
     {
      "id": "QTD28",
      "kind": "D",
-     "line": 55,
+     "line": 48,
      "text": "Dolphin calls `CreateShaderFromSource()` and `CreatePipeline()` also on 'AsyncShaderCompiler Worker' threads, so every back-end factory must be thread-safe; only the OpenGL back end overrides `CreateAsyncShaderCompiler()` (`OGLGfx.cpp`) and reports background compiling only without `BUG_SHARED_CONTEXT_SHADER_COMPILATION`.",
      "label": "[doc]",
      "labels": [
@@ -4437,7 +4112,7 @@
     {
      "id": "QTD29",
      "kind": "D",
-     "line": 56,
+     "line": 49,
      "text": "When `BindBackbuffer()` returns false (no back buffer), Dolphin draws nothing but must still call `PresentBackbuffer()` 'to reset any per-frame resources' (`AbstractGfx.h`).",
      "label": "[doc]",
      "labels": [
@@ -4463,7 +4138,7 @@
     {
      "id": "QTD30",
      "kind": "D",
-     "line": 57,
+     "line": 50,
      "text": "Dolphin's `AbstractGfx::OnConfigChanged()` waits for the GPU and unbinds the pipeline on `CONFIG_CHANGE_BIT_HOST_CONFIG` or `CONFIG_CHANGE_BIT_MULTISAMPLES`, because pipelines are about to be destroyed.",
      "label": "[doc]",
      "labels": [
@@ -4489,7 +4164,7 @@
     {
      "id": "QTD31",
      "kind": "D",
-     "line": 58,
+     "line": 51,
      "text": "Dolphin's staging textures are `Readback`, `Upload` or `Mutable`; `Map()` does not synchronise, so a copy must be followed by `Flush()`, which 'may cause a command buffer flush' (`AbstractStagingTexture`, `TextureConfig.h`).",
      "label": "[doc]",
      "labels": [
@@ -4515,7 +4190,7 @@
     {
      "id": "QTD32",
      "kind": "D",
-     "line": 59,
+     "line": 52,
      "text": "Dolphin's `PortableVertexDeclaration` is zero-filled in its constructor because `==` and `<` are `memcmp`, and it is hashed with Fletcher-32; `AbstractPipelineConfig` usages are `GX`, `GXUber` and `Utility`.",
      "label": "[doc]",
      "labels": [
@@ -4541,7 +4216,7 @@
     {
      "id": "QTO1",
      "kind": "O",
-     "line": 70,
+     "line": 63,
      "text": "Whether the Snapdragon 8 Elite reports FEAT_AFP to apps under Android 16",
      "how": "`adb shell cat /proc/cpuinfo` and look for `afp` in the Features line, or search a Dolphin logcat for the FEAT_AFP warning of QTD2",
      "needs": "adb",
@@ -52078,66 +51753,9 @@
    ],
    "lines": [
     {
-     "id": "UFD6",
-     "kind": "D",
-     "line": 34,
-     "text": "Same source, `kgsl_pwrscale.c` lines 485–505: when the heat cap (`thermal_pwrlevel`) or the PM QoS cap sits at the lowest GPU step, KGSL drops the GPU's average-bandwidth (AB) vote, \"as a last resort to lower CX voltage and to prevent thermal reset\"; at any other cap it keeps the vote.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "DCVS and the power machinery that sets the clock",
-       "found_at_line": 139
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-     "belongs_to": "link 11; adds to D11.6 and D11.10",
-     "links": [
-      11
-     ],
-     "chain_ids": [
-      "D11.10",
-      "D11.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UFD8",
-     "kind": "D",
-     "line": 35,
-     "text": "Same source, `adreno-gpulist.h` lines 2902–2920 and `adreno_gen8_hwsched_hfi.c` lines 2218–2240: the A830 entries send the GPU's microcontroller a thermal profile, `therm_profile_8_0_0` (`tj_limit` 900, `tskin_limit` 0, sensor limits 1130 and 10 with margins 30 and 20, hysteresis 250, three throttle levels 50, 37 and 20), only when the GMU thermal-mitigation flag is set; its struct is defined in none of `adreno_hfi.h`, `adreno_gen8.h` or `adreno_gen8_hfi.h`, so the units stay unknown (900 reads like 90.0 °C, unconfirmed).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "DCVS and the power machinery that sets the clock",
-       "found_at_line": 139
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"DCVS and the power machinery that sets the clock\", under Cited Findings",
-     "belongs_to": "link 11; adds to D11.49; the units are UFO2",
-     "links": [
-      11
-     ],
-     "chain_ids": [
-      "D11.49"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UFO1",
      "kind": "O",
-     "line": 46,
+     "line": 44,
      "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
      "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
      "needs": "phone, adb",
@@ -52146,7 +51764,7 @@
     {
      "id": "UFO2",
      "kind": "O",
-     "line": 47,
+     "line": 45,
      "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
      "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
      "needs": "desk",

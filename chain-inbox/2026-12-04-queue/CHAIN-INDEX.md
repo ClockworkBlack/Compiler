@@ -185,7 +185,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 1): Dolphin's asynchronous shader compiler
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link11.md
 
@@ -213,14 +213,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 1): Dolphin's threads, JIT settings, fastmem, shader modes, texture cache and metrics
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link17-02.md
 
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 8 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link17-03.md
 
@@ -255,7 +255,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: JitArm64's host checks and history; VideoCommon's start-up, threads and back-end contract
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 25 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-05.md
 

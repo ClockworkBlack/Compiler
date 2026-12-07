@@ -1,6 +1,6 @@
 # research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
 
-> **Slice:** `research-adreno-830-link11-02` · **Prefix:** `UF` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 12 of 15) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link11-02` · **Prefix:** `UF` · **Sections:** 18 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 12 of 15) (marked `src` or `repo`)
 
 The new facts are in the GPU's own throttling and clock code, re-read in the Galaxy S25+ kernel source (GoRhanHee mirror, branch main, fetched 4 Dec 2026): the GPU's microcontroller throttles by 25, 58 or 75 % on battery current limits and carries its own thermal profile (900 and 1130, units unknown), and KGSL drops the GPU's memory bandwidth vote when a heat cap reaches the lowest step, as on the owner's phone at status 4 on 1 Dec. Mesa's pinned tree shows that Turnip advertises `VK_KHR_shader_maximal_reconvergence` on the A830 from a commit of 8 Nov 2026 that Turnip V39's base lacks. Most of both notes is already in links 10 and 11 (the clock governor, the caps, the busy window, the per-app GPU time, Perfetto) or staged in other slices (power points, benchmark scores, Samsung's `/sys/kernel/gpu` nodes, the ship-build trace). Two lines could not be traced past search snippets and stay [lead].
 
@@ -31,8 +31,6 @@ The new facts are in the GPU's own throttling and clock code, re-read in the Gal
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UFD6 | Same source, `kgsl_pwrscale.c` lines 485–505: when the heat cap (`thermal_pwrlevel`) or the PM QoS cap sits at the lowest GPU step, KGSL drops the GPU's average-bandwidth (AB) vote, "as a last resort to lower CX voltage and to prevent thermal reset"; at any other cap it keeps the vote. | [doc] | src | [adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), "DCVS and the power machinery that sets the clock", under Cited Findings | link 11; adds to D11.6 and D11.10 |
-| UFD8 | Same source, `adreno-gpulist.h` lines 2902–2920 and `adreno_gen8_hwsched_hfi.c` lines 2218–2240: the A830 entries send the GPU's microcontroller a thermal profile, `therm_profile_8_0_0` (`tj_limit` 900, `tskin_limit` 0, sensor limits 1130 and 10 with margins 30 and 20, hysteresis 250, three throttle levels 50, 37 and 20), only when the GMU thermal-mitigation flag is set; its struct is defined in none of `adreno_hfi.h`, `adreno_gen8.h` or `adreno_gen8_hfi.h`, so the units stay unknown (900 reads like 90.0 °C, unconfirmed). | [doc] | src | [adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), "DCVS and the power machinery that sets the clock", under Cited Findings | link 11; adds to D11.49; the units are UFO2 |
 
 ## Logic
 

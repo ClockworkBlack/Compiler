@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1340; pass: 1340; fail: 0.
-- Lines that touch an existing chain line (compare them first): 226.
+- Staged lines: 1326; pass: 1326; fail: 0.
+- Lines that touch an existing chain line (compare them first): 218.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -14,24 +14,18 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | RD39 | `chain-inbox/2026-12-04-fold7-runs/data.md:38` | touches S5.1: compare before folding in |
 | RD40 | `chain-inbox/2026-12-04-fold7-runs/data.md:39` | touches S5.1: compare before folding in |
 | QAD38 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25` | touches S5.1: compare before folding in |
-| QGD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:20` | touches D19.18: compare before folding in |
-| QGD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:21` | touches S19.2: compare before folding in |
-| QGD8 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:22` | touches D19.37: compare before folding in |
+| QGD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:20` | touches S19.2: compare before folding in |
 | QKD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:26` | touches D19.4: compare before folding in |
 | QKD16 | `chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:27` | touches D19.16, S19.2: compare before folding in |
 | QKD22 | `chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:28` | touches D19.13: compare before folding in |
 | QND8 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-01.md:36` | touches S19.1: compare before folding in |
-| QOD2 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:34` | touches S19.4: compare before folding in |
-| QOD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:36` | touches D19.10: compare before folding in |
-| QOD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:37` | touches D19.35: compare before folding in |
+| QOD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:34` | touches D19.10: compare before folding in |
+| QOD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:35` | touches D19.35: compare before folding in |
 | QPD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:34` | touches D19.16: compare before folding in |
 | QPD13 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38` | touches D19.13, S19.1: compare before folding in |
 | QPD18 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:40` | touches D19.37: compare before folding in |
-| QTD8 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:42` | touches O19.3: compare before folding in |
-| QTD10 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:44` | touches D19.8: compare before folding in |
-| QTD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:46` | touches S19.4: compare before folding in |
-| QTD14 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:48` | touches D19.16: compare before folding in |
-| QTD15 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:49` | touches D19.16, L19.3: compare before folding in |
+| QTD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:41` | touches S19.4: compare before folding in |
+| QTD14 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:43` | touches D19.16: compare before folding in |
 | QUD22 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:41` | touches D19.14: compare before folding in |
 | QUD23 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:42` | touches D19.9: compare before folding in |
 | QUD27 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:44` | touches D19.7: compare before folding in |
@@ -170,8 +164,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | UED2 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:35` | touches D19.6: compare before folding in |
 | UED14 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:36` | touches D11.43: compare before folding in |
 | UED15 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:37` | touches D11.43: compare before folding in |
-| UFD6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:34` | touches D11.10, D11.6: compare before folding in |
-| UFD8 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:35` | touches D11.49: compare before folding in |
 | UJD11 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:34` | touches D12.15: compare before folding in |
 | UND1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md:30` | touches D8.27: compare before folding in |
 | UND6 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md:31` | touches D12.15, D12.74: compare before folding in |
@@ -374,7 +366,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/turnip-adreno830 | 0 | 0 | 20 | 2 |
 | research/upstream-dxvk | 0 | 0 | 58 | 4 |
 | research/vulkan | 0 | 0 | 51 | 2 |
-| expert/dolphin | 0 | 0 | 72 | 1 |
+| expert/dolphin | 0 | 0 | 69 | 1 |
 | expert/dxvk | 0 | 0 | 124 | 0 |
 | expert/fex | 0 | 0 | 74 | 0 |
 | expert/mesa | 0 | 0 | 136 | 0 |
@@ -403,4 +395,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 896 | 251 |
+| all | 0 | 2 | 893 | 251 |

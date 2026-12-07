@@ -537,7 +537,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
 - **Labels used:** none
-- **Cited as a whole by:** D10.173, D13.248
+- **Cited as a whole by:** D10.173, D13.248, D19.338
 
 ### logs/2026-12-05-1447-device-states.txt
 
