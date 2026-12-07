@@ -197,7 +197,7 @@ Drafted on 3 Dec 2026 from readers' extracts and checked line by line at the sou
 | M13.7 | TSO; lazy AFP, RDPID, FEX-2612 | [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 6 | Hardware TSO; the rest in 15 and 17. |
 | M13.8 | The error-433 search | [Wine 03](../research/13-wine-proton/03-error-433-upstream-and-default-build.md), "Where it was looked for" | Trackers and branches searched; related items; drafts. |
 | M13.9 | Three packages compared | [Wine 03](../research/13-wine-proton/03-error-433-upstream-and-default-build.md), "The package itself" | Sizes, hashes, version codes, switch names. |
-| M13.10 | Git objects | [report 13](../research/13-wine-proton/sources.md), "Read directly from git" | Tags, commits, PR heads; what was unreadable. |
+| M13.10 | Git objects | [report 13](../research/13-wine-proton/sources.md), "Read directly from git" | Tags, commits, PR heads; what was unreadable, under "Could not be read". |
 | M13.11 | GameNative's Wine and FEX | [GameNative 03](../research/gamenative/03-components-for-the-adreno-830.md), section 2 | Its Proton builds; 3, FEX and presets. |
 | M13.12 | The anti-cheat mode | [GameNative 05](../research/gamenative/05-anti-cheat-mode.md), section 1 | How it works, needs, the 3 Dec change (D13.49), limits. |
 | M13.13 | Kernel, pages, sandbox | [firmware 02](../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.2 | Kernels per One UI, pages, addresses; 2.8, the sandbox. |
