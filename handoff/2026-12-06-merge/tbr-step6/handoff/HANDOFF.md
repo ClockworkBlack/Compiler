@@ -30,7 +30,7 @@ After the reset (13 Dec 11:00 UTC), opus/high, the orchestrator: restore the set
 
 ## Open questions
 - The owner's: the Sonnet pass's scope (every line, or a sample of the D lines); whether to schedule the resume at the reset; when the cooler went on in run E (C5.24, D5.176, L5.51, O9.32); merge to the default branch; a history rewrite; sending the two GameNative reports; f7 heat log's 0.70 advice; research/objects/01 section 1.3.
-- Resume 14 (session_01SzSEKuEcYFVKZ8Vps2jqtu) is idle and disconnected since 17:27 UTC; the safe-check skips a disconnected chat until 60 quiet minutes, so archive it after 18:28 UTC (auto-archive is on). Resume 12 is idle, not archived.
+- Resume 14 and resume 15 are archived (7 Dec); resume 12 is idle, not archived.
 - Held lines needing a source not in this container: D3.22, D6.29, D17.38, L16.27, L18.47, L14.74, L14.75, O7.2, O10.29, O10.30, O13.31, O14.24, O14.25 (toybox ps); and from wave 4: Banana Native v0.3.54 docs and source, GameNative and proton-wine code, the SM-F966U kernel package, workflow logs and build refs.
 
 ## Budget

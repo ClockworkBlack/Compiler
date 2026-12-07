@@ -30,7 +30,8 @@
     "effort": "high",
     "time": "2026-12-07T15:59:10",
     "session_id": null,
-    "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu"
+    "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu",
+    "archived": "2026-12-07T19:13:11"
   },
   {
     "n": 4,
@@ -41,7 +42,8 @@
     "effort": "high",
     "time": "2026-12-07T17:26:32",
     "session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P",
-    "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu"
+    "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu",
+    "archived": "2026-12-07T19:13:11"
   },
   {
     "n": 5,
