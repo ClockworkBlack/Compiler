@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D1.4	ok	research/01 s1 'GTA V on PC' (BattlEye lines); chain show D8.53, D13.276	none	none
+D1.5	wrong	research/02 s5.2 line 293; research/03 B6; chain show D4.41, D19.371	Report 02 s5.2 dates the ImRetroidGaming guide 'January 17, 2026', not 10 Jan. Rest checks.	Replace '(ImRetroidGaming, 10 Jan 2026)' with '(ImRetroidGaming, 17 Jan 2026)'.
+D1.8	ok	research/01 s4 table; research/fps/notes/gtav-measurements.md rows 03, 103-104 and gtav-gamenative-state.md 57, 100-101	none	none
+D1.9	ok	research/02 s3.2 table and corrections; fps/notes/gtav-translation-stack.md 94-105; verification/gtav-translation-stack.verify.md l45; tarikbc README (fetched)	none	none
+D1.10	ok	tarikbc README l27,62-90,143; PERFORMANCE.md l179-186 (fetched); research/02 s3.1; chain show D7.5, D7.7, D4.14, D13.56, D8.55	none	none
+D1.11	ok	research/fps/02 s1.2 table l26-42; research/01 s4 thermal reality	none	none
+D1.12	ok	research/01 s1 GTA V table, s6 spec table (no microSD, 16 GB only 1 TB); chain show D15.55, D10.181, D10.185	none	none
+D1.14	ok	research/gamenative/01 l17-19; fps/04 l23; research/02 l224; chain show D16.2, D16.46, D1.28, D17.61, D16.89, D16.90 (GitHub release dates not fetchable here: report only)	none	none
+D1.16	ok	research/02 s5.1-5.2; research/03 B6; research/01 s1 NFL Street; chain show D19.369	none	none
+D1.20	partly	research/01 Recommendations steps 6, 7, 10 (content matches); CLAUDE.md label rules	Content matches report 01, but the label [doc] is wrong for a report's own advice: it is [report] (as D1.32-D1.39 label report figures).	Label cell: '[report] (the report's advice; none of it was measured on a Fold 7)'.
+D1.29	ok	fps/notes/gtav-translation-stack.md l31, 94-105, 177-?; verify.md l45; tarikbc README/PERFORMANCE.md (fetched; 59 % of a fast core in README); fps/notes/gtav-measurements.md l48	none	none
+D1.30	ok	research/02 s3.2 table; tarikbc README l55-61	none	none
+D1.31	ok	research/02 s3.2 results table; gtav-translation-stack.md l100-106	none	none
+D1.32	ok	research/01 s5 table (OpenIV row)	none	none
+D1.33	ok	research/01 s2 'Official mobile GTA games'	none	none
+D1.34	ok	research/01 s2; its sources list (What's on Netflix, Engadget, GameSpot, GTA BOOM)	none	none
+D1.35	ok	hedge-dev/XenonRecomp README.md main l7 and l13 (fetched); research/01 s2	none	none
+D1.36	ok	research/01 s2 ('widely reported ... Arxan'); its sources list holds no Arxan source	none	none
+D1.37	ok	research/01 s1 GTA V table; sources hone.gg, dor.gg	none	none
+D1.38	ok	research/01 s1 NFL Street 2026; sources list l16-28	none	none
+D1.39	ok	research/01 s1 GTA VI cloud bullet	none	none
+D1.40	ok	research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md l56, l160; fps/02 s1.2; chain show D5.177	none	none
+D1.41	ok	research/13-banana-native/05-compatibility.md l35 (s5.2)	none	none
+D1.42	ok	fps/notes/verification/gtav-measurements.verify.md l20, l60; 13-banana-native/sources.md l59	none	none
+D1.43	ok	fps/notes/gtav-measurements.md l223 (Dead ends); research/01 l24 (30-40 sustained, 40-50 bursts)	none	none
+D1.44	ok	research/01 s4 table; fps/notes/gtav-measurements.md; gtav-gamenative-state.md 57	none	none
+D1.45	ok	gtav-translation-stack.md l102-105; verify.md l33; tarikbc PERFORMANCE.md l32-33, README l137 (fetched)	none	none
+D1.46	ok	tarikbc README l35 'The download is 117 GB (about 120 GB on disk)' (fetched); fps/notes/prior-gtav.md item 30	none	none
+D2.9	ok	kit/wine/results/2026-12-02-d3d12-probe-1.txt l9-11; research/03 s2.3, B5; research/04 l34; chain show D10.173, D13.222	none	none
+D2.14	unsure	research/05 l24, l134, l237, l245; research/11 l105; research/pool/projects/jfg-recompiled.md l32-33; kit/pool build.py item_state_date; GitHub PR page 403	Sizes (6,900/5,700/560/640), Retroid Pocket 6 and 11-28 s check. But 'opened 31 Oct' is not shown for PR #35: the pool lists issue #31 (proposal) as 31 Oct and PR #35 dated 3 Nov (the pool's date is merged/closed/updated, not opened); report 05 says only that the maintainer agreed on 31 Oct. 'the maintainer asked for changes on 3 Nov' has no source in the repository. Could not open the PR.	If unconfirmed at the PR: 'opened about 31 Oct 2026 (issue #31, the proposal; the PR's own date was not read); still open on 3 Dec' and drop 'the maintainer asked for changes on 3 Nov'.
+D2.15	ok	research/05 s2.3 requirements list; chain show D2.68	none	none
+D2.16	ok	research/05 s2.3 'Android-native routes' bullets; chain show D3.33	none	none
+D2.17	ok	research/03 short answers B3, B4, B7, B8; B8 section; chain show D13.371	none	none
+D2.20	ok	research/03 s4.2 data sources table l503-505; chain show D11.12, D11.89, D11.107, D11.159, D7.89, D7.90	none	none
+D2.21	ok	research/05 s8 enforcement update l538-543; research/03 s2.7; chain show D2.58, D2.67	none	none

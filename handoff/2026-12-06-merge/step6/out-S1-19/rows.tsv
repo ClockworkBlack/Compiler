@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L17.13	ok	chain D17.27, D17.45, C5.1, O17.9, L17.18; research/fps/02 via D17.45	none	none
+L17.15	ok	src: mesa meson.options shader-cache-max-size (value '', 1GB default per envvars via D12.89); research/adreno-830/README.md:381,946; notes/translation-layers.md:149	none	none
+L17.16	ok	kit/f7kit/doctor.py:44-46,195-201; research/fps/06-memory-and-platform-stability.md:186-187; D17.31, D17.57, O17.12	none	none
+L17.17	wrong	research/adreno-830/notes/translation-layers.md:52,141,259 (wrapper gate: Qualcomm 'from 512.530', driver_version >= 512.530.0); D17.46	Row says 'above 515.530'; the source gate is 512.530 (>= VK_MAKE_VERSION(512,530,0)), as D17.46 says 'from 512.530'. 515.530 is no version of this driver line.	Replace '(Turnip, and Qualcomm 512.800.39, above 515.530 with native BC)' with '(Turnip, and Qualcomm 512.800.39, which is from 512.530 on and has native BC)'
+L17.18	ok	D17.95, D17.105, D17.27, D17.45 as they stand (PowerManager log text, PServer only on other makes)	none	none
+L17.19	ok	D17.98, D17.60, D17.1; research/gamenative/04:26, fps/04:38 ('older ones stay on X11')	none	none
+S17.13	ok	D17.2, D17.51, O17.8, O17.13; research/gamenative/04 section 4	none	none
+S17.20	partly	D17.9, S12.8, S12.9, D12.89, L17.15	Header and State call every switch one 'against a named fault'/'only against a fault seen', but MESA_SHADER_CACHE_MAX_SIZE=1G is no fault fix: L17.15 says it only restores Mesa's 1 GB default over GameNative's 512 MB (the report's experiment looks for fewer hitches). Its source D12.89 is not in the From cell.	Add to Effect: 'MESA_SHADER_CACHE_MAX_SIZE=1G restores Mesa's 1 GB default over GameNative's 512 MB (L17.15): a cache-size experiment, not a fault fix'; add D12.89, D16.16 to From; State: 'untested: one per cool start; the switches that name a fault only against a fault seen'
+S17.27	ok	research/gamenative/04:11,38; 06:52; D16.69, D17.34	none	none
+S17.32	ok	research/fps/06:186-187; kit/f7kit/doctor.py:203-205; D17.56, L17.16, O17.12	none	none
+S17.33	ok	D17.55, D17.81, D17.82, D17.88, D17.32, D17.33, C7.3	none	none
+B18.6	partly	D5.40, D18.200, C6.4 (lists 2 Dec 14:39 and 16:24, runs A, E, A2); research/12-fold7-heat-fix/logs (6 Ocarina logs, no 'automatic settings' line)	Status lists only the 2 Dec 14:39 session and runs A and E as 'run with it off'; C6.4 also counts 2 Dec 16:24 and run A2 (5 Dec). 'never on' and 'six logs' are right.	In Status replace 'runs A and E of 4 Dec, C6.4' with 'runs A and E of 4 Dec and A2 of 5 Dec, C6.4'
+B18.8	partly	banana/README.md:32; banana/picks.tsv (#710 last row, withdrawn 0005); D18.91	Row lists PR #710 as 'left out on purpose' and Status says 'rejected for now', but #710 was picked for build 5 (picks.tsv, D18.91); the README's left-out list names only #523, #525 and #655 (#620 held back).	Build: 'Left out on purpose: shader, translator and rewriter changes (they force a new Prepare), #523 (a flicker risk), #525 (Turnip only), #655; PR #620 is held back. PR #710 was left out until build 5 picked it on 4 Dec (D18.47, D18.91)'; Status: 'rejected for now (not #710: picked for build 5)...'
+B18.14	ok	D18.63, D18.81, D18.84, D18.39, D4.23, B18.1; STATE.open-items.md item 11	none	none
+C18.3	partly	D5.223 (run E start headroom 0.60), D5.73, D5.255, C6.4, C5.29	Status says only runs A and A2 started above C5.29's 0.55 (0.70, 0.67); run E started at 0.60 (D5.223), also above 0.55, and C6.4 counts all three.	Replace 'runs A and A2 started at headroom 0.70 and 0.67' with 'runs A, E and A2 started at headroom 0.70, 0.60 and 0.67'
+C18.6	wrong	research/STATE.open-items.md:21 (item 11 = Banana Native F7 licence compliance; the list ends at 13); chain B18.1, L18.16 say STATE item 11	'STATE item 17' does not exist; the licence item is 11.	Replace 'STATE item 17' with 'STATE item 11'
+L18.3	ok	D18.13 (1.1-2.24x), D18.17, D18.12, D3.7; run A done 4 Dec (D5.74), the A/B gate matches C18.1	none	none
+L18.4	partly	D18.9 (partly replaced by D3.21), D3.21, D18.18, D18.19	From cites D18.9 without its '(partly replaced)' mark although D3.21 partly replaced it (other rows write 'D18.9 (partly replaced)').	From: D18.18, D18.9 (partly replaced), D3.21, D18.19
+L18.7	ok	D18.23, D18.24, D18.46, D5.50, D7.33; mark names L18.23, which does partly replace it	none	none
+L18.8	ok	D18.23, D18.89, D18.90, banana-f7 patch 0004 (floor_def, DM_VK_ADPF_SPAN_ANY)	none	none
+L18.18	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021 line 154 (D14.8); D11.51	none	none
+L18.19	ok	logs: prewarm end lines run A line 460 (3.5 s), run E line 465 (3.5 s), 3 Dec line 501; D18.52, D18.53	none	none
+L18.20	partly	D18.70, D18.103 (caps 1,996/1,958 in four windows and 1,785/1,689 in three; encoder 48.2-62.9 ms, 60.4-62.9 in the last three; 'not which window had which')	'near 16-21 fps at the 2.0 GHz pair': 1000/62.9 = 16 fps comes from the last three samples, which D18.103 does not tie to the 2.0 GHz pair (caps ran 1,785/1,689 to 1,996/1,958).	Replace 'at the 2.0 GHz pair' with 'at CPU caps of 1,785 / 1,689 to 1,996 / 1,958 MHz'
+L18.21	ok	research/14-gemini-measurement-gaps/02-verification.md:284-305 (D18.68, D18.69); D18.49	none	none
+L18.22	ok	log 2026-12-01-233021: 200 prewarm 'took' lines, min 54, max 6395, 199 misses sum 120,752 ms, median 453 (recomputed)	none	none
+L18.23	ok	D18.46 (32.3 ms), L5.34 (46-54 ms), D5.96 (48.6/83.7 = 58 %), L20.16 (650 MHz), D20.44, D18.88	none	none
+L18.24	ok	D18.47, D18.89, D18.179, S18.7; banana-f7 patch 0004 (DM_VK_ADPF_SPAN_ANY live)	none	none
+L18.25	partly	L11.34 ('30 in the house needs about 720 MHz'), D20.39 (24.3 M cycles at 900 -> 729 MHz), L20.16	Row says 'about 730 MHz' for 30 fps in the house; L11.34, which it rests on, says about 720 MHz (cycles 23.6-25.3 M give 710-760). Figures disagree across the two lines.	Replace 'about 730 MHz' with 'about 720 MHz (L11.34)'
+L18.26	partly	D18.99 (31,063 maps = 47.4 %), D10.135 (631 lines, ~1 point), L11.43 (partly replaced by L11.27, L11.31), C5.17	Cites L11.43 'heat and work per frame', but L11.43 is partly replaced: L11.27/C5.17 say the village view is limited by the host's work, not heat.	Replace 'heat and work per frame are (L11.43)' with 'the host's work per frame is, not heat (L11.27, C5.17; L11.43 partly replaced)'
+L18.27	ok	logs: prewarm end lines in run A (460) and run E (465); D18.53, D18.148	none	none
+L18.28	ok	D18.121 (quarter/sixth of MemTotal; 15,103/4 = 3,776; /6 = 2,517; PSO slots 1 vs 4)	none	none
+L18.29	ok	D18.122, D18.20 (menu path), S18.8, C3.6	none	none
+L18.30	ok	D18.126, D5.248, D6.22, C5.29, D5.43 (marked partly replaced)	none	none
+L18.31	ok	D18.131 (0x80320040 = 512.800.64 listed known good), D11.14, D3.7 gate >= 0x80320000, C10.1	none	none
