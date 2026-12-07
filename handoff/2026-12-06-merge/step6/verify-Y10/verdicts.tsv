@@ -1,0 +1,8 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-J19/edits.jsonl	1	D11.195	fact	accept	silicon note line 23 and section 5 Cited Findings; check row C53	the note dates every code read 'read 3 Dec 2026' and the check's C53 row says 'read 3 Dec 2026'	
+fixout-J19/edits.jsonl	2	D11.195	source	accept	silicon note section 5 Takeaway and Cited Findings (lines 581-591)	the ubwc_config.c mapping and KGSL gen8_0_1's ubwc_mode 5, mal 32, highest_bank_bit 16 are in section 5's Cited Findings	
+fixout-J19/edits.jsonl	3	D11.199	source	accept	silicon note claim C54 (line 131), section 5 Cited Findings 'Qualcomm on UBWC' (line 597)	the quoted list, host_image_copy and 'Sparse residency of any kind' included, is in section 5's Cited Findings; C54 gives it short	
+fixout-J19/edits.jsonl	4	D11.207	source	accept	silicon note section 1 Cited Findings (brief, Android Authority, KGSL, Linux, Mesa)	the brief's '830 does not appear', Android Authority's quote of 26 Nov 2025 and the drivers' names are all in section 1's Cited Findings	
+fixout-J19/edits.jsonl	5	D11.208	source	accept	silicon note section 1 Cited Findings, Press	Notebookcheck's quote and dates are in section 1's Cited Findings	
+fixout-J19/edits.jsonl	6	D11.218	fact	accept	silicon note section 5 Gaps (line 631); chain D11.88	the note's Gaps line names no KGSL entry for SZ_64M; D11.88 holds the SM-F966U entry's 64 MiB	
+fixout-J19/edits.jsonl	7	D11.218	source	accept	silicon note section 5 Gaps, section 2 Gaps (line 423), Dead ends (line 882)	Dead ends: 'No public figure anywhere read for texture units, render outputs, L1 or UCHE sizes, or the Adreno 830's integer rate'	
