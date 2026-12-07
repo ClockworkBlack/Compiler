@@ -265,23 +265,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link5-02.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 16 data, 6 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 4 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-03.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
-- **Labels used:** [F7] [other] [doc] [inferred]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 15 data, 7 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 9 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 21 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 13 data, 4 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 

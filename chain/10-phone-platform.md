@@ -13,7 +13,7 @@ Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code
 | Page | Holds |
 |---|---|
 | [2](10-phone-platform.2.md) | D10.57–D10.130 · L10.24–L10.36 · C10.12–C10.15 · B10.11 · O10.11–O10.16 |
-| [3](10-phone-platform.3.md) | D10.131–D10.179 · L10.37–L10.43 · C10.16 · O10.17–O10.23 |
+| [3](10-phone-platform.3.md) | D10.131–D10.180 · L10.37–L10.43 · C10.16 · O10.17–O10.23 |
 
 ## How it works
 

@@ -32311,170 +32311,10 @@
    "from": ""
   },
   {
-   "id": "TBD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.21, D6.33: compare before folding in"
-   ],
-   "text": "In the stored 1 Dec 2026 log the frame behind the chain's 46 million GPU cycles (209 ms busy at 222 MHz, lines 1444–1445) made 1,379 render-pass begin, end and clear calls for 2,410 draw calls; over the 3D scene's twelve five-second windows (lines 1247–1591, thermal status 4, Keep cave walls on) it was 1,370 to 1,819 such calls for 2,395 to 3,120 draw calls. At two calls a pass, the rule run E's log shows (TKD11 and TKD14, staged in this batch), that is about 690 render passes in that frame and about 685 to 910 over the scene. The lower 660 of report 12's \"660 to 900\" comes from line 1419's average of 333 passes for 1,211 draws a frame, which mixes menu frames with the forest (TKD13).",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 3",
-   "belongs_to": "link 5; adds the passes to D5.21's 46 million cycles a frame; link 6 (D6.33: what the split's passes cost; the encoder's time in these windows is staged in this batch as TKD9, the same range as TKL4); run E's village view read 907 to 912 passes a frame (TKD14)",
-   "links": [
-    5,
-    6
-   ],
-   "touches": [
-    "D5.21",
-    "D6.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.34, S5.2: compare before folding in"
-   ],
-   "text": "Report 12's lumped heat model of the Fold 7 (evidence W10, row W10-4, and W5, row W5-9): 215 g holding about 180 joules per degree and shedding 0.27 W per degree when folded gives a time constant of about 11 minutes folded and, with 1.76 times the area in the air for the same mass, about 6 minutes open. A model, not a measurement.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
-   "belongs_to": "link 5; the figures behind D5.34's half-times and S5.2's \"about twice the folded rate\"; the phone's own readings since then are set against it in TBL5; TND29 of this batch holds the FPS notes' shorter model (about 400 s open, 700 s folded)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.34",
-    "S5.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "By the same model a cool, folded Fold 7 fed 10 W reaches throttling in about 7 minutes: report 12's own arithmetic (its evidence files do not hold the figure), which fits a rise of about 17 degrees of the whole body, 47 % of the 37 degrees the model ends at.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
-   "belongs_to": "link 5; overtaken: in run A the skin sensor read status 2 35 s after the save loaded and status 3 after 2 min 55 s (QAD19, staged), 12 and 2.4 times sooner than 7 minutes, open and from headroom 0.70: the sensor follows the chip, not the body's heat capacity (HD18, staged)",
-   "links": [
-    5
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TBD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C5.12, D5.11, L5.12: compare before folding in"
-   ],
-   "text": "Report 12's estimate for a cool phone: four pipeline-compile threads at uncapped clocks would draw roughly 6 to 10 W by the tuner's table and warm the whole phone 2 to 3 °C a minute (about 480 J a minute at 8 W into about 183 J per degree), which the report calls a sixth of a cool phone's margin. On 1 Dec the CPU was already capped at 960–1,996 MHz, so the compiles cost far less there.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
-   "belongs_to": "link 5; arithmetic redone by the re-check of evidence W5, row W5-11; a size for the compile heat of D5.11 and L5.12 and for C5.12's \"finish the warm-up, then cool again\"; the warm-up has since finished on this install (QAD11, staged); the tuner's table states no thread count for the prime cores (TBD17)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.12",
-    "D5.11",
-    "L5.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.30, O9.8: compare before folding in"
-   ],
-   "text": "How long a phone's surfaces take to settle under load, as report 12's evidence quotes published work (W5, rows W5-9 and W5-11): surfaces \"converged to their steady-state temperatures within 20 minutes\" (Kang et al., MobiCom 2019; the evidence's re-check could not open the paper again), and a test method that says \"Wait 40 mins until surface temperatures reach steady-state\" (Electronics Cooling, on a page dated 19 Sep 2023). The phones are not named in the note. A third paper (Bhat et al., 2019, on a Nexus 6P and an Odroid board; also not opened again) saw the heat governor begin to throttle when a CPU-heavy job raised total power to 3.65 W.",
-   "labels": [
-    "[other]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
-   "belongs_to": "link 5; how long a run must be before \"levels off\" in D5.30 means anything: a 15-minute arm (run D, O9.8) may end before the surfaces settle; TND12 of this batch dates the Electronics Cooling article itself 30 Nov 2015",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "D5.30",
-    "O9.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.14, D5.52, D6.33: compare before folding in"
-   ],
-   "text": "Line 1425 of the stored 1 Dec 2026 log counts, up to frame 1,800, 13,871 mesh draws through compute in 6,143 batches (2.3 a batch), 2,311 render passes split for one and 19,852 compute barriers besides one full barrier a batch. These are totals, not per-frame figures like the lines around it: against line 1419's 333 render passes and 1,211 draws a frame over the same 300 frames, the split passes are 2.3 % of about 99,900 passes and the mesh draws 3.8 % of about 363,300 draws. The session ran with the occlusion split on (`DM_VK_OQ_SPLIT_PASS=1`, line 18; 818 occlusion reports a frame, line 1423).",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 6",
-   "belongs_to": "link 18; adds the split passes and the barriers to D18.14 (which holds the draws and batches); link 5 and link 6: the log does not tie the pass count to mesh draws, as 07, section 6 (item 2) says; the passes go with Keep cave walls' split (D6.33; 87 % of them in run E, TKL3 of this batch), so D5.52's \"the passes must come down first\" points at that setting",
-   "links": [
-    5,
-    6,
-    18
-   ],
-   "touches": [
-    "D18.14",
-    "D5.52",
-    "D6.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "TBD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32499,65 +32339,10 @@
    "from": ""
   },
   {
-   "id": "TBD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.30, L5.21: compare before folding in"
-   ],
-   "text": "`f7 heat log` prints WARM at best, never COOL, when the log shows one of the runner's own heat makers, whatever the thermal readings: the GPU clock floor at `KGSL 100 % (0)` on a build whose floor does not follow the frame; slow pipeline compiles of 30 s or more in all, or the compile thread at 20 % or more of the app's CPU time at its first pause; MemAvailable under 2,048 MiB, or 1,024 MiB or more of the game's own memory in compressed swap (`kit/f7kit/heatlog.py`: `COMPILE_WARN_S`, `PREWARM_CPU_SHARE`, `MEM_LOW_MIB`, `OWN_SWAP_HIGH_MIB`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 3",
-   "belongs_to": "link 5; adds the marks to D5.30 and L5.21; by the memory marks runs A and E cannot read COOL (about 5.2 GiB of the game in swap: QAD24, QAD35, staged), as XXL2 (staged) says of the pass test",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.30",
-    "L5.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.22, O18.2: compare before folding in"
-   ],
-   "text": "With Show the log over the game on, Banana Native redraws once a second the newest 8 whole lines found in the last 2,048 bytes of the log (v0.3.54, `GameActivity.java` lines 1231–1251, public mirror `Kaoz625/BananaNative`, tag `v0.3.54`; no F7 patch or pick changes the routine). In the five stored logs of the owner's phone each of the 1,016 five-second pace lines (368 to 390 bytes) is followed at once by a \"pace cost\" line of 1,167 to 1,416 bytes, so a pace line stays on screen through a median of only 2 or 3 further lines (7 at most), while a median of 19 to 51 lines are written between two pace lines. Counted by the bytes written, it is on screen for a median of about 14 to 35 % of each five seconds. The warm-up's end line stayed for 4 and 7 further lines in the two logs that hold it.",
-   "labels": [
-    "[F7]",
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 6",
-   "belongs_to": "link 18; limits what the switch (TKD2, staged in this batch: where it is) can give: the start check's pace line (D5.22) and the warm-up's end line (O18.2) can be read on the phone only by catching them as they pass; the steady readings are the overlay's own items (TAD6, staged in this batch); link 5",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.22",
-    "O18.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TBD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32581,89 +32366,10 @@
    "from": ""
   },
   {
-   "id": "TBD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.46, S5.5: compare before folding in"
-   ],
-   "text": "Thermal Guardian (Galaxy Store › Good Guardians) is said in report 12 to draw the phone's temperature over 24 hours against Samsung's threshold and to list the apps that were running while it was warm. No source in report 12's evidence says so: file W2 names the graph only inside an open question, and the one quoted description (Samsung Germany, staged in this batch as TAD8) names CPU load, temperature values and the threshold, with no time span and no list of apps. Needs a look at the module on the phone, or Samsung's page for it.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 6",
-   "belongs_to": "link 5; S5.5 (\"not seen on this phone\"), D5.46; TTD28 and THD14 of this batch (a reviewer's account of the module's panel, two owners' reports) name no graph either",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.46",
-    "S5.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.14: compare before folding in"
-   ],
-   "text": "A Galaxy S25 Ultra owner wrote on XDA (posts of Oct 2024 to Apr 2025) that the phone \"throttles the CPU as soon as the temperature passes around 40 degrees\": the one quoted origin of report 12's \"on Samsung phones with this chip the clock cuts start at a skin temperature near 40 °C\".",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 1",
-   "belongs_to": "link 5; quote read in evidence W3, \"Found by the re-check\"; beside D5.14 (the S25 Ultra's light line at 40 °C); the owner's phone cuts sooner: CPU caps step down from headroom 0.64–0.73 (34–37 °C) and the GPU cap by 0.76–0.80 (38–39 °C), inside status 0 (QAL1, QAD8, QAD9, staged)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TBD31",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, D5.35, O10.9: compare before folding in"
-   ],
-   "text": "The same Galaxy S25+ board file gives each kind of charger its own charge step (`arch/arm64/boot/dts/samsung/pa/pa2q/pa2q_kor_singlex_w00_r10.dts` lines 170–171, 183, 265 and 266, read with `sec_battery_thermal.c` lines 633–644 and 754–845 at the mirror and commit named in TBD14). Only a USB PD charger that offers PPS gets the 25 W or the 45 W row, whose values are the same (3.4 A from an LRP of 38.0 °C and 2.2 A from 40.0 °C with the screen on: staged in this batch as TED4). Any other PD or high-voltage charger gets the \"normal\" row: with the screen on the charge current is held to 2.0 A from 38.0 °C and to 1.8 A from 39.0 °C, each clearing 1.0 °C lower, steps the code's comments call 9 W and 6 W. A plain 5 V charger is held to 1.8 A (1.2 A input) at either step. Not the Fold 7's own table.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
-   "belongs_to": "link 5; refines TED4 for run G (D5.31, D5.35) and TBO1: which step to expect depends on the charger, so the run's notes must name it; the owner's charger put about 4.0 A into the battery at 33 to 34 °C (QAD12, staged); the Fold 7's own table waits on O10.9",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.31",
-    "D5.35",
-    "O10.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32686,7 +32392,7 @@
    "id": "TBL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32714,7 +32420,7 @@
    "id": "TBL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32735,58 +32441,10 @@
    "from": "TBD2, TBD3, TBD9, S5.1, S5.2"
   },
   {
-   "id": "TBL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "With Battery protection on, the phone charges again each time the level falls about 2 % under the limit, so run G's \"plugged with the limit holding\" arm must start at or above the limit and be checked by a battery current near zero through the run (`dumpsys battery`; QAD6, staged), not by the charging icon. Started below the limit it is the charging arm.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.35; run G); beside TEL1 of this batch (what feeds the phone at the limit) and TEO1 (whether the dump shows the driver's charge-limit flag)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.31",
-    "D5.35",
-    "D5.43"
-   ],
-   "from": "TBD12, D5.31, D5.43"
-  },
-  {
-   "id": "TBL5",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Both cool-downs measured so far on the owner's phone, each with the phone open, ran at about the model's folded rate, not its open one. After a charge the battery reading fell from 34.1 to 25.2 °C in 13 min 34 s in a 20.6 °C room (QAD14, staged; eight readings in `charging-events.tsv`): 66 % of its excess over the room, a time constant of about 12.6 to 14 minutes, where the model gives 88 % and about 6 minutes open, and about 70 % and 11 minutes folded. After run A the skin lost 28 % of its excess in 3.0 minutes against the open model's 38 to 40 % (RD26 and GD86, staged; three minutes cannot fix a constant, HD15). So the open phone has not been seen to cool \"about twice as fast\" as the model's folded phone: plan the wait between runs on the folded figures (half the excess in about 8 to 10 minutes) until run J measures both postures.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.34, S5.2; run J of D5.31, O9.8); QAD26's \"far faster than D5.34's model\" does not hold against the room",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "D5.31",
-    "D5.34",
-    "O9.8",
-    "S5.2"
-   ],
-   "from": "TBD20, TBD9, D5.34, S5.2, QAD14, QAD26, RD26, GD86"
-  },
-  {
    "id": "TBL6",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32812,7 +32470,7 @@
    "id": "TBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32833,7 +32491,7 @@
    "id": "TBO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32854,7 +32512,7 @@
    "id": "TBO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32878,7 +32536,7 @@
    "id": "TBO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32896,90 +32554,10 @@
    "from": "phone, game running"
   },
   {
-   "id": "TCD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.32: compare before folding in"
-   ],
-   "text": "Stock Android 16 holds scheduled background jobs back by thermal status, as read in AOSP's job scheduler (`ThermalStatusRestriction.java`, public mirror aosp-mirror/platform_frameworks_base, ref android16-release): at status 1 (light) it holds minimum-priority jobs and low-priority jobs not yet running; at status 2 (moderate) only user-initiated jobs, expedited jobs on their first run and high-priority jobs already running go on; from status 3 (severe) every job is held except those of the app in front (and, with one build flag off, of apps running a foreground service). The rule covers scheduled jobs only, not foreground services themselves, and Samsung's copy on the phone is unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 3",
-   "belongs_to": "link 5, also link 10; the source behind the section's \"stock Android holds its background jobs back on a hot phone\"; adds to D5.32 (what heated the phone between the last two sessions of 1 Dec is in neither log)",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TCD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.32: compare before folding in"
-   ],
-   "text": "After an APK is sideloaded, Android's own install work is short, as evidence note W11 re-read it in AOSP and in the F7 build's files: package verification gives up after 10 s (`VerificationUtils.java`, line 43), the F7 APK's native libraries are not unpacked at install (`useLegacyPackaging false` in the app's `build.gradle`, line 318) and the install-time compile filter is `speed-profile` (`runtime_libart.mk`). That this adds up to seconds of work is the note's inference: no install was timed on the phone.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 3",
-   "belongs_to": "link 5, also link 10; quotes read in evidence W11, row W11-2 and its re-check; adds to D5.32: installing a new build shortly before a session is not a heat source of its own",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TCD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.35, D5.44: compare before folding in"
-   ],
-   "text": "Android's daily background compile of apps (ART's `BackgroundDexoptJob`) runs only while the phone is idle and charging (`setRequiresDeviceIdle(true)` and `setRequiresCharging(true)`, lines 140–143 of the LineageOS lineage-23.0 copy), and AOSP counts a phone as idle for jobs only after 31 minutes (1,860,000 ms, `config.xml` line 4516). So it cannot start in a rest of 15 to 30 minutes or on an unplugged phone. A phone left on its charger with the screen off also meets Google Play's default conditions for app updates, which Google's managed-Play page says the system may relax. Samsung's values on this phone are unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 3",
-   "belongs_to": "link 5, also link 10; quotes read in evidence W11, rows W11-7 and W11-2 with their re-checks; adds to D5.44 (charge earlier, then unplug) and D5.35 (charging heat)",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.35",
-    "D5.44"
-   ],
-   "from": ""
-  },
-  {
    "id": "TCD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33006,7 +32584,7 @@
    "id": "TCD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33033,7 +32611,7 @@
    "id": "TCD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33054,7 +32632,7 @@
    "id": "TCD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33081,7 +32659,7 @@
    "id": "TCD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33108,7 +32686,7 @@
    "id": "TCD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33136,7 +32714,7 @@
    "id": "TCD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33161,67 +32739,10 @@
    "from": ""
   },
   {
-   "id": "TCD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.7",
-    "touches B18.6, B18.7, D6.23, L5.13: compare before folding in"
-   ],
-   "text": "The frame-step half of the rejected heat governor is in F7 build 4 after all, behind another trigger. Patch 0015 (Automatic settings) makes the same change to `dm/host/hle_fpslock.c` as report 12's draft, under other names: a held step that `dm_fps_limit_step()` and `steps_cap()` read through a new `limit_step_now()`, a setter, and a lock in `dm_fps_step_fold()`, with `dm_fps_auto_step_set` where the draft has `dm_fps_heat_step_set`; its message calls it \"the step the thermal governor of report 12 designed\". It holds 20 fps in an open area or while the phone is warm (D6.23), not from thermal status 3 or headroom 1.0. By the patch's own comment everything that reads the limit's step follows the hold (the state page, the frame step's cap function, the performance-hint target, frame generation), and the player's cap comes back when the hold lets go; when it acts the log reads `main: automatic settings: the frame step holds at most 20 fps`. None of the five stored logs has a line of patch 0015's (`automatic settings`, `DM_VK_ADAPT`), so this code has not yet run on the phone.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(b) In play: 30 to 20 fps through the frame step\"",
-   "belongs_to": "link 18, also link 5 and link 6; re-read in `banana/patches/0015-…patch` against the stored draft patch, and by a search of the five stored logs; adds to B18.6 and D6.23 where the hold's code comes from; so B18.7's 20 fps step on heat is in build 4 after all, on Automatic settings' own marks and off by default (as L5.13 notes), and only the held prewarm and the one-at-a-time compiles are in no build",
-   "links": [
-    5,
-    6,
-    18
-   ],
-   "touches": [
-    "B18.6",
-    "B18.7",
-    "D6.23",
-    "L5.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TCD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.18: compare before folding in"
-   ],
-   "text": "Android answered the pace line's headroom call with a number on every five-second line of the five stored logs of the owner's phone: 1,016 of 1,016 (26, 14, 84, 492 and 400 lines; 1 to 4 Dec 2026). That is 12 calls a minute from the host, beside the launcher's own, although the launcher's source comment says the system answers NaN to more than 10 calls a minute (`LayerWatch.java`, line 154; public mirror Kaoz625/BananaNative, tag `v0.3.54`).",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"The sampler\"",
-   "belongs_to": "link 5; counted in the stored logs; adds to D5.18 and to staged GD7: a reading every 5 s is safe on this phone's Android 16, and the section's \"26 times of 26\" for 1 Dec holds across all five sessions",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "TCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33250,7 +32771,7 @@
    "id": "TCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33276,141 +32797,10 @@
    "from": ""
   },
   {
-   "id": "TCD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B5.1",
-    "touches B5.1, S18.12: compare before folding in"
-   ],
-   "text": "Why the start notice never blocks: upstream's Prepare once had a hard heat hold, and it stranded a device. In v0.3.54's own notes (`docs/reference/packing.md`, lines 275–281; public mirror Kaoz625/BananaNative, tag `v0.3.54`) Prepare stayed \"Paused: the phone is too hot\" at 1 % on an Ayaneo Pocket DS (Snapdragon G3x Gen 2, Android 13; the project's issue 38) \"although the device reads about 45 °C\": the job paused at thermal status severe or worse, the handheld's thermal service \"by all signs\" reported severe, or was stuck there, and the pause showed neither its readings nor a way past it. Resolved on 16 Nov 2026: heat no longer pauses a job.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(a) Start notice\"",
-   "belongs_to": "link 18, also link 5; the case behind patch 0014's Start anyway button (S18.12) and behind staged TAD21 (heat never pauses a Prepare in v0.3.54); a reason to keep B5.1's wider start check a notice and not a block; upstream's later pause at critical is staged as TAD22",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "B5.1",
-    "S18.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's own scheduled housekeeping is an unlikely cause of the hot starts of 1 Dec [inferred]. Stock rules hold most scheduled jobs from thermal status 2 and all but the front app's from 3 (TCD1), and all four sessions started at 2 or more (D5.2); install work is over in seconds (TCD2); and the daily compile needs 31 idle minutes on a charger (TCD3), while the last session began about 8 minutes after the one before (D5.32). What stays open is Samsung's own copy of the rules (TCO2) and anything that runs as a foreground service. The one rest state that invites Android's heavy housekeeping is the phone left on its charger: a reason beside heat for D5.44's \"then unplug\".",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (D5.32; narrows question 2 of report 12's open questions)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.2",
-    "D5.32",
-    "D5.44"
-   ],
-   "from": "TCD1, TCD2, TCD3, D5.2, D5.32, D5.44"
-  },
-  {
-   "id": "TCL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13"
-   ],
-   "text": "Inside one thermal status the clocks still cover most of their range, so the status says little about speed. On 2 Dec, at status 2 throughout, the GPU cap went from 1,200 to 389 MHz and the CPU caps from 3,072 / 3,840 to 960 / 1,017 MHz in 73 s as the skin went from about 42 to 45 °C (TCD4); at status 0 the same stair runs from the top clocks down to 1,996 / 1,958 MHz (QAD8). The 1,996 / 1,958 pair is one step of that stair, met at any status, not a ceiling [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (supports L5.26 and staged QAL2 against C5.13)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13",
-    "D5.42",
-    "D5.48",
-    "L5.26"
-   ],
-   "from": "TCD4, QAD8, QAL1, D5.42, D5.48, L5.26"
-  },
-  {
-   "id": "TCL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B5.1"
-   ],
-   "text": "The start notice is no start check. Its mark of 0.85 is a skin of 40.5 °C on this phone (0.85 × 30 + 15, by QAD1 and GD1), above Samsung's light line at 40.0 °C, while the start check's 0.70 is 36.0 °C. On 3 Dec the notice called a start at a forecast of 0.77 (38.1 °C), with the battery at the check's 35 °C mark, \"cool enough\" (TCD14): a start that the check's headroom mark fails. A silent notice therefore shows only that the phone is under about 40 °C [inferred]; B5.1's wider notice would close the gap.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 5 (L5.11, B5.1), link 18 (S18.12)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "B5.1",
-    "L5.11",
-    "S18.12"
-   ],
-   "from": "TCD13, TCD14, QAD1, GD1, L5.11, B5.1"
-  },
-  {
-   "id": "TCL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B18.7"
-   ],
-   "text": "Had the draft governor's host part run in run A, two of its four parts would have acted, and run A gives no reason to reopen B18.7 [inferred]. Its 20 fps step would have held from status 3, 2 min 55 s in (QAD19), to the end (QAD20): in Link's house that turns a median 21.9 fps at full game speed (QAD21, TCD10) into a held 20, and at the village the player's own cap was already 20, at 12.2 fps (QAD22). Its floor rule would have handed the GPU clock to the driver's governor from 10 s after the save load, at status 1 (QAD19), where build 4 asked for the top clock all through play (QAD23); what that does to heat and frame rate here is unmeasured (O9.5). Its two compile parts had almost nothing to act on: the prewarm ended in 3.5 s at the start (QAD11), the gate was already at one compile at a time by memory, and two pipelines were compiled in the background in the whole run (TCD16).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (B18.7), link 5 (L5.13)",
-   "links": [
-    5,
-    9,
-    18
-   ],
-   "touches": [
-    "B18.7",
-    "L5.13",
-    "O9.5"
-   ],
-   "from": "QAD19, QAD20, QAD21, QAD22, QAD23, QAD11, TAD23, TCD10, TCD16, L5.13, B18.7, O9.5"
-  },
-  {
    "id": "TCL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33434,7 +32824,7 @@
    "id": "TCL6",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33457,7 +32847,7 @@
    "id": "TCL7",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33484,7 +32874,7 @@
    "id": "TCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33501,7 +32891,7 @@
    "id": "TCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33569,36 +32959,10 @@
    "from": ""
   },
   {
-   "id": "TDD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.11: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54 has a switch that takes every background pipeline compile out of the one compile gate: `DM_VK_PREWARM_OVERLAP=1` (Android, restart; default 0 on every driver, and before 11 Nov 2026 0 on Turnip only) lets the prewarm, asynchronous and optimizer compiles each run on their own, and `DM_VK_PSO_SLOTS` is then \"not used\" (`docs/env_switches.tsv` lines 687 and 695, public mirror Kaoz625/BananaNative, tag `v0.3.54`). F7 patch 0003's memory reserve (`DM_VK_PSO_MEM_KEEP_MB`, default 2048), which gives one compile at a time on a phone short of memory, acts in that gate's slot count (`banana/patches/`, patch 0003), so the switch would bypass it as well. None of the five stored logs sets it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(c) Compiles\"",
-   "belongs_to": "link 18 (and link 5); a switch to leave unset in any compile or memory test: it would undo the rule behind D5.11's one compile at a time",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33627,7 +32991,7 @@
    "id": "TDD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33653,36 +33017,10 @@
    "from": ""
   },
   {
-   "id": "TDD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31: compare before folding in"
-   ],
-   "text": "In Banana Native v0.3.54 a pause or a trip to the background also holds the background pipeline compiles: the prewarm and optimizer threads \"stop between pipelines until the game submits again\" (`dm/gfx/vk_android/vka_pso.c` lines 26–30; a pause calls `dm_gfx_suspend`, `dm/host/android/input_android.c` line 579, which drains the graphics through `mtl_drain`, `dm/gfx/vk_android/vka_exec.c` line 972; public mirror Kaoz625/BananaNative, tag `v0.3.54`). Only the compile already in flight runs to its end, and the threads go on at the game's next submission (`vka_exec.c` line 701).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 10",
-   "belongs_to": "link 18 (and link 5); refines TAD10 and TBD28 (staged: one compile finishing took 1.77 s of a 4.1 s pause on 1 Dec): a pause is a real break once that one compile ends; behind the proof plan's two-second pauses (D5.31)",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33706,36 +33044,10 @@
    "from": ""
   },
   {
-   "id": "TDD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.27: compare before folding in"
-   ],
-   "text": "While the F7 build's warm-start notice waits, the screen is allowed to switch off. Patch 0014 clears the keep-screen-on flag when it shows the notice, by its comment \"The screen may switch off while it waits (the display is a part of the heat); the game's start keeps it on again\", and sets the flag again at Start anyway (`banana/patches/`, patch 0014, the `heatHold` routine). A dark screen at the notice is intended, not a fault.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build](../../research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md), \"Found by the re-check\"",
-   "belongs_to": "link 18 (and link 5); adds to XAD3 and QAD36 (staged: the notice's marks, and its first firing, started after 8 s) and D5.27",
-   "links": [
-    5,
-    18
-   ],
-   "touches": [
-    "D5.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33761,37 +33073,10 @@
    "from": ""
   },
   {
-   "id": "TDD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.30, D7.35: compare before folding in"
-   ],
-   "text": "How `f7 heat log` sorts a session's five-second windows today (`kit/f7kit/heatlog.py`): under 100 draws a frame is a menu or a movie and is not judged; 100 to 999 draws is a light scene, target 30 fps with a pass mark of 29.0; 1,000 draws or more is an open scene, target 20 fps with a pass mark of 19.5; a window's target is the lower of its kind's target and the cap in its pace line. The 500-draw limit that evidence L6's re-check found on 2 Dec 2026, under which menus counted as light scenes, is gone.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/12-fold7-heat-fix/evidence/L6-what-this-repository-already-said-and-measured](../../research/12-fold7-heat-fix/evidence/L6-what-this-repository-already-said-and-measured.md), \"Found by the re-check\"",
-   "belongs_to": "link 7 (and link 5); adds the scene limits to D5.30 and D7.35",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.30",
-    "D7.35"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33818,7 +33103,7 @@
    "id": "TDD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33840,37 +33125,10 @@
    "from": ""
   },
   {
-   "id": "TDD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.15, D5.46, S5.5: compare before folding in"
-   ],
-   "text": "One US Fold 7 owner's account of Thermal Guardian (Samsung US community, 15 Aug 2025): with the module installed the phone went over the module's threshold indoors at 72–75 °F (22–24 °C) \"just by surfing the internet\", and the screen dimmed within minutes in about 80 °F (27 °C) sun with the camera on, yet the owner says the phone never feels hot and shows no warning; the module's Additional settings were all unchecked as installed. A volunteer with the forum's Care Ambassador rank answered that there is \"no harm\" in unchecking them all and setting the threshold to its maximum. No clocks, frame rates or degrees at the threshold are given. Quotes read in evidence W2's notes on row W2-8.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware](../../research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md), \"Open questions\"",
-   "belongs_to": "link 5; adds a Fold 7 owner to D5.15, D5.46 and THD14 (staged: two other owners' reports); what the boxes limit is staged as TTD28; S5.5 stands (leave the slider at 0 until measured here)",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.15",
-    "D5.46",
-    "S5.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33894,91 +33152,10 @@
    "from": ""
   },
   {
-   "id": "TDD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O9.8, S5.2: compare before folding in"
-   ],
-   "text": "A folded-against-open comparison of a Galaxy Z Fold 8 credited to TechARP (\"22% slower when opened up, and 27% slower when folded\") has never been read: the page refused report 12's first pass and its re-check alike, and the re-check's search summary showed that the site tested both screens but showed no such figure. It is a Fold 8, not a Fold 7. Missing: the page.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power](../../research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md), \"Open questions\"",
-   "belongs_to": "link 5; would bear on S5.2 (play open) and run D of O9.8; no Fold 7 score in both postures has been published",
-   "links": [
-    5,
-    9
-   ],
-   "touches": [
-    "O9.8",
-    "S5.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TDD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1, D10.1: compare before folding in"
-   ],
-   "text": "On One UI 8.5 Power saving has two modes, Standard and Maximum, that can be switched \"on the fly\"; Standard keeps the earlier switches, the CPU speed limit among them (SamMobile, 9 Dec 2025, from the first One UI 8.5 beta, as read by evidence W2's re-check). The owner's phone is on One UI 8.0 (D10.1), so this applies only after an update, and menu paths written for 8.0 may then not match.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8](../../research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md), \"Found by the re-check\"",
-   "belongs_to": "link 10 (and link 5); one more thing an update past One UI 8.0 would move (C10.1); no chain line holds Power saving or its CPU speed limit",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "C10.1",
-    "D10.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TDD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.6, D5.37: compare before folding in"
-   ],
-   "text": "The one published way found to switch off heat throttling on the Galaxy S25 series needs root: an XDA module named Kill Throttling, whose author is said to state that the chip still throttles at 105 °C. Report 12's re-check read this only on a how-to site of 26 Feb 2025 that relays it; the XDA thread itself was not opened. No Fold 7 can be rooted (D10.6).",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8](../../research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md), \"Found by the re-check\"",
-   "belongs_to": "link 5 (and link 10); a third root-only tool beside THD19's two (staged in this batch); supports D5.37",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D10.6",
-    "D5.37"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34006,7 +33183,7 @@
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34035,7 +33212,7 @@
    "id": "TDD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34062,7 +33239,7 @@
    "id": "TDD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34090,7 +33267,7 @@
    "id": "TDL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34117,7 +33294,7 @@
    "id": "TDL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34145,7 +33322,7 @@
    "id": "TDL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34169,7 +33346,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34196,7 +33373,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34213,7 +33390,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34230,7 +33407,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -75932,8 +75109,8 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 67,
-   "nothing to fold in": 10
+   "staged": 52,
+   "nothing to fold in": 8
   },
   "research/13-banana-native": {
    "ready": 0,
