@@ -41,5 +41,6 @@ In your output folder, `handoff/2026-12-06-merge/step6/out-<name>/`, write **`ro
 
 - If a command is refused by the permission check, say so in your reply and do not find another route.
 - Edit nothing in the repository but your output folder. Never commit or push.
+- Keep any script you write in `tmp/` inside your own output folder, never in a shared scratchpad: other agents run at the same time.
 - The repository is public: no personal details, time zones or game material in your rows. No model names.
 - **Reply in 5 lines at most:** your file's path; the count of each verdict; the IDs of every line not `ok`.
