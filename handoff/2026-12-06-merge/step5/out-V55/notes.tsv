@@ -1,0 +1,18 @@
+staged	action	link	compared_with	discrepancy	sure
+KUD3	fold	18	D3.21, D18.188, D11.266	staged pipeline key, over-1 s rule, 3 s save and queued request are not in the cited section (forge not reachable): left out	yes
+KUD4	hold		D3.21, D18.188, C18.3	figures not in the cited section and not reachable (forge refused)	yes
+KUD5	fold	18	D6.9, D3.79, D6.78, D7.3	staged 'docked only as a tester option' not in the section, left out; the 0.8 coefficient found in the game note at v0.3.54	yes
+KUD6	held		D18.142, D18.21	none; origin found in the game note (v0.3.54 line 67)	yes
+KRD1	fold	18	D18.34, D6.16, D6.17, O9.35	the staged quote 'Ocarina of Time needs a few sessions before the pop-in stops' is the report's paraphrase; the wiki says 'several sessions'	yes
+KRD2	fold	18	D18.34, D6.16	the stager did not find 547 in the wiki; the wiki at v0.3.54 holds it	yes
+KRD5	held		D18.121, D18.202, D6.22, staged TKD1	none	yes
+KRD6	fold	18	D6.22, D6.58, D18.202	none	yes
+KRD13	fold	18	D18.121, D18.105	staged PR #330 and v0.3.26 as PRUNE_MS's release not readable: left out	yes
+KRD14	fold	18	D18.4, D7.158, D7.191	staged pool part 64 MB not in the section and not readable: left out	yes
+KRD15	fold	18	D18.105, D18.121, KRD13	the stager did not find the figures in memory.md; they are there at v0.3.54 (Honor PNM-N49 named as the device)	yes
+KPD1	fold	18	D18.3, D18.95, D3.6	none	yes
+KPD4	fold	18	D6.32, D18.218	none	yes
+KPD15	fold	18	S18.8, D18.20	none	yes
+KPD16	fold	18	S18.8, D18.4, D18.12	none	yes
+KPD22	fold	18	D18.35, D18.7, B18.8	staged 'Shader update available' card is not v0.3.54's wording (SHADERS.md line 205); PR #316 not readable, left out	no: the card wording at v0.3.25 could not be read; written as v0.3.54 shows it
+KPD23	fold	18	D18.35, B18.8, KPD22	none; two of the three origins found in shaders.md at v0.3.54, the grass wind fix report only	no: the grass wind flicker's fix in v0.3.25 rests on the report alone
