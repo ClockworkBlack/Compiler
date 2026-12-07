@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+D12.259	edit	mesa at the pin: src/freedreno/isa/ir3-cat1.xml L165-166, ir3-cat2.xml L376-394, ir3-cat3.xml L55-80, L335-360; git log of src/freedreno/isa 7-9 Dec 2025; grep of src/freedreno/ir3 for mul2/div2 (no emitter); expert/mesa/09 section 5 L102, L295	The finding holds: the mul2/div2 opcodes are gated gen 700, not A8xx-only; the rest (flut, alt-immed, mova.r gen 800; merged 8 Dec 2025; no emitter) checks out at the pin.	none

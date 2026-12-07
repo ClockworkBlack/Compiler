@@ -1,0 +1,4 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-J13/edits.jsonl	1	D6.45	fact	accept	2 Dec 16:24 log (only 2 Dec Ocarina log stored); D5.103, D5.269	D5.103 and D5.269 name this session by its 16:24 start; the log file name carries the time	
+fixout-J13/edits.jsonl	2	D6.45	fact	accept	2 Dec 16:24 log L236 (overlay: status 2, caps 3072/3532 3840/4473), 14 pace lines L502-1293 (status 2; CPU MHz 2400/2438 down to 960/1017); D5.269	14 pace lines read status 2 and caps 960/1017 to 2400/2438; the overlay's line reads 3,072 / 3,840, as D5.269 says	
+fixout-J13/edits.jsonl	3	D6.45	source	accept	same log L236, L502-1293, L1249 (prewarm 65.3 s)	the lines named hold the status, caps and 65.3 s	

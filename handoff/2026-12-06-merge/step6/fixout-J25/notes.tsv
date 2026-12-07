@@ -1,0 +1,5 @@
+id	decision	sources_read	why	outside
+D12.336	edit	expert/mesa/03 section 4; Mesa pin: git show 593308a685 ('nir: eliminate nir_metadata_preserve', 24/26 Feb 2025)	The commit removed the function; 'went in' reads as added. Bits and nir_progress() check at section 4.	
+D12.338	edit	expert/mesa/03 sections 4 and 6; Mesa pin nir.h lines 60-75; chain D12.83, L12.71	True in substance; Source named only section 4, while clone, serialize and the NDEBUG statement are in section 6; the guard is on the NIR_DEBUG() macro (nir.h 68), not the nir_debug variable (65, unguarded).	
+D12.339	edit	expert/mesa/03 section 10; Mesa pin nir_lower_io.c 360-390, nir.h 5957	Address formats check. 'makes fragment inputs load_interpolated_input' overstates: the report gives load_input/load_interpolated_input, and the code keeps flat and per-primitive fragment inputs as load_input (lines 362-386).	
+D12.340	edit	expert/mesa/03 section 10 ('Linking', steps 1-4 and the single-shader paragraph); chain D12.392	Facts check at section 10; only the full stop before the mark is missing.	
