@@ -395,14 +395,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 9 locking, formats and options, and the path of one presented frame
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 19 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-09.md
 
 - **Title:** expert/dxvk, link 14: DXVK's frame-rate limiter, present timing, HUD and the device gate at the pin
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 29 data, 6 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 10 data, 6 logic, 3 open items (not in the chain yet)
 
 ### expert-dxvk-link14-10.md
 

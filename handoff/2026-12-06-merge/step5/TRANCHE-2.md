@@ -126,3 +126,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V40 | 23 | 0 | 11 | none; the 11 Direct3D 9 and 8 lines (VKD17–VKD21, VLD1–VLD6) kept staged as out of scope, as VCD4–VCD6; D14.107 partly replaced (the option `d3d11.ignoreExplicitFlush` came with 6fd968e9, 3.2, not c276b56b; checked with `git log -S`), STALE-FIXED row |
 | V39 | 30 | 0 | 4 | VID10 and VID14 kept staged as out of scope (Direct3D 9 only, as V40's); VJD2 and VJD8 cut by the agent against V40's D14.223, D14.220 and D14.227 |
 | V38 | 17 | 1 | 16 | VHD9 held as D14.249 (V39's VID16: the same two flags; VHD9 adds only a function name); twins in V42, V45 and V47 added to twins-V.tsv |
+| V41 | 30 | 0 | 4 | none; commit dates and first tags of 85d52ccb, c678e8c8, 89ebabd8, 99f11793 and 86a2a2ed checked with git |

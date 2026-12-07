@@ -10391,266 +10391,10 @@
    "from": ""
   },
   {
-   "id": "VLD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.26, L14.11: compare before folding in"
-   ],
-   "text": "In DXVK a frame is released to the game only when both the `dxvk-frame` thread has completed it and `dxvk-queue` has seen its GPU work finish (`Presenter::signalFrame()`); the game thread waits in `SyncFrameLatency()` for frame N minus the latency (3 by default). The host-side limiter sleep 'intentionally does not line up with vblank in fixed refresh rate scenarios'; without present timing nothing in DXVK lines frames up with vblank.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 1",
-   "belongs_to": "link 14; refines D14.26 and L14.11: the cap is a sleep grid, not a vblank lock, on Android 16",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.26",
-    "L14.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VLD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's DXGI rejects a sync interval above 4 with `DXGI_ERROR_INVALID_CALL`; Direct3D 11's `Present` waits in `acquireNextImage()` until the previous frame's present has run on `dxvk-submit`, and `dxvk-submit` acquires the next image right after `vkQueuePresentKHR` with an infinite timeout, holding the submission queue's lock.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 3",
-   "belongs_to": "link 14; where a slow window system stalls the game",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VLD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "While `dxvk-submit` blocks in that acquire it submits nothing; the CS thread then blocks at `MaxNumQueuedCommandBuffers` (32, `src/dxvk/dxvk_limits.h`), so a slow acquire looks like a GPU stall in the HUD [inferred by the report from `submitCmdLists()` and `finishCmdLists()`].",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 3",
-   "belongs_to": "link 14; a HUD 'GPU' stall on the phone may be the X server's or the Wrapper's presentation, not the Adreno",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VLD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK never presents the game's back buffer directly: every frame is drawn into the swap image by one full-screen triangle (`DxvkSwapchainBlitter::performDraw()`), one full-screen pass per frame even when nothing is scaled; non-default DXGI scaling modes came in 9c4ee211 (2 Sep 2026, first in 3.1.1). SDR white is 203 nits (`SDR_NITS`, `dxvk_color_space.glsl`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"The blit: scaling, colour space, HDR, gamma, cursor and HUD\"",
-   "belongs_to": "link 14; a fixed GPU cost per frame on the phone, as on any GPU",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VLD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.28: compare before folding in"
-   ],
-   "text": "Without `VK_KHR_swapchain_mutable_format`, DXVK draws the HUD into a separate sRGB image and blends it in the blit for every colour space but scRGB: one more swap-sized image and one more pass whenever the HUD is on.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"The blit: scaling, colour space, HDR, gamma, cursor and HUD\"",
-   "belongs_to": "link 14; Android 16's loader adds swapchain_mutable_format (D11.28), but what reaches DXVK through the Wrapper and X server is unread; the HUD's own cost may differ between drivers",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D11.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VLD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's Win32 window code counts a fullscreen DXGI swap chain as occluded when its window has been out of the foreground for over 100 ms (`isOccluded()`), and then leaves fullscreen and returns `DXGI_STATUS_OCCLUDED`; exclusive fullscreen is off unless `dxvk.allowFse` (default false). No acquire or present wait in DXVK has a timeout.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 5",
-   "belongs_to": "link 14; a game that loses focus in GameNative's window may drop out of fullscreen",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VLD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.27: compare before folding in"
-   ],
-   "text": "DXVK's DXGI always answers TRUE for `DXGI_FEATURE_PRESENT_ALLOW_TEARING`, and nothing else under `src/` reads `DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING` or `DXGI_PRESENT_ALLOW_TEARING`: only the sync interval and `dxvk.tearFree` decide whether frames can tear.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 6",
-   "belongs_to": "link 14; refines D14.27: GTA V's own tearing flag changes nothing on DXVK",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.27"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VLD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK asks for `minImageCount + 1` swap images (capped by `maxImageCount`); the game's `BufferCount` does not change the Vulkan image count, only the frame latency cap and, for sequential swap effects, the number of D3D back buffers. Dynamic present-mode switching (85d52ccb, first in 2.3) needs swapchain_maintenance1; without it a change of interval recreates the swap chain.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 6",
-   "belongs_to": "link 14; a VSync toggle in GTA V recreates the swap chain unless the driver path has maintenance1",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VLD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK sets `preTransform` to identity on every swap chain and uses incremental present (2e65d208, first in 3.1) only when `currentTransform` is identity; Mesa's X11 window-system code at the Mesa pin reports `currentTransform` as identity (`wsi_common_x11.c`).",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 6",
-   "belongs_to": "link 14; under GameNative's X server any turn of the picture happens after DXVK, in the X server's own presentation on Android [inferred]",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VLD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.26: compare before folding in"
-   ],
-   "text": "DXVK's Direct3D 11 frame latency starts at `DefaultFrameLatency` 3 (or 16 for a waitable swap chain), capped by `dxgi.maxFrameLatency` (default 0, no cap) and by `BufferCount`; Direct3D 9's starts at 3, at most 20, capped by `d3d9.maxFrameLatency` and `BackBufferCount + 1`. Frame IDs start at 16 in Direct3D 11 so the subtraction never wraps.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"Frame latency, the brake on the app thread\"",
-   "belongs_to": "link 14; refines D14.26's 'up to 3 frames in flight': a game with two buffers gets at most 2",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VLD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S14.7: compare before folding in"
-   ],
-   "text": "`SetFrameLatency()` only ever raises the waitable object's semaphore count ('Some games relying on this behaviour will hang if we attempt to decrement the semaphore'); `dxgi.maxFrameLatency = 1` shortens the queue and input lag at the cost of CPU–GPU overlap [inferred by the report].",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"Frame latency, the brake on the app thread\"",
-   "belongs_to": "link 14; what S14.7's `dxgi.maxFrameLatency` would trade on the phone",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "VLL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10673,7 +10417,7 @@
    "id": "VLL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10695,7 +10439,7 @@
    "id": "VLL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10714,7 +10458,7 @@
    "id": "VLO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10735,7 +10479,7 @@
    "id": "VLO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10753,301 +10497,10 @@
    "from": "phone, game running"
   },
   {
-   "id": "VMD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.7, D14.38: compare before folding in"
-   ],
-   "text": "DXVK at the pin still documents the old sign rule in two places: the comment in `DxgiSwapChain::UpdateTargetFrameRate()` (`src/dxgi/dxgi_swapchain.cpp`, \"Use a negative number to indicate that the limiter should only be engaged if the target frame rate is actually exceeded\") and dxvk.conf. The code ignores the sign.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-   "belongs_to": "link 14; a fifth upstream slip beside D14.38's four, for B14.7",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.7",
-    "D14.38"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.26: compare before folding in"
-   ],
-   "text": "DXVK's `dxgi.maxFrameRate` and `d3d9.maxFrameRate` are integer options with default 0, and `dxvk.maxFrameRate` overrides both (`src/dxgi/dxgi_options.cpp`, `src/d3d9/d3d9_options.cpp`). With the option at 0, a windowed sync interval above 1, or fullscreen at any interval, sets the limit to refresh / interval; with the option at -1 the interval never sets a limit (`DxgiSwapChain::UpdateTargetFrameRate()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-   "belongs_to": "link 14; refines D14.26; the game's own sync interval can engage DXVK's limiter without any DXVK_CONFIG",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.21: compare before folding in"
-   ],
-   "text": "The windowed refresh rate that DXVK divides by comes from `wsi::getCurrentDisplayMode()` on the window's monitor, read only when the sync interval changes. Under Wine this is the Win32 back end (`EnumDisplaySettingsW` with `ENUM_CURRENT_SETTINGS`), so it is whatever Wine reports, not the panel's rate. This interval-derived limit arrived with `89ebabd8` (\"Enable frame rate limit for SyncInterval > 1 in windowed mode\"), first in v2.5.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-   "belongs_to": "link 14; refines L7.21 (VSync Half in DXVK 2.5+)",
-   "links": [
-    7,
-    14
-   ],
-   "touches": [
-    "L7.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.5, D14.26: compare before folding in"
-   ],
-   "text": "DXVK's limiter (no present timing) computes frame N's target as reference + (N − reference ID) × 1e9/abs(limit) ns and a deadline one interval later; a frame whose feedback arrives after its deadline becomes the new reference, so a late frame shifts the grid instead of causing catch-up frames. The `dxvk-frame` thread sleeps to the target after the present, by design not aligned to vblank (`Presenter::runFrameThread()`, `computeFrameTargetTime()`, `commitTimingFeedback()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-   "belongs_to": "link 14; refines D14.26; DXVK's cap is a host-clock grid, unlike GameNative's limiter (C14.5)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.5",
-    "D14.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S14.3: compare before folding in"
-   ],
-   "text": "`waitUntilFrameTargetTime()` in DXVK skips any wait over 500 ms and logs \"Presenter: Target frame time is, N into the future, skipping wait.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-   "belongs_to": "link 14; a log line to look for if S14.3 is ever run",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S14.3: compare before folding in"
-   ],
-   "text": "DXVK's sleep (`src/util/util_sleep.cpp`) uses `NtDelayExecution` and busy-waits the last 4 × granularity + duration/6. Granularity comes from `NtQueryTimerResolution`/`NtSetTimerResolution` (logged \"Setting timer interval to N us\"); it defaults to 1 ms when ntdll is missing and 0.5 ms in native builds; a comment says Wine's timer functions were stubs as of Wine 6.10. (Labels: [doc]; the Wine stub [lead].)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
-   "belongs_to": "link 14; the precision of S14.3's cap under F7 Wine is unread (VMO1)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.28: compare before folding in"
-   ],
-   "text": "DXVK present timing (new in v3.2) needs all of: the device features `presentTiming`, present_id2 and VK_KHR_calibrated_timestamps with `dxvk.enablePresentTiming` true (code default true in `src/dxvk/dxvk_options.cpp`); surface `presentTimingSupported` and `presentId2Supported` and a usable present stage; display timing and time domains; a good calibration; and a limit more than half a frame per second below the refresh rate (`updateTimingMode()`, threshold 1e9/(abs(limit)+0.5) ns, else \"Presenter: Present timing disabled\").",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 9",
-   "belongs_to": "link 14; refines D14.28 (adds the below-refresh condition)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.28: compare before folding in"
-   ],
-   "text": "Under Wine (`env::isWineVulkan()`), DXVK checks the driver's calibrated QPC against its own; past 2 × max(reported deviation, `MaxDeviation`) it trusts only Intel ANV, RADV, llvmpipe, Turnip, NVK and Nvidia; any other driver, Qualcomm's included, logs \"Presenter: Timestamp calibration inaccurate, skipping.\" and keeps present timing off until the swap chain is destroyed (`getCalibratedTimestamps()`, `ca53d543`, v3.2).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 9",
-   "belongs_to": "link 14; refines D14.28's \"trusts Turnip, not Qualcomm\" with the trigger and the log line",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.7: compare before folding in"
-   ],
-   "text": "DXVK's `MaxDeviation` in `getCalibratedTimestamps()` is 1,500,000 (1.5 ms in the spec's nanoseconds), while the comment above it says \"reasonable precision (150us)\"; one of the two is wrong upstream.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 9",
-   "belongs_to": "link 14; another upstream slip for B14.7",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK sets the present-timing report queue to `FrameQueueSize` (64, `src/dxvk/dxvk_presenter.h`) and requests reports only in FIFO modes. `D3D11SwapChain::GetFrameStatistics()` returns the presenter's feedback; without present timing its time is when `dxvk-frame` finished present_wait or reached the frame, not a display time.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 9",
-   "belongs_to": "link 14; a game's own frame statistics under DXVK on the phone are not display times",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VMD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK `a248e216` (\"Remove latency trackers\", 2 Nov 2026, v3.2) removed the built-in latency sleep and the options `dxvk.latencySleep` and `dxvk.latencyTolerance`; what remains is the frame latency and Nvidia Reflex, enabled only with VK_NV_low_latency2 on 64-bit builds (`dxvk.enableNvLowLatency2`, default Auto). No Adreno driver has VK_NV_low_latency2. (Labels: [doc]; the Adreno clause [inferred].)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 10",
-   "belongs_to": "link 14; a latency-sleep tip from an older guide does nothing on 3.2+ and nothing on the phone",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VMD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK picks its window-system back end by `DXVK_WSI_DRIVER` (`src/wsi/wsi_platform.cpp`); a Windows build, as under Wine, falls back to \"Win32\". The native Wayland and XCB back ends return a fixed 1920x1080 at 60 Hz for the current mode (\"TODO dummy\"), so a native build's interval-derived limit assumes 60 Hz.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 11",
-   "belongs_to": "link 14; GameNative's DXVK (a Windows DLL) uses Win32: Wine's reported refresh is what counts (VMD4)",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VMD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11065,187 +10518,10 @@
    "from": ""
   },
   {
-   "id": "VMD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.36, S14.2: compare before folding in"
-   ],
-   "text": "DXVK's HUD reads `DXVK_HUD`, or `dxvk.hud` when the variable is empty; `full` turns on every item, `1` means devinfo,fps; `scale` is clamped to 0.25–4 and `opacity` to 0.1–1 (`Hud::Hud()`); most items refresh every 500 ms; `frametimes` keeps 420 points and prints only min and max (`src/dxvk/hud/`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 12",
-   "belongs_to": "link 14; refines D14.36 and S14.2",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.36",
-    "S14.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.36: compare before folding in"
-   ],
-   "text": "DXVK's HUD `frametimes` is a GPU timestamp written once per frame in the present command list, so a steady graph proves even submission, not even display; `fps` counts frames over the presenter's feedback times; `gpuload` is 100 % minus the time `dxvk-queue` waited with nothing in flight, so a submit thread blocked in acquire counts as idle GPU.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 12",
-   "belongs_to": "link 14; refines D14.36: under GameNative's acquire-gating limiter, gpuload reads low without meaning CPU-bound",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.5, C7.3: compare before folding in"
-   ],
-   "text": "The expert file's reasoning for a phone: with `dxgi.maxFrameRate=30` DXVK presents about 33.3 ms apart, but each present reaches the compositor whenever rendering finishes; at 60 Hz composition, jitter across a vblank shows as 16.7 and 50 ms frames, at 120 Hz as one 8.3 ms refresh; a cap of 40 cannot be even at 60 Hz (holds alternate 16.7 and 33.3 ms).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 13",
-   "belongs_to": "link 14; supports C14.5 (GameNative's limiter, not DXVK's) and C7.3 (30, not 40)",
-   "links": [
-    7,
-    14
-   ],
-   "touches": [
-    "C14.5",
-    "C7.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.4, L7.21: compare before folding in"
-   ],
-   "text": "The game's VSync Half (interval 2, windowed) is, from DXVK 2.5, FIFO plus a limit of half the refresh rate Wine reports; in 2.4.1 DXVK presented each frame twice. `c678e8c8` (\"Remove additional swap chain context\", v2.5) removed the double present and `89ebabd8` (v2.5) added the limit.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 13",
-   "belongs_to": "link 14; refines L7.21 (true for GameNative's 2.4.1-gplasync, not for the 2.7.1-1, 3.1.1 or 3.2 arms of C14.4)",
-   "links": [
-    7,
-    14
-   ],
-   "touches": [
-    "C14.4",
-    "L7.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O14.7: compare before folding in"
-   ],
-   "text": "Pitfall from DXVK history: before `99f11793` (\"Fix FPS limiter on non-timing path\", 2 Nov 2026, v3.2) the host-grid limiter re-anchored on every frame, so it followed the last frame instead of holding a cadence; `86a2a2ed` (6 Nov 2026, v3.2) restored a check so timed frames do not wait twice. Both bugs were inside the 3.2 development window only.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"Pitfalls\"",
-   "belongs_to": "link 14; a 3.2 build from between 2 Nov and these fixes (a hub snapshot) may pace badly; check the build date of any 3.2 .wcp (O14.7)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "O14.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.1, D14.32: compare before folding in"
-   ],
-   "text": "DXVK presenter log lines at the default info level: \"Presenter: Actual swapchain properties\", \"Changing present mode\", \"Got <result>, recreating swapchain\", \"Enabling frame rate limiter (X FPS)\" / \"Disabling frame rate limiter.\", \"Present timing disabled\", \"Absolute timing enabled (X FPS)\", \"Reported refresh rate\", and \"Setting timer interval to\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"How to check\"",
-   "belongs_to": "link 14; adds the limiter-off and timer lines to D14.32 and B14.1",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.1",
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VMD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's present timing (v3.2) was being fixed throughout October and November 2026 (`65883aa8`, `31cc010d`, `87d5a685`, `0b8460fb`, `0ac7e284`, `2b804afc`, `e58459d8`, `24ab05c2`, `99f11793`, `86a2a2ed`), Reflex was rebuilt on 2–4 Nov 2026, and the HUD's buffers moved to device-local memory in `e9524e7b` (24 Nov 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"In flux at the pin\"",
-   "belongs_to": "link 14; presenter code after 3.2 is still moving; re-read before relying on it",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VMD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11270,7 +10546,7 @@
    "id": "VMD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11297,7 +10573,7 @@
    "id": "VMD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11322,7 +10598,7 @@
    "id": "VMD25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11347,7 +10623,7 @@
    "id": "VMD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11372,7 +10648,7 @@
    "id": "VMD27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11397,7 +10673,7 @@
    "id": "VMD28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11424,7 +10700,7 @@
    "id": "VMD29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11449,7 +10725,7 @@
    "id": "VMD30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11475,7 +10751,7 @@
    "id": "VML1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11499,7 +10775,7 @@
    "id": "VML2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11521,7 +10797,7 @@
    "id": "VML3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:72",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11543,7 +10819,7 @@
    "id": "VML4",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:73",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11565,7 +10841,7 @@
    "id": "VML5",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:74",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11587,7 +10863,7 @@
    "id": "VML6",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:75",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11610,7 +10886,7 @@
    "id": "VMO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:81",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11633,7 +10909,7 @@
    "id": "VMO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:82",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11650,7 +10926,7 @@
    "id": "VMO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:83",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -43408,7 +42684,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 168,
+   "staged": 154,
    "nothing to fold in": 0
   },
   "expert/fex": {

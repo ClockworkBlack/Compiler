@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 112; not cited yet: 168.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 168 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 126; not cited yet: 154.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 154 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -251,24 +251,24 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as VLD9 |
+| 1. The model in one screen | D14.277, D14.278 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-08 |
-| 3. The path of one D3D11 frame | **not cited yet**; staged as VLD10, VLD11 |
-| 4. The blit: scaling, colour space, HDR, gamma, cursor and HUD | **not cited yet**; staged as VLD12, VLD13 |
-| 5. Surface and swap chain: creation, re-creation, loss | **not cited yet**; staged as VLD14 |
-| 6. Present modes, image count and the sync interval | **not cited yet**; staged as VLD15, VLD16, VLD17 |
-| 7. Frame latency, the brake on the app thread | **not cited yet**; staged as VLD18, VLD19 |
-| 8. Frame-rate limits at the pin | D14.62, D14.167 |
-| 9. Present timing (VK_EXT_present_timing) and frame statistics | **not cited yet**; staged as VMD10, VMD11, VMD8, VMD9 |
-| 10. Latency: Reflex only | **not cited yet**; staged as VMD12 |
-| 11. Window-system back ends (src/wsi/) | **not cited yet**; staged as VMD13, VMD14 |
-| 12. The HUD | **not cited yet**; staged as VMD15, VMD16 |
-| 13. A 120 Hz phone panel under the Android compositor, at 30 or 40 fps [inferred] | **not cited yet**; staged as VMD17, VMD18 |
+| 3. The path of one D3D11 frame | D14.279, D14.280, D14.281 |
+| 4. The blit: scaling, colour space, HDR, gamma, cursor and HUD | D14.282, D14.283 |
+| 5. Surface and swap chain: creation, re-creation, loss | D14.284, D14.285 |
+| 6. Present modes, image count and the sync interval | D14.286, D14.287, D14.288, D14.289 |
+| 7. Frame latency, the brake on the app thread | D14.290, D14.291 |
+| 8. Frame-rate limits at the pin | D14.62, D14.167, D14.292, D14.293, D14.294, D14.295, D14.296, D14.297 |
+| 9. Present timing (VK_EXT_present_timing) and frame statistics | D14.298, D14.299, D14.300, D14.301 |
+| 10. Latency: Reflex only | D14.302 |
+| 11. Window-system back ends (src/wsi/) | D14.303 |
+| 12. The HUD | D14.304, D14.305 |
+| 13. A 120 Hz phone panel under the Android compositor, at 30 or 40 fps [inferred] | D14.306, D14.307 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-09 |
-| Pitfalls | **not cited yet**; staged as VMD19 |
+| Pitfalls | D14.308 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-09 |
-| How to check | **not cited yet**; staged as VMD20 |
-| In flux at the pin | **not cited yet**; staged as VMD21 |
+| How to check | D14.309 |
+| In flux at the pin | D14.310 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-09 |
 | Not covered | **not cited yet**; staged as expert-dxvk-link14-09 |
 
