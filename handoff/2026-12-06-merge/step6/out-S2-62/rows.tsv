@@ -4,3 +4,33 @@ O12.1	ok	research/turnip-adreno830/06-test-plan.md section 1; chain show D15.50,
 O12.2	ok	research/turnip-adreno830/06-test-plan.md section 2 (arms, order correction); research/adreno-830/README.md:217 (378 to 1,422; 270 to 342; Pocket FIT Adreno 750); chain show L12.69, L7.41, D12.101, L12.49, D15.21, D12.23, L12.20	none	none
 O12.3	ok	chain show C12.5, L12.45 context; STATE.md (Pocket FIT Elite 8E compute tests); report only	none	none
 O12.8	ok	research/13-fold7-firmware-and-android/04-coding-for-it.md:102-122 (4.8 step 1); chain show D11.106, D12.49, C12.10, B12.1, S12.14	none	none
+O12.12	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c (no Vulkan call; only DXGI/D3D12/VKD3D_ env handling); chain show L12.29, D12.117 (652864e385 landed 10 Jun 2026, confirmed by git log in the Mesa tree), C12.3	none	none
+O12.13	ok	src: dxvk v2.4.1 src/dxvk/dxvk_extensions.h:322 (maintenance5 Optional, no load_store_op_none/maintenance6 requirement); research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md:8,82-83; chain show D12.136, D12.144, D14.2, O12.33	none	none
+O12.14	ok	chain show D17.78, D16.94, D16.22, D12.138, D12.142, O12.34, O14.41, L12.32	none	none
+O12.15	ok	research/adreno-830/notes/custom-drivers.md:248,282,494,633 (v762, v805, 8E-805.0 provenance not found)	none	none
+O12.16	ok	src: mesa git log: 3fb7bed416 25 Nov 2026, 901c006e67 20 Nov 2026; research/turnip-adreno830/03-community-builds.md:23-24 (R3 base c5ef4bdf 23 Nov; V39 7 Nov); chain show D12.169, D12.170, D12.361	none	none
+O12.17	unsure	chain show D17.78, D17.59, D16.22, D14.4; research/adreno-830/notes/translation-layers.md:155,248 (blacklistedExtensions, WRAPPER_EXTENSION_BLACKLIST); GameNative source not on disk	"XServerScreen.kt lines 7118-7119" and "master of 5 Dec 2026" cannot be checked: no GameNative source in the repository or cache, and no report cites those line numbers; the rest (substring hiding, Exposed Vulkan Extensions field) matches translation-layers.md lines 155 and 248.	none (the lead should re-read the cited GameNative lines at source)
+O12.18	ok	chain show D12.52, C12.12, O12.6, L12.39, C3.5	none	none
+O12.19	ok	chain show L12.42, D12.186, D12.185	none	none
+O12.20	wrong	chain show D12.193, L14.12; Mesa tree not needed; date arithmetic against the other rows ("master of 5 Dec 2026")	Date typo: "GameNative's Kotlin and Java code (master of 5 Dec 2626)" - the year is 2626; every other line gives 5 Dec 2026.	Replace "master of 5 Dec 2626" with "master of 5 Dec 2026"
+O12.21	ok	src: mesa src/freedreno/vulkan/tu_device.cc:284 (KHR_ray_query = has_raytracing), :1221 (sparseAddressSpaceSize), :1802 (has_cached_coherent_memory), :247 (KHR_external_memory_fd = true); tu_knl_kgsl.cc:2134-2136 (warning text); tu_device.cc:1984, 2039; tu_knl.cc:389,453,512; tu_autotune.cc:300-329 (STARTUP lines print no chip id/UBWC) at pin d6cc2dc2e4; chain show D12.200	none	none
+O12.22	ok	src: mesa tu_drirc_gen.py:105, tu_device.cc:1789; git log 4c03db9ec8 27 May 2026; chain show D12.198, L12.45	none	none
+O12.23	ok	chain show D12.211, C12.3	none	none
+O12.24	ok	src: mesa tu_cmd_buffer.cc via chain D12.214; chain show L12.49, L12.10, D16.14, D17.41, D17.44, D12.214	none	none
+O12.25	ok	chain show D12.235 (df96a4daa7 28 Aug 2026 confirmed by git log), D12.307, L12.50, L15.17, S15.11	none	none
+O12.26	ok	chain show L12.53, D12.252	none	none
+O12.27	ok	src: mesa git log 652864e385 10 Jun 2026; chain show D12.117, L12.29, L12.4; probe source has no Vulkan query	none	none
+O12.28	ok	src: mesa git log 046f0aea54 (25 Nov 2026 11:03), a4a7807c0c (2 Dec 2026 13:53), 3d0986d (2 Dec 10:40), 15c6fd61 (2 Dec 04:48), c5ef4bdf (23 Nov); git merge-base --is-ancestor: 3d0986d and 15c6fd61 have 046f0aea54f, lack a4a7807c0c5; research/pool/projects/banners-turnip.md:27, droiddeck-drivers.md:14	none	none
+O12.29	ok	src: mesa tu_device.cc:1221; tu_knl_kgsl.cc:2156-2244 (UBWC switch); chain show D12.142, L11.26, D11.107, D12.41, D12.52	none	none
+O12.30	ok	chain show D12.305, D12.307	none	none
+O12.31	ok	chain show D12.51, D12.327, D11.106, O10.3	none	none
+O12.32	unsure	research/adreno-830/notes/verification/platform-vendor-features.verify.md:80 (lineage-24.0 is Android 17's loader); chain show D12.321-D12.327, D12.50; no source on disk for the chooseDriverInternal/getSphalLibraries/config_angleForGamesEnabled comparison	The stand-in claim (lineage-24.0 has chooseDriverInternal to getSphalLibraries line for line as android-16.0.0_r2, plus ANGLE for game-category GLES apps) has no source in research/, kit/ or expert/ outside staged files; and lineage-24.0 is not shown to be "on android-17.0.0_r1" (the verify note dates it 2 Nov 2026, commit 2366c0f).	none (lead to re-read the stand-in's source)
+O12.33	ok	chain show D12.87, D12.144, D17.6, D12.28, L12.32, L12.81, O12.13	none	none
+O12.34	ok	chain show D12.142, L11.26, L11.40, O12.14	none	none
+O12.35	ok	src: mesa git log 103887766c 8 May 2026, tu_drirc_gen.py; chain show D12.453, D12.199, L12.68, D17.6	none	none
+O12.36	ok	chain show D12.300, L12.59, D10.28	none	none
+D13.3	ok	research/13-wine-proton/02-open-questions-answered.md:173-196 (section 9); research/fps/notes/gtav-translation-stack.md:38 (translation-stack-13 with the 4 Dec correction), :112-116, :159 (+35 %)	none	none
+D13.9	ok	research/13-wine-proton/sources.md:13 (tag proton-11.0-3-20261201 = 8baa1171d3; branch head proton_11.0-3 PR #157 = efbb3f12c, 1 Dec 2026); research/fps/notes/gtav-translation-stack.md:37 (20261201 build commit efbb3f1); chain show D13.369	none	none
+D13.10	ok	research/13-wine-proton/02-open-questions-answered.md:187; research/adreno-830/README.md:735 (section 8.4: "provided for testing purposes only", rebuilt on 1 and 3 December); chain show D13.268, D13.360	none	none
+D13.15	wrong	research/13-wine-proton/01-deep-research-report.md:30 and :60 ("Steam Frame launched 14 September 2026 on a Snapdragon 8 Gen 3 (Adreno 750)"; Proton 11.0-3 updated FEX to 2610; FEX-2611.1 line 111); chain show D13.270, D13.277	Date: the source says the Steam Frame launched 14 September 2026, not 16 Sep. Rest (FEX 2610, FEX-2611.1, Snapdragon 8 Gen 3 / Adreno 750, [lead]) matches.	Replace "the Steam Frame (16 Sep 2026)" with "the Steam Frame (14 Sep 2026)"
+D13.16	ok	research/vulkan/07-translation-layers.md:78-79 (section 4: Beta 1 16 Apr 2026 FEX-2604; Beta 3 13 May FEX-2605; FEX translates only CPU code); chain show D13.270	none	none

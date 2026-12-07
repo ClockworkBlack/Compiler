@@ -1,0 +1,10 @@
+id	verdict	sources_read	finding	fix
+D14.11	ok	research/upstream-dxvk/07-pipelines-gpl-and-stutter.md: The short version, section 2, line 82 (gplasync skip)	none	none
+D14.13	ok	research/upstream-dxvk/11-dxgi.md section 3 and line 17; claims-ledger C-07, C-09; src check of D14.63's source	none	none
+D14.14	ok	05-memory-resources-and-synchronization.md lines 7, 18, 60; 20 line 139; expert/dxvk/03 P8 (line 247); src: dxvk src/dxvk/dxvk_memory.cpp:793 at the pin	none	none
+D14.15	ok	kit/wine/results/2026-12-02-d3d12-probe-1.txt:L28,L36-38 (no DXVK version named); research/upstream-dxvk/11-dxgi.md section 2; 20 section 1; chain D15.40, D15.41, D17.3	none	none
+D14.16	ok	04-command-stream-context-and-submission.md lines 7, 12, 155	none	none
+D14.17	ok	20 section 8; fps/notes/gtav-translation-stack.md rows 06 and 09 (AYN Thor, Snapdragon 8 Gen 2); 04 line 145	none	none
+D14.18	ok	20 section 5; src: dxvk src/dxvk/dxvk_pipemanager.cpp:80-117 at the pin and at v2.4.1 (same formula, Lowest priority)	none	none
+D14.19	ok	06 section 4; 20 section 5; 01 lines 92, 99, 116; src: dxvk_shader_cache.cpp:213 (version discard)	none	none
+D14.20	ok	06-shader-compilation line 8; 20 sections 5 and 7 (lines 130, 151)	none	none

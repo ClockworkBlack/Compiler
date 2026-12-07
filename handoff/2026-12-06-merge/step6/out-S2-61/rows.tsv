@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D12.474	partly	src: mesa deqp-freedreno-a750-vk.toml lines 11-21, 46-55, 57-67; expert/mesa/11 s12	Quotes and flags are right, but the disabled spill run spans lines 57-67 (the `IR3_SHADER_DEBUG = "spillall"` line is 67), not 57-64.	In the Source cell write: 57-67 (the disabled spill run and its note)
+D12.475	ok	src: mesa docs/relnotes/26.0.0-26.3.0.rst New features (26.2.0 line 68); expert/mesa/12 s3	none	none
+D12.476	ok	src: mesa tu_device.cc 222,385; tu_knl_kgsl.cc 2186; git log e4415d2461 (2026-11-11, in no branch point), 846390f259 (2026-01-27, in 26.1 branch point); expert/mesa/12 s5	none	none
+D12.477	ok	src: git log 0bcc50d880 (2026-12-01), e1852a339b, 2ce86eedc5 (2026-11-04, 'Conan Exiles'), no branch-point tags; expert/mesa/12 s6	none	none
+D12.478	ok	src: git 7ea5e51c8a (committed 2026-09-02, in 26.3 branch point, Fixes eee7a6fb3581), relnotes 26.2.2 line 197 (2026-09-02); expert/mesa/13 s8	none	none
+D12.479	ok	src: git c2e78f1b22 (2026-04-29, 26.2 branch point); relnotes 26.1.0 (2026-05-06) line 929, 26.0.7 (2026-05-14) line 71; expert/mesa/14 line 113	none	none
+D12.480	ok	src: git ea8de0742b (2026-05-13); relnotes 26.1.1 (05-19), 26.0.8 (05-27); expert/mesa/14 line 82	none	none
+D12.481	ok	src: mesa src/util/disk_cache_os.c 957-965, 985-1060, 1087-1110; expert/mesa/15 s8 line 237	none	none
+D12.482	ok	src: mesa src/freedreno/common/freedreno_devices.py 1499-1507, 1569-1588	none	none
+D12.483	ok	src: mesa meson.options 207-214; src/freedreno/vulkan/meson.build 130-139	none	none
+D12.484	ok	src: mesa src/freedreno/common/freedreno_common.h:20	none	none
+D12.485	ok	src: mesa meson.build 47-53; git cb571550cc (committed 2026-02-04, in 26.1 branch point)	none	none
+D12.486	ok	src: mesa .gitlab-ci/build/gitlab-ci.yml 362-370, 446-453, 512-534; lava/gitlab-ci.yml 87, 95, 210, 216; src/freedreno/ci/gitlab-ci-inc.yml 217-222	none	none
+D12.487	ok	src: mesa meson.options 607-614; docs/android.rst:89	none	none
+D12.488	ok	src: mesa meson.build 1961-1967; src/freedreno/vulkan/00-turnip-defaults.conf 21-49; src/util/xmlconfig.c 1359-1378, 1563; expert/mesa/15 line 243	none	none
+D12.489	ok	src: mesa src/freedreno/ci/gitlab-ci.yml job list (a618, a660, a702, a750 only for the vk/angle/android jobs named)	none	none
+D12.490	ok	src: mesa .gitlab-ci/build/gitlab-ci.yml 362-397, 599-614	none	none
+D12.491	ok	src: mesa deqp-freedreno-a750-vk.toml 1-140	none	none
+D12.492	ok	src: mesa git log -n 200 (200 of 200 carry Part-of); docs/submittingpatches.rst 436-445	none	none
+D12.493	wrong	src: mesa src/freedreno/vulkan/00-turnip-defaults.conf lines 21-49; expert/mesa/05 lines 26, 288; expert/mesa/11 P5	The file is named `00-turnip-defaults.conf`; there is no `02-turnip-defaults.conf` (the four options and the quote are right).	Replace `02-turnip-defaults.conf` with `00-turnip-defaults.conf`.
+D12.494	ok	src: git e1fd5a4a57 (2026-03-20, in 26.1 branch point; comment 'gives visually poor results' in its tu_device.h); 00-turnip-defaults.conf 34-42; V30 base 642bed9eba 2026-04-25	none	none
+D12.495	ok	src: git 5b2db4b8e3 (2026-11-04, message quoted); relnotes 26.3.0:6778, 26.2.7:369; expert/mesa/14 line 171	none	none
+D12.496	ok	src: mesa .gitlab-ci/build/gitlab-ci.yml 362-397; .gitlab-ci/container/debian/gitlab-ci.yml 177-179 (r29, SDK 35)	none	none
+D12.497	ok	src: mesa tu_device.cc 1333-1337; dxvk v2.4.1 dxgi_adapter.cpp 284-285, v3.2 413-414; probe result line 37 (device 0x0001); f7d3d12probe.c 466	none	none
+D12.498	ok	src: git aa09887c54 (2026-06-01, in 26.2 branch point); tu_drirc_gen.py:11; tu_device.cc 2163; expert/mesa/05 lines 196, 282	none	none
+D12.499	ok	src: git 5529f15f31 (2026-05-14); relnotes 26.2.0 (2026-08-05) line 1308, 26.1.3 (2026-06-18) line 82, 26.0.0 line 788	none	none
+D12.500	ok	research/adreno-830/notes/verification/custom-drivers.verify.md 54, 63-64, 202; translation-layers.verify.md 65-67	none	none
+D12.501	ok	research/adreno-830/notes/verification/custom-drivers.verify.md 34 (V30 meta.json driverVersion Vulkan 1.4.348), 99	none	none
+D12.502	ok	src: git 3fb7bed416 (committed 2026-11-25, Closes #16161, MR 46588); research/turnip-adreno830/05 line 21; staging pick not checkable here (no staging ref in the clone), report only	none	none
+D12.503	ok	src: grep memory_priority in mesa src/freedreno/vulkan (none); dxvk git 29dd21b3 (2026-10-21, first in v3.2), HEAD 736e80be; expert/dxvk/03 line 244; main of 5 Dec not checkable here	none	none
+D12.504	ok	src: mesa tu_shader.cc 290-300; tu_device.cc 1057-1062; 00-turnip-defaults.conf 50-51; git b92f7c17da (2025-11-14, vkd3d entry in 00-mesa-defaults.conf), ancestor of 642bed9eba	none	none
+D12.505	ok	src: mesa src/vulkan/runtime/vk_device.c 51-74, 225-235; tu_knl_kgsl.cc 2190; same at 642bed9eba vk_device.c 69, 232 and tu_knl_kgsl.cc 1839	none	none
+D12.506	ok	src: git 41c9070e3a (2026-07-04); 642bed9eba src/util/driconf.h 474, wsi_common_x11.c 2943; grep at pin finds none; probe result line 33	none	none
+D12.507	ok	src: mesa 00-turnip-defaults.conf 116-123; tu_drirc_gen.py 105-107; git 4c03db9ec8 (2026-05-27, adds option in tu_device.h/driconf.h, 26.2 branch point)	none	none
+D12.508	ok	src: mesa docs/relnotes/26.0.0.rst (2026-02-11) 3650-3651; freedreno_devices.py at 26.0-branchpoint 1465-1467 (FD830), 1522, 1542; at 26.1-branchpoint 1360; git 49c2271f26, d786b6ad3e, 9da2ebf09c	none	none
