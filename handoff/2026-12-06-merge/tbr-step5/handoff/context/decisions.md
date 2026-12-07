@@ -25,3 +25,6 @@ Owner, 7 Dec ~06:00 UTC, in answer to the skill's cards in the resumed session: 
 
 --- 2026-12-07T05:40:42+00:00 ---
 Mode switched from Interactive to Make It Go at 2026-12-07T05:40:42+00:00 (saved settings in force; nothing re-asked).
+
+--- 2026-12-07T07:40:38+00:00 ---
+Owner, 7 Dec ~07:50 UTC, after updating the token-budget-runner skill (the uploaded version 13) and invoking it, in answer to its cards: mode "Make It Go (current)"; budget "Keep the whole queue, 28 pts (current)" (stop and ask if a wave takes more than 4 points or the reading would pass 80 %); fresh session: "Can we do fresh session and have agents reporg there" (a fresh Opus/high session takes over; wave 8's seven agents run in the resume-7 session, so their decisions are read from their files in step5/out-V50..V56); old chats: "Archive automatically" (but only once the seven wave 8 agents have finished: archiving the resume-7 chat would stop them); answers kept "for this project". Earlier, asked whether the lead's checks should run on Opus at high effort after a /model switch to Sonnet, the owner chose "Back to Opus/high (Recommended)".

@@ -1,0 +1,10 @@
+staged	action	link	compared_with	discrepancy	sure
+JQD4	fold	18	D18.11, D3.68, D4.37, L12.2, S11.1	the staged text says the claim comes from the project's issue tracker; section 3.2 names no source for it (written as the report gives it)	yes
+JQD6	fold	18	D18.7, D10.84, D8.37	the staged text says 'from the project's docs'; section 3.6 gives no source for the row, so labelled [report]	yes
+JQD7	fold	18	D6.91, D6.99, D18.219	the staged v0.2.8 (10 Nov 2026) is not in section 3.6; it is in report 13/01 section 1.2's version table, added to the source	yes
+XED7	fold	18	D10.23, B18.10, D18.82, B4.6, D18.36, D18.95	the cited section P9 holds none of the values (only 'banana/ = v0.3.54 + PRs + patches'); they are in banana/pins.env, added to the source; the slice note's 'held by D10.23 and B18.10' does not hold: neither has the base commit or the APK's hash	yes
+LAD2	fold	18	D18.2, D18.172, D18.177, D4.23	the staged text's 4 Dec fetch of android/NOTICE.md and its opening words are in neither report section and cannot be read here (no Banana Native tree; network not used): left out; report 13/01's License row (NOTICE.md lines 22-24 read there on 3 Dec) added to the source	yes
+LAD3	fold	18	D18.39, D18.83, D18.68, D18.49, D4.23, C18.6	none (the report shortens the exclusion to System Libraries and general-purpose tools; the staged text, re-read at SPDX by the stager, adds 'generally available free programs')	yes
+XTD4	fold	18	D19.29, D19.30, D12.432, D12.424, D3.42, D16.72	none (the note's table names the handheld Odin 3 Portal Max)	yes
+XTD6	fold	18	D7.154, D3.39, D18.185, D12.363, D12.48	none	yes
+USD1	fold	18	D18.23, D18.179, D18.88, D18.210, D11.255	none (the horizon section gives only 'a GPU clock floor'; the other items and v0.3.45 are in the source pool's release record, added to the source)	yes

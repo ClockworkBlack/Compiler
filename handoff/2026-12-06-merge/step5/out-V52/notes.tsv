@@ -1,0 +1,7 @@
+staged	action	link	compared_with	discrepancy	sure
+TKD1	fold	18	D5.11, D6.22, D6.43, D18.202, D18.203, D5.101 (grep 5,632 / 'background pipeline compiles')	none in the figures; the cap of 4 is on Qualcomm's driver (1 on Turnip), added from the switch row	yes
+TKD2	fold	18	D6.29, D18.20, D18.195, D18.196, D18.197, S18.12	none found; the code-level details could not be re-read here	no: the mirror is not reachable here; off by default, kept for every game and shown only until the first frame rest on the staging session's src read
+TAD16	fold	18	D18.207, D18.23, D18.30, O9.21, D18.89	the staged text credited F7 patch 0005 for Keep GPU clock up sending DM_VK_ADPF_SPAN_ANY=1; v0.3.54's own switch row says it	no: DM_VK_GPU_FLOOR_PERIOD's default (at most 16.7 ms) rests on the staging session's read of the mirror, not reachable here
+TLD1	fold	18	D18.89, D5.13, D18.24, D18.88, D18.91, D6.39 (grep 024b2509)	none	yes
+TLD2	fold	18	D18.89, D18.47, D5.13, D18.24	none	yes
+TLD3	fold	18	D5.202, D18.46, D18.89, D18.91, O18.10, D5.13	none; builds 3 and 4's line is D5.202 and left out	yes
