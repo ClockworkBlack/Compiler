@@ -15,7 +15,7 @@ Written on 3 December 2026 from the checked extracts and checked line by line at
 | [2](19-dolphin-and-native-ports.2.md) | D19.58–D19.169 · L19.21–L19.23 · O19.8–O19.10 |
 | [3](19-dolphin-and-native-ports.3.md) | D19.170–D19.267 · L19.24–L19.51 · O19.11–O19.19 |
 | [4](19-dolphin-and-native-ports.4.md) | D19.268–D19.367 · L19.52–L19.59 |
-| [5](19-dolphin-and-native-ports.5.md) | D19.368–D19.386 · L19.60–L19.66 · O19.20–O19.27 |
+| [5](19-dolphin-and-native-ports.5.md) | D19.368–D19.388 · L19.60–L19.66 · O19.20–O19.27 |
 
 ## How it works
 
