@@ -27,8 +27,6 @@ The largest block is the frame-generation note's 51 claims: most are new to the 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YAL2 | The F7 builds' frame step drops back at 28.3 ms (v0.3.54, D7.33); a rebase onto the next upstream release moves it to about 31.7 ms (YAD18). A floor result on build 4 does not carry over to a rebased build without a new run. | YAD18, D7.33, D4.33 | link 18 |
-| YAL3 | With prewarm on and a long key list, the map count reaches 80 % two minutes after loading on an Odin 3 (YAD4); the F7 build has the arena, but a prewarm-heavy first session on this phone should still be watched with `f7 maps log`. | YAD4, YAD6, D7.23 | link 18 |
 
 ## Open items
 

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 217; not cited yet: 50.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 42 staged in `chain-inbox/` (read, waiting to be folded in), 6 hold nothing to fold in.
+- Sections: 267; in the chain: 221; not cited yet: 46.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 38 staged in `chain-inbox/` (read, waiting to be folded in), 6 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -201,22 +201,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | TL;DR | **not cited yet**; staged as research-link2 |
-| 1. Bottom line | D2.70, D2.72, D2.73, D2.74 |
+| 1. Bottom line | D2.70, D2.72, D2.73, D2.74, D18.239 |
 | 2. The Android routes in depth | (inside it) |
-| · 2.1 Comparison table | D3.45 |
-| · 2.2 Notes per route | D3.26, D3.46, D3.47, D3.48, D3.49, D4.66 |
+| · 2.1 Comparison table | D3.45, D18.239, D18.240, D18.241 |
+| · 2.2 Notes per route | D3.26, D3.46, D3.47, D3.48, D3.49, D4.66, D18.242 |
 | · 2.3 Ranking for the Fold 7 | **not cited yet**; staged as YED7 |
 | 3. Why it is slow and what fixes it | (inside it) |
-| · 3.1 Bottlenecks (Ocarina remake on Adreno 830) | **not cited yet**; staged as KCD10, KCD11 |
+| · 3.1 Bottlenecks (Ocarina remake on Adreno 830) | D18.249 |
 | · 3.2 Mesh shaders on Adreno 8xx | D11.117 |
 | · 3.3 Upscaling and frame generation | D3.50 |
-| · 3.4 Memory on 12 GB vs 16 GB | **not cited yet**; staged as KBD11, KBD9 |
+| · 3.4 Memory on 12 GB vs 16 GB | D18.245, D18.246 |
 | · 3.5 Expected frame rates on a Fold 7 (Kokiri Forest) | **not cited yet**; staged as research-nolink |
-| 4. All approaches compared (a–g) | D2.68, D2.69 |
+| 4. All approaches compared (a–g) | D2.68, D2.69, D18.253 |
 | 5. What to build (ranked) | **not cited yet**; staged as UBD6 |
 | 6. One system for everything | (inside it) |
 | · 6.1 Architecture changes to report 05's tool | **not cited yet**; staged as research-link1 |
-| · 6.2 Coexistence checklist (Fold 7) | D3.51, D10.185 |
+| · 6.2 Coexistence checklist (Fold 7) | D3.51, D10.185, D18.254 |
 | · 6.3 Manifest example | D7.163 |
 | · 6.4 GTA V regression check (after the Switch-side set-up) | **not cited yet**; staged as research-nolink |
 | 7. Measurement plan (Fold 7) | **not cited yet**; staged as research-link3 |
@@ -232,17 +232,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | **not cited yet**; staged as KCD13, KCD14 |
+| 1. Bottom line | D18.250, D18.251 |
 | 2. Status board | D3.24, D3.25, D3.26, D18.51 |
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2, D18.218 |
 | · 3.2 Driver path | D3.55, D12.389 |
-| · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186, D10.187 |
-| · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
+| · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186, D10.187, D18.246, D18.247 |
+| · 3.4 Shaders, pipelines and Prepare | D18.243, D18.244 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
-| · 3.6 Frame generation and upscaling | D2.71, D11.118, D11.119, D11.120, D11.121 |
+| · 3.6 Frame generation and upscaling | D2.71, D11.118, D11.119, D11.120, D11.121, D18.252 |
 | · 3.7 Stability, trust and maintenance | D3.56, D3.57, D4.64, D4.65 |
-| · 3.8 Fold 7 specifics | D3.54 |
+| · 3.8 Fold 7 specifics | D3.54, D18.248 |
 | 4. Build specifications | (inside it) |
 | · 4.1 Anka exported-alias memory (top priority) | **not cited yet**; staged as research-nolink |
 | · 4.2 Prepare farm | D3.58 |

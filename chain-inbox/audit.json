@@ -2634,31 +2634,10 @@
    "from": "phone"
   },
   {
-   "id": "QBD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %)",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/memory-maps/03-the-fold-7-map-budget.md` (table row at log line 1488)",
-   "belongs_to": "link 18: #776 in build 3 has phone evidence",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:20",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2679,7 +2658,7 @@
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:31",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2700,7 +2679,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2721,7 +2700,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2742,7 +2721,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7813,32 +7792,10 @@
    "from": ""
   },
   {
-   "id": "QYD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin commit `847ac88a` (27 Nov 2026, master only) removed the custom-driver vendor check and the unused JNI functions `supportsForceMaxGpuClocks` and `forceMaxGpuClocks` (which called `adrenotools_set_turbo()`); at tag 2609 Kotlin declares `forceMaxGpuClocks` but nothing calls it, so no Dolphin release offers GPU-clock control.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.1",
-   "belongs_to": "link 19; new: unlike Banana Native's Keep GPU clock up (link 18), Dolphin has no such switch",
-   "links": [
-    18,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QYD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7859,7 +7816,7 @@
    "id": "QYD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7880,7 +7837,7 @@
    "id": "QYD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7901,7 +7858,7 @@
    "id": "QYD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7922,7 +7879,7 @@
    "id": "QYD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7943,7 +7900,7 @@
    "id": "QYD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7964,7 +7921,7 @@
    "id": "QYD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -7985,7 +7942,7 @@
    "id": "QYD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8006,7 +7963,7 @@
    "id": "QYD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8031,7 +7988,7 @@
    "id": "QYD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8052,7 +8009,7 @@
    "id": "QYD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8073,7 +8030,7 @@
    "id": "QYD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8098,7 +8055,7 @@
    "id": "QYL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8120,7 +8077,7 @@
    "id": "QYL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8143,7 +8100,7 @@
    "id": "QYL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:64",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8166,7 +8123,7 @@
    "id": "QYO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14740,52 +14697,6 @@
    "from": "XTD4, XTD5, XTD6, L3.15, L3.17, C3.1"
   },
   {
-   "id": "YAL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The F7 builds' frame step drops back at 28.3 ms (v0.3.54, D7.33); a rebase onto the next upstream release moves it to about 31.7 ms (YAD18). A floor result on build 4 does not carry over to a rebased build without a new run.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18",
-   "links": [
-    4,
-    7,
-    18
-   ],
-   "touches": [
-    "D4.33",
-    "D7.33"
-   ],
-   "from": "YAD18, D7.33, D4.33"
-  },
-  {
-   "id": "YAL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "With prewarm on and a long key list, the map count reaches 80 % two minutes after loading on an Odin 3 (YAD4); the F7 build has the arena, but a prewarm-heavy first session on this phone should still be watched with `f7 maps log`.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": "YAD4, YAD6, D7.23"
-  },
-  {
    "id": "YBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -15256,51 +15167,10 @@
    "from": ""
   },
   {
-   "id": "YRL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": "YRD2, YRD3, YRD4, YPD1 (staged), D7.23"
-  },
-  {
-   "id": "YRL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": "YRD5, YRD10, YQL1 (staged)"
-  },
-  {
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15323,7 +15193,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15340,7 +15210,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15357,7 +15227,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22742,52 +22612,10 @@
    "from": ""
   },
   {
-   "id": "KBD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native v0.3.43 brought RAM saver's Strong level, a texture-cache cap and a per-category `[mem] rss:` log line (its release notes, as reports 06 and 07 read them)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 18; dates XED9 (staged: Strong caps at a sixth of MemTotal)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KBD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native has a low-memory mode for Fire Emblem (`DM_VK_LOW_RAM`); it is not confirmed for Ocarina (report 06, from the Fire Emblem wiki page)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.4",
-   "belongs_to": "link 18; beside YED7 and XED9 (staged), the Ocarina switches",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22813,7 +22641,7 @@
    "id": "KBD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22839,7 +22667,7 @@
    "id": "KBD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22861,56 +22689,10 @@
    "from": ""
   },
   {
-   "id": "KBD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DroidPlay Core PR #296: the game's memory is anonymous, so untouched pages go to compressed swap, which still sits in RAM; backing Ocarina's about 2 GB of texture pools (written once per area load) with a file on phones under 14 GiB stopped the low-memory killer ending one scene on 12 GB phones",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 18; the same idea as Banana's RAM saver (XED9, staged); adds to XZD27 (staged: file-backed pools save little on 12 GB)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KBD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27: compare before folding in"
-   ],
-   "text": "Banana Native 0.3.43 fixed audio going silent after a permanent audio-focus loss on a dual-screen device (report 07, from the release notes)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.8",
-   "belongs_to": "link 18; with D18.27 (the unfold)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22935,7 +22717,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22974,86 +22756,10 @@
    "from": ""
   },
   {
-   "id": "KCD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.44, D3.12: compare before folding in"
-   ],
-   "text": "Banana Native builds shaders in the background since v0.3.40, and v0.3.52-preview added a \"Compiling shaders\" screen capped at 90 s",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.1",
-   "belongs_to": "link 18; adds to D3.12 and D18.44 (the prewarm)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.44",
-    "D3.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KCD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native and DroidPlay Core's merged `oot-perf` work (mesh look-ahead, narrower barriers) cut about 446 to about 200 full barriers a frame with fewer split passes; the project claims no frame-time gain yet",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 1",
-   "belongs_to": "link 18; no chain line; report 07's −2 to −6 ms is its own estimate; overlaps TWD12 (the `oot-perf` fix: about 446 to about 200 full barriers a frame, no gain claimed)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KCD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11, D7.23: compare before folding in"
-   ],
-   "text": "Banana Native's release notes keep \"Ocarina of Time can still run out of memory on some phones\" (#438) as a known issue (late Nov 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 1",
-   "belongs_to": "link 18; with D3.11 and D7.23",
-   "links": [
-    3,
-    7,
-    18
-   ],
-   "touches": [
-    "D3.11",
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23078,7 +22784,7 @@
    "id": "KCD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23104,7 +22810,7 @@
    "id": "KCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23130,7 +22836,7 @@
    "id": "KCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23155,7 +22861,7 @@
    "id": "KCD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23181,7 +22887,7 @@
    "id": "KCD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23203,36 +22909,10 @@
    "from": ""
   },
   {
-   "id": "KCD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.25, S18.9: compare before folding in"
-   ],
-   "text": "Qualcomm says its own frame generation adds one extra rendered frame of input latency",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-   "belongs_to": "link 18; with D18.25 and S18.9 (frame generation off)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.25",
-    "S18.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23258,7 +22938,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23641,140 +23321,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "KDD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.10: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.54's README lists 11 games: supported Donkey Kong Bananza, Mario Kart World, Pokopia, Fire Emblem, Star Fox and Mario Tennis Fever; experimental Ocarina, Fast Fusion, Hyrule Warriors, Wonder and Splatoon Raiders",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-   "belongs_to": "link 18; adds to D18.10 (Ocarina Experimental)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11, L3.18: compare before folding in"
-   ],
-   "text": "Banana Native's README asks for 12 GB of RAM or more, and 16 GB for Mario Kart World",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-   "belongs_to": "link 18; with D3.11 and L3.18",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.11",
-    "L3.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.12: compare before folding in"
-   ],
-   "text": "Preparing a game on the phone in Banana Native leaves a pack of about 1 GB and needs about 2 GB of temporary space",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-   "belongs_to": "link 18; adds to D3.12 (20–45 min on the phone)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C3.7: compare before folding in"
-   ],
-   "text": "DroidPlay Core's desktop packer cut its post-processing from 51 to about 7 min with multiple cores; its v0.8.0–0.8.2 lower Switch 2 mesh shaders to compute on Snapdragon, and nxnative.org lists it at v0.8.13",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-   "belongs_to": "link 18; prior art for C3.7 (Prepare on a PC)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "C3.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.27, D18.41: compare before folding in"
-   ],
-   "text": "Banana Native added inner and outer screen support for foldables in v0.3.40",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-   "belongs_to": "link 18; with D18.27 and D18.41 (the unfold on this phone)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.27",
-    "D18.41"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23796,59 +23346,10 @@
    "from": ""
   },
   {
-   "id": "KDD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.21, L7.8: compare before folding in"
-   ],
-   "text": "Anka Native found that an app killed by Android keeps no pipelines made since the cache's last save; report 07 proposes saving every 5 s",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.4",
-   "belongs_to": "link 18; with D3.21 (Banana's per-driver cache) and L7.8 (memory kills)",
-   "links": [
-    3,
-    7,
-    18
-   ],
-   "touches": [
-    "D3.21",
-    "L7.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Offline SPIR-V tuning gave mixed results: Banana Native's NoContraction and branchless helpers helped Turnip a lot, while Qualcomm's compiler rejects some valid SPIR-V, so the runner keeps per-driver adaptations rather than a blanket `spirv-opt -O`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.4",
-   "belongs_to": "link 18; with YFD21 (staged: the 891.x foliage compute rejected with −13)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KDD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23874,7 +23375,7 @@
    "id": "KDD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23895,7 +23396,7 @@
    "id": "KDD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23921,7 +23422,7 @@
    "id": "KDD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23947,7 +23448,7 @@
    "id": "KDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24113,31 +23614,10 @@
    "from": "KGD5, D19.37, S19.8"
   },
   {
-   "id": "UZD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24158,7 +23638,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24170,33 +23650,6 @@
    "links": [],
    "touches": [],
    "from": "desk, network"
-  },
-  {
-   "id": "KJD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.21, D3.22: compare before folding in"
-   ],
-   "text": "In Banana Native, removing a picked GPU driver deletes the app's own copy of it and the game goes back to the system driver (report 06, from Banana Native's documentation; not re-read in source).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2",
-   "belongs_to": "link 18; adds to D3.21 (one pipeline cache per driver) and D3.22 (where the driver is set)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.21",
-    "D3.22"
-   ],
-   "from": ""
   },
   {
    "id": "KLD2",
@@ -36354,7 +35807,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 42,
+   "staged": 38,
    "nothing to fold in": 6
   },
   "kit/wine": {

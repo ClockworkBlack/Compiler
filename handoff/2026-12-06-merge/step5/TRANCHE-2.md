@@ -154,3 +154,7 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 ## Wave 8 (V50–V56), 7 Dec
 
 - Seven Opus/high agents, first launched by resume 7 at about 07:40 UTC and stopped before they finished (the owner interrupted that session; V50 had decided 9 of its 34 lines, V51 10, V52 6, V53 9, V54–V56 none, each file ending on a whole line); relaunched by resume 8 (weekly 62 %, MEASURED at 07:42 UTC) with wave 7's prompt and lessons, each carrying on from the first undecided line.
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V51 | 19 | 4 | 10 | KCD16 kept staged (Banana Native's alias internals: D3.9 holds the fallback; reports 07 and 11 disagree on the header and neither read the code); KCD19 kept staged (two outside readings of the licence, unchecked, add nothing to D18.37); KBD12 and KBD13 wait as twins of TXD3 (V54) and TSD9 (V53), in `twins-V.tsv`; XTL2 deferred to V53 (XTD4, XTD6); Dolphin 847ac88a (27 Nov, in no tag; tag 2609 only declares `forceMaxGpuClocks`) checked with git |

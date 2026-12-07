@@ -9,3 +9,27 @@ KDD20	fold	18	D3.21, D18.44, L7.8, D4.5, B4.12	the staged 'an app killed by Andr
 KDD21	fold	18	D3.21, D11.51 (grep spirv-opt, NoContraction: none)	the staged text says 'the runner keeps per-driver adaptations'; the report advises keeping them; label lowered from [doc] to [report]	yes
 KDD25	hold	18	D3.12, D18.7, D18.115, D18.163	none	yes
 KDD26	hold	18	D7.33, D3.30, L7.57 (grep swap-aware, 3,666: none)	none	yes
+QBD7	held	18	D18.99, D18.85	none (the staged 95 s is the table's 94.8 s rounded)	yes
+QYD10	fold	19	D19.61, D19.10, L19.13, D5.47 (find 847ac88a, forceMaxGpuClocks: none)	none	yes
+KBD9	hold	18	D3.11, D18.107, D18.47, D18.93 (grep Bananza)	none	yes
+KBD11	fold	18	D18.121, D18.122, D18.145 (grep LOW_RAM: none)	the staged text says the Fire Emblem wiki page; report 06 says only that the mode exists for Fire Emblem	yes
+KBD10	fold	18	D18.121, D3.33, L18.28 (grep 0.3.43, [mem] rss)	the staged citation is report 07 only; the texture-cache cap is report 06 section 3.4's, added to the source; report 06's 'quarter-of-RAM' left out (the quarter is level 1, D18.121)	yes
+KBD12	held	18	TXD3 (staged, src), D18.107, D3.11	none	yes
+KBD13	held	18	TSD9 (staged, src), D18.107, L18.30	none	yes
+KBD17	fold	18	D18.122, L18.29, D18.107, TXD5 (staged)	none	yes
+KBD20	fold	18	D18.27 (grep audio focus, dual-screen: none)	none	yes
+KCD11	fold	18	D18.4, D18.189, D18.44, D3.12, D3.57	none	yes
+KCD13	fold	18	D3.75, D3.9 (grep oot-perf, 446)	the staged 'Banana Native and DroidPlay Core's merged work' is the table's project column 'Banana / DroidPlay'; written as report 07's table has it	yes
+KCD14	fold	18	D7.195, D3.11, D7.23, D18.107	the staged 'late Nov 2026' is the report's 30 Nov reading	yes
+KCD16	fold	18	D3.9, L3.20, B4.14, D18.123, D7.152 (grep vka_fd_alias, join_alias: none)	report 07 and report 11 differ on the header's name; both are written, as the slice's Corrections say	no: Banana internals read only in reports 07 and 11, not in the code; could instead be kept staged until a Banana tree is read
+KCD18	hold	18	D7.152, D10.163, D11.112, D11.256	none	yes
+KCD19	fold	18	D18.37, D4.23, D4.12, D18.116	none	no: outside descriptions only, read in report 07; D18.37's own reading of the app's notice governs, and the line could equally stay staged as adding nothing checked
+KCD28	fold	18	D18.25, S18.9, D7.83, D7.166, L18.9	none	yes
+UZD28	fold	18	D4.2, KDD4 (staged, this file), D18.10	the staged '(report 06, Nov 2026)' kept as 30 Nov 2026; label [doc] lowered to [report]	yes
+KJD2	fold	18	D3.22, D18.12, L12.1, L3.21, D3.21	the staged 'from Banana Native's documentation' is not in the report's sentence; left out	yes
+UYD8	hold	18	D18.107, D3.11 (grep HeyListen, transcod: none in the chain)	none	yes
+YAL2	held	18	L7.46, D7.81, D7.33, D4.33	none	yes
+YAL3	held	18	L18.32, D18.133, D18.135, D7.23	none	yes
+XTL2	fold	18	C3.1, L3.15, L3.17, C12.2, D18.236	the staged cause (Eden's own Qualcomm work-arounds and mesh path) is in no source; left out, with L3.17	yes
+YRL1	fold	18	D18.109, D18.237, D10.293, D7.23, L18.26	none	yes
+YRL3	fold	18	L11.50, D18.174, D18.176, D18.99, L18.32	none	yes

@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 809,
-  "logic": 87,
+  "data": 790,
+  "logic": 83,
   "open": 147,
-  "checked_src": 419,
-  "checked_repo": 53,
+  "checked_src": 418,
+  "checked_repo": 52,
   "contradictions": 5
  },
  "slices": [
@@ -278,35 +278,9 @@
    ],
    "lines": [
     {
-     "id": "QBD7",
-     "kind": "D",
-     "line": 19,
-     "text": "Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %)",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/memory-maps/03-the-fold-7-map-budget.md` (table row at log line 1488)",
-     "belongs_to": "link 18: #776 in build 3 has phone evidence",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QBD11",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) re-reads every cited project, pull request, page and feed and commits what changed; its daily run stays off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
      "label": "[doc]",
      "labels": [
@@ -332,7 +306,7 @@
     {
      "id": "QBO1",
      "kind": "O",
-     "line": 31,
+     "line": 30,
      "text": "Why Steam did not answer Show CD key",
      "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
      "needs": "phone, adb",
@@ -341,7 +315,7 @@
     {
      "id": "QBO2",
      "kind": "O",
-     "line": 32,
+     "line": 31,
      "text": "Whether Valve's updated client gets past its web helper",
      "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
      "needs": "phone",
@@ -350,7 +324,7 @@
     {
      "id": "QBO3",
      "kind": "O",
-     "line": 33,
+     "line": 32,
      "text": "The Fold 7's real memory-map limit",
      "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
      "needs": "phone, adb",
@@ -359,7 +333,7 @@
     {
      "id": "QBO4",
      "kind": "O",
-     "line": 34,
+     "line": 33,
      "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
      "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
      "needs": "phone, adb",
@@ -10323,36 +10297,9 @@
      "contradicts": []
     },
     {
-     "id": "QYD10",
-     "kind": "D",
-     "line": 44,
-     "text": "Dolphin commit `847ac88a` (27 Nov 2026, master only) removed the custom-driver vendor check and the unused JNI functions `supportsForceMaxGpuClocks` and `forceMaxGpuClocks` (which called `adrenotools_set_turbo()`); at tag 2609 Kotlin declares `forceMaxGpuClocks` but nothing calls it, so no Dolphin release offers GPU-clock control.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "4.1",
-       "heading": "",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.1",
-     "belongs_to": "link 19; new: unlike Banana Native's Keep GPU clock up (link 18), Dolphin has no such switch",
-     "links": [
-      18,
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QYD11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Android fixes the note places in 2609a, not ancestors of tag 2609: `5f395ab7` (`abiFilters` under `ndk {}`, after Compose pulled in a 32-bit library that made Google Play offer the app to 32-bit devices) and `36128b98` (`ACCESS_LOCAL_NETWORK` for NetPlay on Android 17 and later).",
      "label": "[doc]",
      "labels": [
@@ -10378,7 +10325,7 @@
     {
      "id": "QYD12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "Since `c73dde21` (in 2606), Dolphin for Android serialises nothing before calling the core: JNI entry points such as `PauseEmulation` call `Core::SetState()` from the Kotlin caller's thread (the note's reading of the diff).",
      "label": "[doc]",
      "labels": [
@@ -10404,7 +10351,7 @@
     {
      "id": "QYD13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "Non-merge commits touching Dolphin's `JitArm64/` per release window: 38 (2509→2512), 14 (→2603), 3 (→2606), 4 (→2609), 7 after 2609; the Jit64 register-cache rewrite of Nov 2026 is x86-64 only.",
      "label": "[doc]",
      "labels": [
@@ -10430,7 +10377,7 @@
     {
      "id": "QYD14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "Dolphin's presentation settings Rush Frame Presentation (`16260040`) and Smooth Early Presentation (`c2a1dce2`) arrived in Nov 2025 and have no Android UI entry at the pin, like `PrecisionFrameTiming`; the ARM64 texture decoder (`6103e4f5`, merge `97b33a25`, 31 Oct 2026) is master-only.",
      "label": "[doc]",
      "labels": [
@@ -10456,7 +10403,7 @@
     {
      "id": "QYD15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "Dolphin's thread roles changed in three steps: any non-core thread may drive start and stop (`458bb05a`, `068947e2`, merged Nov 2025); in dual core `EmuThread()` spawns the video thread and becomes the CPU thread (`6416b0a6`, in 2512); `RunOnCPUThread()` never blocks (`201aa659`, in 2603).",
      "label": "[doc]",
      "labels": [
@@ -10482,7 +10429,7 @@
     {
      "id": "QYD16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "`System::GetInstance()` appears 399 times in Dolphin's `Source/` at tag 2609 and 405 at the pin (`git grep`): the global accessor is still spreading.",
      "label": "[doc]",
      "labels": [
@@ -10508,7 +10455,7 @@
     {
      "id": "QYD17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "Dolphin's build moved to C++23 (`cc2db2ce`, in 2603) and CMake replaced the Visual Studio solution (merge `707d3c7a`, in 2609); FetchContent externals and the ALSA/PulseAudio removal (merge `89799f7b`, 28 Nov 2026) are master-only, and configure then needs network access.",
      "label": "[doc]",
      "labels": [
@@ -10534,7 +10481,7 @@
     {
      "id": "QYD18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "From June 2026 Dolphin bounded sizes and offsets read from untrusted input (GCZ, DOL and ELF loaders, NetPlay LZO and packets, NAND import, save-state LZO, restored FIFO pointers `f5438ce0`, FIFO-log updates `a95137ad`); the 2609 report counts more than ten security reports in 2026 and attributes the rise to AI-assisted scanning. `f5438ce0` and `a95137ad` are not in tag 2609.",
      "label": "[doc]",
      "labels": [
@@ -10560,7 +10507,7 @@
     {
      "id": "QYD20",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "Open Dolphin pull requests on 3 Dec 2026 that bear on the phone: #14819 (fixed versions for old Adreno bugs), #15076 (driver meta.json with missing fields), #14483 (an Android Vulkan crash moving from windowed to full screen), #13495 ('Sync to Host Refresh Rate', RFC), #15032 (Immediately Present XFB falls back to normal presentation when no XFB copy happened). Only titles and dates were read.",
      "label": "[doc]",
      "labels": [
@@ -10588,7 +10535,7 @@
     {
      "id": "QYD21",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Dolphin had 502 open pull requests on 3 Dec 2026; #12035 ('closed-loop latency control for Vulkan vsync') has been open since 6 Jul 2023.",
      "label": "[doc]",
      "labels": [
@@ -10614,7 +10561,7 @@
     {
      "id": "QYD22",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Dolphin's most active 2026 authors: Jordan Woyak (205 non-merge commits), JosJuice (143), Joshua Vandaële (90); in `Source/Android/` Tom Pratt (55), Simonx22 (30), JosJuice (25); in the Vulkan back end JosJuice (3) and one each by eight others.",
      "label": "[doc]",
      "labels": [
@@ -10640,7 +10587,7 @@
     {
      "id": "QYD23",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "A driver bug that changes Dolphin's generated shader text but no `ShaderHostConfig` bit is not part of any shader-cache file name (`GetDiskShaderCacheFileName()`); `BUG_BROKEN_TEV_COLOR_ZERO` is such a bug, so a cache made without it is reused with it until cleared (the note's inference).",
      "label": "[inferred]",
      "labels": [
@@ -10668,7 +10615,7 @@
     {
      "id": "QYL1",
      "kind": "L",
-     "line": 62,
+     "line": 61,
      "text": "The 2609b release that C19.1 asks for carries the TEV workaround and the driver-version fetch, but not the master-only changes of Oct–Dec 2026 (security bounds, hotkey battery fix, cheaper logging, Mali and any-vendor drivers); none of those changes a reason to pick a development build over 2609b for NFL Street.",
      "from_chain": [
       "C19.1",
@@ -10689,7 +10636,7 @@
     {
      "id": "QYL2",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "Dolphin has no GPU-clock switch in any release, so the heat and clock questions of link 5 apply to Dolphin without an in-app lever; only the system decides the clock.",
      "from_chain": [
       "C5.1"
@@ -10706,7 +10653,7 @@
     {
      "id": "QYL3",
      "kind": "L",
-     "line": 64,
+     "line": 63,
      "text": "By Dolphin's quarterly cadence a 2612 release is due about now; it will carry the master-only changes and possibly #14819, which D19.15 and L19.19 say changes Qualcomm workarounds; a release after 2609b needs its Qualcomm entries re-read before it replaces 2609b on the phone.",
      "from_chain": [
       "D19.15",
@@ -10724,7 +10671,7 @@
     {
      "id": "QYO1",
      "kind": "O",
-     "line": 70,
+     "line": 69,
      "text": "What 2609b holds beyond tag 2609, by commit",
      "how": "Fetch tag 2609b from GitHub into the Dolphin clone (`git fetch origin tag 2609b`) and list `git log refs/tags/2609..refs/tags/2609b --oneline`",
      "needs": "network access to GitHub",
@@ -35597,42 +35544,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "YAL2",
-     "kind": "L",
-     "line": 30,
-     "text": "The F7 builds' frame step drops back at 28.3 ms (v0.3.54, D7.33); a rebase onto the next upstream release moves it to about 31.7 ms (YAD18). A floor result on build 4 does not carry over to a rebased build without a new run.",
-     "from_chain": [
-      "D4.33",
-      "D7.33"
-     ],
-     "from_staged": [
-      "YAD18"
-     ],
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ]
-    },
-    {
-     "id": "YAL3",
-     "kind": "L",
-     "line": 31,
-     "text": "With prewarm on and a long key list, the map count reaches 80 % two minutes after loading on an Odin 3 (YAD4); the F7 build has the arena, but a prewarm-heavy first session on this phone should still be watched with `f7 maps log`.",
-     "from_chain": [
-      "D7.23"
-     ],
-     "from_staged": [
-      "YAD4",
-      "YAD6"
-     ],
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-fps-link13.md",
@@ -39583,44 +39495,9 @@
      "contradicts": []
     },
     {
-     "id": "YRL1",
-     "kind": "L",
-     "line": 32,
-     "text": "Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
-     "from_chain": [
-      "D7.23"
-     ],
-     "from_staged": [
-      "YPD1",
-      "YRD2",
-      "YRD3",
-      "YRD4"
-     ],
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ]
-    },
-    {
-     "id": "YRL3",
-     "kind": "L",
-     "line": 33,
-     "text": "The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
-     "from_chain": [],
-     "from_staged": [
-      "YQL1",
-      "YRD5",
-      "YRD10"
-     ],
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ]
-    },
-    {
      "id": "YRO1",
      "kind": "O",
-     "line": 39,
+     "line": 37,
      "text": "Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
      "how": "One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran",
      "needs": "The phone, a cool start",
@@ -39629,7 +39506,7 @@
     {
      "id": "YRO2",
      "kind": "O",
-     "line": 40,
+     "line": 38,
      "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
      "how": "At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
      "needs": "The phone; a log with `DM_VK_MAPS_HIST` tables",
@@ -39638,7 +39515,7 @@
     {
      "id": "YRO3",
      "kind": "O",
-     "line": 41,
+     "line": 39,
      "text": "What prewarm costs in maps on the Fold 7",
      "how": "One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
      "needs": "The phone",
@@ -39647,7 +39524,7 @@
     {
      "id": "YRO4",
      "kind": "O",
-     "line": 42,
+     "line": 40,
      "text": "Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
      "how": "Upstream only: the replay never destroys pipelines",
      "needs": "Banana Native upstream",
@@ -67786,61 +67663,9 @@
      "contradicts": []
     },
     {
-     "id": "KBD10",
-     "kind": "D",
-     "line": 27,
-     "text": "Banana Native v0.3.43 brought RAM saver's Strong level, a texture-cache cap and a per-category `[mem] rss:` log line (its release notes, as reports 06 and 07 read them)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 226
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-     "belongs_to": "link 18; dates XED9 (staged: Strong caps at a sixth of MemTotal)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KBD11",
-     "kind": "D",
-     "line": 28,
-     "text": "Banana Native has a low-memory mode for Fire Emblem (`DM_VK_LOW_RAM`); it is not confirmed for Ocarina (report 06, from the Fire Emblem wiki page)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 192
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.4",
-     "belongs_to": "link 18; beside YED7 and XED9 (staged), the Ocarina switches",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KBD12",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "Banana Native's Ocarina game note splits the memory: texture pools of 1,737 and 232 MiB, shader-code pools of 345 MiB (file-backed by default), driver Vulkan images about 1.6–3.6 GiB, guest heap about 2 GiB; report 07 does not name the device (needs the game note)",
      "label": "[lead]",
      "labels": [
@@ -67868,7 +67693,7 @@
     {
      "id": "KBD13",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "Starting a New Game raises Ocarina's PSS from 2.7 to 5.3 GB (report 07, labelled measured; no device or runner named, needs its source)",
      "label": "[lead]",
      "labels": [
@@ -67896,7 +67721,7 @@
     {
      "id": "KBD16",
      "kind": "D",
-     "line": 31,
+     "line": 29,
      "text": "Turnip's shader compiler peaks at 0.9–2.7 GB for single Ocarina shaders, the mesh shader `73dc0b90c4082e43` at about 2.7 GB (report 07, labelled measured, from Anka's compile out-of-memory reports; device not named)",
      "label": "[lead]",
      "labels": [
@@ -67922,63 +67747,9 @@
      "contradicts": []
     },
     {
-     "id": "KBD17",
-     "kind": "D",
-     "line": 32,
-     "text": "DroidPlay Core PR #296: the game's memory is anonymous, so untouched pages go to compressed swap, which still sits in RAM; backing Ocarina's about 2 GB of texture pools (written once per area load) with a file on phones under 14 GiB stopped the low-memory killer ending one scene on 12 GB phones",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 226
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-     "belongs_to": "link 18; the same idea as Banana's RAM saver (XED9, staged); adds to XZD27 (staged: file-backed pools save little on 12 GB)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KBD20",
-     "kind": "D",
-     "line": 33,
-     "text": "Banana Native 0.3.43 fixed audio going silent after a permanent audio-focus loss on a dual-screen device (report 07, from the release notes)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.8",
-       "heading": "",
-       "found_at_line": 404
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.8",
-     "belongs_to": "link 18; with D18.27 (the unfold)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KBD23",
      "kind": "D",
-     "line": 34,
+     "line": 30,
      "text": "Report 10 says Google Play enforced 16 KB load-segment alignment for native libraries on 31 May 2026; it gives no source",
      "label": "[lead]",
      "labels": [
@@ -68008,7 +67779,7 @@
     {
      "id": "KBO1",
      "kind": "O",
-     "line": 45,
+     "line": 41,
      "text": "Which device KBD12, KBD13, KBD15 and KBD16's memory figures come from",
      "how": "Read Banana Native's Ocarina game note and Anka Native's compile reports when their pages can be opened",
      "needs": "a desk read",
@@ -68264,93 +68035,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD11",
-     "kind": "D",
-     "line": 25,
-     "text": "Banana Native builds shaders in the background since v0.3.40, and v0.3.52-preview added a \"Compiling shaders\" screen capped at 90 s",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 155
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.1",
-     "belongs_to": "link 18; adds to D3.12 and D18.44 (the prewarm)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.44",
-      "D3.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KCD13",
-     "kind": "D",
-     "line": 26,
-     "text": "Banana Native and DroidPlay Core's merged `oot-perf` work (mesh look-ahead, narrower barriers) cut about 446 to about 200 full barriers a frame with fewer split passes; the project claims no frame-time gain yet",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 35
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 1",
-     "belongs_to": "link 18; no chain line; report 07's −2 to −6 ms is its own estimate; overlaps TWD12 (the `oot-perf` fix: about 446 to about 200 full barriers a frame, no gain claimed)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KCD14",
-     "kind": "D",
-     "line": 27,
-     "text": "Banana Native's release notes keep \"Ocarina of Time can still run out of memory on some phones\" (#438) as a known issue (late Nov 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 35
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 1",
-     "belongs_to": "link 18; with D3.11 and D7.23",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.11",
-      "D7.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCD15",
      "kind": "D",
-     "line": 28,
+     "line": 25,
      "text": "SamFW lists an Android 17 / One UI 9 build for the SM-F966U dated September 2026, and SamMobile lists Android 17 builds for it in October and November 2026",
      "label": "[report]",
      "labels": [
@@ -68378,7 +68065,7 @@
     {
      "id": "KCD16",
      "kind": "D",
-     "line": 29,
+     "line": 26,
      "text": "Banana Native's path for drivers without placed maps (report 07 names `vka_fd_alias.h`; report 11 places the Android hardware buffer path in `vka_ahb_alias.h` and calls `vka_fd_alias.h` the opaque-fd one, both in Banana and Swap2-Native): guest pools are allocated as exportable memory and the host maps the memory's file descriptor at the guest address; joins and compaction have their own paths (`join_alias`); compaction must skip alias segments (fixed after v0.3.1), and alias pieces are never merged again (open)",
      "label": "[doc]",
      "labels": [
@@ -68406,7 +68093,7 @@
     {
      "id": "KCD18",
      "kind": "D",
-     "line": 30,
+     "line": 27,
      "text": "Qualcomm's driver keeps its own CPU maps after `vkUnmapMemory`: Banana Native issue #265 counted 16,704 `/dev/kgsl` maps (report 07 does not name the device; needs the issue)",
      "label": "[lead]",
      "labels": [
@@ -68434,7 +68121,7 @@
     {
      "id": "KCD19",
      "kind": "D",
-     "line": 31,
+     "line": 28,
      "text": "Two outside descriptions place Banana Native's memory code in an MIT part: DroidPlay Core PR #296 calls Banana's RAM saver MIT, and OoT Native's README calls Banana an MIT core with GPL-3.0-or-later mesh, compute and frame-generation parts",
      "label": "[report]",
      "labels": [
@@ -68462,7 +68149,7 @@
     {
      "id": "KCD20",
      "kind": "D",
-     "line": 32,
+     "line": 29,
      "text": "By the runners' notes, Turnip v32's `vkQueueSubmit` blocks about one GPU frame on emulated timelines, against 0.1 ms on Banners' A8xx r2 (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -68491,7 +68178,7 @@
     {
      "id": "KCD21",
      "kind": "D",
-     "line": 33,
+     "line": 30,
      "text": "By the runners' notes, Turnip compiles raw global-memory helper loads to one block each (2 µs against 0.03 µs per vertex), ir3 spills at its 48-register cap, and large compiles take 6–22 s per shader (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -68517,38 +68204,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD28",
-     "kind": "D",
-     "line": 34,
-     "text": "Qualcomm says its own frame generation adds one extra rendered frame of input latency",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 331
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-     "belongs_to": "link 18; with D18.25 and S18.9 (frame generation off)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.25",
-      "S18.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCL1",
      "kind": "L",
-     "line": 40,
+     "line": 36,
      "text": "One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor",
      "from_chain": [
       "D3.13",
@@ -68565,7 +68223,7 @@
     {
      "id": "KCO1",
      "kind": "O",
-     "line": 46,
+     "line": 42,
      "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
      "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
      "needs": "a desk read",
@@ -70047,151 +69705,9 @@
    ],
    "lines": [
     {
-     "id": "KDD4",
-     "kind": "D",
-     "line": 24,
-     "text": "Banana Native v0.3.54's README lists 11 games: supported Donkey Kong Bananza, Mario Kart World, Pokopia, Fire Emblem, Star Fox and Mario Tennis Fever; experimental Ocarina, Fast Fusion, Hyrule Warriors, Wonder and Splatoon Raiders",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-     "belongs_to": "link 18; adds to D18.10 (Ocarina Experimental)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD8",
-     "kind": "D",
-     "line": 25,
-     "text": "Banana Native's README asks for 12 GB of RAM or more, and 16 GB for Mario Kart World",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.1",
-       "heading": "",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-     "belongs_to": "link 18; with D3.11 and L3.18",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.11",
-      "L3.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD9",
-     "kind": "D",
-     "line": 26,
-     "text": "Preparing a game on the phone in Banana Native leaves a pack of about 1 GB and needs about 2 GB of temporary space",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.1",
-       "heading": "",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-     "belongs_to": "link 18; adds to D3.12 (20–45 min on the phone)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD10",
-     "kind": "D",
-     "line": 27,
-     "text": "DroidPlay Core's desktop packer cut its post-processing from 51 to about 7 min with multiple cores; its v0.8.0–0.8.2 lower Switch 2 mesh shaders to compute on Snapdragon, and nxnative.org lists it at v0.8.13",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.1",
-       "heading": "",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.1",
-     "belongs_to": "link 18; prior art for C3.7 (Prepare on a PC)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "C3.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD12",
-     "kind": "D",
-     "line": 28,
-     "text": "Banana Native added inner and outer screen support for foldables in v0.3.40",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2",
-     "belongs_to": "link 18; with D18.27 and D18.41 (the unfold on this phone)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.27",
-      "D18.41"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KDD18",
      "kind": "D",
-     "line": 29,
+     "line": 24,
      "text": "Banana Native's frame generation pauses below 10 fps",
      "label": "[doc]",
      "labels": [
@@ -70217,64 +69733,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD20",
-     "kind": "D",
-     "line": 30,
-     "text": "Anka Native found that an app killed by Android keeps no pipelines made since the cache's last save; report 07 proposes saving every 5 s",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 266
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.4",
-     "belongs_to": "link 18; with D3.21 (Banana's per-driver cache) and L7.8 (memory kills)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.21",
-      "L7.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD21",
-     "kind": "D",
-     "line": 31,
-     "text": "Offline SPIR-V tuning gave mixed results: Banana Native's NoContraction and branchless helpers helped Turnip a lot, while Qualcomm's compiler rejects some valid SPIR-V, so the runner keeps per-driver adaptations rather than a blanket `spirv-opt -O`",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 266
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.4",
-     "belongs_to": "link 18; with YFD21 (staged: the 891.x foliage compute rejected with −13)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KDD23",
      "kind": "D",
-     "line": 32,
+     "line": 25,
      "text": "Report 10 says Hookshot v2.1.0 built natively for ARM64 Linux (HOOKSHOT-ARM) ran about 5 fps on an 11 GB Snapdragon handheld: 190 ms of GPU and 140 ms of CPU-GPU memory sync per frame, all 11 GB in use; no source given",
      "label": "[lead]",
      "labels": [
@@ -70302,7 +69763,7 @@
     {
      "id": "KDD24",
      "kind": "D",
-     "line": 33,
+     "line": 26,
      "text": "Report 10 says HeyListen, another PC recompile, transcodes ASTC textures to BC1/BC7 with a system-RAM BC cache (decoded textures 3.0 to 1.1 GB) and syncs memory with a single compute scatter-copy (2.19 to 0.81 ms); no source given",
      "label": "[lead]",
      "labels": [
@@ -70328,7 +69789,7 @@
     {
      "id": "KDD25",
      "kind": "D",
-     "line": 34,
+     "line": 27,
      "text": "Report 10 says Prepare's translation of Ocarina's about 42,000 shaders takes about 10–15 min on a computer or about 57–77 min on the phone; no source given",
      "label": "[lead]",
      "labels": [
@@ -70358,7 +69819,7 @@
     {
      "id": "KDD26",
      "kind": "D",
-     "line": 35,
+     "line": 28,
      "text": "Report 10 credits Swap2-Native's speed to direct-write compute mesh shaders, coalesced write-tracking frees (fewer memory maps), a swap-aware texture-cache cap (ending sub-1 fps stalls in Castle Town), 3,666 pre-compiled pipelines, 1/20 s frame stepping under 30 fps and SGSR 2 upscaling; no source given",
      "label": "[lead]",
      "labels": [
@@ -70386,7 +69847,7 @@
     {
      "id": "KDO1",
      "kind": "O",
-     "line": 46,
+     "line": 39,
      "text": "Where report 10's claims (KDD23–KDD27) come from",
      "how": "Look for them in report 11's evidence list and the named projects' pages when they can be opened",
      "needs": "a desk read",
@@ -71063,35 +70524,9 @@
    ],
    "lines": [
     {
-     "id": "UZD28",
-     "kind": "D",
-     "line": 34,
-     "text": "Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 220
-      }
-     ],
-     "source_text": "[research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "UZD35",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Report 10's counts of recompile projects (Xbox 360: 50 projects, 33 building for Android ARM64; XBE Recomp: 83 builds, 14 on Android; GameCube: 44 builds, 5 on Android) carry no source; needs the tracker they came from",
      "label": "[lead]",
      "labels": [
@@ -71117,7 +70552,7 @@
     {
      "id": "UZO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Where report 10's recompile counts (UZD35) come from, and whether a current tracker agrees with UZD5's 24 Nov rule",
      "how": "Read the trackers report 02 and 05 sampled (heldgames, recomp.gg) once reachable",
      "needs": "desk, network",
@@ -71196,37 +70631,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "KJD2",
-     "kind": "D",
-     "line": 19,
-     "text": "In Banana Native, removing a picked GPU driver deletes the app's own copy of it and the game goes back to the system driver (report 06, from Banana Native's documentation; not re-read in source).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "6.2",
-       "heading": "",
-       "found_at_line": 291
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2",
-     "belongs_to": "link 18; adds to D3.21 (one pipeline cache per driver) and D3.22 (where the driver is set)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.21",
-      "D3.22"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-link4.md",

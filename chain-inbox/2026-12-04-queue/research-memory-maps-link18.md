@@ -29,8 +29,6 @@ With the F7 build's arena, the driver is no longer the largest user of memory ma
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YRL1 | Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it. | YRD2, YRD3, YRD4, YPD1 (staged), D7.23 | link 18 |
-| YRL3 | The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena. | YRD5, YRD10, YQL1 (staged) | link 18 |
 
 ## Open items
 

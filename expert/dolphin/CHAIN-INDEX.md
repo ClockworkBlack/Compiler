@@ -320,7 +320,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-dolphin-link19-09 |
 | 3. How releases are cut, and what the clone holds | **not cited yet**; staged as QYD6, QYD7, QYD8 |
 | 4. By area: what changed and what is still moving | D19.132 |
-| · 4.1 The Android app | (by its parent section) |
+| · 4.1 The Android app | D19.254 |
 | · 4.2 Vulkan, driver workarounds and other host graphics | D19.137, D19.138, D19.140, D19.141 |
 | · 4.3 The ARM64 JIT and the shared JIT code | (by its parent section) |
 | · 4.4 Video infrastructure | D19.115 |

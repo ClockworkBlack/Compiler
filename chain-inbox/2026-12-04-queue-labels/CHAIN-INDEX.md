@@ -713,16 +713,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link10.md
 
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
-- **Labels used:** [doc] [report] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 9 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
-- **Labels used:** [doc] [vendor] [report] [lead]
+- **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 11 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 
@@ -755,9 +755,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link18.md
 
 - **Title:** research, link 18: the Switch 2 runners as reports 06, 07 and 10 found them (versions, Prepare, Anka, Swap2-Native)
-- **Labels used:** [doc] [report] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 12 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link19.md
 
@@ -769,16 +769,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link2.md
 
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
-- **Labels used:** [doc] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 
 - **Title:** research, link 3: report 06's coexistence checklist, manifest example and measurement plan
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link4.md
 
