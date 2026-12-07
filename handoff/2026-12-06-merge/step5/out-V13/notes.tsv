@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KZD21	fold	10	D10.95, D10.141, D10.101	none	yes
+KZD22	fold	10	D10.95, D10.141	none	yes
+KZD23	fold	10	D10.95, D10.141, D5.283	staged text says only "currents in mA"; the source adds "incremental" and "at nominal voltage"; the key names moved to JAD17	yes
+KZD24	held		D10.96, D10.141, D20.59, D10.97	none	yes
+KZD25	fold	10	D10.103, D10.104, D5.359	staged as an unconfirmed lead; now read in the v6.6 source	yes
+JCD11	fold	10	D10.32, D10.170, D11.73	staged text lacks the MHz unit and the over-10-ms rule; both added from the source	yes
+JCD12	fold	10	D10.30, D11.107, D10.88, D11.66	staged text gives no line for the kgsl label; line 158 added from the source	yes
+JCD13	fold	10	D10.32, D11.66	staged gives lines 337-348; the function spans 326-352	yes
+JCD14	fold	10	D10.169, D11.66, D10.32, D11.67	none	yes
+JCD16	fold	10	D10.88, D10.32, B10.4	staged omits the PTY exception; added from the source	yes
+JCD18	fold	10	D11.67, D10.170, D11.73	the KGSL clause and the flat-line inference left to D11.67 and JBL1	yes
+JCD19	fold	10	D10.32, D10.88, D11.108	none	yes
+JCD20	fold	11	D11.68, D11.108, O11.17, O11.27	none	yes
+JCD21	fold	10	D10.129, L11.42, O20.19, D11.67	staged label [report] kept, with the devices named	yes
+JCD22	fold	10	D11.68, L11.42	none	yes
+JCD24	fold	10	D20.59, D10.96, D10.141	none	yes
+JCD25	fold	10	D10.33, D10.169, D11.66, D11.102	none	yes
+JAD6	fold	10	D5.379, D10.32, B10.4	first clause left out as D5.379 holds it	yes
+JAD8	fold	20	D20.59, D20.61, D20.13, D20.10	staged lists voltage and puts the Pixel note on power rails; written as the page has it	yes
+JAD10	fold	10	D10.104, D5.369, D10.140, D5.358	none	yes
+JAD11	fold	10	D10.140, D5.369, D10.104	none	yes
+JAD12	fold	10	D10.141, O10.21, D10.131	staged line number 53; now 64 after the merge	yes
+JAD15	fold	10	D10.18, D10.107, D5.356, D10.134	none	yes
+JAD16	fold	10	D10.9, D10.58, D10.101, D10.134	dropped the stale note that the kernel version is unread on the phone	yes
+JAD17	fold	10	D10.95, D10.141	none	yes
+JBD9	fold	10	D10.32, D10.88	none	yes
+NQD1	fold	10	D7.29, D12.30, D17.14	none	yes
+NQD2	fold	10	D10.44, B10.8	none	yes
+LCD1	fold	10	D10.169, D11.66, D5.49, D10.32	none	yes
+JCD15	held		JAD8, D20.59, D20.61	staged puts "most Google Pixel smartphones" on power rails; the page says it of the battery counters	yes
+JCD17	held		JAD6, D5.379	none	yes
+JCD23	held		JBD9	none	yes
+JBD8	held		JCD14, D10.169	none	yes
+LCD4	hold		D5.49, D10.94, D10.30	none	yes

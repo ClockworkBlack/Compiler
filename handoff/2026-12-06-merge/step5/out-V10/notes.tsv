@@ -1,0 +1,8 @@
+staged	action	link	compared_with	discrepancy	sure
+TRD7	held		D5.447, D7.17	none	yes
+TRD10	held		TND18 (staged, V09), D7.143, D7.37	none	no: held as a staged twin in V09; if V09 does not fold TND18, fold this line instead (the lead's call)
+TRD11	fold	7	S7.1, D20.78, D20.70, D7.69	staged 'now steers' kept as 'as read 7 Dec'; the README's 'USB polls more reliably but charges the phone' added	yes
+TRD13	fold	7	D7.25, D1.9, D1.29, D1.45	none; run conditions added from the source	yes
+TRD14	fold	7	D7.25, D7.6, D7.7, D7.144	none	yes
+TRD16	fold	7	D7.143, D5.445, D7.37	staged cross-reference to TRD10 written out as Wccftech's finding	yes
+TRD21	fold	7	D7.132, D7.13, D1.44, D8.59	the staged 'whether frame generation, menus or no VSync Half lock lift them' left out (D7.13 holds it)	no: the 29 Nov snapshot differs from D7.132 by one session; the lead may prefer held as D7.132

@@ -1,0 +1,23 @@
+staged	action	link	compared_with	discrepancy	sure
+KGD9	fold	7	D4.16, L7.18, C7.1, C7.3, C7.4, C19.6	Ship of Harkinian's grade is 'Unknown' in the table, not 'unknown (not measured)'	yes
+TDD5	fold	18	D18.42, S18.3, D7.162, D7.33, D18.58	the staged mirror line ranges (2298-2309, 2339-2352), the 50-or-more threshold and the quoted upstream comment could not be read and are left out; the design note gives line 2305	no: upstream's later rule only as the design note words it (no local Banana Native tree)
+XGD7	held		D20.89, L7.41, C7.8	none	yes
+KZD31	hold		D7.67, D10.131, D10.134, D20.65, O7.3, O10.13	the kit changed after the line was read: bench now reads scaling_max_freq and cpuinfo_max_freq	yes
+XGD3	hold		D7.50, D7.51, D7.52, D7.54, D7.65, D7.36, D7.30	the kit changed after the line was read (Wilson interval, MIN_RUNS_FOR_WINNER)	yes
+JAD14	held		D7.102, D5.469, D5.468, D7.5	none	yes
+YED3	fold	7	D7.70, D7.5, D7.15	none	yes
+TQD1	fold	7	D7.10, D18.25, L18.9, D7.61, D7.78	none	yes
+TQD2	fold	7	D7.29, D7.135, D7.136, D7.137, D7.159, L7.55	the 8 GB tier is in the note's table only, not in the verify row's quote	no: the 8 GB tier rests on the note alone
+TQD3	fold	7	D7.29, D10.14, L7.8, L7.25, L7.55	none	yes
+TQD4	fold	7	D7.29, D10.14, D7.12	none	yes
+TMD5	held		D7.123, D7.119, C7.9	none	yes
+TQD26	held		D7.123, C7.9	none	yes
+TQD6	fold	7	D7.16, D7.15, D7.68	none	yes
+TQD7	fold	7	D7.16, D7.68	none	yes
+TQD8	fold	7	D7.15, D7.16	none	yes
+TQD9	fold	7	D7.17, D7.64, D14.21, D14.28	the staged 'Overwatch, a high-speed camera' are not in the cited section (left out)	yes
+TQD10	fold	7	D7.64, D7.17, D17.27	none	yes
+TQD14	fold	7	D7.10, D7.68, D7.90	none	yes
+TQD15	fold	7	B7.1, D7.68, D7.90	none	yes
+TQD16	fold	7	D7.10, D16.60, D7.84, D17.64	none	yes
+TQD18	held		D7.121, D18.30, L11.13, B18.9	none	yes

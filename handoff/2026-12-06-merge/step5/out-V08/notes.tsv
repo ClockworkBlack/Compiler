@@ -1,0 +1,26 @@
+staged	action	link	compared_with	discrepancy	sure
+KPD9	fold	6	D18.219, D18.218, D3.13, D3.32	luminance 76 to 31 and 'never standing still' not in any reachable source (forge refused); left out	yes
+KPD10	fold	6	D18.219, D18.218	none	no: the count's origin is untraced; folded only as [lead]
+KPD11	fold	6	D6.2, L3.17, D18.165, D18.149, D6.22	none (the stager's search note left out)	yes
+KPD12	fold	6	D6.16, O9.37	none	yes
+KPD13	fold	6	D6.16, O9.37	staged names functions in Banana's tree that only the forge shows; left out	yes
+KPD14	fold	6	D6.16, O9.37	none	yes
+KPD17	fold	6	D6.16, D6.82, D6.83	the staged text names no device for 0x8032004a; the page says a OnePlus Pad 3 (added)	yes
+KPD18	fold	6	D6.16, D6.83	the staged list of Banana files searched cannot be checked; written as the report's words	yes
+KPD21	fold	6	D6.53, D6.54, D6.28	staged 3.0-3.7 GiB in Link's house (4.6-5.4 of Vulkan memory) and 5,500-6,200 images; the report says about 6,000 images, 3-4.5 GiB (the report's written)	yes
+KRD12	fold	6	D6.13, D6.82, D6.83	none	yes
+KQD1	fold	6	D6.81, D6.55, D6.16	staged vivo iQOO 13, v0.3.22, 20-22 fps (GPU 37-44 ms) not in any reachable source; left out	yes
+KQD3	fold	6	D6.56, D6.16, O9.37	staged 'fixed on 8 Nov' (the game note); the report says v0.2.6 (9 Nov), written	yes
+KQD6	fold	6	D6.5, D6.36, D6.62, D3.74	none (the 88 ms and 22-26 fps added from the build 3 analysis)	yes
+KQD9	fold	6	D6.2, D6.21, L12.29, O12.27, D12.117	none (the report's 128-141 MiB range added beside the PR's 139.6)	yes
+KQD11	fold	6	D6.11, D6.22, D18.165	the staged '.nup' stand-in remark is in neither source; left out	yes
+KQD12	fold	6	D6.70, D6.71, D6.52, D6.16	staged 'at one save with the switch changed live' unconfirmed (left out); the 'off' arm's two screenshots added	yes
+KQD13	fold	6	D6.74, D6.16	staged '0.0 % with the profile's rows on Turnip' joins two arms; the PR: 0.0 % with the rows, and Turnip 0.0 % too (corrected); 16 GB, Android 15, three screenshots unconfirmed (left out)	yes
+KTD20	fold	6	D6.88, D18.17	staged 19 Nov, 24 GB, Android 15 unconfirmed (left out); closed 22 Nov added from the pool	yes
+KTD21	fold	6	D6.16, D6.82, D6.83	none (read 7 Dec, not 5 Dec, by this check)	yes
+KJD4	fold	7	C7.1, C7.8, C7.6	none	yes
+QAD6	held		D7.41, D7.40, D5.258, D20.7, D5.238	none	yes
+QBD15	held		D20.76, D7.54, D20.80, L20.39, C7.6	none	yes
+QPD2	held		D19.80, O19.12	none	no: D19.80 lacks only the file name MainSettings.cpp (a citation, not a fact)
+QPD8	held		D19.121	none	yes
+WED10	fold	13	D13.75, D13.204, D13.205, D13.266	staged Belongs 'in every GameNative FEX' not shown: GameNative's fork defaults unchecked (written so)	yes

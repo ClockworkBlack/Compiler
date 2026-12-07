@@ -1,0 +1,28 @@
+staged	action	link	compared_with	discrepancy	sure
+ULD4	fold	10	D10.40, L10.21, D10.41	none (the staged text already carries the fact-check's correction)	yes
+ULD5	fold	10	D10.40, L10.21	none	yes
+ULD6	fold	10	D10.40, D10.4	none	yes
+UED22	fold	10	D11.15, D10.4, D10.136, D10.54, D10.147	none	yes
+UED23	fold	10	D10.178, D7.120, D19.24, C10.1	none	yes
+UED24	fold	10	D10.40, D11.34	none	yes
+UED25	fold	10	L10.5, D7.29	none	yes
+UED27	fold	10	L10.5, D10.40, D7.29	none	yes
+UWD1	fold	10	L10.5, D7.159	the staged gloss equating the Drop with Android 17's December quarterly release is not in the source (left out)	yes
+UWD2	fold	10	L10.5, D10.150	none	yes
+UFD10	fold	10	D10.30, D11.107, D11.12	the PR's source order for GameNative does not match GameNative master 9b6794910 (gpubusy first for load; devfreq cur_freq, gpuclk, clock_mhz for the clock): that half left out; the EPERM clause added from the same verified quote	no: only the Thor half folded; the PR's per-app order left out as contradicted by GameNative's code
+UGD15	fold	10	D10.34, D10.68, D10.143, D11.107	none (the staged 'Same tree' named as the S25+ mirror)	yes
+UGD17	fold	10	D10.32, D11.108, D20.74, L10.17	none	yes
+UGD19	fold	10	D10.34, D10.30	staged S25+ line numbers 1025-1102 not checkable here; Mesa's copy has the ioctls at 1029-1106 (written instead)	yes
+UGD20	fold	10	D10.34, D10.68; staged twin UFD15	none	yes
+UFD15	held	10	UGD20 (folded in this run), D10.34	none	yes
+UGD24	fold	10	D10.32, B10.4	none	yes
+XOD1	fold	10	D10.68, D10.143, D10.34	added the supported-devices page's Android 12 sentence from the same corrected statement (item 53)	yes
+URD1	fold	10	D7.29, D11.29, C10.9, D10.150; staged twin ULD13	staged 'vkQueuePresentKHR stalls the CPU'; the page quotes 'vkPresentKHR() calls will stall the CPU' (written)	yes
+ULD13	held	10	URD1 (folded in this run), D11.29	none	yes
+ULD16	fold	18	D18.30, D18.77, B11.6, O11.12; staged UGD36 (V53)	none	no: overlaps UGD36 in batch V53 on the automatic-timing sentence
+ULD20	fold	10	D5.45	none	yes
+ULD21	held	10	D7.119, D10.36	none	yes
+ULD23	fold	10	D18.29, L19.16, D7.28, D19.56	none	yes
+UGD32	fold	10	D10.24, L10.14, D11.44	none	yes
+UPD5	fold	10	D7.27, D7.130, D18.29, L19.16	staged 'when ... no other game is' not stated by the source (left out); note's lines 2318-2349 against the fact-check's 2319-2350 (fact-check written)	yes
+UHD17	fold	10	D11.46; staged XOD15	none	yes
