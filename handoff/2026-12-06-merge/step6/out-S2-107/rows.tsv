@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D19.80	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.81	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.82	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.83	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.84	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.85	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.86	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.87	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.88	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.89	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.90	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.91	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.92	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.93	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.94	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.95	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.96	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.97	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.98	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.99	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.100	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.101	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.102	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.103	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.104	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.105	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.106	wrong	research/12-fold7-heat-fix/logs/2026-12-05-1447-kernel.txt (6.6.57-android15-8-...-4k, 4096); src: Source/Core/Core/HW/Memmap.cpp:57-63; PowerPC/MMU.h:77	The kernel log link names 2026-12-05-1487-kernel.txt; no such file exists. The log is 2026-12-05-1447-kernel.txt (4096, as D10.172 cites). Rest of the line (GetHostPageTypeForPageSize returns SmallPages for a power-of-two size <= 4096) checks.	In the Source cell replace "2026-12-05-1487-kernel.txt" with "2026-12-05-1447-kernel.txt" (both the link text target path).
+D19.107	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.108	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.109	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.110	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.111	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.112	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.113	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
+D19.114	ok	src: dolphin tree at pin 44f6a703 (files read by grep/sed)	none	none
