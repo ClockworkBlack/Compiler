@@ -103,7 +103,7 @@
     "session_id": "session_01XRAVDPehm47eHTZrCVTfZh",
     "from_session_id": "session_01XRAVDPheNXdZPrY4a4MakN",
     "opened_status": "UNKNOWN",
-    "opened_checked_at": "2026-12-07T22:50:20",
-    "opened_why": "status '' is not one this skill knows: treat as not yet open, check again once"
+    "opened_checked_at": "2026-12-07T22:50:36",
+    "opened_why": "status 'session_status_running' is not one this skill knows: treat as not yet open, check again once"
   }
 ]
