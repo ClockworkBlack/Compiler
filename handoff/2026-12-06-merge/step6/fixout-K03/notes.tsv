@@ -1,0 +1,11 @@
+id	decision	sources_read	why	outside
+D5.276	edit	05-samsung-settings s6 line 73; evidence W2-6 (lines 82-88)	Facts hold (Canada 2 Jun 2026 quote, Levant 18 Aug 2023, 'Levant page not re-read'); s6 holds only the Canada quote's first half, so the source adds W2-6	
+D5.280	edit	05-samsung-settings s5; evidence W10-5 table row and re-check (lines 67-72)	Figures and phones are as W10-5 states them (its applies column names Galaxy S10 / S20 Ultra); s5 holds none of them, so the source adds W10-5. Fact left as is	
+D5.281	edit	05 s5; evidence W10-5	Figures and dates as W10-5; source adds W10-5	
+D5.282	edit	05 s5; evidence W4-8 (line 110 and re-check); W10-7 table row and re-check	Figures hold (558-481 = 77, 558-469 = 89 mW); s5 holds no 120 Hz figure; source replaced by W4-8 and W10-7	
+D5.283	edit	evidence W11-11; LineageOS caimito lineage-22.2 (08d201aa) caiman power_profile.xml and AOSP android16-release (99b01a65) power_profile.xml, both fetched read-only 7 Dec 2026	Unsure row settled: lines 169-179 and 187-193, five tx strengths (0 to 4) at 3700 mV, Wi-Fi idle 31 mA at 3850 mV, AOSP line 57 '~10mA' all as written; only the source lacked W11-11	
+D5.284	edit	05 s5; evidence W11-11 (line 149); W2-9 (line 125)	Quotes and dates match; source replaced by W11-11 and W2-9	
+D5.287	edit	sources.md L5 (line 62); Banana Native v0.3.54 wiki/Heat-and-Battery.md fetched from the public mirror github.com/Kaoz625/BananaNative at 41b24b42ee (7 Dec 2026); FOLDED THD5	Unsure row settled: lines 13 and 38 hold every figure as written. The line stands; source adds the file at the tag so it can be re-read	
+D5.305	edit	evidence W1 lines 83, 120; 06-cooling-and-charging s1 line 36; D5.209	Figures hold; W1 says only 'max brightness and max graphics settings for an hour', so 'a capped game' (report 06's own gloss) becomes the game and its settings	
+D5.313	edit	1 Dec log lines 1246-1591 (12 pace and pace-cost pairs)	Ranges reproduce (1,370-1,819 calls, 2,395-3,120 draws, thermal 4 on every pace line); the first window is 8.8 s, not five	
+D5.314	edit	07-power-budget s3 line 47; evidence W5-2 and its re-check (line 164 of commit 4004f35's W5); log line 1419; L6.17	No source states the 660's origin; the line now says so and keeps the scaling (333 x 2,410 / 1,211 = 663) as the likely origin [inferred]; source adds W5-2	
