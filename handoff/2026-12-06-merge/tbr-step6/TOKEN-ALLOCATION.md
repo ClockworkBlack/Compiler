@@ -20,6 +20,8 @@ The Max row is the one in force. It comes from one wave in a cloud container tha
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 7 Dec, 21:15–21:55 | cloud session (resume 18) | 19 Opus/high fixers, J29–J47, all at once; the lead only waited | 19 | 3,262,463 (completion notices; 141,964–205,954 each) | 1 % → 38 % | 0 % → 7 % | 88,175 (85,854–90,624 for ±1 point of rounding) | 466,066 (407,808–543,744) | 1.95 five-hour, 0.37 weekly |
 | 2 | 7 Dec, 22:01–22:10 | Claude Code, cloud session (resume 19) | wave A: 5 Opus/high verifiers, Y15–Y19 (J29–J38), all at once; the lead only waited | 5 | notices 1,199,449 (206,689–267,436 each); logs 71,401,196 raw, 6,271,297 effective, $25.08 at list price, 420 requests (the lead 23 requests, 3,958,656 raw) | 39 % → 53 % (probe); the owner's check 53 % | 6 % → 8 % (probe); the owner's check 9 % | notices 85,675 (79,963–92,265); effective 447,950 (418,086–482,407) | not trusted (2 points): notices about 600,000, effective about 3.1M (2.1M–6.3M) | 2.8 five-hour (2.6–3.0), about 0.4 weekly |
+| 3 | 7 Dec, 22:12–22:21 | Claude Code, cloud session (resume 19) | wave B: 5 Opus/high verifiers, Y20–Y24 (J39–J47), all at once; the lead only waited and committed | 5 | notices 1,139,734 (194,427–256,167 each); logs 64,404,167 raw, 5,532,608 effective, $22.13 at list price, 388 requests (the lead 15 requests, 3,091,649 raw) | 53 % → 65 % (probe); the owner's check 65 % | 8 % → 10 % (probe); the owner's check 10 % (9 % after wave A) | notices 94,978 (87,672–103,612); effective 461,051 (425,585–502,964) | not trusted (2 points) | 2.4 five-hour (2.2–2.6), about 0.4 weekly |
+| 2+3 | 7 Dec, 22:01–22:21 | the two Claude Code waves together | 10 Opus/high verifiers | 10 | notices 2,339,183; effective 11,803,905; $47.21 | 39 % → 65 % | 6 % → 10 % (probe) | notices 89,968 (86,636–93,567); effective 453,996 (437,182–472,156) | not trusted (4 points, under 5): about 2.95M effective (2.36M–3.93M), ESTIMATED | 2.6 five-hour, about 0.4 weekly |
 
 The lead's own turns fall inside each row and are not counted in the tokens column, so each per-point figure is a little high (ESTIMATED: under 10 %). A weekly rise of 7 points is just above the 5 points the skill needs before it trusts a plan-% change; the 5-hour rise of 37 points is firm.
 
@@ -30,6 +32,13 @@ The lead's own turns fall inside each row and are not counted in the tokens colu
 - **An agent cost more than in row 1**: 2.8 five-hour points against 1.95, because each verifier carried a larger context (240,000 notice tokens on average against the fixers' 172,000). The cost scales with the notices' count, so size a wave by the agents' expected context: about 1 five-hour point per 86,000 notice tokens.
 - **The lead's share** of the span: 23 of the span's 420 requests and 5.5 % of the raw tokens.
 - **The weekly window** rose 2 points by the probe and 1 more by the owner's reading (they round differently): below the 5 points the skill trusts. Sum the waves until it passes 5.
+
+### What row 3 adds (ESTIMATED from MEASURED counts)
+
+- **The 5-hour figure holds:** 461,051 effective tokens a point in wave B against 447,950 in wave A, 3 % apart and inside each other's rounding range; by the notices 94,978 against 85,675, 11 % apart. Two waves a side is too few for `stats.py compare` (n ≥ 5): no significant difference yet (n = 2). The gate uses the two waves together: **about 454,000 effective tokens a 5-hour point**, so the whole 5-hour window about 45M on Max.
+- **The owner's reading and the probe agree** on the 5-hour window at every check (53 %, 65 %); on the week they differ by one point at most, from rounding.
+- **The week** rose 4 points by the probe over both waves: still under 5. Against the 5-hour window it moved about 1 point for 6.5 five-hour points (ESTIMATED), so a week holds about 6.5 five-hour windows' worth, and one weekly point about 2.95M effective tokens (2.36M–3.93M).
+- **An Opus/high verifier** cost 2.4–2.8 five-hour points (2.6 on average) with the lead's share, and its notice count runs 195,000–267,000 tokens.
 
 ## The test in Claude Code (next session)
 
