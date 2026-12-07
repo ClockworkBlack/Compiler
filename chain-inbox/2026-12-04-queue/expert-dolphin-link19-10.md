@@ -57,7 +57,6 @@ These sections close the Dolphin folder: the pitfalls and checks of the 2026 not
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | QZL1 | A first NFL Street session on the Fold 7 should fold and unfold once right after the game starts, and once mid-game: each recreates Dolphin's emulation screen, and the restore path behind it has broken before. | QZD9, QZD10, D19.31 | link 19; adds to O19.1 (the first run) |
-| QZL2 | A frame-time log from Dolphin on the phone is `User/Logs/render_times.txt`; a kit step that pulls `render_time.txt`, as the setting's text says, would find nothing. | QZD20 | link 19; for any future `f7 nfl` measuring step |
 
 ## Open items
 

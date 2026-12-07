@@ -192,7 +192,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 11): Dolphin's Vulkan start-up, its driver-bug table and the 2026 driver work
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 7 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link12.md
 
@@ -220,7 +220,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
 - **Labels used:** [F7] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 28 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 28 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link17-03.md
 
@@ -255,21 +255,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: JitArm64's host checks and history; VideoCommon's start-up, threads and back-end contract
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 33 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 33 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-05.md
 
 - **Title:** expert/dolphin, link 19: VideoCommon's config latching, batching, shader caches, copies and presentation; the Vulkan back end's shape
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 39 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 39 data, 2 logic, 2 open items (not in the chain yet)
 
 ### expert-dolphin-link19-06.md
 
 - **Title:** expert/dolphin, link 19: Dolphin's Vulkan back end at work (submission, passes on a tiler, caches, the Android swap chain) and the Android Gradle project
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 33 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 33 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-dolphin-link19-07.md
 
@@ -297,7 +297,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: the end of the 2026 note, the recipes for host-side changes, and the folder's index
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 19 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 19 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link3.md
 
@@ -318,7 +318,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 5): Dolphin's throttle, speed limit and audio pacing
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link11.md
 
@@ -1053,7 +1053,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/turnip-adreno830, link 19: Ship of Harkinian and the driver choice
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link11.md
 

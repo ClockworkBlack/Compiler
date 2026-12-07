@@ -3004,49 +3004,6 @@
    "from": ""
   },
   {
-   "id": "QKL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "After a driver A/B in Dolphin (system driver against Turnip, or a driver update across `0x802bc000`), the specialised-shader cache of the other arm can be reused when the host-config bits agree; delete the game's files in `Cache/Shaders` before judging colours or stutter on the new arm",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19: a step for O19.2's driver A/B",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.2",
-    "O19.2"
-   ],
-   "from": "QKD17, QKD12, D19.2"
-  },
-  {
-   "id": "QKL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's unrestricted depth range is off on the Fold 7 whichever driver runs, by the extension lists of other Adreno 830 devices: neither driver offers both extensions. A depth difference between the two drivers in NFL Street comes from D32F against D24_S8 (QKD6), not from this path",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19: narrows L19.4's sources of a driver difference",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.4"
-   ],
-   "from": "QKD21, QKD24, QKD25, QKD6"
-  },
-  {
    "id": "QLD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -3914,33 +3871,10 @@
    "from": ""
   },
   {
-   "id": "QOL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In the Turnip arm of S19.3, install the driver, then leave Graphics Settings with Back before starting the game, and confirm \"Successfully loaded driver\" in the Host GPU log; otherwise the arm may run on Qualcomm's driver without notice",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19: S19.3, O19.2",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.12",
-    "O19.2",
-    "S19.3"
-   ],
-   "from": "QOD3, QOD16, D19.12"
-  },
-  {
    "id": "QOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:67",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3960,7 +3894,7 @@
    "id": "QOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:73",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:72",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4937,75 +4871,10 @@
    "from": ""
   },
   {
-   "id": "QTL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:73",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Every CPU-side wait on Dolphin's video thread is off by default; GN7.ini turns EFB access on for NFL Street 2 from 2606, so this game carries blocking peeks that a default game does not, and on the tiled Adreno 830 each missed peek can also flush a command buffer early. If NFL Street stalls in places, EFB peeks are the first suspect, and the Skip EFB Access A/B is the test.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to O19.2",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.55",
-    "L19.5",
-    "O19.2"
-   ],
-   "from": "QTD22, QTD23, QTD31, D19.55, L19.5"
-  },
-  {
-   "id": "QTL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:74",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dual core is on by default on Android, so NFL Street's emulated CPU and its video work run on two threads; a speed figure from the phone is bound by the slower of the two, and a cap from either thread can look like a GPU limit.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to L19.11 (CPU or driver limits)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.11"
-   ],
-   "from": "QTD17, QTD21"
-  },
-  {
-   "id": "QTL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:75",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The pin's VideoCommon differs from 2609b in more places than the JIT (`f708ac2b`, `4fb368cf`), so the expert notes' line-by-line claims need the 2609 tree when they are used to explain a 2609b log.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.7"
-   ],
-   "from": "QTD14, QTD33, D19.7"
-  },
-  {
    "id": "QTO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:81",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5956,33 +5825,10 @@
    "from": "QUD2, QUD35, QUD39, C19.3"
   },
   {
-   "id": "QUL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:81",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "With EFB access on (GN7.ini) and the peek cache invalidated by every draw, each frame in which NFL Street reads the frame back pays a GPU wait per missed tile and, at 2x or 3x, a downsample draw; this adds GPU work that grows with the internal resolution, which the 2x/3x A/B of O19.2 will include.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to O19.2",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.55",
-    "O19.2",
-    "S19.6"
-   ],
-   "from": "QUD20, QUD21, D19.55, S19.6"
-  },
-  {
    "id": "QUO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:87",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:86",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5999,7 +5845,7 @@
    "id": "QUO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:88",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:87",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6775,53 +6621,10 @@
    "from": "QVD18, QVD19, D19.21, D19.22, D19.51, C19.4"
   },
   {
-   "id": "QVL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:74",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Each early submit on Vulkan ends the EFB pass, so a game with CPU readbacks pays several full tile stores and loads per frame on the Adreno 830, on top of the binning L19.12 adds at 3x; NFL Street's 2x/3x A/B therefore also measures readback cost, not only pixel count.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to O19.2",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.12",
-    "O19.2"
-   ],
-   "from": "QVD7, QVD10, QVD11, L19.12"
-  },
-  {
-   "id": "QVL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:75",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The precompile runs on one thread on Android on either driver (QVD2), while the run-time compile workers default to 1 and only the −1 setting would use up to 4 cores; a long first start after the update is expected on either driver.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; refines L19.6",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.6"
-   ],
-   "from": "QVD2, QVD22, L19.6"
-  },
-  {
    "id": "QVO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:81",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6838,7 +6641,7 @@
    "id": "QVO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:82",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:80",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8566,29 +8369,10 @@
    "from": "QZD9, QZD10, D19.31"
   },
   {
-   "id": "QZL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A frame-time log from Dolphin on the phone is `User/Logs/render_times.txt`; a kit step that pulls `render_time.txt`, as the setting's text says, would find nothing.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; for any future `f7 nfl` measuring step",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": "QZD20"
-  },
-  {
    "id": "QZO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:66",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8665,31 +8449,10 @@
    "from": ""
   },
   {
-   "id": "QJD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Audio defaults: `AudioBufferSize` 80 ms, `AudioFillGaps` true (replays from half a queue back when the queue empties while running), `AudioPreservePitch` false (from merge `b1020186`, 30 Jan 2026: when false and the speed is not 1.0, the input rate is scaled by the speed)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 9",
-   "belongs_to": "link 19: below full speed the sound drops in pitch rather than stuttering",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QJD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:20",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8710,7 +8473,7 @@
    "id": "QJD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8731,7 +8494,7 @@
    "id": "QJD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -8752,7 +8515,7 @@
    "id": "QJD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:23",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link5.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15019,30 +14782,6 @@
    "from": ""
   },
   {
-   "id": "YWL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-turnip-adreno830-link19.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "No Turnip or other adrenotools driver can affect Ship of Harkinian on the phone: its Android ports draw with OpenGL ES 3.0 and offer no driver picker, so its first run is the app's own renderer on Qualcomm's system OpenGL ES driver, and a driver A/B is not an arm for it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to C12.2 (Ship of Harkinian's row)",
-   "links": [
-    12,
-    19
-   ],
-   "touches": [
-    "C12.2",
-    "D12.2",
-    "D19.43"
-   ],
-   "from": "YWD1, D19.43, D12.2"
-  },
-  {
    "id": "YZD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -17974,37 +17713,10 @@
    "from": ""
   },
   {
-   "id": "UEL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19 (L19.9, L7.2)",
-   "links": [
-    5,
-    7,
-    11,
-    19
-   ],
-   "touches": [
-    "D11.45",
-    "D5.8",
-    "L19.9",
-    "L7.2"
-   ],
-   "from": "UED12, UED13, D11.45, D5.8"
-  },
-  {
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20714,35 +20426,10 @@
    "from": "The phone"
   },
   {
-   "id": "KSD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.3: compare before folding in"
-   ],
-   "text": "On 5 Dec 2026 the forge lists 37 Banana Native releases, from v0.2.0 (8 Nov 2026) to v0.3.54 and v0.3.55-preview (both 28 Nov 2026); none has come since 28 Nov (releases API, `limit=50`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/sources](../../research/objects/sources.md), \"Banana Native: releases\"",
-   "belongs_to": "link 18; adds to D18.3, KQD14 (the release was targeted for the week after 2 Dec)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "KSD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20764,33 +20451,10 @@
    "from": ""
   },
   {
-   "id": "KSL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The first official release after the hand-over will be a large jump: at least eleven merged pull requests that touch Ocarina's picture or memory, none tested together on a Samsung driver. Run A and the flicker A/B on F7 build 4 stay the baseline; an official release is a new arm, not an update to slip in between runs",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 18 (C18.1)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "C18.1",
-    "C6.1"
-   ],
-   "from": "KSD1, KSD2, C6.1"
-  },
-  {
    "id": "KSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20867,31 +20531,10 @@
    "from": ""
   },
   {
-   "id": "KQD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The kit already names the project's new home: `kit/watch/projects.json` watches `Wick3dPhant0m/BananaNative` (line 108) and the Ocarina manifest's `home` is the Wick3dPhant0m releases page (`kit/manifests/oot-switch2.json` line 22)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 4",
-   "belongs_to": "link 18; see Corrections",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20914,7 +20557,7 @@
    "id": "KQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21059,33 +20702,6 @@
    ],
    "touches": [
     "D19.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-pool-link18.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.3, L3.23: compare before folding in"
-   ],
-   "text": "The pool's rule `signing-key` reads Banana Native's releases, tags and pull requests for the words signing key, new key, signature, keystore, package name, applicationId, reinstall and uninstall, and flags a match under \"Needs a look\" with open item 9 (back up saves and export the pack first) (`research/pool/registry/rules.yaml`, lines 74–78, read 4 Dec 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[pool/README](../../research/pool/README.md), \"Needs a look\"",
-   "belongs_to": "link 18; a watch for D18.3 (the next release installs as a new app under a new key) and L3.23 (the backup is due before about 12 Dec)",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D18.3",
-    "L3.23"
    ],
    "from": ""
   },
@@ -31790,7 +31406,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 19,
+   "staged": 17,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {

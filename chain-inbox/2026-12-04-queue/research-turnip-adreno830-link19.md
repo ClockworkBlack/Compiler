@@ -1,6 +1,6 @@
 # research/turnip-adreno830, link 19: Ship of Harkinian and the driver choice
 
-> **Slice:** `research-turnip-adreno830-link19` · **Prefix:** `YW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines
+> **Slice:** `research-turnip-adreno830-link19` · **Prefix:** `YW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 1 of 1)
 >
 > **Folded into the chain on 5 Dec 2026:** Nothing new went in: YWD1 and YWL1 restate D19.43 and L19.13 (Ship of Harkinian is OpenGL ES 3.0 only, no driver choice); the section is cited from M22.4.
 
@@ -22,7 +22,6 @@ The Turnip track's one Ship of Harkinian section finds no driver picker and keep
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YWL1 | No Turnip or other adrenotools driver can affect Ship of Harkinian on the phone: its Android ports draw with OpenGL ES 3.0 and offer no driver picker, so its first run is the app's own renderer on Qualcomm's system OpenGL ES driver, and a driver A/B is not an arm for it. | YWD1, D19.43, D12.2 | link 19; adds to C12.2 (Ship of Harkinian's row) |
 
 ## Open items
 

@@ -1,6 +1,6 @@
 # expert/dolphin, link 19: Dolphin's Vulkan back end at work (submission, passes on a tiler, caches, the Android swap chain) and the Android Gradle project
 
-> **Slice:** `expert-dolphin-link19-06` · **Prefix:** `QV` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 16 of 33 data lines
+> **Slice:** `expert-dolphin-link19-06` · **Prefix:** `QV` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 16 of 33 data lines (as staged: 16 of 33)
 
 These sections give the chain what Dolphin's Vulkan back end does on an Android tiler: when it submits and waits, what each render-pass break costs, how its caches are invalidated, and how its swap chain reacts to a rotated surface. The finding that refines the chain most: D19.21 says Dolphin ignores `VK_SUBOPTIMAL_KHR` on purpose, which is true of the present only; when the acquire returns `VK_SUBOPTIMAL_KHR`, `VKGfx::BindBackbuffer()` submits, waits for the GPU and resizes the swap chain, so whether the phone's driver returns it from the acquire on the cover screen decides whether Dolphin rebuilds its swap chain every frame there. The two master-only custom-driver commits (`a8fc326a` Mali, `847ac88a` any vendor) are not in 2609b and change nothing for an Adreno.
 
@@ -71,8 +71,6 @@ These sections give the chain what Dolphin's Vulkan back end does on an Android 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | QVL1 | On the cover screen a landscape game needs a 90° or 270° turn (D19.51) and Dolphin asks for IDENTITY; if the phone's driver then returns `VK_SUBOPTIMAL_KHR` from the acquire, Dolphin waits for the GPU and resizes its swap chain on every frame, a far larger cost than the 1–3 ms compositor pass of D19.22. C19.4 (play on the inner screen, held the way that needs no turn) avoids both. | QVD18, QVD19, D19.21, D19.22, D19.51, C19.4 | link 19; strengthens C19.4 |
-| QVL2 | Each early submit on Vulkan ends the EFB pass, so a game with CPU readbacks pays several full tile stores and loads per frame on the Adreno 830, on top of the binning L19.12 adds at 3x; NFL Street's 2x/3x A/B therefore also measures readback cost, not only pixel count. | QVD7, QVD10, QVD11, L19.12 | link 19; adds to O19.2 |
-| QVL3 | The precompile runs on one thread on Android on either driver (QVD2), while the run-time compile workers default to 1 and only the −1 setting would use up to 4 cores; a long first start after the update is expected on either driver. | QVD2, QVD22, L19.6 | link 19; refines L19.6 |
 
 ## Open items
 

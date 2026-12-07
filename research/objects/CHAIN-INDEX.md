@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 7; not cited: 0.
-- Sections: 93; in the chain: 69; not cited yet: 24.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 19 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 71; not cited yet: 22.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 17 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -126,7 +126,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Where things stand | D18.347 |
 | 2. Fixed, but waiting for a release | D18.346, D18.356, D18.357, D18.358 |
 | 3. Changes still needed | D6.109, D18.355 |
-| 4. What we can do from here | **not cited yet**; staged as KQD16 |
+| 4. What we can do from here | D18.397 |
 | 5. What other runners of this game found, and Banana's status | **not cited yet**; staged as KPD11 |
 | Sources | **not cited yet** |
 
@@ -157,7 +157,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Banana Native: reference docs | **not cited yet**; staged as research-objects-link3-02 |
 | Banana Native: code read where the docs were silent | **not cited yet**; staged as research-objects-link3-02 |
 | Banana Native: wiki | **not cited yet**; staged as research-objects-link3-02 |
-| Banana Native: releases | **not cited yet**; staged as KSD2 |
+| Banana Native: releases | D18.398 |
 | Banana Native: pull requests | **not cited yet**; staged as KQD10 |
 | Banana Native: issues | **not cited yet**; staged as research-objects-link3-02 |
 | Other Android runners of the same game | **not cited yet**; staged as KTD10 |

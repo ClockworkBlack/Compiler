@@ -1,6 +1,6 @@
 # expert/dolphin, link 19: JitArm64's host checks and history; VideoCommon's start-up, threads and back-end contract
 
-> **Slice:** `expert-dolphin-link19-04` · **Prefix:** `QT` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 16 of 33 data lines
+> **Slice:** `expert-dolphin-link19-04` · **Prefix:** `QT` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 16 of 33 data lines (as staged: 16 of 33)
 
 The first half closes the JitArm64 note: the one host CPU feature that changes JIT code (FEAT_AFP), the log lines that show code-space churn and faults, and the 2025–2026 history. The second half opens VideoCommon: how Dolphin picks its back end, which threads draw, and where the CPU thread waits for the video thread, with the defaults of each setting that moves a wait. The most useful finding for the phone is that every CPU-side wait on the video thread is off by default (EFB access, bounding box, perf queries, SyncGPU), so a game that turns one on through its INI, as GN7.ini does with EFB access (D19.55), takes on a blocking readback.
 
@@ -70,9 +70,6 @@ The first half closes the JitArm64 note: the one host CPU feature that changes J
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| QTL1 | Every CPU-side wait on Dolphin's video thread is off by default; GN7.ini turns EFB access on for NFL Street 2 from 2606, so this game carries blocking peeks that a default game does not, and on the tiled Adreno 830 each missed peek can also flush a command buffer early. If NFL Street stalls in places, EFB peeks are the first suspect, and the Skip EFB Access A/B is the test. | QTD22, QTD23, QTD31, D19.55, L19.5 | link 19; adds to O19.2 |
-| QTL2 | Dual core is on by default on Android, so NFL Street's emulated CPU and its video work run on two threads; a speed figure from the phone is bound by the slower of the two, and a cap from either thread can look like a GPU limit. | QTD17, QTD21 | link 19; adds to L19.11 (CPU or driver limits) |
-| QTL3 | The pin's VideoCommon differs from 2609b in more places than the JIT (`f708ac2b`, `4fb368cf`), so the expert notes' line-by-line claims need the 2609 tree when they are used to explain a 2609b log. | QTD14, QTD33, D19.7 | link 19 |
 
 ## Open items
 

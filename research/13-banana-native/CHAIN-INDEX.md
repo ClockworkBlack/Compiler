@@ -26,7 +26,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. What Banana Native Is | (inside it) |
 | · 1.1 Identity | D18.1, D18.2, D18.259 |
-| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, D18.257, M18.2 |
+| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, D18.257, D18.398, M18.2 |
 | · 1.3 Related projects (same lineage) | D18.390, D18.391, D18.392, D18.393, D18.394, D18.395 |
 
 ### 02-architecture.md

@@ -1,6 +1,6 @@
 # expert/dolphin, link 19: VideoCommon's config latching, batching, shader caches, copies and presentation; the Vulkan back end's shape
 
-> **Slice:** `expert-dolphin-link19-05` · **Prefix:** `QU` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 17 of 39 data lines
+> **Slice:** `expert-dolphin-link19-05` · **Prefix:** `QU` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 17 of 39 data lines (as staged: 17 of 39)
 
 These sections explain, from Dolphin's source, where its stutters and waits come from: shader and pipeline compiles (which on Vulkan recur at every boot, since Vulkan has no pipeline-binary cache), framebuffer copies and EFB peeks that read back from the GPU, and the early submits that trade a readback wait for more command buffers. The finding that matters most for NFL Street's first sessions: on Vulkan every known pipeline UID is queued again at each boot on one worker thread, and after a Dolphin update the shader caches are empty too, so the first session after the 2603a → 2609b update (C19.1) is a warm-up, the way D18.32 treats a new Banana Native cache. Several 2026 changes the notes describe are not in tag 2609.
 
@@ -78,7 +78,6 @@ These sections explain, from Dolphin's source, where its stutters and waits come
 |---|---|---|---|
 | QUL1 | NFL Street's first sessions after the update to 2609b are warm-ups, not tests: 2609b discards 2603a's UID list (version 9), Vulkan rebuilds every pipeline at each boot on one worker, and the binary shader caches start empty after an update. Run the first session as a warm-up, as D18.32 does for Banana Native, before O19.3's 30-minute run. | QUD9, QUD10, QUD13, QUD14, C19.1, O19.3, D18.32 | link 19; adds to O19.3 |
 | QUL2 | A driver A/B in Dolphin changes the capability flags, the bug entries and the shader host config together, so each arm also starts from separate shader-cache files; the Turnip arm's first session is a warm-up too. | QUD2, QUD35, QUD39, C19.3 | link 19; adds to O19.2 |
-| QUL3 | With EFB access on (GN7.ini) and the peek cache invalidated by every draw, each frame in which NFL Street reads the frame back pays a GPU wait per missed tile and, at 2x or 3x, a downsample draw; this adds GPU work that grows with the internal resolution, which the 2x/3x A/B of O19.2 will include. | QUD20, QUD21, D19.55, S19.6 | link 19; adds to O19.2 |
 
 ## Open items
 

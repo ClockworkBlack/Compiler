@@ -41,7 +41,6 @@ The two notes' claim tables are mostly in the chain already (link 19 holds the D
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UEL1 | Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark. | UED12, UED13, D11.45, D5.8 | link 19 (L19.9, L7.2) |
 | UEL2 | What the Adreno 830 lacks against Qualcomm's newer GPUs cannot come by software: matrix cores (so no Neural Fusion upscaling or frame generation), a place in the ADRENO_8XX_GEN2 family, the Extreme's 18 MB of High Performance Memory against the 830's 12 MiB of GMEM, and, on the driver side, the 840 driver's mesh shaders and queue hint. | UED18, UED19, UED20, D11.35, D11.37 | link 11 (D11.34) |
 
 ## Open items

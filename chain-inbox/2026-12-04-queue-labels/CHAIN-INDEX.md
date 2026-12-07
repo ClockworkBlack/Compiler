@@ -456,7 +456,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
@@ -874,9 +874,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link3-02.md
 
 - **Title:** research/objects, link 3: upstream fixes waiting for a release, other runners' findings, and the folder's source lists
-- **Labels used:** [other] [doc]
+- **Labels used:** [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-01.md
 
@@ -890,7 +890,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link7.md
 
@@ -909,9 +909,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-pool-link18.md
 
 - **Title:** research/pool, link 18: what makes the source pool flag a change
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-pool-nolink.md
 

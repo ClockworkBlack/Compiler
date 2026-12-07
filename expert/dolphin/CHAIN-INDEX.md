@@ -57,7 +57,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Touching state from another thread | D19.168 |
 | 7. Determinism as a host switch | D19.169 |
 | 8. CoreTiming as software | D19.170, D19.171 |
-| 9. The throttle, the speed limit and audio: host pacing | D19.77, D19.78, D19.79, D19.80, D19.81 |
+| 9. The throttle, the speed limit and audio: host pacing | D19.77, D19.78, D19.79, D19.80, D19.81, D19.255 |
 | 10. Save states as a software mechanism | (inside it) |
 | · 10.1 PointerWrap | **not cited yet**; staged as QRD8 |
 | · 10.2 The order of the top-level pass | **not cited yet**; staged as expert-dolphin-link19-02 |

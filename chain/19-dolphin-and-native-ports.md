@@ -13,7 +13,7 @@ Written on 3 December 2026 from the checked extracts and checked line by line at
 | Page | Holds |
 |---|---|
 | [2](19-dolphin-and-native-ports.2.md) | D19.58–D19.169 · L19.21–L19.23 · O19.8–O19.10 |
-| [3](19-dolphin-and-native-ports.3.md) | D19.170–D19.254 · L19.24–L19.48 · O19.11–O19.19 |
+| [3](19-dolphin-and-native-ports.3.md) | D19.170–D19.255 · L19.24–L19.51 · O19.11–O19.19 |
 
 ## How it works
 
@@ -98,7 +98,7 @@ Written on 3 December 2026 from the checked extracts and checked line by line at
 | L19.6 | D19.18, D19.37 | The kit turns pre-compilation on and Android runs it on one thread, so a long first start, and longer starts as the cache grows, are expected, not a fault. |
 | L19.7 | D19.21, D19.22, D19.23, D19.51, D11.20 | Dolphin never pre-rotates, so whenever the screen asks for a turn the display processor or an extra composition pass turns its frames (the pass cost 1–3 ms on a Pixel 4 XL; unknown here). Only the inner screen, held the way that reads 0x1, needs no turn; the cover screen always does. Dolphin's own code could pre-rotate, for example with QCOM_render_pass_transform, which the phone's driver lists. So play on the inner screen held that way, and read falsePrerotation after the first session. |
 | L19.8 | D19.24, L19.7 | Game Booster+'s PreTransform is the one switch outside Dolphin the research found that might take over the turn, and no test of it with an emulator was found: a test for the cover screen, after falsePrerotation has shown a turn. |
-| L19.9 | D19.28, D19.30, D5.8, D11.45, L11.18, L7.2, D19.36 | The same-chip Dolphin figures come from a fan-cooled, plugged-in handheld that kept 94.1 % of its best GPU score over 20 minutes (D11.45); reviewers' bare Fold 7s kept 45–67 %, median about 52 % (D5.8, L11.18). So they bound the first minutes only. By L7.2's break-even a GPU-bound 60 needs about 115 fps from a cool start at 52 %, and 3x draws 2.25 times 2x's pixels (D19.36): on a warm bare phone 3x is the first arm at risk. |
+| L19.9 | D19.28, D19.30, D5.8, D11.45, L11.18, L7.2, D19.36 | The same-chip Dolphin figures come from a fan-cooled, plugged-in handheld that kept 94.1 % of its best GPU score over 20 minutes (D11.45); reviewers' bare Fold 7s kept 45–67 %, median about 52 % (D5.8, L11.18). So they bound the first minutes only. By L7.2's break-even a GPU-bound 60 needs about 115 fps from a cool start at 52 %, and 3x draws 2.25 times 2x's pixels (D19.36): on a warm bare phone 3x is the first arm at risk. Refined by L19.49. |
 | L19.10 | D19.29, D19.34 | The Turnip readings point both ways: a same-chip pair that changed backend, driver and maybe resolution at once, and a Retroid Pocket 6 tester for whom Turnip 'sometimes caused more glitches than it fixed'. Neither tells what Turnip does for NFL Street here. |
 | L19.11 | D19.31, D19.32, D19.20 | Some Dolphin games may be held by the CPU or the driver rather than by heat (the note's reading of Monster Hunter Tri), and NFL Street 2 has no figure on any Android device, only a clean Windows report. So 60 is a target here, not an expectation. |
 | L19.12 | D19.36 | On Turnip, 2x fits in 2 tiles, so no binning pass, while 3x needs 3 or 4: a Turnip arm at 3x adds a binning pass the 2x arm lacks (computed from an assumed frame size, not measured). |

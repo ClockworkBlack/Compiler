@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,256 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,239 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -11,7 +11,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `README.md` | 14,427 | 14,784 | 357 | **full** |
 | `01-routes.md` | 54,668 | 57,344 | 2,676 | **full** |
 | `01-routes.2.md` | 10,316 | 57,344 | 47,028 |  |
-| `02-recompiled-ports.md` | 56,335 | 57,344 | 1,009 | **full** |
+| `02-recompiled-ports.md` | 56,355 | 57,344 | 989 | **full** |
 | `02-recompiled-ports.2.md` | 3,769 | 57,344 | 53,575 |  |
 | `03-ocarina-runner.md` | 50,935 | 57,344 | 6,409 |  |
 | `03-ocarina-runner.2.md` | 30,447 | 57,344 | 26,897 |  |
@@ -65,13 +65,13 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `17-gamenative-settings.md` | 58,506 | 57,344 | -1,162 | **full** |
 | `17-gamenative-settings.2.md` | 36,718 | 57,344 | 20,626 |  |
 | `18-banana-native.md` | 59,060 | 57,344 | -1,716 | **full** |
-| `18-banana-native.2.md` | 57,237 | 57,344 | 107 | **full** |
+| `18-banana-native.2.md` | 57,257 | 57,344 | 87 | **full** |
 | `18-banana-native.3.md` | 56,351 | 57,344 | 993 | **full** |
 | `18-banana-native.4.md` | 56,272 | 57,344 | 1,072 | **full** |
-| `18-banana-native.5.md` | 47,142 | 57,344 | 10,202 |  |
-| `19-dolphin-and-native-ports.md` | 57,953 | 57,344 | -609 | **full** |
-| `19-dolphin-and-native-ports.2.md` | 56,535 | 57,344 | 809 | **full** |
-| `19-dolphin-and-native-ports.3.md` | 47,572 | 57,344 | 9,772 |  |
+| `18-banana-native.5.md` | 49,246 | 57,344 | 8,098 |  |
+| `19-dolphin-and-native-ports.md` | 57,972 | 57,344 | -628 | **full** |
+| `19-dolphin-and-native-ports.2.md` | 56,555 | 57,344 | 789 | **full** |
+| `19-dolphin-and-native-ports.3.md` | 49,707 | 57,344 | 7,637 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
 | `20-measurement.2.md` | 55,518 | 57,344 | 1,826 | **full** |
 | `research/STATE.md` | 30,168 | 32,768 | 2,600 |  |
@@ -85,24 +85,24 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |
 |---|---|---|---|---|---|---|
 | 1 | 6 | 5 · 1 · 0 | 2026-12-04-queue-labels (6) | 49,704 B | - | D1.5, D1.9, D1.14, D1.16 |
-| 2 | 15 | 11 · 2 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (5), pool (3) | 54,584 B | - | D2.9, D2.22, D2.34, C2.7 |
-| 3 | 19 | 13 · 2 · 4 | 2026-12-04-queue-labels (18), 2026-12-04-queue (1) | 33,306 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, D3.21, L3.15 … |
+| 2 | 15 | 11 · 2 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (5), pool (3) | 54,564 B | - | D2.9, D2.22, D2.34, C2.7 |
+| 3 | 18 | 12 · 2 · 4 | 2026-12-04-queue-labels (17), 2026-12-04-queue (1) | 33,306 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, D3.21, L3.15 … |
 | 4 | 5 | 3 · 1 · 1 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 40,730 B | - | D4.2, D4.4, D4.14, C4.2, B4.10 |
-| 5 | 69 | 16 · 20 · 31 | 2026-12-04-queue-labels (40), 2026-12-04-queue (10), 2026-12-04-gemini-research (7) | 25,053 B | 1 | D5.3, D5.8, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24 … |
-| 6 | 6 | 1 · 2 · 3 | 2026-12-04-queue-labels (5), 2026-12-04-queue (1) | 13,712 B | - | D6.2, C6.1, C6.2 |
-| 7 | 41 | 14 · 12 · 15 | 2026-12-04-queue-labels (34), 2026-12-04-queue (4), 2026-12-05-expert-measurement-gaps (2) | 2,339 B | 1 | D7.5, D7.11, D7.12, D7.14, D7.15, D7.23, D7.25, D7.26 … |
+| 5 | 68 | 16 · 19 · 31 | 2026-12-04-queue-labels (39), 2026-12-04-queue (10), 2026-12-04-gemini-research (7) | 25,053 B | 1 | D5.3, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24, D5.25 … |
+| 6 | 5 | 1 · 1 · 3 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 13,712 B | - | D6.2, C6.2 |
+| 7 | 40 | 14 · 11 · 15 | 2026-12-04-queue-labels (33), 2026-12-04-queue (4), 2026-12-05-expert-measurement-gaps (2) | 2,339 B | 1 | D7.5, D7.11, D7.12, D7.14, D7.15, D7.23, D7.25, D7.26 … |
 | 8 | 14 | 10 · 2 · 2 | 2026-12-04-queue (8), 2026-12-04-queue-labels (5), pool (1) | 32,746 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9, C8.6 … |
 | 9 | 9 | 2 · 5 · 2 | 2026-12-04-queue-labels (5), 2026-12-04-queue (2), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 36 | 14 · 8 · 14 | 2026-12-04-queue-labels (21), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 7,943 B | 1 | D10.14, D10.17, D10.19, D10.20, D10.28, D10.38, D10.51, D10.55 … |
-| 11 | 44 | 13 · 9 · 22 | 2026-12-04-queue-labels (27), 2026-12-04-queue (8), 2026-12-05-fold7-reads (5) | 52,305 B | - | D11.6, D11.7, D11.10, D11.12, D11.32, D11.34, D11.35, D11.36 … |
-| 12 | 220 | 209 · 5 · 6 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (91), 2026-12-04-queue-labels (23) | 52,753 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.11, D12.12, D12.15, D12.16 … |
+| 11 | 43 | 13 · 8 · 22 | 2026-12-04-queue-labels (26), 2026-12-04-queue (8), 2026-12-05-fold7-reads (5) | 52,305 B | - | D11.6, D11.7, D11.10, D11.12, D11.32, D11.34, D11.35, D11.36 … |
+| 12 | 219 | 209 · 4 · 6 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (90), 2026-12-04-queue-labels (23) | 52,753 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.11, D12.12, D12.15, D12.16 … |
 | 13 | 113 | 97 · 6 · 10 | 2026-12-04-queue (92), pool (12), 2026-12-04-queue-labels (9) | 35,045 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
 | 14 | 155 | 119 · 12 · 24 | 2026-12-04-queue (134), 2026-12-04-queue-labels (12), pool (8) | 47,197 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 16 | 10 · 3 · 3 | 2026-12-04-queue (8), 2026-12-04-queue-labels (7), pool (1) | 30,908 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |
 | 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (4), pool (4) | 24,152 B | - | D16.20, D16.23 |
 | 17 | 7 | 6 · 0 · 1 | 2026-12-04-queue (5), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
-| 18 | 57 | 33 · 10 · 14 | 2026-12-04-queue-labels (41), pool (10), 2026-12-04-queue (6) | 10,658 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.32 … |
-| 19 | 306 | 268 · 27 · 11 | 2026-12-04-queue (278), 2026-12-04-queue-labels (27), pool (1) | 9,972 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
+| 18 | 53 | 30 · 9 · 14 | 2026-12-04-queue-labels (37), pool (10), 2026-12-04-queue (6) | 8,534 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.32 … |
+| 19 | 293 | 267 · 15 · 11 | 2026-12-04-queue (266), 2026-12-04-queue-labels (26), pool (1) | 7,798 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,727 B (full) | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
@@ -134,18 +134,16 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
 | C5.13 | replaced | JAO7, KWL1, TAD27, TAL1, TAO3, TAO4 … (8) | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
-| O19.2 | live | QKL1, QOL1, QTL1, QUD15, QUL2, QUL3 … (8) | NFL Street's three A/Bs, one change per cool session: 2x against 3x, Vulkan against OpenGL, then GPU Driver Default against a current Turnip (S19.3). |
 | D12.46 | live | KBD16, KCD21, TXD12, WLD17, WMD12, WMD2 … (7) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
 | D13.23 | partly replaced | UYD2, VTD1, VTL1, VTO1, VXD23, VXD30 … (7) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, |
 | C14.4 | live | JML1, JMO1, QEO2, VND5, VOD1, VQD4 … (7) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
 | D19.31 | live | KGD1, QUD32, QVD29, QWD21, QYD3, QZD5 … (7) | Not found: a Dolphin run of any game on a Fold 7, a run of NFL Street 2 on any Android device, a sustained Dolphin, PSP or PS2 figure from a bare 8 Elite phone, |
 | B14.5 | live | VDL1, VDO1, VED22, VED3, VOD19, ZED19 | Package an ARM64EC or ARM64X build of upstream DXVK (ARM64X: package-release.sh --build-arm64x) as a GameNative .wcp in CI, for an A/B against the x86-64 build  |
-| D19.7 | live | QTD33, QTL3, QUD27, QYD2, QYD4, QYD7 | 2609b is Dolphin's newest release on 3 December 2026; its tag is dated the evening of 7 November in the tagger's time, 01:16 UTC on 8 November (one release). Re |
-| D19.55 | live | QKD7, QOD25, QTD23, QTL1, QUL3, QWD26 | Dolphin's own file for NFL Street 2, GN7.ini (GN7E69, GN7P69), differs by version. In 2606 to 2609b it turns EFB access on ('Avoids broken custom character port |
 | C7.1 | live | JED2, JEL1, QAO2, TAL1, TAO4 | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) Refined by C20.6. |
 | D14.6 | live | VFD24, VOD10, VOD11, ZDD16, ZDL1 | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.22 | live | VCD12, VJL2, VKL3, ZEL1, ZFD7 | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | S14.1 | live | VBO1, VKO1, VLO2, VMO1, VNO2 | DXVK_LOG_LEVEL=info, for one run Refined by D14.265. |
+| D19.7 | live | QTD33, QUD27, QYD2, QYD4, QYD7 | 2609b is Dolphin's newest release on 3 December 2026; its tag is dated the evening of 7 November in the tagger's time, 01:16 UTC on 8 November (one release). Re |
 | D19.10 | live | QOD5, QUD36, QVD24, XTD1, XTL1 | The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or  |
 | D19.13 | live | QKD22, QOD9, QPD13, QUD35, XTL1 | With Turnip loaded, 2609b maps the driver to Mesa/freedreno and no work-around names freedreno: 32-bit float depth instead of the 24-bit substitute, and no colo |
 | D19.14 | live | QUD22, QUD35, QUD39, QVD13, QZD16 | Dolphin's Qualcomm entries for the system driver, for every version: on Vulkan broken 32-bit depth clears (so a 24-bit depth buffer, losing accuracy), a broken  |
@@ -159,9 +157,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D12.15 | live | UJD11, UND6, WMD6, WML1 | The only native mesh path and ray-tracing pipelines for Turnip are airidosas252's patches, built on an X2-90 and partly an Adreno 840, never tried on an A830; t |
 | D14.21 | live | VOD13, ZAD2, ZDL1, ZFD18 | Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timel |
 | D14.30 | live | JGD8, JGD9, VED20, VND12 | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
-| D18.3 | live | KQD14, KQL1, KSD2, NTD1 | Versions: v0.3.54 (28 Nov) is v0.3.51's code plus the hand-over notice, the last release under the current key, which v0.3.55-preview (28 Nov) shares. The new t |
-| D19.2 | live | QKL1, QVD25, QYL1, UPD2 | Some Qualcomm drivers 'miscompile specialized TEV pixel shaders when color input A or B is Zero', which gives wrong colours. Dolphin 2609b ('Second hotfix for 2 |
 | D19.16 | live | QKD16, QPD5, QTD14, QTD15 | 2609b for Android starts on OpenGL, because that backend is added to the list first (the 'we prefer OpenGL' comment is on master only). Only the OpenGL backend  |
+| D19.55 | live | QKD7, QOD25, QTD23, QWD26 | Dolphin's own file for NFL Street 2, GN7.ini (GN7E69, GN7P69), differs by version. In 2606 to 2609b it turns EFB access on ('Avoids broken custom character port |
 | D19.56 | live | QWD12, QWL2, UPD7, UPL1 | Dolphin's Android manifest declares `android:isGame="true"` and no `android:appCategory` at tag 2603a (line 45), the installed release, and at 2609b (line 46). |
 | D2.9 | partly replaced | UXL1, VVD2, VXD23 | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so F |
 | D5.30 | partly replaced | TAL1, TAO4, TDL4 | **Partly replaced by D5.193: on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew its CPU cap row, and `f7 heat log` judges heat by thermal sta |
@@ -172,4 +169,7 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D11.12 | partly replaced | FRD19, FRL4, JCO2 | **Partly replaced by D11.107: the adb shell reads the GPU's clock and cap as `clock_mhz` and `max_clock_mhz`; only `gpuclk` is refused.** Was: "Apps read the GP |
 | D12.63 | live | WMD6, WML1, WUD17 | StevenMXZ's builds of 30 Sep to 7 Nov took Mesa main's head; the plain A8xx recipe adds five common KGSL and A8XX fixes (a zero-timeout poll among them), whiteb |
 | D12.64 | live | NED2, WMD6, WML1 | That gen8 stack turns 128-wide waves on, forces nocb and adds DECK_EMU; its pipeline hack turns per-sample interpolation off on every GPU (its A830 test is alwa |
-| C12.2 | live | VIL2, YWD1, YWL1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
+| D13.18 | live | UYL2, VUD16, VXD5 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
+| D13.35 | live | UYD5, UYO1, XLL2 | GameNative's Proton builds add, by their release notes: one SDK 28 build that supports 16 KB pages; userspace ntsync (ntsync-android) that prefers `/dev/ntsync` |
+| D14.15 | live | VBO1, VKD18, ZAD4 | The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the p |
+| D14.19 | live | VHD7, VND20, XOL2 | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |

@@ -34,7 +34,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** JSON object: `schema`, `id`, `title`, `category`, `status`, `user_supplied`, `paths`, `ab_tests`, `targets`, `known_issues`, `observability`, `evidence` …
 - **Labels used:** [inferred]
-- **Cited as a whole by:** D5.40, D5.41, D5.42, D5.55, D6.25, M6.1, D7.31, D10.15, D11.4, D11.5, D18.31, D18.32, D18.34, D18.42, D18.80
+- **Cited as a whole by:** D5.40, D5.41, D5.42, D5.55, D6.25, M6.1, D7.31, D10.15, D11.4, D11.5, D18.31, D18.32, D18.34, D18.42, D18.80, D18.397
 
 ### soh-oot-n64.json
 

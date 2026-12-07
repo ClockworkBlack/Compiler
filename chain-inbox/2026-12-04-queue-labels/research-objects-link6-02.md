@@ -1,6 +1,6 @@
 # research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
 
-> **Slice:** `research-objects-link6-02` · **Prefix:** `KQ` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines (as staged: 12 of 16) (marked `src` or `repo`)
+> **Slice:** `research-objects-link6-02` · **Prefix:** `KQ` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 12 of 16) (marked `src` or `repo`)
 
 The most important finding: Banana Native's lead maintainer answered issue #792 on 2 Dec 2026, "targeting a new release somewhen next week" (the week from 7 Dec), which the folder says nobody had done; with the two-week rule of D18.3 that puts the first release under the new key in the week of 7–13 Dec (KQD14, KQL1). Second, the phone's own run A log shows the flush-to-zero compile fix active (KQD4) and, in five stored logs, no line of the #267 3D-texture fault (KQD2). The pull-request counts behind the folder's counting methods (#661, #662) and the mesh arena's 128 MiB limit (#620) were re-read in the forge's API; #620 and #524 are still open. The kit already follows the project's new home, so the folder's last to-do is done (KQD16). Not traced: the Galaxy S25 warm start that rebuilt 3,634 pipelines in 1.5 s (KQD7).
 
@@ -26,7 +26,6 @@ The most important finding: Banana Native's lead maintainer answered issue #792 
 |---|---|---|---|---|---|
 | KQD8 | With Shaders while playing off and a library not built in full, Banana skips the draws of missing shaders for good, not only until they are translated | [doc] | report | [objects/03](../../research/objects/03-settings-profile.md), section 3 | link 18 |
 | KQD14 | Banana Native's lead maintainer answered issue #792 ("why no updates") on 2 Dec 2026: time is needed to sort out and test the last days' merges, and the new release is targeted for the following week | [doc] | src | [objects/05](../../research/objects/05-upstream-work.md), section 1 | link 18; adds to D18.3; see Corrections |
-| KQD16 | The kit already names the project's new home: `kit/watch/projects.json` watches `Wick3dPhant0m/BananaNative` (line 108) and the Ocarina manifest's `home` is the Wick3dPhant0m releases page (`kit/manifests/oot-switch2.json` line 22) | [doc] | repo | [objects/05](../../research/objects/05-upstream-work.md), section 4 | link 18; see Corrections |
 
 ## Logic
 

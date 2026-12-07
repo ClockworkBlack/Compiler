@@ -1,6 +1,6 @@
 # expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
 
-> **Slice:** `expert-dolphin-link17-02` · **Prefix:** `QO` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 20 of 28 data lines (src)
+> **Slice:** `expert-dolphin-link17-02` · **Prefix:** `QO` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 20 of 28 data lines (as staged: 20 of 28) (src)
 
 How Dolphin for Android loads a driver, saves a setting and survives a fold, re-read at the pinned tree (`44f6a703cbf2`, 3 Dec 2026). All lines belong to link 19 (Dolphin), not to link 17. The key finding: ordinary settings save at once (since `82c86221`, 29 Oct 2025, so in 2609a and 2609b), but choosing a GPU Driver writes `DriverLibName` without that save, so the choice reaches the INI only when the settings screen closes with Back; this confirms, at the source, the half of the Odin 3 tester's report about the driver that chain D19.12 left unchecked, and contradicts the half about the backend. Also new: folding or unfolding the Fold 7 recreates Dolphin's game screen with the emulation paused and resumed, not restarted; Dolphin's GPU Driver dialog shows the phone's system driver as "0.800.39", not 512.800.39; and since 2 Dec master no longer checks the GPU kernel device for custom drivers.
 
@@ -63,7 +63,6 @@ How Dolphin for Android loads a driver, saves a setting and survives a fold, re-
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| QOL1 | In the Turnip arm of S19.3, install the driver, then leave Graphics Settings with Back before starting the game, and confirm "Successfully loaded driver" in the Host GPU log; otherwise the arm may run on Qualcomm's driver without notice | QOD3, QOD16, D19.12 | link 19: S19.3, O19.2 |
 | QOL2 | A fold or unfold during an NFL Street session pauses and resumes the game on a new surface and swap chain; a timed floor run must stay on one screen, and a run that folds is void | QOD11, QOD23, C5 cool-start rules | link 19, link 7 |
 
 ## Open items
