@@ -30,3 +30,4 @@ L12.6	ok	src: mesa git log at the pin (791d6d0faf "Implement QCTDD10982019 for g
 L12.14	ok	src: mesa git show 82b868960e (authored 10 Apr, committed 23 Sep 2026) and no noconform in src/freedreno at d6cc2dc; chain show D12.37, D12.41, D17.9, D12.33, D12.181	none	none
 L12.18	ok	chain show D12.49, D12.50, D12.51, D12.58, L11.45 (it says it partly replaces L12.18), D11.106	none	none
 L12.23	ok	chain show D12.54, D12.353, D15.59, D12.55 (partly replaced by D12.107, which L12.23 names), D12.107, D12.344	none	none
+L12.24	ok	src: mesa src/freedreno/vulkan/tu_autotune.cc:270-301 (TU_AUTOTUNE_ALGO read before drirc.perf.autotune_algo), src/util/xmlconfig.c:1040-1060 (environment wins over a conf entry, outside WITH_XMLCONFIG) at the pin; chain show D12.88, D15.15, D12.196 (its Refined-by mark fits)	none	none
