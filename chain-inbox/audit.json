@@ -2919,27 +2919,6 @@
    "from": ""
   },
   {
-   "id": "QMD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link16.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's minimum Android at the pin is `minSdk = 24` (Android 7.0)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.6 (read in `build.gradle.kts`)",
-   "belongs_to": "link 19: no constraint on the Fold 7",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QND6",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -4970,56 +4949,10 @@
    "from": ""
   },
   {
-   "id": "QYD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "From June 2026 Dolphin bounded sizes and offsets read from untrusted input (GCZ, DOL and ELF loaders, NetPlay LZO and packets, NAND import, save-state LZO, restored FIFO pointers `f5438ce0`, FIFO-log updates `a95137ad`); the 2609 report counts more than ten security reports in 2026 and attributes the rise to AI-assisted scanning. `f5438ce0` and `a95137ad` are not in tag 2609.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.9",
-   "belongs_to": "link 19; new: NFL Street Reborn images and save states come from a mod; 2609b lacks the latest bounds checks",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QYD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.15: compare before folding in"
-   ],
-   "text": "Open Dolphin pull requests on 3 Dec 2026 that bear on the phone: #14819 (fixed versions for old Adreno bugs), #15076 (driver meta.json with missing fields), #14483 (an Android Vulkan crash moving from windowed to full screen), #13495 ('Sync to Host Refresh Rate', RFC), #15032 (Immediately Present XFB falls back to normal presentation when no XFB copy happened). Only titles and dates were read.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 6",
-   "belongs_to": "link 19; adds to D19.15",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "QYD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5040,7 +4973,7 @@
    "id": "QYD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5058,80 +4991,10 @@
    "from": ""
   },
   {
-   "id": "QYD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L19.4: compare before folding in"
-   ],
-   "text": "A driver bug that changes Dolphin's generated shader text but no `ShaderHostConfig` bit is not part of any shader-cache file name (`GetDiskShaderCacheFileName()`); `BUG_BROKEN_TEV_COLOR_ZERO` is such a bug, so a cache made without it is reused with it until cleared (the note's inference).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), \"Invariants\"",
-   "belongs_to": "link 19; adds to L19.4: after a driver A/B, delete the game's specialised caches before judging colours",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QYL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The 2609b release that C19.1 asks for carries the TEV workaround and the driver-version fetch, but not the master-only changes of Oct–Dec 2026 (security bounds, hotkey battery fix, cheaper logging, Mali and any-vendor drivers); none of those changes a reason to pick a development build over 2609b for NFL Street.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; supports C19.1",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.1",
-    "D19.2"
-   ],
-   "from": "QYD2, QYD7, QYD11, QYD18, D19.2, C19.1, QWD6"
-  },
-  {
-   "id": "QYL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "By Dolphin's quarterly cadence a 2612 release is due about now; it will carry the master-only changes and possibly #14819, which D19.15 and L19.19 say changes Qualcomm workarounds; a release after 2609b needs its Qualcomm entries re-read before it replaces 2609b on the phone.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to C19.3",
-   "links": [
-    19
-   ],
-   "touches": [
-    "C19.3",
-    "D19.15",
-    "L19.19"
-   ],
-   "from": "QYD4, QYD20, D19.15, L19.19"
-  },
-  {
    "id": "QYO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5166,52 +5029,10 @@
    "from": ""
   },
   {
-   "id": "QZD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `847ac88a` ('Android: Allow custom drivers regardless of GPU vendor') only deletes code: 77 lines out of `GpuDriverHelper.kt`, `GpuDriver.cpp` and `VulkanLoader.cpp`; for Adreno it changes nothing but the removal of the unused clock hook.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), \"Pitfalls\"",
-   "belongs_to": "link 19; agrees with QYD10",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QZD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Merge dates in the Dolphin clone: `847ac88a` by `6b78bcf3` on 2 Dec 2026, the day before the pin; `5e03c37c` (the Android menu hotkey) by `1c5badad` on 29 Nov 2026, four days before it; `4fb368cf` (draw calls split into commit and render steps) by `d182533d` on 1 Nov; `44a1e006` (Jit64 register cache) on 25 Nov; `19018c42` (cubeb update, with `126e725e` 'CMake: Set up FetchContent for Externals') on 15 Nov. None is in tag 2609.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), \"In flux at the pin\"",
-   "belongs_to": "link 19; corrects the note's 'six days before' for `5e03c37c`",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QZD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5232,7 +5053,7 @@
    "id": "QZD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5254,73 +5075,10 @@
    "from": ""
   },
   {
-   "id": "QZD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since `c3be0495` (first in 2509) Dolphin for Android always pauses when the app goes to the background: `EmulationFragment.onPause()` overrides the RetroAchievements pause restriction, while a pause from the in-game menu still obeys it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.4",
-   "belongs_to": "link 19; new: switching apps on the Fold 7 pauses NFL Street, which 2609b has",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QZD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`480968f0` (in tag 2609) stops `EmulationFragment` from restoring its temporary save state while NetPlay is launching; its message says that after process death the game resumes single-player and that NetPlay drifts further out of sync with each rotation.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.4",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QZD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's `AndroidManifest.xml` declares `EmulationActivity` with no `android:configChanges`, so a rotation or a fold recreates the activity and reruns its restore path.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.4",
-   "belongs_to": "link 19; new: folding or unfolding the Fold 7 mid-game recreates Dolphin's emulation screen",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QZD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5341,7 +5099,7 @@
    "id": "QZD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5362,7 +5120,7 @@
    "id": "QZD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5383,7 +5141,7 @@
    "id": "QZD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5404,7 +5162,7 @@
    "id": "QZD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5425,7 +5183,7 @@
    "id": "QZD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5450,7 +5208,7 @@
    "id": "QZD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5471,7 +5229,7 @@
    "id": "QZD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5492,7 +5250,7 @@
    "id": "QZD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5513,7 +5271,7 @@
    "id": "QZD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5534,7 +5292,7 @@
    "id": "QZD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5552,32 +5310,10 @@
    "from": ""
   },
   {
-   "id": "QZL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A first NFL Street session on the Fold 7 should fold and unfold once right after the game starts, and once mid-game: each recreates Dolphin's emulation screen, and the restore path behind it has broken before.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19; adds to O19.1 (the first run)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.31",
-    "O19.1"
-   ],
-   "from": "QZD9, QZD10, D19.31"
-  },
-  {
    "id": "QZO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:65",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17093,36 +16829,10 @@
    "from": "a desk read"
   },
   {
-   "id": "KGD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.31, D19.33: compare before folding in"
-   ],
-   "text": "Report 01: the original NFL Street 1–3 (2004–2006) play well on the Fold 7 class of chip through NetherSX2 or ARMSX2 (PS2), Dolphin (GameCube) or PPSSPP (PSP), from discs the owner dumps; no device or frame rate is given for these games.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), \"TL;DR\"",
-   "belongs_to": "link 19; adds to D19.33 (PPSSPP and ARMSX2 on an AYN Odin 3 Portal) and D19.31 (no NFL Street run on any Android device)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.31",
-    "D19.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "KGD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17147,7 +16857,7 @@
    "id": "KGD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17173,7 +16883,7 @@
    "id": "KGD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17200,7 +16910,7 @@
    "id": "KGD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17226,7 +16936,7 @@
    "id": "KGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -28416,7 +28126,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 38,
+   "staged": 37,
    "nothing to fold in": 6
   },
   "kit/wine": {
@@ -28542,7 +28252,7 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 65,
+   "staged": 62,
    "nothing to fold in": 1
   },
   "expert/dxvk": {

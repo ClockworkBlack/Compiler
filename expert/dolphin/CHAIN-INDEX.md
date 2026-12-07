@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 201; not cited yet: 66.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 65 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 204; not cited yet: 63.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 62 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -328,14 +328,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.6 Build system and dependencies | (by its parent section) |
 | · 4.7 The desktop user interface | (by its parent section) |
 | · 4.8 Tooling and tests | (by its parent section) |
-| · 4.9 The security wave | (by its parent section) |
+| · 4.9 The security wave | D19.360, D19.361, D19.362 |
 | · 4.10 Project policy | D19.131, D19.155 |
-| 5. Per release: notable changes between tags | D19.351 |
-| 6. Open at the pin: pull requests that show direction | **not cited yet**; staged as QYD20, QYD21 |
+| 5. Per release: notable changes between tags | D19.351, D19.361, D19.362 |
+| 6. Open at the pin: pull requests that show direction | D19.363 |
 | 7. Who works on what (2026, non-merge commits) | **not cited yet**; staged as QYD22 |
 | 8. What to watch on a recent Snapdragon phone | D19.142, D19.143, D19.144 |
 | Invariants | **not cited yet**; staged as QYD23 |
-| Pitfalls | **not cited yet**; staged as QZD1, QZD2 |
+| Pitfalls | D19.364 |
 | How to check | **not cited yet**; staged as expert-dolphin-link19-10 |
 | In flux at the pin | **not cited yet**; staged as QZD3, QZD4 |
 | Terms | **not cited yet**; staged as expert-dolphin-link19-10 |
@@ -355,7 +355,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.1 A configuration setting, end to end | D19.129, D19.130 |
 | · 3.2 A graphics driver workaround | D19.139, D19.145, D19.146 |
 | · 3.3 Using a Vulkan extension | D19.147, D19.148 |
-| · 3.4 An Android lifecycle fix | **not cited yet**; staged as QZD10, QZD8, QZD9 |
+| · 3.4 An Android lifecycle fix | D19.365, D19.366 |
 | · 3.5 An Android storage or file-access fix | **not cited yet**; staged as QZD10, QZD11, QZD12 |
 | · 3.6 A build-system or dependency update | D19.84, D19.85, D19.86, D19.87 |
 | · 3.7 A unit test for a host-side utility | **not cited yet**; staged as QZD10, QZD13, QZD14 |

@@ -764,7 +764,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link2.md
 

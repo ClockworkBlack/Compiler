@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 517,
-  "logic": 46,
+  "data": 507,
+  "logic": 43,
   "open": 147,
-  "checked_src": 266,
+  "checked_src": 259,
   "checked_repo": 26,
   "contradictions": 5
  },
@@ -858,32 +858,6 @@
      ],
      "source_text": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), \"Invariants\" (it gives the count, not the × 2)",
      "belongs_to": "link 19: a build from a shallow clone has a far lower version code than an installed official 2609b and will not install over it [inferred]",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QMD13",
-     "kind": "D",
-     "line": 21,
-     "text": "Dolphin's minimum Android at the pin is `minSdk = 24` (Android 7.0)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/11-recipes-and-pitfalls.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 160
-      }
-     ],
-     "source_text": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.6 (read in `build.gradle.kts`)",
-     "belongs_to": "link 19: no constraint on the Fold 7",
      "links": [
       19
      ],
@@ -7105,63 +7079,9 @@
      "contradicts": []
     },
     {
-     "id": "QYD18",
-     "kind": "D",
-     "line": 42,
-     "text": "From June 2026 Dolphin bounded sizes and offsets read from untrusted input (GCZ, DOL and ELF loaders, NetPlay LZO and packets, NAND import, save-state LZO, restored FIFO pointers `f5438ce0`, FIFO-log updates `a95137ad`); the 2609 report counts more than ten security reports in 2026 and attributes the rise to AI-assisted scanning. `f5438ce0` and `a95137ad` are not in tag 2609.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "4.9",
-       "heading": "",
-       "found_at_line": 153
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.9",
-     "belongs_to": "link 19; new: NFL Street Reborn images and save states come from a mod; 2609b lacks the latest bounds checks",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QYD20",
-     "kind": "D",
-     "line": 43,
-     "text": "Open Dolphin pull requests on 3 Dec 2026 that bear on the phone: #14819 (fixed versions for old Adreno bugs), #15076 (driver meta.json with missing fields), #14483 (an Android Vulkan crash moving from windowed to full screen), #13495 ('Sync to Host Refresh Rate', RFC), #15032 (Immediately Present XFB falls back to normal presentation when no XFB copy happened). Only titles and dates were read.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 249
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 6",
-     "belongs_to": "link 19; adds to D19.15",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.15"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QYD21",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Dolphin had 502 open pull requests on 3 Dec 2026; #12035 ('closed-loop latency control for Vulkan vsync') has been open since 6 Jul 2023.",
      "label": "[doc]",
      "labels": [
@@ -7187,7 +7107,7 @@
     {
      "id": "QYD22",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "Dolphin's most active 2026 authors: Jordan Woyak (205 non-merge commits), JosJuice (143), Joshua Vandaële (90); in `Source/Android/` Tom Pratt (55), Simonx22 (30), JosJuice (25); in the Vulkan back end JosJuice (3) and one each by eight others.",
      "label": "[doc]",
      "labels": [
@@ -7211,76 +7131,9 @@
      "contradicts": []
     },
     {
-     "id": "QYD23",
-     "kind": "D",
-     "line": 46,
-     "text": "A driver bug that changes Dolphin's generated shader text but no `ShaderHostConfig` bit is not part of any shader-cache file name (`GetDiskShaderCacheFileName()`); `BUG_BROKEN_TEV_COLOR_ZERO` is such a bug, so a cache made without it is reused with it until cleared (the note's inference).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "Invariants",
-       "found_at_line": 302
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), \"Invariants\"",
-     "belongs_to": "link 19; adds to L19.4: after a driver A/B, delete the game's specialised caches before judging colours",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "L19.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QYL1",
-     "kind": "L",
-     "line": 52,
-     "text": "The 2609b release that C19.1 asks for carries the TEV workaround and the driver-version fetch, but not the master-only changes of Oct–Dec 2026 (security bounds, hotkey battery fix, cheaper logging, Mali and any-vendor drivers); none of those changes a reason to pick a development build over 2609b for NFL Street.",
-     "from_chain": [
-      "C19.1",
-      "D19.2"
-     ],
-     "from_staged": [
-      "QWD6",
-      "QYD2",
-      "QYD7",
-      "QYD11",
-      "QYD18"
-     ],
-     "belongs_to": "link 19; supports C19.1",
-     "links": [
-      19
-     ]
-    },
-    {
-     "id": "QYL3",
-     "kind": "L",
-     "line": 53,
-     "text": "By Dolphin's quarterly cadence a 2612 release is due about now; it will carry the master-only changes and possibly #14819, which D19.15 and L19.19 say changes Qualcomm workarounds; a release after 2609b needs its Qualcomm entries re-read before it replaces 2609b on the phone.",
-     "from_chain": [
-      "D19.15",
-      "L19.19"
-     ],
-     "from_staged": [
-      "QYD4",
-      "QYD20"
-     ],
-     "belongs_to": "link 19; adds to C19.3",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QYO1",
      "kind": "O",
-     "line": 59,
+     "line": 54,
      "text": "What 2609b holds beyond tag 2609, by commit",
      "how": "Fetch tag 2609b from GitHub into the Dolphin clone (`git fetch origin tag 2609b`) and list `git log refs/tags/2609..refs/tags/2609b --oneline`",
      "needs": "network access to GitHub",
@@ -7635,61 +7488,9 @@
      "contradicts": []
     },
     {
-     "id": "QZD2",
-     "kind": "D",
-     "line": 36,
-     "text": "Dolphin's `847ac88a` ('Android: Allow custom drivers regardless of GPU vendor') only deletes code: 77 lines out of `GpuDriverHelper.kt`, `GpuDriver.cpp` and `VulkanLoader.cpp`; for Adreno it changes nothing but the removal of the unused clock hook.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 310
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), \"Pitfalls\"",
-     "belongs_to": "link 19; agrees with QYD10",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QZD3",
-     "kind": "D",
-     "line": 37,
-     "text": "Merge dates in the Dolphin clone: `847ac88a` by `6b78bcf3` on 2 Dec 2026, the day before the pin; `5e03c37c` (the Android menu hotkey) by `1c5badad` on 29 Nov 2026, four days before it; `4fb368cf` (draw calls split into commit and render steps) by `d182533d` on 1 Nov; `44a1e006` (Jit64 register cache) on 25 Nov; `19018c42` (cubeb update, with `126e725e` 'CMake: Set up FetchContent for Externals') on 15 Nov. None is in tag 2609.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/10-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 332
-      }
-     ],
-     "source_text": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), \"In flux at the pin\"",
-     "belongs_to": "link 19; corrects the note's 'six days before' for `5e03c37c`",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QZD4",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "Dolphin's security fixes went on after the pin: pull request #15083 ('Netplay: zero-initialize packet-relay structs') was opened on 3 Dec 2026; three bounds fixes merged in November 2026.",
      "label": "[doc]",
      "labels": [
@@ -7715,7 +7516,7 @@
     {
      "id": "QZD5",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "The 2026 note read no hotfix diff and no open pull request's diff, and measured nothing on the phone.",
      "label": "[doc]",
      "labels": [
@@ -7741,87 +7542,9 @@
      "contradicts": []
     },
     {
-     "id": "QZD8",
-     "kind": "D",
-     "line": 40,
-     "text": "Since `c3be0495` (first in 2509) Dolphin for Android always pauses when the app goes to the background: `EmulationFragment.onPause()` overrides the RetroAchievements pause restriction, while a pause from the in-game menu still obeys it.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/11-recipes-and-pitfalls.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 124
-      }
-     ],
-     "source_text": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.4",
-     "belongs_to": "link 19; new: switching apps on the Fold 7 pauses NFL Street, which 2609b has",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QZD9",
-     "kind": "D",
-     "line": 41,
-     "text": "`480968f0` (in tag 2609) stops `EmulationFragment` from restoring its temporary save state while NetPlay is launching; its message says that after process death the game resumes single-player and that NetPlay drifts further out of sync with each rotation.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/11-recipes-and-pitfalls.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 124
-      }
-     ],
-     "source_text": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.4",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QZD10",
-     "kind": "D",
-     "line": 42,
-     "text": "Dolphin's `AndroidManifest.xml` declares `EmulationActivity` with no `android:configChanges`, so a rotation or a fold recreates the activity and reruns its restore path.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/11-recipes-and-pitfalls.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 124
-      }
-     ],
-     "source_text": "[expert/dolphin/11](../../expert/dolphin/11-recipes-and-pitfalls.md), section 3.4",
-     "belongs_to": "link 19; new: folding or unfolding the Fold 7 mid-game recreates Dolphin's emulation screen",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QZD11",
      "kind": "D",
-     "line": 43,
+     "line": 38,
      "text": "`b1e360e1` (first in tag 2609, so in 2609b) repaired a crash loading NFC figures: `GetContent()` URIs did not grant the write access the native `r+b` open needs; the fix returned to `OpenDocument()` and replaced a `!!` with a check and a toast.",
      "label": "[doc]",
      "labels": [
@@ -7847,7 +7570,7 @@
     {
      "id": "QZD12",
      "kind": "D",
-     "line": 44,
+     "line": 39,
      "text": "Since `9883235c` (first in 2512) `DirectIOFile` refuses to create a file on a `content://` path (`ASSERT_MSG` 'DirectIOFile doesn't support creating SAF files', then failure); files under the Storage Access Framework are created by the system picker.",
      "label": "[doc]",
      "labels": [
@@ -7873,7 +7596,7 @@
     {
      "id": "QZD13",
      "kind": "D",
-     "line": 45,
+     "line": 40,
      "text": "Every Dolphin unit test is an OBJECT library linked into one `tests` executable by `add_dolphin_test()`; the `unittests` target builds it and runs `ctest --output-on-failure` (`Source/UnitTests/CMakeLists.txt`).",
      "label": "[doc]",
      "labels": [
@@ -7899,7 +7622,7 @@
     {
      "id": "QZD14",
      "kind": "D",
-     "line": 46,
+     "line": 41,
      "text": "The recipe's test exemplars by release: `46369ef1` (AtomicMutex, SpinMutex) first in 2512, `1d9e4751` (TransferableSharedMutex) first in 2603, `17d24c62` (SPSCQueue) and `3c72f4d5` (a test made independent) master-only; the Visual Studio files a pre-2026 example names were removed by `707d3c7a` (in 2609).",
      "label": "[doc]",
      "labels": [
@@ -7925,7 +7648,7 @@
     {
      "id": "QZD15",
      "kind": "D",
-     "line": 47,
+     "line": 42,
      "text": "Dolphin requires clang-format 19.1 (`Contributing.md`); `Tools/lint.sh` refuses another major version without `--force` and by default checks the staged changes (`--cached`); Kotlin is not linted and follows Android Studio's official Kotlin style.",
      "label": "[doc]",
      "labels": [
@@ -7951,7 +7674,7 @@
     {
      "id": "QZD16",
      "kind": "D",
-     "line": 48,
+     "line": 43,
      "text": "In `VulkanContext::Create()` Dolphin calls `InitDriverDetails()` (which calls `DriverDetails::Init()`) before `CreateDevice()`, which calls `SelectDeviceExtensions()`; so a workaround gate may decide which device extensions are enabled.",
      "label": "[doc]",
      "labels": [
@@ -7979,7 +7702,7 @@
     {
      "id": "QZD17",
      "kind": "D",
-     "line": 49,
+     "line": 44,
      "text": "No commit message in the pinned Dolphin clone contains 🤖 (`git log --format=%s`: 0); `AGENTS.md` was three weeks old at the pin.",
      "label": "[doc]",
      "labels": [
@@ -8005,7 +7728,7 @@
     {
      "id": "QZD18",
      "kind": "D",
-     "line": 50,
+     "line": 45,
      "text": "None of the recipe note's commands was run on the owner's Chromebook.",
      "label": "[doc]",
      "labels": [
@@ -8031,7 +7754,7 @@
     {
      "id": "QZD19",
      "kind": "D",
-     "line": 51,
+     "line": 46,
      "text": "Dolphin's Android native code is built `RelWithDebInfo` (`build.gradle.kts`), and debug-level log lines exist only with `_DEBUG` or `DEBUGFAST` (`Common/Logging/Log.h`), so the Android release writes no debug-level log lines.",
      "label": "[doc]",
      "labels": [
@@ -8057,7 +7780,7 @@
     {
      "id": "QZD20",
      "kind": "D",
-     "line": 52,
+     "line": 47,
      "text": "Dolphin's 'Log Render Time to File' setting says it writes `User/Logs/render_time.txt` (Android `strings.xml`, desktop `AdvancedWidget.cpp`), but the tracker writes `render_times.txt` (`VideoCommon/PerformanceMetrics.h`).",
      "label": "[doc]",
      "labels": [
@@ -8083,7 +7806,7 @@
     {
      "id": "QZD21",
      "kind": "D",
-     "line": 53,
+     "line": 48,
      "text": "Each Dolphin note was written from the pinned tree and checked claim by claim by a second reader; note 11 had a second full pass; unread statements carry a label.",
      "label": "[doc]",
      "labels": [
@@ -8107,26 +7830,9 @@
      "contradicts": []
     },
     {
-     "id": "QZL1",
-     "kind": "L",
-     "line": 59,
-     "text": "A first NFL Street session on the Fold 7 should fold and unfold once right after the game starts, and once mid-game: each recreates Dolphin's emulation screen, and the restore path behind it has broken before.",
-     "from_chain": [
-      "D19.31"
-     ],
-     "from_staged": [
-      "QZD9",
-      "QZD10"
-     ],
-     "belongs_to": "link 19; adds to O19.1 (the first run)",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QZO1",
      "kind": "O",
-     "line": 65,
+     "line": 59,
      "text": "Whether Dolphin 2609b keeps NFL Street running smoothly through a fold and an unfold on the Fold 7",
      "how": "During the first session, fold and unfold once after boot and once in a game, and note any restart, black screen or lost state",
      "needs": "the phone, Dolphin 2609b, NFL Street Reborn",
@@ -62998,38 +62704,9 @@
    ],
    "lines": [
     {
-     "id": "KGD1",
-     "kind": "D",
-     "line": 22,
-     "text": "Report 01: the original NFL Street 1–3 (2004–2006) play well on the Fold 7 class of chip through NetherSX2 or ARMSX2 (PS2), Dolphin (GameCube) or PPSSPP (PSP), from discs the owner dumps; no device or frame rate is given for these games.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "",
-       "heading": "TL;DR",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), \"TL;DR\"",
-     "belongs_to": "link 19; adds to D19.33 (PPSSPP and ARMSX2 on an AYN Odin 3 Portal) and D19.31 (no NFL Street run on any Android device)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.31",
-      "D19.33"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KGD4",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "Retro Game Corps' Android emulator advice, as report 01 cites it: ARMSX2 as the main PS2 emulator with NetherSX2 kept for games that run better there; Vulkan on Snapdragon 8 Gen 2, Gen 3 and 8 Elite; 2x–3x internal resolution easy on an 8 Elite; PSP games at 2x–4x in PPSSPP. No device, game or frame rate named.",
      "label": "[report]",
      "labels": [
@@ -63057,7 +62734,7 @@
     {
      "id": "KGD5",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "Dolphin for Android's Import User Data (master `44f6a703`, 3 Dec 2026: `UserDataActivity.kt` `importUserData`, string `user_data_import_warning`) accepts only a zip that holds `Config/Dolphin.ini`, warns \"All existing user data will be deleted!\", deletes every file in the user directory and the game-list cache, unpacks the zip and restarts the app. It cannot add a lone `Load/Textures/GN7E69` folder.",
      "label": "[doc]",
      "labels": [
@@ -63086,7 +62763,7 @@
     {
      "id": "KGD6",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Report 02's route to the patched image: dump the owner's own US GameCube NFL Street 2 with a homebrew-enabled Wii (for example CleanRip), install Reborn's Windows launcher 3.0.40 on a PC, Mac or Steam Deck, run its first-time setup, confirm current rosters on the splash, then copy the launcher's patched image and `User/Textures/GN7E69` to the phone; after each roster update run the PC launcher again and copy both again.",
      "label": "[report]",
      "labels": [
@@ -63115,7 +62792,7 @@
     {
      "id": "KGD7",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "The ImRetroidGaming guide (17 Jan 2026, pre-3.0 Reborn), as report 02 reads it: with PlayStation button icons the mod itself swaps Square and Circle; a Bluetooth controller is mapped in Dolphin.",
      "label": "[report]",
      "labels": [
@@ -63143,7 +62820,7 @@
     {
      "id": "KGL1",
      "kind": "L",
-     "line": 32,
+     "line": 31,
      "text": "To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
      "from_chain": [
       "D19.37",

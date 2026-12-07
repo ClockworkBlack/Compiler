@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,112 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,099 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -69,10 +69,11 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.3.md` | 56,351 | 57,344 | 993 | **full** |
 | `18-banana-native.4.md` | 56,272 | 57,344 | 1,072 | **full** |
 | `18-banana-native.5.md` | 49,246 | 57,344 | 8,098 |  |
-| `19-dolphin-and-native-ports.md` | 58,400 | 57,344 | -1,056 | **full** |
-| `19-dolphin-and-native-ports.2.md` | 57,353 | 57,344 | -9 | **full** |
-| `19-dolphin-and-native-ports.3.md` | 56,228 | 57,344 | 1,116 | **full** |
-| `19-dolphin-and-native-ports.4.md` | 52,039 | 57,344 | 5,305 |  |
+| `19-dolphin-and-native-ports.md` | 58,420 | 57,344 | -1,076 | **full** |
+| `19-dolphin-and-native-ports.2.md` | 57,373 | 57,344 | -29 | **full** |
+| `19-dolphin-and-native-ports.3.md` | 56,286 | 57,344 | 1,058 | **full** |
+| `19-dolphin-and-native-ports.4.md` | 56,198 | 57,344 | 1,146 | **full** |
+| `19-dolphin-and-native-ports.5.md` | 2,886 | 57,344 | 54,458 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
 | `20-measurement.2.md` | 55,518 | 57,344 | 1,826 | **full** |
 | `research/STATE.md` | 30,168 | 32,768 | 2,600 |  |
@@ -103,7 +104,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (4), pool (4) | 24,152 B | - | D16.20, D16.23 |
 | 17 | 8 | 6 · 0 · 2 | 2026-12-04-queue (6), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
 | 18 | 51 | 29 · 8 · 14 | 2026-12-04-queue-labels (37), pool (10), 2026-12-04-queue (4) | 8,534 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.37 … |
-| 19 | 167 | 150 · 7 · 10 | 2026-12-04-queue (140), 2026-12-04-queue-labels (26), pool (1) | 5,356 B | 1 | D19.2, D19.4, D19.6, D19.7, D19.9, D19.10, D19.11, D19.13 … |
+| 19 | 154 | 140 · 4 · 10 | 2026-12-04-queue (128), 2026-12-04-queue-labels (25), pool (1) | 55,557 B | 1 | D19.2, D19.4, D19.6, D19.7, D19.9, D19.10, D19.11, D19.13 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,727 B (full) | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
@@ -138,13 +139,13 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D12.46 | live | KBD16, KCD21, TXD12, WLD17, WMD12, WMD2 … (7) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
 | D13.23 | partly replaced | UYD2, VTD1, VTL1, VTO1, VXD23, VXD30 … (7) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, |
 | C14.4 | live | JML1, JMO1, QEO2, VND5, VOD1, VQD4 … (7) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
-| D19.31 | live | KGD1, QUD32, QVD29, QWD21, QYD3, QZD5 … (7) | Not found: a Dolphin run of any game on a Fold 7, a run of NFL Street 2 on any Android device, a sustained Dolphin, PSP or PS2 figure from a bare 8 Elite phone, |
 | B14.5 | live | VDL1, VDO1, VED22, VED3, VOD19, ZED19 | Package an ARM64EC or ARM64X build of upstream DXVK (ARM64X: package-release.sh --build-arm64x) as a GameNative .wcp in CI, for an A/B against the x86-64 build  |
 | C7.1 | live | JED2, JEL1, QAO2, TAL1, TAO4 | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) Refined by C20.6. |
 | D14.6 | live | VFD24, VOD10, VOD11, ZDD16, ZDL1 | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.22 | live | VCD12, VJL2, VKL3, ZEL1, ZFD7 | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | S14.1 | live | VBO1, VKO1, VLO2, VMO1, VNO2 | DXVK_LOG_LEVEL=info, for one run Refined by D14.265. |
 | D19.10 | live | QOD5, QUD36, QVD24, XTD1, XTL1 | The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or  |
+| D19.31 | live | QUD32, QVD29, QWD21, QYD3, QZD5 | Not found: a Dolphin run of any game on a Fold 7, a run of NFL Street 2 on any Android device, a sustained Dolphin, PSP or PS2 figure from a bare 8 Elite phone, |
 | D19.48 | live | NND15, UTD1, UTD2, UTL1, UWD3 | On Android 16 the Developer options switch 'Experimental: Enable ANGLE' is disabled in code and no property forces it on; the per-app route (angle_gl_driver_sel |
 | D5.9 | partly replaced | TBO3, TJL1, TRL1, XOL3 | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
 | D7.37 | partly replaced | TBO3, TND30, TNO2, TRO1 | **Partly replaced by L20.40.** Was: "`thermal.power_watts()` takes `abs(current_now)` and guesses its unit by size (under 20,000 = mA), and `f7 bench` averages  |
@@ -172,5 +173,5 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | O14.1 | live | VMO3, ZAO1, ZBO1 | Does each driver pass DXVK's 53 required rows, and which of hang mode's extensions (D14.37) has each? Refined by O14.17. |
 | D18.28 | live | TSO3, UHO1, UMO1 | Three untested routes to hold the panel at 30 Hz, one per cool session: DM_VK_FRAME_RATE_COMPAT=1 (a vote touch boost spares) or DM_VK_FRAME_RATE_TOUCH=0 (touch |
 | B18.7 | rejected | TCD11, TGD12, TGL2 | The heat governor's host parts: a held prewarm and a 20 fps step on heat |
-| D19.15 | live | QYD20, QYL3, UED1 | Dolphin pull request #14819 (open, approved 3 November 2026) would end five old Qualcomm work-arounds at drivers 494, 512.494.0 and 512.676.0, all below this ph |
 | D19.37 | live | KGD5, KGL1, QPD18 | `f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder> --out nfl-dolphin` writes GameSettings/GN7E69.ini: `GFXBackend = Vulkan` under `[Core]`, then I |
+| S19.8 | live | KGD5, KGL1, QVD12 | Load Custom Textures and Prefetch Custom Textures: on Refined by D19.116. |
