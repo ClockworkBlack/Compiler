@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 7: the bottom line of the measurement-gaps study
 
-> **Slice:** `research-13-measurement-gaps-link7` · **Prefix:** `XH` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 1 of 3)
+> **Slice:** `research-13-measurement-gaps-link7` · **Prefix:** `XH` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 3)
 
 > **Folded into the chain on 6 Dec 2026:** XHD1 is chain D11.89, XHD2 is D5.214, XHD3 is D10.140; XHL1 is L11.39. XHD3's clause on Qualcomm's device tree (XGD13) is not in this source and was left out.
 
@@ -16,7 +16,6 @@ The bottom line's second point is wrong on the record: it says adb's read of the
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XHD1 | The kit's line "GPU clock not readable over adb on this firmware: bench GPU columns stay empty" is printed by `f7 doctor` (`kit/f7kit/doctor.py`, line 201) when its own adb read of the KGSL files returns no number or "denied", and `f7 bench` warns "GPU clock is not readable on this firmware (kgsl sysfs denied)" (`bench.py`, line 319) from its live read; neither line comes from a test fixture. | [doc] | repo | [research/13-measurement-gaps/README](../../research/13-measurement-gaps/README.md), section 1 | link 11; backs D11.12 and C11.5 against the section's point 2 |
 
 ## Logic
 

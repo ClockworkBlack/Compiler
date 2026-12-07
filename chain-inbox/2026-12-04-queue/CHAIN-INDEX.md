@@ -743,9 +743,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link7.md
 
 - **Title:** research/13-measurement-gaps, link 7: the bottom line of the measurement-gaps study
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link9.md
 
@@ -967,9 +967,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link11.md
 
 - **Title:** research, link 11: STATE.md's GPU and driver summary, checked against the log and Mesa
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link13.md
 

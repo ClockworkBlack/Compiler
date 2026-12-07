@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 10; not cited: 1.
-- Sections: 75; in the chain: 47; not cited yet: 28.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 25 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 75; in the chain: 49; not cited yet: 26.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 23 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -123,18 +123,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as JCD1 |
-| Claims | D10.217, D10.218, D10.219, D10.220, D10.221, D10.222, D10.223, D10.226 |
+| Claims | D10.217, D10.218, D10.219, D10.220, D10.221, D10.222, D10.223, D10.226, D11.126, D11.127, D11.131, D11.133, D11.134, D11.135 |
 | Verbatim quotes | **not cited yet**; staged as JCD1 |
 | What each source can and cannot show | **not cited yet**; staged as GD8 |
 | Recipes | (inside it) |
-| · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | D10.228, D20.93 |
+| · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | D10.228, D11.136, D20.93 |
 | · B. The 20-second smoke test (no config file) | **not cited yet**; staged as UGD17 |
-| · C. SQL (in the Perfetto UI's query box, or trace_processor_shell) | **not cited yet**; staged as GMD1, JBD10, JBD7 |
+| · C. SQL (in the Perfetto UI's query box, or trace_processor_shell) | D11.137 |
 | · D. Without a computer | D10.235 |
 | · E. Overhead and heat of tracing | D5.379 |
 | The five-minute probe | **not cited yet**; staged as GD8 |
 | Levers | **not cited yet**; staged as JCD1 |
-| Contradictions with the earlier reports | **not cited yet**; staged as JCD5 |
+| Contradictions with the earlier reports | D11.130 |
 | Dead ends | **not cited yet**; staged as JCO4 |
 | Open questions | **not cited yet**; staged as JCD4 |
 | Sources | **not cited yet** |
@@ -168,7 +168,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Verdicts | D5.272, D7.111, D7.113, D20.87, D20.90 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
-| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D5.486, D7.112, D7.114, D7.115 |
+| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D5.486, D7.112, D7.114, D7.115, D11.138 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md
@@ -179,7 +179,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | D10.227 |
+| 1. Verdicts | D10.227, D11.126, D11.127, D11.132 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as HD52 |
-| 3. New findings | D10.224, D10.225, D11.115 |
+| 3. New findings | D10.224, D10.225, D11.115, D11.128, D11.129 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as JCO4 |

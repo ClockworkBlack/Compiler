@@ -363,9 +363,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link11-01.md
 
 - **Title:** research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 10 data, 1 logic, 6 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 1 logic, 6 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link13.md
 
@@ -384,9 +384,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link5-02.md
 
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
-- **Labels used:** [other] [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 2 data, 0 logic, 7 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 7 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
@@ -398,9 +398,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link9-01.md
 
 - **Title:** research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-ready.md
 
@@ -419,9 +419,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-wine-proton-link13-01.md
 
 - **Title:** research/13-wine-proton, link 13: how report 13 (Wine and Proton) was checked, and its source lists
-- **Labels used:** [doc] [report]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-14-gemini-measurement-gaps-raw.md
 
@@ -440,9 +440,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred]
+- **Labels used:** [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 14 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
@@ -456,14 +456,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 31 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 26 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
-- **Labels used:** [F7-other] [8E] [other] [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 13 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 10 data, 1 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
@@ -540,7 +540,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
 - **Labels used:** [doc] [vendor] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5-01.md
 

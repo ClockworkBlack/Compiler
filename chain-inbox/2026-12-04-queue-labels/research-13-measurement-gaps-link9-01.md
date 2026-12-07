@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
 
-> **Slice:** `research-13-measurement-gaps-link9-01` · **Prefix:** `JB` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 4 of 10) (marked `src` or `repo`)
+> **Slice:** `research-13-measurement-gaps-link9-01` · **Prefix:** `JB` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 10) (marked `src` or `repo`)
 
 The working tables add three usable facts: by the tuner's table (re-read at its public source) a performance core at 2.75 GHz does about 6 % more Dhrystone-rated work than a prime core at 2.44 GHz for 0.78 W against 1.25 W, and past 2.9 GHz a performance core gives 14 % more clock for at least 45 % more power (JBD1, JBD2); Perfetto's own source puts `power/gpu_frequency` in the atrace `freq` category, so the phone's System Tracing app may record the GPU clock with no computer, if One UI shows the app (JBD8, JBD9); and the statistics tables say how many frames, minutes and sessions a claim needs (JBD3–JBD6). The merge notes, the ledger's summary and its pointers hold no new fact; the merge notes' line that adb's GPU-clock read was never tried is contradicted by the phone (correction below). The prime core's speed per clock rests on a Dhrystone figure, so JBD1 is a lower bound for the prime core's work (JAD10, JAD11 in this batch).
 
@@ -25,8 +25,6 @@ The working tables add three usable facts: by the tuner's table (re-read at its 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| JBD7 | Perfetto's CPU-frequency page (google/perfetto main, `docs/data-sources/cpu-freq.md`, read 5 Dec): "The event is emitted only when the frequency changes. This might not happen for long periods of times", and "Perfetto doesn't currently record the initial cpu frequency when the trace is started". | [doc] | src | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "C. SQL (in the Perfetto UI's query box, or trace_processor_shell)" | link 11; for O11.3 and B10.4: a second with no row is a held clock (JBL1) |
-| JBD10 | Under full GPU load the highest clock in a frequency trace is the cap, since KGSL applies the thermal and maximum limits before choosing a level; it fails when the GPU is not the limit (menus, capped light scenes), where the governor sits below the cap. On the 1 Dec log the clock equalled the cap in all 26 pace lines (JAD2). | [inferred] | report | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "C. SQL (in the Perfetto UI's query box, or trace_processor_shell)" | link 11; a way to read the cap for GameNative and Dolphin from a trace, beside XJL1's `thermal_pwrlevel` |
 
 ## Logic
 

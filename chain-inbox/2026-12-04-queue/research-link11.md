@@ -1,6 +1,6 @@
 # research, link 11: STATE.md's GPU and driver summary, checked against the log and Mesa
 
-> **Slice:** `research-link11` · **Prefix:** `WZ` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 4)
+> **Slice:** `research-link11` · **Prefix:** `WZ` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 4)
 
 > **Folded into the chain on 6 Dec 2026:** WZD1 is chain D15.8, WZD2 D12.348, WZD3 D12.349; WZD4 is held by D12.66, D12.69 and L15.21, D12.368 (its seven commits and the 15 Nov writing date were not found in the reports). WZL1 is L11.40 and WZO1 is O12.34. Chain link 28 (`chain/28-q-gpu-a.md`).
 
@@ -16,7 +16,6 @@ Every claim in this summary is already a chain line, and those that could be che
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| WZD4 | Mesa's KGSL wait-any rework landed on main on 8 Oct 2026, seven `tu/kgsl` commits including `e984ef294e`, "Prevent indefinite wait times for 0 timeout waits". Its repair `baa85bd078`, "Fix single-queue timestamp waits in wait_any", was written on 15 Nov and landed on 21 Nov 2026. | [doc] | src | [research/STATE](../../research/STATE.md), "The GPU and its drivers" | link 11 and link 12; confirms D12.69 by landing date: V38's base (19 Oct) has the rework and lacks the repair |
 
 ## Logic
 

@@ -348,7 +348,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W12: Firmware and driver state of the SM-F966U1
 - **Labels used:** [F7] [8E]
-- **Cited as a whole by:** D10.54, D10.198, D11.124
+- **Cited as a whole by:** D10.54, D10.198, D11.124, D11.129
 
 | Section | Chain lines |
 |---|---|

@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
 
-> **Slice:** `research-13-measurement-gaps-link5-02` · **Prefix:** `JA` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 14 of 28) (marked `src` or `repo`)
+> **Slice:** `research-13-measurement-gaps-link5-02` · **Prefix:** `JA` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 14 of 28) (marked `src` or `repo`)
 
 Read again in the stored 1 Dec 2026 log, the eleven heavy windows sort by camera view, not by the clock label: the four with 2,409–2,455 draws read 209–221 ms and the seven with 2,667–3,134 draws read 256–346 ms, the phone was unfolded after the eighth, and the CPU caps moved between 1,152 and 1,996 MHz across them (JAD2, JAD3); with the clock spread they put the throttled scene's GPU work at 33–77 million cycles a frame, against the chain's 46 million (D5.21). The kit's floor and A/B statistics are stricter or looser than they read: a 30-minute strict test fails runs whose late frames come in bursts almost always, and `compare()` names false winners on `low1_fps` under a cap (JAD21, JAD24). Most of the error-bar and CPU-heat facts were already staged (XG, XH, XJ, GM, GD lines); new here are Perfetto's own documentation for the long trace and its GPU poll (read at google/perfetto main), the Linux binding that makes `capacity-dmips-mhz` a Dhrystone figure, the Android 16 kernel and power-profile names, and Android's guarantee that a real-time headroom under 1.0 never comes with status 3. Outside studies (the prime core's SPEC lead, the DVFS model, the Java comparisons) could not be opened from here and stay `report`.
 
@@ -25,8 +25,6 @@ Read again in the stored 1 Dec 2026 log, the eleven heavy windows sort by camera
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| JAD7 | Perfetto's `linux.sys_stats` source (google/perfetto main, read 5 Dec): `gpufreq_period_ms` (over 10 ms) reads, for an Adreno GPU, exactly `/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq` and logs it in MHz; `devfreq_period_ms` walks `/sys/class/devfreq/`. Whether `traced_probes` may read those vendor-labelled files on a Samsung user build is unread (the note expects not, from Qualcomm's reference policy). | [doc] | src | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery)" | link 11; a second GPU-clock route beside D10.32's event; O11.3 |
-| JAD27 | The GPU study behind the note's claim that GPU time need not follow the core clock (arXiv 1701.05308 v2, 2018) ran a desktop NVIDIA GTX 980 (Maxwell), 12 CUDA SDK 6.5 kernels, core and memory clocks each 400–1,000 MHz in 100 MHz steps (49 pairs); core clock barely moved three kernels' times and strongly moved three others. | [other] | report | [research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3 | link 11; the mechanism only, not its size on an Adreno 830; beside L11.3 |
 
 ## Logic
 

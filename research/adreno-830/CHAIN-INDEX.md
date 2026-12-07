@@ -153,7 +153,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D3.61, D5.384 |
+| Claims | D3.61, D5.384, D11.140 |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | (the file as a whole) |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
@@ -161,11 +161,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Switch emulators, and what carries over to Banana Native | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
+| Switch emulators, and what carries over to Banana Native | D11.145 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | (the file as a whole) |
 | · Takeaway | (the file as a whole) |
 | · Cited Findings | (the file as a whole) |
@@ -195,7 +195,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UED18 |
-| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111 |
+| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111, D11.141, D11.142, D11.143, D11.144 |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
 | Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
 | 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
@@ -228,7 +228,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet**; staged as UED35, UFD12 |
 | · Inferences | **not cited yet**; staged as UED35, UFD12 |
 | · Gaps | **not cited yet**; staged as UED35, UFD12 |
-| What the Fold 7 can use | **not cited yet**; staged as UED23, UFD13 |
+| What the Fold 7 can use | **not cited yet**; staged as UED23 |
 | Contradictions with the repository | **not cited yet**; staged as UED5 |
 | Dead ends | **not cited yet**; staged as research-adreno-830-link11-02 |
 | Open questions | **not cited yet**; staged as research-adreno-830-link11-02 |
@@ -243,16 +243,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | (the file as a whole) |
+| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | (inside it) |
 | · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
+| · Cited Findings | D11.148, D11.149, D11.150, D11.151 |
+| · Inferences | D11.146 |
 | · Gaps | (the file as a whole) |
-| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
+| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | D11.147, D11.152, D11.153 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | DCVS and the power machinery that sets the clock | (the file as a whole) |
 | · Takeaway | (the file as a whole) |
 | · Cited Findings | (the file as a whole) |
@@ -505,7 +505,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D12.36, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, M19.6 |
+| Verdicts | D11.140, D12.36, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, M19.6 |
 | Cross-note questions | D17.29 |
 | · 1. Which driver GameNative uses on a Fold 7 by default | (by its parent section) |
 | · 2. Dolphin for Android's exact menu names, and whether a game INI's backend is honoured | M19.7 |
@@ -521,7 +521,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D10.41, D10.239, D10.240, D10.242, D10.244, D10.245, D10.246, D15.26, D16.23 |
+| Verdicts | D10.41, D10.239, D10.240, D10.242, D10.244, D10.245, D10.246, D11.141, D11.142, D11.143, D11.144, D15.26, D16.23 |
 | Sweep: 2–3 December 2026 | (the file as a whole) |
 | Corrected statements for the final report | (the file as a whole) |
 | Further findings the researcher missed | (the file as a whole) |
@@ -535,7 +535,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D10.249, D10.250, D10.251, D11.9, D11.114 |
+| Verdicts | D10.249, D10.250, D10.251, D11.9, D11.114, D11.146, D11.147, D11.148, D11.149, D11.150, D11.151 |
 | Cross-note questions | D10.30 |
 | · 1. Can the adb shell read /sys/class/kgsl/kgsl-3d0/ and /sys/kernel/gpu/ on a non-rooted Samsung Snapdragon 8 Elite phone? | (by its parent section) |
 | · 2. Does dumpsys gpu --gpuwork show data on any Samsung phone, and does Qualcomm's driver register Perfetto gpu.counters or gpu.renderstages sources on Samsung firmware? | (by its parent section) |

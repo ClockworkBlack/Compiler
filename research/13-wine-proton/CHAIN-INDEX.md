@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 5; not cited: 0.
-- Sections: 58; in the chain: 44; not cited yet: 14.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 11 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 58; in the chain: 45; not cited yet: 13.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -48,7 +48,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Android 17 / One UI 9 with custom Adreno drivers | D10.236, D12.5, D12.6, D16.5 |
 | 5. Android's Linux Terminal (AVF) with GPU acceleration | D10.44, D10.237 |
 | 6. A hardware TSO mode on Oryon | D13.25, D13.26, D13.27, M13.7 |
-| 7. Official Qualcomm drivers newer than the phone's 512.800.39 | D11.33, M11.12 |
+| 7. Official Qualcomm drivers newer than the phone's 512.800.39 | D11.33, D11.139, M11.12 |
 | 8. Current versions of the other Android front-ends | D4.34, D13.14 |
 | 9. proton-wine PRs #142 and #122, and what F7 Wine is built from | D13.1, D13.2, D13.3, D13.6, D13.7, D13.8, D13.10, M13.4 |
 | 10. Mesa's A8xx state and the newest Turnip builds | D12.28, M12.14 |
@@ -106,7 +106,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Read directly from git | D13.9, M13.10 |
-| Release pages, documentation and vendor pages | **not cited yet**; staged as HD74, NPD3 |
+| Release pages, documentation and vendor pages | D11.139 |
 | News and user reports | D10.236, D10.237 |
 | Repository sources relied on | **not cited yet**; staged as research-13-wine-proton-link13-01 |
 | Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | **not cited yet**; staged as NPD1, NPD2 |
