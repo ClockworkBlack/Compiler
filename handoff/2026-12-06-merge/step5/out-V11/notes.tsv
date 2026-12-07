@@ -27,3 +27,4 @@ KJD1	fold	10	D1.12, D3.12, D1.46	the staged text leaves out the source's 114-146
 KBD18	fold	10	D18.127, D7.72, D18.108, D7.11, D3.11	none	yes
 WEL3	fold	13	D13.152, D8.15, L13.33, D13.139; staged WED28, WED11, WED20 (batch V33)	none	no: rests on WED28, WED11 and WED20, not yet decided (batch V33)
 TJL3	fold	10	L10.7, S10.1, S10.8, C10.1, D3.21, D18.160, D18.162, D10.177	none (staged ID markers dropped from the text)	no: rests on TJD7 (batch V12, decided fold, not yet folded)
+JCL2	fold	10	D10.32, D11.67, D11.107, D11.12, D11.108, O11.3, B10.4	the last clause's ground JCL1 (undecided) is replaced by the chain's D11.107 and D11.12	no: rests on JCD11 and JCD12 (batch V13, decided fold, not yet folded)

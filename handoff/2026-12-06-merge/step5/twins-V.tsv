@@ -5,3 +5,4 @@ TKD12 Odin 3 pass counts	V07	used by TKL3 and TKL4	(folded in V07)	TKL3 and TKL4
 JAD7	V18	JCD11	(V13)	named by V13's agent
 JBD7	V18	JCD18	(V13)	named by V13's agent: JBD7 can be held as JCD18's line
 JAD12	V13	KZD1	(V12)	V12 is checked first: JAD12 then held or cut to what is new
+UGD36	V53	ULD16	(V14)	the automatic-timing sentence overlaps; named by V14's agent

@@ -6,3 +6,12 @@ TRD13	fold	7	D7.25, D1.9, D1.29, D1.45	none; run conditions added from the sourc
 TRD14	fold	7	D7.25, D7.6, D7.7, D7.144	none	yes
 TRD16	fold	7	D7.143, D5.445, D7.37	staged cross-reference to TRD10 written out as Wccftech's finding	yes
 TRD21	fold	7	D7.132, D7.13, D1.44, D8.59	the staged 'whether frame generation, menus or no VSync Half lock lift them' left out (D7.13 holds it)	no: the 29 Nov snapshot differs from D7.132 by one session; the lead may prefer held as D7.132
+TRD23	fold	7	D3.30, D7.11, D3.65, D7.60	none	yes
+TPD6	fold	7	D7.104, D7.105, D7.69, D20.78, D20.70, D7.14	none (128 is the kit's comment; D7.69 counts 127 presents)	yes
+TPD7	fold	7	D7.108, D7.57, D7.9, D7.14	none	yes
+TPD8	fold	7	D7.9, D7.14, O9.6	none	yes
+TTD29	held		D7.159, D7.29, TSD18 (staged)	none	yes
+YRD12	fold	18	D18.86, D18.87, D18.132, D5.295	report rounds 6,431 to 6,000 and leaves out the 11,767-22,900 readings (78.6, 83.3 and 34.0 ms); the log's figures are written	yes
+KRD17	fold	7	D7.11, D7.62, D7.63, D18.125, D3.11	none	yes
+KYD1	fold	7	D3.8, D3.28, D3.62, TYD5 (staged, V53)	the staged line lacked the draw counts and 24.5 ms, added from the source	yes
+KSD4	hold		D7.11, D7.62, D18.125, TWD2 (staged)	figures not in the cited section	yes

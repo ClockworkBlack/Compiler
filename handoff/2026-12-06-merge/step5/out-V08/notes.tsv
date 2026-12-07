@@ -24,3 +24,12 @@ QBD15	held		D20.76, D7.54, D20.80, L20.39, C7.6	none	yes
 QPD2	held		D19.80, O19.12	none	no: D19.80 lacks only the file name MainSettings.cpp (a citation, not a fact)
 QPD8	held		D19.121	none	yes
 WED10	fold	13	D13.75, D13.204, D13.205, D13.266	staged Belongs 'in every GameNative FEX' not shown: GameNative's fork defaults unchecked (written so)	yes
+TNL3	hold		D5.491, D7.21, D5.52, L7.2	none	yes
+TPL1	hold		C11.5, O9.6	none	yes
+TQL1	hold		D10.14, D7.29, L7.8	none	yes
+TRL2	hold		D5.440, D5.493, D5.9, S7.1	none	yes
+QOL2	hold		C5.1, C5.14	none	yes
+QAL4	held		L5.31, L5.80, C5.16, C7.1, D5.77, D5.91	none (L5.31 rounds 21.9 to 22; D5.77 holds 21.9)	yes
+YAL1	held		L7.45, L7.7, C7.5, L18.9	none	yes
+KBL1	fold	7	D1.8, D1.44, D7.160, L1.16, D7.132	none (D7.160's rows added)	yes
+KDL1	fold	7	D3.60, D3.72, D7.2, D3.20, C7.1, C20.6	staged 'the one Adreno 830 phone' contradicts D7.2 (the Odin 3 is an Adreno 830 on Banana Native); corrected	yes
