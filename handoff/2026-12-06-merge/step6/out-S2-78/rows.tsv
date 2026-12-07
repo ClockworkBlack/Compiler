@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D14.156	ok	research/upstream-dxvk/09 section 2 lines 7,41-48; report only	none	none
+D14.157	ok	research/upstream-dxvk/13 section 4 lines 198-224; src: dxvk hud; git 5afe6881 (v2.7)	none	none
+D14.158	ok	research/upstream-dxvk/14 short version; report only	none	none
+D14.159	ok	research/upstream-dxvk/14 section 1	none	none
+D14.160	ok	research/upstream-dxvk/15 short version; src: dxvk meson.build:13-15, src/util/util_bit.h:15-16	none	none
+D14.161	ok	research/upstream-dxvk/15 section 1	none	none
+D14.162	ok	research/upstream-dxvk/15 section 2 line 34; git describe at pin v3.2-16-g736e80be; chain D14.42	none	none
+D14.163	ok	research/fps/06 section 4.1 line 15	none	none
+D14.164	ok	src: dxvk dxvk_presenter.cpp:1019-1020; mesa tu_device.cc:256-258, tu_wsi.h:19; git f49aff09, 67768fb4 (v3.1)	none	none
+D14.165	ok	research/vulkan/07 line 27; upstream-dxvk/20 line 193; src: dxvk README.md (grep empty)	none	none
+D14.166	ok	src: dxvk v2.4.1/v2.6.2 dxvk_extensions.h; v2.7 dxvk_device_info.cpp:641,878; git 5a4d8921 (v2.7~112), 3a57d414 (v3.0)	none	none
+D14.167	ok	src: dxvk dxvk_presenter.cpp:557-569,1483-1505; git e7162359 (2 Nov 2026, v3.2); v3.1.1 util_fps_limiter.cpp	none	none
+D14.168	ok	research/upstream-dxvk/19 section 5	none	none
+D14.169	ok	research/upstream-dxvk/19 section 5	none	none
+D14.170	ok	src: dxvk meson.build:137-147, src/wsi/wsi_platform.cpp:43; research/upstream-dxvk/15 section 5	none	none
+D14.171	ok	src: dxvk src/wsi/wayland/wsi_platform_wayland.cpp:22-29; git aabbf004 (18 Nov 2026, v3.2); research/upstream-dxvk/15 line 80	none	none
+D14.172	ok	src: dxvk dxvk_device_info.cpp:13-16,105-127,393-420	none	none
+D14.173	ok	src: dxvk dxvk_device_info.cpp:778-803, dxvk_limits.h:22	none	none
+D14.174	ok	src: dxvk v2.4.1 dxvk_adapter.cpp:476-490; v3.0 dxvk_adapter.cpp:290-296; git 60978eb9 (v3.0)	none	none
+D14.175	ok	src: dxvk dxvk_device_info.cpp:666-690	none	none
+D14.176	ok	src: dxvk dxvk_presenter.cpp:1966-2012; git ca53d543 (9 Oct 2026, v3.2)	none	none
+D14.177	wrong	src: dxvk d3d9_adapter.cpp:1101-1127; v2.6.2 d3d9_adapter.cpp:926-956; v2.4.1 (none); git d121ec5d; research/upstream-dxvk/11 line 30	Source (d3d9_adapter.cpp:1120-1123) says the Nvidia fallback is "NVIDIA GeForce RTX 3060", not 3660. Also the nonclassical-vendor to AMD masking is already in v2.6.2 (backport 05a19a14: v2.6.2 d3d9_adapter.cpp:926-956), so "from v2.7" is not the first release; d121ec5d is the mainline commit, first in v2.7.	Replace "an Nvidia RTX 3660" with "an Nvidia RTX 3060" and "from v2.7 (`d121ec5d`)" with "from v2.6.2 (backport `05a19a14`; mainline `d121ec5d`, first in v2.7)".
+D14.178	ok	src: dxvk d3d9_adapter.cpp:301; git 8c877df0 (v3.0)	none	none
+D14.179	ok	src: dxvk dxvk_adapter.h:24-28; dxvk_device.cpp:698; dxvk_device_info.cpp:567	none	none
+D14.180	ok	src: dxvk dxvk_device_info.cpp:218,1147-1163; dxvk_device_filter.cpp:45-50; v2.4.1 dxvk_adapter.cpp:1330-1348	none	none
+D14.181	ok	src: dxvk dxvk_descriptor_worker.cpp:44-62; d3d11_device.cpp:3746; dxgi_adapter.cpp:440	none	none
+D14.182	ok	git log --author Piliaiev at the pin: 0cfe0898 (v3.2), 2097f566, c42bd323 (v3.0); expert/dxvk/11 line 254	none	none
+D14.183	ok	src: dxvk AGENTS.md:22-23; mesa AGENTS.md:7-9	none	none
+D14.184	ok	src: mesa tu_device.cc:588,751-760,894; dxvk dxvk_context.cpp:6844-7989	none	none
+D14.185	partly	src: dxvk dxvk_shader.cpp:285-302,619-625,781-786	The first try with FAIL_ON_PIPELINE_COMPILE_REQUIRED happens only when the library was compiled before (`if (compiledBefore && canUsePipelineCacheControl())`, dxvk_shader.cpp:298-299); the first compile in a session goes straight to a normal compile. The line says "first rebuilds" without that condition.	Insert after "DXVK ... ": "on a recompile of a library it has compiled before," so it reads: "DXVK (...) rebuilds a pipeline library it has compiled before first from the shader's module identifier with ...FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT, skipping SPIR-V generation when the driver's cache has it."
+D14.186	ok	src: dxvk dxvk_shader_ir.cpp:2099-2141	none	none
+D14.187	ok	src: mesa tu_device.cc:540,673,1039-1066	none	none
+D14.188	ok	src: dxvk build-arm64x.txt; git 7dd5edc1 (17 Sep 2026, v3.2)	none	none
+D14.189	ok	src: dxvk src/util/util_bit.h:3-9,239,280,358; git 0776d764, 7abe35f7, 3d584633 (20 Nov 2026, v3.2)	none	none

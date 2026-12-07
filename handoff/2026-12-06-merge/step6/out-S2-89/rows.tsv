@@ -1,0 +1,10 @@
+id	verdict	sources_read	finding	fix
+D16.15	ok	research/adreno-830/README.md section 4.2 (frame cap bullet); chain show D16.56	none	none
+D16.16	ok	research/adreno-830/README.md section 4.2 (Shader caches); chain show D16.52	none	none
+D16.17	ok	research/13-wine-proton/03-error-433-upstream-and-default-build.md section B (The package itself); chain show D13.362	none	none
+D16.18	ok	research/upstream-dxvk/20-dxvk-on-the-fold-7.md lines 29, 97, 169; chain show D14.394	none	none
+D16.22	ok	research/adreno-830/README.md section 4.1 (lines 338-342); chain show D16.93	none	none
+D16.23	ok	research/adreno-830/notes/verification/horizon.verify.md lines 12, 67, 151-154; README.md 3.4 and 8.6; chain show D16.50, D16.51	none	none
+D16.28	wrong	research/gamenative/04-features-and-settings.md section 9 (line 94: GTA V Legacy (67%, 32 fps)); research/fps/notes/gtav-gamenative-state.md line 19 (219 sessions, 67% playable, median 32 FPS); research/fps/notes/prior-device.md line 67 (67%)	Line says GTA V Legacy 'Unreliable' (69% playable, median 32 fps); every source gives 67% playable.	GameNative's statistics for the Fold7 (180 days to 1 Dec): 81% of 48,738 sessions 'playable' (over 60 s at 15 fps); GTA V Legacy 'Unreliable' (67% playable, median 32 fps); settings and conditions unknown. Refined by D16.72.
+D16.29	ok	research/13-fold7-firmware-and-android/02-android-architecture.md section 2.8 (lines 94-97)	none	none
+D16.30	ok	research/13-fold7-firmware-and-android/04-coding-for-it.md section 4.4; 05-reference-commands-glossary.md line 7 (the dump: SM-F966U, One UI 8.0); 02-android-architecture.md section 2.6 last bullet; chain show D10.149	none	none

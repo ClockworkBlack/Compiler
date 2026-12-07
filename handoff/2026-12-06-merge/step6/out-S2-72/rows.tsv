@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D13.354	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md claims cpu-heat-51, 04, 05, 22, 54 and Levers	none	none
+D13.355	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md claim cpu-heat-48 and Levers row 7 (line 201)	none	none
+D13.356	ok	src: fex git at pin efe2bb7c6: tags FEX-2609 395b132f3 (7 Sep), FEX-2610 14c92681f (7 Oct), FEX-2611 8f92e80dc (5 Nov), FEX-2611.1 4f9c1f1e3 (11 Nov), FEX-2612 76adaa0f6 (4 Dec, not an ancestor of the pin)	none	none
+D13.357	ok	research/13-wine-proton/01-deep-research-report.md section 1 table (lines 37-47)	none	none
+D13.358	ok	research/13-wine-proton/01-deep-research-report.md section 2 table (Proton 11.0-3 row) and Key Findings item 2	none	none
+D13.359	wrong	research/13-wine-proton/01-deep-research-report.md section 2 'Other Proton forks' (line 64) and section 7 table (line 162)	The row writes the mihsian77 tag as `proton-11.0-3-auto-20281130`; the report's tag is proton-11.0-3-auto-20261130 (30 Nov 2026); 2028 is a typo. The rest (GE-Proton 11.0-3, -5, -6, -7, -7.1, versionCode 12 of 3 Oct 2026, Vauzi-17 26 Sep 2026) matches.	Replace `proton-11.0-3-auto-20281130` with `proton-11.0-3-auto-20261130`.
+D13.360	ok	research/13-wine-proton/01-deep-research-report.md section 3 table and Key Findings item 3; research/gamenative/03-components-for-the-adreno-830.md line 53 and 55 (#2548 34f3bdd, default proton-11.0-2-arm64ec-13)	none	none
+D13.361	ok	research/13-wine-proton/01-deep-research-report.md section 4 line 118; src: fex git e9c103412 = Merge pull request #6032, 2026-10-12, tags containing it start at FEX-2611	none	none
+D13.362	ok	research/13-wine-proton/03-error-433-upstream-and-default-build.md 'The package itself' table (line 93, lines 97-98); sources.md line 76 and 86	none	none
+D13.363	partly	research/fps/notes/gtav-translation-stack.md Measurement tables (line 108: 43.5 fps pinned, 42.1 baseline) and line 96; chain D1.29 (via f7 chain show)	The figures match, but the row leaves out what D1.29 records: by the tester's own correction every run after the first TSO-off test (the pin run among them) kept TSO off by mistake, so the 43.5 against the 42.1 baseline is not like for like and the +3 % may be partly TSO's.	Append: 'The pin run most likely kept TSO off by mistake (D1.29), so the 3 % may partly be TSO's.'
+D13.364	ok	research/fps/notes/gtav-translation-stack.md 'Open questions' item 2 (line 205) and line 108 table text (42-49 % in fps/04 section 2)	none	none
+D13.365	ok	research/fps/notes/gtav-measurements.md claim gtav-measurements-18 (line 43); tarikbc PERFORMANCE.md line 103 read now: 'zero fast traps and zero continues per second ... 35 SMC queries per second', aoe4-perf6 build	none	none
+D13.366	ok	research/fps/notes/gtav-measurements.md claim gtav-measurements-44 (line 69)	none	none
+D13.367	ok	research/fps/notes/gtav-translation-stack.md lines 42 and 127-132; ntsync-android README (main) lines 91-105: default 0, capped at 2000, p50 106 us -> 1.1 us, p99 132 -> 1.4, 'quiet-device optimisation', burns tail CPU; 0.106/33.3 = 0.3 %	none	none
+D13.368	ok	research/fps/notes/gtav-translation-stack.md Levers 'Throttle yield spins' row	none	none
+D13.369	ok	research/fps/notes/gtav-translation-stack.md 'Contradictions' item 1 (line 172)	none	none
+D13.370	ok	research/fps/notes/prior-gtav.md line 64 (prior-gtav-18); research/11-claude-fact-check-of-gemini-f7rk-unified.md D12b (line 88) and section 6 item 9 (line 186)	none	none
+D13.371	ok	research/fps/notes/prior-gtav.md line 86 (prior-gtav-33); research/02-cutting-edge-fixes-build-vs-use-roadmap.md line 227	none	none
+D13.372	ok	src: fex git at pin: 6ebbd9124 (2025-07-03, 'Improvement 64-bit: 1.75x'), 788959a98 (2026-04-27, '3.8x - 6.05x', tag FEX-2605), merges d41d52b88 #5419 (17 Apr) and deed99e7a #5425 (23 Apr) both in FEX-2605 (8 May), 0d7289048 #5432 (11 May) in FEX-2607; author dates 16-17 Apr, 17 Apr, 14-24 Apr; no '14x' commit	none	none
+D13.373	ok	src: dxvk README.md line 115 at 736e80be ('wine 10.0 or newer'); git 525d54b6 author date 2026-01-09; research/upstream-dxvk/03 line 30	none	none
+D13.374	ok	src: dxvk README.md lines 12-31 at 736e80be; git 64cb1ad2 2022-11-25 '[meta] Remove setup script', first tag containing it v2.1	none	none
+D13.375	ok	src: dxvk git origin/proton-11: tip 05c76893 (2026-11-24 '[dxvk] Disable compute mip gen on Nvidia'), 4ea31ab2 is 3 commits behind, merge base 3731c2f5 (2026-02-09), 56 commits after it, RELEASE and meson.build 2.7.1; research/upstream-dxvk/16 line 42	none	none
+D13.376	ok	src: dxvk git at 05c76893 and 4ea31ab2: subprojects/dxbc-spirv, src/dxvk/dxvk_descriptor_heap.cpp, dxvk_shader_cache.cpp, no dxvk_state_cache, src/dxso present, d3d9_fixed_function.cpp 3016 lines; master 149 lines and no src/dxso	none	none
+D13.377	ok	src: dxvk .github/ISSUE_TEMPLATE/bug_report.yml line 34 (PROTON_LOG=1, steam-xxxxx.log); src/dxgi/dxgi_options.cpp line 139 (DXVK_ENABLE_NVAPI); research/upstream-dxvk/16 line 45	none	none
+D13.378	ok	research/upstream-dxvk/16-deployment-wine-proton-windows.md line 46 (report only; release notes not in the tree)	none	none
+D13.379	ok	research/upstream-dxvk/16-deployment-wine-proton-windows.md line 46 (report only)	none	none
+D13.380	ok	src: dxvk README.md lines 46-47 at 736e80be (quotes match)	none	none
+D13.381	ok	research/upstream-dxvk/16-deployment-wine-proton-windows.md lines 10-11, 57 (report only); D14.380 and D14.381 via f7 chain show: both name D13.381 and add the wiki's other Windows rules	none	none
+D13.382	ok	research/vulkan/07-translation-layers.md line 80; research/vulkan/11-what-it-means-for-the-fold-7.md line 89 (section 6); research/vulkan/claims-ledger.md L-05	none	none
+D13.383	wrong	research/vulkan/sources.md line 59 (row T5, Translation layers and Valve; TechSpot, PC Gamer, hwbusters, all '2026'); 07-translation-layers.md section 4	The row writes 'Press reports of 2426'; the sources list dates them 2026.	Replace 'Press reports of 2426' with 'Press reports of 2026'.
+M13.1	ok	research/13-wine-proton/README.md headings 1 Bottom line, 2 What to do, in order, 3 Corrections to the deep-research report	none	none
+M13.2	ok	research/13-wine-proton/README.md section 4; 02-open-questions-answered.md section 8 (front-ends)	none	none
+M13.3	ok	research/13-wine-proton/02-open-questions-answered.md 'Answers at a glance' (20 rows, row number = section)	none	none
+M13.5	ok	research/13-wine-proton/02-open-questions-answered.md section 2 (tags gn-5 to gn-13; patches 0001-0013 and 0014-0024)	none	none
+M13.7	ok	research/13-wine-proton/02-open-questions-answered.md section 6 (hardware TSO); lazy AFP and RDPID in section 15, FEX-2612 in section 17	none	none

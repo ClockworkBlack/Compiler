@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D14.225	ok	src: dxvk d3d11_device.cpp:2147,2174; d3d11_features.cpp:75-85,218-235 at the pin; expert/dxvk/06 P6	none	none
+D14.226	ok	src: mesa tu_device.cc:331,1642-1644 at the pin; dxvk d3d11_features.cpp:218-235	none	none
+D14.227	ok	src: dxvk d3d11_main.cpp:77,93; dxgi_adapter.cpp:432-448; d3d11_context_imm.cpp:108,900,1219; expert/dxvk/06 How to check	none	none
+D14.228	ok	src: dxvk dxvk_context.cpp:6797-6913; expert/dxvk/04 s5	none	none
+D14.229	ok	src: dxvk dxvk_graphics_state.h:646-651; dxvk_limits.h:9-19; expert/dxvk/04 s6	none	none
+D14.230	ok	expert/dxvk/04 s6 (option text); src dxvk_options.cpp	none	none
+D14.231	ok	src: dxvk dxvk_device.cpp:140-154; git cc418519 (2026-06-01, in v3.0); expert/dxvk/04 s6	none	none
+D14.232	ok	src: dxvk dxvk_graphics.cpp:1325-1357 (canCreateBasePipeline)	none	none
+D14.233	ok	expert/dxvk/04 s7 items 3-4; report only for dxvk_pipemanager.cpp comment	none	none
+D14.234	ok	expert/dxvk/04 s7 and s12; HUD item text	none	none
+D14.235	ok	src: dxvk_limits.h:19; expert/dxvk/04 s8	none	none
+D14.236	ok	expert/dxvk/04 s9	none	none
+D14.237	ok	expert/dxvk/04 s10	none	none
+D14.238	ok	git 660d3822 (2026-06-16, in v3.0); expert/dxvk/04 s11	none	none
+D14.239	ok	expert/dxvk/04 s12; git describe v3.2-16	none	none
+D14.240	ok	expert/dxvk/04 Pitfalls P5, P10, In flux	none	none
+D14.241	ok	expert/dxvk/04 P6	none	none
+D14.242	ok	src: dxvk_shader_cache.cpp:44,50,150,186,234; dxvk_graphics.cpp:1538; dxvk_compute.cpp:127; hud/dxvk_hud_item.cpp:1386, .h:725	none	none
+D14.243	ok	git: 5621b786 (28 Nov), 39c40ec7, 3ae9055e (29 Nov), 1b2d99b1 (25 Nov), v3.2-16, dxvk_pipelayout.cpp last commit 2026-06-30	none	none
+D14.244	ok	expert/dxvk/05 s1, s3; git 4ea92589, 0d72ff05	none	none
+D14.245	wrong	"git: 54746cea ""Rename forceVolatileTgsmAccess option"" (2025-09-27); 4ea92589, 0d72ff05, 34a37f3c, 0b600963; expert/dxvk/05 s3"	"Names the commit that renamed d3d11.forceVolatileTgsmAccess as `51746cea`; the tree has no such commit; the rename is 54746cea (""Rename forceVolatileTgsmAccess option"", 2025-09-27)."	Replace `51746cea` with `54746cea`.
+D14.246	ok	src: dxvk_device.cpp:801-810; d3d11_shader.cpp:40-42,242-247	none	none
+D14.247	ok	src: dxbc_converter.cpp:558-571 (dxbc-spirv ffb2ce3); expert/dxvk/05 s7	none	none
+D14.248	ok	expert/dxvk/05 s7 Integer division	none	none
+D14.249	ok	src: dxvk_device.cpp:760-771	none	none
+D14.250	ok	src: dxvk_device.cpp:739-741; dxvk_shader_ir.cpp:2246-2247; d3d9_device.cpp:7855	none	none
+D14.251	ok	src: ir_pass_scratch.h:20; expert/dxvk/05 s7	none	none
+D14.252	ok	src: mesa tu_device.cc:1244; dxvk d3d11_context.cpp:54-63; dxvk.conf:226-231	none	none
+D14.253	wrong	src: d3d11_shader.cpp:89 (.dxbc); d3d9_shader.cpp:1160 (.sm3_dxbc); expert/dxvk/05 s9	"Says ""each Direct3D 17 shader""; there is no Direct3D 17; the source (d3d11_shader.cpp:89) writes `.dxbc` for Direct3D 11."	"Replace ""each Direct3D 17 shader"" with ""each Direct3D 11 shader""."
+D14.254	ok	expert/dxvk/05 Pitfalls P1,P7,P8; dxbc-spirv clone has 1 commit, hashes not checkable: report only	none	none
+D14.255	ok	expert/dxvk/05 How to check	none	none
+D14.256	ok	src: dxvk d3d11_main.cpp:55-95	none	none
+D14.257	ok	src: dxvk d3d11_features.cpp:20,78,106-107,128-129	none	none
+D14.258	ok	src: dxvk_instance.cpp:26-28	none	none
+D14.259	ok	git 756c3246 (author 2026-02-22, commit 2026-04-17, in v3.0); ls src/dxvk/shaders, src/d3d9/shaders, src/d3d11/shaders, hud/shaders	none	none

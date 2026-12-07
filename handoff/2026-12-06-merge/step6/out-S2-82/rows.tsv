@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D14.295	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.296	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.297	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.298	wrong	expert/dxvk/08 sec 9; src: dxvk src/dxvk/dxvk_presenter.cpp:1518-1522 at the pin	The row gives the threshold as 1e9/(|limit| + 0.9) ns; the code is `1000000000.0 / (std::abs(m_frameRateLimit) + 0.5)` (comment: 'less than half a frame per second below maximum refresh').	Replace '(threshold 1e9/(\|limit\| + 0.9) ns)' with '(threshold 1e9/(\|limit\| + 0.5) ns)'.
+D14.299	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.300	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.301	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.302	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.303	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.304	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.305	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.306	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.307	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.308	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.309	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.310	ok	expert/dxvk/08 sec 8-13; src: dxvk src/dxvk/dxvk_presenter.cpp at pin	none	none
+D14.311	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.312	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.313	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.314	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.315	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.316	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.317	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.318	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.319	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.320	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.321	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.322	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.323	ok	expert/dxvk/09; src: dxvk src at pin	none	none
+D14.324	partly	expert/dxvk/09 Pitfalls P6; src: dxvk_device_info.cpp:631-640 and git log -1 2e9ef72b at the pin	Commit and code check out (2e9ef72b 24 Feb 2026, v3.0; one pair kept; present timing keeps id2), but the stated reason is not in the tree: the commit body says only 'Should hopefully fix #5507' and the code comment says the newer extensions 'are causing issues in some environments'. 'External layers and some Wayland setups on Mesa' has no source here.	Replace '(the new pair caused issues with external layers and some Wayland setups on Mesa)' with '(the code comment: the newer pair is "causing issues in some environments"; the commit says it should fix #5507)'. Also: the old pair is kept when present timing is unavailable.
+D14.325	wrong	expert/dxvk/09 'In flux at the pin' and sec 6; git log -1 076922bd at the pin	076922bd ('Disable descriptor heap on AMD Proprietary', first in v3.2) is dated 19 Sep 2026 (author and commit date), not 14 Sep. The seven commits (ba5ae90e 8 Apr, 7a3df944, 950b6113, 50c26a49, dcc0438c, b5fadf8e, 076922bd) and 654a2410 (24 Nov, in v3.2 tagged 26 Nov) check out.	Replace 'to `076922bd` (14 Sep, AMD's proprietary driver removed; first in v3.2)' with 'to `076922bd` (19 Sep, AMD's proprietary driver removed; first in v3.2)'.
+D14.326	ok	expert/dxvk/10; src: dxvk src at pin	none	none
+D14.327	ok	expert/dxvk/10; src: dxvk src at pin	none	none
+D14.328	ok	expert/dxvk/10; src: dxvk src at pin	none	none
