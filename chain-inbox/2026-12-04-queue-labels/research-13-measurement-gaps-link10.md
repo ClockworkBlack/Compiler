@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 10: the study's limits, dead ends and the GPU probe
 
-> **Slice:** `research-13-measurement-gaps-link10` · **Prefix:** `JD` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (marked `src` or `repo`)
+> **Slice:** `research-13-measurement-gaps-link10` · **Prefix:** `JD` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 0) (marked `src` or `repo`)
 
 These five sections hold no new measured or read fact: they state what the measurement-gaps study could not reach (Qualcomm's own hosts, Samsung's policy and kernel for the Fold 7, per-core watts for this chip), give a read-only command list, and restate the verified claims that slice `research-13-measurement-gaps-link11-01` and the earlier XJ slice already stage. What they add is missing data, staged here as three open items: the run-to-run scatter of a capped game on the Fold 7, which every A/B rule of the study assumes; per-core CPU watts on this chip; and any measured CPU-against-GPU power split for a game on a Snapdragon 8 Elite.
 
@@ -28,9 +28,6 @@ These five sections hold no new measured or read fact: they state what the measu
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JDO1 | The run-to-run scatter of one capped game scene on the Fold 7. The study's A/B simulations assume 3–5 % (staged XGD4); no phone figure exists. | Four or more cool-start runs of one scene at one cap, same settings, logged with `f7 bench` or Banana Native's pace lines | phone, cool starts | How many runs per arm an A/B needs (staged XGL3) |
-| JDO2 | Watts of one busy CPU core at each clock step on this chip; only a tuner's whole-phone table for the standard 8 Elite (staged XGD12) and reviewers' single-core figures exist, and Geekerwan's per-core curves could not be read. | A one-thread load pinned from inside an app at two or three ceilings, read as battery power on a cool phone (the note's open question 7); no kit tool does it today | phone, an APK or a kit tool | Every CPU watt figure in the heat budget (JED1–JED5) |
-| JDO3 | A measured CPU-against-GPU power split for any game, emulator or Wine and FEX session on a Snapdragon 8 Elite, and FEX's TSO cost in watts: none found. The only rail split is a Pixel's (staged XGD15). | The differential test of the note's reading 8 (one CPU lever per arm, battery power over minutes 2 and 3) | phone, cool starts, a working battery-power read (staged GD76) | Whether outdoor 30 fps is a CPU or a GPU problem (staged XGL2) |
 
 ## Corrections found
 

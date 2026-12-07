@@ -267,28 +267,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-03.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 0 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link7.md
 
@@ -358,14 +358,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 10: the study's limits, dead ends and the GPU probe
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link11-01.md
 
 - **Title:** research/13-measurement-gaps, link 11: who may read the GPU clock files, and what Perfetto can record without root
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 6 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link13.md
 
@@ -379,28 +379,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 2 data, 1 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 7 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
 - **Title:** research/13-measurement-gaps, link 7: worked watt estimates for Ocarina and GTA V, and the GPU-clock levers
 - **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link9-01.md
 
 - **Title:** research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-ready.md
 

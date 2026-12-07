@@ -39,10 +39,6 @@ The two researcher notes behind report 13 add little the earlier slice (XG, XH, 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KZO1 | Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time | Twice, 60 s apart, in play: `adb shell 'P=$(pidof dev.nxnative.android.f7); cd /proc/$P/task && for t in *; do echo "$t $(cat $t/comm) $(sed "s/.*) //" $t/stat \| cut -d" " -f12,13,37)"; done'` (user ticks, kernel ticks, last CPU; 0–5 performance, 6–7 prime). Expect the frame threads busy most of the time outdoors, on either cluster | The phone, cool, game in front, adb | Whether run K (`DM_VK_AFF_ALL=63`, XGL4) is worth a session |
-| KZO2 | Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8 | `adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "$p"; cat $p/stats/time_in_state; done'` before and after five minutes of play; `adb shell 'dumpsys batterystats --power-profile \| grep -i -E "cpu\|cluster"'`. Expect both to answer (KZD17); expect real per-step values only if Samsung measured them (KZD23) | The phone, adb | Whether a CPU watt estimate needs no meter |
-| KZO3 | The watts of one busy core at each step on this phone, the 4.47 GHz prime step included | A one-thread load pinned from inside an app at two or three ceilings, read with `f7 bench --sample-s 1` (mean `power_w`, A B B A); no kit tool does it yet. Expect about 0.45 W (performance) and 0.85 W (prime) near 2 GHz if the tuner's table holds | A build change (an app-side load), the phone | Replaces XGD12's community table for every CPU watt estimate (KZD28, KZD29) |
-| KZO4 | Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points | Samsung's open-source kernel package for the Fold 7 (`sun.dtsi` and `sun-thermal.dtsi`); expected the same as the reference, as the S25 releases' GPU items matched (D11.48) | The Fold 7 kernel package (O10.9) | Whether KZD9, KZD11 and XGD13 hold for this phone |
 
 ## Corrections found
 

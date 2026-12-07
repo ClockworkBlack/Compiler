@@ -28,7 +28,6 @@ The CPU-heat note's worked estimates put a heavy outdoor Ocarina scene held to 2
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JEO1 | Whether Samsung holds GameNative's CPU near 2 GHz as it appears to hold Banana Native's (only Banana Native's caps were ever read). We expect the same clamp [inferred, no basis beyond Banana Native]. | `adb shell 'cat /sys/devices/system/cpu/cpufreq/policy*/scaling_max_freq'` with GTA V in front, as staged XGO1 does for Banana Native | phone, adb, a running GameNative game | Which of JED4 and JED5 applies to GTA V |
 
 ## Corrections found
 

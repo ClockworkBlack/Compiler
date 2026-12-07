@@ -15,7 +15,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 | [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.109 · L11.27–L11.40 · C11.13–C11.14 · B11.7 · O11.14–O11.24 |
 | [3](11-gpu-and-qualcomm-driver.3.md) | D11.110–D11.178 · L11.41–L11.52 · C11.15–C11.16 · O11.25–O11.28 |
 | [4](11-gpu-and-qualcomm-driver.4.md) | D11.179–D11.268 · L11.53–L11.62 |
-| [5](11-gpu-and-qualcomm-driver.5.md) | D11.269–D11.275 · L11.63–L11.65 · O11.29–O11.32 |
+| [5](11-gpu-and-qualcomm-driver.5.md) | D11.269–D11.275 · L11.63–L11.65 · O11.29–O11.34 |
 
 ## How it works
 
@@ -169,7 +169,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 | O11.9 | Watts per GPU clock step | Cool, unplugged runs at several frame caps, each with busy time per step (gpu_clock_stats deltas, which count busy microseconds only, if O11.2 passes, else Banana Native's lines) and battery current_now × voltage_now, fitted together. | adb, the phone and a cool start for each run | 1,050–1,200 MHz cost the most energy a frame, since only voltage rises there (D11.8); how much is unknown. | C11.11, L11.4 |
 | O11.10 | **Partly answered by D11.46, D11.48 (3 Dec):** the four (clock table, busy burst, cache slice, AQE) match in three Samsung releases. Still open: does the Fold 7's own package, its q7q board tree included, match Refined by D11.82. | Read the Fold 7's kernel source when Samsung's portal serves it (HTTP 520 on 2 and 3 Dec) and compare with D11.46, D11.48 and D11.49. On the phone, test 2's freq_table_mhz (if readable) checks the clock table; the AQE query would need a small app [inferred]. | reading sources; for the clock table, test 2 (O11.2) | The same, since the modules are Qualcomm's shared code (D11.3). Held: as far as read; all four match in the three releases (D11.46, D11.48) and the logged steps fit revision 2 (L11.26); the Fold 7's package is unread. | L11.1, C11.6, L11.23 |
 | O11.11 | Does .39 have the 2026 defects | No method short of each reporter's own case (Skia Graphite with MSRTSS, a WebGPU page, Bevy's GPU preprocessing). Low priority, after run A. | the phone; nothing from the games' plan | no basis: none is shown to touch the owner's games. | L11.19 |
-| O11.12 | Does ASystemHealth_getGpuHeadroom answer on the Fold 7 | Build B11.6, run one session, read the line. | a build of Banana Native F7 and one session | no basis. | B11.6: a value gives the heat logic a GPU signal |
+| O11.12 | Does ASystemHealth_getGpuHeadroom answer on the Fold 7 Refined by O10.31. | Build B11.6, run one session, read the line. | a build of Banana Native F7 and one session | no basis. | B11.6: a value gives the heat logic a GPU signal |
 | O11.13 | Qualcomm's driver against Turnip on identical frames | A short GFXReconstruct capture of a fixed scene, replayed on each driver from a cool start; compare GPU time per frame. Keep captures out of the repository. | the phone, adb, GFXReconstruct for Android, a cool start for each replay | Qualcomm's driver ahead, as on the same chip in an Odin 3: at Kokiri Turnip R3 took 46 ms of GPU time, Qualcomm's 512.800.72 about 38 (D18.13); no figure from this phone. | C11.4, C3.1 |
 
 ## Where the sources disagree

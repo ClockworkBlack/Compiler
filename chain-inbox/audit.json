@@ -12990,72 +12990,6 @@
    "from": "the stored log of a later session"
   },
   {
-   "id": "TBO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What Thermal Guardian shows on this phone: a 24-hour graph or not, its default threshold in °C, and where the phone sat before a session",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5
-   ],
-   "touches": [
-    "S5.5"
-   ],
-   "from": "phone"
-  },
-  {
-   "id": "TBO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What each screen draws on this phone at a set brightness (TBD10 is a reviewer's battery hours, TBD11 a scaling from other panels)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.9",
-    "D7.37",
-    "S5.2"
-   ],
-   "from": "phone, adb"
-  },
-  {
-   "id": "TBO4",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the five-second pace line and the warm-up's end line can in practice be read in the on-screen log (TBD27 expects each to stay for only two or three further lines)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "O18.2"
-   ],
-   "from": "phone, game running"
-  },
-  {
    "id": "TCD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -13102,40 +13036,6 @@
     "B18.7"
    ],
    "from": ""
-  },
-  {
-   "id": "TCO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether a computer can drive `ctl.txt` on this phone: whether `adb shell` may append a line to the file in the F7 app's external files folder on One UI 8, and whether the host answers. Expected: yes, since adb already pulls logs from that folder (QAD39); `research/objects/04-test-and-diagnosis.md` calls live control unverified on One UI",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb, a game running"
-  },
-  {
-   "id": "TCO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether One UI 8 keeps stock Android's heat rule for scheduled jobs (TCD1) and its 31-minute idle mark (TCD3). Expected: yes, as both are AOSP defaults; unread on this phone",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb"
   },
   {
    "id": "TDD4",
@@ -13194,61 +13094,6 @@
    "from": "TDD11, QAD21, QAD30, D5.30"
   },
   {
-   "id": "TDO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether a long wait at the F7 build's warm-start notice, with the screen switched off, ends in the \"stopped in the background\" error instead of a start (TDD9, TDD10). Expected: the game starts, unless Android has ended the app meanwhile, which a phone with several GB in swap may do (QAD36: closed for memory after about 85 s on 2 Dec)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, F7 build 4, one warm start"
-  },
-  {
-   "id": "TDO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether this phone's Power HAL answers Android 16's CPU and GPU headroom queries (TDD20 infers no)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb"
-  },
-  {
-   "id": "TDO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "S18.3"
-   ],
-   "from": "phone, F7 build 4, two starts"
-  },
-  {
    "id": "TEL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
@@ -13271,51 +13116,6 @@
     "L18.7"
    ],
    "from": "TED17, D5.13, D18.24, QAD23, QAD10"
-  },
-  {
-   "id": "TEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `dumpsys battery` on One UI 8 prints the driver's `misc_event` word (charge limit 0x01000000, pause 0x02000000)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": "phone, adb, a PPS charger"
-  },
-  {
-   "id": "TEO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Fold 7's own charging temperature table (the lines TED4 reads in the S25+ file)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.35",
-    "L5.18",
-    "O10.9"
-   ],
-   "from": "a computer"
   },
   {
    "id": "TGD12",
@@ -13403,82 +13203,10 @@
    "from": ""
   },
   {
-   "id": "JDO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link10.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The run-to-run scatter of one capped game scene on the Fold 7. The study's A/B simulations assume 3–5 % (staged XGD4); no phone figure exists.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, cool starts"
-  },
-  {
-   "id": "JDO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link10.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Watts of one busy CPU core at each clock step on this chip; only a tuner's whole-phone table for the standard 8 Elite (staged XGD12) and reviewers' single-core figures exist, and Geekerwan's per-core curves could not be read.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, an APK or a kit tool"
-  },
-  {
-   "id": "JDO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link10.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A measured CPU-against-GPU power split for any game, emulator or Wine and FEX session on a Snapdragon 8 Elite, and FEX's TSO cost in watts: none found. The only rail split is a Pixel's (staged XGD15).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, cool starts, a working battery-power read (staged GD76)"
-  },
-  {
-   "id": "JCO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the Fold 7's kernel has the `power/gpu_frequency` event at all, and its label. We expect it present and labelled `debugfs_tracing` (S25+ source, Android 16 policy), though an SM8350 phone on Android 12 lacked it (JCD21).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    10
-   ],
-   "touches": [
-    "B10.4"
-   ],
-   "from": "phone, adb"
-  },
-  {
    "id": "JCO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13495,74 +13223,6 @@
     "D11.12"
    ],
    "from": "phone, adb"
-  },
-  {
-   "id": "JCO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The SELinux label of the `kgsl` trace group on the Fold 7. We expect `debugfs_tracing_debug` (no relabel), so `kgsl_thermal_constraint` stays closed.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb"
-  },
-  {
-   "id": "JCO4",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Samsung's own SELinux policy for the Fold 7 or any S25-family phone: no public dump found by codename or label search.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb, a policy tool on the Chromebook"
-  },
-  {
-   "id": "JCO5",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether One UI 8 shows Developer options › System Tracing, and whether its CPU-frequency category carries `power/gpu_frequency` (JCD14, JCD23).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone"
-  },
-  {
-   "id": "JCO6",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether a 30-minute Perfetto trace changes the temperature slope of a session. We expect no visible change (sparse events), not measured anywhere.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb, two cool starts"
   },
   {
    "id": "JFL1",
@@ -13663,80 +13323,6 @@
    "from": "KZD51, KZD52, KZD55, D7.30, L7.28"
   },
   {
-   "id": "KZO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, cool, game in front, adb"
-  },
-  {
-   "id": "KZO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, adb"
-  },
-  {
-   "id": "KZO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The watts of one busy core at each step on this phone, the 4.47 GHz prime step included",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "A build change (an app-side load), the phone"
-  },
-  {
-   "id": "KZO4",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "D11.48",
-    "O10.9"
-   ],
-   "from": "The Fold 7 kernel package (O10.9)"
-  },
-  {
    "id": "JAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
@@ -13754,44 +13340,10 @@
    "from": "The phone, cool"
   },
   {
-   "id": "JAO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How strongly late frames follow each other: the run length of late frames and the autocorrelation at 1 s and 10 s, in GameNative and in Banana Native",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, adb"
-  },
-  {
-   "id": "JAO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The session-to-session scatter of a late share from identical cool starts",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, several days"
-  },
-  {
    "id": "JAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13802,63 +13354,6 @@
    "belongs_to": "",
    "links": [],
    "touches": [],
-   "from": "The phone, adb"
-  },
-  {
-   "id": "JAO5",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `cmd power set-fixed-performance-mode-enabled true` does anything on One UI 8",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, adb"
-  },
-  {
-   "id": "JAO6",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A per-core power curve for the 8 Elite's performance core near 2 GHz from a named device",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "A person watching the video"
-  },
-  {
-   "id": "JAO7",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: C5.13"
-   ],
-   "text": "Time at each CPU clock per cluster during a session",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5
-   ],
-   "touches": [
-    "C5.13"
-   ],
    "from": "The phone, adb"
   },
   {
@@ -13930,40 +13425,6 @@
     "D7.5"
    ],
    "from": "JED2, JED4, D7.5"
-  },
-  {
-   "id": "JEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Samsung holds GameNative's CPU near 2 GHz as it appears to hold Banana Native's (only Banana Native's caps were ever read). We expect the same clamp [inferred, no basis beyond Banana Native].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, adb, a running GameNative game"
-  },
-  {
-   "id": "JBO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether One UI 8 on the Fold 7 offers System Tracing, and whether its frequency category records `power/gpu_frequency`",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone only"
   },
   {
    "id": "LCD4",

@@ -41,8 +41,6 @@ Read at the source, Banana Native v0.3.54 has two cap lists, and Ocarina uses th
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TEO1 | Whether `dumpsys battery` on One UI 8 prints the driver's `misc_event` word (charge limit 0x01000000, pause 0x02000000) | `adb shell dumpsys battery` once at the 80 % limit on a charger and once with Pause USB PD on, if the Fold 7 offers it; look for a misc event line. Expected: no basis either way: AOSP's dump has no such line, but Samsung adds lines of its own (HD62, staged) | phone, adb, a PPS charger | How run G proves its charging state (TED5, D5.53) |
-| TEO2 | The Fold 7's own charging temperature table (the lines TED4 reads in the S25+ file) | When Samsung's source portal serves the SM-F966U1 kernel package (O10.9), read the same four properties in its board file. Expected: the same 38.0 / 40.0 / 42.0 / 50.0 °C, as the S25 family shares the driver | a computer | Whether TED4's figures hold for this phone (D5.35, L5.18) |
 
 ## Corrections found
 

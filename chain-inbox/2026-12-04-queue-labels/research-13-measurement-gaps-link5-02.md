@@ -36,12 +36,7 @@ Read again in the stored 1 Dec 2026 log, the eleven heavy windows sort by camera
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
 | JAO1 | How Ocarina's GPU frame time scales with the Adreno 830's clock and bus steps (no study of Adreno frame time against clock was found) | One cool-start Banana Native F7 session that passes through two or three GPU caps in one scene, read from its pace lines | The phone, cool | Whether the 1/clock projection (XGD2, JAL1) holds, and its error's sign (JAD26) |
-| JAO2 | How strongly late frames follow each other: the run length of late frames and the autocorrelation at 1 s and 10 s, in GameNative and in Banana Native | Frame intervals from one long `f7 bench` run per app; count runs of consecutive late frames | The phone, adb | The real width of every per-minute late share and how strict the strict test is (JAD21) |
-| JAO3 | The session-to-session scatter of a late share from identical cool starts | Five sessions of one unchanged set-up, each from a cool start | The phone, several days | Whether any A/B under one cap step can be claimed (JAL6, JAD23) |
 | JAO4 | Whether the Fold 7 exposes `current_avg`, the gauge's update period and the standard deviation of `current_now` at 1 s in a capped game (the gauge part is unknown) | `adb shell ls /sys/class/power_supply/battery/`; `f7 bench --sample-s 1` for 5 minutes | The phone, adb | Whether 1-second watt samples carry more than 5-second ones |
-| JAO5 | Whether `cmd power set-fixed-performance-mode-enabled true` does anything on One UI 8 | Run it, read the CPU caps and GPU clock with a game in front, then set it back to false | The phone, adb | Whether A/B arms can run at fixed clocks (not for floor verdicts) |
-| JAO6 | A per-core power curve for the 8 Elite's performance core near 2 GHz from a named device | Read Geekerwan's power-against-score chart for the performance core at the score it reaches near 2 GHz | A person watching the video | Replaces the tuner table's 0.45 W (XGD12) |
-| JAO7 | Time at each CPU clock per cluster during a session | `adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "$p"; cat $p/stats/time_in_state; done'` before and after a session | The phone, adb | Whether the 2 GHz ceiling held through play (C5.13) |
 
 ## Corrections found
 

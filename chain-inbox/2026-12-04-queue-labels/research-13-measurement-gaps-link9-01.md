@@ -35,7 +35,6 @@ The working tables add three usable facts: by the tuner's table (re-read at its 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JBO1 | Whether One UI 8 on the Fold 7 offers System Tracing, and whether its frequency category records `power/gpu_frequency` | Developer options › System Tracing: tick the CPU-frequency and thermal categories, Long traces on, record a minute in a game, open the file at ui.perfetto.dev and look for a `gpufreq` track | The phone only | Whether the GPU clock can be logged for GameNative and Dolphin without a computer (JBL2) |
 
 ## Corrections found
 

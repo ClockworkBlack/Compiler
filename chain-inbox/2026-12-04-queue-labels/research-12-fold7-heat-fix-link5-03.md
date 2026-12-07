@@ -45,8 +45,6 @@ The frame step's own log line measures game speed on the phone: full speed at th
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TCO1 | Whether a computer can drive `ctl.txt` on this phone: whether `adb shell` may append a line to the file in the F7 app's external files folder on One UI 8, and whether the host answers. Expected: yes, since adb already pulls logs from that folder (QAD39); `research/objects/04-test-and-diagnosis.md` calls live control unverified on One UI | With a game at the title screen, append the line `stats` to the file over adb and look for a `[vk] ctl:` line in the log; then one `env` line for a live switch | phone, adb, a game running | Whether the kit can switch a live setting, mark the log and take `capture` lines inside one cool session, so that an A/B of a live switch needs one start instead of two |
-| TCO2 | Whether One UI 8 keeps stock Android's heat rule for scheduled jobs (TCD1) and its 31-minute idle mark (TCD3). Expected: yes, as both are AOSP defaults; unread on this phone | `adb shell dumpsys jobscheduler` at rest and again at thermal status 2 or more, reading only its thermal restriction and idle lines (the full output names every installed app) | phone, adb | Whether TCL1 holds here: whether background jobs can be ruled out as a heat source before a start |
 
 ## Corrections found
 

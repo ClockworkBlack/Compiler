@@ -32,12 +32,7 @@ Qualcomm's reference SELinux policy for this chip (read in LineageOS's mirror) g
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JCO1 | Whether the Fold 7's kernel has the `power/gpu_frequency` event at all, and its label. We expect it present and labelled `debugfs_tracing` (S25+ source, Android 16 policy), though an SM8350 phone on Android 12 lacked it (JCD21). | `adb shell 'ls -Z /sys/kernel/tracing/events/power/ \| grep gpu; cat /sys/kernel/tracing/events/power/gpu_frequency/format'` | phone, adb | Whether any Perfetto recipe can give the clock for GameNative and Dolphin (XJL2, B10.4) |
 | JCO2 | Which KGSL files the shell can read through the real device path rather than the `/sys/class/kgsl` link. We expect `gpubusy` and `gpu_model` at least, if Samsung keeps the fixed-address label (JCD3). | `adb shell 'for d in /sys/devices/platform/soc/*kgsl-3d0/kgsl/kgsl-3d0; do for f in gpubusy gpu_model gpuclk max_gpuclk thermal_pwrlevel; do echo "== $d/$f"; cat $d/$f 2>&1; done; done'` | phone, adb | Whether the kit's "denied" (D11.12, RD4) is the link or the file; which path B11.1 should read |
-| JCO3 | The SELinux label of the `kgsl` trace group on the Fold 7. We expect `debugfs_tracing_debug` (no relabel), so `kgsl_thermal_constraint` stays closed. | `adb shell ls -Z /sys/kernel/tracing/events/kgsl` | phone, adb | Whether the cap itself can be traced (XJD4) |
-| JCO4 | Samsung's own SELinux policy for the Fold 7 or any S25-family phone: no public dump found by codename or label search. | Pull the loaded policy over adb (staged HD59) and search it on the computer | phone, adb, a policy tool on the Chromebook | Every "expected" about adb and app access to KGSL files (JCL1) |
-| JCO5 | Whether One UI 8 shows Developer options › System Tracing, and whether its CPU-frequency category carries `power/gpu_frequency` (JCD14, JCD23). | Open Developer options on the phone; record one short trace with the frequency category and open it at ui.perfetto.dev | phone | A no-computer route for the GPU clock |
-| JCO6 | Whether a 30-minute Perfetto trace changes the temperature slope of a session. We expect no visible change (sparse events), not measured anywhere. | One A/B on a cool phone, traced against untraced, same scene and cap | phone, adb, two cool starts | Whether a traced run can count as a test run or must be its own arm |
 
 ## Corrections found
 

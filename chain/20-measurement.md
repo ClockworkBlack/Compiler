@@ -12,7 +12,8 @@ Opened on 5 December 2026, when the measurement research of 4–5 Dec (error bar
 
 | Page | Holds |
 |---|---|
-| [2](20-measurement.2.md) | D20.64–D20.93 · L20.17–L20.41 · C20.5–C20.13 · B20.1–B20.2 · O20.7–O20.23 |
+| [2](20-measurement.2.md) | D20.64–D20.93 · L20.17–L20.41 · C20.5–C20.13 · B20.1–B20.2 · O20.7–O20.24 |
+| [3](20-measurement.3.md) | O20.25–O20.28 |
 
 ## Data
 

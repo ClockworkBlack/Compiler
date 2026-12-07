@@ -43,9 +43,6 @@ Read at their sources, three things in these 20 sections change what the owner c
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TBO2 | What Thermal Guardian shows on this phone: a 24-hour graph or not, its default threshold in °C, and where the phone sat before a session | Galaxy Store › Good Guardians › Thermal Guardian; look once, change nothing (leave the slider at 0, S5.5) | phone | TBD29 (a lead until seen) and whether the graph is a usable record of what warmed the phone before a start |
-| TBO3 | What each screen draws on this phone at a set brightness (TBD10 is a reviewer's battery hours, TBD11 a scaling from other panels) | One paused picture, unplugged, over wireless debugging: the battery current from `dumpsys battery` at the slider's middle and at its top, folded and open, two minutes each | phone, adb | Whether open play costs the estimated 0.05 to 0.4 W, and how much brightness is worth against D5.9's 3 to 4 W (S5.2, run D); the kit's own watts are still unchecked (D7.37) |
-| TBO4 | Whether the five-second pace line and the warm-up's end line can in practice be read in the on-screen log (TBD27 expects each to stay for only two or three further lines) | At the title screen and again in a house: in-game panel › Controls › Show the log over the game on; watch for a line that starts `[vk] pace up to frame` and note for how many seconds it stays readable. Expected: a second or two in play, longer at a quiet title screen | phone, game running | Whether the proof plan's "without a PC" route and O18.2's "a computer to read the log" stand, or the overlay's own items are the only steady readings on the phone |
 
 ## Corrections found
 

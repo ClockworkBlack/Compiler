@@ -45,9 +45,6 @@ At the 20 fps cap the village view ran Ocarina at about 0.6 of normal speed in r
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TDO1 | Whether a long wait at the F7 build's warm-start notice, with the screen switched off, ends in the "stopped in the background" error instead of a start (TDD9, TDD10). Expected: the game starts, unless Android has ended the app meanwhile, which a phone with several GB in swap may do (QAD36: closed for memory after about 85 s on 2 Dec) | On a warm phone (thermal status 2, or headroom 0.85 or more) start Ocarina in the F7 build, leave the notice up, let the screen switch off for ten minutes, wake the phone, tap Start anyway, then read the log's `[nxlaunch] heat at start:` line or the error shown | phone, F7 build 4, one warm start | Whether patch 0014 should keep the screen on at the notice or start the game from a restored screen |
-| TDO2 | Whether this phone's Power HAL answers Android 16's CPU and GPU headroom queries (TDD20 infers no) | `adb shell dumpsys performance_hint` while Banana Native runs: the lines `CPU Headroom Supported:` and `GPU Headroom Supported:`. They come after the list of sessions, so the doctor's stored first 200 lines may not reach them. Expected: both false | phone, adb | Whether a runner or the kit could read the system's own headroom figures here, beside the thermal headroom they read now |
-| TDO3 | Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30) | On a cool phone set the game's page › Performance › Speed › Frame rate cap to 60, start a new game and time the opening movie against a clock; then once more at 30. Expected: the same length at both, twice the movie's own | phone, F7 build 4, two starts | Whether S18.3's note should stop naming the 30 cap, and whether upstream's movie fix (commit `9f824c7d`) is worth a pick |
 
 ## Corrections found
 
