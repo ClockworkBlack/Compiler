@@ -24,3 +24,13 @@ O11.38	ok	logs 2026-12-05-1458-vkjson-head.txt; chain D10.172, D11.106, D11.109,
 O11.39	ok	chain D11.107, D11.159, D7.40, D20.13, O20.1, D11.8, C11.11	none	none
 O11.40	ok	chain D11.82, D11.88, D11.46, D11.48, O10.18, O10.9 (HTTP 520 on 2 and 3 Dec)	none	none
 O11.41	ok	chain D10.191, O10.31, O11.12, B11.6	none	none
+D12.5	ok	research/13-wine-proton/02-open-questions-answered.md section 4 (lines 101-120); adreno-830/README.md sections 7, 8.3; chain D7.29	none	none
+D12.11	ok	research/turnip-adreno830/01-upstream-mesa.md:32; src: mesa 791d6d0faf (QCTDD10982019 for gen8, MR 46640) at the pin; chain D12.408, D12.473	none	none
+D12.12	ok	01-upstream-mesa.md:26-32 (!45918, !44352/!45525, !46240, KGSL 11-21 Nov, !46694); chain D12.66, D12.211	none	none
+D12.13	ok	01-upstream-mesa.md section 6 (lines 'Release calendar'); chain D12.96, D12.417	none	none
+D12.15	partly	research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md:84,86; adreno-830/notes/verification/custom-drivers.verify.md:236-239; chain D12.449	Substance is right, but the Fact cell holds its first sentence twice, run together without a break ('...in three Galaxy S25 and S25+ releases The only native mesh path ...').	Keep one copy: 'The only native mesh path and ray-tracing pipelines for Turnip are airidosas252's patches, built on an X2-90 and partly an Adreno 840, never tried on an A830; the mesh path needs the AQE, which Samsung's SM8750 source lists for both A830 entries in three Galaxy S25 and S25+ releases (Samsung's own Fold 7 packages are unread; D11.88 reads a third party's mirror of the SM-F966U package). Refined by D12.449.'
+D12.16	ok	custom-drivers.verify.md:236-239 (D12.16 item 13); chain D12.73	none	none
+D12.20	ok	custom-drivers.verify.md:28,144 (quote 'regresses performance on desktop games'); src: mesa 5529f15f31 (6 May 2026 author date); chain D12.111	none	none
+D12.22	ok	research/adreno-830/README.md:107 (660 failed; 629 passed with Mesa's value; Qualcomm all; +-1.5 % in 10 scenes; AYANEO Pocket FIT Elite)	none	none
+D12.24	ok	research/turnip-adreno830/03-community-builds.md:26,40-46	none	none
+D12.28	ok	research/13-wine-proton/02-open-questions-answered.md:30-31 (V38 19 Oct; V39 7 Nov); turnip-adreno830/03-community-builds.md (V39 base 2648b205, Patched adds mesh shaders); custom-drivers.verify.md:24,33; chain D12.63	none	none

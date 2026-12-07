@@ -1,0 +1,6 @@
+id	verdict	sources_read	finding	fix
+D12.509	ok	research/vulkan/09-performance-playbook.md:72 (section 5); research/upstream-dxvk/05-memory-resources-and-synchronization.md:63; src: mesa src/freedreno/vulkan/tu_device.cc:374 (EXT_map_memory_placed, EXT_memory_budget, no memory_priority) at pin d6cc2dc2e4; chain show D12.178, D12.367, D15.13, D11.19	none	none
+O12.1	ok	research/turnip-adreno830/06-test-plan.md section 1; chain show D15.50, D12.72, D12.73, D12.74, C12.4, S12.2, S12.13, L12.22	none	none
+O12.2	ok	research/turnip-adreno830/06-test-plan.md section 2 (arms, order correction); research/adreno-830/README.md:217 (378 to 1,422; 270 to 342; Pocket FIT Adreno 750); chain show L12.69, L7.41, D12.101, L12.49, D15.21, D12.23, L12.20	none	none
+O12.3	ok	chain show C12.5, L12.45 context; STATE.md (Pocket FIT Elite 8E compute tests); report only	none	none
+O12.8	ok	research/13-fold7-firmware-and-android/04-coding-for-it.md:102-122 (4.8 step 1); chain show D11.106, D12.49, C12.10, B12.1, S12.14	none	none
