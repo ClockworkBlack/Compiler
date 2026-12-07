@@ -1081,7 +1081,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 2): DXVK's allocator, memory types, images, sparse pages, staging, and the dxbc-spirv shader compiler
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-03.md
 

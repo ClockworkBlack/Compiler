@@ -191,3 +191,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 
 | Batch | Folded | Held | Kept staged | Lead's changes |
 |---|---|---|---|---|
+| V69 | 1 | 0 | 12 | ZBO1 folded to link 14 as an open item, narrowed to Turnip V30's storage-buffer alignment and the extension (the phone's 1 Dec log already reads 'storage alignment 64' on .39, line 164; read by the lead with Mesa's `5b50f229f0` of 15 Jun 2025 and D11.248); the 12 kept staged are about the repository's own notes, an unchecked Gemini claim (KLD3) and Mesa internals of a laptop GPU (UJD24) |

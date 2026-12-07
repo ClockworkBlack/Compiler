@@ -47,6 +47,7 @@ Page 6 of [link 14](14-dxvk.md), whose first page holds the question, what the l
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O14.21 | Whether the phone's Turnip V30 and Qualcomm's 512.800.39 list `VK_KHR_unified_image_layouts`, and Turnip V30's `minStorageBufferOffsetAlignment` (Qualcomm's .39 gives 64 bytes in the 1 Dec log, D11.21). Refines O14.19: adds Turnip V30's storage-buffer offset alignment, which picks DXVK's buffer path. | A Vulkan capability report of each driver on the phone (O14.1's report), or the extensions an info-level DXVK log on each driver lists (O14.19) | phone, adb; or an app on each driver | V30 lists the extension, which Turnip has had since Mesa commit 5b50f229f0 (15 Jun 2025), and keeps upstream Turnip's 4-byte alignment (D12.402); .39 lacks the extension, as Qualcomm's 512.800.72 does on another 8 Elite phone (D11.248) [inferred] | D11.269 (how many layout barriers DXVK 3.x issues on each driver) and D11.270 (whether DXVK's shaders take typed buffer views or raw storage buffers on each driver) |
 
 ## Where the detail is
 

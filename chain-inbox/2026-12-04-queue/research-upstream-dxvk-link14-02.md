@@ -50,7 +50,6 @@ These sections give the detail under D14.14 (memory), D14.4 (driver-specific cod
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| ZBO1 | Whether the phone's two drivers list `VK_KHR_unified_image_layouts`, and their `minStorageBufferOffsetAlignment`. | Read both in a Vulkan capability report of each driver (O14.1's report), or in FauxVkDB's A830 lists. | phone, adb; or reading | How many layout barriers DXVK 3.x issues on each driver (ZBD5) and which buffer path its shaders take (ZBD19) |
 
 ## Corrections found
 

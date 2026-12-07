@@ -12227,27 +12227,6 @@
    "from": ""
   },
   {
-   "id": "ZBO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the phone's two drivers list `VK_KHR_unified_image_layouts`, and their `minStorageBufferOffsetAlignment`.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "O14.1"
-   ],
-   "from": "phone, adb; or reading"
-  },
-  {
    "id": "ZCD11",
    "kind": "D",
    "folder": "2026-12-04-queue",

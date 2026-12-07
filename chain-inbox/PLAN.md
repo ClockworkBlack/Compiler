@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,099 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,098 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -54,10 +54,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `13-wine-proton-fex.5.md` | 21,735 | 57,344 | 35,609 |  |
 | `14-dxvk.md` | 61,396 | 57,344 | -4,052 | **full** |
 | `14-dxvk.2.md` | 57,547 | 57,344 | -203 | **full** |
-| `14-dxvk.3.md` | 56,744 | 57,344 | 600 | **full** |
+| `14-dxvk.3.md` | 56,763 | 57,344 | 581 | **full** |
 | `14-dxvk.4.md` | 56,568 | 57,344 | 776 | **full** |
 | `14-dxvk.5.md` | 55,859 | 57,344 | 1,485 | **full** |
-| `14-dxvk.6.md` | 8,753 | 57,344 | 48,591 |  |
+| `14-dxvk.6.md` | 9,669 | 57,344 | 47,675 |  |
 | `15-vkd3d-proton.md` | 58,334 | 57,344 | -990 | **full** |
 | `15-vkd3d-proton.2.md` | 25,446 | 57,344 | 31,898 |  |
 | `16-gamenative-app.md` | 57,925 | 57,344 | -581 | **full** |
@@ -99,7 +99,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 11 | 41 | 11 · 8 · 22 | 2026-12-04-queue-labels (24), 2026-12-04-queue (8), 2026-12-05-fold7-reads (5) | 51,494 B | - | D11.6, D11.7, D11.12, D11.32, D11.34, D11.35, D11.36, D11.37 … |
 | 12 | 219 | 209 · 4 · 6 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (90), 2026-12-04-queue-labels (23) | 52,753 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.11, D12.12, D12.15, D12.16 … |
 | 13 | 113 | 97 · 6 · 10 | 2026-12-04-queue (92), pool (12), 2026-12-04-queue-labels (9) | 35,045 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
-| 14 | 155 | 119 · 12 · 24 | 2026-12-04-queue (134), 2026-12-04-queue-labels (12), pool (8) | 47,197 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
+| 14 | 154 | 119 · 12 · 23 | 2026-12-04-queue (133), 2026-12-04-queue-labels (12), pool (8) | 46,262 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 16 | 10 · 3 · 3 | 2026-12-04-queue (8), 2026-12-04-queue-labels (7), pool (1) | 30,908 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |
 | 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (4), pool (4) | 24,152 B | - | D16.20, D16.23 |
 | 17 | 8 | 6 · 0 · 2 | 2026-12-04-queue (6), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
@@ -170,8 +170,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.19 | live | VHD7, VND20, XOL2 | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |
 | D14.42 | live | BXO4, ZED19, ZED21 | DXVK's CI run #9562 for the 'Release 3.2' commit (1011dd9) succeeded and kept one artifact, dxvk-master-1011dd9… (49.1 MB, the Windows and Linux builds merged); |
 | L14.14 | live | VKL3, VOO2, ZAL1 | Keep 2.4.1-gplasync until a baseline exists: the hub's warning starts at 2.5, which brought both timeline semaphores (on KGSL's sync path) and a staging throttl |
-| O14.1 | live | VMO3, ZAO1, ZBO1 | Does each driver pass DXVK's 53 required rows, and which of hang mode's extensions (D14.37) has each? Refined by O14.17. |
 | D18.28 | live | TSO3, UHO1, UMO1 | Three untested routes to hold the panel at 30 Hz, one per cool session: DM_VK_FRAME_RATE_COMPAT=1 (a vote touch boost spares) or DM_VK_FRAME_RATE_TOUCH=0 (touch |
 | B18.7 | rejected | TCD11, TGD12, TGL2 | The heat governor's host parts: a held prewarm and a 20 fps step on heat |
 | D19.37 | live | KGD5, KGL1, QPD18 | `f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder> --out nfl-dolphin` writes GameSettings/GN7E69.ini: `GFXBackend = Vulkan` under `[Core]`, then I |
 | S19.8 | live | KGD5, KGL1, QVD12 | Load Custom Textures and Prefetch Custom Textures: on Refined by D19.116. |
+| D1.5 | live | KGD6, KGD7 | A community guide (ImRetroidGaming, 17 Jan 2026) reports NFL Street Reborn's pre-3.0 release running in official Dolphin for Android, with rosters and HD textur |
