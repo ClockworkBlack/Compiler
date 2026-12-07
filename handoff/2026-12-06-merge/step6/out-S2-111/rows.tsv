@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D19.219	ok	expert/dolphin/04 s9; src: dolphin Jit.cpp:535,543 (feature_flags << 32)	none	none
+D19.220	ok	expert/dolphin/04 s10	none	none
+D19.221	ok	expert/dolphin/04 s10; src: Jit.h:403; git 4c9019d6 (author 6 Sep 2026), no tag contains it	none	none
+D19.222	ok	expert/dolphin/04 s10; src: JitArm64_LoadStore.cpp SafeLoadToReg Lock(W1,W30)	none	none
+D19.223	ok	expert/dolphin/04 s11; src: Jit.cpp:1384 bJITRegisterCacheOff	none	none
+D19.224	ok	expert/dolphin/04 s11; src: Jit.h:313	none	none
+D19.225	ok	expert/dolphin/08 Pitfalls P1,P6; src: GameConfigLoader.cpp:154 WARN_LOG_FMT(CORE, ...)	none	none
+D19.226	wrong	expert/dolphin/08 Pitfalls P5,P7; src: git log ee68efee (author date Sun 27 Jul 2025; in tags 2509,2512,2603)	Date wrong: ee68efee is dated 27 Jul 2025, the row says 23 Jul 2025	Replace "ee68efee (23 Jul 2025, in 2509)" with "ee68efee (27 Jul 2025, in 2509)"
+D19.227	ok	expert/dolphin/08 "How to check"; src: ConfigManager.cpp:279 NOTICE_LOG_FMT(CORE,"Active title")	none	none
+D19.228	ok	expert/dolphin/08 "In flux at the pin"; src: git log --since=2026-01-01 --no-merges Data/Sys/GameSettings = 81; 7ef155db 13 Nov, 542cce7a 14 Nov 2026, no tag contains either	none	none
+D19.229	ok	expert/dolphin/09 s1; marks D19.279, D19.280 checked: both refine it	none	none
+D19.230	ok	expert/dolphin/09 s3; src: UnitTests/CMakeLists.txt:7, CMakeLists.txt:113	none	none
+D19.231	ok	expert/dolphin/09 s3; src: UnitTests/Common/CMakeLists.txt:27-30, Core/CMakeLists.txt:21-44	none	none
+D19.232	ok	expert/dolphin/09 s4; src: Source/Android/app/src holds only main; build.gradle.kts:50	none	none
+D19.233	ok	expert/dolphin/09 s5; src: Tools/run-unit-tests-android.sh; D19.349 refines it	none	none
+D19.234	ok	expert/dolphin/09 s6; src: git 3c72f4d5 19 Oct 2026, 52d5313e 4 Nov 2026, no tag contains either	none	none
+D19.235	ok	expert/dolphin/09 s7; src: Contributing.md:49, Readme.md:3, no .github dir at pin	none	none
+D19.236	ok	expert/dolphin/09 s8; src: FifoDataFile.cpp:19-21, Boot.cpp:668	none	none
+D19.237	ok	expert/dolphin/09 s8; src: FileBrowserHelper.kt:39 add("dff")	none	none
+D19.238	ok	expert/dolphin/09 s8; src: Movie.h:145 static_assert 256; git a95137ad committed 5 Nov 2026, no tag	none	none
+D19.239	ok	expert/dolphin/09 s9; src: Log.h:81-85, CMakeLists.txt:132,426	none	none
+D19.240	ok	expert/dolphin/09 s9; src: LogManager.cpp:24-30,163	none	none
+D19.241	ok	expert/dolphin/09 s9; git d02fc5f4 committed 8 Nov 2026, no tag	none	none
+D19.242	ok	expert/dolphin/09 s10; src: MainSettings.cpp:352-353, Core.cpp:362-374	none	none
+D19.243	ok	expert/dolphin/09 s12; src: Readme.md:120-144 dolphin-tool commands	none	none
+D19.244	ok	expert/dolphin/09 s13	none	none
+D19.245	ok	expert/dolphin/09 s13	none	none
+D19.246	ok	expert/dolphin/09 s14; src: Source/Android/app/build.gradle.kts:193-213; git rev-list --first-parent --count HEAD = 1491 (x2+1 = 2983)	none	none
+D19.247	ok	expert/dolphin/09 s14; src: CMake/ScmRevGen.cmake:10-15; build.gradle.kts:85 applicationIdSuffix ".debug"	none	none
+D19.248	ok	expert/dolphin/09 s15	none	none
+D19.249	ok	expert/dolphin/09 Invariants I4,I5,I7,I9	none	none
+D19.250	ok	expert/dolphin/09 Pitfalls P5,P6,P10; src: strings.xml:332 render_time.txt, PerformanceMetrics.h:60 render_times.txt	none	none
+D19.251	partly	expert/dolphin/11 s1 (quotes only the disclosure sentence); expert/dolphin/01 line 171, 10 line 159; src: Contributing.md:26-30; git 4602199f in tags 2606, 2609	Facts and quotes true, but the cited section (doc 11 s1) holds only the disclosure sentence; the commit 4602199f, its tags and the bar on LLM use are in doc 01 (s7, line 171) and doc 10 (line 159)	Source cell: "[expert/dolphin/11](../expert/dolphin/11-recipes-and-pitfalls.md), section 1; [expert/dolphin/01](../expert/dolphin/01-tree-build-contributing.md), section 7 (the commit and the bar); Dolphin Contributing.md, read at the pin"
+D19.252	ok	research/fps/notes/device-cooling-charging.md Claims row 29 (17 Mar 2025, quote, reader comment)	none	none
+D19.253	unsure	research/adreno-830/notes/stock-driver.md line 553 (2023-12-13, "adds an optional rotation transform to copy commands"), line 546 (Khronos Vulkan-Docs d4e43a0, 25 Nov 2026); D11.20	The date and summary check out, but the three commands and the link to VK_QCOM_render_pass_transform are not in the cited note, and the "main, read 7 Dec 2026" appendix could not be opened here (no fetch)	If the Khronos read is not on record: cite the note as at Vulkan-Docs d4e43a0 (25 Nov 2026) and keep the three commands only with the appendix read
