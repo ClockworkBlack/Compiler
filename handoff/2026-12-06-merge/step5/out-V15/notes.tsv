@@ -1,0 +1,18 @@
+staged	action	link	compared_with	discrepancy	sure
+TSD16	fold	10	none (chain find F2FS fragmentation, storage)	the paper's title added from the note's Sources row	no: a search-summary lead only; folded as [lead] by the scope rule
+TSD18	fold	10	D7.29, D7.159, L7.55	none; SammyFans added from the verification	yes
+TQD5	fold	10	D7.136, D10.263, D7.29, D18.127	staged's status-version clause left out (held by D10.263)	yes
+TSD17	held	10	TQD5 (staged twin), D7.136	none	yes
+UBD8	fold	10	D7.167, D7.168, D7.136, D10.263	none	yes
+TRD24	fold	7	D7.135, D7.136, L7.55, D7.29	none; cut to memory.high and the 12,288 MiB sum	no: mostly restates D7.135 and L7.55; folded only for memory.high and the sum, the lead may prefer held
+TQD20	fold	10	D5.471, D7.26, L10.14, D5.472	Standard's 60 Hz left out (held by D5.471)	yes
+TSD19	held	10	TQD20 (staged twin), D5.471	none	yes
+TQD21	fold	10	D7.26, L10.14, D5.472	none	yes
+TSD20	held	10	TQD21 (staged twin)	none	yes
+TQD19	fold	10	L10.14, D7.26	none	yes
+TSD21	held	10	TQD19 (staged twin)	none	yes
+TMD2	fold	10	D10.111, D10.206, O11.12, B11.6	API level, scale and 0 meaning left out (held by D10.111)	yes
+TQD28	held	10	TMD2 (staged twin), D10.111	none	yes
+TQD22	held	10	D7.120	none	yes
+TQD23	fold	10	D7.17, L10.14, D5.203	the quote written in full from the section	yes
+TQD25	fold	7	D7.128, D7.129, D10.99, L7.53, D7.122, D7.28	cut to the two permission names	no: a small refinement of D7.129; the lead may prefer held

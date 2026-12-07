@@ -1,0 +1,13 @@
+staged	action	link	compared_with	discrepancy	sure
+UFD3	fold	11	D11.9, D11.48	line numbers: staged 32–46 and 387–393, verification 31–46 and 391–395	yes
+UFD4	fold	11	D11.9, D11.48; chain find for ca-jump and context-aware: none	none	yes
+UGD6	held		UFD4, D11.48, D11.9	none	yes
+UFD5	fold	11	D11.6, D11.9, D11.113	line numbers: staged 118–137, verification 119–125	yes
+UGD7	fold	11	D11.9, D11.6, D11.113	line numbers: staged 13–20 and 131–134, verification 12–19	yes
+UGD8	held		UFD5, D11.6	staged 'both Adreno 830 entries'; the check names gen8_0_1 only; lines 118–124 against 119–125	yes
+UFD6	hold		D11.113, D11.6, D11.10	the PM QoS condition and lines 485–505 are not in the note or its check (485–498)	yes
+UFD7	held		D11.114, D11.88, D11.49, D11.84	none	yes
+UFD8	hold		D11.87, UGD12	the flag gate and lines 2218–2240 are not in the note (2218–2301) or its check	yes
+UGD12	fold	11	D11.87, D11.67, D11.49	staged 'used by both Adreno 830 entries' and 'units unknown'; the check names gen8_0_1, and D11.87 reads tj_limit as deci-°C	yes
+UFD9	fold	11	D11.11, D11.107, L11.44, C11.15, O11.2	the staged idle-time clause and kgsl_pwrctrl.c 2754–2782 are not in the source (Claims: 2757–2781)	yes
+UFD14	fold	11	D11.41, D18.17; chain find: none	none	yes

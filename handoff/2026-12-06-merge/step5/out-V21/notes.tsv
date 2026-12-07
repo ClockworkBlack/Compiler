@@ -1,0 +1,9 @@
+staged	action	link	compared_with	discrepancy	sure
+UHD37	held		D11.88, D11.7	none; D11.88 reads the values in the SM-F966U copy of the entry, not in Qualcomm master	no: held rests on D11.88 being the same entry read in the Fold 7 kernel tree rather than in Qualcomm master; fold it if the lead wants the master read on record
+UJD1	fold	11	D11.39, D12.41, D12.166, UHD36 (V20)	the staged text says read 4 Dec; the note says read 3 Dec (the slice re-read on 4 Dec); dates left out	yes
+UJD2	fold	11	D11.37, L11.20, D12.240, UHD7 (V20)	none in the part kept; the no-UBWC list is UHD7	yes
+UJD3	fold	11	D11.6, D11.8, D11.91, D11.113	staged corner groups LowSVS/SVS and NOM on 3,187 not in the source; left out	yes
+UJD4	fold	11	D11.7, D11.88	none	yes
+UJD5	fold	11	D11.7, D11.8, D11.88	the staged file name a8xx_catalog.c is not in the source for this value; left out	yes
+UJD6	fold	11	D11.7, D12.8, UHD14 (V20)	none	yes
+UJD7	fold	11	D11.88, D11.35, D11.39	none	yes

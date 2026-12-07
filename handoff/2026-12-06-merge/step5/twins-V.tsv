@@ -6,3 +6,8 @@ JAD7	V18	JCD11	(V13)	named by V13's agent
 JBD7	V18	JCD18	(V13)	named by V13's agent: JBD7 can be held as JCD18's line
 JAD12	V13	KZD1	(V12)	V12 is checked first: JAD12 then held or cut to what is new
 UGD36	V53	ULD16	(V14)	the automatic-timing sentence overlaps; named by V14's agent
+UJD17	V21	UHD5	(V20)	named by V20's agent
+UJD16	V21	UHD10	(V20)	named by V20's agent
+UJD1	V21	UHD36	(V20)	named by V20's agent
+UQD5	V20	UGD27	(V19)	UGD27 lacks the 2.0x input size 630x1,400 (sgsr/v2/README.md line 237): fold UQD5's extra or add it to UGD27
+UGD34	V20	UEL2, UED19	(staged)	same subject (Neural Fusion), not compared by V20's agent
