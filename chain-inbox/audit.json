@@ -21433,31 +21433,10 @@
    "from": ""
   },
   {
-   "id": "KTD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "PR #790, merged into `android` on 2 Dec 2026: imports captured compute keys into the Android pipeline prewarm, only with `DM_VK_PREWARM_COMPUTE_SEED=1`; validated on Donkey Kong Bananza on an AYN Thor; no Ocarina seed exists",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 3",
-   "belongs_to": "link 18; adds to KRD6, KRD8",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21471,198 +21450,10 @@
    "from": "Phone"
   },
   {
-   "id": "KVD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.11: compare before folding in"
-   ],
-   "text": "Banana's skipped-work notice (\"Part of the picture is not drawn\", `DM_VK_SKIP_WARN`, default 5 %, Settings › Advanced) fires only when more than that share of draws and dispatches is skipped for device causes (pipelines and shaders the driver refused, mesh draws without `VK_EXT_mesh_shader`, missing features) in two 300-frame windows in a row from frame 900; draws skipped while a pipeline compiles are not among its causes (`docs/env_switches.tsv` and `docs/advanced_settings.tsv` at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 2",
-   "belongs_to": "link 18; adds to D6.11",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KVD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Building shaders label (\"Building shaders (N)\") counts shaders not yet translated, whose draws are skipped while N is above 0; it does not count Vulkan pipeline compiles (per the folder)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 2",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KVD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.18: compare before folding in"
-   ],
-   "text": "`DM_VK_OQ_SPLIT_EVERY=<n>` (live) closes the depth pass at only every n-th report while Keep cave walls is on; its default is the profile's `occlusion_split_every`, 3 for Ocarina, 1 for a profile without it; it exists on `android` from #629 (30 Nov 2026), not in v0.3.54 (`docs/env_switches.tsv` at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-   "belongs_to": "link 18; adds to D6.18 (the F7 build's spacing slider)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KVD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`DM_VK_GUEST_FPCR=1` (restart) lets the replay threads and the driver's compiles keep the game's inherited FPCR (often flush-to-zero), as before 8 Nov 2026; in that mode the pipeline cache keeps no file, so every pipeline is made again (`docs/env_switches.tsv` at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-   "belongs_to": "link 18; adds to KQD3",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KVD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.22: compare before folding in"
-   ],
-   "text": "`DM_VK_PSO_WAIT_MS` (live, 200 by default) set to 0 queues every missing graphics pipeline and skips its draws at once, bringing the pre-24-Nov skips back on purpose (`docs/env_switches.tsv` at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-   "belongs_to": "link 18; adds to D6.22",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.22"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KVD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`DM_VK_NANSCAN=1` (restart, needs push descriptors; not for play) scans the float colour attachments after every render pass, and the float storage images each dispatch wrote, for NaN or infinite texels and logs the passes with any (frame, attachment, shaders); `2` also splits passes to find the draw (`docs/env_switches.tsv` at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-   "belongs_to": "link 18; adds to KTD17 (the mist's NaN)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KVL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A test run cannot use the absence of the skipped-work notice as proof that nothing was skipped: warm-up skips never count toward it, and it looks only from frame 900 on. The pipeline summary's `draws skipped waiting` total is the measure for warm-up loss",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 6 (D6.11)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.11"
-   ],
-   "from": "KVD8, D6.11"
-  },
-  {
-   "id": "KUD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.21: compare before folding in"
-   ],
-   "text": "PR #659 (merged 30 Nov 2026): on a Galaxy Z Fold 7 (a contributor's, driver not named, not the owner's phone) Ocarina's pipeline `4b2a10fa4db26f2e`, 1.2–2.2 s to make, was compiled again at every start, because background pipelines over 1 s waited for the 20 s cache save and Android's low-memory killer ended the game first; since #659 any graphics pipeline over 1 s except prewarm's asks for a save 3 s after the last one, and a request inside that window waits instead of being dropped",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.5",
-   "belongs_to": "link 18; adds to D3.21, TAD14",
-   "links": [
-    3,
-    18
-   ],
-   "touches": [
-    "D3.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "KUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21684,140 +21475,10 @@
    "from": ""
   },
   {
-   "id": "KUD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana runs Ocarina in handheld mode on every Resolution preset, so models switch to simpler versions at the game's handheld distances (a start coefficient of 0.8 against 1.0 docked) and foliage uses its handheld set; docked mode exists only as a tester option (per the folder; the coefficient not found in the game note by search)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KUD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Upscaler Native (the game's own upscaler network) costs about 6 ms more GPU time than SGSR 1 on an Adreno 840 phone, and for Ocarina its row shows only with Settings › Help › Tester settings on (per the folder; origin not found)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5",
-   "belongs_to": "link 18; adds to KQD5",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KRD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.34: compare before folding in"
-   ],
-   "text": "Since Banana Native v0.3.40 (16 Nov 2026) Prepare can skip the shaders and the app builds the ones a game needs while it plays; its notes say to expect a half-empty picture for a while on a game with no library, and that \"Ocarina of Time needs a few sessions before the pop-in stops\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.1",
-   "belongs_to": "link 18; adds to D18.34",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KRD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "For eight games Banana ships a short starter list of the shaders a first start asks for, in the order asked (wiki, \"Live shader building\", at `f885e9e7`); the folder gives 547 for Ocarina, a count not in the part read",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.1",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KRD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana's background compiles run one at a time on Turnip and with RAM saver Strong, against up to four on Qualcomm's driver",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.2",
-   "belongs_to": "link 18; adds to TKD1 (staged)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KRD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana's Vulkan replay (v0.3.54; on `android` since 4 Dec only with `DM_VK_CS_ASYNC=1`) makes a compute pipeline it lacks in the background and the dispatch waits up to 150 ms for it (`DM_VK_CS_WAIT_MS`, live; one such wait at a time), then is skipped until it is made; Ocarina's library holds 3,587 effect compute programs (`cs_effect.bin`), too many to make ahead, so an effect seen for the first time compiles when it appears (`rendering.md`, compute pipeline entries)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.3",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KRD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21835,73 +21496,10 @@
    "from": ""
   },
   {
-   "id": "KRD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana v0.3.26 (15 Nov 2026): the texture cache's reserve follows the measured memory pressure (PR #326), and evictions can run on a per-frame budget (`DM_VK_PRUNE_MS`, PR #330) (release notes)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KRD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "PR #524 (open on 4 Dec 2026) adds `low_ram_img_cache_max_mb 1280` and `low_ram_place_part_mb 64` to Ocarina's `game.tsv`: a 1,280 MiB texture-cache ceiling and smaller pool parts on phones with 12 GB or less; Preview builds carry it, this phone's 16 GB is outside it",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KRD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An old fixed 512 MiB texture-cache limit made Ocarina evict about 250 MiB of textures in use every frame, 1.0–1.5 fps in Kokiri Forest on an Adreno 840 phone; with the memory pressure guard off, a permanent reserve dropped a Galaxy S24+ (Exynos 2400, RADV) to 0.8 fps (`memory.md`, per the folder; the figures not found there by search)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KRD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21927,7 +21525,7 @@
    "id": "KRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21948,7 +21546,7 @@
    "id": "KRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21962,37 +21560,10 @@
    "from": "The phone"
   },
   {
-   "id": "KSD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C6.1, D18.3: compare before folding in"
-   ],
-   "text": "Banana Native's forge API, read 5 Dec 2026: PRs #575, #576, #629, #640, #653, #659, #660, #697 and #700 merged into `android` on 30 Nov 2026, #772 and #776 on 1 Dec, #790 on 2 Dec; no release carries any of them",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 2",
-   "belongs_to": "link 18; adds to D18.3, C6.1 (the F7 build carries #629, #776, #697 and the waits)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "C6.1",
-    "D18.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "KSD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22014,36 +21585,10 @@
    "from": ""
   },
   {
-   "id": "KSD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.22: compare before folding in"
-   ],
-   "text": "PR #660 on an AYN Odin 3 (System driver, fresh cache): with the 200 ms waits 54–66 draws waited a run, 8 of them at the 200 ms limit (pipelines in the `.heavy` list); one frame of 16–36 s at the scene's opening, from compute pipelines made on the frame path, was unchanged in both arms; Turnip (Mainline v32) on a fresh cache showed no veil, 57 waited pipelines, 50.2 ms a frame (PR description, forge API)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 2",
-   "belongs_to": "link 18; adds to D6.22, KRD4",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.22"
-   ],
-   "from": ""
-  },
-  {
    "id": "KSD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22065,36 +21610,10 @@
    "from": ""
   },
   {
-   "id": "KSD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.20: compare before folding in"
-   ],
-   "text": "What PRs #653, #640 and #772 change, by their titles: #653 sends depth, stencil, bounds and bias state again after every pipeline bind, because Qualcomm's driver drops them (a GPU hang in another game); #640 reads absent vertex attributes as (0, 0, 0, 1.0), as on NVN; #772 reuses command memory and fixes texture and uniform replay. The folder found none tested on Ocarina",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 2",
-   "belongs_to": "link 18; adds to D6.20 (#653 is the resend arm's upstream fix)",
-   "links": [
-    6,
-    18
-   ],
-   "touches": [
-    "D6.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "KSL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22117,7 +21636,7 @@
    "id": "KSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22131,148 +21650,10 @@
    "from": "The forge"
   },
   {
-   "id": "KPD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.3: compare before folding in"
-   ],
-   "text": "Banana Native v0.3.55-preview (28 Nov 2026) is, by its own release notes, the preview line of v0.3.53-preview plus the hand-over notice and nothing else; v0.3.54 of the same day says the same of its own line (release notes read through the forge's API)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 0",
-   "belongs_to": "link 18; adds to D18.3 (which gives only v0.3.54's lineage)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`DM_VK_OQ_REUSE`, a switch of other runners, is not in Banana Native's switch list (`docs/env_switches.tsv` at `f885e9e7`), so setting it in Banana does nothing",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.2",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KPD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S18.8: compare before folding in"
-   ],
-   "text": "Banana's \"Hidden layers off\" (the Speedhack) sends the profile's `skip_layers` keys to `DM_VK_SKIP_FS`, which drops every draw of those pixel shaders everywhere; key `5684f5e658eda176` was a lit material nothing covers in Castle Town, so stalls, barrels, stone walls, banners and signs glowed white-green or showed the sky's colour on Qualcomm's driver every run; the key left the profile on 16 Nov 2026 (`rendering.md`, \"Hidden layers that are not hidden everywhere\")",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.6",
-   "belongs_to": "link 18; adds to S18.8 (keep it off)",
-   "links": [
-    18
-   ],
-   "touches": [
-    "S18.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S18.8: compare before folding in"
-   ],
-   "text": "Preview's Recommended card turns Hidden layers off on for Turnip, so on Preview with Turnip choose Custom; the key's removal is in every release since v0.3.40",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.6",
-   "belongs_to": "link 18; adds to S18.8",
-   "links": [
-    18
-   ],
-   "touches": [
-    "S18.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "v0.3.25 (15 Nov 2026) changed the shader translator (upstream nxnative's, PR #316). A game prepared earlier keeps its old shaders: its tile says \"Ready · update\" and its page shows a \"Shader update available\" card with an Update shaders button; a first Prepare gets the new shaders (release notes)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.4",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KPD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Fixes that live in the translated library, not the app: the grass wind flicker (blades shifting ten times a second, fixed by v0.3.25's translator), 46 depth-writing pixel shaders that exported the wrong register, and the fog's white veil; a library built by an older release keeps them. Not found in v0.3.25's notes or by search of `shaders.md`; needs the folder's source for each",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.4",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22286,57 +21667,10 @@
    "from": "The phone"
   },
   {
-   "id": "KQD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L11.24: compare before folding in"
-   ],
-   "text": "Banana Native v0.2.9 (10 Nov 2026) made SGSR 1 the default upscaler, with FSR 1 a choice, both replacing Ocarina's slower built-in upscaler (release notes); the FSR 1 NaN fault of Qualcomm's driver therefore needs FSR 1 picked by hand",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/02](../../research/objects/02-gold-flash.md), section 5",
-   "belongs_to": "link 18; adds to L11.24",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [
-    "L11.24"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KQD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Galaxy S25 warm start on Qualcomm's driver rebuilt 3,634 graphics pipelines from the cache in 1.5 s with one draw skipped. The folder cites Banana issues #183 and #248; not found in their logs or comments, nor in #338's (#183's log ran a downloaded 842.8 driver, #248's post has none). Needs its log named",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 3",
-   "belongs_to": "link 18; staged again as KUD2 (found: the log is attached to issue #248)",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KQD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22354,31 +21688,10 @@
    "from": ""
   },
   {
-   "id": "KQD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "PR #620 (mesh arena per batch) and PR #524 (Ocarina's 12 GB memory caps) were still open and not mergeable on the forge on 4 Dec 2026; #661 and #662 also read open and not mergeable that day",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 9",
-   "belongs_to": "link 18; see Corrections (#662 \"mergeable\")",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KQD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22400,31 +21713,10 @@
    "from": ""
   },
   {
-   "id": "KQD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "More than 100 pull requests were merged into Banana's `android` branch between 30 Nov and 2 Dec 2026, none of them in an APK",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 1",
-   "belongs_to": "link 18",
-   "links": [
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KQD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22445,7 +21737,7 @@
    "id": "KQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22468,7 +21760,7 @@
    "id": "KQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33344,7 +32636,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 29,
+   "staged": 19,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {

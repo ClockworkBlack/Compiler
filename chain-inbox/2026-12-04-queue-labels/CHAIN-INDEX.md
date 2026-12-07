@@ -839,9 +839,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link11.md
 
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
-- **Labels used:** [other] [doc]
+- **Labels used:** [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -853,44 +853,44 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link17.md
 
 - **Title:** research/objects, link 17: Ocarina's distance and vegetation settings, items, and Banana Native's diagnostic tools and switches
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link18.md
 
 - **Title:** research/objects, link 18: Banana Native's warm-up hold, pipeline-cache saves and the game's own look
-- **Labels used:** [F7-other] [8E] [other] [doc]
+- **Labels used:** [8E]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link3-01.md
 
 - **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
-- **Labels used:** [other] [doc] [lead]
+- **Labels used:** [other] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 9 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link3-02.md
 
 - **Title:** research/objects, link 3: upstream fixes waiting for a release, other runners' findings, and the folder's source lists
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 5 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-01.md
 
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 
 - **Title:** research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
-- **Labels used:** [doc] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link7.md
 

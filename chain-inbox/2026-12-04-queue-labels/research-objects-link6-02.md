@@ -1,6 +1,6 @@
 # research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
 
-> **Slice:** `research-objects-link6-02` · **Prefix:** `KQ` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 7 data lines (as staged: 12 of 16) (marked `src` or `repo`)
+> **Slice:** `research-objects-link6-02` · **Prefix:** `KQ` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines (as staged: 12 of 16) (marked `src` or `repo`)
 
 The most important finding: Banana Native's lead maintainer answered issue #792 on 2 Dec 2026, "targeting a new release somewhen next week" (the week from 7 Dec), which the folder says nobody had done; with the two-week rule of D18.3 that puts the first release under the new key in the week of 7–13 Dec (KQD14, KQL1). Second, the phone's own run A log shows the flush-to-zero compile fix active (KQD4) and, in five stored logs, no line of the #267 3D-texture fault (KQD2). The pull-request counts behind the folder's counting methods (#661, #662) and the mesh arena's 128 MiB limit (#620) were re-read in the forge's API; #620 and #524 are still open. The kit already follows the project's new home, so the folder's last to-do is done (KQD16). Not traced: the Galaxy S25 warm start that rebuilt 3,634 pipelines in 1.5 s (KQD7).
 
@@ -24,12 +24,8 @@ The most important finding: Banana Native's lead maintainer answered issue #792 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KQD5 | Banana Native v0.2.9 (10 Nov 2026) made SGSR 1 the default upscaler, with FSR 1 a choice, both replacing Ocarina's slower built-in upscaler (release notes); the FSR 1 NaN fault of Qualcomm's driver therefore needs FSR 1 picked by hand | [doc] | src | [objects/02](../../research/objects/02-gold-flash.md), section 5 | link 18; adds to L11.24 |
-| KQD7 | A Galaxy S25 warm start on Qualcomm's driver rebuilt 3,634 graphics pipelines from the cache in 1.5 s with one draw skipped. The folder cites Banana issues #183 and #248; not found in their logs or comments, nor in #338's (#183's log ran a downloaded 842.8 driver, #248's post has none). Needs its log named | [lead] | report | [objects/03](../../research/objects/03-settings-profile.md), section 3 | link 18; staged again as KUD2 (found: the log is attached to issue #248) |
 | KQD8 | With Shaders while playing off and a library not built in full, Banana skips the draws of missing shaders for good, not only until they are translated | [doc] | report | [objects/03](../../research/objects/03-settings-profile.md), section 3 | link 18 |
-| KQD10 | PR #620 (mesh arena per batch) and PR #524 (Ocarina's 12 GB memory caps) were still open and not mergeable on the forge on 4 Dec 2026; #661 and #662 also read open and not mergeable that day | [doc] | src | [objects/03](../../research/objects/03-settings-profile.md), section 9 | link 18; see Corrections (#662 "mergeable") |
 | KQD14 | Banana Native's lead maintainer answered issue #792 ("why no updates") on 2 Dec 2026: time is needed to sort out and test the last days' merges, and the new release is targeted for the following week | [doc] | src | [objects/05](../../research/objects/05-upstream-work.md), section 1 | link 18; adds to D18.3; see Corrections |
-| KQD15 | More than 100 pull requests were merged into Banana's `android` branch between 30 Nov and 2 Dec 2026, none of them in an APK | [doc] | report | [objects/05](../../research/objects/05-upstream-work.md), section 1 | link 18 |
 | KQD16 | The kit already names the project's new home: `kit/watch/projects.json` watches `Wick3dPhant0m/BananaNative` (line 108) and the Ocarina manifest's `home` is the Wick3dPhant0m releases page (`kit/manifests/oot-switch2.json` line 22) | [doc] | repo | [objects/05](../../research/objects/05-upstream-work.md), section 4 | link 18; see Corrections |
 
 ## Logic

@@ -1,6 +1,6 @@
 # research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
 
-> **Slice:** `research-objects-link11` · **Prefix:** `KT` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 20 of 22) (marked `src` or `repo`)
+> **Slice:** `research-objects-link11` · **Prefix:** `KT` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 20 of 22) (marked `src` or `repo`)
 
 The most important finding is on this phone: all five stored Ocarina logs print `push descriptors yes (32)` and turn #661's workaround on by driver ID 8, so the pattern behind the Kokiri sky shards (pushes and set binds alternating, as the game's root material needs 33 descriptors, one over the driver's 32) does occur on driver `0x80320027` (KTD11, KTD12); the workaround cost nothing measurable on an Odin 3 (KTD13). PR #629 adds what the chain lacks on the occlusion split: about 1,600 reports a frame in Hyrule Field and Castle Town, 136 render passes with no split against 1,565 at every report, and a stand-alone Vulkan test that counted exactly with up to 4,096 queries in one pass (KTD2, KTD3). Qualcomm's native mesh path has been off by default since 12 Nov because it drew foliage as white spikes on an Adreno 840 (KTD8). Already held: the cave-wall costs and spacing counts (D6.5, D6.13, D6.15), the 891.x foliage refusal (D18.17). Not traced to an origin: the Castle Town red column report (#409's comment was not opened) and the 3.5-times figure of #394.
 
@@ -25,7 +25,6 @@ The most important finding is on this phone: all five stored Ocarina logs print 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | KTD7 | PR #620 (open), AYN Odin 2 (Adreno 740) on Turnip V39: on stock v0.3.51 Castle Town's submissions asked up to 76.3 MiB of mesh arena and grew each of the 6 arenas to 128 MiB; in Hyrule Field single batches of 128 draws asked 128.5–130.4 MiB; with the per-batch arena and its cap no batch outgrew it again, at medians of 15.9–20.3 fps; Qualcomm 819.2 on the same handheld logged no `not drawn` line in 12 min but hung entering Hyrule Field (#409) | [other] (AYN Odin 2, Adreno 740) | src | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.4 | link 6; adds to D6.2, KQD9 |
-| KTD22 | PR #790, merged into `android` on 2 Dec 2026: imports captured compute keys into the Android pipeline prewarm, only with `DM_VK_PREWARM_COMPUTE_SEED=1`; validated on Donkey Kong Bananza on an AYN Thor; no Ocarina seed exists | [doc] | src | [objects/05](../../research/objects/05-upstream-work.md), section 3 | link 18; adds to KRD6, KRD8 |
 
 ## Logic
 

@@ -1,6 +1,6 @@
 # research/objects, link 18: Banana Native's warm-up hold, pipeline-cache saves and the game's own look
 
-> **Slice:** `research-objects-link18` · **Prefix:** `KU` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 4 data lines (as staged: 4 of 8) (marked `src` or `repo`)
+> **Slice:** `research-objects-link18` · **Prefix:** `KU` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 8) (marked `src` or `repo`)
 
 The most important finding answers a staged lead: the Galaxy S25 warm start behind "3,634 graphics pipelines in 1.5 s with one draw skipped" is the log attached to Banana issue #248 (v0.3.20, System driver `0x80320040`), whose opening post looked empty; it prewarmed 4,250 of 4,389 keys in 3.6 s on 4 threads and had 3,634 graphics and 616 compute pipelines by frame 300, 1,466 ms creating, 1 draw skipped (KUD2; answers KQD7). PR #659's slow-save fix came from a Fold 7, but a contributor's, not the owner's: one 1.2–2.2 s pipeline was compiled again at every start because Android killed the game before the 20 s save (KUD3). PR #576's hold runs up to 300 s on `android` and keeps Turnip at one compile at a time (KUD1). The game-behaviour section rests on guides and reviews that were not opened here (KUD5 to KUD8, all `report`).
 
@@ -18,10 +18,7 @@ The most important finding answers a staged lead: the Galaxy S25 warm start behi
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KUD3 | PR #659 (merged 30 Nov 2026): on a Galaxy Z Fold 7 (a contributor's, driver not named, not the owner's phone) Ocarina's pipeline `4b2a10fa4db26f2e`, 1.2–2.2 s to make, was compiled again at every start, because background pipelines over 1 s waited for the 20 s cache save and Android's low-memory killer ended the game first; since #659 any graphics pipeline over 1 s except prewarm's asks for a save 3 s after the last one, and a request inside that window waits instead of being dropped | [F7-other] (a Banana contributor's Fold 7, not the owner's) | src | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.5 | link 18; adds to D3.21, TAD14 |
 | KUD4 | PR #659's kill test on an AYN Odin 3 (System driver, fresh cache, built together with #660): six background pipelines took 2.0–2.5 s; the app was force-stopped 5 s after the first of them, and the next start read the saved cache and made none of the six again (its longest frame 378 ms) | [8E] (AYN Odin 3) | src | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.5 | link 18; adds to C18.3 |
-| KUD5 | Banana runs Ocarina in handheld mode on every Resolution preset, so models switch to simpler versions at the game's handheld distances (a start coefficient of 0.8 against 1.0 docked) and foliage uses its handheld set; docked mode exists only as a tester option (per the folder; the coefficient not found in the game note by search) | [doc] | report | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5 | link 18 |
-| KUD6 | Upscaler Native (the game's own upscaler network) costs about 6 ms more GPU time than SGSR 1 on an Adreno 840 phone, and for Ocarina its row shows only with Settings › Help › Tester settings on (per the folder; origin not found) | [other] (an Adreno 840 phone) | report | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5 | link 18; adds to KQD5 |
 
 ## Logic
 

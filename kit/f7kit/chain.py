@@ -12,6 +12,7 @@ a table without this module changing.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from collections import Counter
@@ -138,6 +139,11 @@ OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
 SEARCH_MAIN = {"M": ("topic", "what is there"), "O": ("the missing data", "it decides")}
 SEARCH_WHERE = ("label", "source", "from", "rests on", "read")
 SEARCH_WEIGHTS = {"id": 3.0, "main": 1.0, "other": 0.6, "where": 0.3}
+# A line's search score is raised by this share of log(1 + the lines that name it as grounds), so that between
+# near-equal matches the line other reasoning rests on comes first. Set on 7 Dec 2026 against the recall benchmark
+# (chain/exam/grading/recall.json): 0.05 to 0.08 reached 47 of 52 cases and every required one; 0 and 0.04 missed
+# R23 ('flickering'), 0.1 lost R27.
+SEARCH_RESTING = 0.06
 INBOX = "chain-inbox"
 STAGED_MAIN = ("data", "fact", "what follows", "logic", "therefore", "conclusion", "the missing data", "setting",
                "build", "topic")
@@ -521,7 +527,8 @@ class Chain:
     def search(self, words: Sequence[str], kinds: str = "", link: Optional[int] = None, label: str = "",
                standing: bool = False, exact: bool = False, inbox: bool = True) -> Found:
         """The lines that hold every word, best first, standing lines before the rest (f7kit/search.py says how a word
-        matches); then the lines that miss one word. When none holds every word, the lines that hold the most words
+        matches; a line that other lines name as grounds is raised a little, SEARCH_RESTING); then the lines that miss
+        one word. When none holds every word, the lines that hold the most words
         first. exact: the search until 5 Dec 2026, every word as written, in ID order. inbox: also the staged lines
         of chain-inbox/ that hold every word."""
         pool = self._pool(kinds, link, label, standing)
@@ -532,6 +539,9 @@ class Chain:
         if self._index is None:
             self._index = wordsearch.Index((r.id, r.search_fields()) for r in self.rows.values())
         hits = self._index.search(units, (r.id for r in pool))
+        self.users("")                      # builds the map of lines that name each line as grounds
+        for h in hits:
+            h.score *= 1 + SEARCH_RESTING * math.log1p(len(self._users.get(h.key, ())))
         full = [h for h in hits if h.matched == h.units]
         # With lines that hold every word, the lines that miss one word follow them (a line can say 'fault' where the
         # reader typed 'bug'); with none, every line that holds any word, those that hold the most first.

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 7; not cited: 0.
-- Sections: 93; in the chain: 59; not cited yet: 34.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 29 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 69; not cited yet: 24.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 19 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -17,19 +17,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 0. Builds, and where to look | **not cited yet**; staged as KPD1 |
+| 0. Builds, and where to look | D18.339 |
 | 1. Objects vanish, blink or flicker | (inside it) |
 | · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67, D18.320 |
-| · 1.2 Occlusion counting must stay on | D6.86, D6.87 |
+| · 1.2 Occlusion counting must stay on | D6.86, D6.87, D18.340 |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90, D10.299 |
 | · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104, D11.262, D12.467 |
 | · 1.5 Lighting work out of order (fixed) | D6.91, D6.92, D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
-| · 2.1 Shaders built while you play | D6.80 |
+| · 2.1 Shaders built while you play | D6.80, D18.331, D18.332 |
 | · 2.2 Draws skipped while pipelines compile | D6.57 |
-| · 2.3 Effects missing or frozen the first time (compute) | D6.58 |
+| · 2.3 Effects missing or frozen the first time (compute) | D6.58, D18.333, D18.334 |
 | · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | D18.324, D18.325 |
-| · 2.5 The pipeline cache is lost or reset | **not cited yet**; staged as KUD3, KUD4 |
+| · 2.5 The pipeline cache is lost or reset | D18.328, D18.329 |
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | D6.93 |
 | · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D12.468, D18.322, D18.323, D18.326, D18.327 |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
@@ -40,19 +40,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | D6.81 |
 | · 3.4 The whole frame white and gold (lightmap layer carried as float bits) | D6.94, D6.95, D6.96 |
 | · 3.5 White cloud at the Kokiri Forest exit (mist NaN, PR #662) | D6.74 |
-| · 3.6 Glowing objects with "Hidden layers off" (the Speedhack) | **not cited yet**; staged as KPD15, KPD16 |
+| · 3.6 Glowing objects with "Hidden layers off" (the Speedhack) | D18.341, D18.342 |
 | · 3.7 Turnip only: white screen and green glow (V39), gold surfaces (#285) | D6.34 |
 | · 3.8 Castle Town red column and orange glow | D6.75 |
 | · 3.9 Black pond and wrong reflections (cube faces in the wrong layers) | D6.97, D6.98 |
 | · 3.10 Candidates found by other runners of the same game | D6.82, D6.83 |
-| · 3.11 Fixed colour faults (history) | D6.102, D11.263 |
+| · 3.11 Fixed colour faults (history) | D6.102, D11.263, D18.345 |
 | 4. Textures late, black or stale, and long sessions | (inside it) |
 | · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54, D6.99, D11.264 |
-| · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | **not cited yet**; staged as KRD13, KRD14, KRD15 |
+| · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | D18.335, D18.336, D18.337, D18.338 |
 | · 4.3 Long sessions: memory maps and low-memory kills | D7.195 |
-| · 4.4 Keep the shader library current | **not cited yet**; staged as KPD22, KPD23 |
+| · 4.4 Keep the shader library current | D18.343, D18.344 |
 | · 4.5 Smaller texture, terrain and HUD reports | D6.84, D6.85 |
-| 5. The game's own behaviour | D6.78, D6.79 |
+| 5. The game's own behaviour | D6.78, D6.79, D18.330 |
 | 6. Fixed problems (history) | D6.59, D6.99 |
 | Sources | **not cited yet** |
 
@@ -74,7 +74,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.4 Rank 4: a 3D texture read as a 2D array (#267) | D6.55, D6.101 |
 | · 4.5 Rank 5: the lightmap layer read as layer 0 | D6.56, D6.95, D6.102 |
 | · 4.6 Candidates from other runners, not yet seen on Banana | D6.100 |
-| 5. Ruled out | **not cited yet**; staged as KQD3, KQD5 |
+| 5. Ruled out | D18.345 |
 | 6. What has to happen upstream | **not cited yet**; staged as research-objects-link6-02 |
 | 7. Open questions | **not cited yet**; staged as YSO1 |
 | Sources | **not cited yet** |
@@ -95,7 +95,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. First run and warm-up | M18.6 |
 | 7. Trade-offs | D7.196 |
 | 8. Fold 7 specifics | D5.494, D11.265, D18.235 |
-| 9. Open questions | D6.104 |
+| 9. Open questions | D6.104, D18.346 |
 | Sources | **not cited yet** |
 
 ### 04-test-and-diagnosis.md
@@ -107,9 +107,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Before testing | **not cited yet**; staged as research-objects-link6-02 |
-| 2. Tools in the release app | **not cited yet**; staged as KUD1, KVD8, KVD9 |
+| 2. Tools in the release app | D18.348, D18.349, D18.350 |
 | 3. Log lines to search for | D6.105 |
-| 4. A/B switches | **not cited yet**; staged as KPD2, KVD10, KVD11, KVD12 … |
+| 4. A/B switches | D18.351, D18.352, D18.353, D18.354 |
 | 5. Test spots | D6.108 |
 | 6. Counting methods | D6.106, D6.107 |
 | 7. Reporting upstream | **not cited yet**; staged as research-objects-link3-01 |
@@ -123,9 +123,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Where things stand | **not cited yet**; staged as KQD14, KQD15 |
-| 2. Fixed, but waiting for a release | **not cited yet**; staged as KQD10, KSD1, KSD3, KSD4 … |
-| 3. Changes still needed | D6.109 |
+| 1. Where things stand | D18.347 |
+| 2. Fixed, but waiting for a release | D18.346, D18.356, D18.357, D18.358 |
+| 3. Changes still needed | D6.109, D18.355 |
 | 4. What we can do from here | **not cited yet**; staged as KQD16 |
 | 5. What other runners of this game found, and Banana's status | **not cited yet**; staged as KPD11 |
 | Sources | **not cited yet** |

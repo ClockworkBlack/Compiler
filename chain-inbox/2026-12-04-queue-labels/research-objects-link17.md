@@ -1,6 +1,6 @@
 # research/objects, link 17: Ocarina's distance and vegetation settings, items, and Banana Native's diagnostic tools and switches
 
-> **Slice:** `research-objects-link17` · **Prefix:** `KV` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 5 of 6 data lines (as staged: 10 of 13) (marked `src` or `repo`)
+> **Slice:** `research-objects-link17` · **Prefix:** `KV` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 10 of 13) (marked `src` or `repo`)
 
 The most important finding for testing: Banana's "Part of the picture is not drawn" notice counts only device causes (refused pipelines and shaders, mesh draws without mesh shaders, missing features) above 5 % of draws over two 300-frame windows from frame 900, so pipelines still compiling never raise it and a run without the notice can still be full of warm-up pop-in (KVD8). Full vegetation on cost +0.3 ms at an AYN Odin 3 Kokiri spot, not separable from noise (KVD2), and the Foliage distance switch takes 25–200 % though the menu stops at 35 % (KVD1). The diagnostic switches the folder lists for A/B runs are confirmed in Banana's switch list at `f885e9e7` (KVD10 to KVD13). Not traced: Hookshot's 150 % foliage flicker and the slingshot report on nxnative's Mac.
 
@@ -17,18 +17,11 @@ The most important finding for testing: Banana's "Part of the picture is not dra
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KVD8 | Banana's skipped-work notice ("Part of the picture is not drawn", `DM_VK_SKIP_WARN`, default 5 %, Settings › Advanced) fires only when more than that share of draws and dispatches is skipped for device causes (pipelines and shaders the driver refused, mesh draws without `VK_EXT_mesh_shader`, missing features) in two 300-frame windows in a row from frame 900; draws skipped while a pipeline compiles are not among its causes (`docs/env_switches.tsv` and `docs/advanced_settings.tsv` at `f885e9e7`) | [doc] | src | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 2 | link 18; adds to D6.11 |
-| KVD9 | The Building shaders label ("Building shaders (N)") counts shaders not yet translated, whose draws are skipped while N is above 0; it does not count Vulkan pipeline compiles (per the folder) | [doc] | report | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 2 | link 18 |
-| KVD10 | `DM_VK_OQ_SPLIT_EVERY=<n>` (live) closes the depth pass at only every n-th report while Keep cave walls is on; its default is the profile's `occlusion_split_every`, 3 for Ocarina, 1 for a profile without it; it exists on `android` from #629 (30 Nov 2026), not in v0.3.54 (`docs/env_switches.tsv` at `f885e9e7`) | [doc] | src | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 4 | link 18; adds to D6.18 (the F7 build's spacing slider) |
-| KVD11 | `DM_VK_GUEST_FPCR=1` (restart) lets the replay threads and the driver's compiles keep the game's inherited FPCR (often flush-to-zero), as before 8 Nov 2026; in that mode the pipeline cache keeps no file, so every pipeline is made again (`docs/env_switches.tsv` at `f885e9e7`) | [doc] | src | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 4 | link 18; adds to KQD3 |
-| KVD12 | `DM_VK_PSO_WAIT_MS` (live, 200 by default) set to 0 queues every missing graphics pipeline and skips its draws at once, bringing the pre-24-Nov skips back on purpose (`docs/env_switches.tsv` at `f885e9e7`) | [doc] | src | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 4 | link 18; adds to D6.22 |
-| KVD13 | `DM_VK_NANSCAN=1` (restart, needs push descriptors; not for play) scans the float colour attachments after every render pass, and the float storage images each dispatch wrote, for NaN or infinite texels and logs the passes with any (frame, attachment, shaders); `2` also splits passes to find the draw (`docs/env_switches.tsv` at `f885e9e7`) | [doc] | src | [objects/04](../../research/objects/04-test-and-diagnosis.md), section 4 | link 18; adds to KTD17 (the mist's NaN) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KVL1 | A test run cannot use the absence of the skipped-work notice as proof that nothing was skipped: warm-up skips never count toward it, and it looks only from frame 900 on. The pipeline summary's `draws skipped waiting` total is the measure for warm-up loss | KVD8, D6.11 | link 6 (D6.11) |
 
 ## Open items
 

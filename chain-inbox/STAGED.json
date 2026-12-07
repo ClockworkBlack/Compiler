@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 700,
-  "logic": 70,
+  "data": 670,
+  "logic": 69,
   "open": 147,
-  "checked_src": 382,
+  "checked_src": 361,
   "checked_repo": 39,
   "contradictions": 5
  },
@@ -69326,35 +69326,9 @@
      "contradicts": []
     },
     {
-     "id": "KTD22",
-     "kind": "D",
-     "line": 28,
-     "text": "PR #790, merged into `android` on 2 Dec 2026: imports captured compute keys into the Android pipeline prewarm, only with `DM_VK_PREWARM_COMPUTE_SEED=1`; validated on Donkey Kong Bananza on an AYN Thor; no Ocarina seed exists",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/05-upstream-work.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 30
-      }
-     ],
-     "source_text": "[objects/05](../../research/objects/05-upstream-work.md), section 3",
-     "belongs_to": "link 18; adds to KRD6, KRD8",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KTO1",
      "kind": "O",
-     "line": 39,
+     "line": 38,
      "text": "Whether driver `0x80320027` shows #661's Kokiri shards. Expected: yes, as it is an earlier build of the same 512.800 branch with the same 32 push descriptors",
      "how": "At a save between the big Kokiri roots on F7 build 4, screenshot pairs with `DM_VK_PUSH_AFTER_SET=0` and `=1` (each a restart through the game's switch file), on a warm cache",
      "needs": "Phone",
@@ -69516,186 +69490,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "KVD8",
-     "kind": "D",
-     "line": 20,
-     "text": "Banana's skipped-work notice (\"Part of the picture is not drawn\", `DM_VK_SKIP_WARN`, default 5 %, Settings › Advanced) fires only when more than that share of draws and dispatches is skipped for device causes (pipelines and shaders the driver refused, mesh draws without `VK_EXT_mesh_shader`, missing features) in two 300-frame windows in a row from frame 900; draws skipped while a pipeline compiles are not among its causes (`docs/env_switches.tsv` and `docs/advanced_settings.tsv` at `f885e9e7`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/04-test-and-diagnosis.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 14
-      }
-     ],
-     "source_text": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 2",
-     "belongs_to": "link 18; adds to D6.11",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D6.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KVD9",
-     "kind": "D",
-     "line": 21,
-     "text": "The Building shaders label (\"Building shaders (N)\") counts shaders not yet translated, whose draws are skipped while N is above 0; it does not count Vulkan pipeline compiles (per the folder)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/04-test-and-diagnosis.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 14
-      }
-     ],
-     "source_text": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 2",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KVD10",
-     "kind": "D",
-     "line": 22,
-     "text": "`DM_VK_OQ_SPLIT_EVERY=<n>` (live) closes the depth pass at only every n-th report while Keep cave walls is on; its default is the profile's `occlusion_split_every`, 3 for Ocarina, 1 for a profile without it; it exists on `android` from #629 (30 Nov 2026), not in v0.3.54 (`docs/env_switches.tsv` at `f885e9e7`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/04-test-and-diagnosis.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 57
-      }
-     ],
-     "source_text": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-     "belongs_to": "link 18; adds to D6.18 (the F7 build's spacing slider)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D6.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KVD11",
-     "kind": "D",
-     "line": 23,
-     "text": "`DM_VK_GUEST_FPCR=1` (restart) lets the replay threads and the driver's compiles keep the game's inherited FPCR (often flush-to-zero), as before 8 Nov 2026; in that mode the pipeline cache keeps no file, so every pipeline is made again (`docs/env_switches.tsv` at `f885e9e7`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/04-test-and-diagnosis.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 57
-      }
-     ],
-     "source_text": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-     "belongs_to": "link 18; adds to KQD3",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KVD12",
-     "kind": "D",
-     "line": 24,
-     "text": "`DM_VK_PSO_WAIT_MS` (live, 200 by default) set to 0 queues every missing graphics pipeline and skips its draws at once, bringing the pre-24-Nov skips back on purpose (`docs/env_switches.tsv` at `f885e9e7`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/04-test-and-diagnosis.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 57
-      }
-     ],
-     "source_text": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-     "belongs_to": "link 18; adds to D6.22",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D6.22"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KVD13",
-     "kind": "D",
-     "line": 25,
-     "text": "`DM_VK_NANSCAN=1` (restart, needs push descriptors; not for play) scans the float colour attachments after every render pass, and the float storage images each dispatch wrote, for NaN or infinite texels and logs the passes with any (frame, attachment, shaders); `2` also splits passes to find the draw (`docs/env_switches.tsv` at `f885e9e7`)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/04-test-and-diagnosis.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 57
-      }
-     ],
-     "source_text": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 4",
-     "belongs_to": "link 18; adds to KTD17 (the mist's NaN)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KVL1",
-     "kind": "L",
-     "line": 31,
-     "text": "A test run cannot use the absence of the skipped-work notice as proof that nothing was skipped: warm-up skips never count toward it, and it looks only from frame 900 on. The pipeline summary's `draws skipped waiting` total is the measure for warm-up loss",
-     "from_chain": [
-      "D6.11"
-     ],
-     "from_staged": [
-      "KVD8"
-     ],
-     "belongs_to": "link 6 (D6.11)",
-     "links": [
-      6
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link18.md",
@@ -69801,37 +69596,9 @@
    ],
    "lines": [
     {
-     "id": "KUD3",
-     "kind": "D",
-     "line": 21,
-     "text": "PR #659 (merged 30 Nov 2026): on a Galaxy Z Fold 7 (a contributor's, driver not named, not the owner's phone) Ocarina's pipeline `4b2a10fa4db26f2e`, 1.2–2.2 s to make, was compiled again at every start, because background pipelines over 1 s waited for the 20 s cache save and Android's low-memory killer ended the game first; since #659 any graphics pipeline over 1 s except prewarm's asks for a save 3 s after the last one, and a request inside that window waits instead of being dropped",
-     "label": "[F7-other]",
-     "labels": [
-      "[F7-other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.5",
-       "heading": "",
-       "found_at_line": 137
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.5",
-     "belongs_to": "link 18; adds to D3.21, TAD14",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D3.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KUD4",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "PR #659's kill test on an AYN Odin 3 (System driver, fresh cache, built together with #660): six background pipelines took 2.0–2.5 s; the app was force-stopped 5 s after the first of them, and the next start read the saved cache and made none of the six again (its longest frame 378 ms)",
      "label": "[8E]",
      "labels": [
@@ -69854,58 +69621,6 @@
      "chain_ids": [
       "C18.3"
      ],
-     "contradicts": []
-    },
-    {
-     "id": "KUD5",
-     "kind": "D",
-     "line": 23,
-     "text": "Banana runs Ocarina in handheld mode on every Resolution preset, so models switch to simpler versions at the game's handheld distances (a start coefficient of 0.8 against 1.0 docked) and foliage uses its handheld set; docked mode exists only as a tester option (per the folder; the coefficient not found in the game note by search)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 337
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KUD6",
-     "kind": "D",
-     "line": 24,
-     "text": "Upscaler Native (the game's own upscaler network) costs about 6 ms more GPU time than SGSR 1 on an Adreno 840 phone, and for Ocarina its row shows only with Settings › Help › Tester settings on (per the folder; origin not found)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 337
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 5",
-     "belongs_to": "link 18; adds to KQD5",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
      "contradicts": []
     }
    ]
@@ -70125,115 +69840,9 @@
    ],
    "lines": [
     {
-     "id": "KRD1",
-     "kind": "D",
-     "line": 27,
-     "text": "Since Banana Native v0.3.40 (16 Nov 2026) Prepare can skip the shaders and the app builds the ones a game needs while it plays; its notes say to expect a half-empty picture for a while on a game with no library, and that \"Ocarina of Time needs a few sessions before the pop-in stops\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.1",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.1",
-     "belongs_to": "link 18; adds to D18.34",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.34"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KRD2",
-     "kind": "D",
-     "line": 28,
-     "text": "For eight games Banana ships a short starter list of the shaders a first start asks for, in the order asked (wiki, \"Live shader building\", at `f885e9e7`); the folder gives 547 for Ocarina, a count not in the part read",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.1",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.1",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KRD5",
-     "kind": "D",
-     "line": 29,
-     "text": "Banana's background compiles run one at a time on Turnip and with RAM saver Strong, against up to four on Qualcomm's driver",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.2",
-       "heading": "",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.2",
-     "belongs_to": "link 18; adds to TKD1 (staged)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KRD6",
-     "kind": "D",
-     "line": 30,
-     "text": "Banana's Vulkan replay (v0.3.54; on `android` since 4 Dec only with `DM_VK_CS_ASYNC=1`) makes a compute pipeline it lacks in the background and the dispatch waits up to 150 ms for it (`DM_VK_CS_WAIT_MS`, live; one such wait at a time), then is skipped until it is made; Ocarina's library holds 3,587 effect compute programs (`cs_effect.bin`), too many to make ahead, so an effect seen for the first time compiles when it appears (`rendering.md`, compute pipeline entries)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "2.3",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.3",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KRD7",
      "kind": "D",
-     "line": 31,
+     "line": 27,
      "text": "On an Adreno 840 phone with Qualcomm 891.14 (15 Nov 2026), the Deku Seed shot's effect compute shader compiled for 3.5–4.4 s on the replay thread, three more of 3.5–4.4 s came at about frame 6,000; the picture and input stopped for that time (`rendering.md`, \"A new compute pipeline stopped the frame for seconds\")",
      "label": "[other]",
      "labels": [
@@ -70257,87 +69866,9 @@
      "contradicts": []
     },
     {
-     "id": "KRD13",
-     "kind": "D",
-     "line": 32,
-     "text": "Banana v0.3.26 (15 Nov 2026): the texture cache's reserve follows the measured memory pressure (PR #326), and evictions can run on a per-frame budget (`DM_VK_PRUNE_MS`, PR #330) (release notes)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.2",
-       "heading": "",
-       "found_at_line": 302
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KRD14",
-     "kind": "D",
-     "line": 33,
-     "text": "PR #524 (open on 4 Dec 2026) adds `low_ram_img_cache_max_mb 1280` and `low_ram_place_part_mb 64` to Ocarina's `game.tsv`: a 1,280 MiB texture-cache ceiling and smaller pool parts on phones with 12 GB or less; Preview builds carry it, this phone's 16 GB is outside it",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.2",
-       "heading": "",
-       "found_at_line": 302
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KRD15",
-     "kind": "D",
-     "line": 34,
-     "text": "An old fixed 512 MiB texture-cache limit made Ocarina evict about 250 MiB of textures in use every frame, 1.0–1.5 fps in Kokiri Forest on an Adreno 840 phone; with the memory pressure guard off, a permanent reserve dropped a Galaxy S24+ (Exynos 2400, RADV) to 0.8 fps (`memory.md`, per the folder; the figures not found there by search)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.2",
-       "heading": "",
-       "found_at_line": 302
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.2",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KRD16",
      "kind": "D",
-     "line": 35,
+     "line": 28,
      "text": "A Galaxy S25 log on v0.3.20 used 58,437 of 65,530 memory maps 32 s into Ocarina. Not found in #248 (no log) or #338 (54,322–57,807 at its counts); needs the issue that holds it",
      "label": "[lead]",
      "labels": [
@@ -70365,7 +69896,7 @@
     {
      "id": "KRL1",
      "kind": "L",
-     "line": 41,
+     "line": 34,
      "text": "A cold cache costs this game more than pop-in: on an Odin 3 stock v0.3.51 ran 3.2–13.5 ms a frame slower than warm for the rest of the run (41.2–51.2 against 37.7–38.0 ms), and still 0.4–2.3 ms slower with the 200 ms waits (38.4–40.0 ms). A test run on a cache that is not warm measures the warm-up, as C18.3 says, and its frame times run slower too",
      "from_chain": [
       "C18.3"
@@ -70382,7 +69913,7 @@
     {
      "id": "KRO1",
      "kind": "O",
-     "line": 47,
+     "line": 40,
      "text": "How long this phone's Qualcomm driver takes for Ocarina's first effect compute compiles, and whether an effect stays missing after the 150 ms wait; expected 1–4.5 s each, as on the Odin 3 and the Adreno 840 phone",
      "how": "In a warm-cache session, fire a Deku Seed shot once and read the log's `compute pipeline … not made in 150 ms` and `long compile` lines",
      "needs": "The phone",
@@ -70572,38 +70103,9 @@
    ],
    "lines": [
     {
-     "id": "KSD1",
-     "kind": "D",
-     "line": 26,
-     "text": "Banana Native's forge API, read 5 Dec 2026: PRs #575, #576, #629, #640, #653, #659, #660, #697 and #700 merged into `android` on 30 Nov 2026, #772 and #776 on 1 Dec, #790 on 2 Dec; no release carries any of them",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/05-upstream-work.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 11
-      }
-     ],
-     "source_text": "[objects/05](../../research/objects/05-upstream-work.md), section 2",
-     "belongs_to": "link 18; adds to D18.3, C6.1 (the F7 build carries #629, #776, #697 and the waits)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "C6.1",
-      "D18.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KSD2",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "On 5 Dec 2026 the forge lists 37 Banana Native releases, from v0.2.0 (8 Nov 2026) to v0.3.54 and v0.3.55-preview (both 28 Nov 2026); none has come since 28 Nov (releases API, `limit=50`)",
      "label": "[doc]",
      "labels": [
@@ -70629,37 +70131,9 @@
      "contradicts": []
     },
     {
-     "id": "KSD3",
-     "kind": "D",
-     "line": 28,
-     "text": "PR #660 on an AYN Odin 3 (System driver, fresh cache): with the 200 ms waits 54–66 draws waited a run, 8 of them at the 200 ms limit (pipelines in the `.heavy` list); one frame of 16–36 s at the scene's opening, from compute pipelines made on the frame path, was unchanged in both arms; Turnip (Mainline v32) on a fresh cache showed no veil, 57 waited pipelines, 50.2 ms a frame (PR description, forge API)",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/05-upstream-work.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 11
-      }
-     ],
-     "source_text": "[objects/05](../../research/objects/05-upstream-work.md), section 2",
-     "belongs_to": "link 18; adds to D6.22, KRD4",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D6.22"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KSD4",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "PR #700 (merged 30 Nov 2026, all parts off by default), AYN Odin 2 (12 GB, Adreno 740): at Lon Lon Ranch the game made 0.9–2.6 GiB of images in 10 s while the texture cache gave back 26–800 MiB; it remakes the same images many times a second, 960×540 targets up to 1,414 times a run, and one 15.6-minute run made 34 GiB of images, 19 GiB of them over a storage and shape made before (PR description)",
      "label": "[other]",
      "labels": [
@@ -70685,37 +70159,9 @@
      "contradicts": []
     },
     {
-     "id": "KSD5",
-     "kind": "D",
-     "line": 30,
-     "text": "What PRs #653, #640 and #772 change, by their titles: #653 sends depth, stencil, bounds and bias state again after every pipeline bind, because Qualcomm's driver drops them (a GPU hang in another game); #640 reads absent vertex attributes as (0, 0, 0, 1.0), as on NVN; #772 reuses command memory and fixes texture and uniform replay. The folder found none tested on Ocarina",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/05-upstream-work.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 11
-      }
-     ],
-     "source_text": "[objects/05](../../research/objects/05-upstream-work.md), section 2",
-     "belongs_to": "link 18; adds to D6.20 (#653 is the resend arm's upstream fix)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D6.20"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KSL1",
      "kind": "L",
-     "line": 36,
+     "line": 33,
      "text": "The first official release after the hand-over will be a large jump: at least eleven merged pull requests that touch Ocarina's picture or memory, none tested together on a Samsung driver. Run A and the flicker A/B on F7 build 4 stay the baseline; an official release is a new arm, not an update to slip in between runs",
      "from_chain": [
       "C6.1"
@@ -70732,7 +70178,7 @@
     {
      "id": "KSO1",
      "kind": "O",
-     "line": 42,
+     "line": 39,
      "text": "Which of #629, #659, #660, #697, #700, #772 and #776 the first new-maintainer release carries, and whether #620, #524, #661 and #662 come with it; expected: all the merged ones, #661 and #662 not, as both still read unmergeable",
      "how": "Read the release notes and its tag when it appears; compare with F7 build 4's picks",
      "needs": "The forge",
@@ -70956,171 +70402,9 @@
    ],
    "lines": [
     {
-     "id": "KPD1",
-     "kind": "D",
-     "line": 27,
-     "text": "Banana Native v0.3.55-preview (28 Nov 2026) is, by its own release notes, the preview line of v0.3.53-preview plus the hand-over notice and nothing else; v0.3.54 of the same day says the same of its own line (release notes read through the forge's API)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "0",
-       "heading": "",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 0",
-     "belongs_to": "link 18; adds to D18.3 (which gives only v0.3.54's lineage)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "D18.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KPD4",
-     "kind": "D",
-     "line": 28,
-     "text": "`DM_VK_OQ_REUSE`, a switch of other runners, is not in Banana Native's switch list (`docs/env_switches.tsv` at `f885e9e7`), so setting it in Banana does nothing",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "1.2",
-       "heading": "",
-       "found_at_line": 40
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.2",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KPD15",
-     "kind": "D",
-     "line": 29,
-     "text": "Banana's \"Hidden layers off\" (the Speedhack) sends the profile's `skip_layers` keys to `DM_VK_SKIP_FS`, which drops every draw of those pixel shaders everywhere; key `5684f5e658eda176` was a lit material nothing covers in Castle Town, so stalls, barrels, stone walls, banners and signs glowed white-green or showed the sky's colour on Qualcomm's driver every run; the key left the profile on 16 Nov 2026 (`rendering.md`, \"Hidden layers that are not hidden everywhere\")",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 242
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.6",
-     "belongs_to": "link 18; adds to S18.8 (keep it off)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "S18.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KPD16",
-     "kind": "D",
-     "line": 30,
-     "text": "Preview's Recommended card turns Hidden layers off on for Turnip, so on Preview with Turnip choose Custom; the key's removal is in every release since v0.3.40",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 242
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.6",
-     "belongs_to": "link 18; adds to S18.8",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "S18.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KPD22",
-     "kind": "D",
-     "line": 31,
-     "text": "v0.3.25 (15 Nov 2026) changed the shader translator (upstream nxnative's, PR #316). A game prepared earlier keeps its old shaders: its tile says \"Ready · update\" and its page shows a \"Shader update available\" card with an Update shaders button; a first Prepare gets the new shaders (release notes)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.4",
-       "heading": "",
-       "found_at_line": 322
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.4",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "KPD23",
-     "kind": "D",
-     "line": 32,
-     "text": "Fixes that live in the translated library, not the app: the grass wind flicker (blades shifting ten times a second, fixed by v0.3.25's translator), 46 depth-writing pixel shaders that exported the wrong register, and the fog's white veil; a library built by an older release keeps them. Not found in v0.3.25's notes or by search of `shaders.md`; needs the folder's source for each",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/01-symptoms-causes-fixes.md",
-       "section": "4.4",
-       "heading": "",
-       "found_at_line": 322
-      }
-     ],
-     "source_text": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.4",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KPO1",
      "kind": "O",
-     "line": 43,
+     "line": 37,
      "text": "Whether this phone's Kokiri pond turns black as the camera rises (the reflection-cube fault of another runner on an Odin 3); expected: no, as DroidPlay's replay on `0x8032004a` drew it right and Banana has no report",
      "how": "Stand at the Kokiri pond in a cool, warm-cache session and pitch the camera up slowly; screenshots at three pitches",
      "needs": "The phone",
@@ -71351,63 +70635,9 @@
    ],
    "lines": [
     {
-     "id": "KQD5",
-     "kind": "D",
-     "line": 27,
-     "text": "Banana Native v0.2.9 (10 Nov 2026) made SGSR 1 the default upscaler, with FSR 1 a choice, both replacing Ocarina's slower built-in upscaler (release notes); the FSR 1 NaN fault of Qualcomm's driver therefore needs FSR 1 picked by hand",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/02-gold-flash.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 96
-      }
-     ],
-     "source_text": "[objects/02](../../research/objects/02-gold-flash.md), section 5",
-     "belongs_to": "link 18; adds to L11.24",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "L11.24"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KQD7",
-     "kind": "D",
-     "line": 28,
-     "text": "A Galaxy S25 warm start on Qualcomm's driver rebuilt 3,634 graphics pipelines from the cache in 1.5 s with one draw skipped. The folder cites Banana issues #183 and #248; not found in their logs or comments, nor in #338's (#183's log ran a downloaded 842.8 driver, #248's post has none). Needs its log named",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/03-settings-profile.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 55
-      }
-     ],
-     "source_text": "[objects/03](../../research/objects/03-settings-profile.md), section 3",
-     "belongs_to": "link 18; staged again as KUD2 (found: the log is attached to issue #248)",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KQD8",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "With Shaders while playing off and a library not built in full, Banana skips the draws of missing shaders for good, not only until they are translated",
      "label": "[doc]",
      "labels": [
@@ -71431,35 +70661,9 @@
      "contradicts": []
     },
     {
-     "id": "KQD10",
-     "kind": "D",
-     "line": 30,
-     "text": "PR #620 (mesh arena per batch) and PR #524 (Ocarina's 12 GB memory caps) were still open and not mergeable on the forge on 4 Dec 2026; #661 and #662 also read open and not mergeable that day",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/03-settings-profile.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 141
-      }
-     ],
-     "source_text": "[objects/03](../../research/objects/03-settings-profile.md), section 9",
-     "belongs_to": "link 18; see Corrections (#662 \"mergeable\")",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KQD14",
      "kind": "D",
-     "line": 31,
+     "line": 28,
      "text": "Banana Native's lead maintainer answered issue #792 (\"why no updates\") on 2 Dec 2026: time is needed to sort out and test the last days' merges, and the new release is targeted for the following week",
      "label": "[doc]",
      "labels": [
@@ -71485,35 +70689,9 @@
      "contradicts": []
     },
     {
-     "id": "KQD15",
-     "kind": "D",
-     "line": 32,
-     "text": "More than 100 pull requests were merged into Banana's `android` branch between 30 Nov and 2 Dec 2026, none of them in an APK",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/objects/05-upstream-work.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[objects/05](../../research/objects/05-upstream-work.md), section 1",
-     "belongs_to": "link 18",
-     "links": [
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KQD16",
      "kind": "D",
-     "line": 33,
+     "line": 29,
      "text": "The kit already names the project's new home: `kit/watch/projects.json` watches `Wick3dPhant0m/BananaNative` (line 108) and the Ocarina manifest's `home` is the Wick3dPhant0m releases page (`kit/manifests/oot-switch2.json` line 22)",
      "label": "[doc]",
      "labels": [
@@ -71539,7 +70717,7 @@
     {
      "id": "KQL1",
      "kind": "L",
-     "line": 39,
+     "line": 35,
      "text": "The first release under the new key is aimed at the week of 7–13 Dec 2026, at or soon after the earliest date the notes allowed (12 Dec); a maintainer's target, not a date announced on the releases page. The save backup and pack export of L3.23 should be done before then",
      "from_chain": [
       "D18.3",
@@ -71556,7 +70734,7 @@
     {
      "id": "KQO1",
      "kind": "O",
-     "line": 45,
+     "line": 41,
      "text": "This phone's `maxStorageBufferRange` on `0x80320027`; expected 128 MiB or more, as on the Adreno 740's drivers, though no Adreno 830 figure is read",
      "how": "A Vulkan Hardware Capability Viewer report of the driver (STATE open item 1 already asks for one), or the line in Banana's log if it prints it",
      "needs": "The phone",

@@ -152,7 +152,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | D17.55 |
-| 1. Why memory belongs in a frame-rate study | D7.72, D7.73, D7.74, D10.145, D18.104, D18.105, D18.106 |
+| 1. Why memory belongs in a frame-rate study | D7.72, D7.73, D7.74, D10.145, D18.104, D18.105, D18.106, D18.338 |
 | 2. Android 17's per-app memory limit (only after an update) | D7.29 |
 | 3. Ocarina on 12 GB and on 16 GB | D5.248, D6.43 |
 | · 3.1 The measured kills | D7.62, D18.126 |
