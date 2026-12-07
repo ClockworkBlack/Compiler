@@ -1,5 +1,5 @@
 38c3de4b9f4d1fe352d1b4a32690bbeb503c8143874a2cfd34851864f364fc2d  /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-1.md
-00cb5e1e1694ad1dcff0848664b02e0cc9b642126b857de5552cce8b47d49c97  /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
+a62ea3d9b4b7683235a3c268c957420a66585255b5f8e9934e208c1df1b15225  /home/user/Compiler/handoff/2026-12-06-merge/step5/TRANCHE-2.md
 99674f80da36dabb77d1e7d270858f9764817e7fe3608c5d530ee872fd150683  /home/user/Compiler/handoff/2026-12-06-merge/step5/batch-S.tsv
 8358f738407856370f9eef4529e394b3513bf44c5704c718583fc2edd058f2d5  /home/user/Compiler/handoff/2026-12-06-merge/step5/gold-S.jsonl
 ae03154db9834bae3952df87b40684f940fab3dece69e8a4c7bc8624c2d6ddb1  /home/user/Compiler/handoff/2026-12-06-merge/step5/out-SO/decisions.jsonl
@@ -12,7 +12,7 @@ b22af45060bd87490e5b69a1b955d5b4e3080979c76612416685720b48e1d309  /home/user/Com
 5ecb884be784fc77e0d74177909e674ec4f8b65d6527d37cd74536540dfef097  handoff/ARTIFACTS.txt
 dac133162e877128fbdf6e1b97091de5b1476daf304c5a1a75565e48177f0e8f  handoff/BUDGET.json
 97243716253759ebf312a48ae193c948c46eaa487be38365e6224cb0a8541e9b  handoff/HANDOFF.md
-2eb3b2039ce7926c0850244c8fce633b9ae96fdce3308584a04115298391bfdb  handoff/LEDGER.md
+e5b859d2d2e1c9aa2ee986f4a3e39edb6e5115bbf4ffa81ff89df3cba5c4c75b  handoff/LEDGER.md
 c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
 b63c3714496d507017175c5f6fc663fb7f4b24d96178a3ba13d4eadc1a6a9b4a  handoff/PLAN.md
 286c47f0affe70786d73b27dc4a899405fd48c7d8740d31a2f0a1a59c64a112f  handoff/ROOT
@@ -25,5 +25,5 @@ c84825b24a2f30e31d82725379b891bbb9d289788fed826711a6bd3ea86453cc  handoff/handov
 19d43d09e4271a5010397525777cbc574086d4d81222516e92a49a26765ae6c1  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-3.md
 a50b6c402614fb54ec55c3016d11390a36609ee5848d25b9df09e74339c5e59c  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-4.md
 4aec0487460b1681080dbe13f93d59522bc3c3626a61b4d2b4ff3ab9fd6f9b7d  handoff/handovers/2026-12-07-fold-the-remaining-staged-lines-into-the-5.md
-a2e2d30ab84d9856b181ad1f09188ee165e60170c1335b0d840c568413b22b1b  handoff/metrics.jsonl
+f97952a8c53bbe969a1b4be1badd13119f35a5a5fb42e1dd81a08d5e8f02c396  handoff/metrics.jsonl
 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  handoff/sessions.json
