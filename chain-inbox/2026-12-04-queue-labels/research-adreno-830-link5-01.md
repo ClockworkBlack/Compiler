@@ -1,6 +1,6 @@
 # research/adreno-830, link 5: the GPU clock machinery, the kit's next reads and the panel's frame-rate vote
 
-> **Slice:** `research-adreno-830-link5-01` · **Prefix:** `UR` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link5-01` · **Prefix:** `UR` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 1) (marked `src` or `repo`)
 
 The clock governor, the heat caps and the kit's planned GPU reads are already in link 11 (D11.9 to D11.11, D11.49, B11.1, L11.5), and the panel's moves between 30 and 120 Hz on 1 Dec are D18.27. The seamless-only frame-rate vote is staged by a sibling slice (UHD1, UHL2). What is new here comes from Android's NDK reference: Android 17 adds a call (API 37) that stops `vkQueuePresentKHR` stalling the CPU, which this phone on Android 16 does not have. It was read in the platform note's fact-check, which quotes the page with its date.
 
@@ -16,7 +16,6 @@ The clock governor, the heat caps and the kit's planned GPU reads are already in
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| URD1 | Android 17's NDK adds `ANativeWindow_setProducerThrottlingEnabled` (API 37): by default Vulkan and EGL producers are CPU-throttled, so `vkQueuePresentKHR` stalls the CPU until the GPU has finished the previous frame, and Google recommends turning throttling off; Android 16 (API 36) lacks the call. | [doc] | repo | [adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), "Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing", under Cited Findings | link 10; adds to D7.29 (what Android 17 would bring), no reason to update (C10.1); quote read in the platform fact-check, pv-17 (page read 1 Dec 2026) |
 
 ## Logic
 

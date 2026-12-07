@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 334; not cited yet: 160.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 145 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 335; not cited yet: 159.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -174,7 +174,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Checklists | (inside it) |
 | · 12 GB model | D8.61 |
 | · 16 GB model (the owner's phone) | **not cited yet**; staged as YFL2 |
-| · After every firmware update | **not cited yet**; staged as TSD1, TSD2 |
+| · After every firmware update | D10.263, D10.264 |
 | What changes against the earlier reports | D18.107 |
 | Open questions and what would settle them | **not cited yet**; staged as XYO1 |
 | Sources | **not cited yet** |
@@ -268,7 +268,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | (the file as a whole) |
 | Firmware timeline (SM-F966U1 and its carrier twin SM-F966U) | (the file as a whole) |
-| Claims | (the file as a whole) |
+| Claims | D10.263 |
 | Verbatim quotes (25 words or fewer) | (the file as a whole) |
 | Measurement tables | (the file as a whole) |
 | · A. Does the Android 17 fix (PR #2520) cost frames? AYN Odin 3, Adreno 830, Android 15 | (the file as a whole) |
@@ -314,7 +314,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD3 |
-| Claims | D8.68 |
+| Claims | D8.68, D10.265, D10.266 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD17, TSD18 |
 | Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
@@ -730,7 +730,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.135, D7.136 |
+| Verdicts | D7.135, D7.136, D10.263 |
 | Corrections the final report needs | **not cited yet**; staged as TRD24 |
 | New findings (not in the researcher's notes) | D7.137 |
 | Working notes | **not cited yet**; staged as research-fps-link10-02 |

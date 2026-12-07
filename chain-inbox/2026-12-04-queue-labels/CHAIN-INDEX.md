@@ -440,9 +440,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 22 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 14 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
@@ -456,28 +456,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - **Labels used:** [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 36 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 31 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
-- **Labels used:** [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 15 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 13 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 33 data, 3 logic, 5 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 27 data, 3 logic, 5 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 - **Labels used:** [8E] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 35 data, 7 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 34 data, 7 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -517,9 +517,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link16.md
 
 - **Title:** research/adreno-830, link 16: the horizon note on Android 17 QPR3 and the custom-driver crash
-- **Labels used:** [vendor] [report] [lead]
+- **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link17.md
 
@@ -533,7 +533,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 19: Dolphin's practical notes, the kit fixes and Android's game category
 - **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link3.md
 
@@ -545,9 +545,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link5-01.md
 
 - **Title:** research/adreno-830, link 5: the GPU clock machinery, the kit's next reads and the panel's frame-rate vote
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link7.md
 
@@ -561,7 +561,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 28 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 23 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 

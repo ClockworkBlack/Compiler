@@ -1,6 +1,6 @@
 # research/fps, link 11: frame generation and upscaling, the memory-map table, and old driver claims
 
-> **Slice:** `research-fps-link11` · **Prefix:** `YA` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 11 of 35)
+> **Slice:** `research-fps-link11` · **Prefix:** `YA` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 11 of 35)
 
 > **Folded into the chain on 6 Dec 2026:** YAD1–YAD5 are chain D3.30, D3.31, D18.132–D18.134; YAD6 is D18.135 and D18.136; YAD7 is D10.166 and YAD8 is held by D10.135 (and D10.166); YAD9–YAD35 are D7.77, D18.137, D18.138, D7.78, D7.79, D18.139, D18.140, D7.80, D3.32, D7.81, D18.141–D18.143, D3.33, D16.73, D17.60, D17.61, D16.74, D10.167, D7.82, D7.83, D17.62, D7.84, D10.168, D3.34, D12.347, D16.5 in order; YAL1–YAL3 are L7.45, L7.46, L18.32; YAO1 is O7.4. The Summary and the note's other claim rows are cited from M28.1. Corrections: `prior-gtav-64` already reads corrected and `prior-gtav-61` does not hold the Android 17 wording the correction note names (chain 28, "What this link changes"). Chain link 28 (`chain/28-q-gpu-a.md`).
 
@@ -22,7 +22,6 @@ The largest block is the frame-generation note's 51 claims: most are new to the 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YAD8 | Linux limits a process to 65,530 memory maps by default, and the owner's phone almost certainly keeps that default; nobody has read the limit on a Galaxy, and SELinux almost certainly refuses `adb shell` the read too. | [doc]; [inferred] | report | [fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.4 | link 10; the open read is the memory-maps slice's |
 
 ## Logic
 

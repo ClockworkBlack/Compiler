@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [F7-other] [8E] [doc] [vendor] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 14 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 13 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 
@@ -829,14 +829,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: day-one reads, charging, memory, process limits and the firmware
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link11.md
 
 - **Title:** research/fps, link 11: frame generation and upscaling, the memory-map table, and old driver claims
-- **Labels used:** [8E] [doc] [inferred]
+- **Labels used:** [8E]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 1 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 0 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13.md
 

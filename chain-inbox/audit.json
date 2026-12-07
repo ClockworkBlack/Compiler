@@ -23034,35 +23034,10 @@
    "from": "XLD7, D13.35, D13.49"
   },
   {
-   "id": "XOD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.34: compare before folding in"
-   ],
-   "text": "Android GPU Inspector: the latest release is 3.3.3 (20 Jan 2025); 3.3.2 (16 Dec 2024) \"Added an option to bypass validation for unsupported devices\"; the supported list's newest Samsung is the Galaxy S21 series; GPU counters on Samsung Qualcomm phones still need the root-only `perfcounter` switch (\"Permission denied\" on a Galaxy S20 FE, 12 Jul 2025).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/adreno-830/notes/verification/performance-power-observability.verify](../../research/adreno-830/notes/verification/performance-power-observability.verify.md), \"Corrected statements for the final report\"",
-   "belongs_to": "link 10; adds versions to D10.34; with validation bypassed AGI may run on the Fold 7, still without counters",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23088,7 +23063,7 @@
    "id": "XOD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23113,7 +23088,7 @@
    "id": "XOD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23138,7 +23113,7 @@
    "id": "XOD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23163,7 +23138,7 @@
    "id": "XOD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23188,7 +23163,7 @@
    "id": "XOD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23213,7 +23188,7 @@
    "id": "XOD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23234,7 +23209,7 @@
    "id": "XOD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23260,7 +23235,7 @@
    "id": "XOD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23281,7 +23256,7 @@
    "id": "XOD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23302,7 +23277,7 @@
    "id": "XOD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23329,7 +23304,7 @@
    "id": "XOD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23354,7 +23329,7 @@
    "id": "XOD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23379,7 +23354,7 @@
    "id": "XOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23401,7 +23376,7 @@
    "id": "XOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23422,7 +23397,7 @@
    "id": "XOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:52",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23443,7 +23418,7 @@
    "id": "XOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:58",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23460,7 +23435,7 @@
    "id": "XOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:59",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23780,62 +23755,10 @@
    "from": ""
   },
   {
-   "id": "XZD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link10.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1, D11.14, L3.25: compare before folding in"
-   ],
-   "text": "One UI 8.5's stock GPU driver is a 512.800.64 build and One UI 9's the June 2026 one; by Banana Native's source a new driver empties its pipeline cache while the prewarm list stays, so the first sessions after an update compile every listed pipeline again.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 6.1",
-   "belongs_to": "link 10; held in substance by D11.14 and L3.25; staged only for the prewarm-list detail behind C10.1",
-   "links": [
-    3,
-    10,
-    11
-   ],
-   "touches": [
-    "C10.1",
-    "D11.14",
-    "L3.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YAD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Linux limits a process to 65,530 memory maps by default, and the owner's phone almost certainly keeps that default; nobody has read the limit on a Galaxy, and SELinux almost certainly refuses `adb shell` the read too.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.4",
-   "belongs_to": "link 10; the open read is the memory-maps slice's",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YAL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:31",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23859,7 +23782,7 @@
    "id": "YAL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32928,85 +32851,10 @@
    "from": ""
   },
   {
-   "id": "ULD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.40: compare before folding in"
-   ],
-   "text": "One UI 9.5's betas are for the Galaxy S26, S26+ and S26 Ultra only: Beta 1 on 18 Nov 2026, Beta 2 on 2 Dec as build ZZKU, 1,498.58 MB, with the 5 December 2026 security patch (SammyFans, as quoted in the horizon fact-check; SamMobile gives only the date). No Fold 7 build is reported.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware\", under Cited Findings",
-   "belongs_to": "link 10; adds detail to D10.40; quoted in the horizon fact-check, horizon-18",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ULD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.40: compare before folding in"
-   ],
-   "text": "One UI 9.5 \"will be a minor update\", a tipster's word (Ice Universe) relayed by AndroidHeadlines on 9 Nov 2026, which adds that a Q1 2027 release \"hasn't been confirmed\".",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware\", under Cited Findings",
-   "belongs_to": "link 10; beside D10.40 and UED24; quoted in the horizon fact-check, horizon-18",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ULD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.40: compare before folding in"
-   ],
-   "text": "A Galaxy S25 Ultra firmware, S938BXXUDEZKG, \"is said to be the upcoming One UI 9.5\" (AndroidHeadlines, 12 Nov 2026); not re-checked by the fact-check, and no Fold 7 build of 9.5 is named.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware\", under Cited Findings",
-   "belongs_to": "link 10; beside D10.40 (no Fold 7 build seen)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.40"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33031,7 +32879,7 @@
    "id": "ULD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33056,7 +32904,7 @@
    "id": "ULD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33077,7 +32925,7 @@
    "id": "ULD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33098,7 +32946,7 @@
    "id": "ULD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33124,7 +32972,7 @@
    "id": "ULD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33146,37 +32994,10 @@
    "from": ""
   },
   {
-   "id": "ULD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.9, D11.29: compare before folding in"
-   ],
-   "text": "Android 17's NDK adds `ANativeWindow_setProducerThrottlingEnabled` (\"Available since API level 37\"): by default \"vkPresentKHR() calls will stall the CPU until the GPU is done processing the previous frame\", and Google recommends turning the throttling off and synchronising in Vulkan. Not on this phone's Android 16.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Summary (most useful first)\"",
-   "belongs_to": "link 10 (link 11); beside D11.29 (what Android 17 adds); no reason to update (C10.9); quoted in the platform fact-check, row pv-17 (NDK page dated 1 Dec 2026)",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "C10.9",
-    "D11.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33201,7 +33022,7 @@
    "id": "ULD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33224,36 +33045,10 @@
    "from": ""
   },
   {
-   "id": "ULD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.30: compare before folding in"
-   ],
-   "text": "Android's NDK header `performance_hint.h` (LineageOS `android_frameworks_native`, ref `lineage-23.0`, opened 4 Dec 2026): `APerformanceHint_reportActualWorkDuration2` and `AWorkDuration_setActualGpuDurationNanos` are API 35 (`__ANDROID_API_V__`); `APerformanceHint_createSessionUsingConfig` and `APerformanceHint_isFeatureSupported` are API 36; and \"Trying to use automatic timing when it is unsupported will cause session creation to fail.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Cited Findings",
-   "belongs_to": "link 18 (link 10); with TAD26 (auto CPU 0, auto GPU 0 on this phone): a runner must not ask for automatic timing here; adds to D18.30; overlaps UGD36 (the header's sentence that automatic timing, where unsupported, makes session creation fail)",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33278,7 +33073,7 @@
    "id": "ULD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33303,7 +33098,7 @@
    "id": "ULD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33325,89 +33120,10 @@
    "from": ""
   },
   {
-   "id": "ULD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.45: compare before folding in"
-   ],
-   "text": "Android's composer documentation: \"Android devices typically support four overlay planes\"; more layers than overlays make the system compose some of them with GLES (the GPU). The Fold 7's plane count is not read.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-   "belongs_to": "link 10; beside D5.45 (Disable HW overlays sends everything to the GPU); not re-checked by the fact-check",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.45"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ULD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.36: compare before folding in"
-   ],
-   "text": "Google's Game Mode interventions page: \"Enabling resize can result in a reduction of up to 30% of GPU and 10% of overall system power usage\", devices not named (page \"Last updated 2026-02-26\").",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-   "belongs_to": "link 10; beside D10.36 (downscale unproven on One UI): the gain is Google's ceiling, and these apps set their own render size; quoted in the platform fact-check, row pv-44",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ULD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.29, L19.16: compare before folding in"
-   ],
-   "text": "Android 16's `cmd game` checks the app's category, not only the manifest: besides `android:appCategory`, `PackageInfoUtils` takes a category from AOSP's fallback list (one line, \"com.android.printspooler,7\") or from an installer's category override.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-   "belongs_to": "link 10 (link 19); adds to D18.29 and L19.16 (Dolphin declares only isGame): a category override is the one way Dolphin could pass, untested (UMO3); quoted in the platform fact-check, row pv-40",
-   "links": [
-    10,
-    18,
-    19
-   ],
-   "touches": [
-    "D18.29",
-    "L19.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "ULL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33428,7 +33144,7 @@
    "id": "ULL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34143,111 +33859,10 @@
    "from": ""
   },
   {
-   "id": "UED22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.15: compare before folding in"
-   ],
-   "text": "Samsung's SM-F966U1 page: F966U1UEUDCZJB (5 Nov 2026, October patch) lists only \"Stability and reliability\" and F966U1UESECZK2 (17 Nov, November patch) only \"Security\"; neither mentions the GPU.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D11.15 (the driver changes only with One UI); read in the horizon fact-check, horizon-15",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "D11.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UED23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1: compare before folding in"
-   ],
-   "text": "One UI 9's only Game Booster change is access: the tools open with a swipe from the left edge during play, the tools themselves unchanged (Engadget, 7 Nov 2026).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 10; nothing in One UI 9's Game Booster argues for the update (C10.1)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "C10.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UED24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.40: compare before folding in"
-   ],
-   "text": "Press expectations (Nokia Power User, 19 Nov 2026): One UI 9.5 on Android 17 in \"Early 2027\", One UI 10 on Android 18 in \"July or August 2027\"; not Samsung dates.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.40 (table quoted in the horizon fact-check, horizon-19)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UED25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L10.5: compare before folding in"
-   ],
-   "text": "Google's Android 17 QPR3 betas for Pixels: Beta 1 on 2 Oct 2026 (DP11.260918.005/.006), Beta 2 on 20 Oct (DP11.261002.005), Beta 3 on 29 Oct (DP11.261016.003/.004), Beta 4 on 12 Nov (DP11.261030.003, the build in GameNative's crash report) and Beta 5 on 1 Dec (DP11.261109.008); none of the fixed issues read concerns the GPU driver, Vulkan or the linker.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 10; dates L10.5's \"QPR3 Beta 4\" (release notes quoted in the horizon fact-check, horizon-20)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "L10.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "UED26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34270,35 +33885,10 @@
    "from": ""
   },
   {
-   "id": "UED27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L10.5: compare before folding in"
-   ],
-   "text": "Android 17 QPR3 is expected stable for Pixels in early 2027 (AndroidHeadlines, 20 Nov 2026; the article's \"Android 13 QPR3\" is a slip for 17, its title says 17).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-   "belongs_to": "link 10; when the crash's base reaches public Pixel builds (L10.5); quoted in the horizon fact-check, horizon-28",
-   "links": [
-    10
-   ],
-   "touches": [
-    "L10.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "UED28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34324,7 +33914,7 @@
    "id": "UED29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34349,7 +33939,7 @@
    "id": "UED30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34370,7 +33960,7 @@
    "id": "UED31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34391,7 +33981,7 @@
    "id": "UED32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34417,7 +34007,7 @@
    "id": "UED33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34445,7 +34035,7 @@
    "id": "UED34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34471,7 +34061,7 @@
    "id": "UED35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34497,7 +34087,7 @@
    "id": "UED36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34523,7 +34113,7 @@
    "id": "UED37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34550,7 +34140,7 @@
    "id": "UED38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34578,7 +34168,7 @@
    "id": "UEL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34605,7 +34195,7 @@
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34856,35 +34446,10 @@
    "from": ""
   },
   {
-   "id": "UFD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.30: compare before folding in"
-   ],
-   "text": "DroidDeck pull request 127 (date not recorded), as the note quotes it: GameNative, WinNative and Bannerlator read GPU load from `gpu_busy_percentage`, then devfreq `gpu_load`, `gpuload`, `/sys/kernel/gpu/gpu_busy`, else computed from `gpubusy`; the clock from `clock_mhz`, `gpu_clock`, `gpuclk`, devfreq `cur_freq`, `/sys/kernel/gpu/gpu_clock`, then the devfreq class; temperature from `kgsl/temp`, devfreq `temp`, `/sys/kernel/gpu/temp`, then the GPU thermal zone. On an AYN Thor with SELinux enforced every clock source was refused to apps, but load still came from `gpubusy`.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Reading the GPU without root over adb\", under Cited Findings",
-   "belongs_to": "link 10; adds to D10.30 (the Thor's refusals): an app's HUD can show load where it shows no clock",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34909,7 +34474,7 @@
    "id": "UFD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34934,7 +34499,7 @@
    "id": "UFD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34961,7 +34526,7 @@
    "id": "UFD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34979,35 +34544,10 @@
    "from": ""
   },
   {
-   "id": "UFD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.34: compare before folding in"
-   ],
-   "text": "Search snippets (no page opened) say Snapdragon Profiler offers \"over 150 different hardware performance counters in 22 categories\" and CPU real-time metrics \"only for rooted devices\"; its current version and whether it works without root on this phone are unknown.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Reading the GPU without root over adb\", under Gaps",
-   "belongs_to": "link 10; adds to D10.34 (its power profiling needs root); needs Qualcomm's own documentation",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "UFL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35030,7 +34570,7 @@
    "id": "UFL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35053,7 +34593,7 @@
    "id": "UFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35074,7 +34614,7 @@
    "id": "UFO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35335,35 +34875,10 @@
    "from": ""
   },
   {
-   "id": "UGD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.34: compare before folding in"
-   ],
-   "text": "Same tree: KGSL boots with performance-counter save and restore off (`adreno.c` line 1484, `adreno_dev->perfcounter = false;`); the `perfcounter` sysfs switch turns it on.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.34 (AGI's counters need the root-only `perfcounter` switch)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35386,35 +34901,10 @@
    "from": ""
   },
   {
-   "id": "UGD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "Perfetto's documentation: on non-rooted devices before Android 12 a config goes in only as `cat config \\| adb shell perfetto -c -`; since Android 12 `/data/misc/perfetto-configs` can be used; `--txt`, `--query` and `--background` exist; Ctrl+C is not propagated by adb. Quotes read in the verification file, row perf-power-obs-50.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.32",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35437,61 +34927,10 @@
    "from": ""
   },
   {
-   "id": "UGD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.30, D10.34: compare before folding in"
-   ],
-   "text": "Galaxy S25+ kernel source, `include/uapi/linux/msm_kgsl.h`: GPU counters are read by ioctls on the KGSL device, `IOCTL_KGSL_PERFCOUNTER_GET`, `_PUT`, `_QUERY` and `_READ` (lines 1025–1102); the note's own source was an older Galaxy S21 kernel.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 10; beside D10.34 and D10.30 (an AYN Thor's perfcounter read returns EPERM even as root)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.30",
-    "D10.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UGD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.34: compare before folding in"
-   ],
-   "text": "Snapdragon Profiler is said to offer \"over 150 different hardware performance counters in 22 categories\", and a v2.0 note to limit CPU real-time metrics to rooted devices; seen only in search snippets, Qualcomm's pages unreadable; needs Qualcomm's own page.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 10; beside D10.34 (its power profiling needs root and SELinux off)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35516,7 +34955,7 @@
    "id": "UGD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35539,35 +34978,10 @@
    "from": ""
   },
   {
-   "id": "UGD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.32: compare before folding in"
-   ],
-   "text": "Perfetto's trace viewer at ui.perfetto.dev \"runs fully locally, in-browser\" and a trace \"is not uploaded anywhere by default\" (Perfetto's words as the note quotes them; not re-read).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"What the Fold 7 can use\"",
-   "belongs_to": "link 10; adds to D10.32 (open the trace there; never commit it)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35593,7 +35007,7 @@
    "id": "UGD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35619,7 +35033,7 @@
    "id": "UGD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35640,7 +35054,7 @@
    "id": "UGD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35665,7 +35079,7 @@
    "id": "UGD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35690,7 +35104,7 @@
    "id": "UGD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35715,7 +35129,7 @@
    "id": "UGD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35733,31 +35147,10 @@
    "from": ""
   },
   {
-   "id": "UGD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's 8 Elite brief Rev D lists \"Variable Refresh Rate support for 240 Hz to 1 Hz\" for the platform; the Fold 7's own panel modes run 120 Hz down to 10 Hz (f7 doctor). Verification file, row pv-54.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only\", under Cited Findings",
-   "belongs_to": "link 10; a chip capability, not the phone's",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UGD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35782,7 +35175,7 @@
    "id": "UGD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35803,7 +35196,7 @@
    "id": "UGD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35830,7 +35223,7 @@
    "id": "UGD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35855,7 +35248,7 @@
    "id": "UGD37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35880,7 +35273,7 @@
    "id": "UGD38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35901,7 +35294,7 @@
    "id": "UGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35925,7 +35318,7 @@
    "id": "UGL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35947,7 +35340,7 @@
    "id": "UGL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35969,7 +35362,7 @@
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35990,7 +35383,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36007,7 +35400,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:82",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36024,7 +35417,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:83",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36041,7 +35434,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:84",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36411,31 +35804,10 @@
    "from": ""
   },
   {
-   "id": "UHD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's 8 Elite brief gives \"3nm Process Technology\"; the TSMC N3E node rests only on a TechInsights page title (XOD15).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
-   "belongs_to": "link 10; adds to XOD15",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UHD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36461,7 +35833,7 @@
    "id": "UHD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36487,7 +35859,7 @@
    "id": "UHD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36514,7 +35886,7 @@
    "id": "UHD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36539,7 +35911,7 @@
    "id": "UHD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36560,7 +35932,7 @@
    "id": "UHD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36581,7 +35953,7 @@
    "id": "UHD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36602,7 +35974,7 @@
    "id": "UHD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36628,7 +36000,7 @@
    "id": "UHD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36653,7 +36025,7 @@
    "id": "UHD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36678,7 +36050,7 @@
    "id": "UHD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36703,7 +36075,7 @@
    "id": "UHD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36728,7 +36100,7 @@
    "id": "UHD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36755,7 +36127,7 @@
    "id": "UHD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36782,7 +36154,7 @@
    "id": "UHD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36808,7 +36180,7 @@
    "id": "UHD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36835,7 +36207,7 @@
    "id": "UHD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36856,7 +36228,7 @@
    "id": "UHD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36881,7 +36253,7 @@
    "id": "UHD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36906,7 +36278,7 @@
    "id": "UHD37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36931,7 +36303,7 @@
    "id": "UHL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:73",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36954,7 +36326,7 @@
    "id": "UHL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36975,7 +36347,7 @@
    "id": "UHL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36998,7 +36370,7 @@
    "id": "UHL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:76",
    "ok": true,
    "problems": [],
    "notes": [
@@ -37024,7 +36396,7 @@
    "id": "UHL6",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37045,7 +36417,7 @@
    "id": "UHL7",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37067,7 +36439,7 @@
    "id": "UHL8",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37088,7 +36460,7 @@
    "id": "UHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:86",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:85",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38778,56 +38150,10 @@
    "from": "UUD9, UUD7, L15.8, L16.18, D14.32"
   },
   {
-   "id": "UWD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link16.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L10.5: compare before folding in"
-   ],
-   "text": "Google's December Android Drop (Android 17's December quarterly release) reached Pixels on 1 Dec 2026 (9to5Google, 1 Dec 2026).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash\", under Cited Findings",
-   "belongs_to": "link 10; context for L10.5 (Pixels first; Samsung has its own schedule)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "L10.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UWD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link16.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Google: \"These Advanced Protection features are rolling out now to Android 17 devices that receive the December quarterly platform release\" (Google security blog, Dec 2026); no graphics change is named.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash\", under Cited Findings",
-   "belongs_to": "link 10; nothing in it bears on the GPU or the driver loader",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UWD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link16.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link16.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39001,38 +38327,10 @@
    "from": ""
   },
   {
-   "id": "UPD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.29, D7.27: compare before folding in"
-   ],
-   "text": "In Android 16, when an app with the game category comes to the front and no other game is, GameManagerService logs \"Game power mode ON (first game in foreground)\", sets the power HAL's `Mode.GAME` and applies the game default frame rate; non-game apps return early (lines 2319–2350, android16-release).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
-   "belongs_to": "link 10; adds to D7.27 and D18.29 (what the category switches on besides `cmd game`); quoted in the platform fact-check, pv-71; what Samsung's power HAL does with `Mode.GAME` is unread",
-   "links": [
-    7,
-    10,
-    18
-   ],
-   "touches": [
-    "D18.29",
-    "D7.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "UPD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39057,7 +38355,7 @@
    "id": "UPD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39084,7 +38382,7 @@
    "id": "UPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39273,89 +38571,10 @@
    "from": "XTD6, C3.1"
   },
   {
-   "id": "URD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link5-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1, D7.29: compare before folding in"
-   ],
-   "text": "Android 17's NDK adds `ANativeWindow_setProducerThrottlingEnabled` (API 37): by default Vulkan and EGL producers are CPU-throttled, so `vkQueuePresentKHR` stalls the CPU until the GPU has finished the previous frame, and Google recommends turning throttling off; Android 16 (API 36) lacks the call.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing\", under Cited Findings",
-   "belongs_to": "link 10; adds to D7.29 (what Android 17 would bring), no reason to update (C10.1); quote read in the platform fact-check, pv-17 (page read 1 Dec 2026)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "C10.1",
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Android 17's memory limiter: `adb shell am memory-limiter status version` prints 2 when the limiter is enabled and 0 when it is disabled; FPS 06 places that subcommand on an Android base newer than One UI 9's `CP2A`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/06-memory-and-platform-stability](../../research/fps/06-memory-and-platform-stability.md), \"After every firmware update\"",
-   "belongs_to": "link 10; adds to D7.29 (the check to run first after an update)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: D10.11",
-    "touches D10.11: compare before folding in"
-   ],
-   "text": "The kit's `f7 doctor` reads `ro.build.display.id`, the Android release, SDK, security patch and bootloader, but not `ro.build.id` (whose prefix, `CP2A` on One UI 9, names the Android base), and it does not query Android 17's memory limiter (`kit/f7kit/doctor.py`, lines 29–31).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/06-memory-and-platform-stability](../../research/fps/06-memory-and-platform-stability.md), \"After every firmware update\"",
-   "belongs_to": "link 10; adds to D10.11 (two reads to add before an update)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39381,7 +38600,7 @@
    "id": "TSD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39407,7 +38626,7 @@
    "id": "TSD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39428,7 +38647,7 @@
    "id": "TSD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39454,7 +38673,7 @@
    "id": "TSD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39477,37 +38696,10 @@
    "from": ""
   },
   {
-   "id": "TSD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.14, D3.11: compare before folding in"
-   ],
-   "text": "A 12 GB Galaxy S25 reports MemTotal 11,114 MiB (Banana Native issue #396, killed by lmkd with RAM saver on); in those 12 GB kills the Vulkan side alone held about 3.4 GiB (images 2.0–2.4 GiB, placed pools 1–1.3 GiB), by Banana Native v0.3.54's `docs/reference/memory.md`.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D3.11 and D10.14: a 12 GB S25 sits in Android 17's 12 GB tier and Banana Native's low-RAM class",
-   "links": [
-    3,
-    10
-   ],
-   "touches": [
-    "D10.14",
-    "D3.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39528,7 +38720,7 @@
    "id": "TSD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39551,35 +38743,10 @@
    "from": ""
   },
   {
-   "id": "TSD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.15: compare before folding in"
-   ],
-   "text": "AOSP's lmkd defaults for high-performance devices: partial stall 70 ms, complete stall 700 ms, thrashing limit 100 %, free-swap floor 20 %, and at the critical level any process may be killed (minimum oom_adj 0). Samsung's values were not found.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.15 (20 GB of zram): the swap floor at which lmkd counts the phone as starved",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39601,31 +38768,10 @@
    "from": ""
   },
   {
-   "id": "TSD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android's phantom-process limit of 32 is counted across the whole device, and its trimmer kills app-owned child processes first: on Samsung's mainland-China firmware leaked `top` children of system_server filled the 32 slots, a bug fixed in One UI 8.5; other regions were not affected.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 10; adds to XZD16 (staged): Wine's children share the 32 with every other app",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TSD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39650,7 +38796,7 @@
    "id": "TSD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39671,7 +38817,7 @@
    "id": "TSD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39697,7 +38843,7 @@
    "id": "TSD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39723,7 +38869,7 @@
    "id": "TSD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39751,7 +38897,7 @@
    "id": "TSD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39777,7 +38923,7 @@
    "id": "TSD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39802,7 +38948,7 @@
    "id": "TSD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39828,7 +38974,7 @@
    "id": "TSD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39854,7 +39000,7 @@
    "id": "TSD45",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39879,7 +39025,7 @@
    "id": "TSD46",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39904,7 +39050,7 @@
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39929,7 +39075,7 @@
    "id": "TSD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39955,7 +39101,7 @@
    "id": "TSD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39981,7 +39127,7 @@
    "id": "TSD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40010,7 +39156,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40033,7 +39179,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40056,7 +39202,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40077,7 +39223,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -58503,13 +57649,13 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 105,
+   "staged": 93,
    "nothing to fold in": 8
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 145,
+   "staged": 144,
    "nothing to fold in": 15
   },
   "research/gamenative": {
