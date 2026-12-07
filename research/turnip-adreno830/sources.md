@@ -24,7 +24,7 @@ Phoronix, "Adreno Gen 8 Vulkan Graphics Merged For Mesa 26.0 To Support The Snap
 
 ## Linux kernel and Samsung's kernel
 
-- "drm/msm: Support for Adreno 830 GPU", Akhil P Oommen (Qualcomm), 9 Aug 2026: https://lwn.net/Articles/1087933 and https://lists.freedesktop.org/archives/dri-devel/2026-August/587659.html
+- "drm/msm: Support for Adreno 830 GPU", Akhil P Oommen (Qualcomm), 9 Aug 2026 by the sender's own clock, 8 Aug 2026 20:23 UTC (the dri-devel archive's date; chain D10.302): https://lwn.net/Articles/1087933 and https://lists.freedesktop.org/archives/dri-devel/2026-August/587659.html
 - Samsung SM8750 KGSL, from a public copy of the Galaxy S25+ kernel source (the same tree this repository's heat research used): `vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h`, `adreno.c`, `adreno_gen8.c` at https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q
 
 ## GameNative (github.com/utkarshdalal/GameNative)

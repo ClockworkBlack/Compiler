@@ -189,7 +189,7 @@ Helpers Turnip calls directly: `vk_get_command_buffer_inheritance_rendering_info
 | drirc `vk_x11_override_min_image_count`, `vk_x11_strict_image_count`, `vk_x11_ensure_min_image_count`, `vk_x11_ignore_suboptimal`, `vk_x11_dedicated_event_connection` | `wsi_x11_init_wsi()` | X11 swapchain image counts and events |
 | drirc `vk_google_display_timing` | `wsi_instance_supports_google_display_timing()`, `wsi_common.c` | Expose `VK_GOOGLE_display_timing` when the enabled surface extensions are a mix of supported and possibly unsupported ones |
 
-An Android-only Turnip build exposes no `VK_KHR_swapchain` ([15, section 6](15-turnip-on-android.md#6-window-system-integration-and-buffers-on-android)). The option `vk_xwayland_wait_ready` that the repository's container sets does not occur anywhere in the pinned tree, so it is read by something other than this Mesa (a fork or the launcher) [inferred].
+An Android-only Turnip build exposes no `VK_KHR_swapchain` ([15, section 6](15-turnip-on-android.md#6-window-system-integration-and-buffers-on-android)). The option `vk_xwayland_wait_ready` that the repository's container sets occurs in the pinned tree only in release notes: `41c9070e3a` ('vulkan/wsi/util: purge vk_xwayland_wait_ready', landed 4 Jul 2026) removed it, and Mesa main of 25 Apr 2026 (`642bed9eba`, V30's base) still declares it (`src/util/driconf.h`) and reads it in its X11 window-system code (`wsi_common_x11.c`) [log]. So V30's own Mesa may read it on the phone, if Turnip presents through that X11 code there [inferred] (chain D12.193, D12.506, O12.20).
 
 **Frame pacing.** `vk_frame_pacer` (`6854f77017c`, written Jun 2026, merged Oct 2026) measures frame and queueing times for low-latency extensions; at the pin only RADV's anti-lag uses it [log].
 

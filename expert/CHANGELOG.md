@@ -4,6 +4,7 @@ Newest first. Add a line whenever a pin moves or a statement is corrected, so a 
 
 | Date | File | What changed |
 |---|---|---|
+| 7 Dec 2026 | mesa/04, mesa/11, dxvk/03 | mesa/04 section 12: `vk_xwayland_wait_ready` was Mesa's own option until `41c9070e3a` (landed 4 Jul 2026) and V30's base `642bed9eba` still reads it, so V30's Mesa may read it on the phone [inferred], replacing "read by something other than this Mesa". mesa/11 section 4: `mesa_logd` lines compile to nothing without `MESA_DEBUG` (`buildtype=debug` only), so no `MESA_LOG_LEVEL` brings them on a release build. dxvk/03 section 3.2: Turnip withholds its cached non-coherent type only on 32-bit ARM, so a 64-bit build offers it; DXVK does not use it. Step 6's wave 4 (chain D12.193, D12.298, D12.366) |
 | 5 Dec 2026 | fex/01 | Section 6 and "Not covered": the Fold 7's CPU part 0x001 is read from the phone's `/proc/cpuinfo` (implementer 0x51, part 0x001) [F7], no longer inferred from the probe's "Oryon-1" |
 | 5 Dec 2026 | mesa/04 | Section 8, stage hash: what changed after the pin, `00b0242200` (landed 4 Dec, not in 26.3): the unaligned-dispatch flag is an internal shader flag (`VK_SHADER_CREATE_UNALIGNED_DISPATCH_BIT_MESA`), hashed whole; the pin's text stands for the pin |
 | 4 Dec 2026 | 01-stack-on-the-fold7.md | Sections 5 and 8: landing dates for `103887766cb` (8 May), `aa26be6ea94` (2 Jun) and `82b868960e0` (23 Sep 2026); V30's base (`642bed9eba`, 25 Apr) placed against both: it lacks `103887766cb` and still accepts `noconform` (no effect on the A830) [inferred] |
