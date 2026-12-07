@@ -1,0 +1,13 @@
+id	verdict	sources_read	finding	fix
+D11.150	ok	research/adreno-830/notes/performance-power-observability.md Benchmark tables, Claims perf-power-obs-05; verification/performance-power-observability.verify.md row 05	none	none
+D11.151	ok	research/adreno-830/notes/performance-power-observability.md Cited Findings (Geekerwan), Claims perf-power-obs-10; verification/performance-power-observability.verify.md row 10 (Beebom QRD)	none	none
+D11.152	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency Cited Findings (Adreno 840 quote), Claims perf-power-obs-16; D11.162 shown by f7 chain	none	none
+D11.153	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency Cited Findings (helloklf line, 13 clocks counted); chain D11.107, D5.478	none	none
+D11.154	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (FLOOR 5000, MIN_BUSY 1000); verification/performance-power-observability.verify.md row 20 (31-46, 391-395)	none	none
+D11.155	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (ca-jump); verification/performance-power-observability.verify.md row 23 (588-610); chain D11.48	none	none
+D11.156	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (fast_bus_hint, 80/95 %); verification/performance-power-observability.verify.md row 26 (119-125); chain D11.6, D11.113	none	none
+D11.157	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (gpubw_mon constants, fast hint rule); verification/performance-power-observability.verify.md rows 24, 26	none	none
+D11.158	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (therm_profile_8_0_0); verification/performance-power-observability.verify.md rows 27, 29 (2902-2920); chain D11.87, D11.276	none	none
+D11.159	ok	research/adreno-830/notes/performance-power-observability.md Reading the GPU Cited Findings (clock_times, time_in_pwrlevel to kgsl_gpu_stat); verification/performance-power-observability.verify.md row 38; chain D11.11, L11.44, D11.107, C11.15 marks	none	none
+D11.160	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency Gaps and Unverified leads; line 4 (researched 3 Dec 2026)	none	none
+D11.161	ok	research/adreno-830/notes/performance-power-observability.md Claims perf-power-obs-07, Benchmark tables; verification/performance-power-observability.verify.md row 07 and Further findings 10; 1987/2255 = 11.9 %	none	none
