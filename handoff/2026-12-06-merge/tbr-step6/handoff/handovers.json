@@ -116,5 +116,16 @@
     "time": "2026-12-07T23:19:51",
     "session_id": "session_01XRAVDReWQyBR8xPF4QKW76",
     "from_session_id": "session_01XRAVDPehm47eHTZrCVTfZh"
+  },
+  {
+    "n": 11,
+    "name": "Co\u2026 \u00b7 resume 11 \u00b7 sonnet/medium for checkers, opus/high for fixers and verifiers",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-11.md",
+    "format": "document",
+    "model": "sonnet",
+    "effort": "medium for checkers, opus/high for fixers and verifiers",
+    "time": "2026-12-07T23:44:28",
+    "session_id": null,
+    "from_session_id": "session_01XRAVDReWQyBR8xPF4QKW76"
   }
 ]
