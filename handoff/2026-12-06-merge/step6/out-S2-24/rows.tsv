@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D7.46	ok	research/fps/notes/gtav-measurements.md:L51-52; verification/gtav-measurements.verify.md:L24; chain D13.56, D7.7	none	none
+D7.47	wrong	chain-inbox/2026-12-04-fold7-runs/timeline.tsv run-e 03:11-03:24 recomputed (m=30/fps-1); stats.py:L189-218; audit/2026-12-04-grading/03-platform-heat-measurement.md:L286-298	Minute means of 03:11-03:15 are 24.3-27.3 fps (03:15 mean 27.31, 9.9 % late), not 27.8; all other figures reproduce (2.0-4.4 %, 0.0-0.6 %, 1.5 %, 2.2 % over 105 windows, 28.7-30.0 fps).	change '(minute means 24.3-27.8 fps)' to '(minute means 24.3-27.3 fps)'
+D7.48	ok	research/fps/ chain; banana/patches/0010 text and banana/research/2026-12-02-build3/dossiers.json:L587,L681 (vka_present.c:1009-1014, period over 1.5 refreshes); upstream tree not in repo: report only	none	none
+D7.49	ok	research/12-fold7-heat-fix/logs 2026-12-01..04 *fold7-oot-*.log counted (358 of 358 thermal -1; status 2/3/4 pace lines 131/331/26); research/12-fold7-heat-fix/evidence/L3-*.md:L34,L37 (hle_nvn.c:2043); lines 2091-2092 and 2144 report only	none	none
+D7.50	ok	kit/f7kit/stats.py:L262-350; cli.py:L358,L1229-1231; verify.py V12	none	none
+D7.51	ok	kit/f7kit/bench.py:L210-212,L755-775; stats.py; cli.py cmd_repeat; research/fps/07-proving-a-30-fps-floor.md section 3 rows 1-10	none	none
+D7.52	ok	kit/f7kit/cli.py:L330-348,L1169-1238; stats.py FLOOR_MIN_MINUTES	none	none
+D7.53	ok	kit/f7kit/heatlog.py:L136,L344,L531-545; ran f7 heat log on run E log (2 changes, both with cap change); run E log L428,L10581	none	none
+D7.54	ok	kit/f7kit/stats.py (wilson, late_events, compare, repeatability); chain D20.79	none	none
+D7.55	ok	research/fps/02-fold-7-heat-power-and-samsung-limits.md:L74-76,L210	none	none
+D7.56	ok	research/fps/02 section 2 L88-95,L105; section 1.1 L44 (57.8 %)	none	none
+D7.57	ok	kit/f7kit/stats.py:L19,L80-83; bench.py:L478; research/fps/01-action-plan.md:L25,L189-204	none	none
+D7.58	ok	research/fps/03-ocarina-of-time-in-banana-native.md:L50,L53	none	none
+D7.59	ok	research/fps/03...md:L210; chain D18.104	none	none
+D7.60	ok	research/fps/03...md:L80-83,L239-244	none	none
+D7.61	ok	research/fps/05-frame-pacing-frame-generation-upscaling.md:L134,L140	none	none
+D7.62	ok	research/fps/06-memory-and-platform-stability.md:L85-100	none	none
+D7.63	ok	research/fps/06...md:L116-122; banana/README.md:L13; banana/research/2026-12-02-build3/README.md:L1009	none	none
+D7.64	ok	research/fps/notes/cross-pacing-measurement.md:L14,L128	none	none
+D7.65	ok	research/13-measurement-gaps/claims-ledger.md:L51; notes/verification/gap-error-bars.verify.md:L21	none	none
+D7.66	ok	claims-ledger.md:L45; gap-error-bars.verify.md:L18	none	none
+D7.67	ok	kit/f7kit/bench.py:L66-82; heat.py:L50-60; research/fps/02...md:L134	none	none
+D7.68	ok	research/fps/07-proving-a-30-fps-floor.md:L61,L67	none	none
+D7.69	ok	research/fps/07...md:L60,L67	none	none
+D7.70	ok	research/fps/07...md:L65	none	none
+D7.71	ok	research/fps/07...md:L118-124	none	none
+D7.72	ok	research/fps/06...md:L9-34	none	none
+D7.73	ok	research/fps/06...md table L28	none	none
+D7.74	ok	research/fps/06...md table L29	none	none
+D7.75	ok	research/fps/06...md:L142-150; kit/f7kit/bench.py:L63,L82,L521; doctor.py:L60; heatlog.py:L96; FPS 07 gap 8	none	none
+D7.76	wrong	research/fps/notes/cross-pacing-measurement.md:L142	Source: 'steady 18.7 ms frames (53 fps) still go to 30'; 13.7 ms would be 73 fps, not 53.	change 'steady 13.7 ms frames (53 fps)' to 'steady 18.7 ms frames (53 fps)'
+D7.77	ok	research/fps/README.md:L50-51	none	none
+D7.78	ok	research/fps/notes/cross-framegen-upscaling.md:L40-41	none	none
+D7.79	ok	cross-framegen-upscaling.md:L42; verification/cross-framegen-upscaling.verify.md:L13	none	none
+D7.80	ok	cross-framegen-upscaling.md:L46; verification ... framegen-upscaling-14 L15	none	none

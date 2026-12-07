@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D10.264	ok	kit/f7kit/doctor.py:L29-31,60; research/fps/06-memory-and-platform-stability.md:L266-277; chain show D10.131	none	none
+D10.265	ok	fps/notes/cross-memory-stability.md:L49,L92	none	none
+D10.266	ok	cross-memory-stability.md:L59,L264	none	none
+D10.267	ok	cross-memory-stability.md:L63,L220,L279	none	none
+D10.268	ok	cross-memory-stability.md:L72-75; verification/cross-memory-stability.verify.md:L19	none	none
+D10.269	ok	cross-memory-stability.md:L47,L73; verify:L19	none	none
+D10.270	ok	verify cross-memory-stability.verify.md:L31	none	none
+D10.271	ok	verify cross-android17-platform.verify.md:L17,L25-27	none	none
+D10.272	wrong	research/fps/notes/cross-pacing-measurement.md:L219 (claim 12: '2025 review, date not shown'); chain D5.471 (18 Jul 2025)	Row says 'GSMArena's Galaxy Z Fold 7 review (2725, launch firmware...'; source says 2025 review.	Replace '(2725, launch firmware, method not stated)' with '(2025, launch firmware, method not stated)'.
+D10.273	ok	cross-pacing-measurement.md:L90,L220	none	none
+D10.274	ok	cross-pacing-measurement.md:L91,L218	none	none
+D10.275	ok	cross-pacing-measurement.md:L196,L267	none	none
+D10.276	ok	cross-pacing-measurement.md:L93,L223	none	none
+D10.277	ok	cross-pacing-measurement.verify.md:L16,L30; chain D7.129	none	none
+D10.278	ok	device-cooling-charging.md:L13,L52; verify:L22	none	none
+D10.279	ok	device-cooling-charging.md:L48	none	none
+D10.280	ok	device-fold7-thermal-envelope.md:L64	none	none
+D10.281	ok	device-samsung-software-levers.md:L59,L106	none	none
+D10.282	ok	device-samsung-software-levers.md:L60	none	none
+D10.283	wrong	research/fps/notes/device-samsung-software-levers.md:L61 (claim 28: 2026-09-06; thread post #233)	Row says 'XDA forum post, 6 Sep 2046'; source dates it 2026-09-06.	Replace '6 Sep 2046' with '6 Sep 2026'.
+D10.284	ok	device-samsung-software-levers.md:L34-36,L169	none	none
+D10.285	ok	prior-device.md:L94,L226	none	none
+D10.286	ok	verify cross-android17-platform.verify.md:L12,L25-27; chain D10.4	none	none
+D10.287	ok	verify cross-android17-platform.verify.md:L12,L33-37	none	none
+D10.288	ok	verify cross-android17-platform.verify.md:L13	none	none
+D10.289	ok	verify cross-android17-platform.verify.md:L22	none	none
+D10.290	ok	verify cross-android17-platform.verify.md:L36	none	none
+D10.291	ok	memory-maps/facts.json maps-merge-rules	none	none
+D10.292	ok	memory-maps/facts.json maps-scudo-secondary-threshold; sources.md:L58-63	none	none
+D10.293	ok	memory-maps/facts.json maps-scudo-guard-pages, maps-scudo-cache	none	none
+D10.294	ok	memory-maps/sources.md:L38-41; facts.json L445	none	none
+D10.295	ok	memory-maps/sources.md:L58-63	none	none
+D10.296	ok	memory-maps/results/2026-12-03-maplimit-*.txt	none	none
+D10.297	ok	memory-maps/results/2026-12-03-maplimit-linux-test-machine.txt	none	none

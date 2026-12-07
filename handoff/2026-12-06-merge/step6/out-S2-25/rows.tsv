@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D7.81	ok	research/fps/notes/cross-framegen-upscaling.md claims 17,35,36,37,43 + verification/cross-framegen-upscaling.verify.md (framegen-upscaling-17)	none	none
+D7.82	ok	research/fps/notes/cross-framegen-upscaling.md claims 17,35,36,37,43 + verification/cross-framegen-upscaling.verify.md (rows 35, 36; verify framegen-upscaling-35)	none	none
+D7.83	ok	research/fps/notes/cross-framegen-upscaling.md claim row 37 (report only; no verify row)	none	none
+D7.84	wrong	research/fps/notes/cross-framegen-upscaling.md claims 17,35,36,37,43 + verification/cross-framegen-upscaling.verify.md (framegen-upscaling-43); kit/f7kit/bench.py	The source (claim 43 and its verify row) names PR #572 (AYN Thor, 60 Hz, 'Frames on screen: 60.0/s'), not PR #512.	Replace 'PR #512' with 'PR #572'.
+D7.85	ok	banana-f7/README.md 'What the build's tests do not cover'; logs title-warmup L797-1709 (6 lines), run-a L821-13470, run-e L831-10383: counted 17 title lines at 1.000 (6+9+2), 24 windows at the 30 cap, 22 with 0.974-1.006, windows' real time 60.00-84.26 s = 30.0-21.4 fps; 0.899 (run A) and 0.950 (run E) first windows	none	none
+D7.86	ok	run-a L14622-17327, run-e L11468-14470: 12 lines, 90.00 s in 140.9-153.6 s, 0.586-0.639, 1800/140.9=12.8 to 1800/153.6=11.7 fps	none	none
+D7.87	ok	run-a L14102-17327: six 90.00 s lines 140.9-153.6 s, 0.586-0.639; late +1800 each, paid back 0; dropped a line 3054, 3706, 3817, 3269, 3647, 3445; draws 3207-3329	none	none
+D7.88	ok	run-e L10862-14470: six lines 145.66-150.97 s, 0.596-0.618; last two windows thermal 0 in all 60, GPU 1200 in 58, 1100 and 1050 once; draws 3068-3097	none	none
+D7.89	partly	research/fps/notes/cross-pacing-measurement.md claim 52 (read 2 Dec 2026, INF) and 'Contradictions' (corrected 5 Dec 2026)	The note says the page was read 2 Dec 2026 and the entry was 'corrected 5 Dec 2026'; it does not say the page was read again on 5 Dec.	Replace '(read 2 Dec, again 5 Dec 2026)' with '(read 2 Dec 2026; the note was corrected 5 Dec 2026)'.
+D7.90	ok	research/fps/notes/cross-pacing-measurement.md 'Contradictions with the earlier reports' item on gfxinfo; kit/f7kit/bench.py	none	none
+D7.91	ok	research/12-fold7-heat-fix/03-runner-cool-profile.md s8; kit/f7kit/heatlog.py L99, L407-416, L915-925 (only the 'since the process started' line is parsed; env switches stored, not judged; no [adv] parse)	none	none
+D7.92	ok	kit/f7kit/heatlog.py L76-93, L813-818 (MENU_DRAWS 100, HEAVY_DRAWS 2000, targets 30/20, PASS_FPS 29.0/19.5); evidence L6 'Found by the re-check' (HEAVY_DRAWS = 500 before)	none	none
+D7.93	ok	kit/f7kit/heatlog.py L166-177, L828-831 (group target = min(class target, cap_fps))	none	none
+D7.94	ok	evidence L4 L42, L161 (issue #683, Turnip V39, 'Turnip Gen8 V39' L45); evidence L2 L100 (Ocarina of Time 2.0, 26 Nov 2026)	none	none
+D7.95	ok	run-a L6430-13470: seven lines 0.978,0.998,0.998,0.998,0.999,1.000,1.000, 80.36-84.26 s, paid back 1323,1441,1387,1361,1223,1344,1388 per line; draws 1051-1062; pace fps median about 21-22	none	none
+D7.96	ok	run-a L2314-2962 (0.899, min pace fps 12.2), L3728-4464 (0.974, min 15.5); run-e L989-1915 (0.950, min 10.1)	none	none
+D7.97	ok	banana-f7/thermal-governor-design.md s7 '(b) Cap' B1 (hle_nvn.c:2478-2483, every 1,800 presents); title-warmup first line at L797 after pace frame 3467; 2026-12-01 log ends at frame 1910 with no such line (grep count 0)	none	none
+D7.98	unsure	evidence W8 L149 (FPS_CAPS Prefs.java:471), evidence L2/L4/L5 (PACE_CAPS Prefs.java:178), D7.1; refs/builds/banana-f7-review is not in this clone (git rev-parse fails), so Prefs.java 178/214/471, paceOf, game.tsv:53 'fps_limit 60' could not be read	FPS_CAPS (line 471) and PACE_CAPS (line 178) values are confirmed by the evidence notes; 'a saved 15 reads as 20 (paceOf)', Prefs.java line 214, 'game.tsv line 53: fps_limit 60' and the 'read 7 Dec 2026' ref could not be checked here.	none
+D7.99	wrong	evidence L1 L27, L31; fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md item 4 (README.md:354: GPU medians 31.23/28.77/31.23/28.76 ms)	The fourth median GPU time is 28.76 ms, not 28.96 ms.	Replace '28.96 ms' with '28.76 ms'.
+D7.100	ok	research/12-fold7-heat-fix/01-log-analysis.md s5 L95; arithmetic 31.23-28.77=2.46 ms (7.9 %), 33.36-30.29=3.07 fps	none	none
+D7.101	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md Levers row 3 (saving about 40 %, i.e. 60 % left; 0.4-0.7 W), claims rows 182 and 267 (about 60 %)	none	none
+D7.102	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md claim cpu-heat-54, working table rows 182-183; verify file cpu-heat-53; D5.468, D5.469 exist and refine it	none	none
+D7.103	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md 'Contradictions' item 6	none	none
+D7.104	ok	research/13-measurement-gaps/notes/gap-error-bars.md claim 18, table row 14; kit sample_s 5.0 (bench.py per D7.192); 48 samples = minutes 2-5 at 5 s	none	none
+D7.105	ok	research/13-measurement-gaps/notes/gap-error-bars.md claim 18; verify section 3 item 13	none	none
+D7.106	ok	research/13-measurement-gaps/notes/gap-error-bars.md claim 20; kit/f7kit/stats.py L83-85 late_line_ms = 33.3+4.17 = 37.5 ms	none	none
+D7.107	ok	research/13-measurement-gaps/notes/gap-error-bars.md claim 31; verify section 3 item 14 (1,773 to 1,792 reproduced); 9,000 frames 98.8-99.2	none	none
+D7.108	ok	research/13-measurement-gaps/notes/gap-error-bars.md claim 32; kit/f7kit/stats.py L267, L284, L328 (CAPPED_SKIP in repeatability and compare)	none	none
+D7.109	ok	research/13-measurement-gaps/notes/gap-error-bars.md claims; verify section 3 item 5 (5.4, 18.6, 50.0 %; formula checked: q=0.1,0.2,0.5)	none	none
+D7.110	ok	research/13-measurement-gaps/notes/gap-error-bars.md claim 38 (Wilson 0.95 % at 9, 1.02 % at 10)	none	none
+D7.111	ok	research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md s1 error-bars-39 (19-25 %, 54-66 %, 19 late frames or more); kit stats floor_test	none	none
+D7.112	ok	research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md s3 item 6	none	none
+D7.113	ok	research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md s1 error-bars-48 (7.4 %, 0.8 %, 0.0 %, 2.0 %)	none	none
+D7.114	ok	research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md s3 item 5; q=0.3: m=0.216, 2m(1-m)=33.9 %	none	none

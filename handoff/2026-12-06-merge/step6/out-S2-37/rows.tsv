@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D10.229	ok	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md row 08 (cpu-heat-08); linux master cpu-capacity.txt lines 23, 36-37 (read)	none	none
+D10.230	ok	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md row cpu-heat-08 (line 13)	none	none
+D10.231	wrong	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md row cpu-heat-08 (line 13) and line 58	Source says the performance core read "about 5.2 at 3.53 GHz" (AnandTech forum search summary, verify line 13/58); 8.9/4.32 vs 5.2/3.53 gives 1.4, whereas 5.4 gives 1.35.	Replace "about 5.4 at 3.53 GHz" with "about 5.2 at 3.53 GHz".
+D10.232	ok	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md Reading change 2 (line 46), row cpu-heat-01; chain show D10.66/D10.67	none	none
+D10.233	ok	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md item 4 (line 48)	none	none
+D10.234	ok	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md item 6 (line 50)	none	none
+D10.235	ok	research/13-measurement-gaps/notes/gap-gpu-clock-readers.md line 70 (gpu-clock-43), lines 304-306	none	none
+D10.236	ok	research/13-wine-proton/02-open-questions-answered.md lines 112-116; sources.md line 64	none	none
+D10.237	ok	research/13-wine-proton/02-open-questions-answered.md line 127 (section 5); sources.md line 61	none	none
+D10.238	ok	torvalds/linux v6.6 cpufreq.c lines 2596-2597, 2619, 1175-1210 and power.h 174-195 (read, matches); research/14-gemini-measurement-gaps 01 line 158, 02-verification T1	none	none
+D10.239	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-18 (verify line 31), horizon.md lines 38, 82, 250-252	none	none
+D10.240	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-18 (verify line 31, 133)	none	none
+D10.241	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-18, horizon.md line 254	none	none
+D10.242	wrong	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-13, horizon-15 (verify lines 27, 29); horizon.md line 79	UESECZK2 release date is 2026-11-17 on Samsung page (horizon-13, horizon-15 "2026-11-05 ; 2026-11-17"), not 12 Nov (12 Nov is the Unfite article date, which names CZK1).	Replace "F966U1UESECZK2 (12 Nov 2026, November patch)" with "F966U1UESECZK2 (17 Nov 2026, November patch)".
+D10.243	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-16; line 246	none	none
+D10.244	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-19 (verify line 32)	none	none
+D10.245	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-20, horizon-21 (verify lines 33-34)	none	none
+D10.246	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md horizon-28 (verify line 39)	none	none
+D10.247	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md section 3 line 281; horizon-26	none	none
+D10.248	ok	research/adreno-830/notes/horizon.md + notes/verification/horizon.verify.md section 3 line 282; horizon-27	none	none
+D10.249	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md lines 298-303, perf-power-obs-58	none	none
+D10.250	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md lines 241-245, perf-power-obs-44 (verify line 60)	none	none
+D10.251	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md line 278, perf-power-obs-50 (verify line 66)	none	none
+D10.252	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md line 246; mesa src/freedreno/vulkan/msm_kgsl.h at d6cc2dc2e4 lines 1005, 1029, 1049, 1079, 1106	none	none
+D10.253	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md lines 33, 321, perf-power-obs-61	none	none
+D10.254	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md line 641 (section What the Fold 7 can use)	none	none
+D10.255	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md verify lines 69, 166-168, 254	none	none
+D10.256	ok	research/adreno-830/notes/performance-power-observability.md + verification/performance-power-observability.verify.md verify lines 70, 169	none	none
+D10.257	ok	research/adreno-830/notes/platform-vendor-features.md + verification/platform-vendor-features.verify.md pv-17 (verify line 32), line 412	none	none
+D10.258	ok	research/adreno-830/notes/platform-vendor-features.md + verification/platform-vendor-features.verify.md line 486, pv-31	none	none
+D10.259	ok	research/adreno-830/notes/platform-vendor-features.md + verification/platform-vendor-features.verify.md pv-40 (verify line 44), line 360	none	none
+D10.260	ok	research/adreno-830/notes/platform-vendor-features.md + verification/platform-vendor-features.verify.md pv-54 (verify line 54), line 186; STATE panel modes (f7 doctor 2 Dec)	none	none
+D10.261	ok	research/adreno-830/notes/platform-vendor-features.md + verification/platform-vendor-features.verify.md pv-71 (verify line 67), line 350	none	none
+D10.262	ok	research/adreno-830/notes/silicon-architecture.md lines 89-90, 332-333, 349	none	none
+D10.263	ok	research/fps/06-memory-and-platform-stability.md line 271; fps/notes/cross-android17-platform.md line 53, 98; verify line 18; chain show D7.136	none	none
