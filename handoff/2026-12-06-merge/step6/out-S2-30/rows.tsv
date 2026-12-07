@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+O9.2	ok	research/12-fold7-heat-fix/08-proof-plan.md sections 1,3,4; 01-log-analysis.md section 8 (line 153); logs/2026-12-01-233021 line 398; kit/manifests/oot-switch2.json line 214; chain show D5.74, L11.3, L5.16, L5.28	none	none
+O9.5	ok	08-proof-plan.md section 4 (run B); logs run A lines via D5.186; evidence/L2 L2-6, research/12-fold7-heat-fix/banana-f7/picks-line-pr710.tsv; chain show D5.13, D5.74, C5.14, L5.37, O9.16	none	none
+O9.6	partly	research/fps/07-proving-a-30-fps-floor.md section 3 rows 2-9 (gap 8 Closed 5 Dec: timestats cleared, enabled and dumped by bench); chain show D7.51, D11.89, B7.1, D7.31; design study 03 'Cross-app levers'	The row still treats gap 8 (second frame source: timestats or gfxinfo) as a question to settle, and says gaps 2-7 and 9 'close as FPS 07 writes'. FPS 07 section 3 and D7.51 mark gap 8 Closed (5 Dec: bench dumps SurfaceFlinger timestats), 2, 3 and 6 closed, and 4, 5, 7, 9 closed in part.	In How to get it and We expect replace 'For gap 8's second frame source FPS 07 proposes SurfaceFlinger's timestats; ...' and 'Gaps 2-7 and 9 are kit code and close as FPS 07 writes: nothing to predict there. Gap 8: ...' with: 'FPS 07 section 3 (as merged on 6 Dec) marks gaps 1, 2, 3, 6 and 8 closed (gap 8 by SurfaceFlinger timestats in bench) and 4, 5, 7 and 9 closed in part (D7.51); what is left is what needs the phone. `dumpsys gfxinfo <package> framestats` most likely gives no frames for the Vulkan games (SurfaceView), so timestats stays the source [inferred: design study 03].'
+O9.7	ok	chain show D8.26, L8.13, L8.18, S8.4, D1.12, D8.10, D8.20, O8.2, O8.3, O8.7, B8.3, B13.5, B13.6, D13.256-258, C8.2, C13.3; research/STATE.md item 7	none	none
+O9.8	ok	08-proof-plan.md sections 1,4 (runs D,E,H,J); chain show D5.180, D5.256, D5.34, D5.96, D5.95, D5.87, S5.1, L5.27, C5.17, O9.14, O9.44, L5.37, D5.51, D5.52	none	none
+O9.9	ok	chain show C1.3, C19.1, O19.1, O19.2, O19.3, O19.10, D19.28 (adreno-830/README section 4.4), C19.6, C19.7, C7.4	none	none
+O9.10	ok	kit/wine/README.md patch table rows 0008-0011, 'Install and switch GTA V's container to it' step 3 and env table; chain show D8.9, D8.41, D8.4, L8.9, L8.11, B13.2, C8.5, O8.1, S17.18	none	none
+O9.11	ok	chain show O10.1, O10.2, O11.1, O12.8, O13.1, D10.172-174, D10.57-59, D10.115, D11.106, C10.3, C10.5, C10.10, C11.3, C11.5, C12.10, C13.4, S11.2	none	none
+O9.13	ok	banana/research/2026-12-02-build3/README.md lines 893-903 and plans.json lines 108, 664 (Draw distance Short 80, Medium 150, Shadow range Short 100, Medium 200, last split 160); logs 'oot shadow' lines (7 three-cascade lines, all 160); chain-inbox/2026-12-04-fold7-runs/make_timeline.py columns; chain show D5.96, D11.60, C20.6, L20.17, L20.18, D6.33	none	none
+O9.14	ok	chain show L5.31, L5.51, L20.13, L11.28, C5.16, O9.8	none	none
+O9.15	ok	chain-inbox/2026-12-04-fold7-runs/readings.tsv RR6 (03:01, skin 29.1, headroom 0.47, battery 26.1, room 20.6; unplugged 02:43:47 per charging-events.tsv, so about 17 min); chain show D5.69, C5.14, C5.15, C5.29	none	none
+O9.16	ok	research/12-fold7-heat-fix/banana-f7/picks-line-pr710.tsv; evidence/L2 L2-6, L4 (issue #683, REDMAGIC Astra, Turnip V39); banana-f7 patch 0004 line 153 (Xenoblade X); chain show D5.81, D5.13, O9.5, C5.2, L5.34	none	none
+O9.17	ok	08-proof-plan.md section 4 (run G); chain show L5.87, O9.42, C5.1	none	none
+O9.18	ok	chain show S10.9, D10.80 (Settings > Device care > Memory > RAM Plus, restart), C5.18, C10.5; make_timeline.py columns replay_cpu_ms, encoder_cpu_ms	none	none
+O9.19	ok	kit/f7kit/heatlog.py line 80 (HEAVY_DRAWS now 2000), kit/f7kit/bench.py lines 76, 183-185; chain show D5.258, D7.40, D7.41	none	none
+O9.20	ok	evidence/W7-coolers-fans-cases.md W7-7; chain show L5.35, D5.145, D5.98, D5.99	none	none
+O9.21	ok	banana/withdrawn/0005 patch lines 166-167 and patch 0010 line 122 (DM_VK_AFF_ALL, DM_VK_AFF_REPLAY); build3 judgments.json (DM_VK_ADPF=0); chain show D11.81 (passes 12.0-12.4 against 18.6 us), D5.105, D5.106, L5.37, D11.108	none	none
+O9.22	ok	chain show L5.36, D5.9, D5.10, D5.107, D5.108	none	none
+O9.23	ok	chain-inbox/2026-12-04-gemini-research-2/verification/verify-V1.md K-prose-y, K-prose-ab and verify-V2.md K9, prose test 1; chain show D5.121, D5.168, C5.20, O9.29	none	none
+O9.24	wrong	research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt lines 18, 33; chain show D5.166, D5.118, D5.59, D5.19, D20.6, C20.1	The last cell cites D5.19 for 'where status 1 clears as the phone cools'. D5.19 is Android's status definitions and the pace line's field meanings. The line that records status 1 held at 38.7 C while cooling is D5.59.	In 'It decides' replace 'D5.19 (where status 1 clears as the phone cools)' with 'D5.59 (where status 1 clears as the phone cools)'.
+O9.25	ok	chain show D5.120, D5.156, C5.20; verify-V1/V2 for the SIOP lines	none	none
+O9.26	ok	evidence/W7-coolers-fans-cases.md W7-7 (charge at 10-30 C); verify-T5.md P-T5-08, B2 (60.5 mm cooler, camera ring); dump E lines 12-28 (BAT 16.1, SUBBAT 25.6, SKIN 31.7, AP 29.8); chain show D5.143, D5.145, C5.19, S5.1	none	none
+O9.27	ok	chain show D5.290, D5.126, D5.124, S5.5, C5.11, L5.19	none	none
+O9.28	partly	chain show D5.161, L5.44, C5.14, O9.17	The 'How to get it' cell points to 'run G's arms (runs inbox O9.17: ...)'. 'runs inbox O9.17' is a staging-area reference left in a standing line; the run G item in the chain is O9.17 (Charging while playing).	Replace '(runs inbox O9.17: unplugged, plugged at the 80 % hold, charging)' with '(O9.17: unplugged, plugged at the 80 % hold, charging)'.
+O9.29	ok	verify-V2.md prose test 1 (pip install cryptography; python3 siopcrypt -d ... -o fold7_siop.xml); chain show D5.168, L5.48	none	none
+O9.30	ok	chain show L5.45, C5.21, D5.156	none	none
+O9.31	ok	chain show D5.166, D5.159 (44.7 C at the last pace line, 42.0 at the first reading), L5.46, L5.47	none	none
+O9.32	ok	chain-inbox/2026-12-05-predictive-models/predictions.tsv KP48 (0.66-0.73); chain show D5.176, C5.7, C5.29, D5.192, C5.24	none	none
+O9.33	ok	chain show C5.25, C5.23	none	none
+O9.34	ok	banana/README.md lines 29, 63 (Settings > Display > Automatic settings); chain show D6.41, D6.23, L6.14, D5.105, D18.21	none	none
+O9.35	ok	chain show D18.34, D18.80, D18.148, D6.17; research/objects/02-gold-flash.md section 2 rank 2, section 3 step 3	none	none
+O9.36	wrong	research/objects/02-gold-flash.md section headings (4.1-4.6 only), section 4.3 lines 65-72, section 2 rank 3 (medium / very low), section 7; chain show D6.70, D6.52, D18.15, D6.16	The row cites 'objects/02, section 4.7' for the 0x80320027 / 0x80320048 same-branch statement. The report has no section 4.7; the statement is in section 4.3 (Rank 3, 'Fold 7' bullet).	Replace '(D6.70; objects/02, section 4.7)' with '(D6.70; objects/02, section 4.3)'.
+O9.37	ok	research/objects/02-gold-flash.md section 2 rank 5 (low / very low), section 4.5, section 7; chain show D6.95, D6.96, D6.16	none	none
+O9.38	ok	research/objects/02-gold-flash.md section 3 step 1, section 7 (console footage not compared); chain show D6.1, D6.17	none	none
+O9.39	ok	audit/2026-12-03/03-heat-and-phone.md and 05-gta-v-and-wine.md exist; chain-inbox/RENUMBERED.tsv exists; chain show L5.76, D5.243	none	none
