@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+L10.40	ok	research/memory-maps/02-the-fold-7-limit.md:56-74; chain D10.159-D10.163, D10.135	none	none
+L10.41	ok	research/13-fold7-firmware-and-android/02-android-architecture.md section 2.7; chain D10.155, D10.4	none	none
+L10.42	ok	chain D11.101, D11.103, D11.107; research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt (max_gpuclk 1200000000, clock_mhz 222)	none	none
+L10.43	partly	chain D10.174, D5.60, D5.197, D5.255; run-a-notes.md:7; zram log; 2,207,232 pages x 4 KiB = 8.4 GiB checks	'swap high at a run's start' cites D5.197, which reads 2,791 MiB in swap at A2's start check, under the check's 4,000 MiB mark (neither check printed a swap line); D5.255's 3,106 to 9,092 MiB is the range during the run, not at its start; only D5.60 (4,706 MiB) is a high start	Replace '(D5.255 (partly replaced), D5.60, D5.197)' text with: 'swap at a run's start was 4,706 MiB after run A's restart (D5.60) and 2,791 MiB at run A2's start (D5.197), and rose to 9,092 MiB during run A2 (D5.255 (partly replaced)); that swap is CPU work during play and may be storage work too'
+L10.44	ok	chain D10.102 (partly replaced by D10.134), D10.134, D10.141, D10.28, D5.364; heat-check log 2026-12-05-1447 line 8	none	none
+L10.45	ok	chain D13.32, D17.56, D10.186, D3.11, D5.12, D18.122, S18.8; research/07-closing-open-challenges-banana-anka.md:258	none	none
+L10.46	ok	research/06-switch-2-games-natively-alongside-windows-stack.md:293-299; chain D10.185, D1.12, D1.1	none	none
+L10.47	ok	chain D10.190, D10.43, L10.7, S10.1, C10.1, D3.21; logs 2026-12-01/02/03/04 pipeline cache lines (66,505,497; 122,833,451; 132,097,662; 132,183,275 bytes); research/12-fold7-heat-fix/05-samsung-settings.md:66	none	none
+L10.48	ok	research/13-measurement-gaps/notes/gap-gpu-clock-readers.md claims 32-33; chain D10.217, D10.218, D11.67, D10.32, D11.107, D11.12	none	none
+L10.49	ok	gap-gpu-clock-readers.md claims 1-2, 12, 43 and line 306; chain D10.220, D10.235, D10.169	none	none
+L10.50	ok	chain D10.272, D7.26, D5.471, D7.17, L10.14	none	none
+S10.8	partly	chain D5.60, D10.15, D5.43; kit/f7kit/heat.py:45 SWAP_BUSY_MIB=4000; kit/manifests/oot-switch2.json:315; run-a-notes.md:7	'Swap refills within minutes' is shown only by D5.60 (4,706 MiB minutes after a restart); the 2 Dec start's 8,036 MiB (manifest: 'about 10 min after the phone read 37.8 C', no restart recorded) is not a refill after a restart	Effect cell: 'Swap refills within minutes: 4,706 MiB at a check minutes after a restart on 4 Dec (D5.60); swap was also high at the 2 Dec start, 8,036 MiB, with no restart recorded (D10.15); the start check refuses over 4,000 MiB'
+S10.9	wrong	chain D10.15 (about 20 GB, 20,480 MiB), D10.174 (zram0 disk size 20 GiB); research/12-fold7-heat-fix/logs/2026-12-05-1458-zram.txt	Effect says 'about 27 GB'; the swap is about 20 GB (20,480 MiB zram configured; zram0 disk size 20 GiB)	Effect cell: "Samsung's swap, about 20 GB here. Off would not end compression and brings memory kills sooner: keep the default until cool starts work, though D10.48 advises off"
+B11.1	ok	kit/f7kit/bench.py:225,395; cli.py:1178; heat.py:24,58-61,155; doctor.py:49-51; git log (thermal_pwrlevel in heat/bench 4 Dec); chain D11.89, D11.11	none	none
+B11.3	ok	chain C11.1, D11.17 (4316f069ec), B11.7; kit/f7kit/doctor.py:151-155	none	none
+B11.4	ok	chain D11.20 (line 142, twelve QCOM extensions), D11.145, L11.24	none	none
+B11.6	ok	chain D11.12, L11.44, O11.12, O10.31, D10.191	none	none
+B11.7	ok	kit/f7kit/doctor.py:222-232; chain D11.107, D11.89, D11.17, C11.1	none	none
+C11.5	ok	chain L11.5, L11.6, C11.15, D10.57	none	none
+C11.6	ok	chain D11.4, D11.6, D11.7, D11.82, D11.107, D11.46, C5.17, L11.27	none	none
+C11.8	wrong	chain L11.17 ('changes the 830'), D11.34 (the 830), D11.106	'nothing announced changes the 832': the chip is the Adreno 830; no 832 appears in the sources	Conclusion cell: 'A newer official Qualcomm driver comes only inside Samsung firmware, and nothing announced changes the 830; the updatable-driver slots are a lead, not a route. Refined by C11.16.'
+C11.11	ok	chain L11.4, L11.38, D11.8, O11.9	none	none
+C11.13	ok	chain L11.29, L11.31, D6.35, D11.63, O11.18	none	none
+C11.14	ok	chain L11.33, L20.15, D20.46-48, D5.96, D11.5; 48.6/45 = 1.08	none	none
+C11.15	ok	chain L11.44, D11.159, D11.107, C10.7, C5.7, L10.37; 1458-kgsl-reads.txt	none	none
+C11.16	ok	chain L11.45, D11.106; 2026-12-05 driver-package logs (13,101 and 8,503 bytes)	none	none
+L11.2	ok	chain D11.4, D11.6, D11.7 (547 of 4,761 MHz, about a ninth)	none	none
+L11.3	ok	chain D11.5, D11.3, L11.27, C11.14	none	none
+L11.4	ok	chain D11.8, D11.41, L11.38	none	none
+L11.6	ok	chain D11.12, D2.20, L11.44	none	none
+L11.16	ok	chain D11.33, D11.14, D12.49, D12.58, L11.45	none	none
+L11.24	ok	chain D11.44, D11.119, D11.180	none	none
+L11.26	ok	chain D11.46, D11.47, D11.107; 1458-kgsl-reads.txt gpu_model Adreno830v2	none	none
+L11.27	ok	chain-inbox/2026-12-04-fold7-runs/timeline.tsv (run A medians per clock 81.4/75.2/64.45 ms; run E porch 83.7, 48.6, 61.05); chain D5.96, D20.46	none	none
+L11.28	ok	timeline.tsv (run A passes median 1,869, run E 1,821.5; 161 of 191 CPU caps 1.7-2.0 GHz; house recording 34.6, drain 8.0-11.2); chain D5.80, D5.93, D5.96	none	none
