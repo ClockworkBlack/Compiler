@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 14: what DXVK is, its architecture, removals, Direct3D 9 and the Direct3D 12 and 9 profiles
 
-> **Slice:** `research-upstream-dxvk-link14-07` · **Prefix:** `JG` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 9 data lines (marked `src` or `repo`)
+> **Slice:** `research-upstream-dxvk-link14-07` · **Prefix:** `JG` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 7 of 8 data lines (as staged: 8 of 9) (marked `src` or `repo`)
 
 Most of these eleven sections are already staged by the earlier DXVK slices (ZA to ZF, the VE to VO expert slices) or held by link 14, so seven of them stage nothing. What is new: `DXVK_PERF_EVENTS` became `DXVK_DEBUG` in 2.0 (commit read), the size and pieces of DXVK's Direct3D 9 front end (its fixed-function ubershaders are still GLSL), the seven Direct3D 12 profiles and GTA IV's profile, all re-read in DXVK at the pin 736e80b. One item could not be traced: chapter 01 dates the deprecation of descriptor buffers to 3.2, chapter 08 to 3.0, and the code has no deprecation mark; it is staged as a lead.
 
@@ -24,7 +24,6 @@ Most of these eleven sections are already staged by the earlier DXVK slices (ZA 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| JGD1 | DXVK commit 2f39ae79 ("Change DXVK_PERF_EVENTS environment variable to DXVK_DEBUG", 31 Aug 2022, first in tag v2.0) replaced `DXVK_PERF_EVENTS=1` with `DXVK_DEBUG=markers\|validation` (markers for the game's performance events, or Vulkan validation); read in the commit in DXVK's history. | [doc] | src | [upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), section 4 | link 14; adds to D14.37 and S14.6 (when `DXVK_DEBUG` began; 2.4.1-gplasync already reads it) |
 | JGD2 | DXVK's descriptor buffers are deprecated in favour of descriptor heaps but still in the code at 736e80b (`dxvk.enableDescriptorBuffer` still read); DXVK 01 dates the deprecation to 3.2, DXVK 08 to 3.0, and no commit or code comment marks it, so the version is untraced: it needs the 3.0 and 3.2 release notes. | [lead] | report | [upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), section 4 | link 14; adds to B14.9 (no lever on Adreno either way, both drivers take the legacy model, D14.7) |
 | JGD3 | DXVK's Direct3D 9 front end at 736e80b is 33,188 lines in `src/d3d9` with its shaders; `d3d9_device.cpp` alone is 9,341 lines (11,058 with its header), counted in the pinned tree. | [doc] | src | [upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1 | link 14 (no chain line covers Direct3D 9) |
 | JGD4 | DXVK 3.x's Direct3D 9 fixed-function ubershaders are still GLSL compiled at build time: `d3d9_fixed_function_vert.vert` 728 lines, `d3d9_fixed_function_frag.glsl` 626 lines plus a 111-line common file (736e80b, `src/d3d9/shaders`). | [doc] | src | [upstream-dxvk/12](../../research/upstream-dxvk/12-d3d9-and-d3d8.md), section 1 | link 14; adds to ZBD24 (staged: what GLSL remains) |

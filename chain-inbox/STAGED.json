@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 950,
+  "data": 927,
   "logic": 100,
   "open": 147,
-  "checked_src": 470,
-  "checked_repo": 69,
+  "checked_src": 461,
+  "checked_repo": 68,
   "contradictions": 5
  },
  "slices": [
@@ -35499,37 +35499,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "XQD1",
-     "kind": "D",
-     "line": 19,
-     "text": "DXVK commit 8b751b0b (4 Jul 2026, \"Disable secondary command buffers on desktop\", body \"Tired of getting undebuggable GPU hangs.\"), first in v3.0.1, turned secondary command buffers off on desktop GPUs; with d92226b6 (\"Use secondary command buffers for all render passes on tilers\") tiler mode keeps them for every render pass (read at 736e80be).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "GTA V Legacy (DirectX 11)",
-       "found_at_line": 307
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Legacy (DirectX 11)\"",
-     "belongs_to": "link 14: dates and explains D14.6's tiler path; the Adreno 830 under Turnip gets it on DXVK 3.1 and later (3.1.1 in GameNative's list, D14.40), never on 2.4.1-gplasync",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.40",
-      "D14.6"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-adreno-830-link15.md",
@@ -36249,36 +36219,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "XZD9",
-     "kind": "D",
-     "line": 30,
-     "text": "FPS 06: GameNative's DXVK memory-budget setting does not reach DXVK.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "",
-       "heading": "Bottom line",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), \"Bottom line\"",
-     "belongs_to": "link 14; fits D14.14 (DXVK never evicts on a phone; `dxvk.maxMemoryBudget` is a debug cap): no memory lever in that field",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.14"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-fps-link11.md",
@@ -36795,38 +36736,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD7",
-     "kind": "D",
-     "line": 25,
-     "text": "An ARM64EC DXVK was about 4 % slower than the x86-64 one on the AYN Thor.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-     "belongs_to": "link 14; bears on L2.13 and D15.41 (GameNative's packages are x86-64): no speed reason to import an ARM64EC DXVK",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D15.41",
-      "L2.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD9",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "GameNative's In-Game Power Control, on a Samsung phone, sends Performance SDK levels with a timeout of 0.",
      "label": "[doc]",
      "labels": [
@@ -36855,7 +36767,7 @@
     {
      "id": "YBD11",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "In the Enhanced note's decision table, option B (the default VKD3D 2.14.1) lacks at least the distant-texture fix and is only a one-launch comparison; option F, another app such as GameHub, rests on video titles showing Enhanced on Snapdragon 8 Elite Gen 5 phones, with no settings and no Adreno 830 run.",
      "label": "[lead]",
      "labels": [
@@ -36884,7 +36796,7 @@
     {
      "id": "YBD12",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "GameNative's Display Server A/B: Gamescope (default) or X11, and on X11 Compatibility Mode off can give inverted colours or crashes; the release notes claim lower latency and less memory and CPU for Gamescope, with no numbers.",
      "label": "[doc]",
      "labels": [
@@ -36910,7 +36822,7 @@
     {
      "id": "YBD13",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "GameNative offers community configs sorted by \"Same device\" and a \"use known config\" action; a config can pin old components.",
      "label": "[doc]",
      "labels": [
@@ -36939,7 +36851,7 @@
     {
      "id": "YBD16",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Upstream FEX's `DiskCache` option (\"Enables disk caching for code blocks\") defaults to false (`FEXCore/Source/Interface/Config/Config.json.in`), with DiskCachePath, DiskCacheMemorySize and other sub-options beside it; whether `FEX_DISKCACHE=1` works in GameNative's FEX 2611-gn-13 ARM64EC containers, and whether it collides with GameNative's own code cache, is open.",
      "label": "[doc]",
      "labels": [
@@ -36965,38 +36877,9 @@
      "contradicts": []
     },
     {
-     "id": "YBD17",
-     "kind": "D",
-     "line": 31,
-     "text": "GameNative's frame limiter, read in its source: under Gamescope it is a gate at swapchain acquire in GameNative's Vulkan shim; on X11 it delays the Present extension's idle notification; it never acts through DXVK.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "Open questions",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 8",
-     "belongs_to": "link 14; adds the mechanism to L14.13 and C14.5",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.5",
-      "L14.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBO1",
      "kind": "O",
-     "line": 42,
+     "line": 40,
      "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
      "how": "One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2)",
      "needs": "A launch that reaches gameplay",
@@ -37005,7 +36888,7 @@
     {
      "id": "YBO2",
      "kind": "O",
-     "line": 43,
+     "line": 41,
      "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
      "how": "`git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed",
      "needs": "Clones of both trees",
@@ -37014,7 +36897,7 @@
     {
      "id": "YBO3",
      "kind": "O",
-     "line": 44,
+     "line": 42,
      "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
      "how": "A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature",
      "needs": "A launch that reaches gameplay",
@@ -37081,90 +36964,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "YCD3",
-     "kind": "D",
-     "line": 20,
-     "text": "DXVK 3.2 is tagged at `1011dd97` (26 Nov 2026); GameNative offers DXVK only up to 3.1.1 and the gplasync 2.4.1 default, so 3.2 cannot be picked in the app.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-54; DXVK clone, `git log -1 v3.2`",
-     "belongs_to": "link 14; adds the date to C14.1 (one version per session)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YCD4",
-     "kind": "D",
-     "line": 21,
-     "text": "DXVK's presenter (main at `736e80b`, the v3.2 line) uses present timing only when the surface reports `presentTimingSupported` (`VK_EXT_present_timing`) and `presentId2Supported`, then picks a present stage it can query (`src/dxvk/dxvk_presenter.cpp`, lines 829–855); otherwise it presents as before.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-56; DXVK at `736e80b`, `src/dxvk/dxvk_presenter.cpp`",
-     "belongs_to": "link 14; with D7.29 (present timing comes with Android 17's API 37): no DXVK 3.2 pacing on this phone's Android 16 driver",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YCD5",
-     "kind": "D",
-     "line": 22,
-     "text": "The earlier reports' claim that DXVK 3.2's present-timing pacing gives no gain for GTA V's VSync-off set-up, since it needs VSync plus Gamescope's WSI or Wayland.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-56",
-     "belongs_to": "link 14; consistent with YCD4; the Gamescope condition is not read in source",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-fps-link16.md",
@@ -42308,37 +42108,9 @@
    ],
    "lines": [
     {
-     "id": "ZAD1",
-     "kind": "D",
-     "line": 36,
-     "text": "DXVK is a set of Windows DLLs (d3d8, d3d9, d3d10core, d3d11, dxgi) that a Wine prefix loads in place of Wine's own, and can also be built as Linux libraries (\"DXVK Native\"); its licence is zlib/libpng, so Proton, Android front ends and forks may ship and modify it with attribution.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
-       "section": "",
-       "heading": "The short version",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), \"The short version\"",
-     "belongs_to": "link 14; the licence is why GameNative can bundle DXVK in its GPL APK (D4.23 lists the app licences)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D4.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZAD2",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "DXVK's four eras: 0.x (2018, Direct3D 11), 1.x (2019–2022, Direct3D 9 merged), 2.x (2022–2025: Vulkan 1.3, pipeline libraries, Direct3D 8, new allocator), 3.x (2026: dxbc-spirv shared with vkd3d-proton, descriptor heaps, present timing); master was 16 commits past 3.2 on 2 Dec 2026 (the pinned 736e80b).",
      "label": "[doc]",
      "labels": [
@@ -42366,7 +42138,7 @@
     {
      "id": "ZAD3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "DXVK's history to 736e80b: 8,480 non-merge commits, 6,121 by Philip Rebohle (started 10 Oct 2017), 706 by Joshua Ashton (Direct3D 9, D9VK), 479 by Robin Kertels (Direct3D 9, including the Adreno MSAA checks); 232 contributors; 881 commits in 2026 to 2 Dec. Valve has funded the work since 2018 (widely reported).",
      "label": "[report]",
      "labels": [
@@ -42395,7 +42167,7 @@
     {
      "id": "ZAD4",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "DXVK's layers: d3d8 sits on d3d9, d3d10core on d3d11, d3d11 needs dxgi, and all drive one backend, `src/dxvk` (devices, memory, pipelines, command buffers, presentation); vkd3d-proton's d3d12.dll also uses DXVK's dxgi for swap chains. The build options `enable_d3d8`…`enable_dxgi` follow the same dependencies. About 176,000 lines in `src/` plus about 76,000 in dxbc-spirv.",
      "label": "[doc]",
      "labels": [
@@ -42425,7 +42197,7 @@
     {
      "id": "ZAD5",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Under Wine, DXVK reaches the GPU through winevulkan (or, as DXVK Native, the system loader), and its window-system layer `src/wsi` covers Win32, SDL2, SDL3, GLFW, XCB and Wayland.",
      "label": "[doc]",
      "labels": [
@@ -42450,64 +42222,9 @@
      "contradicts": []
     },
     {
-     "id": "ZAD6",
-     "kind": "D",
-     "line": 41,
-     "text": "DXVK master (736e80b) names its threads with `setThreadName`: `dxvk-cs`, `dxvk-submit`, `dxvk-queue`, `dxvk-descriptor`, `dxvk-frame`, `dxvk-cache`, `dxvk-shader-h`/`-n`/`-l` and `dxvk-adapter-<N>` (`dxgi_adapter.cpp`). `dxvk-descriptor` writes descriptors off the CS thread only for the heap and descriptor-buffer models; `dxvk-adapter-N` starts only once a game registers a budget-change event and polls every 1,500 ms.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 132
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 7",
-     "belongs_to": "link 14; adds to D14.16: the names a per-thread CPU profile on the phone would show; with legacy sets (D14.7) `dxvk-descriptor` does nothing",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.16",
-      "D14.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD7",
-     "kind": "D",
-     "line": 42,
-     "text": "DXVK master (736e80b) `DxvkDeviceCapabilities::enableQueues()`: graphics is the first family with graphics and compute; transfer is a family with transfer but neither graphics nor compute, else a compute-only family, else the graphics family; sparse binding is the graphics family if it can, else any family that can. One queue per family; no async compute for rendering.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 141
-      }
-     ],
-     "source_text": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 5",
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "ZAD9",
      "kind": "D",
-     "line": 43,
+     "line": 40,
      "text": "DXVK's GPU choice: `DXVK_FILTER_DEVICE_NAME` (a substring, falling back to `dxvk.deviceFilter`) and `DXVK_FILTER_DEVICE_UUID` (since 2.6.2); a filter that matches nothing leaves the game with no adapter. `dxvk.hideIntegratedGraphics` (default false) hides integrated GPUs when a discrete one exists; an integrated GPU beside a discrete one reports only 512 MiB of dedicated memory to DXGI.",
      "label": "[doc]",
      "labels": [
@@ -42533,7 +42250,7 @@
     {
      "id": "ZAD10",
      "kind": "D",
-     "line": 44,
+     "line": 41,
      "text": "DXVK's `VP_DXVK_requirements.json` (master 736e80b) defines eight Vulkan profiles: d3d9 baseline and optimal, d3d10 level 10_1 baseline, d3d11 levels 11_0 and 11_1 baseline, 11_1, 12_0 and 12_1 optimal. Its d3d11 baseline requires `VK_EXT_transform_feedback`, which DXVK's code treats as optional (only stream-output shaders fail without it); its 12_1 level adds conservative rasterization and fragment-shader interlock.",
      "label": "[doc]",
      "labels": [
@@ -42560,37 +42277,9 @@
      "contradicts": []
     },
     {
-     "id": "ZAD11",
-     "kind": "D",
-     "line": 45,
-     "text": "DXVK master (736e80b): `VK_EXT_debug_utils` is turned on only in a debug mode (`DXVK_DEBUG`, `dxvk.enableDebugUtils`, or under RenderDoc or Mesa's `MESA_VK_TRACE`), and the log then warns \"Debug Utils are enabled. May affect performance.\" (`dxvk_instance.cpp`); `DXVK_NO_VR=1` turns the OpenVR provider off (`dxvk_openvr.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 189
-      }
-     ],
-     "source_text": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 9",
-     "belongs_to": "link 14; a log with that warning marks a run not fit for speed comparison (adds to D14.33)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.33"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZAD12",
      "kind": "D",
-     "line": 46,
+     "line": 42,
      "text": "DXVK master (736e80b): a command-stream chunk is a fixed 16,384-byte array (`DxvkCsChunkSize`, `dxvk_cs.h`) of recorded lambdas, from a reference-counted pool and recycled; a single-use chunk is freed after one execution, chunks of a deferred context's command list are kept for re-execution (`d3d11.dcSingleUseMode` was removed in 2.6). DXVK's guidelines ask for 50–100 draws per Direct3D 11 command list and a few dozen lists per frame.",
      "label": "[doc]",
      "labels": [
@@ -42618,7 +42307,7 @@
     {
      "id": "ZAD13",
      "kind": "D",
-     "line": 47,
+     "line": 43,
      "text": "DXVK's Direct3D 11 context binds lazily: it emits a command only for state the next draw uses (`DebugLazyBinding` in `d3d11_context.h` is the compile-time switch), so a game that rebinds everything each draw (God of War, the release-note example) costs less than its call count suggests.",
      "label": "[doc]",
      "labels": [
@@ -42644,38 +42333,9 @@
      "contradicts": []
     },
     {
-     "id": "ZAD14",
-     "kind": "D",
-     "line": 48,
-     "text": "DXVK's CS thread drains a high-priority queue (work injected from other threads) before the ordered stream; a game-thread wait for the CS thread is a CS sync (`CsSyncCount`/`CsSyncTicks`), a wait for the GPU a GPU sync (`GpuSyncCount`/`GpuSyncTicks`), both shown by the HUD, and the usual causes of CPU-side stalls; idle time is `CsIdleTicks`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 26
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 2",
-     "belongs_to": "link 14; refines D14.36 and S14.2 (what the cs item counts)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.36",
-      "S14.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZAD15",
      "kind": "D",
-     "line": 49,
+     "line": 44,
      "text": "DXVK applies nothing at bind time: at the next draw `commitGraphicsState()` walks the dirty bits in a fixed order, from the pipeline object for the bound shaders through render targets, barriers, the render pass, buffers, spec constants, the pipeline state vector (lookup or compile), descriptors, dynamic state and push data.",
      "label": "[doc]",
      "labels": [
@@ -42699,233 +42359,9 @@
      "contradicts": []
     },
     {
-     "id": "ZAD16",
-     "kind": "D",
-     "line": 50,
-     "text": "DXVK has used dynamic rendering only since 2.0; a pass opens lazily at the first draw after a render-target change. Clears of bound targets become `LOAD_OP_CLEAR` (or an in-pass clear), discards become `STORE_OP_DONT_CARE`/`NONE`, a resolve right after rendering becomes the pass's resolve attachment, and the render area shrinks to the drawn viewports and scissors (more aggressively on tilers since 3.1).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 47
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 3.2",
-     "belongs_to": "link 14; adds to D14.6 (the render-area trim, tile-relevant on both Adreno drivers)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD17",
-     "kind": "D",
-     "line": 51,
-     "text": "DXVK 3.0.1 turned secondary command buffers for render passes off on desktop GPUs after rendering faults and GPU hangs; they stay on in tiler mode (`preferRenderPassOps`), where the primary `vkCmdBeginRendering` is issued only when the pass ends, with final load/store ops, resolves and trimmed area. With `VK_KHR_unified_image_layouts` 3.0 lets independent passes and compute overlap.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 47
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 3.2",
-     "belongs_to": "link 14; the secondaries that tiler mode keeps on the phone are the path upstream found hang-prone on desktops: a suspect to remember if DXVK 2.6+ hangs on an Adreno (S14.5's False is the test)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD18",
-     "kind": "D",
-     "line": 52,
-     "text": "DXVK tracks hazards itself: buffers by byte range, images per subresource and, within a 2D subresource, by Morton-code address (`DxvkImage::getSubresourceAddressAt`), so arbitrary small rectangles can falsely overlap and get a barrier. Image barriers with no layout change become memory barriers except in tiler mode (D14.6). Two draws on the same UAVs get a barrier unless DXVK proves the same unused-result atomic or the same constant write; `d3d11.relaxedBarriers` and `relaxedGraphicsBarriers` skip it blindly (a few app profiles).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 3.3",
-     "belongs_to": "link 14; adds the mechanism behind S14.6's relaxed barriers",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD19",
-     "kind": "D",
-     "line": 53,
-     "text": "Each DXVK command list has five command buffers: `SdmaBarriers` and `SdmaBuffer` (transfer queue), `InitBarriers`, `InitBuffer` (clears, copies and layout changes hoisted ahead of the frame) and `ExecBuffer` (graphics queue); `prepareOutOfOrderTransfer()` hoists work only for a resource unused in the current list or only read by the GPU. Initial data given at creation can go on the transfer queue.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 68
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 3.4",
-     "belongs_to": "link 14; with ZAD8 the \"transfer queue\" work on Turnip runs on the graphics queue",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD20",
-     "kind": "D",
-     "line": 54,
-     "text": "`DxvkCommandList::submit()` makes up to four submissions ordered by one timeline semaphore per queue: sparse binds (if any), transfer, graphics (waiting on transfer and on swap-chain acquire), and an extra signal-only submit when window-system semaphores were used. Sparse binds serialise execution, one reason tiled resources are costly.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 89
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 4",
-     "belongs_to": "link 14; adds to D14.23: each frame in DXVK 2.5+ signals and waits several timelines, the KGSL path D14.24 suspects",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.23",
-      "D14.24"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD21",
-     "kind": "D",
-     "line": 55,
-     "text": "DXVK master (736e80b): `dxvk-submit` calls `vkQueueSubmit2`/`vkQueuePresentKHR` under a queue lock that interop users (vkd3d-proton, OpenXR) share, and runs the allocator's timed tasks at most every 500 ms (`performTimedTasks`, `Interval` = 500 ms); `dxvk-queue` waits on the timelines, recycles, and accumulates GPU idle time for the HUD's `gpuload` (\"may be inaccurate\").",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 121
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 6",
-     "belongs_to": "link 14; `gpuload` is an idle-time estimate, not a GPU counter: S14.2's reading is approximate",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "S14.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD22",
-     "kind": "D",
-     "line": 56,
-     "text": "DXVK master (736e80b): the submission wait times out after `m_submissionTimeout` = 5,000,000,000 ns (5 s, `dxvk_queue.h`), logs \"DxvkSubmissionQueue: Timeout occured, GPU likely hung.\" and treats it as device lost; Direct3D 9 with `reproducibleCommandStream` turns the timeout off. Device loss is sticky (`getLastError()`) and surfaces as `DXGI_ERROR_DEVICE_REMOVED` or `D3DERR_DEVICELOST`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 121
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 6",
-     "belongs_to": "link 14; adds to D14.37: a GPU stall over 5 s on the phone (heat-throttled at 160 MHz, D5.3) would be read by DXVK as a hang",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.37",
-      "D5.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "ZAD23",
-     "kind": "D",
-     "line": 57,
-     "text": "DXVK 04's figure \"dxvk-cs at 39 % of a core on the Fold 7's GTA V profile\" was corrected on 3 Dec 2026 to another project's AYN Thor (Snapdragon 8 Gen 2, Adreno 740) profile.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/04-command-stream-context-and-submission.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 132
-      }
-     ],
-     "source_text": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 7",
-     "belongs_to": "link 14; already D14.17 (checked against `research/fps/notes/gtav-translation-stack.md`, claims translation-stack-06 and -07)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZAD24",
      "kind": "D",
-     "line": 58,
+     "line": 45,
      "text": "DXVK implements `ID3D11Fence` and shared fences as timeline semaphores (`DxvkFence`), frame-latency waits as `sync::Signal` counters, `D3D11_QUERY_EVENT` as GPU events, and pools GPU queries 128 to a pool (occlusion, timestamps, pipeline and stream-output statistics).",
      "label": "[doc]",
      "labels": [
@@ -42953,7 +42389,7 @@
     {
      "id": "ZAD25",
      "kind": "D",
-     "line": 59,
+     "line": 46,
      "text": "DXVK master (736e80b) allocator: chunks of 4 to 256 MiB (`MinChunkSize`/`MaxChunkSize`, `dxvk_memory.h`), 64 KiB pages (`PageBits` = 16, `dxvk_allocator.h`), pool slots from 256 B up; buffers are suballocated from one big `VkBuffer` per chunk where usage allows; a write-discard renames the buffer's backing store, the old one freed when the GPU is done. An unused chunk is freed after 20 s, one per pass (`dxvk_memory.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -42979,38 +42415,9 @@
      "contradicts": []
     },
     {
-     "id": "ZAD26",
-     "kind": "D",
-     "line": 60,
-     "text": "DXVK enforces a VRAM budget and evicts only on discrete, non-unified-memory GPUs; on phones, APUs and the Steam Deck it just allocates. On tilers all mapped memory is host-cached, as uncached stores on ARM are \"expected to be very slow\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/05-memory-resources-and-synchronization.md",
-       "section": "",
-       "heading": "The short version",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), \"The short version\"",
-     "belongs_to": "link 14; already D14.14 and D14.6",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.14",
-      "D14.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ZAL1",
      "kind": "L",
-     "line": 66,
+     "line": 52,
      "text": "On Turnip, DXVK's out-of-order uploads, initial data and sparse binds run on the same single queue as rendering, ordered by timeline semaphores: what DXVK calls asynchronous transfer gives no parallel copy engine on the phone, and Enhanced's tiled resources (through vkd3d-proton) add serialising sparse binds to that one queue. Queue-level overlap is not a gain to expect from any DXVK version here.",
      "from_chain": [
       "D8.27"
@@ -43030,7 +42437,7 @@
     {
      "id": "ZAL2",
      "kind": "L",
-     "line": 67,
+     "line": 53,
      "text": "A thermally capped GPU that leaves one submission running over 5 s makes DXVK report device loss (\"Timeout occured, GPU likely hung.\"), which a game shows as a crash, not a slowdown; a hot-start crash in a DXVK log with that line is a heat symptom first, a driver bug second.",
      "from_chain": [
       "C5.1",
@@ -43048,7 +42455,7 @@
     {
      "id": "ZAO1",
      "kind": "O",
-     "line": 73,
+     "line": 59,
      "text": "How many queue families and queues the phone's own driver 512.800.39 exposes (whether DXVK gets a separate transfer queue there).",
      "how": "Read `vkGetPhysicalDeviceQueueFamilyProperties` in a Vulkan capability report of the system driver (as O14.1), or the queue lines of an info-level DXVK log on it.",
      "needs": "phone, adb",
@@ -64230,37 +63637,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD14",
-     "kind": "D",
-     "line": 44,
-     "text": "On a Mali phone (Xiaomi 17T Pro) every GPU allocation is its own memory map, and two wrapper fixes kept GTA V under 15,000 maps against the 65,530 limit; nothing equivalent was found for Adreno with Turnip.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 14; adds to D14.43 (same discussion)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.43"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD23",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Banana Native v0.3.54 (`docs/env_switches.tsv`): `DM_VK_FRAME_RATE_HOLD` (Android, live, default 5000 ms) gives the window the highest frame rate the game used in that time, up at once and down only after the lower rate has held that long, because 60/30 switches sent an LTPO panel to 30 Hz and back with a hitch each; `0` follows every change, and `DM_VK_FRAME_RATE=0` stops the vote.",
      "label": "[doc]",
      "labels": [
@@ -64289,7 +63668,7 @@
     {
      "id": "TSD47",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -64317,7 +63696,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 52,
+     "line": 51,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -64335,7 +63714,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 58,
+     "line": 57,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -64344,7 +63723,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 59,
+     "line": 58,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -64353,7 +63732,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 60,
+     "line": 59,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -80366,38 +79745,9 @@
    ],
    "lines": [
     {
-     "id": "JGD1",
-     "kind": "D",
-     "line": 27,
-     "text": "DXVK commit 2f39ae79 (\"Change DXVK_PERF_EVENTS environment variable to DXVK_DEBUG\", 31 Aug 2022, first in tag v2.0) replaced `DXVK_PERF_EVENTS=1` with `DXVK_DEBUG=markers|validation` (markers for the game's performance events, or Vulkan validation); read in the commit in DXVK's history.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/upstream-dxvk/01-what-dxvk-is-and-history.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), section 4",
-     "belongs_to": "link 14; adds to D14.37 and S14.6 (when `DXVK_DEBUG` began; 2.4.1-gplasync already reads it)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.37",
-      "S14.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JGD2",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "DXVK's descriptor buffers are deprecated in favour of descriptor heaps but still in the code at 736e80b (`dxvk.enableDescriptorBuffer` still read); DXVK 01 dates the deprecation to 3.2, DXVK 08 to 3.0, and no commit or code comment marks it, so the version is untraced: it needs the 3.0 and 3.2 release notes.",
      "label": "[lead]",
      "labels": [
@@ -80426,7 +79776,7 @@
     {
      "id": "JGD3",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "DXVK's Direct3D 9 front end at 736e80b is 33,188 lines in `src/d3d9` with its shaders; `d3d9_device.cpp` alone is 9,341 lines (11,058 with its header), counted in the pinned tree.",
      "label": "[doc]",
      "labels": [
@@ -80452,7 +79802,7 @@
     {
      "id": "JGD4",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "DXVK 3.x's Direct3D 9 fixed-function ubershaders are still GLSL compiled at build time: `d3d9_fixed_function_vert.vert` 728 lines, `d3d9_fixed_function_frag.glsl` 626 lines plus a 111-line common file (736e80b, `src/d3d9/shaders`).",
      "label": "[doc]",
      "labels": [
@@ -80478,7 +79828,7 @@
     {
      "id": "JGD5",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "DXVK converts Direct3D 9 video and bump-map formats on the GPU with compute shaders: YUY2/UYVY, NV12, YV12, L6V5U5, X8L8V8U8, A2W10V10U10 and W11V11U10 (`src/d3d9/shaders/d3d9_convert_*.comp`, 736e80b).",
      "label": "[doc]",
      "labels": [
@@ -80504,7 +79854,7 @@
     {
      "id": "JGD6",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "DXVK stubs out Direct3D 9-on-12 (`d3d9_on_12.cpp`, commit e0654977 \"Stub out D3D9On12 interfaces\", 24 May 2023, first in v2.3); the report gives Train Simulator Classic as the game that needed it.",
      "label": "[doc]",
      "labels": [
@@ -80530,7 +79880,7 @@
     {
      "id": "JGD7",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "DXVK's `d3d9.enumerateByDisplays` defaults to true (`d3d9_options.cpp` line 66, 736e80b): Direct3D 9 lists one adapter per display, as Windows does, not one per GPU.",
      "label": "[doc]",
      "labels": [
@@ -80556,7 +79906,7 @@
     {
      "id": "JGD8",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "DXVK's seven built-in Direct3D 12 profiles (`config.cpp`, 736e80b; for games run by vkd3d-proton over DXVK's DXGI) only change what DXGI shows: `dxgi.hideNvidiaGpu=False` (Diablo IV, Ratchet & Clank: Rift Apart), `dxvk.hideIntegratedGraphics=True` (Diablo IV, World of Warcraft, Bright Memory), `dxgi.syncInterval=1` (Persona 3 Reload) and `dxgi.enableDummyCompositionSwapchain=True` (AC Shadows, Anno 117; AC Shadows uses a composition swap chain to check for HDR); none matches GTA V Enhanced.",
      "label": "[doc]",
      "labels": [
@@ -80584,7 +79934,7 @@
     {
      "id": "JGD9",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "DXVK's GTA IV profile (`\\\\(GTAIV|EFLC)\\.exe$`, `config.cpp` line 646, 736e80b) sets `d3d9.hideNvidiaGpu=True`, `dxgi.maxDeviceMemory=128`, `d3d9.supportDFFormats=False` and `d3d9.deviceLossOnFocusLoss=True`; the source comment says the game misuses VRAM if told more than 128 MB, renders mirrors better without DF formats and breaks after alt-tab.",
      "label": "[doc]",
      "labels": [

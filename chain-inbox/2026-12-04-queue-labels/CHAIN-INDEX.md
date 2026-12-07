@@ -561,7 +561,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 11 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 10 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
@@ -960,7 +960,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14: what DXVK is, its architecture, removals, Direct3D 9 and the Direct3D 12 and 9 profiles
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 9 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-08.md
 

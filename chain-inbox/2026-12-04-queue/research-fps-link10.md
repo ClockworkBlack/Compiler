@@ -1,6 +1,6 @@
 # research/fps, link 10: day-one reads, charging, memory, process limits and the firmware
 
-> **Slice:** `research-fps-link10` · **Prefix:** `XZ` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 3 of 27)
+> **Slice:** `research-fps-link10` · **Prefix:** `XZ` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 27)
 
 > **Folded into the chain on 6 Dec 2026:** XZD1 is chain D10.144, XZD2 D20.81, XZD3 D20.82, XZD4 D5.244, XZD5 D5.245, XZD6 D5.246, XZD7 D5.247, XZD8 D17.55, XZD10 D18.104, XZD11 D7.73, XZD12 D7.74, XZD13 D18.105, XZD14 D18.106, XZD15 D10.145, XZD16 D17.56, XZD17 D17.57 (corrected: the doctor reads the persist flag since 5 Dec, commit d646c78), XZD18 D10.146, XZD19 D18.108, XZD21 D10.147, XZD22 D10.148, XZD23 D10.149, XZD24 D16.63, XZD25 D10.150, XZD26 D11.95, XZD27 D18.107, XZL1 L17.16, XZL2 L7.42 (with D7.72); XZD9 is held by D17.17, D14.71 and D14.14, XZD20 by D3.21, L3.25 and D11.14, XZO1 by O17.12 (all cited from M25.2).
 
@@ -27,7 +27,6 @@ Most of these sections' phone facts are already chain lines (firmware D10.1, D10
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XZD9 | FPS 06: GameNative's DXVK memory-budget setting does not reach DXVK. | [doc] | report | [fps/06](../../research/fps/06-memory-and-platform-stability.md), "Bottom line" | link 14; fits D14.14 (DXVK never evicts on a phone; `dxvk.maxMemoryBudget` is a debug cap): no memory lever in that field |
 
 ## Logic
 

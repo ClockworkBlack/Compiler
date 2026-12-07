@@ -314,7 +314,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD3 |
-| Claims | D8.68, D10.265, D10.266, D10.267 |
+| Claims | D8.68, D10.265, D10.266, D10.267, D14.367 |
 | Verbatim quotes (25 words or fewer) | D10.268 |
 | Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
@@ -560,7 +560,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Levers | D13.368 |
 | Contradictions with the earlier reports | D13.369 |
 | Dead ends | (the file as a whole) |
-| Open questions | D13.364 |
+| Open questions | D13.364, D14.368 |
 | Sources | (the file as a whole) |
 
 ### notes/ocarina-adreno830-driver-mesh.md
@@ -674,7 +674,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3. Measurements and database figures | D7.147, D13.371 |
 | · 4. Container, Wine and launcher settings | **not cited yet**; staged as TSD12 |
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
-| · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3, YCD4, YCD5 |
+| · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3 |
 | · 7. Vulkan driver and firmware | D12.347 |
 | · 8. In-game settings | **not cited yet**; staged as UCD5 |
 | · 9. Phone, Android and Samsung settings | **not cited yet**; staged as TTD9 |
@@ -762,7 +762,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-pacing-measurement.md
 - **Labels used:** none
-- **Cited as a whole by:** D18.29
+- **Cited as a whole by:** D14.368, D18.29
 
 | Section | Chain lines |
 |---|---|
@@ -847,7 +847,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 - **Labels used:** none
-- **Cited as a whole by:** D1.42, D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D7.46, D14.43
+- **Cited as a whole by:** D1.42, D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D7.46, D14.43, D14.367
 
 | Section | Chain lines |
 |---|---|

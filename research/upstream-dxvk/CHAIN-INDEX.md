@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 138; not cited yet: 90.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 86 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 140; not cited yet: 88.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 84 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -39,7 +39,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1.x: stability and D3D9 (2019–2022) | (by its parent section) |
 | · 2.x: Vulkan 1.3 and the modern core (2022–2025) | (by its parent section) |
 | · 3.x: one shader compiler for DXVK and vkd3d-proton (2026) | (by its parent section) |
-| 4. What was removed, and when | **not cited yet**; staged as JGD1, JGD2 |
+| 4. What was removed, and when | D14.369 |
 | 5. Where to go next | **not cited yet**; staged as research-upstream-dxvk-link14-07 |
 
 ### 02-architecture-overview.md
@@ -76,11 +76,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Extensions (7 entries: 5 extensions, VK_EXT_robustness2 with two features, plus the swapchain) | (by its parent section) |
 | 3. Optional features and what you lose without them | D14.10 |
 | 4. Features DXVK switches off on purpose | D14.7, D14.10 |
-| 5. Queues | D12.469 |
+| 5. Queues | D12.469, D14.371 |
 | 6. Choosing the GPU | **not cited yet**; staged as ZAD9 |
 | 7. Per-driver tuning, in one table | D14.5 |
 | 8. The Vulkan profile file | **not cited yet**; staged as ZAD10 |
-| 9. Instance setup worth knowing | **not cited yet**; staged as ZAD11 |
+| 9. Instance setup worth knowing | D14.372 |
 
 ### 04-command-stream-context-and-submission.md
 
@@ -93,16 +93,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The short version | D14.16 |
 | 1. The front end records closures, not Vulkan calls | (the file as a whole) |
 | 2. The CS thread | (the file as a whole) |
-| 3. DxvkContext: the state machine that records Vulkan | (the file as a whole) |
+| 3. DxvkContext: the state machine that records Vulkan | (inside it) |
 | · 3.1 State tracking and commit | (the file as a whole) |
-| · 3.2 Render passes without render-pass objects | (the file as a whole) |
-| · 3.3 Barriers and hazard tracking | (the file as a whole) |
+| · 3.2 Render passes without render-pass objects | D14.373 |
+| · 3.3 Barriers and hazard tracking | D14.374 |
 | · 3.4 Hoisting: the init and transfer command buffers | (the file as a whole) |
 | · 3.5 Other context duties | (the file as a whole) |
-| 4. Submitting a command list | (the file as a whole) |
+| 4. Submitting a command list | D14.375 |
 | 5. When DXVK decides to submit | D14.41 |
-| 6. The submission and completion threads | (the file as a whole) |
-| 7. Every thread DXVK starts | (the file as a whole) |
+| 6. The submission and completion threads | D14.376 |
+| 7. Every thread DXVK starts | D14.370 |
 | 8. Synchronisation primitives used across the stack | (the file as a whole) |
 | 9. What this means in practice | D14.16 |
 

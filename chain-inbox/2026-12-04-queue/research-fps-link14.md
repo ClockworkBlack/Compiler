@@ -1,6 +1,6 @@
 # research/fps, link 14: DXVK's memory values in GameNative, and the DXVK and VKD3D versions
 
-> **Slice:** `research-fps-link14` · **Prefix:** `YC` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines (as staged: 3 of 5)
+> **Slice:** `research-fps-link14` · **Prefix:** `YC` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 5)
 
 > **Folded into the chain on 6 Dec 2026:** YCD1 is chain D17.66; YCD2 is chain D14.163; YCD3 is held by D14.65 and D14.40; YCD4 is held by D14.28 (code line read: M38.5); YCD5 is held by D14.28; YCL1 is held by L14.11, C14.6 and C14.5 (M38.5); section 6 of fps/notes/prior-gtav is cited from M38.5. Chain link 38 (`chain/38-q-dxvk-a.md`).
 
@@ -17,9 +17,6 @@ The chain already holds the corrected reading of these sections (no container fi
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YCD3 | DXVK 3.2 is tagged at `1011dd97` (26 Nov 2026); GameNative offers DXVK only up to 3.1.1 and the gplasync 2.4.1 default, so 3.2 cannot be picked in the app. | [doc] | src | [fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-54; DXVK clone, `git log -1 v3.2` | link 14; adds the date to C14.1 (one version per session) |
-| YCD4 | DXVK's presenter (main at `736e80b`, the v3.2 line) uses present timing only when the surface reports `presentTimingSupported` (`VK_EXT_present_timing`) and `presentId2Supported`, then picks a present stage it can query (`src/dxvk/dxvk_presenter.cpp`, lines 829–855); otherwise it presents as before. | [doc] | src | [fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-56; DXVK at `736e80b`, `src/dxvk/dxvk_presenter.cpp` | link 14; with D7.29 (present timing comes with Android 17's API 37): no DXVK 3.2 pacing on this phone's Android 16 driver |
-| YCD5 | The earlier reports' claim that DXVK 3.2's present-timing pacing gives no gain for GTA V's VSync-off set-up, since it needs VSync plus Gamescope's WSI or Wayland. | [doc] | report | [fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-56 | link 14; consistent with YCD4; the Gamescope condition is not read in source |
 
 ## Logic
 

@@ -792,9 +792,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link14.md
 
 - **Title:** research/adreno-830, link 14: GTA V Legacy's DXVK settings on the Adreno 830
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link15.md
 
@@ -827,9 +827,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link10.md
 
 - **Title:** research/fps, link 10: day-one reads, charging, memory, process limits and the firmware
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link11.md
 
@@ -843,14 +843,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 9 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 7 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
 - **Title:** research/fps, link 14: DXVK's memory values in GameNative, and the DXVK and VKD3D versions
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link16.md
 
@@ -1072,9 +1072,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-upstream-dxvk-link14-01.md
 
 - **Title:** research/upstream-dxvk, link 14 (part 1): DXVK's project, layers, threads, queues, command stream, render passes, barriers, submission and allocator
-- **Labels used:** [other] [doc] [report]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 25 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 11 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-02.md
 
