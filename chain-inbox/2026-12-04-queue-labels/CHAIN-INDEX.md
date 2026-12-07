@@ -160,9 +160,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-link14-01.md
 
 - **Title:** expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-link19.md
 

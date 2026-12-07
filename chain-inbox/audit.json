@@ -9048,35 +9048,10 @@
    "from": ""
   },
   {
-   "id": "VED2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.1: compare before folding in"
-   ],
-   "text": "At DXVK's pin `RELEASE` reads 3.2, `dxvk.conf` documents 104 options as commented lines, and `VP_DXVK_requirements.json` (a Vulkan profiles file) is read by nothing in the build.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 2",
-   "belongs_to": "link 14; adds to D14.1: the requirement list is the code, not the JSON",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9098,35 +9073,10 @@
    "from": ""
   },
   {
-   "id": "VED4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.5: compare before folding in"
-   ],
-   "text": "DXVK's MinGW builds link the runtime statically (`-static -static-libgcc -static-libstdc++`) and align PE sections at 4,096 bytes so Wine's loader can map the file without a copy; release builds use short section names; debug builds use DWARF 4 for Wine's back traces.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Windows builds (MinGW)\"",
-   "belongs_to": "link 14; for B14.5: a DXVK package needs no MinGW runtime DLL in the container",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "VED5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9147,7 +9097,7 @@
    "id": "VED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9168,7 +9118,7 @@
    "id": "VED9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9189,7 +9139,7 @@
    "id": "VED11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9210,7 +9160,7 @@
    "id": "VED12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9231,7 +9181,7 @@
    "id": "VED14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9256,7 +9206,7 @@
    "id": "VED16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9281,7 +9231,7 @@
    "id": "VED19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9302,7 +9252,7 @@
    "id": "VED20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9327,7 +9277,7 @@
    "id": "VED22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9352,7 +9302,7 @@
    "id": "VEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9376,7 +9326,7 @@
    "id": "VEL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9398,7 +9348,7 @@
    "id": "VEL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9420,7 +9370,7 @@
    "id": "VEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10655,33 +10605,10 @@
    "from": "VMD16, D14.36, S14.2"
   },
   {
-   "id": "VML6",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A first DXVK 2.7+ or 3.x run on either Adreno driver can fail at the gate where 2.4.1-gplasync passed, on maintenance5/6, depthClipEnable or load_store_op_none; the info log's \"Skipping:\" line (2.7+) names it. Other phones' lists show all four for Qualcomm's driver (D14.3), so a refusal is unlikely but must be read, not assumed.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; refines L14.2 and O14.1",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.3",
-    "L14.2",
-    "O14.1"
-   ],
-   "from": "VMD23, VMD24, D14.3, L14.2"
-  },
-  {
    "id": "VMO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10704,7 +10631,7 @@
    "id": "VMO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10721,7 +10648,7 @@
    "id": "VMO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10889,102 +10816,10 @@
    "from": ""
   },
   {
-   "id": "VNL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "S14.4's memory caps change only the adapter description; a game that sizes its streaming from `QueryVideoMemoryInfo()` still sees the live budget on Turnip (4,805 MB in the probe) or the whole heap on Qualcomm's driver. S14.4 can help GTA V only if GTA V reads the description, which is unread (VNO1); L14.10's \"telling the game less\" is not guaranteed.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; qualifies L14.10 and S14.4",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.13",
-    "D14.15",
-    "D14.43",
-    "L14.10",
-    "S14.4"
-   ],
-   "from": "VND24, D14.13, D14.15, L14.10, S14.4, D14.43"
-  },
-  {
-   "id": "VNL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Any `DXVK_CONFIG` typed in GameNative must be under 260 characters, `;`-joined, with no blank inside a value and `True`/`False` for switches; a failure in any of these is silent, so every DXVK_CONFIG run must read \"Found config env:\" and \"Effective configuration:\" in the DXGI log.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14 and link 17; refines O14.3's check",
-   "links": [
-    14,
-    17
-   ],
-   "touches": [
-    "D17.17",
-    "O14.3"
-   ],
-   "from": "VND11, VND13, VND15, VND25, D17.17, O14.3"
-  },
-  {
-   "id": "VNL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The first info log from the phone must be read from both files (adapter and configuration in `<exe>_dxgi.log`, device and feature level in `<exe>_d3d11.log`), with memory sizes taken from the MiB or budget lines, and Qualcomm's driver version read as 0.800.39. B14.1's parser needs all three rules.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; refines B14.1",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.1",
-    "S14.1"
-   ],
-   "from": "VND25, VND26, VND8, B14.1, S14.1"
-  },
-  {
-   "id": "VNL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "No DXVK workaround can target a fixed Qualcomm driver version as long as it is written in Qualcomm's numbering: multi-draw stays off for every Qualcomm build, the 512.800.39 on the phone included, whatever a newer driver fixes.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; strengthens L14.3 (Turnip keeps multi-draw)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.4",
-    "L14.3"
-   ],
-   "from": "VND8, D14.4"
-  },
-  {
    "id": "VNO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11006,7 +10841,7 @@
    "id": "VNO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11505,35 +11340,10 @@
    "from": "VOD17, VOD7, D14.5, S14.5, L14.4, C14.3"
   },
   {
-   "id": "VOL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On Qualcomm's stock driver, DXVK 2.7 and later have neither pipeline libraries (D14.8) nor DXVK's state cache (removed on the ground that only unsupported Android drivers lack GPL); only the driver's own pipeline cache and, from 3.0, DXVK's shader-code cache carry work between runs. 2.4.1-gplasync's state cache is the only DXVK-side pipeline cache that driver can use, a further reason C14.3 keeps Qualcomm's driver as a fallback.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.3",
-    "D14.19",
-    "D14.8",
-    "L14.5",
-    "L14.6"
-   ],
-   "from": "VOD9, D14.8, D14.19, L14.5, L14.6, C14.3"
-  },
-  {
    "id": "VOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11551,33 +11361,10 @@
    "from": "VOD8, C14.4"
   },
   {
-   "id": "VOL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:62",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A 3.2 arm differs from 2.4.1-gplasync in what GTA V reads as non-local (shared) budget: the full device-local budget on 3.2 against 0 before. If GTA V sizes anything from that segment, memory behaviour can change between arms for this reason alone; read the HUD's memory item in both.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4",
-    "D14.13",
-    "O14.6"
-   ],
-   "from": "VOD12, D14.13, C14.4, O14.6"
-  },
-  {
    "id": "VOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11598,7 +11385,7 @@
    "id": "VOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11777,35 +11564,10 @@
    "from": ""
   },
   {
-   "id": "VQL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-13.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK 3.2 differs from every earlier arm of C14.4 in CS-thread back-pressure (256 queued chunks) and in two CS and pipeline-state fixes, so a frame-time change on the 3.1.1 → 3.2 step of a CPU-bound GTA V can come from the CS path, not only from present timing (which C14.6 rules out here). Read the HUD's `cs` item in both arms.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; refines O14.6's reading",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4",
-    "C14.6",
-    "O14.4",
-    "O14.6",
-    "S14.2"
-   ],
-   "from": "VQD2, VQD3, VQD6, C14.4, C14.6, O14.4, S14.2"
-  },
-  {
    "id": "VQL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-13.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-13.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13683,60 +13445,10 @@
    "from": ""
   },
   {
-   "id": "QED4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.17: compare before folding in"
-   ],
-   "text": "On an AYN Thor (Snapdragon 8 Gen 2) GameNative's DXVK 2.4.1 package was an x86-64 build translated by FEX; a native ARM64EC build was about 4 % slower in GTA V's benchmark pass 4 (41.0 and 40.5 fps against 42.1) though `dxvk-cs` fell from 39 % to 33.5 % of a core; whether GameNative's newer DXVK packages are ARM64EC is open",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3; `research/fps/notes/gtav-translation-stack.md`, row translation-stack-09 and open question 5",
-   "belongs_to": "link 14: held as D14.17; nothing new except the open question (QEO2)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QED6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.4: compare before folding in"
-   ],
-   "text": "A DXVK A/B in GameNative can change two things at once, the DXVK version and whether DXVK's own code is translated by FEX, if one package is x86-64 and the other ARM64EC",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
-   "belongs_to": "link 14: C14.4's one version per session should also record each package's architecture",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "QED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13757,7 +13469,7 @@
    "id": "QEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:32",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13774,7 +13486,7 @@
    "id": "QEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:33",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13792,56 +13504,10 @@
    "from": "a PC"
   },
   {
-   "id": "QFD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.34: compare before folding in"
-   ],
-   "text": "DXVK's `AGENTS.md` (pin `736e80bedeb4`): communication with upstream is for humans only; an agent must not open pull requests or issues, nor write or offer to write their descriptions, and must point the user to the template; when triaging it assembles a reproducer with logs (and the buggy shaders if any), bisects a regression, and does not speculate on fixes before a reproducer exists",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-   "belongs_to": "link 14: refines D14.34; a DXVK fault found on the Fold 7 goes upstream only as the owner's own report",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's pull-request template (`.github/PULL_REQUEST_TEMPLATE/pull_request_template.md`) says \"AI slop will be ignored. If you can't explain yourself what the code does, don't submit it. This includes AI-generated summaries\"; its bug-report form (`.github/ISSUE_TEMPLATE/bug_report.yml`) has the tick box \"I have not copy-pasted an LLM-generated response into the description.\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-   "belongs_to": "link 14: an issue text for DXVK must be the owner's own words",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QFD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13862,7 +13528,7 @@
    "id": "QFD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:20",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13883,7 +13549,7 @@
    "id": "QFD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:23",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13906,60 +13572,10 @@
    "from": ""
   },
   {
-   "id": "QFD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.2: compare before folding in"
-   ],
-   "text": "Among DXVK's required rows at the pin: `geometryShader`, `textureCompressionBC`, `depthClipEnable`, robustness2's `robustBufferAccess2` and `nullDescriptor`, `khrLoadStoreOpNone`, `maintenance5` and `maintenance6` (`ENABLE_EXT_FEATURE(khrMaintenance5, maintenance5, true)` and the same for 6)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-   "belongs_to": "link 14: held as D14.2",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QFD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.1: compare before folding in"
-   ],
-   "text": "`maintenance5` and `maintenance6` are members of `VkPhysicalDeviceVulkan14Features` (`include/vulkan/vulkan_core.h` in DXVK's tree): core in Vulkan 1.4. \"DXVK needs Vulkan 1.4 features\" means a 1.3 device with these two extensions",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-   "belongs_to": "link 14: refines D14.1's \"the wiki's Vulkan 1.4 driver is advice\"",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "QFD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:26",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:22",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13977,58 +13593,10 @@
    "from": ""
   },
   {
-   "id": "QFD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L14.2: compare before folding in"
-   ],
-   "text": "Whether GameNative's Wrapper hides extensions above the Vulkan version it reports (1.3.284) is unread; if it did, DXVK at the pin would refuse the device",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-   "belongs_to": "link 14: L14.2 assumes both drivers pass; the probe's DXGI ran DXVK 2.4.1, which does not require maintenance5",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QFL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A DXVK newer than 2.6 in GameNative needs `VK_KHR_maintenance5` through the Wrapper; on a strict Turnip built for SDK 34 or lower it would refuse the Adreno 830 with a \"Skipping:\" line, whatever the GPU supports. The Turnip build's strict setting and SDK level belong in any DXVK version A/B",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14: C14.4 (one version per session)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4",
-    "D14.1",
-    "D14.2"
-   ],
-   "from": "QFD6, QFD7, QFD9, D14.1, D14.2"
-  },
-  {
    "id": "QFO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14047,7 +13615,7 @@
    "id": "QFO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16811,29 +16379,6 @@
    "from": ""
   },
   {
-   "id": "YCL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link14.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK 3.2 brings GTA V nothing on this phone today: GameNative cannot select it, and its present-timing path needs an extension the Android 16 driver lacks; frame pacing stays with GameNative's limiter (C14.5).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14",
-   "links": [
-    7,
-    14
-   ],
-   "touches": [
-    "C14.5",
-    "D7.29"
-   ],
-   "from": "YCD3, YCD4, D7.29, C14.5"
-  },
-  {
    "id": "YED2",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -17571,29 +17116,6 @@
     "D19.43"
    ],
    "from": "YWD1, D19.43, D12.2"
-  },
-  {
-   "id": "YYL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The first info-level DXVK log on the phone answers the gate in one line per Vulkan device: \"Found device: … (… <version>)\" names the driver the Wrapper exposed, and either nothing or a single \"Skipping:\" reason follows. A driver missing two required rows shows only the first, so a failed gate on one driver needs a fixed rerun before a second gap is known.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; refines O14.1 and B14.2 (B14.2's check should list every missing row, which DXVK's log does not)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.2",
-    "D14.32",
-    "O14.1"
-   ],
-   "from": "YYD1, YYD2, D14.32, O14.1"
   },
   {
    "id": "YZD3",
@@ -20828,36 +20350,10 @@
    "from": ""
   },
   {
-   "id": "JMD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.4, D14.32: compare before folding in"
-   ],
-   "text": "DXVK's \"Build: <target> <compiler> <version>\" log line, printed at instance creation after \"Game:\" and \"DXVK:\" (`src/dxvk/dxvk_instance.cpp`; the target is meson's `cpu_family`, set in `meson.build` through `buildenv.h.in`), came with commit `8bca3646` (\"Log build target and compiler used\", 10 Nov 2024), first in tag v2.5 and not an ancestor of v2.4.1; so a log from a build on 2.4.1, as GameNative's default 2.4.1-gplasync most likely is, has no line naming its target, and whether its DXVK code is x86-64 (run by FEX) or ARM64EC cannot be read from its log.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), \"How to check\"",
-   "belongs_to": "link 14; adds to D14.32 and to the staged VPD7 (which lists the \"Build:\" line without its version); bears on C14.4 and QED6 (a DXVK A/B can change version and translation at once)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4",
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "JML1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20878,7 +20374,7 @@
    "id": "JMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41818,7 +41314,7 @@
   "expert": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 20,
+   "staged": 19,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
@@ -41920,7 +41416,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 137,
+   "staged": 136,
    "nothing to fold in": 0
   },
   "expert/fex": {

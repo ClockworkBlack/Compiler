@@ -346,7 +346,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's tree, build, shared utility code and how changes are made
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 14 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 12 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-02.md
 
@@ -402,21 +402,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's frame-rate limiter, present timing, HUD and the device gate at the pin
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 6 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 5 logic, 3 open items (not in the chain yet)
 
 ### expert-dxvk-link14-10.md
 
 - **Title:** expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 6 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-11.md
 
 - **Title:** expert/dxvk, link 14: DXVK's testing gaps, and its releases from 2.5 to the pin, read against the phone
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 18 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 18 data, 2 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-12.md
 
@@ -430,7 +430,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's thread and presenter fixes, its bug taxonomy, hand-over rules, and the folder index
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 6 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link4.md
 
@@ -568,16 +568,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-link13.md
 
 - **Title:** expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
-- **Labels used:** [other] [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-link14.md
 
 - **Title:** expert, link 14: DXVK's rules for AI help, what DXVK at the pin needs from a driver, and the stack's invariants
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 9 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-mesa-link11-01.md
 
@@ -850,7 +850,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 14: DXVK's memory values in GameNative, and the DXVK and VKD3D versions
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link16.md
 
@@ -1060,7 +1060,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 11: DXVK's version and feature gate, as the phone's drivers meet it
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link13.md
 

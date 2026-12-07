@@ -45,7 +45,6 @@ These sections add how DXVK's limiter actually waits (a host-clock grid, not vbl
 | VML3 | DXVK's own cap is a host-clock grid not tied to vblank, so on a 60 Hz composition path its 30 fps holds can show as 16.7/50 ms frames; GameNative's limiter, which gates acquire on the vblank grid, is the better primary cap, and running both lets the lower one win with the worse pacing. This supports C14.5 and B14.4's single-limiter arms. | VMD5, VMD17, C14.5, B14.4 | link 14 |
 | VML4 | Present timing is out of reach on Qualcomm's driver twice over: Android 16 lacks the extension (D14.28) and, under Wine, DXVK distrusts any non-listed driver's calibration on a QPC mismatch. On Turnip it would still need VSync on and a limit below the refresh rate. C14.6 stands. | VMD8, VMD9, D14.28, C14.6 | link 14 |
 | VML5 | DXVK_HUD's `frametimes` cannot judge pacing on the phone (GPU timestamps, not display), and `gpuload` reads low when GameNative's limiter blocks acquire; f7 bench's late-frame verdict or SurfaceFlinger latency stays the judge, the HUD only a DXVK-side view. | VMD16, D14.36, S14.2 | link 14; refines D14.36's CPU-bound reading |
-| VML6 | A first DXVK 2.7+ or 3.x run on either Adreno driver can fail at the gate where 2.4.1-gplasync passed, on maintenance5/6, depthClipEnable or load_store_op_none; the info log's "Skipping:" line (2.7+) names it. Other phones' lists show all four for Qualcomm's driver (D14.3), so a refusal is unlikely but must be read, not assumed. | VMD23, VMD24, D14.3, L14.2 | link 14; refines L14.2 and O14.1 |
 
 ## Open items
 

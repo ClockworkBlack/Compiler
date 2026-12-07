@@ -44,10 +44,6 @@ These sections add how DXVK reads its configuration (precedence, silent failures
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VNL1 | S14.4's memory caps change only the adapter description; a game that sizes its streaming from `QueryVideoMemoryInfo()` still sees the live budget on Turnip (4,805 MB in the probe) or the whole heap on Qualcomm's driver. S14.4 can help GTA V only if GTA V reads the description, which is unread (VNO1); L14.10's "telling the game less" is not guaranteed. | VND24, D14.13, D14.15, L14.10, S14.4, D14.43 | link 14; qualifies L14.10 and S14.4 |
-| VNL2 | Any `DXVK_CONFIG` typed in GameNative must be under 260 characters, `;`-joined, with no blank inside a value and `True`/`False` for switches; a failure in any of these is silent, so every DXVK_CONFIG run must read "Found config env:" and "Effective configuration:" in the DXGI log. | VND11, VND13, VND15, VND25, D17.17, O14.3 | link 14 and link 17; refines O14.3's check |
-| VNL3 | The first info log from the phone must be read from both files (adapter and configuration in `<exe>_dxgi.log`, device and feature level in `<exe>_d3d11.log`), with memory sizes taken from the MiB or budget lines, and Qualcomm's driver version read as 0.800.39. B14.1's parser needs all three rules. | VND25, VND26, VND8, B14.1, S14.1 | link 14; refines B14.1 |
-| VNL4 | No DXVK workaround can target a fixed Qualcomm driver version as long as it is written in Qualcomm's numbering: multi-draw stays off for every Qualcomm build, the 512.800.39 on the phone included, whatever a newer driver fixes. | VND8, D14.4 | link 14; strengthens L14.3 (Turnip keeps multi-draw) |
 
 ## Open items
 

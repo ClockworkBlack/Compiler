@@ -19,7 +19,6 @@ D14.1 already holds the gate; this section adds the exact log strings a reader w
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YYL1 | The first info-level DXVK log on the phone answers the gate in one line per Vulkan device: "Found device: … (… <version>)" names the driver the Wrapper exposed, and either nothing or a single "Skipping:" reason follows. A driver missing two required rows shows only the first, so a failed gate on one driver needs a fixed rerun before a second gap is known. | YYD1, YYD2, D14.32, O14.1 | link 14; refines O14.1 and B14.2 (B14.2's check should list every missing row, which DXVK's log does not) |
 
 ## Open items
 

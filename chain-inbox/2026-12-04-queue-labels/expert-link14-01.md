@@ -1,6 +1,6 @@
 # expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
 
-> **Slice:** `expert-link14-01` · **Prefix:** `JM` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 2 of 2) (marked `src` or `repo`)
+> **Slice:** `expert-link14-01` · **Prefix:** `JM` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 2 of 2) (marked `src` or `repo`)
 
 Most important: the DXVK log line that names the build's target CPU ("Build:") came with DXVK 2.5, so a log from GameNative's default 2.4.1-gplasync cannot show whether its DXVK was an x86-64 or an ARM64EC build; only the "DXVK:" version line is there. Second, two of the three Turnip KGSL commits the note lists as "in flux" landed on Mesa main on 3 Dec 2026, not 18 Nov (that is their author date). The rest was held: DXVK's log lines and log path (D14.31, D14.32, VPD7), Dolphin's driver-loading lines (QOD9), `TU_DEBUG=startup` (QDD17), the 1.3 gate (D14.1), GameNative's FEX builds (D16.7) and the heap-budget commit (WID12).
 
@@ -16,7 +16,6 @@ Most important: the DXVK log line that names the build's target CPU ("Build:") c
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| JMD1 | DXVK's "Build: <target> <compiler> <version>" log line, printed at instance creation after "Game:" and "DXVK:" (`src/dxvk/dxvk_instance.cpp`; the target is meson's `cpu_family`, set in `meson.build` through `buildenv.h.in`), came with commit `8bca3646` ("Log build target and compiler used", 10 Nov 2024), first in tag v2.5 and not an ancestor of v2.4.1; so a log from a build on 2.4.1, as GameNative's default 2.4.1-gplasync most likely is, has no line naming its target, and whether its DXVK code is x86-64 (run by FEX) or ARM64EC cannot be read from its log. | [doc] | src | [expert/01](../../expert/01-stack-on-the-fold7.md), "How to check" | link 14; adds to D14.32 and to the staged VPD7 (which lists the "Build:" line without its version); bears on C14.4 and QED6 (a DXVK A/B can change version and translation at once) |
 
 ## Logic
 

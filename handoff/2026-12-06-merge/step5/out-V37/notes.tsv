@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QFD1	fold	14	D14.34, D14.74, D14.183, D14.165, YZD11 (V47)	none; the added date 1 Dec 2026 is from git log of 626ca91f	yes
+QFD3	fold	14	D14.34, D14.74, D14.183, VED17 (V38), YZD10 (V47)	none; the source says the tick box is required, added	yes
+QFD5	hold	14	D14.34, D14.74, D14.183, QFD1	none	yes
+JMD1	fold	14	D14.73, D14.32, D14.15, D15.41	the cited section (How to check) names only Game: and DXVK:, not the Build line; the fact was read at the pin, which is added to the source	yes
+QED4	held	14	D14.17, D14.54, D15.41	none	yes
+QED6	held	14	L14.24, D15.41, C14.4, O14.8, L14.30	none	yes
+QFD6	hold	14	D14.1, D14.2, D14.172, D14.173	none; 53 re-counted at the pin	yes
+QFD7	held	14	D14.2, D14.50, D14.142	none	yes
+QFD8	fold	14	D14.1, D14.2, D14.50, D14.57, D14.172, D11.273	none	yes
+QFD12	fold	14	L14.2, O12.14, L12.32, D17.10, D17.67, D14.50	the source has only the first sentence; the 2.4.1 sentence is the slice's Belongs to, held by D14.50 and L14.2	no: a [lead] question as a data line; could be held as O12.14 (whether the wrapper narrows extensions) if the lead reads that as every name
+VED1	hold	14	D14.39, D14.192, D13.374, D14.161	none	no: scope call; "no unit tests" is a fact about DXVK, read here as source layout, as VED9 was held
+VED3	hold	14	D14.161, D14.162, B14.5	none	yes
+VED2	fold	14	D14.1, D14.2, D14.162, D14.158	none	yes
+VED4	fold	14	D14.161, D14.162, B14.5, D14.188	the staged "align PE sections" is the code's --file-alignment=4096 (file alignment); written as the code has it	yes
+VML6	fold	14	L14.2, L12.73, O14.1, D14.1, D14.3, D14.50, D14.57	none; the versions in brackets come from VMD23 (From)	yes
+VNL1	fold	14	L14.10, S14.4, D14.13, D14.63, D14.15, D14.163	none; VND24 named as its chain twin D14.63, VNO1 dropped from the text	yes
+VNL2	fold	14	O14.3, D17.17, D14.32, L14.28, B14.1	none	yes
+VNL3	fold	14	B14.1, L14.43, D14.180, S14.1, D17.20, D14.31	staged says sizes may be taken from the budget lines; the source and code print budget sizes in the same mangled GiB form, so only the MiB lines; written as the source	no: corrected text; the 2.4.1 bracket is my read of v2.4.1 dxvk_adapter.cpp
+VNL4	held	14	D14.180, D14.111, D14.4, L14.3, L14.43, D14.77	none	yes
+VOL1	fold	14	S14.5, D14.93, D14.5, L14.4, C14.3, L14.28	none; VOD17 named as D14.93	yes
+VOL2	held	14	L14.31, D14.86, D14.19, L14.6, C14.3, D14.8	none	yes
+VOL3	fold	14	C14.4, D14.21, D14.25, D14.126	none	yes
+VOL4	fold	14	D14.49, L14.26, O14.12, C14.4, O14.6, S14.2	none; VOD12 named as its chain twin D14.49	yes
+VQL1	held	14	L14.34, O14.18, D14.102, D14.104, D14.182, C14.6, S14.2	none	yes
+VQL2	fold	14	C14.4, D14.162, D14.42, D14.182	none	yes
+QFL1	held	14	L12.32, L12.73, L12.80, L12.81, D12.136, D14.50, C14.4	none	yes
+XOL2	fold	14	D14.19, D14.75, D16.16, L14.6, L14.30	none	yes
+YCL1	held	14	C14.6, L14.11, C14.5, D14.40, O14.6	"GameNative cannot select it": D14.40 has 3.2 out of the list but importable as a .wcp; the chain lines stand	yes
+YYL1	fold	14	D11.267, D14.97, D14.92, D14.173, O14.1, B14.2	none; the B14.2 clause is from the staged Belongs to	yes
+ZAL1	hold	14	L14.35, D14.116, D12.469, D15.52, D14.95, D14.23	the slice reads Turnip as one queue family; at the Mesa pin it has the main family (with sparse when supported) and a sparse-only family (D12.469)	no: could instead fold its DXVK-only part, but that part is L14.35 and D15.52 already
+ZBL1	fold	14	D14.4, D14.59, L14.26, L14.3, C14.3, C12.13	the staged line reads as true of any DXVK version; the lowering is 3.0 and later (D14.59), so "From DXVK 3.0" is added; "from slot 14" left out of the logic	no: added the 3.0 bound; slot 14 not found by a quick grep at the pin (it is ZBD14's to check)
+ZBL2	fold	14	L14.15, L14.34, D14.22, D14.20	none; "(3.0's compiler)" added to name when the scratch cleanup arrived	yes
+ZDL1	hold	14	L14.34, D14.107, D14.210, D14.211, D14.106, L14.15	the staged line dates the Flush-drop to 2.6 and puts it between the 2.4.1-gplasync and 2.7.1-1 arms; at the source it is 3.0 (c276b56b)	yes
+ZFL1	fold	14	D14.25, L14.15, L14.24, D16.18, D14.40, D15.41, O14.7, B14.3, C14.4	staged "GameNative lists only up to 2.7.1-1" is true for gplasync only; architecture caveat added	no: the added x86-64 caveat is my reading of D15.41 and L14.24

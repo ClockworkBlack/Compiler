@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 986,
-  "logic": 131,
+  "data": 976,
+  "logic": 120,
   "open": 147,
-  "checked_src": 487,
-  "checked_repo": 70,
+  "checked_src": 480,
+  "checked_repo": 69,
   "contradictions": 5
  },
  "slices": [
@@ -12762,37 +12762,9 @@
      "contradicts": []
     },
     {
-     "id": "VED2",
-     "kind": "D",
-     "line": 37,
-     "text": "At DXVK's pin `RELEASE` reads 3.2, `dxvk.conf` documents 104 options as commented lines, and `VP_DXVK_requirements.json` (a Vulkan profiles file) is read by nothing in the build.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 29
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), section 2",
-     "belongs_to": "link 14; adds to D14.1: the requirement list is the code, not the JSON",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "DXVK's `meson.build` declares version 3.2.0, Meson 0.58 or newer, `cpp_std=c++17`, `warning_level=2`; `meson_options.txt` has `enable_dxgi`, `enable_d3d8`, `enable_d3d9`, `enable_d3d10`, `enable_d3d11` (all on) and native window-system switches.",
      "label": "[doc]",
      "labels": [
@@ -12818,37 +12790,9 @@
      "contradicts": []
     },
     {
-     "id": "VED4",
-     "kind": "D",
-     "line": 39,
-     "text": "DXVK's MinGW builds link the runtime statically (`-static -static-libgcc -static-libstdc++`) and align PE sections at 4,096 bytes so Wine's loader can map the file without a copy; release builds use short section names; debug builds use DWARF 4 for Wine's back traces.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "Windows builds (MinGW)",
-       "found_at_line": 73
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Windows builds (MinGW)\"",
-     "belongs_to": "link 14; for B14.5: a DXVK package needs no MinGW runtime DLL in the container",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "B14.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VED5",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "DXVK adds `-msse -msse2 -msse3 -mfpmath=sse` through `get_supported_arguments()`, so an ARM compiler drops them without an error; `util_bit.h` refuses AVX builds with MinGW GCC ('AVX-enabled builds not supported due to stack alignment issues.').",
      "label": "[doc]",
      "labels": [
@@ -12874,7 +12818,7 @@
     {
      "id": "VED8",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "DXVK's history from 1 Jan to 2 Dec 2026: 901 commits and no merge commits; prefixes `[dxvk]` 416, `[d3d9]` 217, `[meta]` 96 (68 of them 'Update dxbc-spirv'), `[d3d11]` 46, `[util]` 42, `[dxgi]` 21, `[d3d8]` 17; one author wrote 688, the next two 82 and 40.",
      "label": "[doc]",
      "labels": [
@@ -12900,7 +12844,7 @@
     {
      "id": "VED9",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "DXVK's COM objects keep two counts, the one the game sees and a private one; an object is deleted only when the private count reaches zero, so DXVK can keep objects the game has released (`com_object.h`).",
      "label": "[doc]",
      "labels": [
@@ -12926,7 +12870,7 @@
     {
      "id": "VED11",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "DXVK's spin locks probe 200 times between yields (2,000 for the recursive lock), using `_mm_pause` on x86 and the `yield` instruction on ARM64 (`sync_spinlock.h`).",
      "label": "[doc]",
      "labels": [
@@ -12952,7 +12896,7 @@
     {
      "id": "VED12",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "DXVK's device, Direct3D 11 immediate context, swap chain and Direct3D 9 device destructors return early when `RtlDllShutdownInProgress` says the process is exiting, because their worker threads are already gone.",
      "label": "[doc]",
      "labels": [
@@ -12978,7 +12922,7 @@
     {
      "id": "VED14",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "Under Wine DXVK writes its log through ntdll's `__wine_dbg_output`; it writes a file `<exe>_<component>.log` only when `DXVK_LOG_PATH` names a folder (or, outside Wine, always), `DXVK_LOG_PATH=none` disables files, and on Windows without Wine it writes nothing to stderr.",
      "label": "[doc]",
      "labels": [
@@ -13006,7 +12950,7 @@
     {
      "id": "VED16",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "DXVK's `Config::merge()` inserts without overwriting, so the configuration merged first wins; a `Tristate` option forces a detected default only when the user set True or False.",
      "label": "[doc]",
      "labels": [
@@ -13034,7 +12978,7 @@
     {
      "id": "VED19",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "One DXVK class holds a `std::thread` rather than `dxvk::thread`: `DxvkDescriptorCopyWorker` (`dxvk_descriptor_worker.h`); every other shared thread or lock uses the `dxvk::` types.",
      "label": "[doc]",
      "labels": [
@@ -13060,7 +13004,7 @@
     {
      "id": "VED20",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "A DXVK app profile is an entry in `g_profiles` in `src/util/config/config.cpp`, committed as `[util] …` with a comment naming the game; an info-level log then shows 'Found built-in config:' and its options.",
      "label": "[doc]",
      "labels": [
@@ -13088,7 +13032,7 @@
     {
      "id": "VED22",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "DXVK's ARM64EC work came in autumn 2026 (cross file and CI 17 Sep; hot-patch marks 20 Aug and Nov; architecture detection and NEON 20 Nov); the 64-bit package folder was `x86/` only between `1015c599` (17 Sep) and `9e57fa0b` (21 Nov), so the 3.1.1 and 3.2 tags both ship `x64/`.",
      "label": "[doc]",
      "labels": [
@@ -13116,7 +13060,7 @@
     {
      "id": "VEL1",
      "kind": "L",
-     "line": 55,
+     "line": 53,
      "text": "The first info-level DXVK run on the phone (S14.1) settles which DXVK version GameNative unpacked, which D14.15 could only infer: the 'DXVK:' line comes before any device line.",
      "from_chain": [
       "D14.15",
@@ -13135,7 +13079,7 @@
     {
      "id": "VEL2",
      "kind": "L",
-     "line": 56,
+     "line": 54,
      "text": "A `dxvk.conf` or `DXVK_CONFIG` entry for GTA V beats the built-in 'GTA V performance issues' profile, so an A/B of `d3d11.cachedDynamicResources` must state the user value on both arms.",
      "from_chain": [
       "D14.30",
@@ -13153,7 +13097,7 @@
     {
      "id": "VEL3",
      "kind": "L",
-     "line": 57,
+     "line": 55,
      "text": "Whether the compile workers run truly in the background on the phone depends on how Wine maps `THREAD_PRIORITY_LOWEST` to Linux; D14.18's 'lowest priority' is the Win32 request, not a measured scheduling class.",
      "from_chain": [
       "D14.18"
@@ -13169,7 +13113,7 @@
     {
      "id": "VEO1",
      "kind": "O",
-     "line": 63,
+     "line": 61,
      "text": "What scheduling priority DXVK's compile workers get on the phone under GameNative's Wine (nice value or class of the `dxvk-shader-*` threads)",
      "how": "During a GTA V session, `adb shell ps -T -o tid,ni,cls,name -p <wine pid>` and look at the DXVK worker threads",
      "needs": "the phone, wireless adb",
@@ -17142,27 +17086,9 @@
      ]
     },
     {
-     "id": "VML6",
-     "kind": "L",
-     "line": 48,
-     "text": "A first DXVK 2.7+ or 3.x run on either Adreno driver can fail at the gate where 2.4.1-gplasync passed, on maintenance5/6, depthClipEnable or load_store_op_none; the info log's \"Skipping:\" line (2.7+) names it. Other phones' lists show all four for Qualcomm's driver (D14.3), so a refusal is unlikely but must be read, not assumed.",
-     "from_chain": [
-      "D14.3",
-      "L14.2"
-     ],
-     "from_staged": [
-      "VMD23",
-      "VMD24"
-     ],
-     "belongs_to": "link 14; refines L14.2 and O14.1",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VMO1",
      "kind": "O",
-     "line": 54,
+     "line": 53,
      "text": "The sleep granularity DXVK gets under F7 Wine (whether Wine's `NtQueryTimerResolution` still fails or returns a value), which sets how precise DXVK's limiter is",
      "how": "One info-level DXVK run with S14.1: look for \"Setting timer interval to\" (absent means the query failed and only the OS sleep's precision applies)",
      "needs": "phone, a Direct3D 11 program on DXVK 2.5+ (O14.2's run)",
@@ -17171,7 +17097,7 @@
     {
      "id": "VMO2",
      "kind": "O",
-     "line": 55,
+     "line": 54,
      "text": "The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+",
      "how": "An info-level run on a 2.5+ DXVK with the game's VSync Half: read \"Enabling frame rate limiter (X FPS)\"",
      "needs": "phone, a 2.5+ DXVK arm running a Direct3D 11 game",
@@ -17180,7 +17106,7 @@
     {
      "id": "VMO3",
      "kind": "O",
-     "line": 56,
+     "line": 55,
      "text": "Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork)",
      "how": "A Vulkan capability report of V30 (O14.1's report)",
      "needs": "phone or FauxVkDB",
@@ -17741,85 +17667,9 @@
      "contradicts": []
     },
     {
-     "id": "VNL1",
-     "kind": "L",
-     "line": 47,
-     "text": "S14.4's memory caps change only the adapter description; a game that sizes its streaming from `QueryVideoMemoryInfo()` still sees the live budget on Turnip (4,805 MB in the probe) or the whole heap on Qualcomm's driver. S14.4 can help GTA V only if GTA V reads the description, which is unread (VNO1); L14.10's \"telling the game less\" is not guaranteed.",
-     "from_chain": [
-      "D14.13",
-      "D14.15",
-      "D14.43",
-      "L14.10",
-      "S14.4"
-     ],
-     "from_staged": [
-      "VND24"
-     ],
-     "belongs_to": "link 14; qualifies L14.10 and S14.4",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VNL2",
-     "kind": "L",
-     "line": 48,
-     "text": "Any `DXVK_CONFIG` typed in GameNative must be under 260 characters, `;`-joined, with no blank inside a value and `True`/`False` for switches; a failure in any of these is silent, so every DXVK_CONFIG run must read \"Found config env:\" and \"Effective configuration:\" in the DXGI log.",
-     "from_chain": [
-      "D17.17",
-      "O14.3"
-     ],
-     "from_staged": [
-      "VND11",
-      "VND13",
-      "VND15",
-      "VND25"
-     ],
-     "belongs_to": "link 14 and link 17; refines O14.3's check",
-     "links": [
-      14,
-      17
-     ]
-    },
-    {
-     "id": "VNL3",
-     "kind": "L",
-     "line": 49,
-     "text": "The first info log from the phone must be read from both files (adapter and configuration in `<exe>_dxgi.log`, device and feature level in `<exe>_d3d11.log`), with memory sizes taken from the MiB or budget lines, and Qualcomm's driver version read as 0.800.39. B14.1's parser needs all three rules.",
-     "from_chain": [
-      "B14.1",
-      "S14.1"
-     ],
-     "from_staged": [
-      "VND8",
-      "VND25",
-      "VND26"
-     ],
-     "belongs_to": "link 14; refines B14.1",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VNL4",
-     "kind": "L",
-     "line": 50,
-     "text": "No DXVK workaround can target a fixed Qualcomm driver version as long as it is written in Qualcomm's numbering: multi-draw stays off for every Qualcomm build, the 512.800.39 on the phone included, whatever a newer driver fixes.",
-     "from_chain": [
-      "D14.4"
-     ],
-     "from_staged": [
-      "VND8"
-     ],
-     "belongs_to": "link 14; strengthens L14.3 (Turnip keeps multi-draw)",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VNO1",
      "kind": "O",
-     "line": 56,
+     "line": 52,
      "text": "Whether GTA V Legacy sizes its texture streaming from DXGI's `DedicatedVideoMemory` (which `dxgi.maxDeviceMemory` lowers) or from `QueryVideoMemoryInfo()` (which it does not)",
      "how": "One run with S14.4 against one without, from cool starts, reading DXVK_HUD's memory item for the same route; or a source-level reading of what DXVK's DXGI is asked, with `DXVK_LOG_LEVEL=trace` if those calls trace",
      "needs": "phone, GTA V in gameplay",
@@ -17828,7 +17678,7 @@
     {
      "id": "VNO2",
      "kind": "O",
-     "line": 57,
+     "line": 53,
      "text": "Whether DXVK's first info log on the phone prints Qualcomm's driver as 0.800.39 (as computed) and whether the Turnip heap's GiB figure is mangled by the format",
      "how": "S14.1's run on each driver",
      "needs": "phone, a Direct3D 11 program on DXVK",
@@ -18725,29 +18575,9 @@
      ]
     },
     {
-     "id": "VOL2",
-     "kind": "L",
-     "line": 60,
-     "text": "On Qualcomm's stock driver, DXVK 2.7 and later have neither pipeline libraries (D14.8) nor DXVK's state cache (removed on the ground that only unsupported Android drivers lack GPL); only the driver's own pipeline cache and, from 3.0, DXVK's shader-code cache carry work between runs. 2.4.1-gplasync's state cache is the only DXVK-side pipeline cache that driver can use, a further reason C14.3 keeps Qualcomm's driver as a fallback.",
-     "from_chain": [
-      "C14.3",
-      "D14.19",
-      "D14.8",
-      "L14.5",
-      "L14.6"
-     ],
-     "from_staged": [
-      "VOD9"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VOL3",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "C14.4's arm order already skips 2.5.x, which by 2.6's notes carried a UMA memory regression on Qualcomm's driver; any extra arm should likewise avoid 2.5.x on that driver.",
      "from_chain": [
       "C14.4"
@@ -18761,27 +18591,9 @@
      ]
     },
     {
-     "id": "VOL4",
-     "kind": "L",
-     "line": 62,
-     "text": "A 3.2 arm differs from 2.4.1-gplasync in what GTA V reads as non-local (shared) budget: the full device-local budget on 3.2 against 0 before. If GTA V sizes anything from that segment, memory behaviour can change between arms for this reason alone; read the HUD's memory item in both.",
-     "from_chain": [
-      "C14.4",
-      "D14.13",
-      "O14.6"
-     ],
-     "from_staged": [
-      "VOD12"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VOO1",
      "kind": "O",
-     "line": 68,
+     "line": 66,
      "text": "How DXVK issue #5899 was closed (a later Qualcomm driver, a DXVK change, or tiler mode off as the answer), and whether Qualcomm's 512.800.39 shows the freeze",
      "how": "Read github.com/doitsujin/dxvk/issues/5899 to its close; then, only if a 2.6+ arm on Qualcomm's driver is ever run, one run with tiler mode Auto",
      "needs": "a pc for the reading; the phone for the run",
@@ -18790,7 +18602,7 @@
     {
      "id": "VOO2",
      "kind": "O",
-     "line": 69,
+     "line": 67,
      "text": "What DXVK PR #4358 (\"performance on certain mobile GPUs\", v2.5) changed",
      "how": "Read the PR on github.com/doitsujin/dxvk",
      "needs": "a pc",
@@ -19587,30 +19399,9 @@
      "contradicts": []
     },
     {
-     "id": "VQL1",
-     "kind": "L",
-     "line": 42,
-     "text": "DXVK 3.2 differs from every earlier arm of C14.4 in CS-thread back-pressure (256 queued chunks) and in two CS and pipeline-state fixes, so a frame-time change on the 3.1.1 → 3.2 step of a CPU-bound GTA V can come from the CS path, not only from present timing (which C14.6 rules out here). Read the HUD's `cs` item in both arms.",
-     "from_chain": [
-      "C14.4",
-      "C14.6",
-      "O14.4",
-      "S14.2"
-     ],
-     "from_staged": [
-      "VQD2",
-      "VQD3",
-      "VQD6"
-     ],
-     "belongs_to": "link 14; refines O14.6's reading",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VQL2",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "Use tagged releases (or hub packages built from tags) for C14.4's arms: snapshot builds from inside a cycle carried bugs no release had (the staging loop, the sparse-queue index, the broken profile pattern).",
      "from_chain": [
       "C14.4"
@@ -26441,65 +26232,9 @@
      "contradicts": []
     },
     {
-     "id": "QED4",
-     "kind": "D",
-     "line": 19,
-     "text": "On an AYN Thor (Snapdragon 8 Gen 2) GameNative's DXVK 2.4.1 package was an x86-64 build translated by FEX; a native ARM64EC build was about 4 % slower in GTA V's benchmark pass 4 (41.0 and 40.5 fps against 42.1) though `dxvk-cs` fell from 39 % to 33.5 % of a core; whether GameNative's newer DXVK packages are ARM64EC is open",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 55
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3; `research/fps/notes/gtav-translation-stack.md`, row translation-stack-09 and open question 5",
-     "belongs_to": "link 14: held as D14.17; nothing new except the open question (QEO2)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.17"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QED6",
-     "kind": "D",
-     "line": 20,
-     "text": "A DXVK A/B in GameNative can change two things at once, the DXVK version and whether DXVK's own code is translated by FEX, if one package is x86-64 and the other ARM64EC",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 55
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
-     "belongs_to": "link 14: C14.4's one version per session should also record each package's architecture",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QED8",
      "kind": "D",
-     "line": 21,
+     "line": 19,
      "text": "In Mesa (pin `d6cc2dc2e495`) `tu_override_uncached_as_cache_coherent` is a drirc option, default false (\"Only useful under x86 emulation where memory accesses tend to be atomic\", `src/freedreno/vulkan/tu_drirc_gen.py`). When it is on and the device has cached-coherent memory, `tu_device.cc` records `preferred_uncached_as_cached_index`, and `tu_knl.cc` allocates each request whose flags are DEVICE_LOCAL, HOST_VISIBLE and HOST_COHERENT without HOST_CACHED as that cached-coherent type",
      "label": "[doc]",
      "labels": [
@@ -26525,7 +26260,7 @@
     {
      "id": "QEO1",
      "kind": "O",
-     "line": 32,
+     "line": 30,
      "text": "Whether Turnip Gen8 V30's 15 fork commits include the uncached override",
      "how": "`git log` of StevenMXZ's mesa-tu8 at `d185f62a24` for `override_uncached` or `tu_drirc`",
      "needs": "a PC",
@@ -26534,7 +26269,7 @@
     {
      "id": "QEO2",
      "kind": "O",
-     "line": 33,
+     "line": 31,
      "text": "Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64",
      "how": "Read the PE machine field of `d3d11.dll` in each package (`file` or `objdump -f`)",
      "needs": "a PC",
@@ -26627,63 +26362,9 @@
    ],
    "lines": [
     {
-     "id": "QFD1",
-     "kind": "D",
-     "line": 19,
-     "text": "DXVK's `AGENTS.md` (pin `736e80bedeb4`): communication with upstream is for humans only; an agent must not open pull requests or issues, nor write or offer to write their descriptions, and must point the user to the template; when triaging it assembles a reproducer with logs (and the buggy shaders if any), bisects a regression, and does not speculate on fixes before a reproducer exists",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/00-ai-rules.md",
-       "section": "",
-       "heading": "DXVK",
-       "found_at_line": 1
-      }
-     ],
-     "source_text": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-     "belongs_to": "link 14: refines D14.34; a DXVK fault found on the Fold 7 goes upstream only as the owner's own report",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.34"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QFD3",
-     "kind": "D",
-     "line": 20,
-     "text": "DXVK's pull-request template (`.github/PULL_REQUEST_TEMPLATE/pull_request_template.md`) says \"AI slop will be ignored. If you can't explain yourself what the code does, don't submit it. This includes AI-generated summaries\"; its bug-report form (`.github/ISSUE_TEMPLATE/bug_report.yml`) has the tick box \"I have not copy-pasted an LLM-generated response into the description.\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/00-ai-rules.md",
-       "section": "",
-       "heading": "DXVK",
-       "found_at_line": 1
-      }
-     ],
-     "source_text": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-     "belongs_to": "link 14: an issue text for DXVK must be the owner's own words",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QFD4",
      "kind": "D",
-     "line": 21,
+     "line": 19,
      "text": "History of those rules: the pull-request template `a9bdb298` (5 May 2026), the LLM tick box `23b07e9b` (31 Oct 2026), `AGENTS.md` `626ca91f` (1 Dec 2026), whose message says \"Stolen from vkd3d-proton\"",
      "label": "[doc]",
      "labels": [
@@ -26709,7 +26390,7 @@
     {
      "id": "QFD5",
      "kind": "D",
-     "line": 22,
+     "line": 20,
      "text": "The expert rule for this repository: a session may triage, reproduce, bisect and write a patch the owner understands for DXVK, keeping commit messages short and about why; it must not open or draft an upstream issue or pull request",
      "label": "[inferred]",
      "labels": [
@@ -26735,7 +26416,7 @@
     {
      "id": "QFD6",
      "kind": "D",
-     "line": 23,
+     "line": 21,
      "text": "DXVK at the pin refuses a device below Vulkan 1.3 in `DxvkDeviceCapabilities::checkDeviceCompatibility()` with \"Device does not support Vulkan 1.3\" (`DxvkVulkanApiVersion` is `VK_API_VERSION_1_3`, `src/dxvk/dxvk_instance.h`), then one without a graphics queue, then one missing a required row of `getFeatureList()` (53 rows end in `true` in `src/dxvk/dxvk_device_info.cpp`)",
      "label": "[doc]",
      "labels": [
@@ -26762,65 +26443,9 @@
      "contradicts": []
     },
     {
-     "id": "QFD7",
-     "kind": "D",
-     "line": 24,
-     "text": "Among DXVK's required rows at the pin: `geometryShader`, `textureCompressionBC`, `depthClipEnable`, robustness2's `robustBufferAccess2` and `nullDescriptor`, `khrLoadStoreOpNone`, `maintenance5` and `maintenance6` (`ENABLE_EXT_FEATURE(khrMaintenance5, maintenance5, true)` and the same for 6)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-     "belongs_to": "link 14: held as D14.2",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QFD8",
-     "kind": "D",
-     "line": 25,
-     "text": "`maintenance5` and `maintenance6` are members of `VkPhysicalDeviceVulkan14Features` (`include/vulkan/vulkan_core.h` in DXVK's tree): core in Vulkan 1.4. \"DXVK needs Vulkan 1.4 features\" means a 1.3 device with these two extensions",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-     "belongs_to": "link 14: refines D14.1's \"the wiki's Vulkan 1.4 driver is advice\"",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QFD9",
      "kind": "D",
-     "line": 26,
+     "line": 22,
      "text": "Mesa's meson option `android-strict` defaults to true (`meson.options`); with it, each KHR extension is exposed only when `ANDROID_API_LEVEL` (set from `-Dplatform-sdk-version`) reaches its entry in `ALLOWED_ANDROID_VERSION` (`src/vulkan/util/vk_extensions.py`, `c_android_condition()`); `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none` are at 35",
      "label": "[doc]",
      "labels": [
@@ -26844,56 +26469,9 @@
      "contradicts": []
     },
     {
-     "id": "QFD12",
-     "kind": "D",
-     "line": 27,
-     "text": "Whether GameNative's Wrapper hides extensions above the Vulkan version it reports (1.3.284) is unread; if it did, DXVK at the pin would refuse the device",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 123
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-     "belongs_to": "link 14: L14.2 assumes both drivers pass; the probe's DXGI ran DXVK 2.4.1, which does not require maintenance5",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "L14.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QFL1",
-     "kind": "L",
-     "line": 33,
-     "text": "A DXVK newer than 2.6 in GameNative needs `VK_KHR_maintenance5` through the Wrapper; on a strict Turnip built for SDK 34 or lower it would refuse the Adreno 830 with a \"Skipping:\" line, whatever the GPU supports. The Turnip build's strict setting and SDK level belong in any DXVK version A/B",
-     "from_chain": [
-      "D14.1",
-      "D14.2"
-     ],
-     "from_staged": [
-      "QFD6",
-      "QFD7",
-      "QFD9"
-     ],
-     "belongs_to": "link 14: C14.4 (one version per session)",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "QFO1",
      "kind": "O",
-     "line": 39,
+     "line": 33,
      "text": "Whether vkd3d-proton's `AGENTS.md` carries the same rules",
      "how": "Read `AGENTS.md` in vkd3d-proton at v3.1 and at master",
      "needs": "a PC",
@@ -26902,7 +26480,7 @@
     {
      "id": "QFO2",
      "kind": "O",
-     "line": 40,
+     "line": 34,
      "text": "Whether GameNative's Wrapper filters device extensions by its reported 1.3.284",
      "how": "Read the Wrapper's source in GameNative, or a DXVK 2.7+ log on the phone (`Enabled extensions:` and any `Skipping:` line)",
      "needs": "a PC, or phone with GTA V",
@@ -37929,24 +37507,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "YCL1",
-     "kind": "L",
-     "line": 28,
-     "text": "DXVK 3.2 brings GTA V nothing on this phone today: GameNative cannot select it, and its present-timing path needs an extension the Android 16 driver lacks; frame pacing stays with GameNative's limiter (C14.5).",
-     "from_chain": [
-      "C14.5",
-      "D7.29"
-     ],
-     "from_staged": [
-      "YCD3",
-      "YCD4"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
     }
    ]
   },
@@ -42413,26 +41973,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "YYL1",
-     "kind": "L",
-     "line": 22,
-     "text": "The first info-level DXVK log on the phone answers the gate in one line per Vulkan device: \"Found device: … (… <version>)\" names the driver the Wrapper exposed, and either nothing or a single \"Skipping:\" reason follows. A driver missing two required rows shows only the first, so a failed gate on one driver needs a fixed rerun before a second gap is known.",
-     "from_chain": [
-      "D14.32",
-      "O14.1"
-     ],
-     "from_staged": [
-      "YYD1",
-      "YYD2"
-     ],
-     "belongs_to": "link 14; refines O14.1 and B14.2 (B14.2's check should list every missing row, which DXVK's log does not)",
-     "links": [
-      14
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md",
@@ -50207,38 +49748,9 @@
    ],
    "lines": [
     {
-     "id": "JMD1",
-     "kind": "D",
-     "line": 19,
-     "text": "DXVK's \"Build: <target> <compiler> <version>\" log line, printed at instance creation after \"Game:\" and \"DXVK:\" (`src/dxvk/dxvk_instance.cpp`; the target is meson's `cpu_family`, set in `meson.build` through `buildenv.h.in`), came with commit `8bca3646` (\"Log build target and compiler used\", 10 Nov 2024), first in tag v2.5 and not an ancestor of v2.4.1; so a log from a build on 2.4.1, as GameNative's default 2.4.1-gplasync most likely is, has no line naming its target, and whether its DXVK code is x86-64 (run by FEX) or ARM64EC cannot be read from its log.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "",
-       "heading": "How to check",
-       "found_at_line": 168
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), \"How to check\"",
-     "belongs_to": "link 14; adds to D14.32 and to the staged VPD7 (which lists the \"Build:\" line without its version); bears on C14.4 and QED6 (a DXVK A/B can change version and translation at once)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4",
-      "D14.32"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JML1",
      "kind": "L",
-     "line": 25,
+     "line": 24,
      "text": "To know whether a DXVK arm's code was translated by FEX, the DXVK log is not enough on 2.4.1-gplasync; the package itself (the PE machine type of its `d3d11.dll` and `dxgi.dll`) has to be read, or the comparison arm has to be 2.5 or newer on both sides",
      "from_chain": [
       "C14.4"
@@ -50255,7 +49767,7 @@
     {
      "id": "JMO1",
      "kind": "O",
-     "line": 31,
+     "line": 30,
      "text": "The machine type (x86-64 or ARM64EC) of the `d3d11.dll` and `dxgi.dll` in each DXVK package GameNative offers, 2.4.1-gplasync first",
      "how": "Read the PE header of each DLL from the container's system folders, or from GameNative's downloaded component archive, on a pc (`file` or `objdump -f`). Expected: x86-64 for 2.4.1-gplasync, as on the AYN Thor (QED4)",
      "needs": "the phone or the component archive; a pc",

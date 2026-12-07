@@ -25,7 +25,6 @@ The chain already holds the corrected reading of these sections (no container fi
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YCL1 | DXVK 3.2 brings GTA V nothing on this phone today: GameNative cannot select it, and its present-timing path needs an extension the Android 16 driver lacks; frame pacing stays with GameNative's limiter (C14.5). | YCD3, YCD4, D7.29, C14.5 | link 14 |
 
 ## Open items
 

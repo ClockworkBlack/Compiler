@@ -1,6 +1,6 @@
 # expert/dxvk, link 14: DXVK's thread and presenter fixes, its bug taxonomy, hand-over rules, and the folder index
 
-> **Slice:** `expert-dxvk-link14-13` · **Prefix:** `VQ` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 6 of 6 data lines
+> **Slice:** `expert-dxvk-link14-13` · **Prefix:** `VQ` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 6 of 6 data lines (as staged: 6 of 6)
 
 These sections are mostly upstream process (recipes, checklists, the folder index); what they add for the phone is a few version facts behind C14.4's arms. DXVK 3.2 is the first release that bounds how far the game thread can run ahead of `dxvk-cs` (256 queued chunks), and the unified-memory allocation bug that DXVK 2.6's notes say hit Qualcomm's driver was introduced with 2.5's allocator and fixed in 2.6 (`866228a3`), so GameNative's 2.4.1-gplasync never had it. No contradiction with the chain.
 
@@ -39,7 +39,6 @@ These sections are mostly upstream process (recipes, checklists, the folder inde
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VQL1 | DXVK 3.2 differs from every earlier arm of C14.4 in CS-thread back-pressure (256 queued chunks) and in two CS and pipeline-state fixes, so a frame-time change on the 3.1.1 → 3.2 step of a CPU-bound GTA V can come from the CS path, not only from present timing (which C14.6 rules out here). Read the HUD's `cs` item in both arms. | VQD2, VQD3, VQD6, C14.4, C14.6, O14.4, S14.2 | link 14; refines O14.6's reading |
 | VQL2 | Use tagged releases (or hub packages built from tags) for C14.4's arms: snapshot builds from inside a cycle carried bugs no release had (the staging loop, the sparse-queue index, the broken profile pattern). | VQD6, VOD2, C14.4 | link 14 |
 
 ## Open items

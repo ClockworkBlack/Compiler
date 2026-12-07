@@ -57,9 +57,7 @@ These sections add the release-by-release history behind C14.4's arms (what each
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | VOL1 | If a DXVK 2.6+ arm runs GTA V on Qualcomm's stock driver (C14.3's fallback) and freezes, the first single switch is `dxvk.tilerMode=False`, as on the Adreno 840 in #5899; on Turnip, tiler mode stays Auto (S14.5, L14.4). GameNative's 2.4.1-gplasync has no tiler mode, so the default arm cannot show this. | VOD17, VOD7, D14.5, S14.5, L14.4, C14.3 | link 14; refines S14.5 |
-| VOL2 | On Qualcomm's stock driver, DXVK 2.7 and later have neither pipeline libraries (D14.8) nor DXVK's state cache (removed on the ground that only unsupported Android drivers lack GPL); only the driver's own pipeline cache and, from 3.0, DXVK's shader-code cache carry work between runs. 2.4.1-gplasync's state cache is the only DXVK-side pipeline cache that driver can use, a further reason C14.3 keeps Qualcomm's driver as a fallback. | VOD9, D14.8, D14.19, L14.5, L14.6, C14.3 | link 14 |
 | VOL3 | C14.4's arm order already skips 2.5.x, which by 2.6's notes carried a UMA memory regression on Qualcomm's driver; any extra arm should likewise avoid 2.5.x on that driver. | VOD8, C14.4 | link 14 |
-| VOL4 | A 3.2 arm differs from 2.4.1-gplasync in what GTA V reads as non-local (shared) budget: the full device-local budget on 3.2 against 0 before. If GTA V sizes anything from that segment, memory behaviour can change between arms for this reason alone; read the HUD's memory item in both. | VOD12, D14.13, C14.4, O14.6 | link 14 |
 
 ## Open items
 
