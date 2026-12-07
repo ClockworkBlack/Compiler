@@ -15,3 +15,28 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 - **Twin lines in a later batch** (the tranche 1 record names two in L05a, now in V batches) are held or cut to what is new.
 - **Deferred lines** (11, in `deferred-T*.jsonl`) run with the batch that folds their premises.
 - **Stop rule:** the budget is the weekly limit's reading, not the estimate. Before each wave, `token_counter.py limits --probe`; stop and ask if a wave takes more than 4 points, or if the reading would pass 80 % before the queue ends.
+
+## Wave 1 (V01–V07), 7 Dec
+
+- **202 folded, 24 held, 15 kept staged** (226 rows added to `FOLDED.tsv`); 2,134 staged lines are left. `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after every batch; one commit a batch.
+- **Budget:** weekly 49 % (03:27 UTC) to 51 % (04:02 UTC), MEASURED by `token_counter.py limits --probe`: about 2 points, under the wave's 4. The seven agents used 2.15 M tokens (MEASURED by the harness: 262K–356K each).
+
+| Batch | Folded | Held | Kept staged | Deferred | Lead's changes |
+|---|---|---|---|---|---|
+| V01 | 31 | 1 | 1 | 1 (UZL1) | TVD1's source names PERFORMANCE.md |
+| V02 | 28 | 2 | 4 | 0 | none |
+| V03 | 31 | 2 | 1 | 1 (UQL1) | UZL1 folded; THD11's source names DroidPlay Core's game note; KDD16 partly replaces D2.77 (report 06 names no device for the 12–13 fps) |
+| V04 | 21 | 8 | 4 | 1 (KKL1) | TXD10 held as D3.53 (twin); TRD22 refines D3.60 |
+| V05 | 32 | 5 | 1 | 1 (TGL2) | TBL3, TBL6, TGL1, KKL1 folded; TBL3's heat spreads within the ten minutes; TGL1's ratio 1.4–2.3 |
+| V06 | 25 | 6 | 3 | 1 (LCL1) | JAL3 folded; KCD10 held as D3.62 (twin); TGD6 refines D3.74 |
+| V07 | 34 | 0 | 1 | 0 | KTL2 folded from PR #661's ranges; TKD12 cut to what D6.36 lacks |
+
+- **Corrections to standing lines:** D2.77 (STALE-FIXED records it). KPD6 corrects `research/objects/01` section 1.3: issue #183's log ran a downloaded Qualcomm 842.8, not Samsung's driver (the report itself is not edited).
+- **Agents' reads on the web:** the READMEs of RaymanOriginsRecomp, quiver-launcher, oot-recompiled-web, tarikbc/gtav-android, Anka Native and Recompia, DroidPlay Core's game note, the tuner's file and Banana Native's forge. The lead read again the ones behind every gate flag; each matched.
+- **Shared scratch:** the agents shared one scratch folder and one overwrote another's helper; every batch's decision file was checked to hold only its own 34 lines (none foreign, none missing).
+
+### What waits
+
+- **Deferred lines and the batch that folds their premises:** TWL1 (deferred-T14, TWD5 folded in V07: runs with V08), LCL1 and JAL5 (V13; deferred-V06, -T13), TFL3 (V17; deferred-T04), TGL2 and TKL1 (V52; deferred-V05, -T04), UQL1 (V53; deferred-V03), UCL1 (V54; deferred-T14).
+- **Kept staged for a premise in a later batch** (`waiting-V.tsv`): KPL1 (V08, V22), TCL5 (V52), KVL1 (V55). The lead decides each when its premise folds.
+- **Twins in later batches** (`twins-V.tsv`): TCD9 (V52, twin of TDD8), TYD1 (V53, twin of D3.62).
