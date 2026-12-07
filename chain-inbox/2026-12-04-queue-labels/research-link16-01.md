@@ -1,6 +1,6 @@
 # research, link 16: native APK forks, the tool's pipeline and report 11's risk notes
 
-> **Slice:** `research-link16-01` · **Prefix:** `KH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines (marked `src` or `repo`)
+> **Slice:** `research-link16-01` · **Prefix:** `KH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 3) (marked `src` or `repo`)
 
 Little here is new: report 11's corrections of report 08 (GameNative's own thermal headroom and cap ladder, the ADPF limit, the Samsung SDK library) are held in D4.1, D4.11 and D4.13, and its risk register's Android items are held or staged (D4.37, D17.28, XZD23). Report 05's fork table adds a Portuguese-language Ship of Harkinian fork and an upstream-official AeroGauge APK, a three-day lag from the Switch 2 Ocarina's release to its first Android runner, and the provenance checks the watcher could make; all are read in the report only, as the projects' pages could not be opened here. The comparison table of report 01 and the pipeline of report 05 are held or design only.
 
@@ -18,9 +18,6 @@ Little here is new: report 11's corrections of report 08 (GameNative's own therm
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KHD1 | Native Android ports beyond D2.2, as report 05 listed them on 30 Nov 2026: lokodoshape-png's "OOT D.E." 0.11.1 (21 Nov 2026), a Portuguese-language Android fork of Ship of Harkinian; the AeroGauge recomp, whose upstream itself ships an Android 9+ ARM64 build. Not re-read. | [report] | report | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), "4c. Installing existing native APKs"c | link 2; adds to D2.2 (unofficial forks) and D19.45 (other ports) |
-| KHD2 | Fork lag, as report 05 counted it: the Switch 2 Ocarina remake (5 Nov 2026) had an Android runner by 8 Nov, about 3 days; Zelda64Recomp-Android had had no release since 29 Jul 2026; OoT: Recompiled had no Android fork 8 days after v0.6.2; nearly all forks have a single maintainer. A sample, not the watcher's data. | [report] | report | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), "4c. Installing existing native APKs"c | link 2; adds to D2.2 and D2.4 |
-| KHD3 | Provenance signals report 05 names for an automatic check: a published SHA-256 (OoT Native posts its APK's hash in its issue tracker; Hookshot shipped `SHA256SUMS`), a source tag matching the APK version, a signing certificate that stays the same across updates, and reproducible builds; Quiver Launcher's catalogue held about 2,000 projects (HeldGames, 14 Nov 2026). Not re-read. | [report] | report | [05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), "4c. Installing existing native APKs"c | link 2; adds to D2.23 (the watch reads release metadata only); report 06 lists an OoT Native beta.2 hash mismatch as an open question |
 
 ## Logic
 

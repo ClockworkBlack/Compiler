@@ -45940,36 +45940,10 @@
    "from": ""
   },
   {
-   "id": "TWD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "The PC recompile Longshot v3.2.0 ran at 102.1 fps at 1080p on an RTX 3090 (its release page, as report 06 relays it); streaming it to the phone is the only route to 60 fps the reports name, untested on the Fold 7",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 1",
-   "belongs_to": "link 2; adds to D3.5 (the PC recompiles are x64 builds)",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45994,7 +45968,7 @@
    "id": "TWD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46019,7 +45993,7 @@
    "id": "TWD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46044,7 +46018,7 @@
    "id": "TWD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46070,7 +46044,7 @@
    "id": "TWD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46096,7 +46070,7 @@
    "id": "TWD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46123,7 +46097,7 @@
    "id": "TWD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46145,35 +46119,10 @@
    "from": ""
   },
   {
-   "id": "TWD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.16: compare before folding in"
-   ],
-   "text": "OoT Native on an AYN Thor (Adreno 740, 16 GB) reached early 3D gameplay at 12–13 fps and 0.60–0.82× game speed (report 06); the game's speed follows the present interval, so a low frame rate also slows the game unless a stand-in or Banana's \"Unlocked frame rate\" patch is used",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 3",
-   "belongs_to": "link 2; refines D2.16 (about 15 fps, report 05)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "TWD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46198,7 +46147,7 @@
    "id": "TWD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46224,7 +46173,7 @@
    "id": "TWD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46251,7 +46200,7 @@
    "id": "TWL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46276,7 +46225,7 @@
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46300,7 +46249,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49571,113 +49520,10 @@
    "from": ""
   },
   {
-   "id": "KFD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C2.3: compare before folding in"
-   ],
-   "text": "Quiver Launcher's Android build (ShizCalev/quiver-launcher README, main branch, read 5 Dec 2026) \"installs and launches APK release assets\"; desktop binaries (.exe, AppImage, Wine/Proton) are not supported on the device. It can fetch a native APK port's releases, nothing else.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4f. Anything newer or better\"f",
-   "belongs_to": "link 2; adds to C2.3 (the kit's own watcher and classifier stay needed)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "C2.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KFD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C2.7, D2.5: compare before folding in"
-   ],
-   "text": "`n64hub/oot-recompiled-web` (README, main branch, read 5 Dec 2026) plays OoT: Recompiled 0.6.2 in a browser from the user's own NTSC-U 1.0 ROM, kept in the browser; it needs WebGPU, Chrome or Edge 113 and up (Firefox 141 and up on Windows). Untried on any phone.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4f. Anything newer or better\"f",
-   "belongs_to": "link 2; a rung beside D2.5 and C2.7, no Android build needed",
-   "links": [
-    2
-   ],
-   "touches": [
-    "C2.7",
-    "D2.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KFD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.32: compare before folding in"
-   ],
-   "text": "Google's \"What's New in WebGPU (Chrome 121)\" post, as report 05 quotes it: WebGPU is on by default from Chrome 121 on Android 12 and later with Qualcomm and ARM GPUs, which would cover the Fold 7. Not re-read here.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4f. Anything newer or better\"f",
-   "belongs_to": "link 2; with KFD6; mind D11.32's all-zero WebGPU compute defect on a newer Qualcomm build",
-   "links": [
-    2,
-    11
-   ],
-   "touches": [
-    "D11.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KFD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.21, D2.23: compare before folding in"
-   ],
-   "text": "Report 06 on November 2026's takedowns: one of Nintendo's four notices of 6 Nov formally named one repository, but GitHub blocked that repository's whole fork network; Banana Native's GitHub repository became unavailable around 8 Nov and the project moved to Eden's Forgejo; no notice naming Hookshot or Banana Native was found. Secondary reports, not re-read.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 8",
-   "belongs_to": "link 2; adds to D2.21 and D2.23 (the watch reads Banana Native on Forgejo)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.21",
-    "D2.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "KFL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49699,7 +49545,7 @@
    "id": "KFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link1.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51008,31 +50854,10 @@
    "from": ""
   },
   {
-   "id": "KCD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Hookshot v3.0.0 (20 Nov 2026), the PC recompile of Ocarina, added AMD FSR 3.1 frame interpolation, which needs depth, motion vectors and HUD-less colour (licence MIT, not re-checked); untested on Adreno",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-   "belongs_to": "link 2; no chain line",
-   "links": [
-    2
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KCD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51058,7 +50883,7 @@
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51084,7 +50909,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51734,167 +51559,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "KHD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link16-01.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.45, D2.2: compare before folding in"
-   ],
-   "text": "Native Android ports beyond D2.2, as report 05 listed them on 30 Nov 2026: lokodoshape-png's \"OOT D.E.\" 0.11.1 (21 Nov 2026), a Portuguese-language Android fork of Ship of Harkinian; the AeroGauge recomp, whose upstream itself ships an Android 9+ ARM64 build. Not re-read.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4c. Installing existing native APKs\"c",
-   "belongs_to": "link 2; adds to D2.2 (unofficial forks) and D19.45 (other ports)",
-   "links": [
-    2,
-    19
-   ],
-   "touches": [
-    "D19.45",
-    "D2.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KHD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link16-01.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.2, D2.4: compare before folding in"
-   ],
-   "text": "Fork lag, as report 05 counted it: the Switch 2 Ocarina remake (5 Nov 2026) had an Android runner by 8 Nov, about 3 days; Zelda64Recomp-Android had had no release since 29 Jul 2026; OoT: Recompiled had no Android fork 8 days after v0.6.2; nearly all forks have a single maintainer. A sample, not the watcher's data.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4c. Installing existing native APKs\"c",
-   "belongs_to": "link 2; adds to D2.2 and D2.4",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.2",
-    "D2.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KHD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link16-01.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.23: compare before folding in"
-   ],
-   "text": "Provenance signals report 05 names for an automatic check: a published SHA-256 (OoT Native posts its APK's hash in its issue tracker; Hookshot shipped `SHA256SUMS`), a source tag matching the APK version, a signing certificate that stays the same across updates, and reproducible builds; Quiver Launcher's catalogue held about 2,000 projects (HeldGames, 14 Nov 2026). Not re-read.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4c. Installing existing native APKs\"c",
-   "belongs_to": "link 2; adds to D2.23 (the watch reads release metadata only); report 06 lists an OoT Native beta.2 hash mismatch as an open question",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "Hookshot, the PC recompile of the Switch 2 Ocarina, released v3.0.0 on 20 Nov and v3.0.1 on 21 Nov 2026 on its own Git host (git.notrexed.dev, GitHub mirror ItsNotRexed/Hookshot); v3.0.0 added a Mods tab and a save editor; builds stay Windows x64 and Linux x86-64 only",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-   "belongs_to": "link 2; adds to D3.5 (Hookshot v3.0.1, x86-64 only)",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "Longshot v3.2.0 (GPL-3.0) uploaded its Linux AppImage on 24 Nov 2026, and its changes are being merged into Hookshot",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-   "belongs_to": "link 2; adds to D3.5",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B4.10",
-    "touches B4.10: compare before folding in"
-   ],
-   "text": "NX2navi's last version was v0.12.0 (15 Nov 2026); the project merged into Triforce (git.triforceproject.com, GPL-3.0)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-   "belongs_to": "link 2; with B4.10 (a Triforce port rejected)",
-   "links": [
-    2,
-    4
-   ],
-   "touches": [
-    "B4.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51916,62 +51584,10 @@
    "from": ""
   },
   {
-   "id": "KDD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "Echora is a Rust ahead-of-time recompiler for the Switch 2 Ocarina, for PC only (late Nov 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-   "belongs_to": "link 2; another PC-only route beside D3.5",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KDD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.5: compare before folding in"
-   ],
-   "text": "Recompia v0.18.1 (28 Nov 2026, GPL-3.0) is one ARM64 APK that builds *Pokopia* on the phone from the user's own copy; it needs Android 11 or later and Vulkan 1.3",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-   "belongs_to": "link 2; adds the version to D3.5 (Recompia builds Pokopia only)",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "KDD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51996,7 +51612,7 @@
    "id": "KDD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52023,7 +51639,7 @@
    "id": "KDD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52049,7 +51665,7 @@
    "id": "KDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52075,7 +51691,7 @@
    "id": "KDD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52101,7 +51717,7 @@
    "id": "KDD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52127,7 +51743,7 @@
    "id": "KDD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52153,7 +51769,7 @@
    "id": "KDD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52178,7 +51794,7 @@
    "id": "KDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52199,7 +51815,7 @@
    "id": "KDD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52225,7 +51841,7 @@
    "id": "KDD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52250,7 +51866,7 @@
    "id": "KDD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52275,7 +51891,7 @@
    "id": "KDD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52296,7 +51912,7 @@
    "id": "KDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52324,7 +51940,7 @@
    "id": "KDD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52345,7 +51961,7 @@
    "id": "KDD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52372,7 +51988,7 @@
    "id": "KDD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52398,7 +52014,7 @@
    "id": "KDD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52419,7 +52035,7 @@
    "id": "KDD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52445,7 +52061,7 @@
    "id": "KDD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -52468,31 +52084,10 @@
    "from": ""
   },
   {
-   "id": "KDD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Report 10 dates the Switch 2 Ocarina remake's launch to 5 November 2026; no source given",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)\"",
-   "belongs_to": "link 2; no chain line dates the game",
-   "links": [
-    2
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KDL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52516,7 +52111,7 @@
    "id": "KDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52867,187 +52462,10 @@
    "from": ""
   },
   {
-   "id": "UZD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.4: compare before folding in"
-   ],
-   "text": "A tracker (heldgames, 23 Nov 2026) counts 72 Switch and Switch 2 recompiled games: 43 have Linux builds and 20 have an Android build, usually because the guest code is already ARM64",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-   "belongs_to": "link 2; adds to D2.4 (Switch-era games reach Android fastest)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.4, L2.6: compare before folding in"
-   ],
-   "text": "ReXGlue's release matrix lists win-amd64, linux-amd64, linux-arm64, mac-amd64 and mac-arm64: no Windows ARM64 and no Android target, so every game on its template gets Linux ARM64 but neither of the other two (the workflow file was not found on raw.githubusercontent under common names)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-   "belongs_to": "link 2; adds to D2.4, L2.6",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.4",
-    "L2.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.4, L2.6: compare before folding in"
-   ],
-   "text": "Shipped Windows ARM64 builds are the exception: Top Spin 4 v0.3.1 (\"Windows (x64 and ARM)\"), Castlevania 64 v0.5.0 and TheXTech ship them through multi-arch installers",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-   "belongs_to": "link 2; adds to D2.4 (Windows ARM64 about 5–15 %), L2.6",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.4",
-    "L2.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.14: compare before folding in"
-   ],
-   "text": "Jet Force Gemini's maintainer agreed on 31 Oct 2026 to take Android upstream as an experimental build for version 1.4",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-   "belongs_to": "link 2; adds to D2.14 (the pull request was still open on 3 Dec)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L2.7: compare before folding in"
-   ],
-   "text": "Upstream RT64 has no Android support: the WCW recompile's planning document notes that RT64's app-window code still hits a `static_assert(false)` on Android",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-   "belongs_to": "link 2; adds to L2.7",
-   "links": [
-    2
-   ],
-   "touches": [
-    "L2.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L2.7: compare before folding in"
-   ],
-   "text": "On 30 Nov 2026 none of the shared components had an upstream Android target: N64ModernRuntime, RT64 and Plume, the N64Recomp template, ReXGlue's release CI, XenonRecomp; the Android changes live in forks (VibinToast/N64ModernRuntime#1, VibinToast/rt64#3, VibinToast/plume#2 with Adreno-safe descriptor pools, sp00nznet/rt64#5); SDL2 and SDL3 have mature Android back ends",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.2",
-   "belongs_to": "link 2; adds to L2.7",
-   "links": [
-    2
-   ],
-   "touches": [
-    "L2.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.14: compare before folding in"
-   ],
-   "text": "In the Lamborghini recompile's Android port RT64's present thread spun for about 17.5 s of CPU while blocked on a Qualcomm gralloc lock (its PR #355); the device is not named",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), \"4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue)\"",
-   "belongs_to": "link 2 (Android-only bugs of an RT64 port); adds to D2.14",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.14"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53069,61 +52487,10 @@
    "from": ""
   },
   {
-   "id": "UZD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.21: compare before folding in"
-   ],
-   "text": "Nintendo's GitHub notices dated 6 Nov 2026 included one that disabled 144 Switch modchip-firmware repositories; the four recompile and decompile projects removed around 12–13 Nov were PowerMoon (Super Mario Odyssey), SkyRecomp (Skyward Sword HD), Project Tandem (Double Dash) and MTF-Recomp",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 8",
-   "belongs_to": "link 2; adds to D2.21",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.29, L2.10: compare before folding in"
-   ],
-   "text": "OoT: Recompiled's release builds contain translated game code, and its author says so openly, unlike Recompia and Hookshot, which build everything on the player's own machine",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 8",
-   "belongs_to": "link 2; adds to D2.29, L2.10",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.29",
-    "L2.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53141,62 +52508,10 @@
    "from": ""
   },
   {
-   "id": "UZD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.15: compare before folding in"
-   ],
-   "text": "Building a PC recompile of the Switch 2 Ocarina takes about 60 GB and 10–45 min on a PC (x86 figures); generated code is derived from the game and must never be published",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4",
-   "belongs_to": "link 2; adds to D2.15 (60 GB)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD30",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.15, D3.5: compare before folding in"
-   ],
-   "text": "Echora, a Rust ahead-of-time recompiler, has an experimental Ocarina build for PC only (GPL-3.0-or-later); no WebGPU build of the remake was found",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4",
-   "belongs_to": "link 2; adds to D2.15, D3.5",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D2.15",
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -53218,89 +52533,10 @@
    "from": ""
   },
   {
-   "id": "UZD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.15, D3.5: compare before folding in"
-   ],
-   "text": "Hookshot and its forks Longshot, Mako and HeyListen are x86-64 desktop recompiles of the Switch 2 Ocarina; Hookshot is GPL-3.0-or-later and its README says the repository holds no game, keys or executable",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 7",
-   "belongs_to": "link 2; adds to D2.15, D3.5",
-   "links": [
-    2,
-    3
-   ],
-   "touches": [
-    "D2.15",
-    "D3.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD33",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.17, D2.11: compare before folding in"
-   ],
-   "text": "RaymanOriginsRecomp's `tools/jumptables` (XDanfr/RaymanOriginsRecomp README, main, read 4 Dec 2026): stock XenonAnalyse finds 0 jump tables in Rayman Origins, as its compiler reorders instructions and inserts `nop`s; the tool simulates each switch block and resolves all 173",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"Day-One System for Console Static Recompilations: RecompForge-ARM64\"",
-   "belongs_to": "link 2; adds to D2.11 (per-game analysis work, D1.17)",
-   "links": [
-    1,
-    2
-   ],
-   "touches": [
-    "D1.17",
-    "D2.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UZD34",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.2: compare before folding in"
-   ],
-   "text": "RaymanOriginsRecomp runs natively on a Galaxy S23 (Android 16) through its own Vulkan renderer at 60 fps in true widescreen, and at 60 fps on a Galaxy A56 (Xclipse GPU); it also runs on a Redmi 10C (Adreno 610) (its README, main, read 4 Dec 2026, the project's own figures)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"Day-One System for Console Static Recompilations: RecompForge-ARM64\"",
-   "belongs_to": "link 2; adds to D2.2 (a native Android Xbox 360 recompile)",
-   "links": [
-    2
-   ],
-   "touches": [
-    "D2.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53321,7 +52557,7 @@
    "id": "UZL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53343,7 +52579,7 @@
    "id": "UZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -53366,7 +52602,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -67834,7 +67070,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 92,
+   "staged": 78,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -67918,7 +67154,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 174,
+   "staged": 172,
    "nothing to fold in": 15
   },
   "research/gamenative": {

@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1944,
+  "data": 1914,
   "logic": 237,
   "open": 147,
-  "checked_src": 925,
+  "checked_src": 921,
   "checked_repo": 199,
   "contradictions": 5
  },
@@ -90235,37 +90235,9 @@
      "contradicts": []
     },
     {
-     "id": "TWD8",
-     "kind": "D",
-     "line": 33,
-     "text": "The PC recompile Longshot v3.2.0 ran at 102.1 fps at 1080p on an RTX 3090 (its release page, as report 06 relays it); streaming it to the phone is the only route to 60 fps the reports name, untested on the Fold 7",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 38
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 1",
-     "belongs_to": "link 2; adds to D3.5 (the PC recompiles are x64 builds)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TWD9",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Hokkaido, a sibling runner that embeds Banana Native's engine, lists Ocarina as playable on a Galaxy S26 with an Xclipse GPU; it gives no Adreno 830 figure (its README was not reachable at `main` on 4 Dec 2026)",
      "label": "[doc]",
      "labels": [
@@ -90293,7 +90265,7 @@
     {
      "id": "TWD10",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "With mesh draws off (`DM_VK_MESH=0`) on the maintainers' Adreno 840 phone (system driver, Banana's game note): Link's house 25.5 → 17.7–18.8 ms of GPU a frame, Kokiri Forest 50–55 → 36–38 ms; report 07 sums both as \"about 7 ms\", though the forest figures differ by 12–19 ms",
      "label": "[other]",
      "labels": [
@@ -90321,7 +90293,7 @@
     {
      "id": "TWD11",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Diagnostic runs on the same Adreno 840 phone: occlusion queries off saved 6.9 ms of GPU time a frame, event waits off 3.5 ms (Banana's game note, as report 07 relays it)",
      "label": "[other]",
      "labels": [
@@ -90349,7 +90321,7 @@
     {
      "id": "TWD12",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "A frame profile on an Adreno 740 (Banana Native issue #249, `DM_VK_GPUPROF`): about 132 render passes, 446 full barriers, 27 passes split for a mesh draw and 41 mesh batches a frame; the `oot-perf` fix of 14 Nov 2026 cuts the full barriers to about 200 by letting the look-ahead cross barriers for draws whose shaders write nothing; unmeasured on a phone, and the project claims no gain",
      "label": "[other]",
      "labels": [
@@ -90378,7 +90350,7 @@
     {
      "id": "TWD13",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Ocarina's submission time in Kokiri was 5–8 ms a frame on a Mac, against 25–55 ms of GPU time on phones, so report 07 ranks thread affinity low and pins the replay thread only if submission passes 10 ms",
      "label": "[other]",
      "labels": [
@@ -90406,7 +90378,7 @@
     {
      "id": "TWD14",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Why Turnip is slower for this game, from the projects' notes (no upstream profiling): `vkQueueSubmit` blocks about one GPU frame on emulated timelines on Turnip v32 (0.1 ms on Banners A8xx r2); raw global loads cost 2 µs against 0.03 µs per vertex in vertex shaders; ir3 spills at its 48-register cap; shader compiles take 6–22 s each; a private-memory size field wraps above 64 KiB; the translator branch `oot30-xlate` took a probe from 158 to 53 ms on Turnip",
      "label": "[report]",
      "labels": [
@@ -90435,7 +90407,7 @@
     {
      "id": "TWD15",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Report 07 counts 495 mesh shaders, 378 of which write nothing, against the 500 that OoT Native's issue #2 gives (with 20 task shaders)",
      "label": "[doc]",
      "labels": [
@@ -90461,37 +90433,9 @@
      "contradicts": []
     },
     {
-     "id": "TWD16",
-     "kind": "D",
-     "line": 41,
-     "text": "OoT Native on an AYN Thor (Adreno 740, 16 GB) reached early 3D gameplay at 12–13 fps and 0.60–0.82× game speed (report 06); the game's speed follows the present interval, so a low frame rate also slows the game unless a stand-in or Banana's \"Unlocked frame rate\" patch is used",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-ocarina.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 75
-      }
-     ],
-     "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 3",
-     "belongs_to": "link 2; refines D2.16 (about 15 fps, report 05)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TWD17",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "Anka Native on Turnip (its author's POCO F8 Pro, Adreno 830): the NDSR bilinear stand-in took GPU time from 127.4 to 92.9 ms a frame, and \"Ground plants\" at Lowest from 78.8 to 55–56 ms (report 07, from Anka's notes; not in the README at `main` on 4 Dec 2026)",
      "label": "[8E]",
      "labels": [
@@ -90519,7 +90463,7 @@
     {
      "id": "TWD18",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Banana Native issues #397 and #405 report crashes in Hyrule Field and Dodongo's Cavern, besides the memory kills, as risks to a 20–30 minute Ocarina session (issue list as report 07 read it)",
      "label": "[report]",
      "labels": [
@@ -90547,7 +90491,7 @@
     {
      "id": "TWD19",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Full vegetation off moved Kokiri Forest's GPU time from 42.7 to 41.0 ms on the maintainers' Adreno 840 phone (system driver, Banana's wiki), about 4 %",
      "label": "[other]",
      "labels": [
@@ -90576,7 +90520,7 @@
     {
      "id": "TWL1",
      "kind": "L",
-     "line": 50,
+     "line": 48,
      "text": "On the same-chip handheld the light scenes held 30 at thermal status 3 with 7–9 ms to spare at every third report, but that handheld has a fan; the Fold 7 at status 2 has already logged its GPU at 342–607 MHz in play (D11.5), so these readings say the light-scene target is reachable on a cool phone, not that it survives the Fold 7's heat [inferred]",
      "from_chain": [
       "D11.5",
@@ -90593,7 +90537,7 @@
     {
      "id": "TWL2",
      "kind": "L",
-     "line": 51,
+     "line": 49,
      "text": "The replay's fixed costs (occlusion queries 6.9 ms, event waits 3.5 ms, mesh draws 7–19 ms on an Adreno 840) are each larger than the 2–3.7 ms the upscaling presets save, and their fixes sit in branches that are not public; so no setting or pickable patch is known to recover them, and the outdoor 20 cap stands [inferred]",
      "from_chain": [
       "D3.8"
@@ -90611,7 +90555,7 @@
     {
      "id": "TWO1",
      "kind": "O",
-     "line": 57,
+     "line": 55,
      "text": "What LSFG costs per game frame on the Fold 7's Adreno 830, on the system driver",
      "how": "Only if frame generation is ever wanted, after the floor runs: one cool session with `DM_LSFG_GPUTIME` set, which makes Banana Native log the generation pass's GPU time; expect about 2–3 ms at 2x, as on an Adreno 740 (YAD14)",
      "needs": "phone, Lossless.dll, a cool start",
@@ -96900,123 +96844,9 @@
      "contradicts": []
     },
     {
-     "id": "KFD5",
-     "kind": "D",
-     "line": 24,
-     "text": "Quiver Launcher's Android build (ShizCalev/quiver-launcher README, main branch, read 5 Dec 2026) \"installs and launches APK release assets\"; desktop binaries (.exe, AppImage, Wine/Proton) are not supported on the device. It can fetch a native APK port's releases, nothing else.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4f. Anything newer or better",
-       "found_at_line": 339
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4f. Anything newer or better\"f",
-     "belongs_to": "link 2; adds to C2.3 (the kit's own watcher and classifier stay needed)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "C2.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KFD6",
-     "kind": "D",
-     "line": 25,
-     "text": "`n64hub/oot-recompiled-web` (README, main branch, read 5 Dec 2026) plays OoT: Recompiled 0.6.2 in a browser from the user's own NTSC-U 1.0 ROM, kept in the browser; it needs WebGPU, Chrome or Edge 113 and up (Firefox 141 and up on Windows). Untried on any phone.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4f. Anything newer or better",
-       "found_at_line": 339
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4f. Anything newer or better\"f",
-     "belongs_to": "link 2; a rung beside D2.5 and C2.7, no Android build needed",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "C2.7",
-      "D2.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KFD7",
-     "kind": "D",
-     "line": 26,
-     "text": "Google's \"What's New in WebGPU (Chrome 121)\" post, as report 05 quotes it: WebGPU is on by default from Chrome 121 on Android 12 and later with Qualcomm and ARM GPUs, which would cover the Fold 7. Not re-read here.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4f. Anything newer or better",
-       "found_at_line": 339
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4f. Anything newer or better\"f",
-     "belongs_to": "link 2; with KFD6; mind D11.32's all-zero WebGPU compute defect on a newer Qualcomm build",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D11.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KFD8",
-     "kind": "D",
-     "line": 27,
-     "text": "Report 06 on November 2026's takedowns: one of Nintendo's four notices of 6 Nov formally named one repository, but GitHub blocked that repository's whole fork network; Banana Native's GitHub repository became unavailable around 8 Nov and the project moved to Eden's Forgejo; no notice naming Hookshot or Banana Native was found. Secondary reports, not re-read.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 394
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 8",
-     "belongs_to": "link 2; adds to D2.21 and D2.23 (the watch reads Banana Native on Forgejo)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.21",
-      "D2.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KFL1",
      "kind": "L",
-     "line": 33,
+     "line": 29,
      "text": "Every PC port of the Switch 2 Ocarina, the fastest fork included, needs AVX2, mesh shaders and 16 GB, so none is a route on the phone; Banana Native stays the runner.",
      "from_chain": [
       "C3.1",
@@ -97034,7 +96864,7 @@
     {
      "id": "KFO1",
      "kind": "O",
-     "line": 39,
+     "line": 35,
      "text": "Whether the browser build of OoT: Recompiled starts and holds 60 in Chrome on the Fold 7 (expected: it starts, as WebGPU is on by default, but frame rate is unknown and D11.32's WebGPU defect may show on this driver)",
      "how": "Open the n64hub page in Chrome on the phone with the owner's own ROM, cool start, note the frame rate",
      "needs": "phone",
@@ -98916,35 +98746,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD27",
-     "kind": "D",
-     "line": 50,
-     "text": "Hookshot v3.0.0 (20 Nov 2026), the PC recompile of Ocarina, added AMD FSR 3.1 frame interpolation, which needs depth, motion vectors and HUD-less colour (licence MIT, not re-checked); untested on Adreno",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 331
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.6",
-     "belongs_to": "link 2; no chain line",
-     "links": [
-      2
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KCD28",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "Qualcomm says its own frame generation adds one extra rendered frame of input latency",
      "label": "[vendor]",
      "labels": [
@@ -98973,7 +98777,7 @@
     {
      "id": "KCL1",
      "kind": "L",
-     "line": 57,
+     "line": 56,
      "text": "One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor",
      "from_chain": [
       "D3.13",
@@ -98990,7 +98794,7 @@
     {
      "id": "KCO1",
      "kind": "O",
-     "line": 63,
+     "line": 62,
      "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
      "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
      "needs": "a desk read",
@@ -100544,94 +100348,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "KHD1",
-     "kind": "D",
-     "line": 21,
-     "text": "Native Android ports beyond D2.2, as report 05 listed them on 30 Nov 2026: lokodoshape-png's \"OOT D.E.\" 0.11.1 (21 Nov 2026), a Portuguese-language Android fork of Ship of Harkinian; the AeroGauge recomp, whose upstream itself ships an Android 9+ ARM64 build. Not re-read.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4c. Installing existing native APKs",
-       "found_at_line": 280
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4c. Installing existing native APKs\"c",
-     "belongs_to": "link 2; adds to D2.2 (unofficial forks) and D19.45 (other ports)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D19.45",
-      "D2.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KHD2",
-     "kind": "D",
-     "line": 22,
-     "text": "Fork lag, as report 05 counted it: the Switch 2 Ocarina remake (5 Nov 2026) had an Android runner by 8 Nov, about 3 days; Zelda64Recomp-Android had had no release since 29 Jul 2026; OoT: Recompiled had no Android fork 8 days after v0.6.2; nearly all forks have a single maintainer. A sample, not the watcher's data.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4c. Installing existing native APKs",
-       "found_at_line": 280
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4c. Installing existing native APKs\"c",
-     "belongs_to": "link 2; adds to D2.2 and D2.4",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.2",
-      "D2.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KHD3",
-     "kind": "D",
-     "line": 23,
-     "text": "Provenance signals report 05 names for an automatic check: a published SHA-256 (OoT Native posts its APK's hash in its issue tracker; Hookshot shipped `SHA256SUMS`), a source tag matching the APK version, a signing certificate that stays the same across updates, and reproducible builds; Quiver Launcher's catalogue held about 2,000 projects (HeldGames, 14 Nov 2026). Not re-read.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4c. Installing existing native APKs",
-       "found_at_line": 280
-      }
-     ],
-     "source_text": "[05-day-one-system-for-new-recompilations](../../research/05-day-one-system-for-new-recompilations.md), \"4c. Installing existing native APKs\"c",
-     "belongs_to": "link 2; adds to D2.23 (the watch reads release metadata only); report 06 lists an OoT Native beta.2 hash mismatch as an open question",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.23"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-link18.md",
@@ -100842,93 +100559,9 @@
    ],
    "lines": [
     {
-     "id": "KDD1",
-     "kind": "D",
-     "line": 24,
-     "text": "Hookshot, the PC recompile of the Switch 2 Ocarina, released v3.0.0 on 20 Nov and v3.0.1 on 21 Nov 2026 on its own Git host (git.notrexed.dev, GitHub mirror ItsNotRexed/Hookshot); v3.0.0 added a Mods tab and a save editor; builds stay Windows x64 and Linux x86-64 only",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-     "belongs_to": "link 2; adds to D3.5 (Hookshot v3.0.1, x86-64 only)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD2",
-     "kind": "D",
-     "line": 25,
-     "text": "Longshot v3.2.0 (GPL-3.0) uploaded its Linux AppImage on 24 Nov 2026, and its changes are being merged into Hookshot",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-     "belongs_to": "link 2; adds to D3.5",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD3",
-     "kind": "D",
-     "line": 26,
-     "text": "NX2navi's last version was v0.12.0 (15 Nov 2026); the project merged into Triforce (git.triforceproject.com, GPL-3.0)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-     "belongs_to": "link 2; with B4.10 (a Triforce port rejected)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "B4.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KDD4",
      "kind": "D",
-     "line": 27,
+     "line": 24,
      "text": "Banana Native v0.3.54's README lists 11 games: supported Donkey Kong Bananza, Mario Kart World, Pokopia, Fire Emblem, Star Fox and Mario Tennis Fever; experimental Ocarina, Fast Fusion, Hyrule Warriors, Wonder and Splatoon Raiders",
      "label": "[doc]",
      "labels": [
@@ -100954,65 +100587,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD5",
-     "kind": "D",
-     "line": 28,
-     "text": "Echora is a Rust ahead-of-time recompiler for the Switch 2 Ocarina, for PC only (late Nov 2026)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-     "belongs_to": "link 2; another PC-only route beside D3.5",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KDD6",
-     "kind": "D",
-     "line": 29,
-     "text": "Recompia v0.18.1 (28 Nov 2026, GPL-3.0) is one ARM64 APK that builds *Pokopia* on the phone from the user's own copy; it needs Android 11 or later and Vulkan 1.3",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 50
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 1",
-     "belongs_to": "link 2; adds the version to D3.5 (Recompia builds Pokopia only)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KDD7",
      "kind": "D",
-     "line": 30,
+     "line": 25,
      "text": "Hokkaido, an Android Switch 2 emulator, carries Banana Native as a second engine since 0.7.0, sharing its screens, driver, saves and settings, and lists Ocarina as playable on a Galaxy S26 (Xclipse GPU)",
      "label": "[other]",
      "labels": [
@@ -101040,7 +100617,7 @@
     {
      "id": "KDD8",
      "kind": "D",
-     "line": 31,
+     "line": 26,
      "text": "Banana Native's README asks for 12 GB of RAM or more, and 16 GB for Mario Kart World",
      "label": "[doc]",
      "labels": [
@@ -101069,7 +100646,7 @@
     {
      "id": "KDD9",
      "kind": "D",
-     "line": 32,
+     "line": 27,
      "text": "Preparing a game on the phone in Banana Native leaves a pack of about 1 GB and needs about 2 GB of temporary space",
      "label": "[doc]",
      "labels": [
@@ -101097,7 +100674,7 @@
     {
      "id": "KDD10",
      "kind": "D",
-     "line": 33,
+     "line": 28,
      "text": "DroidPlay Core's desktop packer cut its post-processing from 51 to about 7 min with multiple cores; its v0.8.0–0.8.2 lower Switch 2 mesh shaders to compute on Snapdragon, and nxnative.org lists it at v0.8.13",
      "label": "[doc]",
      "labels": [
@@ -101125,7 +100702,7 @@
     {
      "id": "KDD11",
      "kind": "D",
-     "line": 34,
+     "line": 29,
      "text": "OoT Native bundles a Mesa Turnip 27.0.0-devel, and its APK cannot prepare a pack: packs are made on a PC (`scripts/pack_android.py`, 42,843 shaders), with on-phone Prepare tracked in its issue #6",
      "label": "[doc]",
      "labels": [
@@ -101153,7 +100730,7 @@
     {
      "id": "KDD12",
      "kind": "D",
-     "line": 35,
+     "line": 30,
      "text": "Banana Native added inner and outer screen support for foldables in v0.3.40",
      "label": "[doc]",
      "labels": [
@@ -101182,7 +100759,7 @@
     {
      "id": "KDD13",
      "kind": "D",
-     "line": 36,
+     "line": 31,
      "text": "Anka Native 0.3.0's known first-start issues: a white glow for about 10 s, and mesh-drawn plants appear after about 45 s",
      "label": "[doc]",
      "labels": [
@@ -101211,7 +100788,7 @@
     {
      "id": "KDD14",
      "kind": "D",
-     "line": 37,
+     "line": 32,
      "text": "Anka Native's on-phone Prepare (0.2.0 notes): code rewrite about 3 min, shader scan about 35 min, then translation at about 5 shaders a second, so 2–2.5 hours for all 42,346 shaders",
      "label": "[doc]",
      "labels": [
@@ -101239,7 +100816,7 @@
     {
      "id": "KDD15",
      "kind": "D",
-     "line": 38,
+     "line": 33,
      "text": "OoT Native v0.2.0-beta.2 (21 Nov 2026): its issue #7 and its README give different sizes and SHA-256 hashes for the APK, so the build is unverified",
      "label": "[doc]",
      "labels": [
@@ -101265,7 +100842,7 @@
     {
      "id": "KDD16",
      "kind": "D",
-     "line": 39,
+     "line": 34,
      "text": "OoT Native's issues record early 3D gameplay at 12–13 fps and 0.60–0.82× game speed; the device is not named (its target is the AYN Thor; needs the issue)",
      "label": "[lead]",
      "labels": [
@@ -101293,7 +100870,7 @@
     {
      "id": "KDD17",
      "kind": "D",
-     "line": 40,
+     "line": 35,
      "text": "A viewer's comment under a video, on a POCO F8 Ultra (16 GB) with the same Turnip build in both apps, found Anka Native smoother and close to 30 fps in places and Banana Native slow; anecdotal, and older than Banana's system-driver advice",
      "label": "[report]",
      "labels": [
@@ -101321,7 +100898,7 @@
     {
      "id": "KDD18",
      "kind": "D",
-     "line": 41,
+     "line": 36,
      "text": "Banana Native's frame generation pauses below 10 fps",
      "label": "[doc]",
      "labels": [
@@ -101349,7 +100926,7 @@
     {
      "id": "KDD19",
      "kind": "D",
-     "line": 42,
+     "line": 37,
      "text": "Anka Native offers a \"3D resolution › Lowest\" option",
      "label": "[doc]",
      "labels": [
@@ -101375,7 +100952,7 @@
     {
      "id": "KDD20",
      "kind": "D",
-     "line": 43,
+     "line": 38,
      "text": "Anka Native found that an app killed by Android keeps no pipelines made since the cache's last save; report 07 proposes saving every 5 s",
      "label": "[report]",
      "labels": [
@@ -101404,7 +100981,7 @@
     {
      "id": "KDD21",
      "kind": "D",
-     "line": 44,
+     "line": 39,
      "text": "Offline SPIR-V tuning gave mixed results: Banana Native's NoContraction and branchless helpers helped Turnip a lot, while Qualcomm's compiler rejects some valid SPIR-V, so the runner keeps per-driver adaptations rather than a blanket `spirv-opt -O`",
      "label": "[doc]",
      "labels": [
@@ -101430,7 +101007,7 @@
     {
      "id": "KDD22",
      "kind": "D",
-     "line": 45,
+     "line": 40,
      "text": "Swap2-Native v0.2.0.2-beta (25 Nov 2026) on a POCO F7 Ultra (Snapdragon 8 Elite, Adreno 830): about 30 fps in Kokiri Forest (the cap), about 28 in Hyrule Field with foliage and fog off (about 22 with them on), and 17–18 fps in the heaviest views; report 11 confirms the 30 and the 17–18 from the project's docs (its E8)",
      "label": "[8E]",
      "labels": [
@@ -101459,7 +101036,7 @@
     {
      "id": "KDD23",
      "kind": "D",
-     "line": 46,
+     "line": 41,
      "text": "Report 10 says Hookshot v2.1.0 built natively for ARM64 Linux (HOOKSHOT-ARM) ran about 5 fps on an 11 GB Snapdragon handheld: 190 ms of GPU and 140 ms of CPU-GPU memory sync per frame, all 11 GB in use; no source given",
      "label": "[lead]",
      "labels": [
@@ -101487,7 +101064,7 @@
     {
      "id": "KDD24",
      "kind": "D",
-     "line": 47,
+     "line": 42,
      "text": "Report 10 says HeyListen, another PC recompile, transcodes ASTC textures to BC1/BC7 with a system-RAM BC cache (decoded textures 3.0 to 1.1 GB) and syncs memory with a single compute scatter-copy (2.19 to 0.81 ms); no source given",
      "label": "[lead]",
      "labels": [
@@ -101513,7 +101090,7 @@
     {
      "id": "KDD25",
      "kind": "D",
-     "line": 48,
+     "line": 43,
      "text": "Report 10 says Prepare's translation of Ocarina's about 42,000 shaders takes about 10–15 min on a computer or about 57–77 min on the phone; no source given",
      "label": "[lead]",
      "labels": [
@@ -101543,7 +101120,7 @@
     {
      "id": "KDD26",
      "kind": "D",
-     "line": 49,
+     "line": 44,
      "text": "Report 10 credits Swap2-Native's speed to direct-write compute mesh shaders, coalesced write-tracking frees (fewer memory maps), a swap-aware texture-cache cap (ending sub-1 fps stalls in Castle Town), 3,666 pre-compiled pipelines, 1/20 s frame stepping under 30 fps and SGSR 2 upscaling; no source given",
      "label": "[lead]",
      "labels": [
@@ -101569,35 +101146,9 @@
      "contradicts": []
     },
     {
-     "id": "KDD27",
-     "kind": "D",
-     "line": 50,
-     "text": "Report 10 dates the Switch 2 Ocarina remake's launch to 5 November 2026; no source given",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/10-gemini-fact-check-of-research-archive.md",
-       "section": "",
-       "heading": "1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)",
-       "found_at_line": 59
-      }
-     ],
-     "source_text": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000)\"",
-     "belongs_to": "link 2; no chain line dates the game",
-     "links": [
-      2
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KDL1",
      "kind": "L",
-     "line": 56,
+     "line": 50,
      "text": "The one Adreno 830 phone with a published Ocarina run on a Banana-family runner holds the 30 cap in Kokiri Forest and falls to 17–18 fps in the heaviest views, the same shape as the Odin 3's 30 at Kokiri and about 20 outdoors: on this chip the open areas, not Kokiri, set the floor",
      "from_chain": [
       "D3.20",
@@ -101614,7 +101165,7 @@
     {
      "id": "KDO1",
      "kind": "O",
-     "line": 62,
+     "line": 56,
      "text": "Where report 10's claims (KDD23–KDD27) come from",
      "how": "Look for them in report 11's evidence list and the named projects' pages when they can be opened",
      "needs": "a desk read",
@@ -102492,207 +102043,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD18",
-     "kind": "D",
-     "line": 38,
-     "text": "A tracker (heldgames, 23 Nov 2026) counts 72 Switch and Switch 2 recompiled games: 43 have Linux builds and 20 have an Android build, usually because the guest code is already ARM64",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-     "belongs_to": "link 2; adds to D2.4 (Switch-era games reach Android fastest)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD19",
-     "kind": "D",
-     "line": 39,
-     "text": "ReXGlue's release matrix lists win-amd64, linux-amd64, linux-arm64, mac-amd64 and mac-arm64: no Windows ARM64 and no Android target, so every game on its template gets Linux ARM64 but neither of the other two (the workflow file was not found on raw.githubusercontent under common names)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-     "belongs_to": "link 2; adds to D2.4, L2.6",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.4",
-      "L2.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD20",
-     "kind": "D",
-     "line": 40,
-     "text": "Shipped Windows ARM64 builds are the exception: Top Spin 4 v0.3.1 (\"Windows (x64 and ARM)\"), Castlevania 64 v0.5.0 and TheXTech ship them through multi-arch installers",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-     "belongs_to": "link 2; adds to D2.4 (Windows ARM64 about 5–15 %), L2.6",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.4",
-      "L2.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD21",
-     "kind": "D",
-     "line": 41,
-     "text": "Jet Force Gemini's maintainer agreed on 31 Oct 2026 to take Android upstream as an experimental build for version 1.4",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-     "belongs_to": "link 2; adds to D2.14 (the pull request was still open on 3 Dec)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD22",
-     "kind": "D",
-     "line": 42,
-     "text": "Upstream RT64 has no Android support: the WCW recompile's planning document notes that RT64's app-window code still hits a `static_assert(false)` on Android",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 118
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.1",
-     "belongs_to": "link 2; adds to L2.7",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "L2.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD23",
-     "kind": "D",
-     "line": 43,
-     "text": "On 30 Nov 2026 none of the shared components had an upstream Android target: N64ModernRuntime, RT64 and Plume, the N64Recomp template, ReXGlue's release CI, XenonRecomp; the Android changes live in forks (VibinToast/N64ModernRuntime#1, VibinToast/rt64#3, VibinToast/plume#2 with Adreno-safe descriptor pools, sp00nznet/rt64#5); SDL2 and SDL3 have mature Android back ends",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 137
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 3.2",
-     "belongs_to": "link 2; adds to L2.7",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "L2.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD24",
-     "kind": "D",
-     "line": 44,
-     "text": "In the Lamborghini recompile's Android port RT64's present thread spun for about 17.5 s of CPU while blocked on a Qualcomm gralloc lock (its PR #355); the device is not named",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "",
-       "heading": "4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue)",
-       "found_at_line": 232
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), \"4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue)\"",
-     "belongs_to": "link 2 (Android-only bugs of an RT64 port); adds to D2.14",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.14"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD25",
      "kind": "D",
-     "line": 45,
+     "line": 38,
      "text": "Anka Native's on-phone Prepare rewrites the game's code and translates its shaders in the background and takes \"about an hour for Ocarina of Time\", which has about 42,000 shaders (EddizEge/AnkaNative README, main, read 4 Dec 2026)",
      "label": "[doc]",
      "labels": [
@@ -102718,66 +102071,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD26",
-     "kind": "D",
-     "line": 46,
-     "text": "Nintendo's GitHub notices dated 6 Nov 2026 included one that disabled 144 Switch modchip-firmware repositories; the four recompile and decompile projects removed around 12–13 Nov were PowerMoon (Super Mario Odyssey), SkyRecomp (Skyward Sword HD), Project Tandem (Double Dash) and MTF-Recomp",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 514
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 8",
-     "belongs_to": "link 2; adds to D2.21",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD27",
-     "kind": "D",
-     "line": 47,
-     "text": "OoT: Recompiled's release builds contain translated game code, and its author says so openly, unlike Recompia and Hookshot, which build everything on the player's own machine",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/05-day-one-system-for-new-recompilations.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 514
-      }
-     ],
-     "source_text": "[research/05](../../research/05-day-one-system-for-new-recompilations.md), section 8",
-     "belongs_to": "link 2; adds to D2.29, L2.10",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.29",
-      "L2.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD28",
      "kind": "D",
-     "line": 48,
+     "line": 39,
      "text": "Banana Native went from 0 to 11 supported titles in about 4 weeks (report 06, Nov 2026); each game still needs its own profile",
      "label": "[doc]",
      "labels": [
@@ -102801,66 +102097,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD29",
-     "kind": "D",
-     "line": 49,
-     "text": "Building a PC recompile of the Switch 2 Ocarina takes about 60 GB and 10–45 min on a PC (x86 figures); generated code is derived from the game and must never be published",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 220
-      }
-     ],
-     "source_text": "[research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4",
-     "belongs_to": "link 2; adds to D2.15 (60 GB)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD30",
-     "kind": "D",
-     "line": 50,
-     "text": "Echora, a Rust ahead-of-time recompiler, has an experimental Ocarina build for PC only (GPL-3.0-or-later); no WebGPU build of the remake was found",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 220
-      }
-     ],
-     "source_text": "[research/06](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 4",
-     "belongs_to": "link 2; adds to D2.15, D3.5",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.15",
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD31",
      "kind": "D",
-     "line": 51,
+     "line": 40,
      "text": "Recompia (Pokopia) for Android, per its README (Dittobyte/Recompia, main, read 4 Dec 2026): one arm64 APK for Android 11 or later with Vulkan 1.3, which holds no game files and builds the game on the phone from the player's dump; on Adreno phones it uses the included Turnip because \"the phone's own driver shows a black picture in this game\"; translating its shaders on the phone takes about 1.5 to 2 hours on its test phone, a Snapdragon 8 Gen 3 (Adreno 750); 12 GB of RAM is recommended",
      "label": "[doc]",
      "labels": [
@@ -102886,95 +102125,9 @@
      "contradicts": []
     },
     {
-     "id": "UZD32",
-     "kind": "D",
-     "line": 52,
-     "text": "Hookshot and its forks Longshot, Mako and HeyListen are x86-64 desktop recompiles of the Switch 2 Ocarina; Hookshot is GPL-3.0-or-later and its README says the repository holds no game, keys or executable",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 504
-      }
-     ],
-     "source_text": "[research/07](../../research/07-closing-open-challenges-banana-anka.md), section 7",
-     "belongs_to": "link 2; adds to D2.15, D3.5",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.15",
-      "D3.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD33",
-     "kind": "D",
-     "line": 53,
-     "text": "RaymanOriginsRecomp's `tools/jumptables` (XDanfr/RaymanOriginsRecomp README, main, read 4 Dec 2026): stock XenonAnalyse finds 0 jump tables in Rayman Origins, as its compiler reorders instructions and inserts `nop`s; the tool simulates each switch block and resolves all 173",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/10-gemini-fact-check-of-research-archive.md",
-       "section": "",
-       "heading": "Day-One System for Console Static Recompilations: RecompForge-ARM64",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"Day-One System for Console Static Recompilations: RecompForge-ARM64\"",
-     "belongs_to": "link 2; adds to D2.11 (per-game analysis work, D1.17)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D1.17",
-      "D2.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UZD34",
-     "kind": "D",
-     "line": 54,
-     "text": "RaymanOriginsRecomp runs natively on a Galaxy S23 (Android 16) through its own Vulkan renderer at 60 fps in true widescreen, and at 60 fps on a Galaxy A56 (Xclipse GPU); it also runs on a Redmi 10C (Adreno 610) (its README, main, read 4 Dec 2026, the project's own figures)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/10-gemini-fact-check-of-research-archive.md",
-       "section": "",
-       "heading": "Day-One System for Console Static Recompilations: RecompForge-ARM64",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"Day-One System for Console Static Recompilations: RecompForge-ARM64\"",
-     "belongs_to": "link 2; adds to D2.2 (a native Android Xbox 360 recompile)",
-     "links": [
-      2
-     ],
-     "chain_ids": [
-      "D2.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UZD35",
      "kind": "D",
-     "line": 55,
+     "line": 41,
      "text": "Report 10's counts of recompile projects (Xbox 360: 50 projects, 33 building for Android ARM64; XBE Recomp: 83 builds, 14 on Android; GameCube: 44 builds, 5 on Android) carry no source; needs the tracker they came from",
      "label": "[lead]",
      "labels": [
@@ -103000,7 +102153,7 @@
     {
      "id": "UZL1",
      "kind": "L",
-     "line": 61,
+     "line": 47,
      "text": "The ports that already run as native Android APKs (Rayman Origins at 60 fps on a Galaxy S23, Recompia on a Snapdragon 8 Gen 3) show the native-APK rung works on older Snapdragon phones; none has been run on the Fold 7, so rung 1 stays a plan here",
      "from_chain": [
       "C2.1",
@@ -103018,7 +102171,7 @@
     {
      "id": "UZL2",
      "kind": "L",
-     "line": 62,
+     "line": 48,
      "text": "Recompia's own guide puts Adreno phones on Turnip because the system driver draws black, the opposite of Banana Native's Ocarina pick: the driver choice is per game, which the kit's per-app driver choice already allows",
      "from_chain": [
       "C12.1",
@@ -103035,7 +102188,7 @@
     {
      "id": "UZO1",
      "kind": "O",
-     "line": 68,
+     "line": 54,
      "text": "Where report 10's recompile counts (UZD35) come from, and whether a current tracker agrees with UZD5's 24 Nov rule",
      "how": "Read the trackers report 02 and 05 sampled (heldgames, recomp.gg) once reachable",
      "needs": "desk, network",

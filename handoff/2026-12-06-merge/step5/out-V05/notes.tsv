@@ -27,3 +27,9 @@ TBD3	fold	5	D5.462, D5.237, D5.208, S5.2	none	yes
 TBD14	fold	5	D5.341, D5.323, D5.35, D5.31	none	yes
 TBD17	fold	5	D5.230, D5.356, D5.357, D5.368, D5.136	none	no: most of the staged line is held; only the heading and the clock-list contrast are folded
 TGD7	fold	5	D5.10, D5.352, D5.353, D5.365, D5.366, D5.228	none	yes
+TBL1	held		L5.101, L5.36, D5.9, L5.4	staged 'near a quarter' is report 12's; its verification has 'a small fraction of peak'	no: held although the 3.5-5.6 multiple and the thin-body remark are not in L5.101; they rest on the overtaken 3.5 W budget
+TBL2	fold	5	L5.14, L11.34, D20.39, D5.21	staged 'about 1.7 billion cycles a second, more than the top clock gives'; written with L11.34's 1,750 MHz	yes
+TPL2	fold	5	D5.436, D5.393, D5.207, D11.40	staged 'within a quarter of the floor'; the verification says 'within 25% of the lowest loop'	yes
+XVL3	held		C5.30, D5.74, D5.77, C5.16, C7.1, C5.4	none	yes
+XWL1	held		C5.30, C5.29, D5.74, D5.253, D5.77, C5.16, C7.1	none	yes
+XXL5	held		L7.36, D3.31, D3.28, O9.13, O9.40, D5.72, D18.42	none	yes

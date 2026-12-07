@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 166; not cited yet: 101.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 92 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 180; not cited yet: 87.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 78 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -169,17 +169,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.1 The premise, corrected | **not cited yet**; staged as research-link2 |
 | · 2.2 OoT: Recompiled (N64), the N64Recomp worked example | D2.29 |
 | · 2.3 The Switch 2 remake recompiles | D2.45, D2.46 |
-| 3. The release landscape: what a new recompile ships | **not cited yet**; staged as UZD18, UZD19, UZD20, UZD21 … |
-| · 3.1 Build-artifact survey | **not cited yet**; staged as UZD18, UZD19, UZD20, UZD21 … |
-| · 3.2 Upstream Android status of shared components | **not cited yet**; staged as UZD23 |
+| 3. The release landscape: what a new recompile ships | (inside it) |
+| · 3.1 Build-artifact survey | D2.50, D2.51, D2.52, D2.53, D2.54 |
+| · 3.2 Upstream Android status of shared components | D2.55, D2.56 |
 | · 3.3 Day-one expectation for a recompile released next month (estimate) | **not cited yet**; staged as research-link1 |
 | 4. Option-by-option evaluation | (inside it) |
 | · 4a. Windows ARM64 / ARM64EC builds in ARM64EC Wine (deepest analysis) | D2.22, M2.1 |
-| · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | **not cited yet**; staged as UZD24, UZD25 |
-| · 4c. Installing existing native APKs | **not cited yet**; staged as KHD1, KHD2, KHD3 |
+| · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | D2.57 |
+| · 4c. Installing existing native APKs | D2.60, D2.61, D2.62, D2.63 |
 | · 4d. Linux ARM64 builds in Termux:X11 + Turnip | D2.25 |
 | · 4e. Baseline: the Windows x64 build in GameNative (FEX/Box64) | D2.30 |
-| · 4f. Anything newer or better | **not cited yet**; staged as KFD5, KFD6, KFD7 |
+| · 4f. Anything newer or better | D2.64, D2.65, D2.66 |
 | · 4g. Summary comparison | **not cited yet**; staged as research-link2 |
 | 5. Graphics compatibility across paths | D2.31 |
 | 6. The tool: architecture, components and roadmap | (inside it) |
@@ -189,7 +189,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 6.4 Phased roadmap (effort estimates are inferences) | **not cited yet**; staged as research-link2 |
 | · 6.5 Walk-through: OoT: Recompiled v0.6.2 through the tool | D2.32 |
 | 7. Measurement plan | **not cited yet**; staged as research-link1 |
-| 8. Legal and repository hygiene, and open questions | **not cited yet**; staged as UZD26, UZD27 |
+| 8. Legal and repository hygiene, and open questions | D2.58, D2.59 |
 | Sources | **not cited yet** |
 
 ### 06-switch-2-games-natively-alongside-windows-stack.md
@@ -201,7 +201,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | TL;DR | **not cited yet**; staged as research-link2 |
-| 1. Bottom line | **not cited yet**; staged as KCD27, KDD1, KDD2, KDD3 … |
+| 1. Bottom line | D2.70, D2.72, D2.73, D2.74 |
 | 2. The Android routes in depth | (inside it) |
 | · 2.1 Comparison table | **not cited yet**; staged as KDD10, KDD11, KDD8, KDD9 |
 | · 2.2 Notes per route | D3.26 |
@@ -212,7 +212,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 Upscaling and frame generation | **not cited yet**; staged as KCL1, KDD18, KDD19 |
 | · 3.4 Memory on 12 GB vs 16 GB | **not cited yet**; staged as KBD11, KBD9 |
 | · 3.5 Expected frame rates on a Fold 7 (Kokiri Forest) | **not cited yet**; staged as research-nolink |
-| 4. All approaches compared (a–g) | **not cited yet**; staged as TWD8, UZD28, UZD29, UZD30 |
+| 4. All approaches compared (a–g) | D2.68, D2.69 |
 | 5. What to build (ranked) | **not cited yet**; staged as UBD6 |
 | 6. One system for everything | **not cited yet**; staged as KJD1, KJD2, KJD3, KJD4 … |
 | · 6.1 Architecture changes to report 05's tool | **not cited yet**; staged as research-link1 |
@@ -220,8 +220,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 6.3 Manifest example | **not cited yet**; staged as KJD4 |
 | · 6.4 GTA V regression check (after the Switch-side set-up) | **not cited yet**; staged as research-nolink |
 | 7. Measurement plan (Fold 7) | **not cited yet**; staged as research-link3 |
-| 8. Legal and repository hygiene (general information, not legal advice) | **not cited yet**; staged as KFD8, research-nolink |
-| · Open questions | **not cited yet**; staged as KFD8, research-nolink |
+| 8. Legal and repository hygiene (general information, not legal advice) | D2.67 |
+| · Open questions | (by its parent section) |
 | Sources | **not cited yet** |
 
 ### 07-closing-open-challenges-banana-anka.md
@@ -240,7 +240,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 Memory on 12 GB | **not cited yet**; staged as KBD10, KBD12, KBD13, KBD14 … |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
-| · 3.6 Frame generation and upscaling | **not cited yet**; staged as KCD23, KCD24, KCD25, KCD26 … |
+| · 3.6 Frame generation and upscaling | D2.71 |
 | · 3.7 Stability, trust and maintenance | **not cited yet**; staged as KKD2, KKD3, KKD4, KKD5 |
 | · 3.8 Fold 7 specifics | **not cited yet**; staged as KBD20, KBD21 |
 | 4. Build specifications | **not cited yet**; staged as KAD1, research-link18, research-nolink |
@@ -251,7 +251,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.5 CI hardening | **not cited yet** |
 | 5. Roadmap | **not cited yet**; staged as research-link12 |
 | 6. Measurement plan updates (Fold 7) | **not cited yet**; staged as research-link10 |
-| 7. Secondary reading: a game-specific Android recompile APK | **not cited yet**; staged as UZD31, UZD32 |
+| 7. Secondary reading: a game-specific Android recompile APK | D2.75 |
 | 8. Risks, hygiene and open questions | **not cited yet**; staged as KAD2 |
 | Sources | **not cited yet** |
 
@@ -308,7 +308,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2. Rootless Synchronization and Fastpath PRoot for Linux Binaries | **not cited yet**; staged as UYD1, UYD4 |
 | · 3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools | D12.312, D12.313, D12.314 |
 | · 4. Zero-Copy Foldable Display Pipeline and Hinge Continuity | **not cited yet**; staged as research-nolink |
-| Day-One System for Console Static Recompilations: RecompForge-ARM64 | **not cited yet**; staged as UZD33, UZD34, UZD35 |
+| Day-One System for Console Static Recompilations: RecompForge-ARM64 | D2.78, D2.79 |
 | Master Build vs. Patch vs. Use Matrix and Implementation Roadmap | **not cited yet**; staged as UYD8, XZD16 |
 | · Sequential Execution Roadmap | **not cited yet**; staged as UYD8, XZD16 |
 | Works cited | **not cited yet**; staged as research-link10 |

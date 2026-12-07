@@ -617,7 +617,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [8E] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 18 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 16 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -706,9 +706,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link1.md
 
 - **Title:** research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
-- **Labels used:** [8E] [doc] [vendor] [report]
+- **Labels used:** [8E] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 6 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link10.md
 
@@ -722,7 +722,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 - **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 28 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 27 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 
@@ -748,16 +748,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link16-01.md
 
 - **Title:** research, link 16: native APK forks, the tool's pipeline and report 11's risk notes
-- **Labels used:** [report]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link18.md
 
 - **Title:** research, link 18: the Switch 2 runners as reports 06, 07 and 10 found them (versions, Prepare, Anka, Swap2-Native)
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 27 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 21 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link19.md
 
@@ -769,9 +769,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link2.md
 
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
-- **Labels used:** [other] [doc] [report] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 22 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 
