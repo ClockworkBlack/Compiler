@@ -1,1 +1,35 @@
 staged	action	link	compared_with	discrepancy	sure
+KQD16	fold	18	D2.23, D18.2, D18.172	none: the staged text matches both files; objects/05 section 4 itself is out of date (the slice's Correction)	no: the line is about the kit's own files; folded as kit behaviour that D2.23 describes, but it could be read as out of scope
+KSD2	fold	18	D18.95, D18.3, D3.6, D4.2	none; the 5 Dec date is the slice's API read, the 37 and v0.2.0 the report's (2 Dec)	yes
+NTD1	fold	18	D10.301, C18.5, S18.13, L3.23, D18.3	none	yes
+QMD4	hold		D19.246, D19.249, L19.48	none: build.gradle.kts getBuildVersionCode() lines 193-217 at the pin return commitCount * 2 + (isRelease ? 0 : 1), else 1 after 'Cannot find git'; 1,491 first-parent commits counted again	no: could instead be folded as refining D19.246 with the git-failure fallback
+QQD1	hold		D19.83, D19.2, D19.157, D19.156	none: expert/dolphin/01 section 1 says all of it (report only)	yes
+QND6	hold		D19.176, D19.92, L19.31	none: MainAndroid.cpp lines 557-593 at the pin (Run(), s_update_main_frame_event.Wait(), Core::HostDispatchJobs())	yes
+QND8	hold		D19.173, L19.39, D19.67	none: State.cpp line 102 at the pin, 'constexpr u32 STATE_VERSION = 192;  // Last changed in PR 14646'	yes
+QJD7	fold	19	D19.79, D19.81, D19.125	none; the staged buffer size, pitch and merge date are already D19.79 and D19.81, so only the fill-gaps behaviour is folded	yes
+UEL1	fold	19	L19.9, D11.140, D5.384, D11.45, D5.8	'about half' recomputed as about 40 % (2,548 / 6,232 = 0.41); the 1.23 compares the Odin's single run with Sogi's best loop, so its best loop is named too	yes
+UTL1	fold	19	S19.13, D19.48, O19.6, L19.14, C19.7	the staged 'most likely stops' is the note's 'may fail to start its renderer'	yes
+UPL1	fold	19	L19.16, C19.9, L7.26, O11.4, D7.118, D7.119, D10.261	none	yes
+KGL1	fold	19	S19.8, D19.37, D19.116	none	yes
+QKL1	held		L19.35, D19.142, D19.138	none	yes
+QKL2	held		L19.36, D19.145, D19.147, D19.148, D19.62	none	yes
+XTL1	fold	19	D19.10, D19.11, D19.61, L12.33, S19.3	none; From names D19.61 for the staged D19.10	yes
+YWL1	held		L19.13, C12.2, D19.43, D19.46, C19.7	none	yes
+QOL1	fold	19	S19.3, D19.61, D19.67, D19.12, L12.33, D19.240	added that the line prints only with the Host GPU type on and the verbosity at Info (Dolphin's defaults: every type off, verbosity Notice)	yes
+QTL1	held		L19.23, D19.123, D19.66, D19.64, D19.55, D19.171, S19.7	'every CPU-side wait is off by default' is wrong at the code: SyncOnSkipIdle (default true) waits for the GPU loop at each guest idle	no: held as L19.23 because the rest is L19.23 and D19.123; could instead be folded with the generalisation corrected
+QTL2	fold	19	D19.90, D19.66, L19.31, L19.11, C19.6	none	yes
+QTL3	held		L19.41, D19.141, D19.200, D19.16	none	yes
+QUL1	fold	19	C18.2, L19.6, L19.35, O19.3, C19.1, D19.18, D19.75	the UID versions written as 9 at tag 2609 and 8 at tag 2603 (the clone has no 2603a tag); C18.2 named for the partly replaced D18.32	yes
+QUL2	fold	19	L19.35, D19.142, C19.3, C18.2	'separate shader-cache files' is the report's expectation (D19.142), not shown; written as such	yes
+QUL3	held		L19.23, D19.64, D19.66, S19.6	none	yes
+QVL1	fold	19	D19.21, D19.67, L19.7, S19.9, C19.4, O19.5	none; 'every frame' kept conditional on the driver returning it at each acquire	yes
+QVL2	held		L19.23, L19.12, D19.63, D19.66	none	yes
+QVL3	held		L19.6, L19.26, D19.75, D19.18	none	yes
+QWL1	fold	19	C18.2, L19.35, L19.6, D19.142	the staged line says an export and import empty the caches; the code's import deletes only the user directory and the game-list cache, so only a reinstall restored from an export starts empty	yes
+QWL2	fold	19	C19.9, L19.16, D19.144, O20.18, D19.79	none; the staged 'whatever One UI's defaults give an isGame app' written without the isGame, which Game Mode does not honour	yes
+QWL3	fold	19	D19.40, O19.1, B19.1	none; 'newly created' added from MainActivity.kt	yes
+QYL1	fold	19	C19.1, S19.1, L19.32, L19.41, O19.18, D19.144	none; L19.32's CPU-side reason for a development build named beside the staged conclusion	no: that 2609b lacks these changes rests on the notes, since the clone cannot show 2609b's hotfix branch (as O19.18 asks of the JIT commits)
+QYL2	fold	19	D19.144, C19.6, C5.1, D19.67	none	yes
+QYL3	fold	19	C19.3, L19.19, D19.15, D19.7	none in the step; its data line QYD4 dates 2603 to 11 Mar, the tag reads 12 Mar in UTC (not used here)	yes
+QZL1	fold	19	D19.60, D19.144, D10.27, O19.1	none; the staged 'has broken before' is specified as the NetPlay case the commit fixed	yes
+QZL2	held		L19.30, D19.121, D19.250	none	yes
