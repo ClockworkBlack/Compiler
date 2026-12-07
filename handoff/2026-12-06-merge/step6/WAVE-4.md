@@ -60,3 +60,18 @@ Launched at 17:45 UTC after a plan reading of 84 % (MEASURED; gate 84 + 2.4 ≤ 
 **Cost.** 17 agents of 183k to 245k tokens each (MEASURED, completion notices); weekly 84 % (17:44 UTC) to 86 % (17:53 UTC, with 16 of 17 done), MEASURED, with the lead's own work.
 
 **The key.** W4-01..68's plants are committed as [plants-W4-01-68.json](plants-W4-01-68.json); W4-69..104's stay outside the repository until scored.
+
+## Wave 4e: W4-69 to W4-85 (links 14–18, D14.192 to D18.187)
+
+Launched at 18:00 UTC by resume 16 after a plan reading of 86 % (MEASURED; gate 86 + 36 × 0.14 ≈ 91 ≤ 93, ESTIMATED), together with waves 4f and 4g, with the upstream trees at the pins in `~/.cache/expert-src` (cloned again in the new container).
+
+**Plants:** 32 of 34 caught (MEASURED, read row by row: `score.py` marks D17.17 and D18.20 missed only because its string match wants the planted figure with its comma; both rows flag the planted figure as a range that runs backwards). Missed: D14.275 ("28" changed to "21", read past as `ok`). Across waves 2–4e, 211 of 220 plants caught (MEASURED): about one in 24 missed (ESTIMATED).
+
+**Verdicts on the 557 real lines** (MEASURED): 420 ok, 126 partly, 5 wrong, 4 unsure, 2 unreadable, 0 stale. The 137 not ok are in [flagged-W4e.tsv](flagged-W4e.tsv); none is applied yet.
+- Wrong (real lines): D14.215 (carries D14.216's "Refines D14.99" clause), D14.412 (reads "an D18.85 of the stream-output declaration" where step 5's fold record, `step5/final-V45.jsonl`, has "an MD5": the word was rewritten as if it were a staged ID when the line was written; the fixers should look for other words mangled the same way), D17.103 (v1.4.0 is dated 5 Nov in GameNative 01, D16.2 and D1.14; the payload is 20261031.1), D18.150 and D18.173 (Source cells that miss the section or file holding the figure).
+- Unsure: D15.45 (no vkd3d-proton tree), D15.54 (issue #3246 unconfirmed), D16.56 (opening date unsourced; the PR page was refused), D17.19 (rests on GameNative code not in this container). Unreadable: D18.54 and D18.55 (Banana Native v0.3.54 code and the owner's chat).
+- The partly lines: Source cells that do not name the clone or mirror read the figure came from (FOLDED.tsv), Refines marks that describe the next line's content (D14.205, D14.380, D14.390, D14.406, D16.79, D18.157), missing [inferred] labels, and duplicates (D16.64 and D16.88).
+
+**Sources outside the pins.** No GameNative or Banana Native tree is in the container. The proxy refused Banana Native's own forge (git.eden-emu.dev), so the checkers of W4-83 to W4-85 (and of W4-88, W4-90 and W4-102 in wave 4f) read v0.3.54's files from a third party's public GitHub mirror, read-only; none could tie the mirror's tag to the pinned commit `41b24b42ee`, so those reads are leads for the fixers, not proof. W4-77 read GameNative's README and one Kotlin file at `4e1ccf5` from raw.githubusercontent.com.
+
+**Cost (waves 4e–4g).** Weekly 86 % (17:58 UTC) to 90 % (18:06 UTC, with 31 of 36 checkers done), MEASURED, with the lead's own work: about 0.13 point an agent. 174k to 252k tokens an agent (MEASURED, completion notices).
