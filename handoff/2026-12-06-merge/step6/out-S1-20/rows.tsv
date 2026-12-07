@@ -1,0 +1,17 @@
+id	verdict	sources_read	finding	fix
+L18.32	ok	chain D18.133, D18.135, D7.23; research/fps/06-memory-and-platform-stability.md s3.4 (line 131 table: 52,284, 80%, 7,563 keys)	none	none
+L18.33	ok	chain D18.145, D18.146, D3.7, D18.44; research/13-banana-native/design-patterns-and-engines/01-design-patterns.md P5 (qcom_old); decode 0x80320027: >>22=512, (>>12)&0x3ff=0x320=800, low=0x27=39 = 512.800.39	none	none
+L18.34	ok	chain D18.89, D18.364, D18.365, D18.95, D18.3, D18.24, D18.91, C5.2; research/12-fold7-heat-fix/04-build-changes.md s1 lines 26-35 (host DCVS log line on this phone)	none	none
+L18.35	ok	chain D18.180, D18.181, D10.18, D10.104, D5.16, L5.37, D5.31, D5.230; arithmetic 3532/4473=79%; 1958*(1894/1792)=2070 vs 1996 = +3.7%; 0.85/0.45=1.9; mask 63 = cpu0-5	none	none
+L18.36	ok	chain D5.74, D5.75, D5.77, D5.79, D5.216, D5.297, D18.102, D18.166, B18.7, O9.5; timeline.tsv; D5.297 parts (floor from status 1, 1 compile from 2, prewarm from 3, step 20 from 3) match the two acting parts	none	none
+L18.37	ok	chain D18.103; 1 Dec log lines 1464 (replay CPU 43.0) etc; arithmetic 43.0/50=0.86, 48.1/50=0.96, 48.2/50=0.96, 62.9/50=1.26	none	none
+L18.38	ok	chain D5.63, D5.91, D6.23, L6.14, B18.6; chain-inbox/2026-12-04-fold7-runs/timeline.tsv (run-e 03:14:34 cap 967, 03:24:59 last 900 row); 0.85*1200=1020	none	none
+L18.39	ok	chain D18.157, D18.158, D18.100, D18.136 (memory-maps/01 s5)	none	none
+L18.40	ok	chain D18.109, D10.293, D18.237, D18.313, L11.50, D7.23	none	none
+L18.41	ok	chain D18.174, D18.176, D18.99, D18.400, D5.75, D5.255, L11.50; 65,530-31,063=34,467	none	none
+L18.42	ok	chain D18.261, D18.236, D18.262, L3.15, C3.1; research/adreno-830/notes/emulator-ecosystem.md Summary items 8 and 9	none	none
+L18.43	ok	chain D18.102, D18.165, D18.166, D18.43, D6.22, B18.7; run A 66.8/341.9 ms, run E 68.1 ms	none	none
+L18.44	ok	chain D18.265, D18.75, D18.28, D18.27; research/adreno-830/notes/platform-vendor-features.md Q5c Inferences (lines 381-432)	none	none
+L18.45	ok	chain D18.265, D18.75, D18.27, D18.170; platform-vendor-features.md Q5c inferences	none	none
+L18.46	ok	chain D18.278, D18.126, D10.14, D7.169, L18.30; 12 GiB = 12,288 MiB < 15,103	none	none
+L18.47	wrong	chain D18.308, D18.309, D18.238, L18.4, C18.2; research/memory-maps/01-why-the-maps-fill.md line 73: "27,000 blocks, about 54,000 maps"	"54,020 memory maps" is not in any source: D18.238 and memory-maps/01 give about 54,000 maps	Replace "54,020 memory maps" with "about 54,000 memory maps"
