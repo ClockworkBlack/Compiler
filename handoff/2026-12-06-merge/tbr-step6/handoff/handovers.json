@@ -42,5 +42,16 @@
     "time": "2026-12-07T17:26:32",
     "session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P",
     "from_session_id": "session_01SzSEKuEcYFVKZ8Vps2jqtu"
+  },
+  {
+    "n": 5,
+    "name": "Compiler \u00b7 resume 5 \u00b7 Merge step 6: two full checks of the changed\u2026 \u00b7 opus/high",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-5.md",
+    "format": "document",
+    "model": "opus",
+    "effort": "high",
+    "time": "2026-12-07T17:55:35",
+    "session_id": null,
+    "from_session_id": "session_01SzSEKvTBcnk4RRt64PAJ5P"
   }
 ]
