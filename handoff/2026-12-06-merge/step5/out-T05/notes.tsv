@@ -10,14 +10,12 @@ TAD17	fold	7	D7.35, D7.53, D5.30, D5.193	line numbers moved since 4 Dec (kit mer
 TAD19	fold	18	D5.26, D5.27, C5.9, B18.7	report's 'up to four compiles at once' unquoted in evidence: left out	yes
 TAD20	fold	18	D5.26, B18.8, C5.9	none	yes
 TAD21	fold	18	D5.27, D18.115, B18.8	staged battery figure (under 20 %, not charging) not in the evidence: the report's wording used	yes
-TAD22	fold	18	D5.26, B18.8, C5.9	staged gives `android/README.md`; the evidence names `src/android/README.md` (not written in the cell)	yes
 TAD23	fold	5	B18.7, D5.26, D5.27, C5.9	staged 'lets go 0.05 lower' written as the report's 'below 0.95'; the 45 °C clause left out	yes
 TAD24	fold	18	D5.27, D5.57, D5.251, O9.1	none	yes
 TAD27	hold		C5.13, C5.14, D5.16, L5.37	none	yes
 TAD28	fold	5	D5.37, D5.205, D5.120	none	yes
 TBD1	fold	5	D5.8, D5.137	none	yes
 TBD2	fold	5	D5.209, D5.113, S5.1, D5.237	none	yes
-TBD3	fold	5	D5.237, D5.208, S5.2	none	yes
 TBD4	fold	5	D5.8, TED7 (staged twin)	none	no: staged twin TED7 (batch T07) holds all but '40% larger vapor chamber'; the lead should fold only one
 TBD5	fold	5	D5.8, D5.207, TSD32, TSD33 (staged)	none	no: overlaps staged TSD32/TSD33 (batch T09) in part; the lead should check the twins
 TBD6	fold	5	D5.8, D5.207, D7.55, TSD33, TSD34 (staged)	none	no: overlaps staged TSD33/TSD34 (batch T09) in the Notebookcheck pair; the Solar Bay and CPU pairs are only here
