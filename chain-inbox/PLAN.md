@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**2,118 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**2,081 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -36,10 +36,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `10-phone-platform.2.md` | 57,111 | 57,344 | 233 | **full** |
 | `10-phone-platform.3.md` | 56,356 | 57,344 | 988 | **full** |
 | `10-phone-platform.4.md` | 48,755 | 57,344 | 8,589 |  |
-| `11-gpu-and-qualcomm-driver.md` | 59,728 | 57,344 | -2,384 | **full** |
+| `11-gpu-and-qualcomm-driver.md` | 60,024 | 57,344 | -2,680 | **full** |
 | `11-gpu-and-qualcomm-driver.2.md` | 56,639 | 57,344 | 705 | **full** |
 | `11-gpu-and-qualcomm-driver.3.md` | 55,991 | 57,344 | 1,353 | **full** |
-| `11-gpu-and-qualcomm-driver.4.md` | 23,360 | 57,344 | 33,984 |  |
+| `11-gpu-and-qualcomm-driver.4.md` | 41,714 | 57,344 | 15,630 |  |
 | `12-turnip-and-driver-loading.md` | 58,284 | 57,344 | -940 | **full** |
 | `12-turnip-and-driver-loading.2.md` | 59,295 | 57,344 | -1,951 | **full** |
 | `12-turnip-and-driver-loading.3.md` | 57,873 | 57,344 | -529 | **full** |
@@ -87,8 +87,8 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 8 | 32 | 21 · 9 · 2 | 2026-12-04-queue (19), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
 | 9 | 11 | 3 · 6 · 2 | 2026-12-04-queue-labels (6), 2026-12-04-queue (3), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 43 | 20 · 9 · 14 | 2026-12-04-queue-labels (25), 2026-12-04-queue (6), 2026-12-04-gemini-research (5) | 8,011 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
-| 11 | 138 | 96 · 20 · 22 | 2026-12-04-queue-labels (92), 2026-12-04-queue (37), 2026-12-05-fold7-reads (5) | 33,658 B | 1 | D11.2, D11.3, D11.6, D11.7, D11.8, D11.10, D11.12, D11.13 … |
-| 12 | 363 | 331 · 25 · 7 | 2026-12-04-queue (179), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (78) | 47,969 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
+| 11 | 101 | 62 · 17 · 22 | 2026-12-04-queue-labels (56), 2026-12-04-queue (36), 2026-12-05-fold7-reads (5) | 15,008 B | 1 | D11.6, D11.7, D11.10, D11.12, D11.13, D11.14, D11.18, D11.21 … |
+| 12 | 361 | 329 · 25 · 7 | 2026-12-04-queue (179), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (76) | 47,969 B | 2 | D12.2, D12.3, D12.7, D12.9, D12.10, D12.11, D12.12, D12.13 … |
 | 13 | 242 | 207 · 27 · 8 | 2026-12-04-queue (183), 2026-12-04-queue-labels (47), pool (12) | 26,185 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
 | 14 | 469 | 393 · 54 · 22 | 2026-12-04-queue (438), 2026-12-04-queue-labels (22), pool (8) | 27,564 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 58 | 45 · 10 · 3 | 2026-12-04-queue (29), 2026-12-04-queue-labels (28), pool (1) | 39,718 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
@@ -159,7 +159,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D3.21 | live | KDD20, KJD2, KUD3, KUL1, TKL1, TKO1 … (8) | Banana Native v0.3.54 keeps one pipeline cache file per driver in the game's temporary folder (`vk_pipelines[-<driver>]-fp0.bin`): a custom driver, named by its |
 | C5.13 | replaced | JAO7, KWL1, TAD27, TAL1, TAO3, TAO4 … (8) | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
 | D8.27 | live | NYD2, NYD4, UND1, UNL1, VHD6, VND7 … (8) | The DirectX 12 probe on the phone, 2 Dec, Wine 7014's only run there so far, on the set-up as recorded: GameNative's Wrapper with Turnip Gen8 V30 and VKD3D 3.1. |
-| D11.35 | live | UEL2, UHL7, UJD18, UJD19, UJD20, UJD21 … (8) | Only newer silicon has these: the Adreno 840's 18 MiB of GMEM (830: 12), reg_size_vec4 128 (830: 96), the GMU clock-control flag in Qualcomm's KGSL list, UBWC 6 |
 | D12.10 | live | KCD20, TUD27, UED29, WID18, WJD12, WJD15 … (8) | Mesa's KGSL wait fixes of 8 Oct 2026 ('due to incorrect handling of 0 timeouts we starved GPU') are in Mesa 26.3.0 (9 Nov), with the backported A8xx fix for buf |
 | D12.46 | live | KBD16, KCD21, TWD14, TXD12, WLD17, WMD12 … (8) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
 | D14.1 | live | QFD6, QFD8, QFL1, VED2, VHD15, VMD25 … (8) | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
@@ -170,4 +169,5 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | L14.6 | live | VHD14, VHL1, VHO1, VID3, VIL4, VIO1 … (8) | Caches carry compiles to the next run only within one DXVK version and one driver (2.4.1-gplasync's state cache, 3.x's shader cache, the driver's own), so every |
 | C14.3 | live | JHL1, VHL2, VIL1, VIL2, VOL1, VOL2 … (8) | Turnip, GameNative's default V30, stays the driver for DXVK, for pipeline libraries and a live memory budget; Qualcomm's driver is the Direct3D 11 fallback for  |
 | O19.2 | live | QKL1, QOL1, QTL1, QUD15, QUL2, QUL3 … (8) | NFL Street's three A/Bs, one change per cool session: 2x against 3x, Vulkan against OpenGL, then GPU Driver Default against a current Turnip (S19.3). |
-| D11.7 | live | KLD3, UHD37, UJD4, UJD5, UJD6, UJL1 … (7) | In GB/s at the default request (× 4 bytes × 4 channels): about 76 at 1,050–1,200 MHz, 68 at 832–967, 51 at 734, 34 at 607–660, 25 at 389–525, 22 at 342 and 9 at |
+| D12.15 | live | UHD30, UHL5, UJD11, UJD26, UND6, WMD6 … (7) | The only native mesh path and ray-tracing pipelines for Turnip are airidosas252's patches, built on an X2-90 and partly an Adreno 840, never tried on an A830; t |
+| D12.47 | live | UED35, UED5, UFD12, UFL2, UKD6, UMD6 … (7) | Extracted Qualcomm A8xx drivers: 891.14 (6 Nov 2026, Vulkan 1.3.351; it lacks min-LOD, so DirectX 12 would stay at 11_1) and 891.17 (24 Nov, no profile read); n |

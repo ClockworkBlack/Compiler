@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 344; not cited yet: 82.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 74 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 426; in the chain: 357; not cited yet: 69.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 61 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -363,7 +363,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Takeaway | **not cited yet**; staged as research-adreno-830-link11-04 |
 | · Cited Findings | D10.262, D11.207, D11.208 |
 | · Inferences | **not cited yet**; staged as XAD5 |
-| · Gaps | **not cited yet**; staged as XOD15 |
+| · Gaps | D11.232 |
 | 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58, D11.192, D11.210 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -379,34 +379,34 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 5. Memory system: UBWC, system cache, DRAM, addresses | D11.195 |
+| 5. Memory system: UBWC, system cache, DRAM, addresses | D11.195, D11.212, D11.213, D11.214, D11.215, D11.216, D11.217, D11.218 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
-| · Takeaway | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
-| · Cited Findings | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
-| · Inferences | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
-| · Gaps | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
-| 7. Peak rates at 1.2 GHz | D11.197 |
+| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | D11.219, D11.220, D11.221 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
-| · Takeaway | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
-| · Cited Findings | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
-| · Inferences | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
-| · Gaps | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| 7. Peak rates at 1.2 GHz | D11.197, D11.222, D11.223, D11.224 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | D11.225, D11.226, D11.227, D11.228, D11.229, D11.230 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | · Takeaway | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | · Cited Findings | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | · Inferences | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | · Gaps | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | What the Fold 7 can use | **not cited yet**; staged as XOD11 |
-| Contradictions with the repository | **not cited yet**; staged as UJD25, UJD26 |
-| Dead ends | **not cited yet**; staged as UKD1, UKD2, UKD3 |
+| Contradictions with the repository | D11.231 |
+| Dead ends | D11.233, D11.234, D11.235 |
 | Open questions | **not cited yet**; staged as XOO1 |
 | Sources | **not cited yet** |
 
@@ -429,19 +429,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Memory and sparse | M15.2 |
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
-| Other tables | D11.112 |
-| · Stock driver builds on Adreno 830 phones, oldest first | (by its parent section) |
+| Other tables | D11.112, D11.239 |
+| · Stock driver builds on Adreno 830 phones, oldest first | D11.236, D11.237, D11.238 |
 | · Limits | D11.21, D11.22 |
 | · Memory | (by its parent section) |
-| · Formats (.64.8; .39 inferred the same, claim 17) | (by its parent section) |
+| · Formats (.64.8; .39 inferred the same, claim 17) | D11.240, D11.241 |
 | · The VK_QCOM extensions | D11.20 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
-| · Driver defects reported in 2026 on Samsung's newer builds | (by its parent section) |
+| · Driver defects reported in 2026 on Samsung's newer builds | D11.242, D11.243, D11.244 |
 | · The update path | (by its parent section) |
 | What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | (the file as a whole) |
 | Dead ends | (the file as a whole) |
-| Open questions | (the file as a whole) |
+| Open questions | D11.245, D11.246 |
 | Sources | (the file as a whole) |
 
 ### notes/translation-layers.md

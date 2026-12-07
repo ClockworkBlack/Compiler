@@ -477,21 +477,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 - **Labels used:** [doc] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 9 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 8 data, 4 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
 - **Title:** research/adreno-830, link 11: the silicon note's memory, fixed-function, peak-rate and generation sections
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 26 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-06.md
 
 - **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
-- **Labels used:** [F7-other] [8E] [doc] [lead]
+- **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 14 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link12-01.md
 

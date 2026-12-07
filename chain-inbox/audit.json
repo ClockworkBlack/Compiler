@@ -22668,35 +22668,10 @@
    "from": ""
   },
   {
-   "id": "XOD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.46: compare before folding in"
-   ],
-   "text": "Three Adreno 830 facts rest on weak sources: its N3E process node on a TechInsights page title only; the SKU code `FC_AC` meaning part SM8750-AC on matching suffix and clock alone (no document); its 1,536 ALU count on no primary source.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Gaps\"",
-   "belongs_to": "link 11; caveats to D11.46's bin and any ALU-based throughput figure",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.46"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22721,7 +22696,7 @@
    "id": "XOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:47",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22743,7 +22718,7 @@
    "id": "XOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22764,7 +22739,7 @@
    "id": "XOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22785,7 +22760,7 @@
    "id": "XOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:55",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22802,7 +22777,7 @@
    "id": "XOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:56",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32922,35 +32897,10 @@
    "from": ""
   },
   {
-   "id": "UHD37",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.7: compare before folding in"
-   ],
-   "text": "KGSL's `gen8_0_1` lists four DDR channels and a 32-bit bus width (`num_ddr_channels = 4`, `bus_width = 32`, master, read 4 Dec 2026); the GB/s figures that multiply by 4 channels rest on these.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Takeaway",
-   "belongs_to": "link 11; adds to D11.7 ('per channel' stays the note's reading)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "UHL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32973,7 +32923,7 @@
    "id": "UHL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32994,7 +32944,7 @@
    "id": "UHL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33020,7 +32970,7 @@
    "id": "UHL7",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33042,7 +32992,7 @@
    "id": "UHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33062,190 +33012,10 @@
    "from": "phone"
   },
   {
-   "id": "UJD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.39: compare before folding in"
-   ],
-   "text": "The SM8750's UBWC set-up in three sources: Linux's `ubwc_config.c` (master, read 4 Dec 2026) maps `qcom,sm8750` to UBWC 5.0 with highest bank bit 16 (`ubwc_5_0_hbb16`; the SM8650 and X1E80100 get UBWC 4.0); Qualcomm's KGSL `gen8_0_1` (master) has `.highest_bank_bit = 16` and `.mal = 32`; Samsung's `sun-gpu.dtsi` (Galaxy S25+ tree, 72b1dfe) has `qcom,ubwc-mode = <5>` and `qcom,min-access-length = <32>`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.39 (UBWC 5): the bank bit and minimum access length that go with it",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.39"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.37, L11.20: compare before folding in"
-   ],
-   "text": "Qualcomm's \"Adreno GPU on Mobile: Best Practices\" (last published 22 Sep 2026) lists where its driver does not use UBWC: compute shaders, `VK_IMAGE_TILING_LINEAR`, any CPU read-back from the GPU (`VK_EXT_host_image_copy` included), `VK_KHR_fragment_shading_rate`, `VK_EXT_fragment_density_map`, aliased images, mutable-format images and sparse residency of any kind; D16, D24_S8 and D32 depth formats can be compressed.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.37 and L11.20 (\"keep UBWC on\"): what turns it off on the system driver; Turnip's own rules are staged as WRD1",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.37",
-    "L11.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.6, D11.8: compare before folding in"
-   ],
-   "text": "Samsung's `sun-gpu.dtsi` (Galaxy S25+ tree, 72b1dfe; read 4 Dec 2026) lists the GPU's 12 DDR request levels, each `MHZ_TO_KBPS(MHz, 4)`: 0; 200, 547 and 1,353 (LowSVS); 1,555, 1,708 and 2,092 (SVS); 2,736 (NOM, index 7) and 3,187 (NOM); 3,686 (TURBO); 4,224 (TURBO_L1); 4,761 MHz (TURBO_L3, index 11). The GPU's power controller's own DDR vote, `qcom,gmu-perf-ddr-bw`, is 1,555 MHz.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.6 (the per-step requests are rows of this table) and D11.8 (the performance-mode bit starts at the first NOM level, 2,736 MHz)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.6",
-    "D11.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.7: compare before folding in"
-   ],
-   "text": "Qualcomm's Snapdragon 8 Elite brief (©2024) promises \"dual-channel LP-DDR5x memory, up to 5.3GHz\" and \"Up to 24 GB\"; the SM8750-3-AB brief says \"LP-DDR5x memory, up to 5300 MHz\". Qualcomm's KGSL counts 4 DDR channels for the 830 (`num_ddr_channels = 4`, bus width 32), so the two count different things.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.7 (the 5,300 MHz ceiling and the 4-channel reading)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.7: compare before folding in"
-   ],
-   "text": "Linux's `a8xx_catalog.c` (master, read 4 Dec 2026) gives the 830's ACV interconnect `perfmode_bw = 10687500`, which equals 2,736 × 4 × 1,000,000 ÷ 1,024, KGSL's `acv_perfmode_ddr_freq = MHZ_TO_KBPS(2736, 4)` (read the same day): the kernel's own units fit the note's reading that each DDR request is the clock × 4 bytes per channel.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Inferences",
-   "belongs_to": "link 11; supports D11.7's \"per channel\" reading, which D11.7 calls the note's own",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.7, D12.8: compare before folding in"
-   ],
-   "text": "Frame-buffer traffic on the Adreno 830 at the inner screen (2184×1968) and 60 fps, worked from the note's assumptions: a tiled frame that stores only its colour target costs 1.03 GB/s (1.4 % of 76 GB/s; tiled frames 1–5 %), direct rendering with overdraw 2 about 8.25 GB/s (11 %), and MSAA 4x in direct mode about 38 GB/s (50 %).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Inferences",
-   "belongs_to": "link 11; adds to D11.7 (bandwidth by step) and D12.8 (DXVK and VKD3D-Proton render directly on Turnip); overlaps UHD14 (the upper-bound frame-buffer traffic at 2184×1968: 1.03 GB/s tiled, 8.25 GB/s direct at 60 fps)",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.7",
-    "D12.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35, D11.39: compare before folding in"
-   ],
-   "text": "Qualcomm's KGSL `gen8_0_1` entry (master, read 4 Dec 2026) holds `uche_gmem_alignment = SZ_64M`, an address alignment, and no size for the UCHE, the GPU's L2 cache; the note found no UCHE, L1, texture-unit, render-output or integer-rate figure in KGSL, Linux, Mesa or any public page.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Gaps",
-   "belongs_to": "link 11; a gap beside D11.35 and D11.39",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35",
-    "D11.39"
-   ],
-   "from": ""
-  },
-  {
    "id": "UJD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33268,62 +33038,10 @@
    "from": ""
   },
   {
-   "id": "UJD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.39: compare before folding in"
-   ],
-   "text": "Qualcomm's overview (22 Sep 2026) says \"Adreno GPUs support both HDR and LDR profiles for ASTC\" and lists \"BC - Block Compression (for DirectX)\" among its texture compressions.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.39; see UKL1 in slice `research-adreno-830-link11-06` (the stock driver's format table lists no ASTC HDR format)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.39"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C12.8, D12.73: compare before folding in"
-   ],
-   "text": "Qualcomm's spec sheets (22 Sep 2026) for ray tracing on A8x: \"The optimal ray query subgroup size on A8x is 64\"; acceleration-structure builds per call \"On A8x, this number is 32\"; a 128-bit BVH texture format.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
-   "belongs_to": "link 11; context for D12.73 (V30 most likely offers ray queries) and C12.8",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "C12.8",
-    "D12.73"
-   ],
-   "from": ""
-  },
-  {
    "id": "UJD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33348,7 +33066,7 @@
    "id": "UJD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33371,284 +33089,10 @@
    "from": ""
   },
   {
-   "id": "UJD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.24, L11.23: compare before folding in"
-   ],
-   "text": "Qualcomm's spec sheets (22 Sep 2026) on mesh shaders: `requiredSubgroupSize` \"On A7x and A8x, this number is 64\", and a slowdown \"every time a mesh shader payload exceeds a multiple of 32kB\". No shipping driver gives the 830 a native mesh path.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
-   "belongs_to": "link 11; context for D11.24 and L11.23 (mesh work through compute on the 830)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.24",
-    "L11.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L11.20: compare before folding in"
-   ],
-   "text": "Qualcomm's best practices (22 Sep 2026): \"Adreno's scalar architecture can be twice as power-efficient and deliver twice the performance while processing a fragment shader – if that fragment shader uses medium-precision 16-bit floating point (mediump)\"; generic Adreno guidance, not A8xx-specific (quote read in the silicon fact-check, C28).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Cited Findings",
-   "belongs_to": "link 11; adds to L11.20 (coding for the system driver); staged again as UHD6",
-   "links": [
-    11
-   ],
-   "touches": [
-    "L11.20"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's Snapdragon 8 Elite brief (©2024) claims \"40% Adreno GPU performance improvement and 40% greater power efficiency\" over the previous generation.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Cited Findings",
-   "belongs_to": "link 11; context only (no device, no test named)",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UJD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.2, D11.3: compare before folding in"
-   ],
-   "text": "Notebookcheck's news of 23 Jan 2025 (modified 5 Oct 2026): the \"for Galaxy\" part, SM8750-AC, gets \"a 100 MHz boost to 1,200 MHz\", \"up to 9% faster\", and early Geekbench 6.3 Vulkan results of a Galaxy S25 show \"upwards of a 6% lead\" over the standard part.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.2 and D11.3 (the 1,200 MHz part)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.2",
-    "D11.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "If the aggregators' 1,536 lanes hold, the 830's FP32 peak is 1,536 × 2 FLOP × 1.2 GHz = 3.69 TFLOPS at 1,200 MHz and 3.38 at 1,100 MHz; HMC-Tech's 3.38 TFLOPS is that 1,100 MHz figure, while CPU-Monkey's 1.79 TFLOPS at 1.10 GHz implies about 814 lanes, which fits no driver data (6 SPs). FP16 at twice the rate would be about 7.4 TFLOPS, but Mesa ties the faster 16-bit rate to 128-wide waves, which the A8xx lacks.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Inferences",
-   "belongs_to": "link 11; gives TXD16 (report 10's unsourced 3.69) its working; XOD15 and XPD27 hold the weak inputs",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UJD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35, D11.36: compare before folding in"
-   ],
-   "text": "Qualcomm's KGSL (master, read 4 Dec 2026): the Adreno 750 (`gen7_9_0`) has 3 MiB of GMEM, the AQE, LPAC and DMS, but neither CLX nor thermal mitigation in its power controller (GMU), AQE firmware `gen70900_aqe.fw` and a 4,208 KiB preemption context record; the 830 (`gen8_0_1`) adds `ADRENO_CLX` and `ADRENO_GMU_THERMAL_MITIGATION`, 12 MiB and a 13,536 KiB context record.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.35 and D11.36 (what the 830 has against its neighbours)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35",
-    "D11.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35, D11.52: compare before folding in"
-   ],
-   "text": "Mesa at the pin: the Adreno 750 entry (`[a7xx_base, a7xx_gen3]`) has 3 MiB of GMEM, 6 CCUs and tiles of at most 2,016×2,032 px; the 830 (`a8xx_gen1`) has 12 MiB, 6 CCUs, tiles of up to 16,416×16,384 px and 128 KiB of direct-mode colour cache per CCU against `a7xx_base`'s 64 KiB.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.35 and D11.52; overlaps WSD30 (Mesa's Adreno 830 entry: 12 MiB of GMEM, 6 CCUs, tiles up to 16,416×16,384)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35",
-    "D11.52"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35: compare before folding in"
-   ],
-   "text": "The Adreno 840 in its drivers beyond D11.35: Mesa at the pin gives `a8xx_gen2` 192 KiB of direct-mode depth cache per CCU (the 830's `a8xx_gen1` 256 KiB) and no fragment texture prefetch, and lists a \"2 slice configuration of a840\" with 12 MiB and 4 CCUs beside the 3-slice 18 MiB, 6-CCU part; KGSL gives both 840 entries (`gen8_2_0`, `gen8_2_1`) GMU-based clock control and the AQE firmware `gen80200_aqe.fw`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.35",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.35: compare before folding in"
-   ],
-   "text": "Qualcomm's Snapdragon 8 Elite Gen 5 brief (Rev B): \"Adreno HPM, provides 18 MB of dedicated memory\", Tile Memory Heap and Mesh Shading as new, \"23% increase in overall performance and a 20% reduction in power consumption\", part numbers SM8850-AC and SM8850-1-AD.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.35 (the 840's brief)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.35"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.3, D11.35: compare before folding in"
-   ],
-   "text": "TweakTown (about 25 Sep 2025): \"The Adreno 840 has a maximum GPU clock of 1.20GHz, up 100MHz from the Adreno 830\", that is the standard 1,100 MHz 830; the Fold 7's \"for Galaxy\" 830 already tops at 1,200 MHz (D11.3). TechTimes (23 Sep 2026) puts the 8 Elite Gen 5 on N3E.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.3 and D11.35 (the 840's gain is not clock against this phone)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.3",
-    "D11.35"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UJD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: B11.5",
-    "touches B11.5, D11.27: compare before folding in"
-   ],
-   "text": "Qualcomm's spec sheets (22 Sep 2026): \"A8x: On a deferred rendering implementation, we were able to achieve an over 29% bandwidth reduction using VK_QCOM_tile_memory_heap.\"",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
-   "belongs_to": "link 11; adds to D11.27 and B11.5 (Tile Memory Heap only on 891.14, rejected for the system driver)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "B11.5",
-    "D11.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "UJD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33666,36 +33110,10 @@
    "from": ""
   },
   {
-   "id": "UJD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.2, D11.3: compare before folding in"
-   ],
-   "text": "Notebookcheck's Adreno 830 page (published 26 Oct 2024, modified 29 May 2025) gives \"1100 (Boost) MHz\" and \"three slices with 1.1 GHz each. All slices can jointly access 12 MB L2 cache\": the 12 MB is the GMEM tile memory, not an L2, and the page lists the \"for Galaxy\" part at 1,100 MHz although Samsung's tree and Notebookcheck's own news say 1,200 (quotes read in the silicon fact-check, C29 and C43).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Contradictions with the repository\"",
-   "belongs_to": "link 11; adds to D11.2 and D11.3 (an aggregator to discount)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.2",
-    "D11.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "UJD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33719,192 +33137,10 @@
    "from": ""
   },
   {
-   "id": "UJL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's \"dual-channel\" and KGSL's four channels count different things; the GPU's requests use the driver's four, so D11.7's 76 GB/s top stands, and Qualcomm's 5,300 MHz is a ceiling for the part, not the Fold 7's grade.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (D11.7)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.7"
-   ],
-   "from": "UJD4, UJD5, D11.7"
-  },
-  {
-   "id": "UJL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the phone's own driver, variable-rate shading and sparse images both cost UBWC compression, so a game or runner should use them only where the saving beats the lost compression; under Turnip the rules differ (WRD1).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 (C11.12)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.12",
-    "L11.20"
-   ],
-   "from": "UJD2, UJD12, L11.20"
-  },
-  {
-   "id": "UJL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The 1,200 MHz part can be at most 9 % faster than the 1,100 MHz part by clock (1,200 ÷ 1,100 = 1.09), and the early Geekbench Vulkan lead of about 6 % fits that; a GPU-bound gain from the \"for Galaxy\" bin is a clock gain, nothing more.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.3"
-   ],
-   "from": "UJD16, D11.3"
-  },
-  {
-   "id": "UKD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An AnandTech forum post puts the Snapdragon 8 Elite's GPU at about 23 mm² from die shots; the note did not check it, and no other source gives the area.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Dead ends\"",
-   "belongs_to": "link 11; no chain line gives the die area; needs a die analysis the note could not open (TechInsights showed only a title)",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UKD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.7: compare before folding in"
-   ],
-   "text": "Search snippets quote 10.7 Gbps (GSMArena) and 8.5 Gbps (SamMobile) memory speeds for other Galaxy phones; they disagree, and neither is for the Fold 7, whose memory grade no source read gives.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Dead ends\"",
-   "belongs_to": "link 11; leaves D11.7's unknown memory grade open; needs Samsung's own specification for the SM-F966U1",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Geekbench search snippet calls the GPU a \"12-compute-unit Adreno 830\"; Mesa and KGSL give 3 slices and 6 shader processors, and the snippet was not opened.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Dead ends\"",
-   "belongs_to": "link 11; context for XOD15 (the unsourced 1,536 lanes)",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UKD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.17: compare before folding in"
-   ],
-   "text": "FauxVkDB holds ten stock Qualcomm builds for the Adreno 830 (GPU page, read 3 Dec 2026), by build date: 0fd63a2c96 (2 May 2025; a nubia NX789J on Android 15, 512.800.40), 2fbb164246 (1 Jul 2025; an AYANEO Pocket FIT Elite), e4a2ccdb56 (21 Jul 2025; a Galaxy S25 Ultra, 512.800.1, compiler .36), 4e394f1848 (30 Jan 2026; HONOR Magic V5), 208ca19915 (6 Feb 2026; POCO F7 Ultra, Xiaomi 15), 3967b80d3b (12 Feb 2026), f61dec9117 (26 Mar 2026), a97e8c1cc4 (8 May 2026; 512.800.74), b8f3a6b392 (11 Jun 2026; OnePlus 13 and 13s) and 0603ba43d2 (22 Jun 2026); the phones named are the note's (hashes, dates and decodes read in the stock-driver fact-check, rows stock-driver-07, -08, -15, -16).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Stock driver builds on Adreno 830 phones, oldest first\"",
-   "belongs_to": "link 11; names D11.17's ten builds; this phone's 4316f069ec of 25 Apr 2025 is older than all of them",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.25, D11.30: compare before folding in"
-   ],
-   "text": "FauxVkDB's extension counts for these builds mix Android versions, because Android's loader adds its own: 163 for 0fd63a2c96 on Android 15 (report #264), 164 for e4a2ccdb56 and 165 for f61dec9117 on Android 16 (#279, #829), 171 for a97e8c1cc4 on Android 17 (#3680); builds can be compared only within one Android version (stock-driver fact-check, further finding 1).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Stock driver builds on Adreno 830 phones, oldest first\"",
-   "belongs_to": "link 11; adds to D11.25 and D11.30",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.25",
-    "D11.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "UKD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33928,162 +33164,10 @@
    "from": ""
   },
   {
-   "id": "UKD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.21, L11.10: compare before folding in"
-   ],
-   "text": "One UI 9's driver (0603ba43d2) on 12 GB phones reports heap 0 of 10.85 GiB (device local), heap 1 of 4.00 GiB (device local, used only by the protected memory type) and 9 memory types; heap 0 follows the phone's RAM: 14.75 GiB (15,104 MiB) on a OnePlus PKR110 with 15,104 MB of RAM under a97e8c1cc4 (quotes read in the stock-driver fact-check, rows stock-driver-33, -39, -40, and further finding 10).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Other tables\", under Memory",
-   "belongs_to": "link 11; adds to D11.21 and L11.10: the heap equals RAM on every stock build, as this phone's 15,103 MiB heap does",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.21",
-    "L11.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.25, D11.39: compare before folding in"
-   ],
-   "text": "One UI 9's driver (0603ba43d2, FauxVkDB's June profile; .39 inferred the same) samples and filters all 16 BC1–BC7 formats natively, the 10 ETC2/EAC formats and 28 ASTC LDR formats (4×4 to 12×12), with no ASTC HDR (SFLOAT) or 3D ASTC rows; D24_UNORM_S8_UINT is a depth attachment without storage; R8G8B8_UNORM is usable only in linear tiling and R32G32B32_SFLOAT only in buffers; 54 formats are usable as storage images.",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Formats (.64.8; .39 inferred the same, claim 17)\"",
-   "belongs_to": "link 11; adds to D11.39 (BC native) and D11.25 (formats unchanged across builds)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.25",
-    "D11.39"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.32, O11.11: compare before folding in"
-   ],
-   "text": "Bevy on a Galaxy S25 Ultra (SM-S938B) with 0603ba43d2: GPU preprocessing with indirect draws failed in 9 of 42 launches against 0 of 42 with CPU preprocessing and direct draws (p ≈ 0.0024), an earlier series 17 of 87 against 0 of 87, and \"PreprocessingOnly\" 0 of 30; Bevy now turns GPU preprocessing off on Adreno 800-series with Vulkan and does not claim to know the cause (bevy #26691, 27 Nov 2026; quotes read in the stock-driver fact-check, row stock-driver-64).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Driver defects reported in 2026 on Samsung's newer builds\"",
-   "belongs_to": "link 11; adds to D11.32 and O11.11",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.32",
-    "O11.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.32: compare before folding in"
-   ],
-   "text": "On another owner's Galaxy Z Fold 7 with 0603ba43d2 (orbis issue #23, 4 Nov 2026, marked AI-assisted), a WebGPU cull shader gave all-zero indirect draw arguments in Brave (Chrome 156) and Samsung Internet 30, while the page worked on a moto g in Chrome 156 and in desktop Chrome 156; the fix removed function-scope arrays (quotes read in the stock-driver fact-check, row stock-driver-65).",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Driver defects reported in 2026 on Samsung's newer builds\"",
-   "belongs_to": "link 11; adds to D11.32 (the work-around)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FauxVkDB's June profile of 0603ba43d2 passes 68 of 69 checks; the one failure, `core.copy_wide_row_length`, fails on all ten stock 830 builds and on 21 of the 24 custom drivers in its matrix (three faux123 Turnip builds pass); FauxVkDB does not describe the check (quote read in the stock-driver fact-check, row stock-driver-36).",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Open questions\"",
-   "belongs_to": "link 11; no game of the owner's is shown to use wide-row copies",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UKD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.43: compare before folding in"
-   ],
-   "text": "FauxVkDB's checks of 0603ba43d2 pass both `VK_EXT_color_write_enable` colorWriteEnable and `VK_KHR_shader_atomic_int64` shaderBufferInt64Atomics (\"Confirmed\", 9 reports), the two features Eden turns off on Qualcomm's driver (quotes read in the stock-driver fact-check, row stock-driver-57).",
-   "labels": [
-    "[F7-other]",
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Open questions\"",
-   "belongs_to": "link 11; adds to D11.43: Eden's two flags look outdated on the 2026 build; .39 untested",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.43"
-   ],
-   "from": ""
-  },
-  {
    "id": "UKD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34108,7 +33192,7 @@
    "id": "UKD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34133,7 +33217,7 @@
    "id": "UKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34157,7 +33241,7 @@
    "id": "UKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -52860,7 +51944,7 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 74,
+   "staged": 61,
    "nothing to fold in": 8
   },
   "research/fps": {
