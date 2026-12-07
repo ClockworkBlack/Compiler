@@ -1,0 +1,5 @@
+id	decision	sources_read	why	outside
+D14.114	edit	mesa tu_device.cc:243,614 at pin d6cc2dc2e4 (no maintenance10); chain D14.48	'which Turnip lacks' reads as both features; Turnip has dynamicRenderingLocalRead and lacks only maintenance10	
+D14.185	edit	dxvk_shader.cpp:279-302,781-786 at 736e80be; expert/dxvk/04 line 231; chain L14.58	the identifier try runs only on a library compiled before (compiledBefore); L14.58 ('a library rebuild skips SPIR-V') still holds	
+D14.261	edit	dxvk src/util/log/log.cpp:52-53 at 736e80be	prefixes are padded with two spaces after info and warn, three after err; the cell wrote one	
+D14.265	edit	dxvk log.cpp:52-53; expert/dxvk/01 line 267	filter written with one space while saying two; source greps 'info:  (DXVK|Vulkan)'	

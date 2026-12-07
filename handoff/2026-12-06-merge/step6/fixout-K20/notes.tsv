@@ -1,0 +1,2 @@
+id	decision	sources_read	why	outside
+D20.39	edit	chain-inbox/2026-12-04-fold7-runs/timeline.tsv recomputed per run, scene (cycles > 40 k = porch), cap; D5.81	Cycles figures all match; GPU ms rises 1.55 (porch, 734) to 1.67 (porch, 660) and 1.71–1.84 (house, 660–607), not 'nearly doubles'	

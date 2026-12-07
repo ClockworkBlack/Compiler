@@ -21,13 +21,14 @@ c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
 660855e325df5a3ec0229b4935d1c3b839a15ab398f7d9639ca381064c478757  handoff/ROOT
 4d53612187d5e3d62d35a322fc52164d32132f6112e3c5d3045be4d52d7ff24d  handoff/SEALED
 13127de3ca097d83619b33efd6d36749fef7123a8a773a78c06d5ee1a7e69e48  handoff/checks/step-1.txt
-30abd099da5a32df2bd81242f15e51e5f8426d7acd30e94c4ed6e65319cf3945  handoff/context/decisions.md
+c2a67a7dd25c0dfe8343d6fd7f11b6975ba76ec66141b850a09f33b2fb235a5a  handoff/context/decisions.md
 0896db6cb7787410f2880387c36484890d721f8961360d9cd09380c624221baa  handoff/context/request.md
-7997bee2ef9a9fd82bf3fc39f473ff75b3cdb999ed15c546faca23930db06671  handoff/handovers.json
+fd9bd28776f040e2615d0af280b5ca420e0828cb305467598c6c65f100e55eb5  handoff/handovers.json
 274ab6b955c0d5eb33181e93e0dfe9b5d956ebda722ec6cbaf6366c816fa2843  handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-6.md
 e026d93370ab42bc731bfd89bf9e6e585cf33a8be21be5a45ab3a0cb4e60a39f  handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-7.md
 ffba967e398b9edf48e0244b52e1a5cc90c20e05ee19895187f2cdcc2c1e1a50  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-1.md
 108000490a8ac310e0d39c9b622cc7390a82c7c76f7f0a34c97063215f91c7e7  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-10.md
+f27f7b98bf9c8e37e3e6ce836272d40b8f22fd8242a0672bd65a7a73e528ca41  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-11.md
 17c21045e5d7a7a2dca8620bdef710ae504b931db62ac2747ba18ce48f1292d9  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-2.md
 4533513e4b14bd8d55bd86ec3c2c57a43da2cf8f5cbf3d5eaa0b5b1c370f8c29  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-3.md
 b48a4f44991fc3e6c7272169523ce7d0df94174749c01dbb31f20c1e2d591778  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-4.md
