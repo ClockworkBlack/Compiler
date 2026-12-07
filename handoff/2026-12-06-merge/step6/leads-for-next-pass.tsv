@@ -1,3 +1,4 @@
 L3.22	found by fixer G06	"Nothing in the driver world changes run A (O9.2)": stale the same way as L12.74 (run A has run)
 O13.1	found by fixer G06	its title still asks for the kernel and page size, read on 3 and 5 Dec (D10.58, D10.172); only /dev/ntsync is unread
 L18.47	held by fixer G10	"8-22 s every run" rests only on D18.308, whose verify row quotes no compile time; read Banana Native v0.3.54 docs/reference/memory.md line 512
+L18.10	stale	H05 fixer: L18.10 still calls the panel rate "unknown"; D18.73 answers it for the inner screen (not resting on O18.1, so not edited in wave 3)
