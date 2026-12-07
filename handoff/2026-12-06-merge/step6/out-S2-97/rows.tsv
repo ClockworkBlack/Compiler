@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D18.133	ok	fps/06 s3.4 table and bullets; chain D10.166, D7.23	none	none
+D18.134	ok	fps/06 s3.4 table (S25 row), D7.23	none	none
+D18.135	ok	fps/06 s3.4 table; memory-maps/03 session table lines 77-78; chain D5.12	none	none
+D18.136	ok	fps/06 s3.4; memory-maps/01 s5; memory-maps/03 six readings (18,271/31,694=58 %; kgsl 3,613 at 94.8 s)	none	none
+D18.137	ok	cross-framegen-upscaling.md Claims 01-04, 07; verify.md framegen-upscaling-01, -04	none	none
+D18.138	ok	cross-framegen-upscaling.md Claims 05-06	none	none
+D18.139	ok	cross-framegen-upscaling.md Claim 11; verify.md framegen-upscaling-11	none	none
+D18.140	ok	cross-framegen-upscaling.md Claims 12-13	none	none
+D18.141	wrong	cross-framegen-upscaling.md Claims 19 and 22	Claim 22 gives GPU time 34-37 ms against 38-41 ms; the row says 34-31	(34-37 against 38-41 ms)
+D18.142	ok	cross-framegen-upscaling.md Claim 21	none	none
+D18.143	ok	cross-framegen-upscaling.md Claim 25	none	none
+D18.144	ok	turnip-adreno830/03 section 2 (line 55-56); chain D16.13	none	none
+D18.145	partly	13/design-patterns P5 (lines 51-52); STALE-FIXED.md line 454	The report says only that Orbitals' profile has no recommend row (v0.3.54 41b24b42ee); nothing cited says Orbitals' README names no Qualcomm driver	Delete "and its README names no Qualcomm driver" (or cite where the README was read)
+D18.146	ok	evidence/L4 line 27 (vka_pso.c:1316 DM_VK_PREWARM, V.qcom_old ? 0 : 4); chain D5.11, D18.44; log 1 Dec line 365	none	none
+D18.147	partly	13/design-patterns P5 line 51	The report paraphrases the README ("a game with a recommendation for your phone shows it at the top of its ... page, where one tap applies it"); the row puts different words in quotation marks as the README's own, and the report says the per-game README, not the app README	Remove the quotation marks: Banana Native's per-game README (v0.3.54) says, in the report's paraphrase, that a game with a recommendation for your phone shows it at the top of its ... page and one tap applies it
+D18.148	ok	logs 2026-12-03 title-warmup line 501; run-a2 line 494 (3,294 of 3,484, 3.5 s, 7 left out)	none	none
+D18.149	ok	1 Dec log lines 44, 366, 390 (frame 1 at 11.73 s, 449.6 ms; 424.3 ms pipeline)	none	none
+D18.150	ok	1 Dec log lines 1, 58, 60	none	none
+D18.151	ok	heat-at-start lines of the five logs (2 Dec l47 status 2; 3 Dec l48 0.77/35 C; run A l46 0.73; run E l47 0.60; A2 l48 0.67); 1 Dec log has none	none	none
+D18.152	ok	2 Dec log lines 47, 362-364, 1249	none	none
+D18.153	ok	2 Dec log lines 362-364, 398 (frame 1 at 12.02 s), 1249, 1070 (77.39 s), 1296-1302 (background about 86 s), pace lines (700-790 draws near frames 1033-1110)	none	none
+D18.154	ok	six logs grep: no 'speculative pipeline compiles'; 2 Dec log line 1158 (31648 of 65530)	none	none
+D18.155	ok	run A log lines 460, 2716-2717; run E log lines 465, 1389-1390; max counts 33,878 and 33,489; 50-51 % lines	none	none
+D18.156	wrong	1 Dec log lines 384, 1124, 1236, 1487 and the 'read in' figures	Line 1236: 'dm-lfthreads' 0.10 s of 2.09 s CPU in 4.1 s; the row says 0.50 s (0.10/4.1 s is the 2.4 %)	the thread sampler `dm-lfthreads` 0.10 s of CPU in 4.1 s, 2.4 % of a core (line 1236)
+D18.157	ok	memory-maps/01 s5 kgsl table; 1 Dec log lines 301-1488	none	none
+D18.158	ok	memory-maps/01 s5; memory-maps/03 six readings (639/980, 991/1583, 1177/1722, 2006/1768, 2236/1875; +829 blocks)	none	none
+D18.159	ok	memory-maps/01 s5 bullets	none	none
+D18.160	ok	five logs lines 361/358/356/357/356	none	none
+D18.161	ok	five logs prewarm list and long-compile lines	none	none
+D18.162	ok	arithmetic: 85 %, 7.5 %, 0.065 %; 2 Dec log line 1211 (131,687,748; 0.31 %)	none	none
+D18.163	unsure	evidence/L5 line 141, 146 (packing.md:404 and about 14 minutes only); sources.md L5; grep of research/kit/banana	Cited sources give only the 14-minute claim, at packing.md:404 not line 303; no file here holds 'up to about 3,300 a minute' or the 'after the fix' wording, and the upstream file is not in the repository	Confirm line and quote at upstream packing.md v0.3.54, or cite evidence/L5 and packing.md:404 and drop the 3,300 figure
+D18.164	unsure	evidence/L5; sources.md L5; grep of research/kit/banana	No file here holds '2 h 13 min', 'about 770 to about 130 shaders a minute' or packing.md line 300; cited sources do not contain them; upstream file not available	Confirm at upstream packing.md v0.3.54 or cite where read
+D18.165	ok	five logs: last 'pipelines up to frame' lines 1413/1266/1715/17329/14472, frame-path counts (2 Dec 1/156/161), line 30 DM_VK_PSO_ASYNC=2; thermal-governor-design (c)	none	none
+D18.166	ok	five logs: 'pipeline made in the background' lines (11, 1, 0, 2, 1) and draws skipped waiting (run A 5)	none	none
+D18.167	ok	1 Dec log lines 1467-1478; evidence/W4 lines 111, 174	none	none
