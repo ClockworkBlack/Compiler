@@ -142,26 +142,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | (the file as a whole) |
 | 2. Map | (the file as a whole) |
 | 3. Back-end selection and start-up | (the file as a whole) |
-| 4. Threads, queues and where the CPU waits | (the file as a whole) |
-| · 4.1 Threading modes | (the file as a whole) |
-| · 4.2 AsyncRequests: the CPU thread's way in | (the file as a whole) |
-| · 4.3 Where the CPU or the video thread waits | (the file as a whole) |
-| 5. The abstract graphics interface | (the file as a whole) |
+| 4. Threads, queues and where the CPU waits | (inside it) |
+| · 4.1 Threading modes | D19.284 |
+| · 4.2 AsyncRequests: the CPU thread's way in | D19.285 |
+| · 4.3 Where the CPU or the video thread waits | D19.286, D19.287, D19.288, D19.289, D19.290 |
+| 5. The abstract graphics interface | (inside it) |
 | · 5.1 AbstractGfx | (the file as a whole) |
 | · 5.2 The resource objects | (the file as a whole) |
-| · 5.3 The vertex manager contract | (the file as a whole) |
+| · 5.3 The vertex manager contract | D19.291 |
 | · 5.4 Capability flags and how features are gated | (the file as a whole) |
-| 6. Configuration: latching and change bits | (the file as a whole) |
+| 6. Configuration: latching and change bits | D19.292, D19.293, D19.294 |
 | 7. Batching and draw submission | (the file as a whole) |
 | 8. Shaders and pipelines | (inside it) |
-| · 8.1 Unique IDs | (the file as a whole) |
+| · 8.1 Unique IDs | D19.295 |
 | · 8.2 Compilation modes | D19.110, D19.111 |
 | · 8.3 The asynchronous compiler | D19.73, D19.74, D19.75, D19.76 |
-| · 8.4 Start-up, reload and waiting | (the file as a whole) |
-| · 8.5 What causes a compile stall, and what trades it | (the file as a whole) |
-| 9. On-disk shader caches | (the file as a whole) |
+| · 8.4 Start-up, reload and waiting | D19.296, D19.297 |
+| · 8.5 What causes a compile stall, and what trades it | D19.298, D19.299 |
+| 9. On-disk shader caches | D19.300, D19.301 |
 | 10. The texture cache as a cache | D19.112, D19.113, D19.114, D19.115 |
-| 11. Framebuffer copies as data paths | (the file as a whole) |
+| 11. Framebuffer copies as data paths | D19.302, D19.303, D19.304, D19.305 |
 | 12. CPU access to the frame (EFB peeks and pokes) | (the file as a whole) |
 | 13. Custom textures, assets and graphics mods | D19.116, D19.117, D19.118, D19.119 |
 | 14. Presentation | (the file as a whole) |

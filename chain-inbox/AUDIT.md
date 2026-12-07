@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1400; pass: 1400; fail: 0.
-- Lines that touch an existing chain line (compare them first): 252.
+- Staged lines: 1377; pass: 1377; fail: 0.
+- Lines that touch an existing chain line (compare them first): 242.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -39,25 +39,15 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | QTD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:46` | touches S19.4: compare before folding in |
 | QTD14 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:48` | touches D19.16: compare before folding in |
 | QTD15 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:49` | touches D19.16, L19.3: compare before folding in |
-| QTD23 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:57` | touches D19.55, L19.5: compare before folding in |
-| QTD33 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:67` | touches D19.7: compare before folding in |
-| QUD2 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:36` | touches C19.3: compare before folding in |
-| QUD9 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:43` | touches C19.1: compare before folding in |
-| QUD10 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:44` | touches D19.18, D19.9: compare before folding in |
-| QUD11 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:45` | touches L19.6: compare before folding in |
-| QUD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:46` | touches S19.4: compare before folding in |
-| QUD13 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:47` | touches D18.32: compare before folding in |
-| QUD15 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:49` | touches O19.2: compare before folding in |
-| QUD17 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:51` | touches D19.9, S19.7: compare before folding in |
-| QUD22 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:56` | touches D19.14: compare before folding in |
-| QUD23 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:57` | touches D19.9: compare before folding in |
-| QUD24 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:58` | touches L19.16: compare before folding in |
-| QUD25 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:59` | touches L19.16: compare before folding in |
-| QUD27 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:61` | touches D19.7: compare before folding in |
-| QUD32 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:66` | touches D19.31: compare before folding in |
-| QUD35 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:69` | touches D19.13, D19.14: compare before folding in |
-| QUD36 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:70` | touches D19.10: compare before folding in |
-| QUD39 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:73` | touches D19.14: compare before folding in |
+| QUD22 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:43` | touches D19.14: compare before folding in |
+| QUD23 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:44` | touches D19.9: compare before folding in |
+| QUD24 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:45` | touches L19.16: compare before folding in |
+| QUD25 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:46` | touches L19.16: compare before folding in |
+| QUD27 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:48` | touches D19.7: compare before folding in |
+| QUD32 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:53` | touches D19.31: compare before folding in |
+| QUD35 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:56` | touches D19.13, D19.14: compare before folding in |
+| QUD36 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:57` | touches D19.10: compare before folding in |
+| QUD39 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:60` | touches D19.14: compare before folding in |
 | QVD1 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:35` | touches D19.4: compare before folding in |
 | QVD2 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:36` | touches D19.18: compare before folding in |
 | QVD10 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:44` | touches L19.12: compare before folding in |

@@ -255,14 +255,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: JitArm64's host checks and history; VideoCommon's start-up, threads and back-end contract
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 33 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 25 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-05.md
 
 - **Title:** expert/dolphin, link 19: VideoCommon's config latching, batching, shader caches, copies and presentation; the Vulkan back end's shape
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 39 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 26 data, 1 logic, 2 open items (not in the chain yet)
 
 ### expert-dolphin-link19-06.md
 
@@ -276,7 +276,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: Dolphin for Android's start-up, JNI, threads, storage, input, platform hooks and launch; where its config files live and how a game's INI is matched
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 10 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-08.md
 

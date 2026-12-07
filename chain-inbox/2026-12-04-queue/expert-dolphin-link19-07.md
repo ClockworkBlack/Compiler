@@ -47,7 +47,6 @@ These sections tell the chain how Dolphin for Android is put together where it t
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| QWL1 | Dolphin's shader caches live in the app's cache folder, so Android's Clear cache, a storage clean-up tool, or a user-data export and import all leave NFL Street with empty caches; any of them makes the next session a warm-up, like a Dolphin update. | QWD7, QWD8, QUD13 | link 19; adds to O19.3 |
 
 ## Open items
 

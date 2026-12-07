@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,206 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,183 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 75 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -69,10 +69,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.3.md` | 56,351 | 57,344 | 993 | **full** |
 | `18-banana-native.4.md` | 56,272 | 57,344 | 1,072 | **full** |
 | `18-banana-native.5.md` | 49,246 | 57,344 | 8,098 |  |
-| `19-dolphin-and-native-ports.md` | 58,091 | 57,344 | -747 | **full** |
-| `19-dolphin-and-native-ports.2.md` | 56,624 | 57,344 | 720 | **full** |
-| `19-dolphin-and-native-ports.3.md` | 56,129 | 57,344 | 1,215 | **full** |
-| `19-dolphin-and-native-ports.4.md` | 10,598 | 57,344 | 46,746 |  |
+| `19-dolphin-and-native-ports.md` | 58,180 | 57,344 | -836 | **full** |
+| `19-dolphin-and-native-ports.2.md` | 56,793 | 57,344 | 551 | **full** |
+| `19-dolphin-and-native-ports.3.md` | 56,149 | 57,344 | 1,195 | **full** |
+| `19-dolphin-and-native-ports.4.md` | 21,591 | 57,344 | 35,753 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
 | `20-measurement.2.md` | 55,518 | 57,344 | 1,826 | **full** |
 | `research/STATE.md` | 30,168 | 32,768 | 2,600 |  |
@@ -102,8 +102,8 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 15 | 16 | 10 · 3 · 3 | 2026-12-04-queue (8), 2026-12-04-queue-labels (7), pool (1) | 30,908 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |
 | 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (4), pool (4) | 24,152 B | - | D16.20, D16.23 |
 | 17 | 7 | 6 · 0 · 1 | 2026-12-04-queue (5), 2026-12-04-queue-labels (1), pool (1) | 19,464 B | - | D17.33, S17.29 |
-| 18 | 53 | 30 · 9 · 14 | 2026-12-04-queue-labels (37), pool (10), 2026-12-04-queue (6) | 8,534 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.32 … |
-| 19 | 260 | 237 · 12 · 11 | 2026-12-04-queue (233), 2026-12-04-queue-labels (26), pool (1) | 47,934 B | 1 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
+| 18 | 51 | 29 · 8 · 14 | 2026-12-04-queue-labels (37), pool (10), 2026-12-04-queue (4) | 8,534 B | 1 | D18.2, D18.3, D18.23, D18.24, D18.25, D18.28, D18.29, D18.37 … |
+| 19 | 237 | 216 · 10 · 11 | 2026-12-04-queue (210), 2026-12-04-queue-labels (26), pool (1) | 36,663 B | 1 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,727 B (full) | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
@@ -144,7 +144,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.6 | live | VFD24, VOD10, VOD11, ZDD16, ZDL1 | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.22 | live | VCD12, VJL2, VKL3, ZEL1, ZFD7 | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | S14.1 | live | VBO1, VKO1, VLO2, VMO1, VNO2 | DXVK_LOG_LEVEL=info, for one run Refined by D14.265. |
-| D19.7 | live | QTD33, QUD27, QYD2, QYD4, QYD7 | 2609b is Dolphin's newest release on 3 December 2026; its tag is dated the evening of 7 November in the tagger's time, 01:16 UTC on 8 November (one release). Re |
 | D19.10 | live | QOD5, QUD36, QVD24, XTD1, XTL1 | The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or  |
 | D19.13 | live | QKD22, QOD9, QPD13, QUD35, XTL1 | With Turnip loaded, 2609b maps the driver to Mesa/freedreno and no work-around names freedreno: 32-bit float depth instead of the 24-bit substitute, and no colo |
 | D19.14 | live | QUD22, QUD35, QUD39, QVD13, QZD16 | Dolphin's Qualcomm entries for the system driver, for every version: on Vulkan broken 32-bit depth clears (so a 24-bit depth buffer, losing accuracy), a broken  |
@@ -158,6 +157,7 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D12.15 | live | UJD11, UND6, WMD6, WML1 | The only native mesh path and ray-tracing pipelines for Turnip are airidosas252's patches, built on an X2-90 and partly an Adreno 840, never tried on an A830; t |
 | D14.21 | live | VOD13, ZAD2, ZDL1, ZFD18 | Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timel |
 | D14.30 | live | JGD8, JGD9, VED20, VND12 | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
+| D19.7 | live | QUD27, QYD2, QYD4, QYD7 | 2609b is Dolphin's newest release on 3 December 2026; its tag is dated the evening of 7 November in the tagger's time, 01:16 UTC on 8 November (one release). Re |
 | D19.16 | live | QKD16, QPD5, QTD14, QTD15 | 2609b for Android starts on OpenGL, because that backend is added to the list first (the 'we prefer OpenGL' comment is on master only). Only the OpenGL backend  |
 | D2.9 | partly replaced | UXL1, VVD2, VXD23 | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so F |
 | D5.30 | partly replaced | TAL1, TAO4, TDL4 | **Partly replaced by D5.193: on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew its CPU cap row, and `f7 heat log` judges heat by thermal sta |

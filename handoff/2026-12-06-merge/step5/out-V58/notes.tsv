@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QTD19	fold	19	D19.90, D19.171, D19.66	none; added at the code that the Android app does not show it	yes
+QTD20	hold		D19.64, D19.66, D19.92	the staged `WaitYield(std::chrono::milliseconds(100), …)` is PauseAndLock()'s call (Fifo.cpp line 85), not RunGpuLoop()'s; the loop's 100 ms is Run()'s timeout (line 395)	yes
+QTD21	hold		D19.66, D19.90, D19.92	none: AsyncRequests.cpp lines 17-24 and 46-49, AsyncRequests.h line 63, Core.cpp line 451 at the pin	yes
+QTD22	fold	19	D19.66, D19.123	none (report-only line; checked at the code)	yes
+QTD23	fold	19	D19.9, D19.55, D19.64, D19.66, L19.23, S19.7	none; the tile size and the blocking miss are left out as D19.64 and D19.66 hold them	no: could be read as held by D19.9 with D19.64, D19.66 and L19.23 (only the key name and the 0 are new)
+QTD24	fold	19	D19.66, D19.9	a bounding-box read blocks even with BBoxEnable off; a perf-query read blocks only while results are unflushed (the staged 'each read is a blocking request plus a back-end readback' corrected)	yes
+QTD25	held		QUD17, QUD18, D19.9, S19.7	none	yes
+QTD26	fold	19	D19.171, D19.66	none; 'emulated ticks' added from the code	yes
+QTD27	fold	19	D19.79, D19.81, D19.143, L19.16	none	no: QUD25 (batch V59) restates the same sleep with more detail; one of the two is enough
+QTD28	hold		D19.92, D19.73, D19.75	none: OGLGfx.cpp line 701, OGLConfig.cpp lines 687-689, DriverDetails.cpp lines 112-115 at the pin	yes
+QTD29	hold		none found (chain find BindBackbuffer, PresentBackbuffer)	the staged quote 'to reset any per-frame resources' is 'which will reset any per-frame resources' in AbstractGfx.h	yes
+QTD30	hold		QUD4, D19.66	none	yes
+QTD31	hold		D19.66, D19.62	none	yes
+QTD32	hold		none found (chain find PortableVertexDeclaration, Fletcher)	none	yes
+QTD33	fold	19	D19.141, D19.7, D19.115	none; marked on D19.141, not D19.7 as staged	no: its only addition to D19.141 is the commit's two dates and the tag 2609 check; could be read as held by D19.141
+QUD1	hold		D19.75, D19.66	none: 42 bSupports flags counted in BackendInfo at the pin	yes
+QUD2	held		D19.142, L19.35, C19.3	the staged 'another driver means different shader-cache files' is stronger than the code (only a differing host-config bit does), as D19.142 states	yes
+QUD3	hold		D19.93, QUD4	none	yes
+QUD4	fold	19	D19.119, D19.9, L19.6	added from ShaderCache::Reload() that it waits for the queue with Compile Shaders Before Starting on	yes
+QUD5	fold	19	D19.114, D19.119, D19.92	none	no: could be read as an internal out of scope; folded as it moves the GPU-decoding A/B of D19.114
+QUD6	hold		D19.66, D19.63	none: VertexManagerBase.h lines 102-105 at the pin	yes
+QUD7	hold		D19.63	none: the 250 is the code comment's, the default is 100 (GraphicsSettings.cpp line 105)	yes
+QUD8	hold		D19.110, D19.73	none	yes
+QUD9	fold	19	D19.142, D19.173, L19.39, C19.1	none; version 8 at tag 2603 added, 2603a inferred from it	yes
+QUD10	fold	19	D19.9, D19.18, D19.75	none	yes
+QUD11	fold	19	D19.18, D19.111, L19.6, S19.5	none	yes
+QUD12	fold	19	S19.4, D19.110, D19.111	none	yes
+QUD13	fold	19	D19.73, D19.75, D19.18	the staged 'no pipeline-binary cache' is narrowed: Dolphin's Vulkan back end keeps a VkPipelineCache file, only per-pipeline binaries are missing	yes
+QUD14	fold	19	D19.142, L19.35	none	yes
+QUD15	fold	19	D19.142, O19.2	none	yes
+QUD16	hold		QUD14	none	yes
+QUD17	fold	19	D19.9, S19.7, D19.55	EFBToTextureClearByte left out (not in tag 2609; folded as QUD19)	yes
+QUD18	fold	19	D19.63, D19.66	none	yes
+QUD19	fold	19	D19.141, D19.115	the deferred-copy write points (emulated behaviour) are left out; only the setting's version fact is folded	no: a partial fold; the left-out sentence could instead keep the whole line staged

@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 606,
-  "logic": 51,
+  "data": 585,
+  "logic": 49,
   "open": 147,
-  "checked_src": 325,
+  "checked_src": 312,
   "checked_repo": 26,
   "contradictions": 5
  },
@@ -4725,35 +4725,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD19",
-     "kind": "D",
-     "line": 53,
-     "text": "Dolphin's `Core/GPUDeterminismMode` defaults to \"auto\" (`MainSettings.cpp`), which uses the deterministic GPU thread only when a movie or NetPlay wants determinism; \"fake-completion\" always uses it and \"none\" never; it applies only in dual core.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.1",
-       "heading": "",
-       "found_at_line": 66
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.1",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QTD20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Dolphin's video loop (`RunGpuLoop()`) wakes at least every 100 ms (`WaitYield(std::chrono::milliseconds(100), …)` in `Fifo.cpp`), runs queued requests, and once the FIFO is empty flushes the current batch and refreshes the EFB peek cache.",
      "label": "[doc]",
      "labels": [
@@ -4779,7 +4753,7 @@
     {
      "id": "QTD21",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Dolphin's CPU thread reaches the video thread through `AsyncRequests`: a single-producer queue in dual core, run at once on the caller in single core (`SetPassthrough(!system.IsDualCoreMode())`); `PullEvents()` first flushes the current batch, so every request also ends a draw batch.",
      "label": "[doc]",
      "labels": [
@@ -4803,168 +4777,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD22",
-     "kind": "D",
-     "line": 56,
-     "text": "The blocking `AsyncRequests` are EFB colour and depth peeks, bounding-box reads, perf-query results that are not flushed and save states; the swap and EFB pokes do not block.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.2",
-       "heading": "",
-       "found_at_line": 78
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.2",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QTD23",
-     "kind": "D",
-     "line": 57,
-     "text": "Dolphin's EFB access defaults: `Hacks/EFBAccessEnable` false (CPU peeks return 0) and `Hacks/EFBAccessTileSize` 64 (`GraphicsSettings.cpp`); with access on, a peek that misses the tile cache is a blocking readback that waits for the GPU.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
-     "belongs_to": "link 19; refines D19.55 and L19.5: GN7.ini's EFB access on makes each missed peek a CPU wait on the GPU",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.55",
-      "L19.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QTD24",
-     "kind": "D",
-     "line": 58,
-     "text": "Dolphin's `Hacks/BBoxEnable` and `GameSpecific/PerfQueriesEnable` both default to false (`GraphicsSettings.cpp`); when a game's INI turns one on, each read is a blocking request plus a back-end readback.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QTD25",
-     "kind": "D",
-     "line": 59,
-     "text": "Dolphin's EFB-copy defaults: `Hacks/EFBToTextureEnable` true (copies stay in textures, not written to emulated RAM) and `Hacks/DeferEFBCopies` true (`GraphicsSettings.cpp`); a copy to RAM written at once, or a deferred one flushed, makes the video thread wait.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QTD26",
-     "kind": "D",
-     "line": 60,
-     "text": "Dolphin's GPU sync defaults: `Core/SyncGPU` false, `SyncGpuMaxDistance` 200000, `SyncGpuMinDistance` −200000, `SyncGpuOverclock` 1.0 (`MainSettings.cpp`); only with SyncGPU on does the CPU thread wait once it leads by the maximum distance.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QTD27",
-     "kind": "D",
-     "line": 61,
-     "text": "Dolphin's presentation settings `Core/RushFramePresentation` and `Core/SmoothEarlyPresentation` both default to false (`MainSettings.cpp`); the video thread sleeps in `Presenter::Present()` until the intended present time, and a change of host config or MSAA makes it wait for GPU idle and reload shaders.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QTD28",
      "kind": "D",
-     "line": 62,
+     "line": 55,
      "text": "Dolphin calls `CreateShaderFromSource()` and `CreatePipeline()` also on 'AsyncShaderCompiler Worker' threads, so every back-end factory must be thread-safe; only the OpenGL back end overrides `CreateAsyncShaderCompiler()` (`OGLGfx.cpp`) and reports background compiling only without `BUG_SHARED_CONTEXT_SHADER_COMPILATION`.",
      "label": "[doc]",
      "labels": [
@@ -4990,7 +4805,7 @@
     {
      "id": "QTD29",
      "kind": "D",
-     "line": 63,
+     "line": 56,
      "text": "When `BindBackbuffer()` returns false (no back buffer), Dolphin draws nothing but must still call `PresentBackbuffer()` 'to reset any per-frame resources' (`AbstractGfx.h`).",
      "label": "[doc]",
      "labels": [
@@ -5016,7 +4831,7 @@
     {
      "id": "QTD30",
      "kind": "D",
-     "line": 64,
+     "line": 57,
      "text": "Dolphin's `AbstractGfx::OnConfigChanged()` waits for the GPU and unbinds the pipeline on `CONFIG_CHANGE_BIT_HOST_CONFIG` or `CONFIG_CHANGE_BIT_MULTISAMPLES`, because pipelines are about to be destroyed.",
      "label": "[doc]",
      "labels": [
@@ -5042,7 +4857,7 @@
     {
      "id": "QTD31",
      "kind": "D",
-     "line": 65,
+     "line": 58,
      "text": "Dolphin's staging textures are `Readback`, `Upload` or `Mutable`; `Map()` does not synchronise, so a copy must be followed by `Flush()`, which 'may cause a command buffer flush' (`AbstractStagingTexture`, `TextureConfig.h`).",
      "label": "[doc]",
      "labels": [
@@ -5068,7 +4883,7 @@
     {
      "id": "QTD32",
      "kind": "D",
-     "line": 66,
+     "line": 59,
      "text": "Dolphin's `PortableVertexDeclaration` is zero-filled in its constructor because `==` and `<` are `memcmp`, and it is hashed with Fletcher-32; `AbstractPipelineConfig` usages are `GX`, `GXUber` and `Utility`.",
      "label": "[doc]",
      "labels": [
@@ -5092,37 +4907,9 @@
      "contradicts": []
     },
     {
-     "id": "QTD33",
-     "kind": "D",
-     "line": 67,
-     "text": "Dolphin commit `4fb368cf` (authored 4 Oct 2026, committed 31 Oct 2026) split committing a vertex batch from binding and drawing it in `VertexManagerBase`; it is not in tag 2609, so 2609b keeps the older one-step draw path.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "5.3",
-       "heading": "",
-       "found_at_line": 142
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.3",
-     "belongs_to": "link 19; refines D19.7: the pin's VideoCommon differs from 2609b here",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.7"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QTO1",
      "kind": "O",
-     "line": 78,
+     "line": 70,
      "text": "Whether the Snapdragon 8 Elite reports FEAT_AFP to apps under Android 16",
      "how": "`adb shell cat /proc/cpuinfo` and look for `afp` in the Features line, or search a Dolphin logcat for the FEAT_AFP warning of QTD2",
      "needs": "adb",
@@ -5499,90 +5286,10 @@
      "contradicts": []
     },
     {
-     "id": "QUD2",
-     "kind": "D",
-     "line": 36,
-     "text": "Dolphin capability flags that change shader text are also `backend_*` bits of `ShaderHostConfig` (`ShaderGenCommon.h`), so a different flag set, for example another driver, means different shader-cache files.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "5.4",
-       "heading": "",
-       "found_at_line": 146
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.4",
-     "belongs_to": "link 19; adds to C19.3: a driver A/B also starts from separate shader caches",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "C19.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QUD3",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "A Dolphin settings change pauses the GPU loop, refreshes and validates `g_Config`, and resumes; the video thread copies it to `g_ActiveConfig` at the next XFB copy (`CheckForConfigChanges()`), although the header comment says 'at the start of every frame'.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 163
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 6",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QUD4",
-     "kind": "D",
-     "line": 38,
-     "text": "When `ShaderHostConfig` bits or MSAA change, Dolphin shows the OSD message 'Video config changed, reloading shaders.' (`VideoConfig.cpp`), waits for GPU idle and reloads and recompiles every shader; an internal-resolution, stereo or HDR change only recreates the EFB.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 163
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 6",
-     "belongs_to": "link 19; new: changing MSAA in-game costs a full recompile, a resolution change does not",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QUD5",
-     "kind": "D",
-     "line": 39,
-     "text": "Dolphin's texture cache throws everything away when texture cache accuracy, the format overlay, custom textures, GPU texture decoding, `DisableCopyToVRAM`, arbitrary mipmap detection or the mod configuration changes (`TextureCacheBase::OnConfigChanged()`); settings read once at back-end start, such as `BackendMultithreading`, apply at the next start.",
      "label": "[doc]",
      "labels": [
       "[doc]"
@@ -5607,7 +5314,7 @@
     {
      "id": "QUD6",
      "kind": "D",
-     "line": 40,
+     "line": 37,
      "text": "Dolphin's stream buffers are vertex 48 MiB, index 8 MiB, uniform 64 MiB and texel 16 MiB (`VERTEX_STREAM_BUFFER_SIZE` and siblings in `VertexManagerBase.h`); a batch ends on a new primitive type, a full buffer, any `AsyncRequests` request, a utility draw, an empty FIFO or a present.",
      "label": "[doc]",
      "labels": [
@@ -5633,7 +5340,7 @@
     {
      "id": "QUD7",
      "kind": "D",
-     "line": 41,
+     "line": 38,
      "text": "Dolphin schedules early submits ('kicks') so CPU readbacks wait less: at each frame end `OnEndFrame()` turns last frame's CPU accesses into submit points, the midpoint between accesses or every `Settings/CommandBufferExecuteInterval` draws (default 100, though the code comment says 250), ignoring gaps under `MINIMUM_DRAW_CALLS_PER_COMMAND_BUFFER_FOR_READBACK` = 10; a frame with no CPU access stays in one command buffer.",
      "label": "[doc]",
      "labels": [
@@ -5659,7 +5366,7 @@
     {
      "id": "QUD8",
      "kind": "D",
-     "line": 42,
+     "line": 39,
      "text": "When a draw has no pipeline object yet, Dolphin skips the draw but still runs `OnDraw()`, and `OnEndFrame()` invalidates the pipeline object each frame so a specialised pipeline finished in the background replaces the uber one at once.",
      "label": "[doc]",
      "labels": [
@@ -5683,204 +5390,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD9",
-     "kind": "D",
-     "line": 43,
-     "text": "Dolphin's `GX_PIPELINE_UID_VERSION` is 9 ('Last changed in PR 14789', `GXPipelineTypes.h`); bumping it invalidates every `.uidcache`. The last bump, `e5eabd08` (7 Aug 2026), is in tag 2609, so 2609b's UID caches are version 9 and a `.uidcache` written by the installed 2603a is discarded after the update.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.1",
-       "heading": "",
-       "found_at_line": 214
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.1",
-     "belongs_to": "link 19; adds to C19.1: the update also resets the per-game pipeline list",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "C19.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD10",
-     "kind": "D",
-     "line": 44,
-     "text": "Dolphin's shader-cache defaults: GFX `Settings/ShaderCache` true, `Settings/WaitForShadersBeforeStarting` ('Compile Shaders Before Starting') false, `Settings/ShaderCompilerThreads` 1 and `Settings/ShaderPrecompilerThreads` −1 (`GraphicsSettings.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.4",
-       "heading": "",
-       "found_at_line": 264
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.4",
-     "belongs_to": "link 19; refines D19.9 and D19.18 with the thread settings",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.18",
-      "D19.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD11",
-     "kind": "D",
-     "line": 45,
-     "text": "With Compile Shaders Before Starting on, Dolphin blocks start-up until the queued pipelines compile and, after one second, draws a 'Compiling shaders: n/m' bar; in the uber modes it first enumerates every uber shader UID with dummy states (`QueueUberShaderPipelines()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.4",
-       "heading": "",
-       "found_at_line": 264
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.4",
-     "belongs_to": "link 19; adds to L19.6 (long first start expected)",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "L19.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD12",
-     "kind": "D",
-     "line": 46,
-     "text": "In Dolphin's uber modes only the dummy raster, depth and blend states are precompiled, so a new state combination still creates an uber pipeline synchronously on the video thread (`GetUberPipelineForUid()`): Hybrid Ubershaders does not remove every compile stall (the note's reading of the code).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.5",
-       "heading": "",
-       "found_at_line": 277
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.5",
-     "belongs_to": "link 19; refines S19.4: Hybrid leaves some stalls",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "S19.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD13",
-     "kind": "D",
-     "line": 47,
-     "text": "On Vulkan, Dolphin has no pipeline-binary cache (`bSupportsPipelineCacheData` false), so `CompileMissingPipelines()` queues every UID of the game's `.uidcache` at every boot, at priority 300, on `ShaderCompilerThreads` workers (default 1) unless Compile Shaders Before Starting is on; after a Dolphin update the shader-binary caches are empty too, so each queued pipeline also compiles its shaders.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "8.5",
-       "heading": "",
-       "found_at_line": 277
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.5",
-     "belongs_to": "link 19; new: the first session after any Dolphin update is a warm-up, like D18.32 for Banana Native",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D18.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD14",
-     "kind": "D",
-     "line": 48,
-     "text": "Dolphin's shader-binary caches live in the user folder's Cache/Shaders as `<api>-uber-vs-<bits>…`, `-specialized-vs-<game ID>-<bits>…` and so on (`.cache`), keyed by the raw UID, and are invalidated by another Dolphin revision string (the `LinearDiskCache` header), another key or value size, or another host config (another name).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 287
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 9",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QUD15",
-     "kind": "D",
-     "line": 49,
-     "text": "Dolphin's per-game pipeline list is Cache/`<game ID>.uidcache`, magic 'PUID' (`CACHE_FILE_MAGIC` = `0x44495550` in `ShaderCache.cpp`), with no back end or build in its name, so it is shared by OpenGL and Vulkan; it lists pipelines and holds no compiled code.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "9",
-       "heading": "",
-       "found_at_line": 287
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 9",
-     "belongs_to": "link 19; new: the backend A/B of O19.2 shares one pipeline list",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "O19.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QUD16",
      "kind": "D",
-     "line": 50,
+     "line": 40,
      "text": "Dolphin truncates and rewrites a shader-cache file whose header fails and stops reading at the first bad entry (`Source/Core/Common/LinearDiskCache.h`).",
      "label": "[doc]",
      "labels": [
@@ -5904,90 +5416,9 @@
      "contradicts": []
     },
     {
-     "id": "QUD17",
-     "kind": "D",
-     "line": 51,
-     "text": "Dolphin's framebuffer-copy defaults (GFX Hacks): `EFBToTextureEnable` true ('Store EFB Copies to Texture Only'), `XFBToTextureEnable` true ('Store XFB Copies to Texture Only'), `DisableCopyToVRAM` false, `DeferEFBCopies` true ('Defer EFB Copies to RAM'), `EFBScaledCopy` true, `ImmediateXFBEnable` false ('Immediately Present XFB'), `SkipDuplicateXFBs` true ('Skip Presenting Duplicate Frames'), `EFBToTextureClearByte` 0 (`GraphicsSettings.cpp`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 322
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 11",
-     "belongs_to": "link 19; adds the other copy defaults to D19.9 and S19.7",
-     "links": [
-      19
-     ],
-     "chain_ids": [
-      "D19.9",
-      "S19.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "QUD18",
-     "kind": "D",
-     "line": 52,
-     "text": "A Dolphin EFB copy to emulated RAM is encoded on the GPU into a staging texture and read back with `ReadTexels()`, which flushes and waits for the GPU; each RAM copy also feeds the early-submit schedule (`OnEFBCopyToRAM()`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 322
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 11",
-     "belongs_to": "link 19; new",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QUD19",
-     "kind": "D",
-     "line": 53,
-     "text": "Dolphin writes deferred EFB copies in issue order at frame end, on save states, on cache invalidation and at the synchronisation commands in `BPStructs.cpp`; a copy without a VRAM entry cannot be deferred. Commit `8c1f30bb`, which adds `EFBToTextureClearByte`, is not in tag 2609.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dolphin/05-videocommon.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 322
-      }
-     ],
-     "source_text": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 11",
-     "belongs_to": "link 19; new: the clear-byte setting is master-only",
-     "links": [
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QUD20",
      "kind": "D",
-     "line": 54,
+     "line": 41,
      "text": "A Dolphin EFB peek that misses its tile runs `PopulateEFBCache()`: downsample to 1× with a utility draw when the internal resolution is not 1×, copy to a readback staging texture and `Flush()` it, which waits for the GPU; tile size `Hacks/EFBAccessTileSize` (64; 0 makes one tile of the whole EFB).",
      "label": "[doc]",
      "labels": [
@@ -6013,7 +5444,7 @@
     {
      "id": "QUD21",
      "kind": "D",
-     "line": 55,
+     "line": 42,
      "text": "Dolphin's `Hacks/EFBAccessDeferInvalidation` defaults to false (`GraphicsSettings.cpp`), so every flushed draw invalidates the EFB peek cache at once and the next peek after any draw misses (the note's reading of `InvalidatePeekCache()`).",
      "label": "[doc]",
      "labels": [
@@ -6039,7 +5470,7 @@
     {
      "id": "QUD22",
      "kind": "D",
-     "line": 56,
+     "line": 43,
      "text": "Dolphin's EFB depth format is D32F, or D24_S8 when `BUG_BROKEN_D32F_CLEAR` matches (Qualcomm's Vulkan driver); the EFB size is the native size times the scale, capped in one step at `MaxTextureSize / EFB_WIDTH` (`CalculateTargetSize()`).",
      "label": "[doc]",
      "labels": [
@@ -6067,7 +5498,7 @@
     {
      "id": "QUD23",
      "kind": "D",
-     "line": 57,
+     "line": 44,
      "text": "Dolphin's GFX `Settings/InternalResolution` defaults to 1 and `Settings/MaxInternalResolution` to 12 (`GraphicsSettings.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -6095,7 +5526,7 @@
     {
      "id": "QUD24",
      "kind": "D",
-     "line": 58,
+     "line": 45,
      "text": "Dolphin presents at emulated scan-out: `Video_OutputXFB()` on the CPU thread pushes `Presenter::ViSwap()` with a target host time; with `ImmediateXFBEnable` it presents at the copy itself, and GFX `Hacks/CapImmediateXFB` (default false) limits that to one per field.",
      "label": "[doc]",
      "labels": [
@@ -6123,7 +5554,7 @@
     {
      "id": "QUD25",
      "kind": "D",
-     "line": 59,
+     "line": 46,
      "text": "Dolphin's `Presenter::Present()` sleeps under `m_swap_mutex` until the presentation time (`CoreTiming::SleepUntil()`), then calls `PresentBackbuffer()`; with `SmoothEarlyPresentation` off (default) it presents at the intended time, or at once with `ImmediateXFBEnable` or `RushFramePresentation`. The pacing commits `c2a1dce2`, `16260040` and `cc331feb` are in release 2512.",
      "label": "[doc]",
      "labels": [
@@ -6151,7 +5582,7 @@
     {
      "id": "QUD26",
      "kind": "D",
-     "line": 60,
+     "line": 47,
      "text": "Dolphin's video frame dumps need `HAVE_FFMPEG`; the Android `build.gradle.kts` passes no FFmpeg option and `Externals/FFmpeg-bin` holds Windows binaries, so whether the Android build has video dumps was not read.",
      "label": "[doc]",
      "labels": [
@@ -6177,7 +5608,7 @@
     {
      "id": "QUD27",
      "kind": "D",
-     "line": 61,
+     "line": 48,
      "text": "VideoCommon commits after tag 2609 that the notes list: `4fb368cf` (vertex-manager contract), `8c1f30bb`, `f5438ce0` (save-state FIFO bounds check), `6103e4f5`, `9c60ba93` and `f22dd867` (`VertexLoaderARM64` optimisations) and `63557b8a` (FPS arithmetic, 13 Nov 2026); none is an ancestor of tag 2609.",
      "label": "[doc]",
      "labels": [
@@ -6205,7 +5636,7 @@
     {
      "id": "QUD28",
      "kind": "D",
-     "line": 62,
+     "line": 49,
      "text": "Dolphin destroys pipelines only after the GPU is idle (`CheckForConfigChanges()` and `AbstractGfx::OnConfigChanged()` call `WaitForGPUIdle()`), and caches and pipeline maps change only on the video thread; workers only create shaders and pipelines.",
      "label": "[doc]",
      "labels": [
@@ -6231,7 +5662,7 @@
     {
      "id": "QUD29",
      "kind": "D",
-     "line": 63,
+     "line": 50,
      "text": "Fixes in VideoCommon with their first release: `ec36fce7` (queries put back around the draw after a Mali driver broke) in 2509; `21ac489d` (`FinishedRendering()` after `BeginUtilityDrawing()`, wrong Vulkan layout) and `700abd68` (AsyncRequests passthrough set once) in 2512; `f5438ce0` (save-state FIFO offsets checked) not in 2609.",
      "label": "[doc]",
      "labels": [
@@ -6257,7 +5688,7 @@
     {
      "id": "QUD30",
      "kind": "D",
-     "line": 64,
+     "line": 51,
      "text": "Quirks in Dolphin's VideoCommon at the pin, none known to be hit: `ShaderCache::Reload()` closes the UID cache file and never reopens it, so pipelines first seen after a host-config change are not recorded that session; in `Synchronous` mode a UID still queued from the UID cache is compiled again on the video thread.",
      "label": "[inferred]",
      "labels": [
@@ -6283,7 +5714,7 @@
     {
      "id": "QUD31",
      "kind": "D",
-     "line": 65,
+     "line": 52,
      "text": "iwubcode's texture-cache and resource series in Dolphin (Aug–Nov 2026) says more is coming ('a future enhancement', 'Materials in the future'); with `4fb368cf` and the Oct 2026 arm64 vertex-loader paths it is the moving part of VideoCommon at the pin.",
      "label": "[doc]",
      "labels": [
@@ -6309,7 +5740,7 @@
     {
      "id": "QUD32",
      "kind": "D",
-     "line": 66,
+     "line": 53,
      "text": "Not read in the VideoCommon note: the shader generators, TEV and texture decoders, `TextureCacheBase.cpp` beyond the functions named, the graphics-mod JSON format and `FrameDumpFFMpeg.cpp`; nothing was measured on a Fold 7.",
      "label": "[doc]",
      "labels": [
@@ -6337,7 +5768,7 @@
     {
      "id": "QUD33",
      "kind": "D",
-     "line": 67,
+     "line": 54,
      "text": "Dolphin's Vulkan back end uses one instance (API at most 1.2), one device, one graphics and one present queue and one VMA allocator; only the video thread records commands, and the optional 'VK submission thread' only submits and presents.",
      "label": "[doc]",
      "labels": [
@@ -6363,7 +5794,7 @@
     {
      "id": "QUD34",
      "kind": "D",
-     "line": 68,
+     "line": 55,
      "text": "Dolphin's Vulkan back end has `NUM_COMMAND_BUFFERS` = 8 and `NUM_FRAMES_IN_FLIGHT` = 2 (`Source/Core/VideoBackends/Vulkan/Constants.h`), so presenting frame N waits until the GPU has finished frame N−1 and the CPU records at most one frame ahead (the note's reading of `SubmitCommandBuffer()`).",
      "label": "[doc]",
      "labels": [
@@ -6389,7 +5820,7 @@
     {
      "id": "QUD35",
      "kind": "D",
-     "line": 69,
+     "line": 56,
      "text": "Dolphin matches its driver-bug table once per device (`DriverDetails::Init()`): on Android, Qualcomm's own driver matches up to seven Vulkan entries and Turnip, classed as Mesa, matches one; every pipeline goes through one `VkPipelineCache` saved per shader host config and dropped when the vendor, device or cache UUID differs.",
      "label": "[doc]",
      "labels": [
@@ -6418,7 +5849,7 @@
     {
      "id": "QUD36",
      "kind": "D",
-     "line": 70,
+     "line": 57,
      "text": "Dolphin's Android JNI `Source/Android/jni/GpuDriver.cpp` reports the system driver's ID and version (split with `VK_API_VERSION_MAJOR`, `_MINOR`, `_PATCH`) and whether custom drivers can load (`supportsCustomDriverLoading`).",
      "label": "[doc]",
      "labels": [
@@ -6446,7 +5877,7 @@
     {
      "id": "QUD37",
      "kind": "D",
-     "line": 71,
+     "line": 58,
      "text": "Dolphin's Vulkan `PopulateBackendInfo()` assumes, among others, background compiling, shader binaries, copy to VRAM, reversed depth range, dynamic vertex loader and HDR output true, and dual-source blend, geometry shaders, bounding box, depth clamp, BC formats, logic op and large points false until the device says otherwise; `bSupportsPipelineCacheData` is false ('Handled via pipeline caches').",
      "label": "[doc]",
      "labels": [
@@ -6472,7 +5903,7 @@
     {
      "id": "QUD38",
      "kind": "D",
-     "line": 72,
+     "line": 59,
      "text": "Dolphin's Vulkan back end enables large points only when the device has `largePoints` and a point-size range from at most 1 to at least 16, with the comment 'Some devices don't support point sizes >1 (e.g. Adreno)' (`VulkanContext.cpp`); otherwise EFB pokes are drawn as triangles.",
      "label": "[doc]",
      "labels": [
@@ -6498,7 +5929,7 @@
     {
      "id": "QUD39",
      "kind": "D",
-     "line": 73,
+     "line": 60,
      "text": "Three Dolphin driver bugs remove Vulkan features at device read: `BUG_PRIMITIVE_RESTART`, `BUG_BROKEN_REVERSED_DEPTH_RANGE` and `BUG_BROKEN_DYNAMIC_SAMPLER_INDEXING`; the settings UI's probe (`VideoBackend::InitBackendInfo()`) never calls `InitDriverDetails()`, so its bug-gated flags reflect whatever table the process last matched (the note's inference).",
      "label": "[doc]",
      "labels": [
@@ -6524,30 +5955,9 @@
      "contradicts": []
     },
     {
-     "id": "QUL1",
-     "kind": "L",
-     "line": 79,
-     "text": "NFL Street's first sessions after the update to 2609b are warm-ups, not tests: 2609b discards 2603a's UID list (version 9), Vulkan rebuilds every pipeline at each boot on one worker, and the binary shader caches start empty after an update. Run the first session as a warm-up, as D18.32 does for Banana Native, before O19.3's 30-minute run.",
-     "from_chain": [
-      "C19.1",
-      "D18.32",
-      "O19.3"
-     ],
-     "from_staged": [
-      "QUD9",
-      "QUD10",
-      "QUD13",
-      "QUD14"
-     ],
-     "belongs_to": "link 19; adds to O19.3",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QUL2",
      "kind": "L",
-     "line": 80,
+     "line": 66,
      "text": "A driver A/B in Dolphin changes the capability flags, the bug entries and the shader host config together, so each arm also starts from separate shader-cache files; the Turnip arm's first session is a warm-up too.",
      "from_chain": [
       "C19.3"
@@ -6565,7 +5975,7 @@
     {
      "id": "QUO1",
      "kind": "O",
-     "line": 86,
+     "line": 72,
      "text": "How often NFL Street peeks the EFB per frame in Dolphin",
      "how": "Settings › Graphics Settings › Statistics, overlay stats (`Settings/OverlayStats`), which count EFB peeks and pokes per frame",
      "needs": "Dolphin 2609b and the game on the phone",
@@ -6574,7 +5984,7 @@
     {
      "id": "QUO2",
      "kind": "O",
-     "line": 87,
+     "line": 73,
      "text": "The Adreno 830's `pointSizeRange` and `largePoints` on Qualcomm's 512.800.39 and on Turnip",
      "how": "`vulkaninfo` on the phone, or the driver's Vulkan profile (O11-style read)",
      "needs": "adb and a Vulkan info tool",
@@ -8398,25 +7808,9 @@
      "contradicts": []
     },
     {
-     "id": "QWL1",
-     "kind": "L",
-     "line": 50,
-     "text": "Dolphin's shader caches live in the app's cache folder, so Android's Clear cache, a storage clean-up tool, or a user-data export and import all leave NFL Street with empty caches; any of them makes the next session a warm-up, like a Dolphin update.",
-     "from_chain": [],
-     "from_staged": [
-      "QUD13",
-      "QWD7",
-      "QWD8"
-     ],
-     "belongs_to": "link 19; adds to O19.3",
-     "links": [
-      19
-     ]
-    },
-    {
      "id": "QWO1",
      "kind": "O",
-     "line": 56,
+     "line": 55,
      "text": "Whether the kit's `AutoStartFile` launch reaches the game on the phone, and with which path form",
      "how": "`adb shell am start -n org.dolphinemu.dolphinemu/.ui.main.MainActivity --es AutoStartFile <path>` with the image on the phone, then `adb logcat -s Dolphinemu DolphinEmuNative Dolphin`",
      "needs": "adb, Dolphin 2609b, the image on the phone",
