@@ -1,0 +1,2 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-K15/edits.jsonl	1	D17.90	source	accept	chain show D17.90; GameNative tag v1.4.1 (git ls-remote: 14c590537e) BestConfigService.kt, shallow clone read 7 Dec 2026	Lines as cited: 37 API_BASE_URL https://api.gamenative.app/api/best-config; 137 signingCertSha256; 139-143 nonce and attestationChain when attestation != null; 149-157 integrityToken, .post(body), X-Integrity-Token when != null. The fact already says this; the source now names the code read	

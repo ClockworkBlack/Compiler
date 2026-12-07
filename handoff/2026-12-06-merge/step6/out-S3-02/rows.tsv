@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+O9.2	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L398 (draw distance 0); 08-proof-plan.md sections 1 (rules 2, 6) and 4 row A; 01-log-analysis.md section 8 (S25 at 0.62, L153); kit/manifests/oot-switch2.json results[0].path.settings (Recommended, cap 30, Draw distance 150, Fog Light); chain show D5.74 (Answers O9.2), C5.12, D18.44, D5.30, L11.3 (13-17, 38-45 ms), L5.2, L5.25, C5.13, L5.16 (2 to 8 min), L5.28	none	none
