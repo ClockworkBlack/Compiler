@@ -34,7 +34,6 @@ Most of these sections are already in link 7 (the frame step, the late-frame tes
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XWL5 | Build 4's Automatic settings would hold 20 fps on this phone at thermal status 0: its warm rule fires on a GPU cap under 85 % of the highest seen (XWD2), and Samsung's cap sits at 900–967 MHz (75–81 %) from headroom about 0.76 (RD9). In run E that was Link's house at 29–30 fps (RD31). Its headroom line, 0.85, falls between this phone's light (0.83) and moderate (0.90) lines (RD1) and is not the problem; the cap-share rule is. Keep it off (C6.4) until that rule is changed or tested on this phone. | XWD2, D6.23, C6.4 | link 6: C6.4 (a reason beyond run A for keeping it off) |
 
 ## Open items
 

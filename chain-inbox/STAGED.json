@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1829,
-  "logic": 223,
+  "data": 1805,
+  "logic": 216,
   "open": 147,
-  "checked_src": 886,
-  "checked_repo": 186,
+  "checked_src": 880,
+  "checked_repo": 178,
   "contradictions": 5
  },
  "slices": [
@@ -48627,25 +48627,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "XWL5",
-     "kind": "L",
-     "line": 37,
-     "text": "Build 4's Automatic settings would hold 20 fps on this phone at thermal status 0: its warm rule fires on a GPU cap under 85 % of the highest seen (XWD2), and Samsung's cap sits at 900–967 MHz (75–81 %) from headroom about 0.76 (RD9). In run E that was Link's house at 29–30 fps (RD31). Its headroom line, 0.85, falls between this phone's light (0.83) and moderate (0.90) lines (RD1) and is not the problem; the cap-share rule is. Keep it off (C6.4) until that rule is changed or tested on this phone.",
-     "from_chain": [
-      "C6.4",
-      "D6.23"
-     ],
-     "from_staged": [
-      "XWD2"
-     ],
-     "belongs_to": "link 6: C6.4 (a reason beyond run A for keeping it off)",
-     "links": [
-      6
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-fps-link7-02.md",
@@ -50088,36 +50070,9 @@
    ],
    "lines": [
     {
-     "id": "WYD3",
-     "kind": "D",
-     "line": 19,
-     "text": "Run A (4 Dec) was played with Draw distance Auto, Keep cave walls on and Automatic settings off, by its notes \"settings as on 1 December\". This section and O9.2 chose the first session's Draw distance 150 with Fog Light.",
-     "label": "[F7]",
-     "labels": [
-      "[F7]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/STALE-FIXED.md",
-       "section": "",
-       "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 617
-      }
-     ],
-     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
-     "belongs_to": "link 5 and link 6; run A's frame rates compare with the last 1 Dec session's settings, not with the manifest's first record (WYL1)",
-     "links": [
-      5,
-      6
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WYD5",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "The audit re-read each statement at its source before changing it, and left its other findings in its fix queue (the files of `audit/2026-12-03/`).",
      "label": "[report]",
      "labels": [
@@ -61943,68 +61898,9 @@
      ]
     },
     {
-     "id": "TKL2",
-     "kind": "L",
-     "line": 30,
-     "text": "A render-pass call cost the encoder thread less in run E than on 1 Dec, but far less than the CPU caps rose. On 1 Dec a call took 20.2–26.5 µs, median 22.2, with the first cluster capped at 1,363–1,996 MHz (TKD9). In run E's village stretch it took 14.8–19.4 µs, median 18.2 (the 75 windows of the stored log with over 3,000 draws at a 1,200 MHz GPU cap; 27.0–35.3 ms in 1,814–1,832 calls, GD46), with that cluster's cap at 3,532 MHz in 70 of the 75 windows and never under 3,072: in those 70 a cap 1.8 to 2.6 times as high, a call about 18 % cheaper at the median. The encoder's time a frame was of the same size both days (48.2–74.7 ms against 49.9–63.8 ms). So in dense views the encoder's load follows the number of passes far more than the heat cap [inferred], which supports GL7 and D6.33's lever (fewer passes) over cooling. Limits: the two views differ (2,409–3,134 draws against about 3,080), and a cap is not the clock the thread ran at.",
-     "from_chain": [
-      "D6.33"
-     ],
-     "from_staged": [
-      "GD45",
-      "GD46",
-      "GL7",
-      "TKD9",
-      "TKD14"
-     ],
-     "belongs_to": "link 6 (D6.33); link 18",
-     "links": [
-      6,
-      18
-     ]
-    },
-    {
-     "id": "TKL3",
-     "kind": "L",
-     "line": 31,
-     "text": "In run E's village view about 87 % of the render passes exist only because of Keep cave walls: the split closed a median 790.4 of 909 a frame (TKD14), so about 119 would remain with it off [inferred]. That is inside D6.33's forecast of 75–90 % fewer passes, under its check band of 150–250 passes left, and 21 under the Odin 3's 140 in Kokiri village with no split (TKD12). Priced as D6.33 does, at the average call's cost (TKL2's 18.2 µs, two calls a pass, TKD11), 790 passes are about 29 ms of the encoder's 61 ms a frame [inferred]: less than D6.33's 36–42 ms, which was priced at the hot sessions' cost a call.",
-     "from_chain": [
-      "D6.33"
-     ],
-     "from_staged": [
-      "GD46",
-      "TKD11",
-      "TKD12",
-      "TKD14",
-      "TKL2"
-     ],
-     "belongs_to": "link 6 (D6.33, O9.3); staged GO11 measures it directly",
-     "links": [
-      6
-     ]
-    },
-    {
-     "id": "TKL4",
-     "kind": "L",
-     "line": 32,
-     "text": "By TKD11's rule, which TKD14 shows to be exactly two calls a pass on this phone, the 1 Dec heavy windows' 1,370–1,819 \"passes\" calls (TKD9) are about 685–910 render passes a frame: the range of run E's 909 and of the Odin 3's 763 (Hyrule Field at every 3rd report) and 939 (Kokiri village at every 4th) (TKD12). Line 1419's 333 (TKD13) is less than half of the lowest of these, so comparing it with upstream's pass counts, as evidence L4 advises, would understate the phone's passes [inferred].",
-     "from_chain": [],
-     "from_staged": [
-      "TKD9",
-      "TKD11",
-      "TKD12",
-      "TKD13",
-      "TKD14"
-     ],
-     "belongs_to": "link 6",
-     "links": [
-      6
-     ]
-    },
-    {
      "id": "TKO1",
      "kind": "O",
-     "line": 38,
+     "line": 35,
      "text": "Whether a warm-up from an empty cache finishes in one start on this phone, how long it takes, and whether the pause at half the map limit (TKD6) then holds it",
      "how": "At the next clean install of the F7 build, or the first start after a new build of the phone's GPU driver: phone cool, at the title screen, **Show the log over the game** on (TKD2); share the log of each start and read the `prewarm:` end line, the number of `took … ms (prewarm)` lines, the highest `memory maps: N of 65530` and any `speculative pipeline compiles … wait` line",
      "needs": "the phone with an empty cache (not worth forcing: it comes with the next reinstall or firmware update); a computer to read the log",
@@ -62130,37 +62026,9 @@
    ],
    "lines": [
     {
-     "id": "THD2",
-     "kind": "D",
-     "line": 19,
-     "text": "Banana Native issue 53 (9 Nov 2026), a Galaxy Z Fold 8 owner's first full run of Ocarina (Snapdragon 8 Elite Gen 5, Adreno 840, 16 GB, Android 17; Banana Native v0.2.2, system driver, `DM_VK_PSO_ASYNC=3`): about 8 minutes at 20–48 fps while the pipeline cache filled, then \"The phone throttled at the end (thermal status 2, CPU capped at ~2.5 GHz), which explains the 20–25 fps dips\"; on v0.2.4 with a warm cache 20–45 fps. Evidence L5's re-check adds that the run had about 705 s of pipeline compiles. Read in `research/fps/notes/ocarina-measurements.md` (row 03) and in evidence L5's notes on row L5-7.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/sources.md",
-       "section": "",
-       "heading": "L5: The runner project's own guidance and device reports",
-       "found_at_line": 53
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
-     "belongs_to": "link 5; gives the figures behind D5.33's \"status 2 at the end of 8 minutes, while still compiling\"",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.33"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "THD7",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "How far upstream has moved past the release the F7 builds start from: the project's releases page listed v0.3.54 (28 Nov 2026) first and counted \"678 commits to android since this release\" at the read quoted in evidence L5, then 696 and 702 at two reads of 2 Dec 2026 quoted in evidence W8 (\"count moves; was 696\"); the tags page showed nothing after 28 Nov. Read in evidence L5's notes on row L5-12 and evidence W8's on row W8-3.",
      "label": "[doc]",
      "labels": [
@@ -62190,7 +62058,7 @@
     {
      "id": "THL1",
      "kind": "L",
-     "line": 26,
+     "line": 25,
      "text": "CPU caps at a low thermal status are not peculiar to this phone. A Galaxy Z Fold 8 logged 2,227 MHz on both clusters, 61 % and 47 % of their top clocks, at status 1 (THD3); a Galaxy S25 fired the app's heat line at status 0 with a cooler on (THD12); upstream's own Honor phone fell from 30 to 20 fps at a cap of 55–61 % while its status read light (THD5). This phone's 1,996 / 1,958 MHz at status 0 is 57 % and 44 %. So C5.13's \"policy, not heat\" is better read with L5.26 and the staged runs (QAD8): the caps follow temperature below the status steps on every phone seen, and a cap near 57 % can by itself cost the step from 30 to 20 fps in a view that loads the CPU [inferred].",
      "from_chain": [
       "C5.13",
@@ -62212,7 +62080,7 @@
     {
      "id": "THO1",
      "kind": "O",
-     "line": 32,
+     "line": 31,
      "text": "What upstream's memory reference says about a Galaxy Z Fold 7. Evidence L5's re-check names a second mention at `docs/reference/memory.md` line 880 on upstream's `android` branch of 2 Dec 2026; the page at v0.3.54, and the public mirror's branches read on 4 Dec 2026, have no Fold 7 line",
      "how": "Open upstream's `docs/reference/memory.md` on its `android` branch (the project's own site) and search it for \"Fold 7\"; note the figure, the driver and the date. Expected: a memory or map count from the same Fold 7 as THD8 and THD9, on a Turnip driver",
      "needs": "a session that can reach the project's site; no phone",
@@ -63421,39 +63289,9 @@
      "contradicts": []
     },
     {
-     "id": "TBD28",
-     "kind": "D",
-     "line": 37,
-     "text": "Banana Native writes a CPU line each time the game is paused, continued or sent to the background: the CPU time of its threads since the last such line and the six busiest (v0.3.54's `dm/host/android/input_android.c`, lines 543–571, re-read at the public mirror `Kaoz625/BananaNative`, tag `v0.3.54`: it sums the threads alive at that moment, 512 at most, so a thread that has ended is not counted). In the stored 1 Dec 2026 log a 4.1 s pause used 2.09 s of CPU, 1.77 s of it the `vk-prewarm` thread finishing one compile (log line 1236).",
-     "label": "[doc]",
-     "labels": [
-      "[F7]",
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/08-proof-plan.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 6",
-     "belongs_to": "link 5; the probe behind D5.11's 51.98 of 178.09 s (log line 1229) and the proof plan's two-second pause every five minutes; link 18; TAD10 and TAD11 of this batch hold that pause's other threads and the long-frame reading, and `f7 heat log` reads only the first such line (TAD17)",
-     "links": [
-      5,
-      18
-     ],
-     "chain_ids": [
-      "D5.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TBO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Whether this phone cuts its charge current when Samsung's surface estimate passes 38 and 39 to 40 °C, as the Galaxy S25+ table does (TBD14, TBD31; TED4 of this batch)",
      "how": "In run G's charging arm, over wireless debugging, write down the charger and note `dumpsys battery` (current, status, temperature) every 30 s beside the overlay's headroom. Expected if the S25+ table holds and the estimate equals the skin reading, as on older phones (GD17, staged): from about 4.0 A (QAD12) to 3.4 A on a PPS charger or 2.0 A on another fast charger once headroom passes about 0.77 (38 °C), then 2.2 A at 0.83 or 1.8 A at 0.80. Also try once to read the battery device's `lrp` node from the shell (expected: refused, as `current_now` is, QAD6)",
      "needs": "phone, adb, wall charger, a cool start",
@@ -63462,7 +63300,7 @@
     {
      "id": "TBO2",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "What Thermal Guardian shows on this phone: a 24-hour graph or not, its default threshold in °C, and where the phone sat before a session",
      "how": "Galaxy Store › Good Guardians › Thermal Guardian; look once, change nothing (leave the slider at 0, S5.5)",
      "needs": "phone",
@@ -63471,7 +63309,7 @@
     {
      "id": "TBO3",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "What each screen draws on this phone at a set brightness (TBD10 is a reviewer's battery hours, TBD11 a scaling from other panels)",
      "how": "One paused picture, unplugged, over wireless debugging: the battery current from `dumpsys battery` at the slider's middle and at its top, folded and open, two minutes each",
      "needs": "phone, adb",
@@ -63480,7 +63318,7 @@
     {
      "id": "TBO4",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "Whether the five-second pace line and the warm-up's end line can in practice be read in the on-screen log (TBD27 expects each to stay for only two or three further lines)",
      "how": "At the title screen and again in a house: in-game panel › Controls › Show the log over the game on; watch for a line that starts `[vk] pace up to frame` and note for how many seconds it stays readable. Expected: a second or two in play, longer at a quiet title screen",
      "needs": "phone, game running",
@@ -64108,70 +63946,9 @@
      "contradicts": []
     },
     {
-     "id": "TCD12",
-     "kind": "D",
-     "line": 41,
-     "text": "What the frame step's cap function does with heat in v0.3.54 (`fps_step_cap` in `dm/gfx/nvn/hle_nvn.c`, lines 2298–2309, with the weak default at line 2043; public mirror Kaoz625/BananaNative, tag `v0.3.54`): the heat reading comes from `dm_thermal_now`, which only the iOS front end provides and which returns -1 elsewhere; where it works it acts from iOS's thermal state \"serious\", is read once a second and lets go after 30 s of \"fair\" or better; and it only lowers a 60 fps cap to 30, since the function returns the lower of that cap and the player's limit. A game already capped at 30, as Ocarina is here, would get nothing from it even with the reading. A movie holds 30 whatever the cap.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 1",
-     "belongs_to": "link 7, also link 5; adds to D5.25 (the 30 fps heat cap is iOS-only) and D7.33: even a port of that cap would not help a game capped at 30, so a heat step for Ocarina has to go to 20 (L5.13); TYD4 stages that Android has no such cap",
-     "links": [
-      5,
-      7
-     ],
-     "chain_ids": [
-      "D5.25",
-      "D7.33",
-      "L5.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TCD13",
-     "kind": "D",
-     "line": 42,
-     "text": "The warm-start notice as F7 patch 0014 builds it (`HeatStart.java` and the `GameActivity.java` hunk; in builds 3 and 4). It is titled \"The phone is hot\" from thermal status 3 or a forecast headroom of 1.0, else \"The phone is warm\". It reads again every 2 s and, after 5 readings in a row under both marks (status under 2, headroom under 0.85), says the phone has cooled and changes its button from Start anyway to Start. While it waits it lets the screen time out; Back ends the start, and it never starts the game by itself. Every start passes through it (the game's card, a shortcut, a front end), so an unattended start waits there unless `DM_START_HOT=0` is set. Its eight texts are English only: the patch adds no resource strings.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
-       "section": "",
-       "heading": "(a) At start: a notice, never a block",
-       "found_at_line": 63
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"(a) At start: a notice, never a block\"",
-     "belongs_to": "link 18, also link 5; re-read in `banana/patches/0014-…patch`; adds to S18.12 and to staged XAD3 (the warm rule and the switch): the hot mark, the re-check rhythm and what the notice does while it waits; bears on B5.1",
-     "links": [
-      5,
-      18
-     ],
-     "chain_ids": [
-      "B5.1",
-      "S18.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TCD19",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Why every F7 APK carries the official app's packer stage unchanged: the F7 build cannot rebuild it. Upstream's script for the stage, `android/ondevice/build.sh`, \"only runs on a Mac (zsh, NativeAOT, Homebrew paths)\" (`banana/scripts/stage_from_apk.py`, lines 2–4), so each build copies the stage out of the official v0.3.54 APK, and the workflow stops when a pick or patch touches `android/ondevice/`, `dm/gfx/tools/dmsh_xlate`, `dm/third_party/zstd-zbic/` or `dm/gfx/tools/cra_unscramble`. The header of `banana/picks.tsv` lists what a pick must also leave alone to keep both pack keys: the rewriter's files, `patches.py`, the build, fps_decouple, nvn_ and shader_ rows of `game.tsv`, the shader tables, and the translator and chain files; the host, `game.py`'s host rows and the switch tables are free.",
      "label": "[doc]",
      "labels": [
@@ -64202,7 +63979,7 @@
     {
      "id": "TCL5",
      "kind": "L",
-     "line": 49,
+     "line": 47,
      "text": "Build 4 carries the governor's 20 fps hold with no automated test in the build and no run on the phone: no job compiles a test of `hle_fpslock.c` (TCD9); the draft's own `t_fpslock` checks of the same hunk ran once, with stand-ins for the platform layer, and their output is not stored (the design's sections 0 and 6); and no stored session has had Automatic settings on (TCD15). The first session with the switch on is therefore the first real test of that code, and the log's `frame step: game time` line is its check: 1.000 wherever the phone reaches 20 fps (TCD10) [inferred]. Staged XWL5 expects the hold to fire at thermal status 0 in Link's house, so that first session should be a run of its own, not a floor verdict.",
      "from_chain": [
       "C6.4",
@@ -64223,7 +64000,7 @@
     {
      "id": "TCL7",
      "kind": "L",
-     "line": 50,
+     "line": 48,
      "text": "With the cache warm (QAD11), the Background pipelines switch had three pipelines to decide in runs A and E together (TCD16): shaders first met in that run, made in 67–342 ms. Off, each would have held one frame for well under half a second instead of costing up to 5 skipped draws; D18.43 puts the same choice at a hitch of seconds on an Odin 3 [inferred]. With the list unfinished the picture differs: on 2 Dec most pipelines the prewarm had not reached were made on the frame path whatever the switch said, which is B18.7's reason for not holding the prewarm.",
      "from_chain": [
       "B18.7",
@@ -64242,7 +64019,7 @@
     {
      "id": "TCO1",
      "kind": "O",
-     "line": 56,
+     "line": 54,
      "text": "Whether a computer can drive `ctl.txt` on this phone: whether `adb shell` may append a line to the file in the F7 app's external files folder on One UI 8, and whether the host answers. Expected: yes, since adb already pulls logs from that folder (QAD39); `research/objects/04-test-and-diagnosis.md` calls live control unverified on One UI",
      "how": "With a game at the title screen, append the line `stats` to the file over adb and look for a `[vk] ctl:` line in the log; then one `env` line for a live switch",
      "needs": "phone, adb, a game running",
@@ -64251,7 +64028,7 @@
     {
      "id": "TCO2",
      "kind": "O",
-     "line": 57,
+     "line": 55,
      "text": "Whether One UI 8 keeps stock Android's heat rule for scheduled jobs (TCD1) and its 31-minute idle mark (TCD3). Expected: yes, as both are AOSP defaults; unread on this phone",
      "how": "`adb shell dumpsys jobscheduler` at rest and again at thermal status 2 or more, reading only its thermal restriction and idle lines (the full output names every installed app)",
      "needs": "phone, adb",
@@ -64910,37 +64687,9 @@
      "contradicts": []
     },
     {
-     "id": "TDD13",
-     "kind": "D",
-     "line": 41,
-     "text": "Where the Fold 7's chip sits under the back has no written source: \"beside the camera island, toward the hinge\" is report 12's own reading of Notebookcheck's surface grid and a Tom's Guide thermal video. The four teardown videos it lists (iFixit, JerryRigEverything, PBKreviews, WekiHome) could not be watched, and no written teardown names the spot.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md",
-       "section": "",
-       "heading": "Open questions",
-       "found_at_line": 162
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware](../../research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md), \"Open questions\"",
-     "belongs_to": "link 5; the footing of S5.1's place for the cooler's plate and of TBD2 and TBL3 (staged: the hottest back cell is at the top on the hinge side); a teardown photo would settle it",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TDD15",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "The `panel … Hz` figure in Banana Native's pace lines is the display's refresh period as Android reports it through `vkGetRefreshCycleDurationGOOGLE`: v0.3.54 read it at each new swapchain and for 300 presents after a change of the window's frame rate, and F7 patch 0010 reads it every 240 presents after those 300 (the patch's own description, `banana/patches/`). It is the display mode the system has set, not a measurement of the LTPO panel's scan, so a logged 120 Hz is an upper bound on what the panel did [inferred].",
      "label": "[inferred]",
      "labels": [
@@ -64970,7 +64719,7 @@
     {
      "id": "TDD20",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "This phone's Power HAL is most likely at interface version 5, and Android 16's CPU and GPU headroom queries are then not supported on it [inferred]. The app's ADPF feature line (stored 1 Dec log, line 172: sessions 1, power efficiency 1, graphics pipeline 0, auto CPU 0, auto GPU 0) is exactly what Android 16 fills in itself for a Power HAL older than version 6: at version 5 one session mode, power efficiency, with `headroom.isCpuSupported` and `headroom.isGpuSupported` false (`aosp-mirror/platform_frameworks_base`, branch `android16-release`, `services/core/java/com/android/server/power/hint/HintManagerService.java`, `getSupportInfo`, lines 373–422). A vendor side built from Android 15 (D10.8) fits. Not read on the phone.",
      "label": "[inferred]",
      "labels": [
@@ -64999,28 +64748,9 @@
      "contradicts": []
     },
     {
-     "id": "TDL3",
-     "kind": "L",
-     "line": 49,
-     "text": "With Automatic settings on, run E's house would most likely have been held at 20 fps while it was able to run 29 to 30. The warm rule comes on when the GPU cap is under 85 % of the highest seen (D6.23; `VKAD_CAP_SHARE` in patch 0015), which is 1,020 of 1,200 MHz, and in the house the cap sat at 832 to 967 MHz for its last ten minutes, all at thermal status 0 (QAD9, QAD30; in the stored log 124 five-second lines in a row, at a median 29.5 fps). The panel would still have shown 30 (TDD2). So B18.6's proof run needs a light scene on a cooled phone as well as the outdoors, and a 20 fps reading there is the hold, not the scene [inferred].",
-     "from_chain": [
-      "D6.23"
-     ],
-     "from_staged": [
-      "QAD9",
-      "QAD30",
-      "TDD2"
-     ],
-     "belongs_to": "link 18 (B18.6); link 6 (C6.4)",
-     "links": [
-      6,
-      18
-     ]
-    },
-    {
      "id": "TDL4",
      "kind": "L",
-     "line": 50,
+     "line": 48,
      "text": "By the kit's limits Link's house at Draw distance Auto is an open scene: at about 1,020 to 1,055 draws a frame (QAD21, QAD30) it sits just over the 1,000-draw line (TDD11) and is judged against 20 fps, not 30. So `heat log` prints for run A \"light scenes 28.7 fps (27 windows), open scenes 12.8 fps (339 windows)\" and for run E \"light scenes 26.0 fps (1 window), open scenes 15.1 fps (358 windows)\", with house and village mixed in the open figure; run E's house (a median 28.8 fps, QAD30) is counted there, where it clears the 19.5 mark, while as a light scene it would miss 29.0. A verdict on \"30 in light scenes\" (D5.30) needs the line above the house's draws, or a split by scene.",
      "from_chain": [
       "D5.30"
@@ -65039,7 +64769,7 @@
     {
      "id": "TDO1",
      "kind": "O",
-     "line": 56,
+     "line": 54,
      "text": "Whether a long wait at the F7 build's warm-start notice, with the screen switched off, ends in the \"stopped in the background\" error instead of a start (TDD9, TDD10). Expected: the game starts, unless Android has ended the app meanwhile, which a phone with several GB in swap may do (QAD36: closed for memory after about 85 s on 2 Dec)",
      "how": "On a warm phone (thermal status 2, or headroom 0.85 or more) start Ocarina in the F7 build, leave the notice up, let the screen switch off for ten minutes, wake the phone, tap Start anyway, then read the log's `[nxlaunch] heat at start:` line or the error shown",
      "needs": "phone, F7 build 4, one warm start",
@@ -65048,7 +64778,7 @@
     {
      "id": "TDO2",
      "kind": "O",
-     "line": 57,
+     "line": 55,
      "text": "Whether this phone's Power HAL answers Android 16's CPU and GPU headroom queries (TDD20 infers no)",
      "how": "`adb shell dumpsys performance_hint` while Banana Native runs: the lines `CPU Headroom Supported:` and `GPU Headroom Supported:`. They come after the list of sessions, so the doctor's stored first 200 lines may not reach them. Expected: both false",
      "needs": "phone, adb",
@@ -65057,7 +64787,7 @@
     {
      "id": "TDO3",
      "kind": "O",
-     "line": 58,
+     "line": 56,
      "text": "Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30)",
      "how": "On a cool phone set the game's page › Performance › Speed › Frame rate cap to 60, start a new game and time the opening movie against a clock; then once more at 30. Expected: the same length at both, twice the movie's own",
      "needs": "phone, F7 build 4, two starts",
@@ -65494,67 +65224,9 @@
      "contradicts": []
     },
     {
-     "id": "TED8",
-     "kind": "D",
-     "line": 34,
-     "text": "By arithmetic from Samsung's published sizes, the Fold 7's 8.0-inch inner screen (2184 × 1968) has about 2.1 times the area of its 6.5-inch cover screen (2520 × 1080): about 205 against 99 cm², corners not counted. At equal brightness the open phone's screen would draw roughly twice the power.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md",
-       "section": "",
-       "heading": "Found by the re-check",
-       "found_at_line": 181
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
-     "belongs_to": "link 5; from D10.24's sizes; a cost S5.2 and run D (D5.31) do not count: fix a low brightness when comparing folded with open",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D10.24",
-      "D5.31",
-      "S5.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TED9",
-     "kind": "D",
-     "line": 35,
-     "text": "In Digital Trends' table for a Vivo X Fold 3 Pro (25 Jun 2024) the stress test used 7 % of the battery folded and 10 % unfolded, one run each.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md",
-       "section": "",
-       "heading": "Found by the re-check",
-       "found_at_line": 181
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
-     "belongs_to": "link 5; adds the battery side to XVD6 (staged: unfolding raised that phone's worst loop by 33 %); S5.2",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "S5.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TED16",
      "kind": "D",
-     "line": 36,
+     "line": 34,
      "text": "Banana Native v0.3.54's Android app targets SDK 35 (`android/app/build.gradle` line 249 in the mirror named in TED14; `compileSdk 36`), while GameNative's legacy flavours target 28 and its modern ones 36 (`utkarshdalal/GameNative` master, `app/build.gradle.kts` lines 136–160, read 4 Dec 2026). So the runner, unlike the target-28 GameNative, would have to declare Samsung's performance library with `uses-native-library` before it could load it.",
      "label": "[doc]",
      "labels": [
@@ -65583,7 +65255,7 @@
     {
      "id": "TEL4",
      "kind": "L",
-     "line": 42,
+     "line": 40,
      "text": "Upstream's floor-off default was never run on Qualcomm's driver, and in a GPU-bound Ocarina scene on the same chip the floor made no difference; so on this phone a lower floor can save clock only in menus and light scenes, which is where build 4's floor already drops to 0.",
      "from_chain": [
       "D18.24",
@@ -65603,7 +65275,7 @@
     {
      "id": "TEO1",
      "kind": "O",
-     "line": 48,
+     "line": 46,
      "text": "Whether `dumpsys battery` on One UI 8 prints the driver's `misc_event` word (charge limit 0x01000000, pause 0x02000000)",
      "how": "`adb shell dumpsys battery` once at the 80 % limit on a charger and once with Pause USB PD on, if the Fold 7 offers it; look for a misc event line. Expected: no basis either way: AOSP's dump has no such line, but Samsung adds lines of its own (HD62, staged)",
      "needs": "phone, adb, a PPS charger",
@@ -65612,7 +65284,7 @@
     {
      "id": "TEO2",
      "kind": "O",
-     "line": 49,
+     "line": 47,
      "text": "The Fold 7's own charging temperature table (the lines TED4 reads in the S25+ file)",
      "how": "When Samsung's source portal serves the SM-F966U1 kernel package (O10.9), read the same four properties in its board file. Expected: the same 38.0 / 40.0 / 42.0 / 50.0 °C, as the S25 family shares the driver",
      "needs": "a computer",
@@ -65875,69 +65547,9 @@
      "contradicts": []
     },
     {
-     "id": "TGD6",
-     "kind": "D",
-     "line": 25,
-     "text": "`DM_VK_EVENT_WAIT=0` (restart, on by default) makes every GPU event and sync wait pass at once, \"as before 2026-11-09\", and `DM_VK_OCCLUSION=0` makes every samples-passed report write 1, \"as before 2026-11-08\" (`docs/env_switches.tsv`, lines 527 and 645; public mirror `Kaoz625/BananaNative`, tag `v0.3.54`). Both are A/B switches that take the replay back to before a fix, and both do save GPU time: on an Adreno 840 phone (Qualcomm 842.44, a Kokiri Forest path, 12 Nov 2026) \"occlusion queries off saved 6.9 ms and event waits off 3.5 ms in diagnostic runs\" of a 42.7 ms frame (upstream's game note at the same tag, `dm/games/0400486024DEC000/README.md`, line 67). What the waits fix, by line 313 of that note: without them the pass that reads the lighting ran before the pass that makes it (\"a pale outline around Link and lighting flashes\", seen on a Mac).",
-     "label": "[other]",
-     "labels": [
-      "[other]",
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/03-runner-cool-profile.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6",
-     "belongs_to": "link 18, also link 6; adds to D6.32, which holds the occlusion switch and its flicker, the event-wait switch and both savings (16 % and 8 % of that frame); the savings are staged from a report as TWD11",
-     "links": [
-      6,
-      18
-     ],
-     "chain_ids": [
-      "D6.32"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TGD9",
-     "kind": "D",
-     "line": 26,
-     "text": "Report 12's figure for what a GPU held at its top clock costs, \"two to four times\" the energy for the same work, has no measurement behind it. Its evidence note W5-12 takes the ratio from the CPU's power curve of the same chip (exponent about 2.4 to 2.5), because \"searches for a per-step Adreno 830 power table found none\", and the note's re-check grades both that ratio and \"costs little in menus\" as \"inferences with no measurement\".",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/07-power-budget.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 52
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4",
-     "belongs_to": "link 5, also link 11; the size of the cost behind C5.2 and O9.5 is unknown, not \"two to four times\"; the idle timer and the voltage levels of the same note are staged as UHD33 and XND1",
-     "links": [
-      5,
-      11
-     ],
-     "chain_ids": [
-      "C5.2",
-      "O9.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TGD12",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "The design's variant of that part for a tree without pull request 710 is two changed lines in `vka_dev.c`: `floor_top()` gets the same first test, and `vka_gpu_floor()` takes its value from `floor_top()` instead of reading `DM_VK_GPU_FLOOR` itself. Its minus lines are v0.3.54's own (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `dm/gfx/vk_android/vka_dev.c`, lines 1387 and 1403), and of the F7 builds' 15 patches only 0005 touches these functions, as a context line that leaves `floor_top()` unchanged (`banana/patches/`; the builds' upstream picks were not re-read), so the variant most likely still fits the tree of builds 3 and 4 there. In that tree `vka_gpu_floor()` hands the value to the frame-following rule as its top (`if (mode == 1) s = floor_auto(s, f);`, line 1406 at v0.3.54), so with the variant a warm phone's floor would be 0 in play as well as in menus [inferred].",
      "label": "[inferred]",
      "labels": [
@@ -65968,7 +65580,7 @@
     {
      "id": "TGL2",
      "kind": "L",
-     "line": 33,
+     "line": 31,
      "text": "On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from 40 °C rising and holds it to about 38 °C cooling (QAD3, corrected 5 Dec), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred].",
      "from_chain": [
       "B18.7",
@@ -69318,38 +68930,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD2",
-     "kind": "D",
-     "line": 30,
-     "text": "Android's PowerManager reference says of real-time headroom that \"it's always guaranteed that the device won't be throttled heavier than the unmet threshold's state\", so thermal status 3 at headroom 0.97 does not fit that sentence: the 0.97 was a forecast or another sensor set the status (the error-bars note's claim 14 said it fits; its verification says it does not).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/README.md",
-       "section": "",
-       "heading": "Read with the fact-check",
-       "found_at_line": 17
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/README](../../research/13-measurement-gaps/notes/README.md), \"Read with the fact-check\"",
-     "belongs_to": "link 5; bears on D5.6 (status 3 at headroom 0.97–1.03 in the 1 Dec morning session) and D5.18",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.18",
-      "D5.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KZD6",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "The Linux device-tree binding (`Documentation/devicetree/bindings/arm/cpus.yaml`, torvalds/linux master, opened 4 Dec 2026): `dynamic-power-coefficient` is \"in units of uW/MHz/V^2\", with \"Pdyn = dynamic-power-coefficient * V^2 * f where voltage is in V, frequency is in MHz\"; `capacity-dmips-mhz` is a CPU capacity \"in DMIPS/MHz, relative to highest capacity-dmips-mhz in the system\".",
      "label": "[doc]",
      "labels": [
@@ -69375,7 +68958,7 @@
     {
      "id": "KZD9",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Qualcomm's reference device tree for the SM8750 (`sun.dtsi`, LineageOS lineage-22.2, opened 4 Dec 2026, lines 227–259): a core's \"ret\" state has exit latency 129 µs and minimum residency 560 µs on the performance cores, 130 and 686 µs on the prime cores; the cluster's \"ret-pll-off\" state has entry 2,150 µs, exit 1,983 µs and minimum residency 9,144 µs.",
      "label": "[doc]",
      "labels": [
@@ -69401,7 +68984,7 @@
     {
      "id": "KZD12",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "The same thermal tree's zones: `cpu-0-0-0` to `cpu-0-5-1` (two sensors on each of six performance cores), `cpu-1-0-0` to `cpu-1-1-1` (prime), `cpuss-0-0`, `cpuss-0-1`, `cpuss-1-0`, `cpuss-1-1`, `gpuss-0` to `gpuss-7` and `ddr`; cooling-device aliases include `thermal-pause-1` and `cpu-hotplug0`.",
      "label": "[doc]",
      "labels": [
@@ -69429,7 +69012,7 @@
     {
      "id": "KZD14",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Android's developer story says on-device power-rail data (ODPM) \"is currently only available for Pixel 6 and higher devices\", and Perfetto's power page says this hardware \"is not yet available on most production phones\"; nothing was found about any Samsung phone.",
      "label": "[doc]",
      "labels": [
@@ -69457,7 +69040,7 @@
     {
      "id": "KZD15",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "A Samsung Members (Korea) post of 5 Aug 2025, phone model not stated, Game Optimizing Service 4.2.00.3 on the One UI 8 fourth beta: Game Booster's balanced mode held the CPU mostly at 900–1,100 MHz and the GPU at 220–604 MHz by load; performance mode \"still boosts the CPU clock\"; Wuthering Waves at full options held 50–60 fps for over an hour in a 28 °C room; frame interpolation made the CPU clock jump.",
      "label": "[report]",
      "labels": [
@@ -69486,7 +69069,7 @@
     {
      "id": "KZD16",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "The kernel's cpufreq statistics: `stats/time_in_state` holds one \"<frequency> <time>\" line per clock step, time in 10 ms units, per cluster, idle time not excluded (Linux documentation as the note reads it).",
      "label": "[doc]",
      "labels": [
@@ -69512,7 +69095,7 @@
     {
      "id": "KZD17",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Android 16's system policy (LineageOS `android_system_sepolicy`, lineage-23.0, opened 4 Dec 2026) gives every domain, the adb shell included, read access to the CPU sysfs tree: `r_dir_file(domain, sysfs_devices_system_cpu)` (`private/domain.te` line 205) and `genfscon sysfs /devices/system/cpu u:object_r:sysfs_devices_system_cpu:s0` (`private/genfs_contexts` line 126): `scaling_cur_freq`, `scaling_max_freq` and `stats/time_in_state` included. Samsung's policy is unread.",
      "label": "[doc]",
      "labels": [
@@ -69540,7 +69123,7 @@
     {
      "id": "KZD18",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "The same policy files (`private/shell.te`, `private/domain.te`, lineage-23.0) name no rule for `/proc/uid_cputime`, `/proc/uid_time_in_state` or `sysfs_thermal`: absence in two files, not a proof of denial.",
      "label": "[doc]",
      "labels": [
@@ -69566,7 +69149,7 @@
     {
      "id": "KZD20",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Android 16's `ThermalManagerService` (AOSP `android16-release`, mirror opened 4 Dec 2026, lines 827–847): `dumpsys thermalservice` prints \"Thermal Status:\", \"Cached temperatures:\", \"Current temperatures from HAL:\", \"Current cooling devices from HAL:\", \"Temperature static thresholds from HAL:\" and \"Temperature headroom thresholds:\".",
      "label": "[doc]",
      "labels": [
@@ -69594,7 +69177,7 @@
     {
      "id": "KZD21",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Android 16 takes each app's CPU time per clock step from an eBPF counter (`#include <cputimeinstate.h>`, `android::bpf::getUidsUpdatedCpuFreqTimes`, `com_android_server_power_stats_CpuPowerStatsCollector.cpp` lines 19 and 99) and collects nothing when the kernel lacks it (`if (!mIsPerUidTimeInStateSupported)`, `CpuPowerStatsCollector.java` line 330; AOSP `android16-release` mirror, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -69620,7 +69203,7 @@
     {
      "id": "KZD22",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Android 16 estimates CPU power in three parts (`CpuPowerStatsProcessor.java` lines 359–369, AOSP `android16-release` mirror, opened 4 Dec 2026): a part whenever the CPU is on, a part per cluster while any of its cores runs, and a part per frequency scaling step times the time at that step.",
      "label": "[doc]",
      "labels": [
@@ -69646,7 +69229,7 @@
     {
      "id": "KZD23",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Android's stock `power_profile.xml` (AOSP `android16-release` mirror, opened 4 Dec 2026, lines 20–29) gives currents in mA and says \"The default values are deliberately incorrect values. OEM's must measure and provide actual values before shipping a device\"; Android 16's CPU keys are `cpu.scaling_policy_power.policy<N>` and `cpu.scaling_step_power.policy<N>` (`PowerProfile.java` lines 524–525), the older `cpu.cluster_power.cluster` and `cpu.core_speeds.cluster` still parsed.",
      "label": "[doc]",
      "labels": [
@@ -69672,7 +69255,7 @@
     {
      "id": "KZD24",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "Android 16's `dumpsys powerstats` (`PowerStatsService.java` lines 256–268, AOSP `android16-release` mirror, opened 4 Dec 2026) prints \"available PowerEntities\", \"available Channels\" and \"available EnergyConsumers\": a phone with no power-monitoring hardware lists none (Android's power-stats HAL page, per the note).",
      "label": "[doc]",
      "labels": [
@@ -69698,7 +69281,7 @@
     {
      "id": "KZD25",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "The kernel's per-clock energy table (the scheduler's energy model) sits in debugfs, so a user-build shell most likely cannot read it; the note marks this as from memory, not confirmed in the page it opened.",
      "label": "[lead]",
      "labels": [
@@ -69724,7 +69307,7 @@
     {
      "id": "KZD26",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "TSO on costs GTA V about 9 % more CPU time for the same frames at a fixed 30 cap (57.1 against 52.5 fps on an AYN Thor, D1.9), about 0.1 W at a 2 GHz ceiling by the tuner's per-core watts.",
      "label": "[inferred]",
      "labels": [
@@ -69752,7 +69335,7 @@
     {
      "id": "KZD27",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "GTA V's sleep-loop worker (42–49 % of a core on an AYN Thor, D7.5's profile) would cost about 0.19–0.22 W on a performance core at 2.0 GHz or 0.36–0.42 W on a prime core, if it behaves the same on this chip; `WINE_SLEEP0_THROTTLE`'s 0.21 core saving (YBD8) is about 0.10 W and 0.18 W at those clocks.",
      "label": "[inferred]",
      "labels": [
@@ -69780,7 +69363,7 @@
     {
      "id": "KZD31",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "What the kit reads from the CPU (read 4 Dec 2026): `f7 bench` samples only `scaling_cur_freq` per policy (`kit/f7kit/bench.py`, `SAMPLE_SCRIPT`); `f7 doctor` reads `related_cpus`, `cpuinfo_max_freq`, each CPU's `cpu_capacity` and `dumpsys performance_hint` (`kit/f7kit/doctor.py` lines 41–42, 53). Neither reads `scaling_max_freq`, `time_in_state` or per-thread CPU time, so neither can tell a ceiling from an idle governor.",
      "label": "[doc]",
      "labels": [
@@ -69808,7 +69391,7 @@
     {
      "id": "KZD32",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "No CPU power or clock figure for Dolphin on Android was found; search summaries alone say it splits its work over two threads and keeps that mode on by default on Android (forum and review pages not opened: HTTP 403 and time-outs).",
      "label": "[lead]",
      "labels": [
@@ -69834,7 +69417,7 @@
     {
      "id": "KZD54",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "In Banana Native one step-up costs at least about 30 frames at 50 ms (about 1.7 % of a minute), so a minute holds about 60 independent chances of lateness, not 1,800; with late frames in runs of 5, a true late share of 0.4 % fails 83 % of 30-minute runs under the strict rule (verification note's calculation).",
      "label": "[inferred]",
      "labels": [
@@ -69862,7 +69445,7 @@
     {
      "id": "KZD57",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "On a Nexus 9 (Android 6), an identical CPU-bound workload after each fresh boot gave a different energy distribution; the study runs variants in rotated round-robin order so close-in-time runs share a battery state (Bokhari and others, arXiv 2004.04500, 2020).",
      "label": "[other]",
      "labels": [
@@ -69888,7 +69471,7 @@
     {
      "id": "KZL2",
      "kind": "L",
-     "line": 56,
+     "line": 55,
      "text": "Under a cap, `f7 repeat` and `f7 compare` on the 1 % low judge a three-valued number, so repeats and A/Bs must be judged on late-frame counts per minute (D7.14), and at least five cool sessions per arm are the least that give a usable spread.",
      "from_chain": [
       "D7.30",
@@ -69907,7 +69490,7 @@
     {
      "id": "KZL4",
      "kind": "L",
-     "line": 57,
+     "line": 56,
      "text": "The readings that would split CPU heat by thread and clock (cpufreq ceilings, `time_in_state`, per-thread CPU time) are readable from an unrooted shell on stock Android 16, so they can ride on O9.1's adb session without root, while pinning threads must stay inside the apps.",
      "from_chain": [
       "D10.28"
@@ -69925,7 +69508,7 @@
     {
      "id": "KZO1",
      "kind": "O",
-     "line": 63,
+     "line": 62,
      "text": "Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time",
      "how": "Twice, 60 s apart, in play: `adb shell 'P=$(pidof dev.nxnative.android.f7); cd /proc/$P/task && for t in *; do echo \"$t $(cat $t/comm) $(sed \"s/.*) //\" $t/stat | cut -d\" \" -f12,13,37)\"; done'` (user ticks, kernel ticks, last CPU; 0–5 performance, 6–7 prime). Expect the frame threads busy most of the time outdoors, on either cluster",
      "needs": "The phone, cool, game in front, adb",
@@ -69934,7 +69517,7 @@
     {
      "id": "KZO2",
      "kind": "O",
-     "line": 64,
+     "line": 63,
      "text": "Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after five minutes of play; `adb shell 'dumpsys batterystats --power-profile | grep -i -E \"cpu|cluster\"'`. Expect both to answer (KZD17); expect real per-step values only if Samsung measured them (KZD23)",
      "needs": "The phone, adb",
@@ -69943,7 +69526,7 @@
     {
      "id": "KZO3",
      "kind": "O",
-     "line": 65,
+     "line": 64,
      "text": "The watts of one busy core at each step on this phone, the 4.47 GHz prime step included",
      "how": "A one-thread load pinned from inside an app at two or three ceilings, read with `f7 bench --sample-s 1` (mean `power_w`, A B B A); no kit tool does it yet. Expect about 0.45 W (performance) and 0.85 W (prime) near 2 GHz if the tuner's table holds",
      "needs": "A build change (an app-side load), the phone",
@@ -69952,7 +69535,7 @@
     {
      "id": "KZO4",
      "kind": "O",
-     "line": 66,
+     "line": 65,
      "text": "Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points",
      "how": "Samsung's open-source kernel package for the Fold 7 (`sun.dtsi` and `sun-thermal.dtsi`); expected the same as the reference, as the S25 releases' GPU items matched (D11.48)",
      "needs": "The Fold 7 kernel package (O10.9)",
@@ -70587,54 +70170,9 @@
      "contradicts": []
     },
     {
-     "id": "JAD28",
-     "kind": "D",
-     "line": 39,
-     "text": "Android 16's `PowerManager` (aosp-mirror/platform_frameworks_base, android16-release, `PowerManager.java` line 3095, read 5 Dec): for real-time headroom \"it's always guaranteed that the device won't be throttled heavier than the unmet threshold's state\", so a real-time 0.75 never comes with moderate; with several sensors on older devices the minimum threshold is taken. Since 1.0 is the severe threshold, a real-time headroom under 1.0 should not come with status 3.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 41
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3",
-     "belongs_to": "link 5; bears on D5.6 (status 3 at headroom 0.97–1.03; JAL3)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "JAL3",
-     "kind": "L",
-     "line": 45,
-     "text": "D5.6's status 3 at headroom 0.97 does not fit Android's guarantee for a real-time reading of one sensor: either that 0.97 was a forecast, or another sensor set the status. The phone's thresholds (O9.1) and which reading the record used settle it.",
-     "from_chain": [
-      "D5.18",
-      "D5.6"
-     ],
-     "from_staged": [
-      "JAD28"
-     ],
-     "belongs_to": "link 5",
-     "links": [
-      5
-     ]
-    },
-    {
      "id": "JAL5",
      "kind": "L",
-     "line": 46,
+     "line": 44,
      "text": "A traced run is a separate arm: until one A/B on the phone shows the same temperature slope with and without recipe A's trace, a floor verdict from a traced run does not stand for an untraced one.",
      "from_chain": [],
      "from_staged": [
@@ -70649,7 +70187,7 @@
     {
      "id": "JAO1",
      "kind": "O",
-     "line": 52,
+     "line": 50,
      "text": "How Ocarina's GPU frame time scales with the Adreno 830's clock and bus steps (no study of Adreno frame time against clock was found)",
      "how": "One cool-start Banana Native F7 session that passes through two or three GPU caps in one scene, read from its pace lines",
      "needs": "The phone, cool",
@@ -70658,7 +70196,7 @@
     {
      "id": "JAO2",
      "kind": "O",
-     "line": 53,
+     "line": 51,
      "text": "How strongly late frames follow each other: the run length of late frames and the autocorrelation at 1 s and 10 s, in GameNative and in Banana Native",
      "how": "Frame intervals from one long `f7 bench` run per app; count runs of consecutive late frames",
      "needs": "The phone, adb",
@@ -70667,7 +70205,7 @@
     {
      "id": "JAO3",
      "kind": "O",
-     "line": 54,
+     "line": 52,
      "text": "The session-to-session scatter of a late share from identical cool starts",
      "how": "Five sessions of one unchanged set-up, each from a cool start",
      "needs": "The phone, several days",
@@ -70676,7 +70214,7 @@
     {
      "id": "JAO4",
      "kind": "O",
-     "line": 55,
+     "line": 53,
      "text": "Whether the Fold 7 exposes `current_avg`, the gauge's update period and the standard deviation of `current_now` at 1 s in a capped game (the gauge part is unknown)",
      "how": "`adb shell ls /sys/class/power_supply/battery/`; `f7 bench --sample-s 1` for 5 minutes",
      "needs": "The phone, adb",
@@ -70685,7 +70223,7 @@
     {
      "id": "JAO5",
      "kind": "O",
-     "line": 56,
+     "line": 54,
      "text": "Whether `cmd power set-fixed-performance-mode-enabled true` does anything on One UI 8",
      "how": "Run it, read the CPU caps and GPU clock with a game in front, then set it back to false",
      "needs": "The phone, adb",
@@ -70694,7 +70232,7 @@
     {
      "id": "JAO6",
      "kind": "O",
-     "line": 57,
+     "line": 55,
      "text": "A per-core power curve for the 8 Elite's performance core near 2 GHz from a named device",
      "how": "Read Geekerwan's power-against-score chart for the performance core at the score it reaches near 2 GHz",
      "needs": "A person watching the video",
@@ -70703,7 +70241,7 @@
     {
      "id": "JAO7",
      "kind": "O",
-     "line": 58,
+     "line": 56,
      "text": "Time at each CPU clock per cluster during a session",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after a session",
      "needs": "The phone, adb",
@@ -71145,37 +70683,9 @@
    ],
    "lines": [
     {
-     "id": "JBD2",
-     "kind": "D",
-     "line": 28,
-     "text": "Same table: from 1,996.8 to 2,918.4 MHz a performance core gets 46 % more clock for about 2.3 times the power (0.45 to 1.03 W a busy core); from 2,918.4 to 3,321.6 MHz 14 % more clock for at least 45 % more (\"10w+\" at the top). Clock ratios, not measured work.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
-       "section": "",
-       "heading": "A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)",
-       "found_at_line": 108
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"A. One busy core, by clock (inferred from the tuner's table, base 1.0 W)\"",
-     "belongs_to": "link 5; beside D5.42's 1,996 / 1,958 MHz ceiling: lifting it would cost power faster than it adds clock past about 2.9 GHz",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.42"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JBD7",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "Perfetto's CPU-frequency page (google/perfetto main, `docs/data-sources/cpu-freq.md`, read 5 Dec): \"The event is emitted only when the frequency changes. This might not happen for long periods of times\", and \"Perfetto doesn't currently record the initial cpu frequency when the trace is started\".",
      "label": "[doc]",
      "labels": [
@@ -71204,7 +70714,7 @@
     {
      "id": "JBD8",
      "kind": "D",
-     "line": 30,
+     "line": 29,
      "text": "Perfetto's predefined atrace categories (google/perfetto main, `src/traced/probes/ftrace/predefined_tracepoints.cc`, read 5 Dec): the `freq` list holds `power/cpu_frequency`, `power/gpu_frequency`, `power/clock_set_rate` and `power/cpu_frequency_limits` among others; the thermal list holds `thermal/thermal_temperature` and `thermal/cdev_update`. The phone's own traced_probes is Samsung's Android 16 build and may be older.",
      "label": "[doc]",
      "labels": [
@@ -71232,7 +70742,7 @@
     {
      "id": "JBD9",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Android's developer page on on-device tracing: phones on Android 9 or later include a System Tracing app that records Perfetto traces without a computer, by category, with a Long traces option and size and duration limits; the traces open in the Perfetto UI. Whether One UI 8 on the Fold 7 shows it (Developer options › System Tracing) and which categories it lists is unread.",
      "label": "[doc]",
      "labels": [
@@ -71260,7 +70770,7 @@
     {
      "id": "JBD10",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Under full GPU load the highest clock in a frequency trace is the cap, since KGSL applies the thermal and maximum limits before choosing a level; it fails when the GPU is not the limit (menus, capped light scenes), where the governor sits below the cap. On the 1 Dec log the clock equalled the cap in all 26 pace lines (JAD2).",
      "label": "[inferred]",
      "labels": [
@@ -71286,7 +70796,7 @@
     {
      "id": "JBL1",
      "kind": "L",
-     "line": 38,
+     "line": 37,
      "text": "The GPU-frequency event, like the CPU one, fires only on a change (KGSL also sends it on wake and sleep), and Perfetto records no starting value, so a GPU-clock track can begin with a gap and a flat stretch is a held clock, not lost data; time-at-clock sums must start from the first event.",
      "from_chain": [],
      "from_staged": [
@@ -71302,7 +70812,7 @@
     {
      "id": "JBL2",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "If One UI 8 shows the System Tracing app, ticking its CPU-frequency category should record the GPU clock with no computer, by Perfetto's category list; whether Samsung's build keeps that list is the test.",
      "from_chain": [],
      "from_staged": [
@@ -71318,7 +70828,7 @@
     {
      "id": "JBO1",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "Whether One UI 8 on the Fold 7 offers System Tracing, and whether its frequency category records `power/gpu_frequency`",
      "how": "Developer options › System Tracing: tick the CPU-frequency and thermal categories, Long traces on, record a minute in a game, open the file at ui.perfetto.dev and look for a `gpufreq` track",
      "needs": "The phone only",
@@ -77051,38 +76561,9 @@
      "contradicts": []
     },
     {
-     "id": "UGD4",
-     "kind": "D",
-     "line": 36,
-     "text": "Digital Trends' 20-minute 3DMark stress run (Solar Bay, 17 Jul 2025): a Galaxy S25 Ultra went from 12,119 to 10,500 points (86.6 %) on 13 % of its battery, about 7.6 W by report 12's arithmetic; the reviewer's Fold 7 went from 8,008 to 7,883 on 7 % (about 3.6 W). The S25 Ultra's lowest loop is 1.33 times the Fold 7's (10,500 / 7,883). Read in report 12's evidence W5 (lines 54 and 171), the note's own source for it.",
-     "label": "[8E]",
-     "labels": [
-      "[F7-other]",
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 350
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-     "belongs_to": "link 5; the second point beside D5.9's Fold 7 figure: about twice the power for about a third more work",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD5",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Notebookcheck (25 Sep 2025) on the Snapdragon 8 Elite Gen 5 (Adreno 840): \"At around 12 watts\" in 3DMark Steel Nomad Light, \"1 to 3 watts less\" than Apple's and MediaTek's chips; the lab is not named and no Adreno 830 watt figure for the same test is given. Not re-checked by the verification file.",
      "label": "[other]",
      "labels": [
@@ -77110,7 +76591,7 @@
     {
      "id": "UGD6",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Galaxy S25+ kernel source (GoRhanHee/android_kernel_samsung_sm8750_pa2q, main, read 4 Dec 2026): `kgsl_pwrscale.c` reads `qcom,ca-target-pwrlevel`, `qcom,enable-ca-jump` and `qcom,ca-busy-penalty` (lines 588–610), but neither `sun-gpu.dtsi` nor `sun-v2-gpu-pwrlevels.dtsi` sets any `ca-` property, so context-aware DCVS is off for this GPU in Samsung's tree (Samsung's overlays not read).",
      "label": "[doc]",
      "labels": [
@@ -77139,7 +76620,7 @@
     {
      "id": "UGD7",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Same tree, `governor_gpubw_mon.c` (lines 13–20 and 131–134): the GPU memory-bus governor uses MIN_BUSY 1000, LONG_FLOOR 50000 µs, HIST 5, TARGET 80, CAP 75, WAIT_THRESHOLD 10 and BW_STEP 50; a plain fast (up) memory hint needs the GPU over 75 % busy and either cycles above the level's up threshold or memory waits over 10 % of RAM time.",
      "label": "[doc]",
      "labels": [
@@ -77168,7 +76649,7 @@
     {
      "id": "UGD8",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Same tree: both Adreno 830 entries in `adreno-gpulist.h` set `.fast_bus_hint = true`, and `governor_gpubw_mon.c` (lines 118–124) then raises the memory vote with the GPU at its lowest allowed clock (`min_pwrlevel`) when memory waits exceed 80 % of RAM time (fast hint) or 95 % (super-fast hint).",
      "label": "[doc]",
      "labels": [
@@ -77196,7 +76677,7 @@
     {
      "id": "UGD10",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Same tree, `adreno-gpulist.h`, entry `gen8_0_1` (Adreno830v2): features APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX and GMU_THERMAL_MITIGATION; GMEM 12 MiB, bus width 32, 4 DDR channels, `acv_perfmode_ddr_freq` 2,736 MHz, `preempt_level` 1, `therm_profile_8_0_0`.",
      "label": "[doc]",
      "labels": [
@@ -77223,38 +76704,9 @@
      "contradicts": []
     },
     {
-     "id": "UGD11",
-     "kind": "D",
-     "line": 42,
-     "text": "Same tree, `adreno_gen8_gmu.c` (lines 927–940): with BCL on, the GMU's battery-current limiter throttles the GPU clock in three steps, \"(25% throttle)\", \"(58% throttle)\" and \"(75% throttle)\"; the current levels that trigger each step are not in the source.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 350
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-     "belongs_to": "link 11 (and link 5); beside D11.49 (battery current limits also move the kgsl cooling device)",
-     "links": [
-      5,
-      11
-     ],
-     "chain_ids": [
-      "D11.49"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD12",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "Same tree, `adreno-gpulist.h` (lines 2902–2919): the GMU thermal profile `therm_profile_8_0_0`, used by both Adreno 830 entries and sent to the GMU by `gen8_hfi_send_thermal_feature_ctrl`, sets `tj_limit` 900, `tskin_limit` 0, sensor limits 1130 (upper) and 10 (lower) with margins 30 and 20, hysteresis 250 and three throttle levels 50, 37 and 20; the units are defined in none of the files read (`adreno_hfi.h`, `adreno_gen8_hfi.h` included).",
      "label": "[doc]",
      "labels": [
@@ -77282,7 +76734,7 @@
     {
      "id": "UGD13",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Same tree, `sun-v2-gpu-pwrlevels.dtsi`: the standard Snapdragon 8 Elite's bin (`FC_AA`, `FC_AB`) tops at 1,100 MHz (TURBO_L3) and votes the top DDR level, fixed, already at 967 MHz, where the Fold 7's 1,200 MHz bin votes 4,224 MHz (up to 4,761) at 967 MHz.",
      "label": "[doc]",
      "labels": [
@@ -77311,7 +76763,7 @@
     {
      "id": "UGD14",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "Same tree, `kgsl_pwrctrl.c`: Samsung's `/sys/kernel/gpu/gpu_info` prints GPU fault counters `GHG_Q` (hangs), `GPF_Q` (page faults), `GTO_Q` (timeouts), `PFT_Q` (preemption faults), `CXT_Q` (context-wait timeouts) and `GHE_Q` (HFI errors) (lines 1151–1156), with file mode 0660 (line 1263).",
      "label": "[doc]",
      "labels": [
@@ -77337,7 +76789,7 @@
     {
      "id": "UGD15",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "Same tree: KGSL boots with performance-counter save and restore off (`adreno.c` line 1484, `adreno_dev->perfcounter = false;`); the `perfcounter` sysfs switch turns it on.",
      "label": "[doc]",
      "labels": [
@@ -77365,7 +76817,7 @@
     {
      "id": "UGD16",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "Android 16's GpuWork (LineageOS `android_frameworks_native`, lineage-23.0, read 4 Dec 2026): the per-app table behind `dumpsys gpu --gpuwork` is cleared after each statsd pull (`GpuWork.cpp` line 433) and, by an hourly check (`kMapClearerWaitDurationSeconds = 60 * 60`, `GpuWork.h` line 111), whenever it is over 75 % full (line 481); at start the service first sleeps 30 s (\"Workaround b/347947040\", lines 121–122). So totals can fall between two dumps.",
      "label": "[doc]",
      "labels": [
@@ -77394,7 +76846,7 @@
     {
      "id": "UGD17",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "Perfetto's documentation: on non-rooted devices before Android 12 a config goes in only as `cat config | adb shell perfetto -c -`; since Android 12 `/data/misc/perfetto-configs` can be used; `--txt`, `--query` and `--background` exist; Ctrl+C is not propagated by adb. Quotes read in the verification file, row perf-power-obs-50.",
      "label": "[doc]",
      "labels": [
@@ -77422,7 +76874,7 @@
     {
      "id": "UGD18",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (upstream GameNative, not the F7 build). Verification file, row perf-power-obs-59; the note's closed PR 2304 was not re-opened and is not staged.",
      "label": "[doc]",
      "labels": [
@@ -77450,7 +76902,7 @@
     {
      "id": "UGD19",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "Galaxy S25+ kernel source, `include/uapi/linux/msm_kgsl.h`: GPU counters are read by ioctls on the KGSL device, `IOCTL_KGSL_PERFCOUNTER_GET`, `_PUT`, `_QUERY` and `_READ` (lines 1025–1102); the note's own source was an older Galaxy S21 kernel.",
      "label": "[doc]",
      "labels": [
@@ -77479,7 +76931,7 @@
     {
      "id": "UGD20",
      "kind": "D",
-     "line": 51,
+     "line": 49,
      "text": "Snapdragon Profiler is said to offer \"over 150 different hardware performance counters in 22 categories\", and a v2.0 note to limit CPU real-time metrics to rooted devices; seen only in search snippets, Qualcomm's pages unreadable; needs Qualcomm's own page.",
      "label": "[lead]",
      "labels": [
@@ -77507,7 +76959,7 @@
     {
      "id": "UGD21",
      "kind": "D",
-     "line": 52,
+     "line": 50,
      "text": "Notebookcheck's 12 GB Fold 7 review unit (21 Aug 2025, room 22 °C, One UI 8.0; not the owner's phone), peak scores not yet held: Wild Life Unlimited 26,398, Steel Nomad Light 2,255 (lowest of four \"for Galaxy\" phones, average 2,550: −11.6 %), Aztec Ruins Normal on-screen 112 fps, High on-screen 67 fps, High offscreen 1440p 71 fps. Verification file, rows perf-power-obs-01 and 02.",
      "label": "[F7-other]",
      "labels": [
@@ -77535,7 +76987,7 @@
     {
      "id": "UGD23",
      "kind": "D",
-     "line": 53,
+     "line": 51,
      "text": "Notebookcheck's Honor Magic V3 (Snapdragon 8 Gen 3, Adreno 750, a foldable; Fold 7 review of 21 Aug 2025): Wild Life Extreme 4,626, Wild Life Unlimited 18,997, Steel Nomad Light 1,633 (a second entry 1,549), Aztec Normal offscreen 173 fps; stress Wild Life 59.2 % (loops 50.9–85.9 fps), Steel Nomad Light 71.7 % (8.38–11.7). The Fold 7 review unit is ahead by 32, 39, 38 and 13 % at peak and by 31 % (66.8 against 50.9 fps) and 23 % (10.3 against 8.38) at the floor. Verification file, row perf-power-obs-08, recomputed there.",
      "label": "[other]",
      "labels": [
@@ -77564,7 +77016,7 @@
     {
      "id": "UGD24",
      "kind": "D",
-     "line": 54,
+     "line": 52,
      "text": "Perfetto's trace viewer at ui.perfetto.dev \"runs fully locally, in-browser\" and a trace \"is not uploaded anywhere by default\" (Perfetto's words as the note quotes them; not re-read).",
      "label": "[doc]",
      "labels": [
@@ -77592,7 +77044,7 @@
     {
      "id": "UGD25",
      "kind": "D",
-     "line": 55,
+     "line": 53,
      "text": "Snapdragon Game Super Resolution (SnapdragonGameStudios/snapdragon-gsr, main, README read 4 Dec 2026): \"a group of upscalers tailored to the Adreno GPU\", licensed BSD 3-clause; releases 1.0.0 (29 Jun 2023), 1.1.0 (29 Jan 2024) and 2.0.0 (21 Oct 2024).",
      "label": "[doc]",
      "labels": [
@@ -77621,7 +77073,7 @@
     {
      "id": "UGD26",
      "kind": "D",
-     "line": 56,
+     "line": 54,
      "text": "Qualcomm's SGSR 1 timings (sgsr/v1/README.md, main, read 4 Dec 2026), input 1,240 × 576 at maximum GPU clock: edge threshold 4, Snapdragon 888 0.4756 ms, 8 Gen 1 0.3563 ms, 8 Gen 2 0.2952 ms (threshold 8 within 0.002 ms of these); bilinear (LERP) mode 0.2476, 0.1963 and 0.1558 ms; outputs 2,340 × 1,080, 2,340 × 1,080 and 2,400 × 1,600; \"SGSR performance scales lineally with the configured scaling ouput region\"; Qualcomm suggests threshold 8/255 for phones.",
      "label": "[vendor]",
      "labels": [
@@ -77650,7 +77102,7 @@
     {
      "id": "UGD27",
      "kind": "D",
-     "line": 57,
+     "line": 55,
      "text": "Qualcomm's SGSR 2 timings (sgsr/v2/README.md, read 4 Dec 2026), Snapdragon 8 Gen 3 at maximum GPU clock, output 1,260 × 2,800: 2-pass compute 1.801, 1.910 and 1.998 ms at 2.0×, 1.7× and 1.5×; 2-pass fragment (the recommended variant) 0.905, 1.024 and 1.107 ms; 3-pass compute 2.015, 2.199 and 2.397 ms. The 2-pass variants take colour, depth and velocity.",
      "label": "[vendor]",
      "labels": [
@@ -77676,7 +77128,7 @@
     {
      "id": "UGD28",
      "kind": "D",
-     "line": 58,
+     "line": 56,
      "text": "Eden's graphics guide (eden-emulator/mirror, master, `docs/user/Graphics.md`, read 4 Dec 2026) lists an \"SGSR\" filter (\"similar to FSR, but for Adreno devices\") and \"SGSR Edge\" (\"improved edge detection\").",
      "label": "[doc]",
      "labels": [
@@ -77704,7 +77156,7 @@
     {
      "id": "UGD29",
      "kind": "D",
-     "line": 59,
+     "line": 57,
      "text": "The sentence \"Certain optional features available subject to Carrier and OEM selection for an additional fee.\" is in Qualcomm's older 8 Elite brief, Rev A (SM8750-AB, 4.32 GHz), and names no feature; Rev D (SM8750-AB and -AC, up to 4.47 GHz) does not have it. Verification file, row pv-54.",
      "label": "[vendor]",
      "labels": [
@@ -77732,7 +77184,7 @@
     {
      "id": "UGD30",
      "kind": "D",
-     "line": 60,
+     "line": 58,
      "text": "Qualcomm's 8 Elite product page says \"Adreno Frame Motion Engine 2.0 doubles the frame rate of games, with little impact to power\" and \"Snapdragon Game Super Resolution 2.0 provides higher quality and lower latency (1 m/s) upscaling\", while both product briefs say AFME 2.1. Verification file, row pv-55 and further finding 6.",
      "label": "[vendor]",
      "labels": [
@@ -77760,7 +77212,7 @@
     {
      "id": "UGD31",
      "kind": "D",
-     "line": 61,
+     "line": 59,
      "text": "Android Authority (18 Nov 2024, read as an archive copy): \"anecdotal evidence suggests that Samsung's solution [Frame Booster] only offers a modest improvement\"; no device or figure.",
      "label": "[report]",
      "labels": [
@@ -77786,7 +77238,7 @@
     {
      "id": "UGD32",
      "kind": "D",
-     "line": 62,
+     "line": 60,
      "text": "Qualcomm's 8 Elite brief Rev D lists \"Variable Refresh Rate support for 240 Hz to 1 Hz\" for the platform; the Fold 7's own panel modes run 120 Hz down to 10 Hz (f7 doctor). Verification file, row pv-54.",
      "label": "[vendor]",
      "labels": [
@@ -77812,7 +77264,7 @@
     {
      "id": "UGD33",
      "kind": "D",
-     "line": 63,
+     "line": 61,
      "text": "The same brief's API line reads \"OpenGL ES 3.2, OpenCL 3.0 FP, Vulkan 1.3\" (the note's reading; the verification file quotes only \"Vulkan 1.3\").",
      "label": "[vendor]",
      "labels": [
@@ -77840,7 +77292,7 @@
     {
      "id": "UGD34",
      "kind": "D",
-     "line": 64,
+     "line": 62,
      "text": "Adreno Neural Fusion (SnapdragonGameStudios/adreno-neural-fusion, main, README read 4 Dec 2026) needs an arm64-v8a app, \"Snapdragon 8 Elite Gen 6 and Higher\" and a Vulkan renderer; its headers are BSD 3-Clause and `libanf.so` ships under the \"QTI No-Login Binary License\".",
      "label": "[doc]",
      "labels": [
@@ -77866,7 +77318,7 @@
     {
      "id": "UGD35",
      "kind": "D",
-     "line": 65,
+     "line": 63,
      "text": "Khronos' appendix for VK_QCOM_rotated_copy_commands (Vulkan-Docs main, last modified 13 Dec 2023, read 4 Dec 2026): it \"adds an optional rotation transform\" to `vkCmdBlitImage2KHR`, `vkCmdCopyImageToBuffer2KHR` and `vkCmdCopyBufferToImage2KHR`, for copies between rotated and unrotated content, and \"may be used in combination with VK_QCOM_render_pass_transform\". The note had not read it.",
      "label": "[doc]",
      "labels": [
@@ -77896,7 +77348,7 @@
     {
      "id": "UGD36",
      "kind": "D",
-     "line": 66,
+     "line": 64,
      "text": "Android 16's `performance_hint.h` (LineageOS lineage-23.0, read 4 Dec 2026): enabling automatic timing without graphics-pipeline mode \"will cause session creation to fail\" (line 714), and \"Trying to use automatic timing when it is unsupported will cause session creation to fail\" (line 731); this phone reports auto CPU 0, auto GPU 0 and graphics pipeline 0.",
      "label": "[doc]",
      "labels": [
@@ -77924,7 +77376,7 @@
     {
      "id": "UGD37",
      "kind": "D",
-     "line": 67,
+     "line": 65,
      "text": "Android 16's `system_health.h` (same tree): each CPU or GPU headroom call \"will perform at least one synchronous binder transaction that can take more than 1ms\", is not for critical threads, and some devices initialise lazily, so the first call is slower (lines 353–355, 384–386).",
      "label": "[doc]",
      "labels": [
@@ -77952,7 +77404,7 @@
     {
      "id": "UGD38",
      "kind": "D",
-     "line": 68,
+     "line": 66,
      "text": "Dolphin at the pinned commit 44f6a703 (3 Dec 2026) opens no ADPF session: no file under `Source` names APerformanceHint, PerformanceHintManager, createHintSession, getThermalHeadroom or SystemHealthManager.",
      "label": "[doc]",
      "labels": [
@@ -77978,7 +77430,7 @@
     {
      "id": "UGL1",
      "kind": "L",
-     "line": 74,
+     "line": 72,
      "text": "SGSR 1 on the inner screen (2,184 × 1,968, 4.30 megapixels, 1.12 times the 8 Gen 2's 2,400 × 1,600 output) costs about 0.33 ms at top clock and on the cover screen (2.72 megapixels) about 0.21 ms, about 1 % of a 33.3 ms frame, if the Adreno 830 at 1,200 MHz is no slower than the 8 Gen 2's GPU; at the 160 MHz of a hot session, if the cost scales with clock (7.5 times), about 2.5 ms. Either way not where Ocarina's time goes [inferred].",
      "from_chain": [
       "D5.3",
@@ -77995,7 +77447,7 @@
     {
      "id": "UGL2",
      "kind": "L",
-     "line": 75,
+     "line": 73,
      "text": "Two GPU throttles act below the sysfs caps the kit and Banana Native read: the GMU's battery-current limiter (25, 58 or 75 %) and its own thermal profile. Neither is a power level, so a `gpuclk` or `max_gpuclk` reading would most likely not show them; a session with frame time worse than its logged clock explains is a candidate for one [inferred: how they show in sysfs is not in the source].",
      "from_chain": [
       "D11.10",
@@ -78013,7 +77465,7 @@
     {
      "id": "UGL3",
      "kind": "L",
-     "line": 76,
+     "line": 74,
      "text": "At the same 967 MHz step a standard 8 Elite phone (AYN Odin 3, OnePlus 13) holds memory at its top while the Fold 7's part asks 4,224 MHz, so a clock-for-clock comparison with those devices also compares memory votes [inferred].",
      "from_chain": [
       "D11.6"
@@ -78029,7 +77481,7 @@
     {
      "id": "UGO1",
      "kind": "O",
-     "line": 82,
+     "line": 80,
      "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
      "how": "`adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read)",
      "needs": "adb",
@@ -78038,7 +77490,7 @@
     {
      "id": "UGO2",
      "kind": "O",
-     "line": 83,
+     "line": 81,
      "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
      "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
      "needs": "a desk read",
@@ -78047,7 +77499,7 @@
     {
      "id": "UGO3",
      "kind": "O",
-     "line": 84,
+     "line": 82,
      "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
      "how": "Run both once during a session; read Winlator's HUD source",
      "needs": "adb; a desk read",
@@ -78056,7 +77508,7 @@
     {
      "id": "UGO4",
      "kind": "O",
-     "line": 85,
+     "line": 83,
      "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
      "how": "One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame",
      "needs": "the phone and a cool start; low priority, after run A",
@@ -78065,7 +77517,7 @@
     {
      "id": "UGO5",
      "kind": "O",
-     "line": 86,
+     "line": 84,
      "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
      "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
      "needs": "a desk read",
@@ -84879,37 +84331,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD27",
-     "kind": "D",
-     "line": 58,
-     "text": "With Samsung's bypass charging on, a Galaxy S23's draw at the wall fell from 17 W to 6 W in the same game (PCMag, 8 Feb 2023, relaying a video measurement); one 2023 guide reads the 6 W as a trickle charge.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Verbatim quotes",
-       "found_at_line": 74
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Verbatim quotes\"",
-     "belongs_to": "link 5; adds to D5.53: what the pause removes is charging power, not the game's",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD29",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "A reviewer fitting a controller found \"the Fold 7 is so thin that there was a gap between the phone and the back of the controller\" (Android Central).",
      "label": "[report]",
      "labels": [
@@ -84937,7 +84361,7 @@
     {
      "id": "TSD45",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "SammyGuru's account of the Fold 7's third One UI 8.5 beta (firmware ZZD3, 13 Apr 2026) lists \"improved thermal management during gaming to reduce overheating\"; Samsung's notes were not read and no measurement of the effect was found.",
      "label": "[report]",
      "labels": [
@@ -84965,7 +84389,7 @@
     {
      "id": "TSD46",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "On a Galaxy Tab S8 Ultra (One UI 8) `dumpsys performance_hint` reports `Hint Session Support: false`, so ADPF hint sessions do nothing on that Samsung firmware; it was not read on any 8 Elite phone.",
      "label": "[other]",
      "labels": [
@@ -84993,7 +84417,7 @@
     {
      "id": "TSD47",
      "kind": "D",
-     "line": 62,
+     "line": 61,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -85021,7 +84445,7 @@
     {
      "id": "TSD49",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "Samsung's Game Booster per-game \"Customisations for individual games\" offered an FPS slider of 20, 30, 40, 50 and 60 on One UI 7 (SamMobile, 7 Feb 2025); not verified on One UI 8 or 9, a Fold 7 or a Vulkan-presenting runner.",
      "label": "[report]",
      "labels": [
@@ -85047,37 +84471,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD50",
-     "kind": "D",
-     "line": 64,
-     "text": "Game Booster's optimisation modes are Performance, Standard and Battery saver (Gaming Hub › More options › Game Booster › Game optimization); since One UI 7 Performance is the old Labs \"high performance mode\" (Samsung UK, 19 Mar 2026), which Samsung says \"may use battery power faster\".",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 5; adds to D5.37 (no measured effect on the clamp)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.37"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD53",
      "kind": "D",
-     "line": 65,
+     "line": 63,
      "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
      "label": "[report]",
      "labels": [
@@ -85106,7 +84502,7 @@
     {
      "id": "TSD54",
      "kind": "D",
-     "line": 66,
+     "line": 64,
      "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
      "label": "[report]",
      "labels": [
@@ -85134,7 +84530,7 @@
     {
      "id": "TSD58",
      "kind": "D",
-     "line": 67,
+     "line": 65,
      "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
      "label": "[other]",
      "labels": [
@@ -85163,7 +84559,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 73,
+     "line": 71,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -85181,7 +84577,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 79,
+     "line": 77,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -85190,7 +84586,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 80,
+     "line": 78,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -85199,7 +84595,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 81,
+     "line": 79,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -90879,37 +90275,9 @@
      "contradicts": []
     },
     {
-     "id": "TMD13",
-     "kind": "D",
-     "line": 37,
-     "text": "A lead: a Reddit thread titled \"Pause USB PD not working on Gamehub and Eden Emulator\" says a hand-added runner did not get the charging pause; seen as a search snippet only, never read.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-     "belongs_to": "link 5; fits D5.53 (an app added by hand \"isn't a game\"); needs the thread",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TMD14",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "A reader of GSMArena's Game Booster+ news (17 Mar 2025) wrote he could \"add Ship of Harkinian and my emulators\" as games; he did not say whether the charging pause then worked.",
      "label": "[report]",
      "labels": [
@@ -90936,7 +90304,7 @@
     {
      "id": "TMO1",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "Whether a PPS charger's power passes through a cooler's pass-through port or a USB-C hub, so that adb by cable and a 25 W PPS charger can share the phone's one port during a bypass-charging run",
      "how": "With the charger on the hub, read `adb shell dumpsys battery` and Gaming Hub's Pause USB PD switch (greyed or not)",
      "needs": "phone, a USB-C hub, the PPS charger",
@@ -91478,68 +90846,9 @@
      "contradicts": []
     },
     {
-     "id": "TND25",
-     "kind": "D",
-     "line": 38,
-     "text": "An AYN Odin 3 (regular Snapdragon 8 Elite, fan) ran an AnTuTu loop on High Performance for 2 h 25 min from its 8,000 mAh battery at about 38 °C (Droix review, 13 Mar 2026): about 12.8 W on average at an assumed 3.87 V.",
-     "label": "[inferred]",
-     "labels": [
-      "[8E]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "A. Measured watts (and watts derived from measured runtimes)",
-       "found_at_line": 99
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"A. Measured watts (and watts derived from measured runtimes)\"",
-     "belongs_to": "link 5; a fan-cooled handheld sustains about three to four times D5.9's 3–4 W, which is why its frame rates (D3.20, D7.2) do not carry to the Fold 7; staged again as TSD38",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D3.20",
-      "D5.9",
-      "D7.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND28",
-     "kind": "D",
-     "line": 39,
-     "text": "The notes' budget for a bare Fold 7 at 22 °C, by four methods: heat balance 3.0–4.4 W folded and 5.3–7.8 W open; hot-spot scaling from MyDrivers' two points 3.2–4.2 W; stress-floor parity with the S25 family 3.7–5.2 W; Qualcomm's figure scaled 2.9 W folded and 5.1 W open; giving about 4.5 W open (3.5–6) and 3.5 W folded (2.7–4.4), 5 % less per °C of warmer room. The verification file's corrected form: roughly 3–6 W, plan on about 4 W; the open against folded split is unsupported, and a straight line through MyDrivers' two points gives 7.5 W, which shows how weak the hot-spot method is.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred)",
-       "found_at_line": 190
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred)\"",
-     "belongs_to": "link 5; agrees with D5.9 (3–4 W, best 3.5) on folded, puts the open phone higher on no evidence; contests nothing until the owner's own minutes 20–30 are read (XUO1)",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TND30",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "The kit's README (4 Dec 2026, lines 49 and 96) now says to measure over wireless debugging with the cable out, as \"a USB cable charges the phone, which adds heat and spoils the watt readings\", and `heat check` only notes a USB cable; the note's \"the README steers users to USB\" (claim 44, contradiction 6, read 2 Dec) is overtaken. `power_w_avg` still averages every sample whatever the charging flag says (`kit/f7kit/bench.py` lines 537–540).",
      "label": "[doc]",
      "labels": [
@@ -91567,7 +90876,7 @@
     {
      "id": "TNL3",
      "kind": "L",
-     "line": 46,
+     "line": 44,
      "text": "At a planning budget of about 4 W and a 1.2 W base, a 30 fps cap may spend about 93 mJ a frame; a Fold 7 held Genshin at about 47 mJ a frame for 30 minutes, so a capped game at or under about 90 mJ a frame should hold, and the owner's minutes 2–5 of `f7 bench` unplugged give the game's own figure.",
      "from_chain": [
       "D5.52",
@@ -91585,7 +90894,7 @@
     {
      "id": "TNO1",
      "kind": "O",
-     "line": 52,
+     "line": 50,
      "text": "One game's whole-phone watts at a 30 and a 60 cap on the owner's Fold 7 (no such pair exists for any Snapdragon 8 Elite phone). Expected: well under double at 60, as Honor of Kings suggests (TND15), unless the game is near the GPU's top (TND16).",
      "how": "`f7 bench` unplugged over wireless debugging, the same scene at each cap from a cool start, minutes 2–5, cross-checked with the battery percentage",
      "needs": "phone, adb, cool start",
@@ -91594,7 +90903,7 @@
     {
      "id": "TNO2",
      "kind": "O",
-     "line": 53,
+     "line": 51,
      "text": "Whether `cmd battery get current_now` answers on the owner's firmware (AOSP gates it behind a flag). Expected: no output, as the flag is new and Samsung's `dumpsys battery` already prints its own current line (GD59, staged).",
      "how": "`adb shell cmd battery get current_now` and `-f`, once, unplugged",
      "needs": "phone, adb",
@@ -93983,64 +93292,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD5",
-     "kind": "D",
-     "line": 38,
-     "text": "Notebookcheck's Wi-Fi web-surfing runtimes at about 150 cd/m²: Fold 7 14 h 15 min (about 1.20 W), Galaxy S25 Ultra 22 h 11 min (0.88 W), S25 Edge 17 h 54 min (0.85 W), S25 18 h 02 min (0.86 W): the Fold 7's larger inner screen costs about 0.33 W more than a same-chip slab phone at the same brightness. Only the Fold 7's 1.20 W was re-derived in the verification (power-budget-31).",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[8E]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "D. Display share (measured and derived)",
-       "found_at_line": 167
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-     "belongs_to": "link 5; adds to XUD13 (the 1.2 W base, staged)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TRD6",
-     "kind": "D",
-     "line": 39,
-     "text": "Notebookcheck's idle readings, minimum to maximum brightness: Galaxy S25 Edge +0.60 W, S25 +0.60 W, S25 Ultra +0.36 W, Galaxy Z Fold 6 +0.61 W; the Fold 6's inner screen idled at 0.932 W at 150 cd/m² against 0.83 W at minimum.",
-     "label": "[other]",
-     "labels": [
-      "[8E]",
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "D. Display share (measured and derived)",
-       "found_at_line": 167
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"D. Display share (measured and derived)\"",
-     "belongs_to": "link 5; adds to XUD2 (brightness set by hand, staged); overlaps TND20 (Notebookcheck's minimum-to-maximum brightness idle rises)",
-     "links": [
-      5
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TRD7",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "A Galaxy S20 Ultra (a panel without LTPO) drew 472 mW at 60 Hz against 656 mW at 120 Hz on a black screen, 184 mW apart (SamMobile relaying AnandTech, 2020). No such reading exists for the Fold 7's LTPO panel.",
      "label": "[other]",
      "labels": [
@@ -94068,7 +93322,7 @@
     {
      "id": "TRD10",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "An emulator overlay doubled the watts: in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, liquid cooling, 24 GB) in Resident Evil Requiem at 80-90 fps in GameHub, the overlay showed a 48.3 W peak; Wccftech's update (4 Apr 2026) gives 24.1 W, half the overlay figure, not a second measurement. Read in the verification's quote (power-budget-32).",
      "label": "[other]",
      "labels": [
@@ -94096,7 +93350,7 @@
     {
      "id": "TRD11",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "The kit's README now steers runs whose heat and watts matter to wireless debugging with the cable out, and explains `frame window overruns`: the PC polled slower than the game layer's 128-frame history; keep wireless debugging on a strong 5 GHz link near the router (kit/README.md, the line on the connection and the troubleshooting table).",
      "label": "[doc]",
      "labels": [
@@ -94124,7 +93378,7 @@
     {
      "id": "TRD12",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "GameNative's adaptive cap on master (AdaptiveFpsCap.kt, raw file read 4 Dec 2026): rungs are the cap, round(3/4) and round(1/2), never under 20, so 45 gives 45, 34, 23, 36 gives 36, 27 and 30 gives 30, 23. It steps up as well as down: after 60 cycles in a row within 1 fps of the cap while the clock tuner reports spare headroom, it probes one rung up and opens all clocks; it watches 15 cycles, and after 3 grace cycles one cycle more than 3 fps under the new cap steps back down and starts a backoff of 300, 600, then 1,200 cycles (`CYCLES_PER_MINUTE` 60: 5, 10, 20 min), during which no probe starts; a clean watch commits the rung. The downward step waits while a tuner holds the clocks back.",
      "label": "[doc]",
      "labels": [
@@ -94153,7 +93407,7 @@
     {
      "id": "TRD13",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "AYN Thor (Snapdragon 8 Gen 2, fan) after new thermal paste (11 Oct 2026), one run on 13 Oct, GTA V benchmark at 1280x720: pass 4 52.4 against 55.4 fps, overall 45.7 against 48.7, inside the run spread; CPU 85.7 °C average and 88 °C peak against 88.1 and 90 before; the CPU clocks already ran at their maximum, so a fan-cooled handheld shows no thermal penalty in this test (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`).",
      "label": "[other]",
      "labels": [
@@ -94182,7 +93436,7 @@
     {
      "id": "TRD14",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "On the Xiaomi 17T Pro (Dimensity 9500, cooling not stated), scripted driving at 38-40 fps held the big cores at 1.8-2.7 GHz of 3.5 / 4.2 GHz (0.43-0.64 of the prime core's top clock) with the CPU at 82-90 °C (GameNative discussion #2173, 17 Oct 2026, quoted in the verification).",
      "label": "[other]",
      "labels": [
@@ -94210,7 +93464,7 @@
     {
      "id": "TRD16",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "A REDMAGIC 11 Pro (Snapdragon 8 Elite Gen 5, liquid cooling and fan) in Red Dead Redemption 2 at 720p low: its top \"Diablo\" power profile lifted the low 40s to the low 50s fps (about +25 %) at a shown 40 W (45 W peak), by the same GameHub overlay that doubled the watts in TRD10, so most likely about 20 W [inferred] (ETA Prime, 5 Apr 2026).",
      "label": "[other]",
      "labels": [
@@ -94236,7 +93490,7 @@
     {
      "id": "TRD20",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
      "label": "[doc]",
      "labels": [
@@ -94264,7 +93518,7 @@
     {
      "id": "TRD21",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
      "label": "[8E]",
      "labels": [
@@ -94292,7 +93546,7 @@
     {
      "id": "TRD23",
      "kind": "D",
-     "line": 49,
+     "line": 47,
      "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
      "label": "[8E]",
      "labels": [
@@ -94321,7 +93575,7 @@
     {
      "id": "TRD24",
      "kind": "D",
-     "line": 50,
+     "line": 48,
      "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
      "label": "[doc]",
      "labels": [
@@ -94349,7 +93603,7 @@
     {
      "id": "TRL1",
      "kind": "L",
-     "line": 56,
+     "line": 54,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -94367,7 +93621,7 @@
     {
      "id": "TRL2",
      "kind": "L",
-     "line": 57,
+     "line": 55,
      "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
      "from_chain": [
       "D5.9"
@@ -94386,7 +93640,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 63,
+     "line": 61,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -94395,7 +93649,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 64,
+     "line": 62,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -94404,7 +93658,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 65,
+     "line": 63,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -96346,37 +95600,9 @@
      "contradicts": []
     },
     {
-     "id": "KCD10",
-     "kind": "D",
-     "line": 30,
-     "text": "On the maintainers' Adreno 840 phone with the system driver, Kokiri Forest took 41.0 ms of GPU time with Full vegetation off against 42.7 ms with it on (Banana Native's wiki)",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 155
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.1",
-     "belongs_to": "link 6; adds to D3.8 (42.7 ms Quality, 39.0 ms Performance); staged again as TYD1 (read there in the game note: src)",
-     "links": [
-      6
-     ],
-     "chain_ids": [
-      "D3.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KCD11",
      "kind": "D",
-     "line": 31,
+     "line": 30,
      "text": "Banana Native builds shaders in the background since v0.3.40, and v0.3.52-preview added a \"Compiling shaders\" screen capped at 90 s",
      "label": "[doc]",
      "labels": [
@@ -96405,7 +95631,7 @@
     {
      "id": "KCD12",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "A community issue (StevenMXZ's Adreno-Tools-Drivers #8, written with AI help) claims Qualcomm's 891.14 holds a full mesh pipeline switched off on the Adreno 830; no public evidence supports it",
      "label": "[report]",
      "labels": [
@@ -96433,7 +95659,7 @@
     {
      "id": "KCD13",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "Banana Native and DroidPlay Core's merged `oot-perf` work (mesh look-ahead, narrower barriers) cut about 446 to about 200 full barriers a frame with fewer split passes; the project claims no frame-time gain yet",
      "label": "[doc]",
      "labels": [
@@ -96459,7 +95685,7 @@
     {
      "id": "KCD14",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Banana Native's release notes keep \"Ocarina of Time can still run out of memory on some phones\" (#438) as a known issue (late Nov 2026)",
      "label": "[doc]",
      "labels": [
@@ -96488,7 +95714,7 @@
     {
      "id": "KCD15",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "SamFW lists an Android 17 / One UI 9 build for the SM-F966U dated September 2026, and SamMobile lists Android 17 builds for it in October and November 2026",
      "label": "[report]",
      "labels": [
@@ -96516,7 +95742,7 @@
     {
      "id": "KCD16",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Banana Native's path for drivers without placed maps (report 07 names `vka_fd_alias.h`; report 11 places the Android hardware buffer path in `vka_ahb_alias.h` and calls `vka_fd_alias.h` the opaque-fd one, both in Banana and Swap2-Native): guest pools are allocated as exportable memory and the host maps the memory's file descriptor at the guest address; joins and compaction have their own paths (`join_alias`); compaction must skip alias segments (fixed after v0.3.1), and alias pieces are never merged again (open)",
      "label": "[doc]",
      "labels": [
@@ -96544,7 +95770,7 @@
     {
      "id": "KCD18",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Qualcomm's driver keeps its own CPU maps after `vkUnmapMemory`: Banana Native issue #265 counted 16,704 `/dev/kgsl` maps (report 07 does not name the device; needs the issue)",
      "label": "[lead]",
      "labels": [
@@ -96572,7 +95798,7 @@
     {
      "id": "KCD19",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Two outside descriptions place Banana Native's memory code in an MIT part: DroidPlay Core PR #296 calls Banana's RAM saver MIT, and OoT Native's README calls Banana an MIT core with GPL-3.0-or-later mesh, compute and frame-generation parts",
      "label": "[report]",
      "labels": [
@@ -96600,7 +95826,7 @@
     {
      "id": "KCD20",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "By the runners' notes, Turnip v32's `vkQueueSubmit` blocks about one GPU frame on emulated timelines, against 0.1 ms on Banners' A8xx r2 (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -96629,7 +95855,7 @@
     {
      "id": "KCD21",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "By the runners' notes, Turnip compiles raw global-memory helper loads to one block each (2 µs against 0.03 µs per vertex), ir3 spills at its 48-register cap, and large compiles take 6–22 s per shader (no device named; needs the notes)",
      "label": "[lead]",
      "labels": [
@@ -96657,7 +95883,7 @@
     {
      "id": "KCD22",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Anka Native's notes (step 13): Turnip's private-memory size field wraps above 64 KiB: 96,256 bytes round up to 128 KiB, the field becomes 0 and later programs lose their spills; Anka has a standalone reproducer",
      "label": "[report]",
      "labels": [
@@ -96686,7 +95912,7 @@
     {
      "id": "KCD23",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Qualcomm's Adreno Neural Fusion SDK (super resolution and frame generation from colour, depth and motion vectors; public on GitHub) is supported, by Qualcomm, on Snapdragon 8 Elite Gen 6 and higher, so not on the Adreno 830",
      "label": "[vendor]",
      "labels": [
@@ -96715,7 +95941,7 @@
     {
      "id": "KCD24",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "Snapdragon Game Super Resolution 2 (SGSR 2) is Qualcomm's temporal upscaler for Adreno GPUs; its repository (`SnapdragonGameStudios/snapdragon-gsr`, branch main) carries a 3-clause BSD licence, copyright 2023 Qualcomm Innovation Center",
      "label": "[doc]",
      "labels": [
@@ -96744,7 +95970,7 @@
     {
      "id": "KCD25",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Qualcomm measured SGSR 2's two-pass fragment variant at about 0.9–1.1 ms a frame on a Snapdragon 8 Gen 3 phone",
      "label": "[vendor]",
      "labels": [
@@ -96770,7 +95996,7 @@
     {
      "id": "KCD26",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Arm Accuracy Super Resolution is a mobile temporal upscaler derived from AMD's FSR 2 v2.2.2 under the MIT licence (README of `arm/accuracy-super-resolution-generic-library`, branch main, SPDX MIT, copyright 2024–2025); report 07 dates it open since March 2025",
      "label": "[doc]",
      "labels": [
@@ -96796,7 +96022,7 @@
     {
      "id": "KCD28",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "Qualcomm says its own frame generation adds one extra rendered frame of input latency",
      "label": "[vendor]",
      "labels": [
@@ -96825,7 +96051,7 @@
     {
      "id": "KCL1",
      "kind": "L",
-     "line": 52,
+     "line": 51,
      "text": "One extra rendered frame at Ocarina's base rates on this phone (15–25 fps) is 40–67 ms more input latency, on top of the GPU time the generator takes from a GPU that is already the limit: frame generation stays off while proving a floor",
      "from_chain": [
       "D3.13",
@@ -96842,7 +96068,7 @@
     {
      "id": "KCO1",
      "kind": "O",
-     "line": 58,
+     "line": 57,
      "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
      "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
      "needs": "a desk read",
@@ -101155,38 +100381,9 @@
      "contradicts": []
     },
     {
-     "id": "KWD2",
-     "kind": "D",
-     "line": 19,
-     "text": "The same #248 log: the overlay's throttle line read thermal status 1, headroom 0.78 with CPU caps at full (3,532 and 4,473 MHz), then about 12 s into the run status 1, headroom 0.92 with caps of 1,996 / 3,532 and 1,958 / 4,473 MHz (a red throttle dot)",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/objects/03-settings-profile.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[objects/03](../../research/objects/03-settings-profile.md), section 8",
-     "belongs_to": "link 5; adds to C5.13, D10.51",
-     "links": [
-      5
-     ],
-     "chain_ids": [
-      "C5.13",
-      "D10.51"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KWD3",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "A Banana contributor's Galaxy Z Fold 7 SM-F966W (Android 16, API 36, Adreno 830) reported 10.9 GiB of RAM and a 2184×1968 screen to Banana Native, with Turnip Mesa 26.2.3 as its driver (Pokopia work, PRs #216, #218 and #219, November 2026; PR descriptions read through the forge)",
      "label": "[F7-other]",
      "labels": [
@@ -101214,7 +100411,7 @@
     {
      "id": "KWD4",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "The Fold 7's cover screen is 2520×1080 (21:9) and pillarboxes Banana's 16:9 picture, as the inner screen's 2184×1968 letterboxes it; whether folding mid-run causes glitches is untested (one unfold in the 1 Dec log re-made the swapchain with no error line: TDD22; the picture is unrecorded)",
      "label": "[doc]",
      "labels": [
@@ -101242,7 +100439,7 @@
     {
      "id": "KWD5",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "Samsung's Game Booster in One UI 8.5 and 9 can set per-game resolution, frame rate and Frame Booster (SammyGuru and Technastic, secondary sources); nobody has tested it with Banana Native",
      "label": "[report]",
      "labels": [
@@ -101270,7 +100467,7 @@
     {
      "id": "KWD6",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "No Banana Native record the folder found (PRs #216, #218, #219, #220, #268, #280, #412, issue #177, PR #659) gives a Fold 7's Qualcomm driver version, as of 2 Dec 2026; the Fold 7 work in them ran on Turnip or names no driver",
      "label": "[doc]",
      "labels": [
@@ -101298,7 +100495,7 @@
     {
      "id": "KWL1",
      "kind": "L",
-     "line": 29,
+     "line": 28,
      "text": "A Galaxy S25 on another driver build shows the same 1,996 / 1,958 MHz pair at a low thermal status that this phone showed at status 0; with the pair a row of Samsung's S25 limiter table, this supports a Samsung policy applied to the app rather than heat, as C5.13 holds, now seen on a second phone of the family",
      "from_chain": [
       "C5.13",
@@ -102134,27 +101331,9 @@
      "contradicts": []
     },
     {
-     "id": "KTL1",
-     "kind": "L",
-     "line": 53,
-     "text": "#661's trigger is present on this phone (32 push descriptors, a 33-descriptor root material) and the F7 build has the workaround on by driver ID; so hard-edged sky shards seen on F7 builds 3 and 4 point to another cause (a draw skipped while it compiles, D6.30), unless the workaround misses a case the Odin 3 did not show. Whether the fault exists on `0x80320027` at all is still untested",
-     "from_chain": [
-      "D6.16",
-      "D6.30"
-     ],
-     "from_staged": [
-      "KTD11",
-      "KTD12"
-     ],
-     "belongs_to": "link 6 (D6.16)",
-     "links": [
-      6
-     ]
-    },
-    {
      "id": "KTL2",
      "kind": "L",
-     "line": 54,
+     "line": 53,
      "text": "The push workaround costs nothing measurable (at most 0.2 ms of a 28 ms frame on the Odin 3), so keeping it on costs no speed; only its picture effect needs a test",
      "from_chain": [],
      "from_staged": [
@@ -102168,7 +101347,7 @@
     {
      "id": "KTO1",
      "kind": "O",
-     "line": 60,
+     "line": 59,
      "text": "Whether driver `0x80320027` shows #661's Kokiri shards. Expected: yes, as it is an earlier build of the same 512.800 branch with the same 32 push descriptors",
      "how": "At a save between the big Kokiri roots on F7 build 4, screenshot pairs with `DM_VK_PUSH_AFTER_SET=0` and `=1` (each a restart through the game's switch file), on a warm cache",
      "needs": "Phone",

@@ -50,7 +50,6 @@ The most important finding is on this phone: all five stored Ocarina logs print 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KTL1 | #661's trigger is present on this phone (32 push descriptors, a 33-descriptor root material) and the F7 build has the workaround on by driver ID; so hard-edged sky shards seen on F7 builds 3 and 4 point to another cause (a draw skipped while it compiles, D6.30), unless the workaround misses a case the Odin 3 did not show. Whether the fault exists on `0x80320027` at all is still untested | KTD11, KTD12, D6.16, D6.30 | link 6 (D6.16) |
 | KTL2 | The push workaround costs nothing measurable (at most 0.2 ms of a 28 ms frame on the Odin 3), so keeping it on costs no speed; only its picture effect needs a test | KTD13 | link 6 (C6.1) |
 
 ## Open items

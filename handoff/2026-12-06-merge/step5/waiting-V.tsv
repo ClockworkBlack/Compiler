@@ -1,0 +1,5 @@
+staged	decided_in	waits_for	its_batch	reason
+KTL2	V06	KTD13	V07	rests wholly on KTD13 (PR #661's cost on the Odin 3)
+KPL1	V06	KPD20, KPD21	V22, V08	rests on both; KPD19 is D6.53 and D6.54
+TCL5	V06	TCD9	V52	rests on TCD9 (no build job compiles a test of hle_fpslock.c)
+KVL1	V06	KVD8	V55	rests on KVD8 (what the skipped-work notice counts)

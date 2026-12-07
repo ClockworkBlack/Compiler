@@ -235,7 +235,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Bottom line | **not cited yet**; staged as KCD13, KCD14 |
 | 2. Status board | D3.24, D3.25, D3.26, D18.51 |
 | 3. Deep dives | (inside it) |
-| · 3.1 Geometry and mesh shaders | D6.2 |
+| · 3.1 Geometry and mesh shaders | D6.2, D18.218 |
 | · 3.2 Driver path | D3.55 |
 | · 3.3 Memory on 12 GB | D3.52, D3.53 |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |

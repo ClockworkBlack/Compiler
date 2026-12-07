@@ -1,6 +1,6 @@
 # research, link 5: the audit's stale fixes of 3 Dec (night), read against the logs and run A
 
-> **Slice:** `research-link5` · **Prefix:** `WY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 4 of 5) (repo)
+> **Slice:** `research-link5` · **Prefix:** `WY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 4 of 5) (repo)
 
 > **Folded into the chain on 6 Dec 2026:** WYD1 is held by D5.16, D5.7; WYD2 and WYD3 are chain D5.243; WYD4 is D10.142 (recounted: 35 files); WYD5 staged only that the audit left a fix queue and is carried by O9.39. WYL1 is L5.76; WYL2 is held by L5.65. WYO1 is O9.39.
 
@@ -16,7 +16,6 @@ This section is the record of the 3 Dec audit's corrections. Most rows only say 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| WYD3 | Run A (4 Dec) was played with Draw distance Auto, Keep cave walls on and Automatic settings off, by its notes "settings as on 1 December". This section and O9.2 chose the first session's Draw distance 150 with Fog Light. | [F7] | repo | [research/STALE-FIXED](../../research/STALE-FIXED.md), "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md` | link 5 and link 6; run A's frame rates compare with the last 1 Dec session's settings, not with the manifest's first record (WYL1) |
 | WYD5 | The audit re-read each statement at its source before changing it, and left its other findings in its fix queue (the files of `audit/2026-12-03/`). | [report] | report | [research/STALE-FIXED](../../research/STALE-FIXED.md), "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec" | link 5 and link 8; the audit's heat and GTA V files may still hold uncarried rows (WYO1) |
 
 ## Logic

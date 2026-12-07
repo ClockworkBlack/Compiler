@@ -268,7 +268,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Claims | D5.385, D11.113 |
+| Claims | D5.385, D11.113, D11.114 |
 | Benchmark tables | D5.386 |
 | Power and efficiency table | D5.465, D5.466 |
 | Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | D11.91 |
@@ -535,7 +535,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.9 |
+| Verdicts | D11.9, D11.114 |
 | Cross-note questions | D10.30 |
 | · 1. Can the adb shell read /sys/class/kgsl/kgsl-3d0/ and /sys/kernel/gpu/ on a non-rooted Samsung Snapdragon 8 Elite phone? | (by its parent section) |
 | · 2. Does dumpsys gpu --gpuwork show data on any Samsung phone, and does Qualcomm's driver register Perfetto gpu.counters or gpu.renderstages sources on Samsung firmware? | (by its parent section) |

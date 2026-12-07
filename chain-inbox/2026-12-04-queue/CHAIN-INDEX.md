@@ -892,7 +892,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 7: what to expect, the experiments, and the adaptive caps
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link7-02.md
 
@@ -988,9 +988,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link5.md
 
 - **Title:** research, link 5: the audit's stale fixes of 3 Dec (night), read against the logs and run A
-- **Labels used:** [F7] [report]
+- **Labels used:** [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link10.md
 

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 4; not cited: 3.
-- Sections: 93; in the chain: 27; not cited yet: 66.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 61 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 30; not cited yet: 63.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -24,12 +24,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 0. Builds, and where to look | **not cited yet**; staged as KPD1 |
-| 1. Objects vanish, blink or flicker | **not cited yet**; staged as KPD10, KPD2, KPD3, KPD4 … |
+| 1. Objects vanish, blink or flicker | (inside it) |
 | · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | **not cited yet**; staged as KTD1, KTD2, KTD3, KTD4 … |
 | · 1.2 Occlusion counting must stay on | **not cited yet**; staged as KPD2, KPD3, KPD4 |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | **not cited yet**; staged as KPD5, KPD6, KPD7, KPD8 |
 | · 1.4 Mesh draws through compute | **not cited yet**; staged as KQD9, KTD10, KTD6, KTD7 … |
-| · 1.5 Lighting work out of order (fixed) | **not cited yet**; staged as KPD10, KPD9 |
+| · 1.5 Lighting work out of order (fixed) | D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
 | · 2.1 Shaders built while you play | **not cited yet**; staged as KRD1, KRD2, KRD3 |
 | · 2.2 Draws skipped while pipelines compile | D6.57 |
@@ -100,7 +100,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Driver: System first, Turnip only as a test | D12.315 |
 | 6. First run and warm-up | M18.6 |
 | 7. Trade-offs | **not cited yet**; staged as KYD1, KYD2 |
-| 8. Fold 7 specifics | **not cited yet**; staged as KUD3, KWD1, KWD2, KWD4 … |
+| 8. Fold 7 specifics | D5.494 |
 | 9. Open questions | **not cited yet**; staged as KQD10, KQD9 |
 | Sources | **not cited yet** |
 

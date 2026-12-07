@@ -368,8 +368,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.274, D5.426 |
-| Claims | D5.423, D5.424, D5.425, D5.427, D5.428, D5.429, D5.430 |
-| Verbatim quotes | D5.387 |
+| Claims | D5.423, D5.424, D5.425, D5.427, D5.428, D5.429, D5.430, D5.490 |
+| Verbatim quotes | D5.387, D5.488 |
 | Measurement tables | (inside it) |
 | · Cooler against no cooler (3DMark stress tests) | D5.431 |
 | · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet**; staged as TED19, TML2 |
@@ -414,7 +414,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD46 |
-| Claims | D5.400, D5.401, D7.128, D7.129, D7.130, D7.131 |
+| Claims | D5.400, D5.401, D5.489, D7.128, D7.129, D7.130, D7.131 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD46 |
 | Measurement tables | D5.402 |
 | Levers | **not cited yet**; staged as TSD58 |
@@ -462,9 +462,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. Measured watts (and watts derived from measured runtimes) | (the file as a whole) |
 | · B. Heat balance from Notebookcheck's surface grids (inferred) | D5.449, D5.450 |
 | · C. Energy per frame (inferred) | (the file as a whole) |
-| · D. Display share (measured and derived) | (the file as a whole) |
+| · D. Display share (measured and derived) | D5.492, D5.493 |
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
-| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | (the file as a whole) |
+| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.491 |
 | Rule for the first five minutes of a capped run (inferred) | D5.451, D5.452 |
 | Levers | D5.461, D5.462 |
 | Contradictions with the earlier reports | (the file as a whole) |
@@ -612,7 +612,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Measured frame rates of the Switch 2 Ocarina of Time remake on Snapdragon 8 Elite (Adreno 830) and neighbouring chips
 - **Labels used:** [F7] [doc]
-- **Cited as a whole by:** D7.2
+- **Cited as a whole by:** D5.485, D7.2
 
 | Section | Chain lines |
 |---|---|
@@ -823,7 +823,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-power-budget.md (Fold 7 sustained power budget; watts of frame-capped games)
 - **Labels used:** none
-- **Cited as a whole by:** D5.404, D5.437, D5.438, D5.439, D5.448, D5.451, D5.452, D5.462, D7.21
+- **Cited as a whole by:** D5.404, D5.437, D5.438, D5.439, D5.448, D5.451, D5.452, D5.462, D5.491, D7.21
 
 | Section | Chain lines |
 |---|---|

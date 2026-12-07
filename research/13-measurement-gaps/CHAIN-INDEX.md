@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 8; not cited: 3.
-- Sections: 75; in the chain: 41; not cited yet: 34.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 31 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Files: 11; cited by the chain: 9; not cited: 2.
+- Sections: 75; in the chain: 42; not cited yet: 33.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 30 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `notes/README.md`: Working notes behind report 13
 - `notes/verification/README.md`: Fact-check files
 - `notes/verification/gap-gpu-clock-readers.verify.md`: Verification of gap-gpu-clock-readers.md (other ways to read the GPU clock without root: Perfetto, thermal service, sysfs, vendor tools)
 
@@ -70,7 +69,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Files | **not cited yet** |
-| Read with the fact-check | **not cited yet**; staged as KZD1, KZD2 |
+| Read with the fact-check | D5.486 |
 
 ### notes/gap-cpu-heat-budget.md
 
@@ -84,7 +83,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102 |
 | Verbatim quotes | D5.368 |
 | Measurement and working tables | (inside it) |
-| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369 |
+| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369, D5.487 |
 | · B. Device-tree model against the tuner's table (inferred) | D5.359 |
 | · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | D5.364 |
 | · D. Worked estimates (inferred; every input labelled) | D5.467, D5.468, D5.469 |
@@ -170,7 +169,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Verdicts | D5.272, D7.111, D7.113, D20.87, D20.90 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
-| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D7.112, D7.114, D7.115 |
+| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D5.486, D7.112, D7.114, D7.115 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md
