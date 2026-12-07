@@ -1,0 +1,3 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-F6/edits.jsonl	1	B11.1	status	accept	kit/f7kit/cli.py 1178-1181 (--sample-s default 5.0); kit/f7kit/bench.py 222-231; grep min_pwrlevel, gpu_clock_stats, thermal_time, ifpc in kit/ (min_pwrlevel none; gpu_clock_stats only in heat.py)	bench takes --sample-s 1 with default 5.0; no kit file reads min_pwrlevel, which the Build names; the rest unchanged	
+fixout-F6/edits.jsonl	2	B11.6	status	accept	chain show B11.6, O10.31, D10.191, O11.12, D5.75	run A ran 4 Dec (D5.75), so 'after run A' is stale; O10.31 refines O11.12 (its dumpsys support line answers it with no build) and expects both false from D10.191; 'idea' kept for chain check	
