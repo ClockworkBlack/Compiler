@@ -15,3 +15,8 @@ L18.44	ok	chain D18.265, D18.75, D18.28, D18.27; research/adreno-830/notes/platf
 L18.45	ok	chain D18.265, D18.75, D18.27, D18.170; platform-vendor-features.md Q5c inferences	none	none
 L18.46	ok	chain D18.278, D18.126, D10.14, D7.169, L18.30; 12 GiB = 12,288 MiB < 15,103	none	none
 L18.47	wrong	chain D18.308, D18.309, D18.238, L18.4, C18.2; research/memory-maps/01-why-the-maps-fill.md line 73: "27,000 blocks, about 54,000 maps"	"54,020 memory maps" is not in any source: D18.238 and memory-maps/01 give about 54,000 maps	Replace "54,020 memory maps" with "about 54,000 memory maps"
+L18.48	ok	chain D18.252, D7.166, D18.25, C7.5, L11.27; research/07-closing-open-challenges-banana-anka.md line 344 (15-25 fps, 40-67 ms); 1000/25=40, 1000/15=66.7; L11.27 48.6 ms GPU	none	none
+L18.49	ok	chain D18.325, D18.102, D18.165, D18.166, D3.21; 2026-12-04-013335 run A log line 460 (3286 in 3.5 s); D18.166 (5 draws skipped)	none	none
+L18.50	ok	chain D18.152-155, D18.160-162, D18.359, D18.360, D18.53, D5.28, C5.8, D3.21; prewarm end lines in logs of 2 Dec (65.3 s), 3 Dec (4.7 s), runs A, E, A2 (3.5 s)	none	none
+L18.51	ok	chain D18.200, D18.222, D18.223, D18.378, D7.85, D7.86, L6.14, D6.23, C6.4; research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md s0 (lines 9-22) and s6 (t_fpslock passes on the drafting machine with stubs; output not stored)	none	none
+L18.52	ok	chain D18.347, D18.356, D18.398, D18.3, D18.95, C6.1; research/objects/05-upstream-work.md s1-2 (rows #629 #660 #659 #697 #575/#576 #700 #776; #653 #640 #772)	none	none

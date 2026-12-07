@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D5.69	partly	readings.tsv RR6; charging-events.tsv 02:43:47 unplug; run-a notes	Figures (29.1 C, 0.47, 26.1 C, room 20.6) match RR6. 'about 18 minutes' is not in RR6, whose context says 'after 15 min unplugged'; 18 is 02:43:47 to the kit log 030145 (17.97 min) and the Source cell does not cite charging-events.tsv	Add charging-events.tsv to the Source cell, and say '(RR6 itself says 15 min; 02:43:47 to the 03:01:45 check is 18)'
+D5.70	ok	readings.tsv RR2	none	none
+D5.71	ok	readings.tsv RR3; timeline run-a 01:33-01:43; run A log overlay lines 244, 627, 2636 (0.73, 0.74, 0.72); run-a notes	none	none
+D5.72	ok	run-a notes Set-up; run A log line 1 (build 3924821); D5.220, D5.243 (both say Refines D5.72)	none	none
+D5.73	partly	timeline run-a 01:41:58-01:43:23 (0.70 held), run-a notes 'start check passed 1:42'; D5.220	The timeline does read 0.70 at 01:43:23, but that clock is rebuilt (a few seconds early) and 0.70 is only one of 21 lines at 0.70 before the save loaded; the game started 01:33:35 at 0.73 (D5.71), the start check passed at 1:42. 'started at ... 01:43:23' is an arbitrary pick, not a logged start	Run A's last title-screen reading before the save loaded (01:44:13, 0.71) was 0.69-0.70 from 01:41:58 to 01:44:08 (the start check passed at 1:42, per the owner's notes), after the Fold 7 was charged to 57 %, unplugged and restarted
+D5.74	ok	timeline run-a 01:44:13-01:47:08; O9.2 as it stands	none	none
+D5.75	ok	timeline run-a (331 status-3 lines 01:47:08-02:14:46, headroom 0.94-1.03)	none	none
+D5.76	ok	timeline run-a status-3 rows (computed: GPU 525-1100, 607-734 on 287; CPU 960-2918, 1017-3283; 1996/1958 on 175; 1785/1689 on 106)	none	none
+D5.77	ok	timeline run-a rows 1,000-1,100 draws (n=126; 21.9 fps; GPU 36.0; 660 on 65 + 607 on 42 = 107)	none	none
+D5.78	ok	timeline run-a house rows (45.5; 33.0; 11.25; 2.1; 22.1; 13.9; 576 calls). Render passes: calls/2 gives 288, the line says 286 ('about')	none	none
+D5.79	ok	timeline run-a rows 3,200-3,400 draws (n=191; 180 at cap 20, 11 at 30 from 01:58:29; 12.2; 76.0; 734 on 95 + 660 on 77 = 172)	none	none
+D5.80	ok	timeline run-a porch rows (82.1; 40.8; 39.2; 1.5; 58.1; 31.8; 1,869 calls; calls/2 = 934.5, line says about 933)	none	none
+D5.81	ok	timeline floor column (run-a 366 of 366 rows with 100+ draws KGSL 100 %; run-e 359 of 359; title rows KGSL 0 %)	none	none
+D5.82	ok	run A log line 2827 (MemAvailable 1090 of 15103 MiB; lowest of all [mem] rss lines)	none	none
+D5.83	ok	run A log [mem] rss lines: swap in use first (line 412) 3610, last 6878, peak 8876 (line 2827); game in swap peak 5190 (line 11521)	none	none
+D5.84	ok	thermalservice-after-run-a.txt lines 10-27 (status 3; SKIN 45.0 cached / 42.0; AP 50.3 / 43.0; BAT 32.7 / 36.4)	none	none
+D5.85	ok	readings.tsv RR5; run-a notes After; D5.34 (marked partly replaced by D5.85); arithmetic: excess 21.4 to 15.4 = 28 %, 1-0.5^(3/4) = 40 %	none	none
+D5.86	ok	run-a notes Times, 1:57	none	none
+D5.87	ok	run-e notes Set-up	none	none
+D5.88	ok	run E log line 244 (0.60, battery 27 C, 51 %); charging-events 02:43:47 at 53 %; run-e notes (28 to 50 %); D5.223 refines	none	none
+D5.89	ok	run-e notes Times (3:14, 3:15, 3:21, 3:24-3:25, 3:30)	none	none
+D5.90	ok	run-e notes Set-up and Times (AC 3:29-3:34)	none	none
+D5.91	ok	timeline run-e cap-30 rows 03:11:29-03:24:54 (n=162, status 0, 0.73-0.80, 1022 draws; GPU 1050-1200 to 03:14:29 then 900 on 92, 967 on 21, 832 on 12; CPU0 1996-2745)	none	none
+D5.92	wrong	timeline run-e house rows (n=162; 28.8 fps; 29.7 from 03:16 on 107 lines; span_ms_p50 range 46.0-58.4)	Recording start to GPU end tops out at 58.4 ms in the timeline (not 58.2)	Replace '46.0–58.2 ms' with '46.0–58.4 ms'
+D5.93	ok	timeline run-e house rows (27.0 (21-29); 34.6 (30.6-46.3); 26.05 (23-37); 8.0; 0.6; 17.8 (16-22); 10.8; 565 calls, calls/2 = 282.5, line says 281)	none	none
+D5.94	ok	timeline run-e cap-20 rows (status 2 on 89 lines, 0.83-0.94, 03:25:09-03:32:52; status 1 at 03:29:41-56 and 03:32:57-03:34:28; status 0 78 lines 03:34:33-03:41:01, 0.68-0.74; 3084 draws)	none	none
+D5.95	ok	timeline run-e 03:34:33-03:41:01 (GPU 1200 on 76; CPU 3532/4473 on 64; 03:36:33-38 1050-1100, 2918/3283; fps 11.95, 11.3-14.7); run E log pace lines CPU MHz current prime 1017 on 43 of 78	none	none
+D5.96	ok	timeline run-e 78 status-0 porch rows (48.6; 83.7; 42.9; 41.25; 0.1; 61.05; 33.2; 1,821 calls; span 94.0)	none	none
+D5.97	wrong	run-e notes Times (3:12-3:13: overlay battery 21 C, 48 %; 3:19 19 C; 3:29 24 C; 3:30 17 C); run E log overlay lines (min 15 at line 12964, max 24 at 11738)	The notes read 21 C at 3:12-3:13, not 25 C (25 C appears nowhere in the notes; the log's overlay lines at that time read 20 C)	Replace 'read 25 °C on the overlay at 3:12' with 'read 21 °C on the overlay at 3:12–3:13'
+D5.98	ok	thermalservice-after-run-e.txt (status 0; SKIN 31.7; AP 29.8; BAT 16.1; SUBBAT 25.6); readings.tsv RR7	none	none
+D5.99	ok	run-e notes Times 3:41-3:42	none	none
+D5.100	ok	readings.tsv RR8; L5.72 refines D5.100	none	none
+D5.101	ok	run E log line 1244 (922 MiB; lowest of [mem] rss lines 1,289 at line 9555); L20.37 marked partly replaced by D5.101	none	none
+D5.102	ok	run E log [mem] rss lines: swap in use first 2898, last 8829, peak 8995; game in swap peak 5167	none	none
+D5.103	ok	2 Dec 16:24 log lines 1 and 47 (build 3924821; status 2, headroom 0.89, battery 35 C, started after 8 s); D5.269 refines	none	none

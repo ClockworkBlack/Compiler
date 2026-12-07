@@ -10,3 +10,5 @@ L19.32	ok	src: dolphin git log 97b33a25 and 47075151 (31 Oct 2026), neither ance
 L19.33	ok	chain show D19.93,D19.97,D19.99,D19.101 (report only)	none	none
 L19.34	ok	src: dolphin AGENTS.md (merged 10 Nov 2026, 36982a2b); chain show D19.131,D19.132,D19.37	none	none
 L19.35	ok	src: dolphin ShaderGenCommon.cpp:34, DriverDetails.cpp:124 (Qualcomm BROKEN_REVERSED_DEPTH_RANGE), VulkanContext.cpp:522, FileUtil Shaders dir; D19.323	none	none
+L19.36	ok	src: dolphin VulkanContext.cpp:665-673, mesa tu_device.cc:335 (clamp control only), DriverDetails.cpp:124; D19.148,D19.62	none	none
+L19.37	ok	src: dolphin VulkanContext.cpp:205-224 (getAPIVersion caps at 1.2), no 1.3/1.4 use in VideoBackends/Vulkan	none	none
