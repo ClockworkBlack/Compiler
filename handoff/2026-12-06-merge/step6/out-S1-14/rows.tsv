@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L13.36	ok	src: fex at pin efe2bb7c6 DiskCache.h FormatVersion 43 (2611.1), 52 (2612, pin); git rev-list FEX-2611.1..pin = 149; Config.json.in DiskCache; Steam/ConfigTemplate.json; chain D13.60,D13.307,O13.31	none	none
+L13.37	ok	src: fex at pin efe2bb7c6 CPUID.cpp:1018-1050 (FEXIFEXIEMU, GIT_DESCRIBE_STRING), CMakeLists.txt:615 FEX-Unknown; chain D13.168,D13.287; D13.176 form asks FEX version	none	none
+L13.38	ok	src: fex at pin efe2bb7c6 Config.json.in Multiblock/MaxInst AffectsCodeGen; chain D17.21,D13.180	none	none
+L13.39	ok	src: fex at pin efe2bb7c6 git merge-base --is-ancestor for 151b4d4c2,96d955e7b,b65c96b75,229151f87,4b418a81a,21b8f8e20,e4e45bcc5,7236c2bf0,4e1ad46b1: all in 2611 and 2611.1	none	none
+L13.40	ok	src: fex at pin efe2bb7c6 Config.json.in:406-430, Config.cpp:419 (DumpIR implies afteropt), JIT.cpp:95 (assert-only Unhandled IR Op); chain D13.187,D13.194,D13.195,O13.18	none	none
+L13.41	ok	src: fex at pin efe2bb7c6 Source/Windows/Common/CPUFeatures.cpp:103, UnixLib/FEXUnixLib.cpp:49,191, CPUID.cpp:692,1112; chain D13.202,D13.203,D13.51,O13.20,L13.17 (replaced)	none	none
+L13.42	ok	src: fex at pin efe2bb7c6 merge-base for 26d8ec55f,dbbda7b2b,5b5ac681f,ff2e21451,065ea01e1 (not in 2611/2611.1, in 2612), 27cfd41bf (in both); chain D13.201,D13.211,D13.212,O13.19	none	none
+L13.43	ok	src: fex at pin efe2bb7c6 Config.json.in:337-375 (DisableL2Cache true, DynamicL1Cache true), SharedCodeBufferManager.cpp:15-17,105; chain D13.197,D13.204,D13.205,D13.207	none	none
+L13.44	ok	src: fex at pin efe2bb7c6 Arm64Emitter.cpp:76 (RA 7 x64), :146 (RA 6 arm64ec), :248 (x32 RA 14); chain D13.198-200	none	none
+L13.45	partly	src: fex at pin efe2bb7c6 Windows/Common/CPUFeatures.cpp:99-101 SVE forced off; chain D2.9 (partly replaced by D10.173), D10.173 (no sve in Features line, 5 Dec), D13.222,D13.223,D13.285	Says 'whether the cores have SVE (D2.9's open point)': that point is answered; D10.173 read the phone's own Features line on 5 Dec and it has no sve. The line still names it open and cites D2.9 (partly replaced) without D10.173.	Replace '; whether the cores have SVE (D2.9's open point) cannot change that until FEX's Windows side enables SVE [inferred].' with '; the phone's cores have no SVE (its Features line, 5 Dec: D10.173, partly replacing D2.9), and FEX's Windows side would have to enable SVE besides [inferred].' and add D10.173 to From.
+L13.46	ok	src: fex at pin efe2bb7c6 chain D13.223,D13.232,D13.235,C7.8 (partly replaced by L7.41),L7.41	none	none
+L13.47	ok	src: fex at pin efe2bb7c6 CPUID.cpp:476 (hypervisor bit),485,517,703,730 (RDRAND/RDSEED), :1181 (3DNow), Source/Common/HostFeatures.cpp:480,587; chain D13.228-231,D13.12,L13.41	none	none
+L13.48	ok	chain D13.226,D13.23 (partly replaced),D13.19,D4.14,D10.173,O13.23; src: fex Source/Common/HostFeatures.cpp AFP use; report only for lazy-AFP	none	none
+L13.49	ok	src: fex at pin efe2bb7c6 Config.json.in:607-640 defaults; chain D13.237,D13.238,D13.246,D17.21,D17.50	none	none
+L13.50	ok	chain D13.238,D13.242,S13.6,D8.18	none	none
+L13.51	ok	src: fex at pin efe2bb7c6 Core.cpp:644-660 (CONFIG_SMC_FULL crc32 check per instruction); chain D13.249,D8.17,D17.50	none	none
+L13.52	ok	src: fex at pin efe2bb7c6 Source/Common/HostFeatures.cpp:443-500 HandleErrata (Arm V2,V3,V3AE,X3,X4,X925,C1-Ultra,C1-Premium; no Oryon); chain D13.242,D13.243,D13.23,D13.25,L13.13,D10.173	none	none
+L13.53	ok	chain D13.259,D10.126,D13.33,D17.23,C7.3	none	none
+L13.54	wrong	kit/wine/README.md:24,26,125,135 (patch table: 0012 = message boxes; patches end at 0012); chain D8.41,D15.42,S15.12,B13.2,L8.11	Says '0014's message boxes'. F7 Wine has no patch 0014; the message boxes are patch 0012 (user32: Write message boxes to the event log), as D8.41 says.	"Replace ""0014's message boxes"" with ""0012's message boxes""; also ""0011's dll.load events ... and 0012's message boxes, both written through 0002's event log""."
+L13.55	ok	chain D13.261 (partly replaced),D10.173,D1.29,D13.23,L13.13,L13.14; src: fex HostFeatures.cpp HandleErrata list (Cortex-X3 = Snapdragon 8 Gen 2 prime core)	none	none
+L13.56	ok	src: fex at pin efe2bb7c6 Config.json.in:737-750 ExtendedVolatileMetadata; chain D13.262,D1.10,D7.7,D13.57,L13.14,C7.3	none	none
+L13.57	ok	src: fex at pin efe2bb7c6 Config.json.in:607-615 TSOEnabled quote; chain D17.50,D13.75,D13.242,D13.57,D10.173	none	none
+L13.58	ok	src: fex at pin efe2bb7c6 Core.cpp:356-358, SharedCodeBufferManager.cpp:15-17 (16 MiB, 128 MiB); chain D13.266,D13.53,D13.197,O13.25	none	none
+L13.59	partly	chain D13.268,C13.1,D16.3,D13.1,D13.2,L13.1; kit/wine/README.md:5,7	'63a44331fa (11.0-2 with #142, the line every launcher run used)': every launcher run used F7 Wine 7001-7014 built on a23e5548d1, one commit earlier, which lacks #142 (D13.1, L13.1). 63a44331fa itself has never been run.	Replace '(11.0-2 with #142, the line every launcher run used)' with '(11.0-2 with #142; every launcher run so far used a23e5548d1, one commit earlier, without it)'.
+L13.60	ok	chain D13.271,D13.23,D13.22; src: fex Scripts/ClassifyCPU.py ('We don't care beyond 8.4')	none	none
+L13.61	ok	chain D13.273,D13.51,D13.16,L13.23,O13.27; src: fex LoadVDSOThunks per D13.273	none	none
+L13.62	ok	chain D13.275,D1.10,D13.51	none	none
+L13.63	ok	chain D13.276,D1.4,D15.28,D8.24,D8.27	none	none
+L13.64	ok	src: fex at pin efe2bb7c6 chain D13.282,D13.283,D13.284,D8.16,O13.25	none	none
+L13.65	ok	src: fex at pin efe2bb7c6 CodeCache.cpp:671, ImageTracker.cpp:240 (CodeCacheConfigId=0); chain D13.280,D13.281,D13.70 (mark names the AOT cache; the disk cache is config-keyed per D13.281 and off by default)	none	none
+L13.66	ok	chain D13.285,D13.286,D2.9,D13.23,D13.167,D13.222; src: fex Source/Common/HostFeatures.cpp:401 (rng enable/disable), Windows/Common/CPUFeatures.cpp:99-101	none	none
+L13.67	ok	src: fex at pin efe2bb7c6 Core.cpp:644-660; chain D13.249,D8.17	none	none
+L13.68	wrong	chain D13.119,D13.125,D13.151,D8.16,D8.18,B8.3,L8.11; kit/wine/patches (0009-kernelbase-Give-chosen-programs-the-emulator-s-exact...)	Says 'without patch 0059'. F7 Wine's patch is 0009 (exact TSO for the launcher and its service: D8.18, S13.6); there is no patch 0059.	Replace 'without patch 0059' with 'without patch 0009'.
+L13.69	ok	src: fex at pin efe2bb7c6 DiskCache.h FormatVersion; chain D13.320,D13.321,D13.317,D13.60,L13.16,L13.36,C13.5	none	none
