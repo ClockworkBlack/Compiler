@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D12.370	ok	src: mesa src/freedreno/vulkan/00-turnip-defaults.conf:19-33, tu_sampler.cc:86-88; expert/mesa/08 s10	none	none
+D12.371	ok	src: mesa src/freedreno/common/freedreno_devices.py:1568-1590, dev_info.c dev_id_compare; expert/mesa/10 s3-6	none	none
+D12.372	wrong	src: mesa src/freedreno/vulkan/tu_device.cc:1197,1313,1331-1337; python 1e9/19200000=52.0833	Text says about 52.04 ns a tick. 1e9 / 19,200,000 = 52.0833 ns (expert/mesa/05 s7 says 'about 52.08 ns per tick').	Replace 'about 52.04 ns a tick' with 'about 52.08 ns a tick'.
+D12.373	ok	src: mesa tu_knl_kgsl.cc:2144,2178; freedreno_dev_info.c:25-60	none	none
+D12.374	ok	src: mesa freedreno_dev_info.c:25-60; git show -s 85dea57e567 (author 15 Sep, commit 25 Nov 2026)	none	none
+D12.375	ok	src: mesa freedreno_devices.py:1467-1500,1520-1700	none	none
+D12.376	wrong	src: mesa git show baa85bd0782 (Part-of MR 46332), e984ef294ea, 9dea49d1334; 13 tu/kgsl commits at 8 Oct	Text says MR 46352. The commit's own Part-of trailer is merge_requests/46332 (the chain's D12.368 also writes !46332).	Replace '(MR 46352)' with '(MR 46332)'.
+D12.377	ok	src: mesa tu_device.cc:496,1465, tu_common.h:87; expert/dxvk/09 s10 lines 306-314	none	none
+D12.378	ok	src: mesa tu_device.cc:299-301,676-679; git log 64adb6a1bf7 (8 Nov), 26.3-branchpoint (15 Oct)	none	none
+D12.379	ok	src: mesa git show 64adb6a1bf7 (Fixes: 825523d2eac); 01fdb126c01 not in tree: report only (expert/mesa/13 s5 line 100)	none	none
+D12.380	ok	src: mesa src/util/shader_stats.xml:3,19	none	none
+D12.381	ok	src: mesa src/vulkan/util/vk_extensions.py:105-115,238,319,415	none	none
+D12.382	ok	src: mesa vk_extensions.py:376-394; git show 078f58e7252 (16 Mar / 25 Mar 2026)	none	none
+D12.383	ok	src: mesa tu_knl.cc:366-396; vk_instance.c:445-460	none	none
+D12.384	ok	src: mesa tu_knl_kgsl.cc:1215-1290,1730-1749	none	none
+D12.385	ok	src: mesa tu_knl_kgsl.cc:2123-2160,2185-2190,2240-2250	none	none
+D12.386	ok	research/01-windows-pc-games-on-galaxy-z-fold-7.md:180 (s3); report only	none	none
+D12.387	partly	research/01-windows-pc-games-on-galaxy-z-fold-7.md:185 (s3): '20+ Turnip versions'; report only	Report 01 s3 says '20+ Turnip versions' (20 or more); the row says 'more than 20', which excludes exactly 20.	Replace 'more than 20 Turnip versions' with '20 or more Turnip versions'.
+D12.388	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md:90,117 (s2.3, 2.6); report only	none	none
+D12.389	ok	research/07-closing-open-challenges-banana-anka.md:211 (s3.2); chain show C3.5, D12.473	none	none
+D12.390	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md:104,115 (s2.5, 2.6); report only	none	none
+D12.391	ok	research/04-native-arm64-builds-vs-avx-translation.md:127 (Recommended build); report only	none	none
+D12.392	ok	src: mesa compiler/nir/nir_opt_varyings.c:489-499; tu_shader.cc:3863,3878	none	none
+D12.393	ok	src: mesa vulkan/util/vk_physical_device_spirv_caps_gen.py:28-35; compiler/spirv/spirv_to_nir.c:5061-5069	none	none
+D12.394	ok	src: mesa tu_knl_kgsl.cc:325-345,405-420,1715-1760,2188	none	none
+D12.395	ok	src: mesa tu_knl_kgsl.cc:50-62,2105-2110,2123-2135	none	none
+D12.396	ok	src: mesa tu_knl_kgsl.cc:672-696,2224-2226; git show 7395ae7494d	none	none
+D12.397	ok	src: mesa tu_knl_kgsl.cc:1946-1950,2226-2245	none	none
+D12.398	ok	src: mesa tu_knl_kgsl.cc:894-910	none	none
+D12.399	ok	src: mesa git show cc656a6ce1e; tu_knl_kgsl.cc:~337	none	none
+D12.400	ok	src: mesa tu_device.cc:2161-2172,2174-2190; vk_physical_device.h:190-225; tu_knl_kgsl.cc:2192	none	none
+D12.401	ok	src: mesa tu_device.cc:3586-3594,3745-3757; git show a5b7ecdf797, 515a6b045b3	none	none
+D12.402	ok	src: mesa tu_device.cc:1212,1221,1289-1290,1329,1392; tu_common.h:88,119	none	none
+D12.403	ok	src: mesa git show e984ef294ea, 1da50a1b940, baa85bd0782	none	none
+D12.404	ok	src: mesa tu_queue.cc:343-416,439-448,460-473,564-570	none	none

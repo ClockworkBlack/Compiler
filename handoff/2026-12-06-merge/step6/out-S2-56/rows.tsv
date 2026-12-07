@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D12.301	ok	src: mesa src/util/xmlconfig.c L431-448 (env overrides default, ATTENTION text), L1052-1058 (drirc option ignored when env set); src/freedreno/vulkan/00-turnip-defaults.conf L48; expert/mesa/11 s5; xmlconfig.c L1550-1560 (parseStaticConfig on non-XML builds)	none	none
+D12.302	ok	src: mesa src/freedreno/vulkan/tu_util.cc L21-61 at the pin (38 names, same order); expert/mesa/11 s6	none	none
+D12.303	ok	expert/mesa/11 s7 (steps 1-3, closing paragraph)	none	none
+D12.304	ok	expert/mesa/11 s8 (ir3 disassembly, override path, cache paragraph)	none	none
+D12.305	ok	src: mesa src/freedreno/common/freedreno_rd_output.c L55 (/data/local/tmp); expert/mesa/11 s9	none	none
+D12.306	ok	src: mesa src/freedreno/decode/replay.c L714 (/dev/kgsl-3d0); src/freedreno/vulkan/tu_knl_kgsl.cc L897-912 (errnos); expert/mesa/11 s9-10; chain show D12.398, D12.416	none	none
+D12.307	ok	expert/mesa/11 s11 (u_trace); chain show D12.406	none	none
+D12.308	ok	expert/mesa/11 s11 (Perfetto)	none	none
+D12.309	ok	src: mesa src/freedreno/vulkan/tu_lrz.cc L40-45, L87-96, L1405-1460 at the pin	none	none
+D12.310	ok	src: mesa docs/relnotes/26.0.0.rst (date 2026-02-11; lines 3651, 3685); git show 49c2271f26 (FD830 'Totally fake'); research/02 s2.1; chain show D12.7, D12.472	none	none
+D12.311	ok	research/02-cutting-edge... L80 (s2.2 table) and L127 (s2.7)	none	none
+D12.312	ok	src: mesa git show e984ef294e (author date 2026-09-30, commit 2026-10-08, MR 44838, Credits to The412Banner, Assisted-by: LLM); research/10 L106-118, L117; chain show D15.21	none	none
+D12.313	ok	src: mesa git show 1da50a1b94 (1 Oct, 8 Oct, MR 44838, no emulator named); research/10 L118	none	none
+D12.314	partly	libadrenotools 8fae8ce include/adrenotools/driver.h L13-25 (read via raw fetch); GameNative v1.4.1 app/build.gradle.kts L237 (read via raw fetch); research/10 L108 (the only cited source)	Content is right (header says 'The app MUST be packaged w/ useLegacyPackaging = true', hookLibDir must be nativeLibraryDir, else original driver fallback or vkEnumeratePhysicalDevices returns 0 devices; GameNative v1.4.1 sets useLegacyPackaging = true at L237). But the Source cell cites only report 10, which says just 'requiring useLegacyPackaging = true' and holds neither the header text nor GameNative's gradle file.	Source cell: '[10-gemini-fact-check-of-research-archive](../research/10-gemini-fact-check-of-research-archive.md), "3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools" (the claim); libadrenotools at 8fae8ce, include/adrenotools/driver.h L13-25; GameNative tag v1.4.1, app/build.gradle.kts L237'
+D12.315	ok	report only: research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md L24-26 (Odin 3, 0x80320048, Binder symbol, fix 2026-11-11, 0x8037b00e); research/vulkan/06-drivers-2026.md L80 (891.14 1.3.351, no mesh); ocarina-measurements-38 (Thor Max = 8 Gen 2 = Adreno 740); docs/reference/rendering.md itself not available here	none (lines 14-21 of rendering.md and the 842.8/849/891.7 list on Thor Max not re-read at the origin)	none
+D12.316	ok	src: mesa git show 789e7651610 (authored 2026-03-20, committed 2026-05-01), 6de00252ff7 (2026-05-28, Fixes: 789e7651610), 642bed9eba (2026-04-25), tag 26.2-branchpoint 2026-07-15 (789e7651610 is an ancestor)	none	none
+D12.317	ok	src: mesa git show 75fad9e2c4 (2026-04-02, in 26.1 branch point; relnotes 26.1.0 L3854); tu_knl_kgsl.cc L2240-2259; research/turnip-adreno830/02 L30; adreno-830 verify custom-drivers-16 and silicon-architecture.verify C53/Contradictions (UBWC 6 is the 840's)	none	none
+D12.318	ok	expert/mesa/05 L101, L136-146, L207; chain show D12.75, D12.384	none	none
+D12.319	ok	report only (mesa-tu8 and Banners trees not here): custom-drivers.verify.md L191 lists d4801efa among the 15 fork commits on base 642bed9eba (25 Apr); chain show D15.16; src: mesa pin freedreno_devices.py L1424 a8xx double False (upstream differs). Hashes 1ebd39a4 and 031918ec and line numbers not re-read	none	none
+D12.320	ok	src: mesa pin tu_device.cc L203-206, L984, L1120-1121, L1789 and freedreno_devices.py L1424; git show 642bed9eba:tu_device.cc has no restrict_subgroup option (added 2026-05-18 by 4c03db9ec8); V30 values report only	none	none
+D12.321	ok	aosp-mirror frameworks/base android-16.0.0_r2 GraphicsEnvironment.java L77-79, L752-762 (read via raw fetch)	none	none
+D12.322	ok	GraphicsEnvironment.java L87-88, L775-777, L793-795, L808-813	none	none
+D12.323	partly	GraphicsEnvironment.java L106-114, L346-364 (getGlobalSettingsString, split(',')), L779-845	The order, values and comma-split are right, but the line range in the Source cell 'L347-336' runs backwards; the function it points at is L346-364.	Source cell: replace 'L347–336' with 'L346–364'
+D12.324	ok	GraphicsEnvironment.java L851-887 (MATCH_SYSTEM_ONLY, targetSdk >= O, chooseAbi, 'normal case for the pre-installed empty driver package'), L918-929	none	none
+D12.325	ok	GraphicsEnvironment.java L889-913 (NullPointerException L902, search path), L931-952 (sphal_libraries.txt L93)	none	none
+D12.326	ok	Shell AndroidManifest.xml L150 (WRITE_SECURE_SETTINGS), L164 (DUMP); SettingsProvider.java L170-179, L1553-1557	none	none
+D12.327	ok	Settings app android-16.0.0_r2 GraphicsDriverEnableForAllAppsPreferenceController.java L174-218; strings.xml L12279-12281 (Game Driver / Developer Driver); GraphicsDriverAppPreferenceController.java L96-97, L210-219 (non-system apps only)	none	none
+D12.328	ok	LineageOS lineage-23.0 GpuService.cpp L206-221 (AID_SHELL), L288-298; GpuStats.cpp L142-153; GraphicsEnvironment.java L69-71, L156-163 ('system', version code 0)	none	none
+D12.329	ok	LineageOS lineage-23.0 driver.cpp L232-273 (LOG_ALWAYS_FATAL), GraphicsEnv.cpp L289-337 (namespace link failure gives null, then the loader goes on to the built-in driver, after an APEX attempt)	none	none
+D12.330	ok	src: mesa git show 2ce86eedc5d (2026-11-04, MR 45918) and e1852a339be (pitch 32); neither has Fixes:; neither an ancestor of 26.3-branchpoint (2026-10-15); chain show D12.112, D12.116, D12.126	none	none
+D12.331	wrong	research/adreno-830/notes/custom-drivers.md L173-176 ('patches 0001, 0002, 0004, 0005'), L424, L581; research/pool/projects/mamcjr-swap2-turnip.md L9-12 (0.1.1 four patches, 0.1.0 three)	The fourth patch is numbered 0005, not '0405': the feed lists '0001, 0002, 0004, 0005' (custom-drivers.md L173, L581).	Replace '0001, 0002, 0004 and 0405' with '0001, 0002, 0004 and 0005'
+D12.332	ok	research/adreno-830/notes/custom-drivers.md L177-182 (README patches 0003, 0004, 9003), L581 (0.1.1 carries 0001, 0002, 0004, 0005)	none	none
+D12.333	ok	research/gamenative/07 s4 table (StevenMXZ v40, v886.6, v891.17, Banners, WinNative 800.72)	none	none
+D12.334	ok	research/gamenative/07 s4 (Banners v27.0.0-20261202, tu_v32); chain show D12.24, D12.311	none	none
