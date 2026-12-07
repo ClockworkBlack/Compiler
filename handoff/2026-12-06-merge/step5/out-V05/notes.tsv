@@ -21,3 +21,9 @@ USD2	fold	4	D4.34	none	yes
 USD3	fold	4	D4.34, D12.32, D12.153	none	yes
 QAD19	held		D5.74, D5.251, D5.253	none	yes
 TAD7	fold	5	D5.24, D5.270	none found; the warm caps 'at thermal status 1' were not re-read here	no: 'at thermal status 1' and lines 44-53 rest on the staging session's src read
+TJD4	fold	5	D7.120, D5.203, D18.27, D20.67	none	yes
+TJD12	fold	5	D5.47, S5.4	none	yes
+TBD3	fold	5	D5.462, D5.237, D5.208, S5.2	none	yes
+TBD14	fold	5	D5.341, D5.323, D5.35, D5.31	none	yes
+TBD17	fold	5	D5.230, D5.356, D5.357, D5.368, D5.136	none	no: most of the staged line is held; only the heading and the clock-list contrast are folded
+TGD7	fold	5	D5.10, D5.352, D5.353, D5.365, D5.366, D5.228	none	yes

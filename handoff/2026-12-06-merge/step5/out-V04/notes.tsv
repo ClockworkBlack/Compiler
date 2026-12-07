@@ -25,3 +25,11 @@ KRD4	fold	6	D6.22, D6.30, D6.11	the staged frame times, 'System driver' and b6f6
 KRD7	hold	3	D18.17, D6.22	device: Adreno 840 (staged) against no phone named (verification) and same-chip (D18.17)	yes
 KRD8	fold	6	D6.22	none	yes
 KRD18	fold	6	D6.2, D3.1	the foliage and 26-30 fps parts are not in section 6; left out	yes
+JND1	fold	4	D4.23, D12.351, D4.47	none	yes
+QID2	held	4	D4.46, D4.23	none	yes
+QID4	held	4	D4.47	none	yes
+QMD6	held	19	D19.131	none	yes
+QYD19	held	19	D19.155, D19.131, D19.132	none	yes
+QZD6	held	19	D19.131, D19.155	none	yes
+KKL1	fold	4	L3.24, C4.7, D4.23, D18.37	none	no: rests on KKD2, decided in batch V05; it must fold in the same run
+QZL3	held	19	L19.34, D19.131, D19.132	none	yes

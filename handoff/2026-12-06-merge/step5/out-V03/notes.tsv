@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+ZED20	fold	14	D14.69, D13.111 (chain find: no line on DXVK-native)	none; the staged 'XCB and Wayland replaced Xlib on 18 Nov 2026' is the commit's author date (committed 20 Nov), first in 3.2	no: scope: DXVK-native serves no game of this project; folded under the brief's rule for library facts, the 6 Dec merge had left it out
+UZD25	fold	3	D3.26, D3.12, D3.4	the README gives no phone for the hour; the staged line names none either	yes
+UZD31	fold	3	D3.5, KDD6 (staged)	none	yes
+THD1	fold	3	D3.19, D18.16, D7.4	none	yes
+THD9	fold	18	D3.18, D18.163, D12.3	none	yes
+THD11	fold	3	D7.4, D5.304, D18.185, D5.33, L3.16	staged text had the 20.0 fps scene without its Render scale (50 %, Saria's scene); the Fold 8's 20.4/21.1 fps at 500-612 MHz are left out as D5.304 holds them	yes
+THD16	fold	3	D18.23, D18.13, L3.15	staged 'shipped in v0.3.50' left out: upstream's reference dates PR 472 to 18 Nov 2026	no: the 40/28 ratio pairs one Turnip run with the system driver's runs of the same PR, scene of the Turnip run not stated
+THD17	fold	3	L3.15, D11.43	none	yes
+THD20	held	5	D5.388, D5.8, D5.137	none	yes
+KFD3	fold	3	D3.4, D3.10, D3.11, D7.156	the staged text lacks the README's storage cost (about 2 GB written per area load); added from the source	yes
+KFD4	fold	3	D3.1, D3.3, D3.19, C7.1	none	yes
+KDD11	fold	3	D2.16, D3.33	none	yes
+KDD13	fold	3	D3.4, D3.10, D3.25	the README adds that the first start with another GPU driver does the same; written in	yes
+KDD14	held	3	D3.26, D3.12	the staged '2–2.5 hours for all' is the translation step alone (D3.26)	yes
+KDD15	fold	3	D2.16, D3.33	none	yes
+KDD16	fold	3	D2.16, D3.14, L7.39	none	yes
+KDD17	fold	3	L3.15, D3.10	none	yes
+KDD19	fold	3	D3.8, D18.20	the README describes Dynamic (default), a fixed level or Dynamic with a top level and names no 'Lowest'; written from the README	no: 'Lowest' is report 06's name, not found in the README of 7 Dec
+KJD3	fold	3	D3.4, D18.3	none; the Banana key-change part is left out as D18.3 holds it	yes
+KBD14	fold	3	D3.11, D3.4, D18.107	staged 'from Anka's source and issues' is not in report 07's section; left out; label [report] for the unnamed device	yes
+KBD15	fold	3	D3.21, D3.11	none	yes
+KBD21	fold	3	none (no chain line on controllers)	none	yes
+KCD17	fold	3	D3.4, D18.15	none	yes
+KKD4	fold	3	D3.18, D3.25, L3.16	none	yes
+KKD5	fold	3	D3.25, D3.18	staged 'Thai-language crash' is the report's 'Thai crash'	yes
+KLD2	hold	3	L11.27, L11.29, C5.17, D3.10	none at its source; its 'GPU-bound' is contradicted by the phone's runs in dense views	no: as a report's claim it could fold as [report] with a note; held as the phone's logs contradict its conclusion
+KAD1	fold	3	D4.5, D3.4	staged text adds an inference and gives Anka an 'in-app Import pack' that the section proposes as the farm's delivery; both left out	yes
+KAD2	fold	3	D3.18, D16.39	none	yes
+KDD22	fold	3	D3.20, D3.30, D18.13, D7.2	the 28/22 fps Hyrule Field pair, v0.2.0.2-beta's date and the POCO F7 Ultra are report 10's alone (unchecked Gemini claims); left out	no: report 11 names the phone only as a 16 GB Adreno 830 phone
+UED4	fold	3	D3.1, C3.1 (no chain line names either emulator)	none	no: scope: no game here runs on a Switch 1 emulator; folded under the brief's rule for facts about apps
+UCD2	fold	3	D3.8, D6.9, D7.100, D18.124, TYD1 (staged twin)	none	no: its staged twin TYD1 (batch V53) must be held as this line, or the fact is written twice
+THL3	fold	3	L18.7, L18.23, L3.16, D7.4, D7.33, D7.34	none	yes
+UQL1	fold	3	C3.1, XTD6 (staged, batch V53)	the note's 'runs recompiled code' is written 'runs the game's own code' (report 06: not a static recompile)	no: rests on XTD6, decided in another batch
+KFL1	fold	3	L3.4, D3.5, D2.15, D2.45, D2.46, C3.1	staged 'every port needs AVX2, mesh shaders and 16 GB' holds only for Hookshot and HeyListen; corrected	yes

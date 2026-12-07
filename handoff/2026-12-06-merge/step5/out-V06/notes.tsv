@@ -14,3 +14,12 @@ JBD2	fold	5	D5.230, D5.311, D5.358, D5.136, D5.42	the note says '46 % more work'
 WYD3	held	5	D5.243, D5.220, D5.72	none	yes
 UGD4	held	5	D5.337, D5.9	none	no: the staged 86.6 % stability and the 1.33 ratio of the lowest loops are not written in D5.337, only its figures and a 1.3 to 1.5 range
 UGD11	fold	11	D11.49, D11.88, D11.84, L11.5	staged lines 927-940; the note gives 929-940, its check 928-940 (no line numbers written)	yes
+TSD27	fold	5	D5.308, D5.53, D5.204, D5.245	none	yes
+TSD50	fold	5	D5.285, D5.37, D5.125	none	yes
+TMD13	fold	5	D5.53, D5.204, D5.245	the staged 'a hand-added runner' is the note's GameHub and the Eden emulator	yes
+TND25	held	5	D5.396, D5.9	none	yes
+TND28	fold	5	D5.9, D5.210, D5.228, D5.306, D7.21, L5.36	the note's four-method figures and its 4.5 / 3.5 W split are the earlier claim; the fact-check's corrected form folded	yes
+TRD5	fold	5	D5.211, D5.446, D5.307	none	yes
+TRD6	fold	5	D5.446, D5.211	none	yes
+KWD2	fold	5	C5.14, L5.37, D10.51, D5.288, D5.42	staged headroom 0.78 and 0.92, the 12 s and the exact pairs 1,996 / 3,532 and 1,958 / 4,473 MHz not in the cited section and not checkable here (left out)	no: the exact pair, the finding the slice stresses, could not be read; the lead may restore it from the #248 log
+KCD10	fold	6	D3.8, D6.9, D18.12, D18.124	none	yes
