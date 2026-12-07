@@ -13,3 +13,8 @@ L13.75	ok	chain show D13.351, D13.35, D13.56, D1.10, D7.39, L13.12	none	none
 L13.76	ok	chain show D17.50, D17.21, D13.131; src: fex FEXCore/Source/Interface/Config/Config.json.in at the pin (SmallTSCScale default true, VolatileMetadata default true, HideHypervisorBit default false, SMCChecks default mtrack)	none	none
 L13.77	ok	chain show D17.50 (Stability 1/1/1/1/0/0, Compatibility 1/1/1/1/0/1, Intermediate 1/0/0/1/1/1), D17.21, D13.57; src: fex Config.json.in (X87ReducedPrecision "Emulates X87 floating point using 64-bit precision"; VectorTSOEnabled) at the pin	none	none
 L14.2	wrong	chain show D14.3, D11.18, D14.15, D14.2, D14.344, L14.46; research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md:82; src: dxvk git 5fa2adc9 ("[dxvk] Require and always enable maintenance5 feature", 23 Mar 2025), first tag containing it v2.7 (aa41a7a3, v2.3, only enabled it if available)	The row says "maintenance5 became required in 2.1". DXVK 03 line 82: "Required since 2.7, relied on since 2.5"; D14.2: "maintenance5 (required since 2.7)"; at the pin the requiring commit 5fa2adc9 is first in tag v2.7.	Replace "(maintenance5 became required in 2.1)" with "(maintenance5 became required in 2.7)"
+L14.4	ok	chain show D15.15, D14.5, D14.6, D14.21, L14.38; src: mesa src/freedreno/vulkan/00-turnip-defaults.conf:45-48 (prefer_sysmem for DXVK, "DX games almost always tend to prefer SYSMEM over GMEM") at the pin	none	none
+L14.5	ok	chain show D14.11, D14.12, D14.9, D17.3, D14.32, L14.31, L14.42, L14.56	none	none
+L14.6	ok	chain show D14.19, D14.22, L14.55	none	none
+L14.10	ok	chain show D14.14, L7.8, D14.13, D14.43, L14.47	none	none
+L14.14	ok	chain show D14.21, D14.22, D14.23, D14.24, D14.41, D14.25, D15.20, L12.44	none	none
