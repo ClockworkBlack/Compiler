@@ -12,7 +12,7 @@ Written on 3 Dec 2026 from the Adreno 830 report, its fact-checks and the Turnip
 
 | Page | Holds |
 |---|---|
-| [2](15-vkd3d-proton.2.md) | D15.45–D15.61 · L15.20–L15.28 · S15.16 · O15.5 |
+| [2](15-vkd3d-proton.2.md) | D15.45–D15.63 · L15.20–L15.29 · S15.16 · O15.5 |
 
 ## How it works
 

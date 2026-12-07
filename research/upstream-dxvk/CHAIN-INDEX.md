@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 140; not cited yet: 88.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 84 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Files: 35; cited by the chain: 25; not cited: 10.
+- Sections: 228; in the chain: 154; not cited yet: 74.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 70 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -19,7 +19,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `data/env-vars.tsv`: Table (tab-separated), 25 lines; first: variable	read_at
 - `data/source-tree.tsv`: Table (tab-separated), 587 lines; first: path	lines
 - `data/top-authors.tsv`: Table (tab-separated), 31 lines; first: author	commits_no_merges
-- `sources.md`: Upstream DXVK: sources
 
 ## Files
 
@@ -344,10 +343,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The short version | D13.374, D13.380, D13.381 |
 | 1. Which DLLs an API needs | D15.30 |
-| 2. A plain Wine prefix | **not cited yet**; staged as YZD4, YZD5 |
-| 3. Proton | D13.375, D13.376, D13.377, D13.378, D13.379 |
+| 2. A plain Wine prefix | D14.377, D14.378 |
+| 3. Proton | D13.375, D13.376, D13.377, D13.378, D13.379, D14.379 |
 | 4. Launchers | **not cited yet**; staged as research-upstream-dxvk-link13 |
-| 5. Windows | **not cited yet**; staged as ZFD1 |
+| 5. Windows | D14.380, D14.381 |
 | 6. Checking what is actually running | D14.36 |
 
 ### 17-debugging-and-profiling.md
@@ -358,14 +357,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZFD2 |
+| The short version | D14.383 |
 | 1. Logging | D14.31, M14.8 |
 | 2. The HUD as a profiler | D14.36 |
 | 3. DXVK_DEBUG modes | D14.37 |
 | 4. Hang debugging (3.0.2) | D14.37 |
-| 5. Capture tools | **not cited yet**; staged as ZFD3, ZFD4 |
+| 5. Capture tools | D14.384, D14.385 |
 | 6. Making problems reproducible | D14.33 |
-| 7. Reporting upstream | **not cited yet**; staged as YZD10, YZD11 |
+| 7. Reporting upstream | D14.382 |
 
 ### 18-performance-guide.md
 
@@ -377,8 +376,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The short version | **not cited yet**; staged as research-upstream-dxvk-link14-06 |
 | 1. For players and tuners | D14.33 |
-| 2. For developers and porters (paraphrasing the guidelines) | **not cited yet**; staged as ZFD5 |
-| 3. Costs DXVK adds that native drivers don't | **not cited yet**; staged as ZFD6 |
+| 2. For developers and porters (paraphrasing the guidelines) | D14.386, D14.387 |
+| 3. Costs DXVK adds that native drivers don't | D14.388 |
 | 4. Upstream's own expectations by version | D14.41 |
 
 ### 19-forks-and-ecosystem.md
@@ -390,14 +389,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | **not cited yet**; staged as ZFD7 |
-| 1. Lineage | **not cited yet**; staged as ZFD8 |
+| 1. Lineage | D14.389 |
 | 2. Proton and Valve | **not cited yet**; staged as YZD12 |
 | 3. Asynchronous shader compilation | D17.19 |
-| 4. DXVK-Sarek (older GPUs) | **not cited yet**; staged as ZFD10, ZFD9 |
+| 4. DXVK-Sarek (older GPUs) | D14.390, D14.391, D14.392, D14.393 |
 | 5. D7VK (Direct3D 7, 6, 5 and 3) | D14.168, D14.169 |
-| 6. Android packaging | **not cited yet**; staged as ZFD12 |
+| 6. Android packaging | D14.394 |
 | 7. Neighbours that DXVK works with | D15.32 |
-| 8. Choosing between upstream and a fork | **not cited yet**; staged as ZFD13 |
+| 8. Choosing between upstream and a fork | D14.395 |
 
 ### 20-dxvk-on-the-fold-7.md
 
@@ -460,12 +459,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| History and project | **not cited yet**; staged as ZFD14, ZFD15 |
+| History and project | D14.397, D14.398 |
 | Core behaviour | D14.5, D14.13 |
 | On the Fold 7 | D14.35 |
-| Ecosystem | **not cited yet**; staged as ZFD16 |
+| Ecosystem | D14.399, D14.400 |
 | Observations about upstream (not reported anywhere; filing is the owner's call) | D14.38 |
-| Corrections made while writing | D14.166 |
+| Corrections made while writing | D14.166, D14.396 |
 | Earlier repository claims this folder changes | **not cited yet**; staged as ZFD12 |
 
 ### data/app-profiles.tsv
@@ -532,6 +531,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Primary sources read locally (cloned 2 December 2026) | **not cited yet**; staged as YZD2 |
 | DXVK release pages | **not cited yet**; staged as ZFD15 |
-| Forks, packagers and neighbours (project pages read on 2 December 2026) | **not cited yet**; staged as JHD4 |
+| Forks, packagers and neighbours (project pages read on 2 December 2026) | D14.401 |
 | This repository | **not cited yet**; staged as ZFD17 |
 | How sources were weighed | **not cited yet**; staged as ZFD18, ZFD19 |

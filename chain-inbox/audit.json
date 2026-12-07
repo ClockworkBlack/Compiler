@@ -13069,31 +13069,10 @@
    "from": "a PC"
   },
   {
-   "id": "QFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "History of those rules: the pull-request template `a9bdb298` (5 May 2026), the LLM tick box `23b07e9b` (31 Oct 2026), `AGENTS.md` `626ca91f` (1 Dec 2026), whose message says \"Stolen from vkd3d-proton\"",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/00-ai-rules](../../expert/00-ai-rules.md), \"DXVK\"",
-   "belongs_to": "link 15: vkd3d-proton most likely carries the same `AGENTS.md` (QFO1)",
-   "links": [
-    15
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QFD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:20",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13114,7 +13093,7 @@
    "id": "QFD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13140,7 +13119,7 @@
    "id": "QFD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13161,7 +13140,7 @@
    "id": "QFO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:33",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13180,7 +13159,7 @@
    "id": "QFO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:34",
+   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16506,135 +16485,10 @@
    "from": "YWD1, D19.43, D12.2"
   },
   {
-   "id": "YZD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.31: compare before folding in"
-   ],
-   "text": "DXVK loads `winevulkan.dll` directly where possible since 2.1; under Wine it writes its log to stderr and, since 2.2, no log file unless `DXVK_LOG_PATH` is set (`wine game.exe > game.log 2>&1` captures it).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 2",
-   "belongs_to": "link 14; adds the version to D14.31 (files only with DXVK_LOG_PATH, which F7 Wine 7014's patch 0011 sets)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.31"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YZD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.36: compare before folding in"
-   ],
-   "text": "A visible DXVK_HUD (for example `DXVK_HUD=1`) shows DXVK is drawing; without it Wine's own wined3d is. A pure 32-bit prefix takes the x32 DLLs in `system32`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 2",
-   "belongs_to": "link 14; already D14.36 for the HUD; restated as the install check",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YZD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Upstream DXVK keeps maintenance branches `v2.6.x` and `v3.0.x` and Proton branches `proton-9.0-4` and `proton-11` (DXVK clone at 736e80b: 331 remote branches, most short-lived topic branches).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
-   "belongs_to": "link 14; a fix on `proton-11` need not be in any tagged release",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "YZD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.7, D14.34, D14.38: compare before folding in"
-   ],
-   "text": "DXVK's bug template (`.github/ISSUE_TEMPLATE/bug_report.yml`, master 736e80b) makes the reporter confirm \"I have not copy-pasted an LLM-generated response into the description\", and asks for description, game and settings, GPU, driver, Wine and DXVK versions, an apitrace file when possible, and logs (`PROTON_LOG=1 %command%` and its `steam-xxxxx.log` under Proton).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/17](../../research/upstream-dxvk/17-debugging-and-profiling.md), section 7",
-   "belongs_to": "link 14; adds to D14.34 and B14.7: what the owner's hand-filed report of D14.38 must hold",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.7",
-    "D14.34",
-    "D14.38"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YZD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.7, C14.11, D14.34: compare before folding in"
-   ],
-   "text": "DXVK's `AGENTS.md` (present at master 736e80b) asks AI-assisted triage for a clear reproducer and debug info, uploaded by the user through the template; agents must not open issues or pull requests or write their descriptions, should bisect regressions and not speculate about fixes before a reproducer exists.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/17](../../research/upstream-dxvk/17-debugging-and-profiling.md), section 7",
-   "belongs_to": "link 14; already D14.34 in part; confirms C14.11 and B14.7's \"the owner's call\"",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.7",
-    "C14.11",
-    "D14.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "YZD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16662,7 +16516,7 @@
    "id": "YZO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link13.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18206,141 +18060,10 @@
    "from": "ZED2, ZED3, ZED4, ZED6, D14.9, D14.22"
   },
   {
-   "id": "ZFD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's wiki on Windows: not supported; DLLs go next to the game's executable, never into System32 or SysWOW64; overlays and hooks (Steam, Epic, Uplay, Origin, GeForce Experience, RivaTuner, OBS, Bandicam, FiveM) often break it; AGS and NVAPI fail with DXVK objects; Dozen, Microsoft's Vulkan-on-Direct3D 12 layer for Qualcomm Windows devices, cannot run DXVK; Direct3D 12 games that also create Direct3D 11 devices need vkd3d-proton beside it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 5",
-   "belongs_to": "link 14; not the phone's path; the Dozen point closes a Snapdragon-Windows route",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.37: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `dxvk_instance.cpp` reads `DXVK_DEBUG` as one of `validation` (Vulkan validation callback), `markers` (the game's markers and resource names), `capture` (DXVK's own labels for RenderDoc, also set by `dxvk.enableDebugUtils` or RenderDoc's layer) and `hang` (3.0.2).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/17](../../research/upstream-dxvk/17-debugging-and-profiling.md), \"The short version\"",
-   "belongs_to": "link 14; adds the other three modes to D14.37 (hang); each turns on debug utils and its warning (ZAD11, slice link14-01)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "apitrace records a game's Direct3D calls for replay with DXVK: under Wine its `d3d9.dll`/`d3d11.dll`/`dxgi.dll`/`dxgitrace.dll` wrappers go next to the game (DXVK for visual or speed bugs, wined3d for crashes); DXVK puts every dynamic Direct3D 11 resource in cached memory when `dxgitrace.dll` is loaded (`d3d11_options.cpp`, master 736e80b), as apitrace reads them back; traces are often gigabytes.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/17](../../research/upstream-dxvk/17-debugging-and-profiling.md), section 5",
-   "belongs_to": "link 14; a GTA V trace would hold game material and stays off the repository",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZFD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "RenderDoc works on DXVK's Vulkan output and DXVK switches to capture mode when RenderDoc's layer variable is set; GFXReconstruct's Direct3D 11 capture is an unmerged pull request of LunarG's tool, available only as a community build.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/17](../../research/upstream-dxvk/17-debugging-and-profiling.md), section 5",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZFD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's developer guidelines (paraphrased): create every gameplay shader during loading; prefer structured buffers, compute for post-processing, initial data at creation and strongly typed render-target formats; `*SetConstantBuffers1` sub-ranges are \"by far the fastest\" constant path; never read resources made without `CPU_ACCESS_READ`; clear or discard targets right after first binding them and resolve MSAA right after the pass (\"on tilers this can avoid writing tiles to memory\"); keep a constant indirect-draw stride; avoid wireframe; deferred contexts only if the render thread is the bottleneck.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/18](../../research/upstream-dxvk/18-performance-guide.md), section 2",
-   "belongs_to": "link 14; for porters, not players: the tile-relevant rules are what a native port on the phone should follow",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZFD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Costs DXVK adds over a native driver: a present blit every frame (a full-screen pass on phones, inferred), explicit barriers for Direct3D 11's implicit hazards, render-pass splits on copies, clears and queries between draws, late pipeline compiles, a CS closure per call, and on 32-bit the 4 GiB address space.",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[upstream-dxvk/18](../../research/upstream-dxvk/18-performance-guide.md), section 3",
-   "belongs_to": "link 14; the GPU-side overhead GTA V pays on the phone on top of its own work",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZFD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18362,213 +18085,10 @@
    "from": ""
   },
   {
-   "id": "ZFD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.21: compare before folding in"
-   ],
-   "text": "DXVK's lineage in its tags: first commit 10 Oct 2017 (00e63d71); 1.0 on 25 Feb 2019; 1.10.3 on 2 Aug 2022, the last 1.x release and the last for Vulkan 1.1 drivers; 2.0 on 10 Nov 2022 (Vulkan 1.3, pipeline libraries, dxvk-native).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 1",
-   "belongs_to": "link 14; adds the 1.x end to D14.21",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.43: compare before folding in"
-   ],
-   "text": "DXVK-Sarek (pythonlover02) continues DXVK 1.10.x for Vulkan 1.1/1.2 GPUs with backports, marks many extensions optional (a missing one shows as a glitch; `DXVK_HUD=devinfo` then shows `[DEGRADED]`; `DXVK_SAREK_STRICT=1` restores strict checks); releases 1.11.0 (19 Jul 2025, transform feedback optional for older Adreno 6xx drivers), 1.13.0 (24 Aug 2026, frame pacing, a low-latency mode), 1.14.0 (8 Oct 2026, memory rework without defragmentation), 1.14.1 (12 Oct 2026, a Direct3D 10 crash fix by The412Banner).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 4",
-   "belongs_to": "link 14; D14.43's Mali run used Sarek 1.14.0, whose memory rework has no defragmentation",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.43"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Sarek's own options (not upstream's): `dxvk.shaderCompilationMethod` (including async and \"dyasync\"), `dxvk.numShaderCompilerThreads` (about half the cores by default), `DXVK_ALL_CORES=1`, `dxvk.framePace`/`DXVK_FRAME_PACE`; it carries fixes for Box64, FEX and Android PC emulators; GameNative lists Sarek 1.10.9 and 1.12.0 (manifest).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 4",
-   "belongs_to": "link 14 and link 17; a Sarek arm on the phone would change the DXVK line, the async model and the thread count at once",
-   "links": [
-    14,
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZFD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.25: compare before folding in"
-   ],
-   "text": "Arihany's Winlator WCP Hub (read 2 Dec 2026) publishes DXVK 3.2, DXVK-gplasync 3.1.1-1, DXVK-Sarek 1.14.1 and VKD3D-Proton 3.1, each with a separate ARM64EC release, which it describes as letting FEX run more code natively; GameNative lists DXVK up to 3.1.1 and gplasync up to 2.7.1-1, all the hub's standard packages.",
-   "labels": [
-    "[doc]",
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 6",
-   "belongs_to": "link 14 and link 17; a gplasync 3.1.1-1 exists for an async arm on 3.x, beyond D14.25's list",
-   "links": [
-    14,
-    17
-   ],
-   "touches": [
-    "D14.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C14.11, C14.3, C14.4: compare before folding in"
-   ],
-   "text": "DXVK 19's choice rules: upstream for correctness, current fixes and the shader cache; gplasync or GPLALL when a game creates shaders late or the driver lacks pipeline libraries and brief pop-in beats stutter, never in online games with anti-cheat; Sarek only when the driver cannot meet DXVK 2.x's requirements; report problems to the project actually run.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 8",
-   "belongs_to": "link 14; agrees with C14.3, C14.4 and C14.11",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.11",
-    "C14.3",
-    "C14.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.23, D14.39: compare before folding in"
-   ],
-   "text": "DXVK's history to 736e80b: 8,522 commits (8,480 without merges), 232 authors; timeline semaphores by 27539fc8 (18 Oct 2024), first in v2.5; `d3d10.dll` and `d3d10_1.dll` removed by c72c6ec6 (29 Aug 2022), first in v2.0.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"History and project\"",
-   "belongs_to": "link 14; confirms D14.23 and D14.39 at their commits",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.23",
-    "D14.39"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.21: compare before folding in"
-   ],
-   "text": "The DXVK ledger dates Direct3D 10 to 0.70 (with `d3d10.dll`, `d3d10_1.dll`, `d3d10core.dll`), the frame limiter to 1.9, and notes that 3.0–3.0.2 release binaries carry 23 Jul 2026 upload dates though the tags are earlier.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"History and project\"",
-   "belongs_to": "link 14; adds to D14.21's date caveat",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZFD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.19, D14.29: compare before folding in"
-   ],
-   "text": "DXVK's ARM64X support landed on 17 Sep 2026 in three commits, 7dd5edc1 (cross file), 1015c599 (`package-release.sh`) and 0f5c295c (CI), each first in v3.2; gplasync dropped its state-cache option in v2.7-1 and had no 3.2 tag on 3 Dec.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"Ecosystem\"",
-   "belongs_to": "link 14; confirms D14.29 and D14.19 at their commits",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.19",
-    "D14.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "ZFD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18593,7 +18113,7 @@
    "id": "ZFD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18619,7 +18139,7 @@
    "id": "ZFD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18639,32 +18159,6 @@
     "D14.23"
    ],
    "from": ""
-  },
-  {
-   "id": "ZFL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-06.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An async arm on DXVK 3.x exists without leaving the hub: DXVK-gplasync 3.1.1-1 changes only the version against gplasync 2.7.1-1, and only the async model against DXVK 3.1.1. Added between D14.25's second and third steps it would separate \"3.x\" from \"no async\", which L14.15 says a direct jump conflates; it needs a .wcp import (O14.7's route), as GameNative lists only up to 2.7.1-1.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; refines C14.4 and B14.3",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.3",
-    "C14.4",
-    "D14.25",
-    "D14.40",
-    "L14.15",
-    "O14.7"
-   ],
-   "from": "ZFD12, D14.25, L14.15, D14.40, O14.7"
   },
   {
    "id": "YXD7",
@@ -18911,36 +18405,10 @@
    "from": ""
   },
   {
-   "id": "NYD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.27: compare before folding in"
-   ],
-   "text": "The probe writes its report to `d3d12-probe.txt` next to the program and to `D:\\F7\\d3d12-probe.txt`, which is `Download/F7` under GameNative (`f7d3d12probe.c`, the report paths and the source's header)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
-   "belongs_to": "link 15; adds to D8.27",
-   "links": [
-    8,
-    15
-   ],
-   "touches": [
-    "D8.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "NYD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21644,30 +21112,6 @@
     "L19.7"
    ],
    "from": ""
-  },
-  {
-   "id": "ULL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "VKD3D-Proton 3.2's default path, descriptor heaps, has nothing to run on here: no Adreno 830 driver lists VK_EXT_descriptor_heap. What 3.2 brings this phone is its structurizer rewrite and the Turnip per-sample fix, through the old descriptor-buffer path. That path is behind `no_descriptor_heap`; whether 3.2 falls back to it by itself was not read. So 3.2 stays a probe (O15.3) until GameNative offers it, and Enhanced stays on 3.1 [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 15 (C15.1)",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [
-    "C15.1",
-    "D12.54",
-    "O15.3"
-   ],
-   "from": "ULD1, ULD2, D12.54, O15.3"
   },
   {
    "id": "UMO1",
@@ -29379,52 +28823,10 @@
    "from": ""
   },
   {
-   "id": "JHD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's \"Don't hard-require KHR_pipeline_library\" is commit 3a57d414 on master (4 May 2026, first in v3.0); 5d62622c, the same change on the same day, is only on the `proton-11` branch (both read in DXVK's history at 736e80b).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), \"Corrections made while writing\"",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JHD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK-GPLALL (Digger1955) was formerly called dxvk-gplasync-lowlatency, by its README as the DXVK track read it on 2 Dec 2026.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/sources](../../research/upstream-dxvk/sources.md), \"Forks, packagers and neighbours (project pages read on 2 December 2026)\"",
-   "belongs_to": "link 14; adds to ZFD7 and ZFD13 (staged: GPLALL among the async forks)",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JHL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29447,7 +28849,7 @@
    "id": "JHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39719,7 +39121,7 @@
   "research/upstream-dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 84,
+   "staged": 70,
    "nothing to fold in": 4
   },
   "research/vulkan": {

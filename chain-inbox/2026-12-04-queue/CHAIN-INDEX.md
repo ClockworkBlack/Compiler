@@ -577,7 +577,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 14: DXVK's rules for AI help, what DXVK at the pin needs from a driver, and the stack's invariants
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-mesa-link11-01.md
 
@@ -1067,7 +1067,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 13: how DXVK is deployed in Wine and Proton, Proton 11's DXVK, and reporting upstream
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-01.md
 
@@ -1107,9 +1107,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-upstream-dxvk-link14-06.md
 
 - **Title:** research/upstream-dxvk, link 14 (part 6): Windows, debugging and capture, DXVK's own performance costs, its forks and Android packaging, the Fold 7 summary, and the track's ledger
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 18 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link4.md
 

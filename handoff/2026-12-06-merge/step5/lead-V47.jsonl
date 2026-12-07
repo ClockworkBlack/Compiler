@@ -1,0 +1,1 @@
+{"staged": "YZD6", "fix": [["fact", "(DXVK clone at 736e80b, 2 Dec 2026: 331 remote branches, most of them short-lived topic branches)", "(report 16, compiled 2 Dec 2026; all four still on the remote on 7 Dec)"]], "why": "the branch count came from a clone fetched on 7 Dec, not 2 Dec, and is no fact about running the games; report 16 line 44 names the branches"}

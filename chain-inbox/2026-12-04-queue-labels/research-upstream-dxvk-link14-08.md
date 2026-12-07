@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 14: Direct3D 8 profiles, the source map, how the track was made and its sources
 
-> **Slice:** `research-upstream-dxvk-link14-08` · **Prefix:** `JH` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines (as staged: 3 of 4) (marked `src` or `repo`)
+> **Slice:** `research-upstream-dxvk-link14-08` · **Prefix:** `JH` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 3 of 4) (marked `src` or `repo`)
 
 The finding that matters: upstream DXVK 2.7 and 2.7.1 hard-required `VK_KHR_pipeline_library` and refuse a GPU without it; 3.0 made it optional again (3a57d414, 4 May 2026), and 2.4.1 and 2.6.2 had it optional. A dump of Qualcomm's driver from another 8 Elite phone lacks that extension (staged as UUD7), and GameNative's public wrapper fakes it for DXVK from 2.7 (UUD9), which this requirement explains; on Turnip it is listed, so the V30 plan does not move. Everything else in these sections is a map, a method or a source list, already staged by the ZA to ZF slices or held by the chain.
 
@@ -25,8 +25,6 @@ The finding that matters: upstream DXVK 2.7 and 2.7.1 hard-required `VK_KHR_pipe
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | JHD1 | DXVK's Direct3D 8 option `d3d8.textureUAFGuard` (default false, `d3d8_options.cpp` line 63 at 736e80b; added by f1fa1a53, 18 Jun 2026, first in v3.0) guards against a texture use-after-free; two profiles set it, Age of Pirates: Caribbean Tales and Age of Pirates 2, which "crash due to a texture UAF otherwise" (`config.cpp`). | [doc] | src | [upstream-dxvk/14a](../../research/upstream-dxvk/14a-app-profile-list.md), "D3D8 games (39)" | link 14; adds to ZED7 (staged: the other Direct3D 8 options) |
-| JHD2 | DXVK's "Don't hard-require KHR_pipeline_library" is commit 3a57d414 on master (4 May 2026, first in v3.0); 5d62622c, the same change on the same day, is only on the `proton-11` branch (both read in DXVK's history at 736e80b). | [doc] | src | [upstream-dxvk/claims-ledger](../../research/upstream-dxvk/claims-ledger.md), "Corrections made while writing" | link 14 |
-| JHD4 | DXVK-GPLALL (Digger1955) was formerly called dxvk-gplasync-lowlatency, by its README as the DXVK track read it on 2 Dec 2026. | [doc] | report | [upstream-dxvk/sources](../../research/upstream-dxvk/sources.md), "Forks, packagers and neighbours (project pages read on 2 December 2026)" | link 14; adds to ZFD7 and ZFD13 (staged: GPLALL among the async forks) |
 
 ## Logic
 

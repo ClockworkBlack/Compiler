@@ -43,7 +43,6 @@ The most important finding is newer than the notes: VKD3D-Proton's tag v3.2 now 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| ULL2 | VKD3D-Proton 3.2's default path, descriptor heaps, has nothing to run on here: no Adreno 830 driver lists VK_EXT_descriptor_heap. What 3.2 brings this phone is its structurizer rewrite and the Turnip per-sample fix, through the old descriptor-buffer path. That path is behind `no_descriptor_heap`; whether 3.2 falls back to it by itself was not read. So 3.2 stays a probe (O15.3) until GameNative offers it, and Enhanced stays on 3.1 [inferred]. | ULD1, ULD2, D12.54, O15.3 | link 15 (C15.1) |
 
 ## Open items
 
