@@ -1,4 +1,4 @@
-# HANDOFF Merge step 6: two full checks of the changed chain lines, wave 4 (the D lines) 4a-4d checked, 2026-12-07T17:55Z | ROOT handoff/2026-12-06-merge/tbr-step6
+# HANDOFF Merge step 6: two full checks of the changed chain lines, wave 4 (the D lines) 4a-4d checked and scored, 2026-12-07T17:58Z | ROOT handoff/2026-12-06-merge/tbr-step6
 
 ## Original request
 handoff/context/request.md (verbatim); the whole merge's request and the owner's decisions are in handoff/2026-12-06-merge/context/ in the repository.
@@ -11,7 +11,7 @@ handoff/context/decisions.md (verbatim). In short:
 
 ## Done
 - Steps 0-5: waves 1-3 checked and corrected (step6/WAVE-1.md to WAVE-3.md).
-- Step 6, wave 4 (resume 15, 17:27-17:55 UTC): 104 batches of the D lines built (step6/batch-W4-01..104.tsv, 3,614 lines, 208 plants). Waves 4a-4d checked (W4-01..68, 68 Opus/high checkers): see step6/WAVE-4.md. 4a: 34/34 plants, 117 flagged (flagged-W4a.tsv); 4b: 34/34, 103 flagged (flagged-W4b.tsv); 4c: 33/34, 210 flagged (flagged-W4c.tsv); 4d: see WAVE-4.md and flagged-W4d.tsv. None corrected yet.
+- Step 6, wave 4 (resume 15, 17:27-17:55 UTC): 104 batches of the D lines built (step6/batch-W4-01..104.tsv, 3,614 lines, 208 plants). Waves 4a-4d checked (W4-01..68, 68 Opus/high checkers): see step6/WAVE-4.md. 4a: 34/34 plants, 117 flagged (flagged-W4a.tsv); 4b: 34/34, 103 flagged (flagged-W4b.tsv); 4c: 33/34, 210 flagged (flagged-W4c.tsv); 4d: 32/34, 124 flagged (flagged-W4d.tsv). 2,227 real lines checked, 554 flagged, none corrected yet.
 - The upstream trees at the pins (Mesa, FEX, DXVK, Dolphin) were cloned into ~/.cache/expert-src with expert/tools/fetch_sources.sh (916 MB); BRIEF.md now says to read code claims there. A new container starts without them.
 - step6/.gitignore keeps the checkers' tmp/ folders out of the repository from wave 4 on.
 
