@@ -1,6 +1,6 @@
 # kit/wine, link 15: running the DirectX 12 probe in GameNative
 
-> **Slice:** `kit-wine-link15` · **Prefix:** `NY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 3 of 4) (marked `src` or `repo`)
+> **Slice:** `kit-wine-link15` · **Prefix:** `NY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 4) (marked `src` or `repo`)
 
 The probe's code shows that `/quiet` skips the present test too, which the README does not say: a quiet run gives no presentation result. The rest is where the probe's files land: its report in `Download/F7`, and, on F7 Wine 7014, vkd3d-proton's and DXVK's warnings for the probe itself, because patch 0011 lists `f7d3d12probe.exe` beside the two GTA V programs (D8.41 names only those). The custom-game route is the README's own, not checked in GameNative's code.
 
@@ -14,7 +14,6 @@ The probe's code shows that `/quiet` skips the present test too, which the READM
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| NYD1 | The probe runs in GameNative as a custom game: a folder `F7probe` in Android's Download folder holding only `f7d3d12probe.exe`, then GameNative › Library › **Add custom game** (the + button) › pick `Download/F7probe`, then Edit container for Wine Version, DX Wrapper VKD3D, VKD3D Version and Feature Level, Graphics Driver and Version, and the FEXCore preset (the kit's README and ENHANCED.md give the same path; not checked in GameNative's code) | [doc] | report | [d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), "Run it in GameNative" | link 17; adds to S15.12 |
 
 ## Logic
 

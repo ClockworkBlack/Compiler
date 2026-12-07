@@ -14442,82 +14442,10 @@
    "from": "XLD7, D13.35, D13.49"
   },
   {
-   "id": "XOD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.1: compare before folding in"
-   ],
-   "text": "GameNative/mesa's Vulkan wrapper (`src/vulkan/wrapper`, HEAD): `WRAPPER_EMULATE_BCN` is 0 native/off, 1 basic, 2 full, 3 auto (3 when unset); auto emulates nothing on Turnip and nothing on Qualcomm 512.530 or newer with native BC. GameNative's BCn Emulation menu sets auto 3, full 2, none 0, other 1; its compute BCn path is never used on Adreno (`excludeBcnCompute`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-   "belongs_to": "link 17; refines D17.1 (BCn Emulation auto): on both Fold 7 drivers it emulates nothing",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XOD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Same wrapper: `WRAPPER_USE_BCN_CACHE` 1 (a disk cache of transcoded textures), `WRAPPER_BCN_CACHE_MB` 4,096 and `WRAPPER_BCN_CACHE_MIN_FREE_MB` 2,048; `WRAPPER_ASTC_BLOCK` 4x4 by default, 8x8 when GameNative's Quality is Low (its default; 8x8 is a quarter the size and softer); `WRAPPER_BCN_HQ` re-encodes at idle priority (SCHED_IDLE, nice 19) in the background, 256 MB, 4 Mtexel/s, quality 60, 2 threads.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-   "belongs_to": "link 17; matters only when emulation is on, so not for GTA V on Turnip or 512.800.39",
-   "links": [
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "XOD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.16, D17.8: compare before folding in"
-   ],
-   "text": "Same wrapper: `WRAPPER_MAX_IMAGE_COUNT` and `WRAPPER_BCN_GPU` (GameNative's Transcoder: GPU 1, CPU 0) are not read by the GameNative/mesa wrapper source; `WRAPPER_DISABLE_PLACED` stops it offering `VK_EXT_map_memory_placed` and `VK_KHR_map_memory2` (unset: offered); `WRAPPER_VK_VERSION` replaces the reported Vulkan version up or down; `WRAPPER_DEVICE_ID` and `WRAPPER_VENDOR_ID` are read as decimal (`atoi`); `WRAPPER_EXTENSION_BLACKLIST` hides extensions by substring (`strstr`). The package the Fold 7 runs may be another build.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-   "belongs_to": "link 17; adds to D17.8 and D17.16: Present Modes' image count likely does nothing in this wrapper; blacklisting \"map_memory\" would hide both placed-memory extensions",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.16",
-    "D17.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14538,7 +14466,7 @@
    "id": "XOD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14556,32 +14484,10 @@
    "from": ""
   },
   {
-   "id": "XOL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the Fold 7, BCn emulation is off with either driver (Turnip, and Qualcomm 512.800.39 above 512.530 with native BC), so the BCn cache, ASTC block, Quality and Transcoder settings do nothing for GTA V; changing them is not an A/B.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 17",
-   "links": [
-    11,
-    17
-   ],
-   "touches": [
-    "D11.39"
-   ],
-   "from": "XOD8, XOD9, XOD11, D11.39"
-  },
-  {
    "id": "XOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14602,7 +14508,7 @@
    "id": "XOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14623,7 +14529,7 @@
    "id": "XOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14640,7 +14546,7 @@
    "id": "XOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14880,90 +14786,10 @@
    "from": "YAD4, YAD6, D7.23"
   },
   {
-   "id": "YBD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.17, D8.18: compare before folding in"
-   ],
-   "text": "Before any GTA V measurement, FPS 01 undoes the diagnosis settings in the container: delete `STEAMHOST_LAUNCH_PARAMS`, `WINEDLLOVERRIDES` and `WINEDEBUG`, turn Wine debug logs off, and set Wine back to proton-11.0-2-arm64ec-13, FEXCore Preset to Intermediate and Display Server to Gamescope.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/01](../../research/fps/01-action-plan.md), section 3.1",
-   "belongs_to": "link 17; a measured run must not carry the launcher-diagnosis variables; note that the Legacy launcher worked only on F7 Wine 7013 (D8.17, D8.18), so going back to arm64ec-13 is for measuring, not for starting",
-   "links": [
-    8,
-    17
-   ],
-   "touches": [
-    "D8.17",
-    "D8.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YBD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.28, S17.29: compare before folding in"
-   ],
-   "text": "GameNative's **Use FEX code caches (experimental)** on made GTA V about 8 fps slower on the Xiaomi 17T Pro (GameNative 1.3.0, benchmark, single runs); the caches need Upload FEX code data on, take a few hundred MB per game and are rebuilt when the FEX version changes.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[fps/01](../../research/fps/01-action-plan.md), section 3.2; [fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5; [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Levers\"",
-   "belongs_to": "link 17; adds a measured cost to D17.28 and S17.29: keep the caches off",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.28",
-    "S17.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YBD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.27, D17.45: compare before folding in"
-   ],
-   "text": "GameNative's In-Game Power Control, on a Samsung phone, sends Performance SDK levels with a timeout of 0.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-   "belongs_to": "link 17; adds to D17.27 and D17.45",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.27",
-    "D17.45"
-   ],
-   "from": ""
-  },
-  {
    "id": "YBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14984,7 +14810,7 @@
    "id": "YBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15010,7 +14836,7 @@
    "id": "YBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:28",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15036,7 +14862,7 @@
    "id": "YBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15053,7 +14879,7 @@
    "id": "YBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15070,7 +14896,7 @@
    "id": "YBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15084,83 +14910,10 @@
    "from": "A launch that reaches gameplay"
   },
   {
-   "id": "YED2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S17.33: compare before folding in"
-   ],
-   "text": "GTA V Legacy keeps `Documents\\Rockstar Games\\GTA V\\settings.xml` in the container; verified values on the AYN Thor were `Windowed` 2 (borderless), `ScreenWidth` 1280, `ScreenHeight` 720 and `VSync` 0 (Off). Launch options go in `commandline.txt` next to `GTA5.exe` or in the container's exec arguments.",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6",
-   "belongs_to": "link 17; where to read and fix S17.33 before a session (XZD8's crash reset)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "S17.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YED4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S17.33: compare before folding in"
-   ],
-   "text": "**Normal** is the lowest level of GTA V's eight quality drop-downs (Shader, Shadow, Texture, Water, Particles, Reflection, Post FX, Grass), and **Tessellation** also has Off, so \"Normal preset\" and \"everything lowest\" differ only in the sliders and toggles; DirectX 11 ran faster than 10 and 10.1 on PC (NVIDIA, 2015).",
-   "labels": [
-    "[other]",
-    "[doc]"
-   ],
-   "label": "[other]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6; [fps/01](../../research/fps/01-action-plan.md), section 3.3; `research/fps/notes/verification/gtav-settings.verify.md`, gtav-settings-16",
-   "belongs_to": "link 17; refines S17.33 (\"Normal or lower\")",
-   "links": [
-    17
-   ],
-   "touches": [
-    "S17.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YED5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Memory costs of GTA V's settings on PC (NVIDIA, 2015): the best Texture Quality adds 1,335 MB of video memory at 1920x1080 with a frame rate \"nearly identical on every setting\"; 8x MSAA adds 1,211 MB at 1080p; Population Variety has \"no effect on performance\" and sets how many distinct models and textures are loaded (50 % loads 50 vehicles and 25 civilians).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.3; [fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6; `research/fps/notes/verification/gtav-settings.verify.md`, gtav-settings-05",
-   "belongs_to": "link 17; the size behind XZD8 (memory settings, not frame-rate ones)",
-   "links": [
-    17
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YED6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:25",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15187,7 +14940,7 @@
    "id": "YED7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15215,7 +14968,7 @@
    "id": "YED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15239,36 +14992,10 @@
    "from": ""
   },
   {
-   "id": "YED9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.10: compare before folding in"
-   ],
-   "text": "On the 16 GB AYN Thor, 1280x720 left about 0.7 GB more free memory than 1920x1080.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.3",
-   "belongs_to": "link 17; matches D1.10's 4 against 3.3 GB free",
-   "links": [
-    1,
-    17
-   ],
-   "touches": [
-    "D1.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "YEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17054,32 +16781,6 @@
     16
    ],
    "touches": [],
-   "from": ""
-  },
-  {
-   "id": "NYD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S15.12: compare before folding in"
-   ],
-   "text": "The probe runs in GameNative as a custom game: a folder `F7probe` in Android's Download folder holding only `f7d3d12probe.exe`, then GameNative › Library › **Add custom game** (the + button) › pick `Download/F7probe`, then Edit container for Wine Version, DX Wrapper VKD3D, VKD3D Version and Feature Level, Graphics Driver and Version, and the FEXCore preset (the kit's README and ENHANCED.md give the same path; not checked in GameNative's code)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
-   "belongs_to": "link 17; adds to S15.12",
-   "links": [
-    15,
-    17
-   ],
-   "touches": [
-    "S15.12"
-   ],
    "from": ""
   },
   {
@@ -19966,36 +19667,10 @@
    "from": "desk"
   },
   {
-   "id": "UGD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.1: compare before folding in"
-   ],
-   "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (upstream GameNative, not the F7 build). Verification file, row perf-power-obs-59; the note's closed PR 2304 was not re-opened and is not staged.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D4.1 and TSD12 (staged: #2296's telemetry)",
-   "links": [
-    4,
-    16
-   ],
-   "touches": [
-    "D4.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "UGD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -20020,7 +19695,7 @@
    "id": "UGD38",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20041,7 +19716,7 @@
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20062,7 +19737,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20079,7 +19754,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20096,7 +19771,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20113,7 +19788,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20413,135 +20088,6 @@
    "from": ""
   },
   {
-   "id": "UUD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.22, L16.18: compare before folding in"
-   ],
-   "text": "GameNative's public Vulkan wrapper (GameNative/mesa HEAD, `src/vulkan/wrapper/wrapper_physical_device.c` lines 459–479, fetched 4 Dec 2026), on Qualcomm's own driver only: for DXVK it hides VK_EXT_line_rasterization and, from DXVK 2.7, fakes VK_KHR_pipeline_library (which the 512.800.72 dump lacks); for clvk on drivers above 512.744 it turns off globalPriorityQuery; for every program it hides VK_KHR_shader_float_controls.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D16.22 (the phone's wrapper package is most likely other code, L16.18)",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.22",
-    "L16.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.22: compare before folding in"
-   ],
-   "text": "The same wrapper file, for any driver: it offers present wait wherever the driver has timeline semaphores (line 149; `WRAPPER_DISABLE_PRESENT_WAIT` hides it), turns on textureCompressionBC and presentId, fakes VK_KHR_push_descriptor for DXVK and vkd3d when the driver lacks it (lines 612–621), raises the update-after-bind descriptor limits for them (line 1029), can raise maxPushConstantsSize to 256 for DXVK 2.6 and newer (lines 900–907, meant for Xclipse) and names the driver \"Wrapper driver\" (line 1025).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D16.22",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.22"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.19: compare before folding in"
-   ],
-   "text": "dxvk-gplasync's README warns that the graphics pipeline library \"can increase VRAM usage\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.19 (the fork's other warnings)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D17.16, D17.8, S17.6: compare before folding in"
-   ],
-   "text": "GameNative's stored driver settings (`DEFAULT_GRAPHICSDRIVERCONFIG`, master of 3 Dec 2026) include `disablePresentWait=0`; at launch a Present Modes value with immediate adds `WRAPPER_MAX_IMAGE_COUNT=1`, Sync Every Frame adds `MESA_VK_WSI_DEBUG=forcesync`, and a GPU Name other than Device sets the wrapper's device name and IDs.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 17; adds to D17.16 and S17.6 (under Gamescope the image-count variable is dropped anyway, D17.8)",
-   "links": [
-    17
-   ],
-   "touches": [
-    "D17.16",
-    "D17.8",
-    "S17.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On Qualcomm's own driver behind the public wrapper, DXVK 2.7 or newer would see a pipeline-library extension the driver does not have and no line rasterization; this touches only Legacy's System fallback (L15.8), and the phone's wrapper is most likely not this source (L16.18), so it is a thing to read in the first System run's DXVK log, not a known fault.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14 (O14.3's info run)",
-   "links": [
-    14,
-    15,
-    16
-   ],
-   "touches": [
-    "D14.32",
-    "L15.8",
-    "L16.18",
-    "O14.3"
-   ],
-   "from": "UUD9, UUD7, L15.8, L16.18, D14.32"
-  },
-  {
    "id": "UWD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -20796,36 +20342,10 @@
    "from": "UPD3, UPD4, UPD5, UPD7, D18.29, D19.56"
   },
   {
-   "id": "UQD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.14: compare before folding in"
-   ],
-   "text": "GameNative 1.4.0's Gamescope filters include SGSR (VideoCardz, 7 Nov 2026), while a separate pull request adding SGSR to GameNative's OpenGL renderer (#2065) was closed on 22 Oct 2026 without a merge.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Cited Findings\"",
-   "belongs_to": "link 16; adds to D1.14 (v1.4.0's Gamescope); GitHub and VideoCardz pages not reachable here",
-   "links": [
-    1,
-    16
-   ],
-   "touches": [
-    "D1.14"
-   ],
-   "from": ""
-  },
-  {
    "id": "UQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link3.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21015,35 +20535,10 @@
    "from": ""
   },
   {
-   "id": "TSD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.1: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1's memory-related changes: gamescope \"use less memory and CPU\" (#2393), \"Rockstar: launch without internet\" (#2491, merged 23 Nov 2026), and session telemetry with memory pressure, process PSS p95 and last exit reason since 1 Nov (#2296). Nothing on lmkd, phantom processes or the memory limiter.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D16.1; overlaps XLD8 (v1.4.1's #2393 and #2491)",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21069,7 +20564,7 @@
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21094,7 +20589,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21117,7 +20612,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21140,7 +20635,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21161,7 +20656,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21179,37 +20674,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TTD33",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.33, D18.29: compare before folding in"
-   ],
-   "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 16; adds to D16.33 and D18.29",
-   "links": [
-    16,
-    18
-   ],
-   "touches": [
-    "D16.33",
-    "D18.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21232,7 +20700,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21624,89 +21092,10 @@
    "from": ""
   },
   {
-   "id": "TZD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.40, D16.12: compare before folding in"
-   ],
-   "text": "For a Steam game GameNative asks Steam for the game's DirectX version and waits at most 10 s: 12 sets the DX wrapper to vkd3d, 1 to 8 to wined3d, and 10, 11, an error or a timeout keep the container's wrapper (`ContainerUtils.kt` lines 1359-1380 at tag v1.4.1, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D16.12 and D15.40",
-   "links": [
-    15,
-    16
-   ],
-   "touches": [
-    "D15.40",
-    "D16.12"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.37, D4.5: compare before folding in"
-   ],
-   "text": "GameNative PR #2520 (the Android 17 linker-namespace fix) does not cover `libvortekrenderer.so`, the Vortek renderer it has no source for, as the note read the PR on 2 Dec 2026.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D4.37 and D4.5",
-   "links": [
-    4,
-    16
-   ],
-   "touches": [
-    "D4.37",
-    "D4.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TZD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.49: compare before folding in"
-   ],
-   "text": "GameNative master between 28 Nov and 1 Dec 2026 turned libredirect off by default (#2532), per the commit feed the note read; what libredirect does and whether 1.4.1 containers are affected was not read.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-   "belongs_to": "link 16; adds to D16.49 (what the 1.4.2 prerelease brings)",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.49"
-   ],
-   "from": ""
-  },
-  {
    "id": "TZL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21729,7 +21118,7 @@
    "id": "TZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22404,35 +21793,10 @@
    "from": ""
   },
   {
-   "id": "TXD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.10: compare before folding in"
-   ],
-   "text": "GameNative PR #2223 (merged 22 Oct 2026): Gamescope sessions crashed at launch on a Galaxy Z Fold 5 (SM-F946U1, Snapdragon 8 Gen 2) while X11 worked; after the fix Celeste reached its title at 60 fps under Gamescope. PR #2252 (\"Fix Gamescope startup on Samsung Android 16\") was closed on 18 Nov 2026 by the owner, asking for logs if it still happens on payload 20261116.1. No Fold 7 test found.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/verification/cross-framegen-upscaling.verify](../../research/fps/notes/verification/cross-framegen-upscaling.verify.md), \"New findings\"",
-   "belongs_to": "link 16; a Samsung-specific Gamescope risk beside D16.10",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22457,7 +21821,7 @@
    "id": "TXD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22484,7 +21848,7 @@
    "id": "TXD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22510,7 +21874,7 @@
    "id": "TXD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23121,35 +22485,10 @@
    "from": ""
   },
   {
-   "id": "TRD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.32: compare before folding in"
-   ],
-   "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 10",
-   "belongs_to": "link 16; adds to D16.32",
-   "links": [
-    16
-   ],
-   "touches": [
-    "D16.32"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23172,7 +22511,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23193,7 +22532,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23214,7 +22553,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23350,33 +22689,6 @@
    ],
    "touches": [
     "D12.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NBD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-gamenative-link16-01.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.2, D17.5: compare before folding in"
-   ],
-   "text": "GameNative's download list (`manifest.json`) gained Turnip Gen8 V38, Turnip v27.0.0-R1, DXVK `3.1.1-0` and VKD3D `3.1-gn1-0` in commit `7db6dde` (#2343), whose manifest is dated `2026-11-04` (its parent's `2026-10-13`, without them); the manifest at tag v1.4.0 lists V38, at v1.3.0 it does not (raw files of utkarshdalal/GameNative at `7db6dde`, its parent, v1.4.0 and v1.3.0, read 5 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[gamenative/README](../../research/gamenative/README.md), \"What this changes in the earlier reports\"",
-   "belongs_to": "link 16; adds the date to D16.2 (V38 offered from v1.4.0) and D17.5 (V38 by #2343)",
-   "links": [
-    16,
-    17
-   ],
-   "touches": [
-    "D16.2",
-    "D17.5"
    ],
    "from": ""
   },
@@ -24675,37 +23987,10 @@
    "from": ""
   },
   {
-   "id": "KGD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.20, S17.33: compare before folding in"
-   ],
-   "text": "Report 01's launch options for GTA V Legacy, one per line in `commandline.txt` in the game folder: `-width 1280`, `-height 720`, `-ignoreDifferentVideoCard`; `-DX10` forces the lighter DirectX 10 mode at a visual cost (to be tested against DirectX 11); Enhanced takes none of the DX10/DX11 options. Long-standing switches, not checked against the current build.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
-   "belongs_to": "link 17; adds to D1.20 and S17.33 (1280x720 is checked each session); `-DX10` is an untried A/B; the `-frameLimit` removal is staged as UCD5",
-   "links": [
-    1,
-    17
-   ],
-   "touches": [
-    "D1.20",
-    "S17.33"
-   ],
-   "from": ""
-  },
-  {
    "id": "KGD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24730,7 +24015,7 @@
    "id": "KGD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24756,7 +24041,7 @@
    "id": "KGD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24783,7 +24068,7 @@
    "id": "KGD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24809,7 +24094,7 @@
    "id": "KGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24988,33 +24273,6 @@
    ],
    "touches": [
     "D1.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KMD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C17.7, D1.9: compare before folding in"
-   ],
-   "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, built-in benchmark, all Low, 1280x720), setting GameNative's Power Control GPU power level to 8/8 (the top clock), with TSO left off by mistake (D1.9), lifted the overall rate from 38.6 to 47.0 fps (+22 %, \"the single biggest gain measured\") and pass 4 from 42.1 to 48.6 fps (median frame 23.9 to 19.2 ms); runs of one set-up differ by up to 10 %; with TSO on, the top clock, a pin and parking together gave 40.4 overall (run 18) (tarikbc/gtav-android README on main and its TESTING and PERFORMANCE pages, read 5 Dec 2026).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.5",
-   "belongs_to": "link 17; adds to D1.9 (which holds the pass-4 pair only); C17.7 keeps Power Control out of every baseline, and on the phone a raised GPU floor adds heat (STATE, Keep GPU clock up); overlaps XAD2 (the overall rate, 38.6 to 47.0 fps with the GPU at its top clock; read here in the test's own README: src)",
-   "links": [
-    1,
-    17
-   ],
-   "touches": [
-    "C17.7",
-    "D1.9"
    ],
    "from": ""
   },
@@ -26935,33 +26193,10 @@
    "from": ""
   },
   {
-   "id": "JHL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On Turnip, which lists `VK_KHR_pipeline_library` (Mesa main `tu_device.cc`), the 2.7.x requirement changes nothing, so the V30 order of C14.4 stands. On Qualcomm's own driver an upstream 2.7 or 2.7.1 starts only if the driver or GameNative's wrapper supplies the extension: GameNative's public wrapper fakes it for DXVK from 2.7 (UUD9), which is why that fake exists, and 3.x would not need it. So in a Legacy System-driver fallback (C14.3), gplasync 2.7.1-1 is the one arm of C14.4's list that can fail at device creation, if it keeps upstream's requirement and the phone's wrapper does not fake it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14 (C14.3, C14.4)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.3",
-    "C14.4",
-    "D14.3"
-   ],
-   "from": "JHD3, JHD2, D14.3, C14.3, C14.4"
-  },
-  {
    "id": "JHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37197,19 +36432,19 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 53,
+   "staged": 52,
    "nothing to fold in": 7
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 134,
+   "staged": 128,
    "nothing to fold in": 15
   },
   "research/gamenative": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 15,
+   "staged": 14,
    "nothing to fold in": 2
   },
   "research/memory-maps": {

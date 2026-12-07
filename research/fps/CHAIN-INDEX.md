@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 345; not cited yet: 149.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 134 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 351; not cited yet: 143.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 128 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -34,9 +34,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.4 When outdoor scenes miss | **not cited yet**; staged as research-fps-link5-01 |
 | · 2.5 Session survival | **not cited yet**; staged as RD5 |
 | 3. GTA V in GameNative | (inside it) |
-| · 3.1 Which edition | **not cited yet**; staged as YBD1 |
-| · 3.2 Container and launcher | **not cited yet**; staged as YBD4 |
-| · 3.3 In the game | **not cited yet**; staged as YED4 |
+| · 3.1 Which edition | D17.79 |
+| · 3.2 Container and launcher | D17.80 |
+| · 3.3 In the game | D17.83 |
 | · 3.4 What to expect | **not cited yet**; staged as research-fps-link7-01 |
 | · 3.5 Experiments, in order | D7.57 |
 | · 3.6 Enhanced: the short test | **not cited yet**; staged as research-fps-link8 |
@@ -113,8 +113,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. What limits the frame rate | D7.197, D7.198 |
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
-| 5. Stack settings | D13.363, D13.364 |
-| 6. In-game settings | D7.165, D14.60 |
+| 5. Stack settings | D13.363, D13.364, D17.80 |
+| 6. In-game settings | D7.165, D14.60, D17.81, D17.82, D17.83, D17.84 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
 | 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
@@ -163,7 +163,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. GTA V | (inside it) |
 | · 4.1 The DXVK memory budget | D14.163, D17.66 |
 | · 4.2 The launcher's helper processes | D8.54, D8.55 |
-| · 4.3 Resolution and texture settings as memory levers | **not cited yet**; staged as YED5, YED9 |
+| · 4.3 Resolution and texture settings as memory levers | D17.84, D17.85 |
 | 5. Process and background limits | D10.146, D17.56, D17.57, D18.108 |
 | 6. Firmware and platform | (inside it) |
 | · 6.1 Where the owner's phone stands, and what an update does | **not cited yet**; staged as XZD20 |
@@ -314,7 +314,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD3 |
-| Claims | D8.68, D10.265, D10.266, D10.267, D14.367 |
+| Claims | D8.68, D10.265, D10.266, D10.267, D14.367, D16.96 |
 | Verbatim quotes (25 words or fewer) | D10.268 |
 | Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
@@ -480,14 +480,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as research-fps-link16-01 |
-| Claims | D7.148 |
+| Claims | D7.148, D16.97, D16.98 |
 | Verbatim quotes (25 words or fewer) | D12.461 |
 | Measurement tables | (inside it) |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | D7.160 |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | D7.132, D7.133 |
 | · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet**; staged as TUD12 |
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
-| Levers | **not cited yet**; staged as YBD12, YBD13, YBD4 |
+| Levers | D17.80 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TZD3 |
 | Dead ends | D8.76 |
 | Open questions | **not cited yet**; staged as XYD9 |
@@ -551,10 +551,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | (the file as a whole) |
 | Claims | D13.3, D13.9 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
-| Measurement tables | (inside it) |
+| Measurement tables | D17.71 |
 | · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | D8.78 |
-| · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (the file as a whole) |
-| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (the file as a whole) |
+| · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (by its parent section) |
+| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (by its parent section) |
 | · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | D13.367 |
 | Candidate A/B items for GTA V, ranked by evidence | (the file as a whole) |
 | Levers | D13.368 |
@@ -678,7 +678,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 7. Vulkan driver and firmware | D12.347 |
 | · 8. In-game settings | **not cited yet**; staged as UCD5 |
 | · 9. Phone, Android and Samsung settings | **not cited yet**; staged as TTD9 |
-| · 10. Frame cap strategy | **not cited yet**; staged as TRD20 |
+| · 10. Frame cap strategy | D16.99 |
 | · 11. A/B list, protocols and pass/fail rules | **not cited yet**; staged as research-fps-link13-02 |
 | · 12. Reliability and crash causes | **not cited yet**; staged as TRD19 |
 | · 13. Status of the owner's copy | **not cited yet**; staged as research-fps-link8-01 |
@@ -744,7 +744,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Claims | **not cited yet**; staged as YAD10 |
-| New findings | D7.153 |
+| New findings | D7.153, D16.100, D16.101 |
 
 ### notes/verification/cross-memory-stability.verify.md
 
@@ -802,7 +802,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D5.415 |
-| New findings (not in the researcher's notes) | D5.416, D5.417, D5.418, D7.124 |
+| New findings (not in the researcher's notes) | D5.416, D5.417, D5.418, D7.124, D16.102 |
 | Not re-opened or not reachable | (the file as a whole) |
 
 ### notes/verification/gap-gtav-enhanced.verify.md

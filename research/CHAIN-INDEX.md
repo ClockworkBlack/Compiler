@@ -33,7 +33,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2. Can a closed-source x86-64 Windows game be "recompiled" into an ARM64 APK? | D1.33, D1.34, D1.35, D1.36 |
 | · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59, D12.386, D12.387, D13.340 |
 | · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | D7.190 |
-| · 5. "Massively downgrading": what you can and can't cut | D1.32 |
+| · 5. "Massively downgrading": what you can and can't cut | D1.32, D17.70 |
 | · 6. Galaxy Z Fold 7 specifics (verified) | D10.181, D10.182, D10.183, D10.184 |
 | · 7. Alternatives that are usually better | D1.20, M1.4 |
 | Recommendations | D1.20 |
@@ -73,7 +73,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.2 ARM64EC | (the file as a whole) |
 | · 4.3 Memory ordering (TSO) | (the file as a whole) |
 | · 4.4 Persistent caches / ahead-of-time translation | D13.342, D13.343 |
-| · 4.5 Android-side tuning without root | (the file as a whole) |
+| · 4.5 Android-side tuning without root | D17.71 |
 | · 4.6 Game-side CPU load | (the file as a whole) |
 | · 4.7 Realistic ceiling | (the file as a whole) |
 | 5. NFL Street Reborn on the Fold 7 | (inside it) |

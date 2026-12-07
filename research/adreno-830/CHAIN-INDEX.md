@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 366; not cited yet: 60.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 53 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 426; in the chain: 367; not cited yet: 59.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 52 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -268,7 +268,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Claims | D5.385, D10.250, D10.251, D10.252, D10.253, D11.113, D11.114, D11.157, D11.158, D11.161, D11.162, D11.163, D11.164, D11.165, D11.166, D11.167 |
+| Claims | D5.385, D10.250, D10.251, D10.252, D10.253, D11.113, D11.114, D11.157, D11.158, D11.161, D11.162, D11.163, D11.164, D11.165, D11.166, D11.167, D16.92 |
 | Benchmark tables | D5.386, D11.168 |
 | Power and efficiency table | D5.465, D5.466, D11.169 |
 | Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | D11.91 |
@@ -291,7 +291,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary (most useful first) | D10.257 |
 | Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | (inside it) |
 | · Takeaway | D11.174, D11.178 |
-| · Cited Findings | (the file as a whole) |
+| · Cited Findings | D17.68 |
 | · Inferences | D11.175, D11.176, D11.177 |
 | · Gaps | (the file as a whole) |
 | Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | D11.179, D11.180, D11.181 |
@@ -453,9 +453,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D15.48, D17.46 |
-| Claims | D11.247, D11.248, D12.460, D14.443, D15.67, D15.68, D15.69, D15.70, D15.71, D15.72 |
+| Claims | D11.247, D11.248, D12.460, D14.443, D15.67, D15.68, D15.69, D15.70, D15.71, D15.72, D16.93, D16.94, D16.95, D17.72, D17.73 |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
-| WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD8, XOD9 |
+| WRAPPER_ variables | D17.74, D17.75, D17.76, D17.77, D17.78 |
 | What the Fold 7 can use | (inside it) |
 | · GTA V Enhanced (DirectX 12) | D15.61, D17.59 |
 | · GTA V Legacy (DirectX 11) | D14.64 |
@@ -531,7 +531,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 performance, power and observability
 - **Labels used:** [F7] [8E] [doc] [report] [inferred] [lead]
-- **Cited as a whole by:** D5.385, D5.386, D11.113, D11.154, D11.155, D11.156, D11.157, D11.158, D11.159, D11.161, D11.163, D11.164, D11.165, D11.166, D11.167, D11.168, D11.169, D11.170, D11.171, D11.172, D11.173, D16.82
+- **Cited as a whole by:** D5.385, D5.386, D11.113, D11.154, D11.155, D11.156, D11.157, D11.158, D11.159, D11.161, D11.163, D11.164, D11.165, D11.166, D11.167, D11.168, D11.169, D11.170, D11.171, D11.172, D11.173, D16.82, D16.92
 
 | Section | Chain lines |
 |---|---|

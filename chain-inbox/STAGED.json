@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 836,
-  "logic": 90,
+  "data": 809,
+  "logic": 87,
   "open": 147,
-  "checked_src": 425,
-  "checked_repo": 57,
+  "checked_src": 419,
+  "checked_repo": 53,
   "contradictions": 5
  },
  "slices": [
@@ -34123,92 +34123,9 @@
    ],
    "lines": [
     {
-     "id": "XOD8",
-     "kind": "D",
-     "line": 31,
-     "text": "GameNative/mesa's Vulkan wrapper (`src/vulkan/wrapper`, HEAD): `WRAPPER_EMULATE_BCN` is 0 native/off, 1 basic, 2 full, 3 auto (3 when unset); auto emulates nothing on Turnip and nothing on Qualcomm 512.530 or newer with native BC. GameNative's BCn Emulation menu sets auto 3, full 2, none 0, other 1; its compute BCn path is never used on Adreno (`excludeBcnCompute`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "WRAPPER_ variables",
-       "found_at_line": 229
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-     "belongs_to": "link 17; refines D17.1 (BCn Emulation auto): on both Fold 7 drivers it emulates nothing",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "XOD9",
-     "kind": "D",
-     "line": 32,
-     "text": "Same wrapper: `WRAPPER_USE_BCN_CACHE` 1 (a disk cache of transcoded textures), `WRAPPER_BCN_CACHE_MB` 4,096 and `WRAPPER_BCN_CACHE_MIN_FREE_MB` 2,048; `WRAPPER_ASTC_BLOCK` 4x4 by default, 8x8 when GameNative's Quality is Low (its default; 8x8 is a quarter the size and softer); `WRAPPER_BCN_HQ` re-encodes at idle priority (SCHED_IDLE, nice 19) in the background, 256 MB, 4 Mtexel/s, quality 60, 2 threads.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "WRAPPER_ variables",
-       "found_at_line": 229
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-     "belongs_to": "link 17; matters only when emulation is on, so not for GTA V on Turnip or 512.800.39",
-     "links": [
-      17
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "XOD10",
-     "kind": "D",
-     "line": 33,
-     "text": "Same wrapper: `WRAPPER_MAX_IMAGE_COUNT` and `WRAPPER_BCN_GPU` (GameNative's Transcoder: GPU 1, CPU 0) are not read by the GameNative/mesa wrapper source; `WRAPPER_DISABLE_PLACED` stops it offering `VK_EXT_map_memory_placed` and `VK_KHR_map_memory2` (unset: offered); `WRAPPER_VK_VERSION` replaces the reported Vulkan version up or down; `WRAPPER_DEVICE_ID` and `WRAPPER_VENDOR_ID` are read as decimal (`atoi`); `WRAPPER_EXTENSION_BLACKLIST` hides extensions by substring (`strstr`). The package the Fold 7 runs may be another build.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "WRAPPER_ variables",
-       "found_at_line": 229
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
-     "belongs_to": "link 17; adds to D17.8 and D17.16: Present Modes' image count likely does nothing in this wrapper; blacklisting \"map_memory\" would hide both placed-memory extensions",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.16",
-      "D17.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XOD12",
      "kind": "D",
-     "line": 34,
+     "line": 31,
      "text": "GameNative's OpenGL defaults use Zink with `ZINK_DESCRIPTORS=lazy`, `ZINK_DEBUG=compact` and `mesa_glthread=true`; under Gamescope, Edit container › Graphics › OpenGL Driver picks Zink or Kopper.",
      "label": "[doc]",
      "labels": [
@@ -34234,7 +34151,7 @@
     {
      "id": "XOD13",
      "kind": "D",
-     "line": 35,
+     "line": 32,
      "text": "Per GameNative's own text, Kopper lets the frame limiter and frame generation reach OpenGL games.",
      "label": "[vendor]",
      "labels": [
@@ -34258,27 +34175,9 @@
      "contradicts": []
     },
     {
-     "id": "XOL1",
-     "kind": "L",
-     "line": 41,
-     "text": "On the Fold 7, BCn emulation is off with either driver (Turnip, and Qualcomm 512.800.39 above 512.530 with native BC), so the BCn cache, ASTC block, Quality and Transcoder settings do nothing for GTA V; changing them is not an A/B.",
-     "from_chain": [
-      "D11.39"
-     ],
-     "from_staged": [
-      "XOD8",
-      "XOD9",
-      "XOD11"
-     ],
-     "belongs_to": "link 17",
-     "links": [
-      17
-     ]
-    },
-    {
      "id": "XOL2",
      "kind": "L",
-     "line": 42,
+     "line": 38,
      "text": "DXVK 3.x's own shader cache sits in the prefix under the executable's hashed path, so a DXVK 3.x A/B on GTA V must keep the game's folder fixed and discard each version's first run, as D14.19 already asks.",
      "from_chain": [
       "D14.19"
@@ -34294,7 +34193,7 @@
     {
      "id": "XOL3",
      "kind": "L",
-     "line": 43,
+     "line": 39,
      "text": "Same-chip games at about 60 fps draw 5.3–6.2 W, against the Fold 7's estimated 3–4 W sustained, so a 30 cap (about 3.3–4.1 W by the reference-phone figures) is the only frame rate near the budget for long sessions [inferred].",
      "from_chain": [
       "D5.9"
@@ -34310,7 +34209,7 @@
     {
      "id": "XOO1",
      "kind": "O",
-     "line": 49,
+     "line": 45,
      "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
      "how": "vkpeak or clpeak once, cool, unplugged",
      "needs": "A Vulkan or OpenCL benchmark app on the phone",
@@ -34319,7 +34218,7 @@
     {
      "id": "XOO2",
      "kind": "O",
-     "line": 50,
+     "line": 46,
      "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
      "how": "A teardown or the phone's own memory properties",
      "needs": "A source not yet found",
@@ -35938,109 +35837,9 @@
    ],
    "lines": [
     {
-     "id": "YBD1",
-     "kind": "D",
-     "line": 23,
-     "text": "Before any GTA V measurement, FPS 01 undoes the diagnosis settings in the container: delete `STEAMHOST_LAUNCH_PARAMS`, `WINEDLLOVERRIDES` and `WINEDEBUG`, turn Wine debug logs off, and set Wine back to proton-11.0-2-arm64ec-13, FEXCore Preset to Intermediate and Display Server to Gamescope.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/01-action-plan.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 148
-      }
-     ],
-     "source_text": "[fps/01](../../research/fps/01-action-plan.md), section 3.1",
-     "belongs_to": "link 17; a measured run must not carry the launcher-diagnosis variables; note that the Legacy launcher worked only on F7 Wine 7013 (D8.17, D8.18), so going back to arm64ec-13 is for measuring, not for starting",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D8.17",
-      "D8.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YBD4",
-     "kind": "D",
-     "line": 24,
-     "text": "GameNative's **Use FEX code caches (experimental)** on made GTA V about 8 fps slower on the Xiaomi 17T Pro (GameNative 1.3.0, benchmark, single runs); the caches need Upload FEX code data on, take a few hundred MB per game and are rebuilt when the FEX version changes.",
-     "label": "[other]",
-     "labels": [
-      "[other]",
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/01-action-plan.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 154
-      },
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 130
-      },
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 179
-      }
-     ],
-     "source_text": "[fps/01](../../research/fps/01-action-plan.md), section 3.2; [fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5; [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Levers\"",
-     "belongs_to": "link 17; adds a measured cost to D17.28 and S17.29: keep the caches off",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.28",
-      "S17.29"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YBD9",
-     "kind": "D",
-     "line": 25,
-     "text": "GameNative's In-Game Power Control, on a Samsung phone, sends Performance SDK levels with a timeout of 0.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 130
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
-     "belongs_to": "link 17; adds to D17.27 and D17.45",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.27",
-      "D17.45"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YBD12",
      "kind": "D",
-     "line": 26,
+     "line": 23,
      "text": "GameNative's Display Server A/B: Gamescope (default) or X11, and on X11 Compatibility Mode off can give inverted colours or crashes; the release notes claim lower latency and less memory and CPU for Gamescope, with no numbers.",
      "label": "[doc]",
      "labels": [
@@ -36066,7 +35865,7 @@
     {
      "id": "YBD13",
      "kind": "D",
-     "line": 27,
+     "line": 24,
      "text": "GameNative offers community configs sorted by \"Same device\" and a \"use known config\" action; a config can pin old components.",
      "label": "[doc]",
      "labels": [
@@ -36095,7 +35894,7 @@
     {
      "id": "YBD16",
      "kind": "D",
-     "line": 28,
+     "line": 25,
      "text": "Upstream FEX's `DiskCache` option (\"Enables disk caching for code blocks\") defaults to false (`FEXCore/Source/Interface/Config/Config.json.in`), with DiskCachePath, DiskCacheMemorySize and other sub-options beside it; whether `FEX_DISKCACHE=1` works in GameNative's FEX 2611-gn-13 ARM64EC containers, and whether it collides with GameNative's own code cache, is open.",
      "label": "[doc]",
      "labels": [
@@ -36123,7 +35922,7 @@
     {
      "id": "YBO1",
      "kind": "O",
-     "line": 39,
+     "line": 36,
      "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
      "how": "One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2)",
      "needs": "A launch that reaches gameplay",
@@ -36132,7 +35931,7 @@
     {
      "id": "YBO2",
      "kind": "O",
-     "line": 40,
+     "line": 37,
      "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
      "how": "`git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed",
      "needs": "Clones of both trees",
@@ -36141,7 +35940,7 @@
     {
      "id": "YBO3",
      "kind": "O",
-     "line": 41,
+     "line": 38,
      "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
      "how": "A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature",
      "needs": "A launch that reaches gameplay",
@@ -36416,105 +36215,9 @@
    ],
    "lines": [
     {
-     "id": "YED2",
-     "kind": "D",
-     "line": 22,
-     "text": "GTA V Legacy keeps `Documents\\Rockstar Games\\GTA V\\settings.xml` in the container; verified values on the AYN Thor were `Windowed` 2 (borderless), `ScreenWidth` 1280, `ScreenHeight` 720 and `VSync` 0 (Off). Launch options go in `commandline.txt` next to `GTA5.exe` or in the container's exec arguments.",
-     "label": "[other]",
-     "labels": [
-      "[other]",
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 156
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6",
-     "belongs_to": "link 17; where to read and fix S17.33 before a session (XZD8's crash reset)",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "S17.33"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YED4",
-     "kind": "D",
-     "line": 23,
-     "text": "**Normal** is the lowest level of GTA V's eight quality drop-downs (Shader, Shadow, Texture, Water, Particles, Reflection, Post FX, Grass), and **Tessellation** also has Off, so \"Normal preset\" and \"everything lowest\" differ only in the sliders and toggles; DirectX 11 ran faster than 10 and 10.1 on PC (NVIDIA, 2015).",
-     "label": "[other]",
-     "labels": [
-      "[other]",
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 156
-      },
-      {
-       "file": "research/fps/01-action-plan.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 170
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6; [fps/01](../../research/fps/01-action-plan.md), section 3.3; `research/fps/notes/verification/gtav-settings.verify.md`, gtav-settings-16",
-     "belongs_to": "link 17; refines S17.33 (\"Normal or lower\")",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "S17.33"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "YED5",
-     "kind": "D",
-     "line": 24,
-     "text": "Memory costs of GTA V's settings on PC (NVIDIA, 2015): the best Texture Quality adds 1,335 MB of video memory at 1920x1080 with a frame rate \"nearly identical on every setting\"; 8x MSAA adds 1,211 MB at 1080p; Population Variety has \"no effect on performance\" and sets how many distinct models and textures are loaded (50 % loads 50 vehicles and 25 civilians).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 173
-      },
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 156
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.3; [fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6; `research/fps/notes/verification/gtav-settings.verify.md`, gtav-settings-05",
-     "belongs_to": "link 17; the size behind XZD8 (memory settings, not frame-rate ones)",
-     "links": [
-      17
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YED6",
      "kind": "D",
-     "line": 25,
+     "line": 22,
      "text": "DroidPlay Core's render scale on a bare Galaxy S25 Edge beyond D7.4: at 100 % three development hosts ran 24.9, 21.0 and 25.6 fps from a cold start (the third with the GPU capped at 832–734 MHz from the first minutes); at 75 % 24.9, 29.2 and 28.1. A warm phone (12 Nov 2026, one run per level) ran 100 / 85 / 75 / 65 % at 20.4 / 19.9 / 20.6 / 20.7 fps with GPU clock medians of 734 / 525 / 607 / 566 MHz. Banana Native's default scene (about 960x540) is already near DroidPlay Core's 65 % step.",
      "label": "[inferred]",
      "labels": [
@@ -36543,7 +36246,7 @@
     {
      "id": "YED7",
      "kind": "D",
-     "line": 26,
+     "line": 23,
      "text": "Banana Native's released memory switches for Ocarina: **RAM saver: Strong** (game page › Performance › Advanced) caps the texture cache at a sixth of MemTotal (1.8 GiB at 11 GiB), drops the two finest texture levels and needs gigabytes of free storage (on in all seven Odin 2 runs); **Soft textures** drops the finest level of large textures (unmeasured); **Max resolution**, **Texture pool x2** and frame generation all add memory; Preview's v0.3.55-preview carries \"lower memory caps for Ocarina of Time on 12 GB phones\" (PR #524, open). FPS 06 advises Strong off at first on 16 GB.",
      "label": "[other]",
      "labels": [
@@ -36573,7 +36276,7 @@
     {
      "id": "YED8",
      "kind": "D",
-     "line": 27,
+     "line": 24,
      "text": "`DM_VK_IMG_RESERVE_MB=1536` pins Banana Native's texture-cache reserve; it was set in every Odin 2 run, so its own effect is not isolated, and a large permanent reserve gave 0.1–0.4 fps on a 15 GiB phone. The app's own shrink under memory pressure acts at 25 % pressure, but on the Odin 2 lmkd acted at 12–20 %, first.",
      "label": "[other]",
      "labels": [
@@ -36600,37 +36303,9 @@
      "contradicts": []
     },
     {
-     "id": "YED9",
-     "kind": "D",
-     "line": 28,
-     "text": "On the 16 GB AYN Thor, 1280x720 left about 0.7 GB more free memory than 1920x1080.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/06-memory-and-platform-stability.md",
-       "section": "4.3",
-       "heading": "",
-       "found_at_line": 173
-      }
-     ],
-     "source_text": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.3",
-     "belongs_to": "link 17; matches D1.10's 4 against 3.3 GB free",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D1.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YEO1",
      "kind": "O",
-     "line": 39,
+     "line": 35,
      "text": "Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it",
      "how": "At the first driver A/B: note `VideoCardDescription` and the resolution in `settings.xml` before and after the switch, once without and once with the switch",
      "needs": "A launch that reaches gameplay",
@@ -46565,36 +46240,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "NYD1",
-     "kind": "D",
-     "line": 17,
-     "text": "The probe runs in GameNative as a custom game: a folder `F7probe` in Android's Download folder holding only `f7d3d12probe.exe`, then GameNative › Library › **Add custom game** (the + button) › pick `Download/F7probe`, then Edit container for Wine Version, DX Wrapper VKD3D, VKD3D Version and Feature Level, Graphics Driver and Version, and the FEXCore preset (the kit's README and ENHANCED.md give the same path; not checked in GameNative's code)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "kit/wine/tools/d3d12probe/README.md",
-       "section": "",
-       "heading": "Run it in GameNative",
-       "found_at_line": 21
-      }
-     ],
-     "source_text": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
-     "belongs_to": "link 17; adds to S15.12",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "S15.12"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md",
@@ -57226,37 +56872,9 @@
    ],
    "lines": [
     {
-     "id": "UGD18",
-     "kind": "D",
-     "line": 34,
-     "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (upstream GameNative, not the F7 build). Verification file, row perf-power-obs-59; the note's closed PR 2304 was not re-opened and is not staged.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/performance-power-observability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 350
-      }
-     ],
-     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D4.1 and TSD12 (staged: #2296's telemetry)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D4.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UGD36",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Android 16's `performance_hint.h` (LineageOS lineage-23.0, read 4 Dec 2026): enabling automatic timing without graphics-pipeline mode \"will cause session creation to fail\" (line 714), and \"Trying to use automatic timing when it is unsupported will cause session creation to fail\" (line 731); this phone reports auto CPU 0, auto GPU 0 and graphics pipeline 0.",
      "label": "[doc]",
      "labels": [
@@ -57284,7 +56902,7 @@
     {
      "id": "UGD38",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Dolphin at the pinned commit 44f6a703 (3 Dec 2026) opens no ADPF session: no file under `Source` names APerformanceHint, PerformanceHintManager, createHintSession, getThermalHeadroom or SystemHealthManager.",
      "label": "[doc]",
      "labels": [
@@ -57310,7 +56928,7 @@
     {
      "id": "UGO1",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "Whether the phone's driver 512.800.39 lists VK_KHR_performance_query (the Banana Native log of 1 Dec does not name it; Turnip never exposes it on KGSL, WID6 staged)",
      "how": "`adb shell cmd gpu vkjson > vkjson.json`, then count `VK_KHR_performance_query` (with O11.1's read)",
      "needs": "adb",
@@ -57319,7 +56937,7 @@
     {
      "id": "UGO2",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
      "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
      "needs": "a desk read",
@@ -57328,7 +56946,7 @@
     {
      "id": "UGO3",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "What `dumpsys gpu --gpumem` and `dumpsys meminfo` show for GPU memory on this phone, and what Winlator's HUD reads",
      "how": "Run both once during a session; read Winlator's HUD source",
      "needs": "adb; a desk read",
@@ -57337,7 +56955,7 @@
     {
      "id": "UGO4",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "An SGSR 1 timing on the Adreno 830 (none is published or measured)",
      "how": "One logged Banana Native session from a cool start, SGSR 1 against Bilinear, comparing GPU time per frame",
      "needs": "the phone and a cool start; low priority, after run A",
@@ -57346,7 +56964,7 @@
     {
      "id": "UGO5",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
      "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
      "needs": "a desk read",
@@ -59227,140 +58845,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "UUD9",
-     "kind": "D",
-     "line": 19,
-     "text": "GameNative's public Vulkan wrapper (GameNative/mesa HEAD, `src/vulkan/wrapper/wrapper_physical_device.c` lines 459–479, fetched 4 Dec 2026), on Qualcomm's own driver only: for DXVK it hides VK_EXT_line_rasterization and, from DXVK 2.7, fakes VK_KHR_pipeline_library (which the 512.800.72 dump lacks); for clvk on drivers above 512.744 it turns off globalPriorityQuery; for every program it hides VK_KHR_shader_float_controls.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D16.22 (the phone's wrapper package is most likely other code, L16.18)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.22",
-      "L16.18"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD10",
-     "kind": "D",
-     "line": 20,
-     "text": "The same wrapper file, for any driver: it offers present wait wherever the driver has timeline semaphores (line 149; `WRAPPER_DISABLE_PRESENT_WAIT` hides it), turns on textureCompressionBC and presentId, fakes VK_KHR_push_descriptor for DXVK and vkd3d when the driver lacks it (lines 612–621), raises the update-after-bind descriptor limits for them (line 1029), can raise maxPushConstantsSize to 256 for DXVK 2.6 and newer (lines 900–907, meant for Xclipse) and names the driver \"Wrapper driver\" (line 1025).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D16.22",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.22"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD13",
-     "kind": "D",
-     "line": 21,
-     "text": "dxvk-gplasync's README warns that the graphics pipeline library \"can increase VRAM usage\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 17; adds to D17.19 (the fork's other warnings)",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.19"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD16",
-     "kind": "D",
-     "line": 22,
-     "text": "GameNative's stored driver settings (`DEFAULT_GRAPHICSDRIVERCONFIG`, master of 3 Dec 2026) include `disablePresentWait=0`; at launch a Present Modes value with immediate adds `WRAPPER_MAX_IMAGE_COUNT=1`, Sync Every Frame adds `MESA_VK_WSI_DEBUG=forcesync`, and a GPU Name other than Device sets the wrapper's device name and IDs.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 17; adds to D17.16 and S17.6 (under Gamescope the image-count variable is dropped anyway, D17.8)",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D17.16",
-      "D17.8",
-      "S17.6"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUL2",
-     "kind": "L",
-     "line": 28,
-     "text": "On Qualcomm's own driver behind the public wrapper, DXVK 2.7 or newer would see a pipeline-library extension the driver does not have and no line rasterization; this touches only Legacy's System fallback (L15.8), and the phone's wrapper is most likely not this source (L16.18), so it is a thing to read in the first System run's DXVK log, not a known fault.",
-     "from_chain": [
-      "D14.32",
-      "L15.8",
-      "L16.18"
-     ],
-     "from_staged": [
-      "UUD7",
-      "UUD9"
-     ],
-     "belongs_to": "link 14 (O14.3's info run)",
-     "links": [
-      14
-     ]
     }
    ]
   },
@@ -60072,37 +59556,9 @@
    ],
    "lines": [
     {
-     "id": "UQD6",
-     "kind": "D",
-     "line": 23,
-     "text": "GameNative 1.4.0's Gamescope filters include SGSR (VideoCardz, 7 Nov 2026), while a separate pull request adding SGSR to GameNative's OpenGL renderer (#2065) was closed on 22 Oct 2026 without a merge.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/platform-vendor-features.md",
-       "section": "",
-       "heading": "Cited Findings",
-       "found_at_line": 92
-      }
-     ],
-     "source_text": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Cited Findings\"",
-     "belongs_to": "link 16; adds to D1.14 (v1.4.0's Gamescope); GitHub and VideoCardz pages not reachable here",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D1.14"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UQL1",
      "kind": "L",
-     "line": 29,
+     "line": 28,
      "text": "Eden's crash fix on the Galaxy Z Fold 8, Asynchronous GPU Emulation off, does not carry over to Banana Native: it switches Eden's emulated GPU timing, and Banana Native runs recompiled code with no such setting.",
      "from_chain": [
       "C3.1"
@@ -60979,37 +60435,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD12",
-     "kind": "D",
-     "line": 43,
-     "text": "GameNative v1.4.1's memory-related changes: gamescope \"use less memory and CPU\" (#2393), \"Rockstar: launch without internet\" (#2491, merged 23 Nov 2026), and session telemetry with memory pressure, process PSS p95 and last exit reason since 1 Nov (#2296). Nothing on lmkd, phantom processes or the memory limiter.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D16.1; overlaps XLD8 (v1.4.1's #2393 and #2491)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.1"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD23",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "Banana Native v0.3.54 (`docs/env_switches.tsv`): `DM_VK_FRAME_RATE_HOLD` (Android, live, default 5000 ms) gives the window the highest frame rate the game used in that time, up at once and down only after the lower rate has held that long, because 60/30 switches sent an LTPO panel to 30 Hz and back with a hitch each; `0` follows every change, and `DM_VK_FRAME_RATE=0` stops the vote.",
      "label": "[doc]",
      "labels": [
@@ -61038,7 +60466,7 @@
     {
      "id": "TSD47",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -61066,7 +60494,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 51,
+     "line": 50,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -61084,7 +60512,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 57,
+     "line": 56,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -61093,7 +60521,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 58,
+     "line": 57,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -61102,7 +60530,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 59,
+     "line": 58,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -61559,38 +60987,9 @@
    ],
    "lines": [
     {
-     "id": "TTD33",
-     "kind": "D",
-     "line": 34,
-     "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/device-samsung-software-levers.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes)",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/device-samsung-software-levers.verify](../../research/fps/notes/verification/device-samsung-software-levers.verify.md), \"New findings (not in the researcher's notes)\"",
-     "belongs_to": "link 16; adds to D16.33 and D18.29",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.33",
-      "D18.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTO1",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
      "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
      "needs": "phone, adb",
@@ -61599,7 +60998,7 @@
     {
      "id": "TTO2",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
      "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
      "needs": "phone, adb",
@@ -63312,95 +62711,9 @@
      "contradicts": []
     },
     {
-     "id": "TZD6",
-     "kind": "D",
-     "line": 30,
-     "text": "For a Steam game GameNative asks Steam for the game's DirectX version and waits at most 10 s: 12 sets the DX wrapper to vkd3d, 1 to 8 to wined3d, and 10, 11, an error or a timeout keep the container's wrapper (`ContainerUtils.kt` lines 1359-1380 at tag v1.4.1, read 4 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D16.12 and D15.40",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D15.40",
-      "D16.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TZD7",
-     "kind": "D",
-     "line": 31,
-     "text": "GameNative PR #2520 (the Android 17 linker-namespace fix) does not cover `libvortekrenderer.so`, the Vortek renderer it has no source for, as the note read the PR on 2 Dec 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D4.37 and D4.5",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D4.37",
-      "D4.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TZD8",
-     "kind": "D",
-     "line": 32,
-     "text": "GameNative master between 28 Nov and 1 Dec 2026 turned libredirect off by default (#2532), per the commit feed the note read; what libredirect does and whether 1.4.1 containers are affected was not read.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-     "belongs_to": "link 16; adds to D16.49 (what the 1.4.2 prerelease brings)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.49"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TZL1",
      "kind": "L",
-     "line": 38,
+     "line": 35,
      "text": "On the Fold 7 GameNative's Power Control can do no more than Samsung's SDK levels, and if the SDK fails to start it silently runs a driver that does nothing; the logcat line \"Samsung device detected but Performance SDK not available\" is the tell, while \"initialized successfully\" proves only that nothing threw.",
      "from_chain": [
       "D17.27",
@@ -63418,7 +62731,7 @@
     {
      "id": "TZL2",
      "kind": "L",
-     "line": 39,
+     "line": 36,
      "text": "A GTA V container made before GameNative had the Display Server setting runs on X11, not Gamescope, whatever the Adreno default says; read Display Server in Edit container before a run that assumes Gamescope's limiter.",
      "from_chain": [
       "D17.1"
@@ -64776,37 +64089,9 @@
      "contradicts": []
     },
     {
-     "id": "TXD20",
-     "kind": "D",
-     "line": 39,
-     "text": "GameNative PR #2223 (merged 22 Oct 2026): Gamescope sessions crashed at launch on a Galaxy Z Fold 5 (SM-F946U1, Snapdragon 8 Gen 2) while X11 worked; after the fix Celeste reached its title at 60 fps under Gamescope. PR #2252 (\"Fix Gamescope startup on Samsung Android 16\") was closed on 18 Nov 2026 by the owner, asking for logs if it still happens on payload 20261116.1. No Fold 7 test found.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-framegen-upscaling.verify.md",
-       "section": "",
-       "heading": "New findings",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-framegen-upscaling.verify](../../research/fps/notes/verification/cross-framegen-upscaling.verify.md), \"New findings\"",
-     "belongs_to": "link 16; a Samsung-specific Gamescope risk beside D16.10",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TXD21",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Commit texts on GameNative PR #2484's page: in early 1.4.0 builds a 60 cap read 54 on a Retroid Pocket 6 (fixed in payload 20261031.1), and MGS V at a cap of 20 on a 120 Hz panel ran 40–50 fps (fixed by #2336, payload 20261103.7). With LSFG, cap 40 on a 120 Hz Retroid Pocket Nova gave 80 / 120 / 160 at x2 / x3 / x4.",
      "label": "[other]",
      "labels": [
@@ -64834,7 +64119,7 @@
     {
      "id": "TXD29",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "After a large update emptied the pipeline cache, the first scene entry built 100–200 pipelines at once: one 15–23 s freeze, and under 0.5 s at the same moment from the next run on (a project collaborator's comment on Banana Native issue #636, AYN Odin 3, 27 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -64863,7 +64148,7 @@
     {
      "id": "TXD30",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "DroidPlay Core 0.8.14 (25 Nov 2026, PR 552): Ocarina's replay thread uses 5 ms and its completion thread 8 ms less CPU a frame; the same notes keep Tears of the Kingdom's GPU clock up by default because looking at the sky let Qualcomm's governor drop the GPU to 160 MHz and the frame rate to 20. Devices not named for the CPU figures.",
      "label": "[doc]",
      "labels": [
@@ -64891,7 +64176,7 @@
     {
      "id": "TXD31",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "Hokkaido's release notes (0.6.5 to 0.7.1, Nov 2026): \"Ocarina of Time will no longer be optimized for 12 GB devices\", 16 GB is recommended, and \"The phone heats up during long sessions and slows down until it cools\"; tested on Galaxy S26, S24 and S25.",
      "label": "[doc]",
      "labels": [
@@ -67514,37 +66799,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD20",
-     "kind": "D",
-     "line": 37,
-     "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 165
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 10",
-     "belongs_to": "link 16; adds to D16.32",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.32"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRL1",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -67562,7 +66819,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -67571,7 +66828,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -67580,7 +66837,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -68122,37 +67379,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "NBD1",
-     "kind": "D",
-     "line": 21,
-     "text": "GameNative's download list (`manifest.json`) gained Turnip Gen8 V38, Turnip v27.0.0-R1, DXVK `3.1.1-0` and VKD3D `3.1-gn1-0` in commit `7db6dde` (#2343), whose manifest is dated `2026-11-04` (its parent's `2026-10-13`, without them); the manifest at tag v1.4.0 lists V38, at v1.3.0 it does not (raw files of utkarshdalal/GameNative at `7db6dde`, its parent, v1.4.0 and v1.3.0, read 5 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/gamenative/README.md",
-       "section": "",
-       "heading": "What this changes in the earlier reports",
-       "found_at_line": 57
-      }
-     ],
-     "source_text": "[gamenative/README](../../research/gamenative/README.md), \"What this changes in the earlier reports\"",
-     "belongs_to": "link 16; adds the date to D16.2 (V38 offered from v1.4.0) and D17.5 (V38 by #2343)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.2",
-      "D17.5"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-link1.md",
@@ -71337,38 +70564,9 @@
      "contradicts": []
     },
     {
-     "id": "KGD2",
-     "kind": "D",
-     "line": 23,
-     "text": "Report 01's launch options for GTA V Legacy, one per line in `commandline.txt` in the game folder: `-width 1280`, `-height 720`, `-ignoreDifferentVideoCard`; `-DX10` forces the lighter DirectX 10 mode at a visual cost (to be tested against DirectX 11); Enhanced takes none of the DX10/DX11 options. Long-standing switches, not checked against the current build.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 239
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
-     "belongs_to": "link 17; adds to D1.20 and S17.33 (1280x720 is checked each session); `-DX10` is an untried A/B; the `-frameLimit` removal is staged as UCD5",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "D1.20",
-      "S17.33"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KGD4",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "Retro Game Corps' Android emulator advice, as report 01 cites it: ARMSX2 as the main PS2 emulator with NetherSX2 kept for games that run better there; Vulkan on Snapdragon 8 Gen 2, Gen 3 and 8 Elite; 2x–3x internal resolution easy on an 8 Elite; PSP games at 2x–4x in PPSSPP. No device, game or frame rate named.",
      "label": "[report]",
      "labels": [
@@ -71396,7 +70594,7 @@
     {
      "id": "KGD5",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Dolphin for Android's Import User Data (master `44f6a703`, 3 Dec 2026: `UserDataActivity.kt` `importUserData`, string `user_data_import_warning`) accepts only a zip that holds `Config/Dolphin.ini`, warns \"All existing user data will be deleted!\", deletes every file in the user directory and the game-list cache, unpacks the zip and restarts the app. It cannot add a lone `Load/Textures/GN7E69` folder.",
      "label": "[doc]",
      "labels": [
@@ -71425,7 +70623,7 @@
     {
      "id": "KGD6",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "Report 02's route to the patched image: dump the owner's own US GameCube NFL Street 2 with a homebrew-enabled Wii (for example CleanRip), install Reborn's Windows launcher 3.0.40 on a PC, Mac or Steam Deck, run its first-time setup, confirm current rosters on the splash, then copy the launcher's patched image and `User/Textures/GN7E69` to the phone; after each roster update run the PC launcher again and copy both again.",
      "label": "[report]",
      "labels": [
@@ -71454,7 +70652,7 @@
     {
      "id": "KGD7",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "The ImRetroidGaming guide (17 Jan 2026, pre-3.0 Reborn), as report 02 reads it: with PlayStation button icons the mod itself swaps Square and Circle; a Bluetooth controller is mapped in Dolphin.",
      "label": "[report]",
      "labels": [
@@ -71482,7 +70680,7 @@
     {
      "id": "KGL1",
      "kind": "L",
-     "line": 33,
+     "line": 32,
      "text": "To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
      "from_chain": [
       "D19.37",
@@ -72422,35 +71620,6 @@
      ],
      "chain_ids": [
       "D1.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KMD5",
-     "kind": "D",
-     "line": 20,
-     "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, built-in benchmark, all Low, 1280x720), setting GameNative's Power Control GPU power level to 8/8 (the top clock), with TSO left off by mistake (D1.9), lifted the overall rate from 38.6 to 47.0 fps (+22 %, \"the single biggest gain measured\") and pass 4 from 42.1 to 48.6 fps (median frame 23.9 to 19.2 ms); runs of one set-up differ by up to 10 %; with TSO on, the top clock, a pin and parking together gave 40.4 overall (run 18) (tarikbc/gtav-android README on main and its TESTING and PERFORMANCE pages, read 5 Dec 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-       "section": "4.5",
-       "heading": "",
-       "found_at_line": 254
-      }
-     ],
-     "source_text": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.5",
-     "belongs_to": "link 17; adds to D1.9 (which holds the pass-4 pair only); C17.7 keeps Power Control out of every baseline, and on the phone a raised GPU floor adds heat (STATE, Keep GPU clock up); overlaps XAD2 (the overall rate, 38.6 to 47.0 fps with the GPU at its top clock; read here in the test's own README: src)",
-     "links": [
-      17
-     ],
-     "chain_ids": [
-      "C17.7",
-      "D1.9"
      ],
      "contradicts": []
     }
@@ -77513,28 +76682,9 @@
      "contradicts": []
     },
     {
-     "id": "JHL1",
-     "kind": "L",
-     "line": 33,
-     "text": "On Turnip, which lists `VK_KHR_pipeline_library` (Mesa main `tu_device.cc`), the 2.7.x requirement changes nothing, so the V30 order of C14.4 stands. On Qualcomm's own driver an upstream 2.7 or 2.7.1 starts only if the driver or GameNative's wrapper supplies the extension: GameNative's public wrapper fakes it for DXVK from 2.7 (UUD9), which is why that fake exists, and 3.x would not need it. So in a Legacy System-driver fallback (C14.3), gplasync 2.7.1-1 is the one arm of C14.4's list that can fail at device creation, if it keeps upstream's requirement and the phone's wrapper does not fake it.",
-     "from_chain": [
-      "C14.3",
-      "C14.4",
-      "D14.3"
-     ],
-     "from_staged": [
-      "JHD2",
-      "JHD3"
-     ],
-     "belongs_to": "link 14 (C14.3, C14.4)",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "JHO1",
      "kind": "O",
-     "line": 39,
+     "line": 38,
      "text": "Whether the phone's Qualcomm driver 512.800.39, as GameNative's wrapper shows it, lists `VK_KHR_pipeline_library`, and whether dxvk-gplasync 2.7.1-1 keeps upstream 2.7.1's requirement. We expect the driver itself to lack it (the 512.800.72 dump of another 8 Elite phone does) and the wrapper to fake it, as the public wrapper does; no basis for gplasync.",
      "how": "The Vulkan capability report of open item 1 for the driver; gplasync's `dxvk_device_info.cpp` at its v2.7.1-1 tag; or the DXVK info log of a System-driver run, looking for \"Skipping: Device does not support required feature 'khrPipelineLibrary'\"",
      "needs": "phone (capability viewer) or reading only",

@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 5 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 2 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 
@@ -841,9 +841,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link13.md
 
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
-- **Labels used:** [other] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 6 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 3 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
@@ -864,7 +864,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 3 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18.md
 

@@ -1,6 +1,6 @@
 # research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
 
-> **Slice:** `research-adreno-830-link14-01` · **Prefix:** `UU` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 5 data lines (as staged: 11 of 16) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link14-01` · **Prefix:** `UU` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 11 of 16) (marked `src` or `repo`)
 
 Most of the note's 54 claims were folded into links 14 to 17 on 3 Dec or staged since (the probe's lines D15.4 to D15.7 and D15.34, the sparse and denorm rules D15.2 and D15.10, DXVK's gate and descriptor model D14.1 to D14.7, GameNative's defaults and launch order D17.1 to D17.17, the wrapper's renaming D16.22, BCn XOD8 and XPD15). The most useful new finding: upstream Turnip at the pinned Mesa tree gives the Adreno 830 both features VKD3D-Proton needs for shader model 6.7 (maximal reconvergence and quad control, since 8 Nov 2026), while V30's source branch has neither, so a Turnip built from Mesa main after that date would most likely raise the probe's 6.6 to 6.7. Also new, re-read at their sources: the level and shader-model rules, the Qualcomm 512.800.72 dump's memory types (so VKD3D-Proton reports no unified memory on Qualcomm's driver), and what the public GameNative wrapper fakes on Qualcomm's driver, a pipeline-library extension for DXVK 2.7 and newer among them. Five release-note lines could not be opened here and stay `report`.
 
@@ -16,16 +16,11 @@ Most of the note's 54 claims were folded into links 14 to 17 on 3 Dec or staged 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | UUD8 | The same 512.800.72 dump reports maxBoundDescriptorSets 7; GameNative's default `ZINK_DEBUG=compact` keeps Zink to 4 descriptor sets. | [8E] (an SM8750 phone, Qualcomm 512.800.72) | src | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "Claims" | link 16; adds to XPD16 (OpenGL games only) |
-| UUD9 | GameNative's public Vulkan wrapper (GameNative/mesa HEAD, `src/vulkan/wrapper/wrapper_physical_device.c` lines 459–479, fetched 4 Dec 2026), on Qualcomm's own driver only: for DXVK it hides VK_EXT_line_rasterization and, from DXVK 2.7, fakes VK_KHR_pipeline_library (which the 512.800.72 dump lacks); for clvk on drivers above 512.744 it turns off globalPriorityQuery; for every program it hides VK_KHR_shader_float_controls. | [doc] | src | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "Claims" | link 16; adds to D16.22 (the phone's wrapper package is most likely other code, L16.18) |
-| UUD10 | The same wrapper file, for any driver: it offers present wait wherever the driver has timeline semaphores (line 149; `WRAPPER_DISABLE_PRESENT_WAIT` hides it), turns on textureCompressionBC and presentId, fakes VK_KHR_push_descriptor for DXVK and vkd3d when the driver lacks it (lines 612–621), raises the update-after-bind descriptor limits for them (line 1029), can raise maxPushConstantsSize to 256 for DXVK 2.6 and newer (lines 900–907, meant for Xclipse) and names the driver "Wrapper driver" (line 1025). | [doc] | src | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "Claims" | link 16; adds to D16.22 |
-| UUD13 | dxvk-gplasync's README warns that the graphics pipeline library "can increase VRAM usage". | [doc] | report | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "Claims" | link 17; adds to D17.19 (the fork's other warnings) |
-| UUD16 | GameNative's stored driver settings (`DEFAULT_GRAPHICSDRIVERCONFIG`, master of 3 Dec 2026) include `disablePresentWait=0`; at launch a Present Modes value with immediate adds `WRAPPER_MAX_IMAGE_COUNT=1`, Sync Every Frame adds `MESA_VK_WSI_DEBUG=forcesync`, and a GPU Name other than Device sets the wrapper's device name and IDs. | [doc] | report | [adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), "Claims" | link 17; adds to D17.16 and S17.6 (under Gamescope the image-count variable is dropped anyway, D17.8) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UUL2 | On Qualcomm's own driver behind the public wrapper, DXVK 2.7 or newer would see a pipeline-library extension the driver does not have and no line rasterization; this touches only Legacy's System fallback (L15.8), and the phone's wrapper is most likely not this source (L16.18), so it is a thing to read in the first System run's DXVK log, not a known fault. | UUD9, UUD7, L15.8, L16.18, D14.32 | link 14 (O14.3's info run) |
 
 ## Open items
 

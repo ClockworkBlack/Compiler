@@ -30,7 +30,6 @@ The finding that matters: upstream DXVK 2.7 and 2.7.1 hard-required `VK_KHR_pipe
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| JHL1 | On Turnip, which lists `VK_KHR_pipeline_library` (Mesa main `tu_device.cc`), the 2.7.x requirement changes nothing, so the V30 order of C14.4 stands. On Qualcomm's own driver an upstream 2.7 or 2.7.1 starts only if the driver or GameNative's wrapper supplies the extension: GameNative's public wrapper fakes it for DXVK from 2.7 (UUD9), which is why that fake exists, and 3.x would not need it. So in a Legacy System-driver fallback (C14.3), gplasync 2.7.1-1 is the one arm of C14.4's list that can fail at device creation, if it keeps upstream's requirement and the phone's wrapper does not fake it. | JHD3, JHD2, D14.3, C14.3, C14.4 | link 14 (C14.3, C14.4) |
 
 ## Open items
 
