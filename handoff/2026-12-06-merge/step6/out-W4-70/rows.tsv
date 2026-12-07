@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D14.227	ok	expert/dxvk/06 "How to check"; src: dxvk src/d3d11/d3d11_main.cpp:77,93; src/dxgi/dxgi_adapter.cpp:434-448; src/d3d11/d3d11_context_imm.cpp:108,900,1219; src/dxvk/dxvk_instance.cpp:178 at the pin	none	none

@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D18.87	ok	research/memory-maps/01-why-the-maps-fill.md:L127 (0.65, 0.63, 0.68 at lines 453/550/888; 1.13, 1.19 at 1077/1488), L101, L141; research/memory-maps/facts.json:L37 (test build 775548b, 1 Dec 23:30); research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L1-2 (HEAD@775548b), L1488 (3613 kgsl); chain show D18.136, D18.173	none	none

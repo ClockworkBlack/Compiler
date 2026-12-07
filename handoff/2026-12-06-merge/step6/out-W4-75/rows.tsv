@@ -1,0 +1,5 @@
+id	verdict	sources_read	finding	fix
+D14.401	ok	research/upstream-dxvk/sources.md:L21-26 (F2, "Forks, packagers and neighbours (project pages read on 2 December 2026)"); 19-forks-and-ecosystem.md:L9,L42	none	none
+D14.402	ok	src: dxvk src/dxvk/dxvk_allocator.h:16,28,33,233-237 at the pin; research/upstream-dxvk/05-memory-resources-and-synchronization.md section 1	none	none
+D14.403	ok	research/upstream-dxvk/05-memory-resources-and-synchronization.md section 1 (L24-26); src: dxvk git show 619b9b12 and 565ec7e0 (6 Sep 2024, both first in tag v2.4.1)	none	none
+D14.404	ok	research/upstream-dxvk/05-memory-resources-and-synchronization.md section 2; src: dxvk src/dxvk/dxvk_memory.cpp:2231-2290 at the pin	none	none

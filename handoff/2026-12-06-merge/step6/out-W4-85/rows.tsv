@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D18.156	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L1 (775548b), L301, L384, L453, L550, L888, L1077, L1124, L1236, L1487, L1488; 03-runner-cool-profile.md section 4; 01-log-analysis.md section 8 (fourth session, status 4)	none	none
