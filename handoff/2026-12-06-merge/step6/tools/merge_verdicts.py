@@ -5,7 +5,7 @@ out, fglob, vglob = sys.argv[1:4]
 csv.field_size_limit(10**7)
 verd = {}
 for vf in glob.glob(vglob):
-    for r in csv.DictReader(open(vf), delimiter='\t'):
+    for r in csv.DictReader(open(vf), delimiter="\t", quoting=csv.QUOTE_NONE):
         if not r['file'].endswith('edits.jsonl'): continue   # rows for proposed new lines are read by the lead
         f = os.path.basename(os.path.dirname(r['file'])) if '/' in r['file'] else r['file']
         verd[(f, int(r['n']))] = r
