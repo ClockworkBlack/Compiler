@@ -551,7 +551,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D18.265, D18.266, D19.24 |
+| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D18.265, D18.266, D19.24, D19.382 |
 | Cross-note questions | (inside it) |
 | · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | D11.252, D11.253 |
 | · 2. What would an update to One UI 9 really add for apps? | D11.254 |

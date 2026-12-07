@@ -69,7 +69,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.4 Thermal management | (the file as a whole) |
 | · 3.5 Test matrix to work through | (the file as a whole) |
 | 4. CPU translation ("translation of the simulation") | (inside it) |
-| · 4.1 State of the art (late 2026) | D13.341, D13.347 |
+| · 4.1 State of the art (late 2026) | D13.341, D13.347, D13.371 |
 | · 4.2 ARM64EC | (the file as a whole) |
 | · 4.3 Memory ordering (TSO) | (the file as a whole) |
 | · 4.4 Persistent caches / ahead-of-time translation | D13.342, D13.343 |

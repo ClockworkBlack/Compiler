@@ -391,7 +391,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The short version | **not cited yet**; staged as ZFD7 |
 | 1. Lineage | D14.389 |
 | 2. Proton and Valve | **not cited yet**; staged as YZD12 |
-| 3. Asynchronous shader compilation | D14.446, D17.19 |
+| 3. Asynchronous shader compilation | D14.400, D14.446, D17.19 |
 | 4. DXVK-Sarek (older GPUs) | D14.390, D14.391, D14.392, D14.393 |
 | 5. D7VK (Direct3D 7, 6, 5 and 3) | D14.168, D14.169 |
 | 6. Android packaging | D14.394 |
@@ -416,7 +416,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Which DXVK for GTA V on the Fold 7 | D14.20, D14.22, D14.23, D14.24, D14.25, M14.4 |
 | 8. ARM64EC and ARM64X builds | D14.17, D14.54 |
 | 9. Seeing what DXVK decided | D14.32, M14.5, D17.20 |
-| 10. What upstream will and will not do | D14.34 |
+| 10. What upstream will and will not do | D14.34, D14.165 |
 
 ### 21-source-map.md
 

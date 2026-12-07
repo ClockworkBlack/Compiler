@@ -38,7 +38,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
 - **Labels used:** [F7] [vendor]
-- **Cited as a whole by:** D5.212, D5.213, D5.257, D5.258, D20.66, D20.69, D20.77
+- **Cited as a whole by:** D5.212, D5.213, D5.257, D5.258, D20.77
 
 | Section | Chain lines |
 |---|---|

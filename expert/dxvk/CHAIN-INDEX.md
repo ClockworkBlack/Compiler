@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 156; not cited yet: 124.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 124 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 155; not cited yet: 125.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 125 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -135,7 +135,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The shader cache (dxvk_shader_cache.cpp) | D14.273, D14.274, D14.275, D14.276 |
 | 5. Pipeline layouts and the binding model (dxvk_pipelayout.) | D14.228 |
 | 6. Graphics pipelines: state, instances, libraries | D14.229, D14.230, D14.231 |
-| 7. When a draw stalls | D14.232, D14.233, D14.234 |
+| 7. When a draw stalls | D14.66, D14.232, D14.233, D14.234 |
 | 8. Specialisation constants | D14.235 |
 | 9. Stage interface matching and the fix-ups | D14.236 |
 | 10. Compute pipelines (dxvk_compute.cpp) | D14.237 |
@@ -256,7 +256,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. The path of one D3D11 frame | D14.279, D14.280, D14.281 |
 | 4. The blit: scaling, colour space, HDR, gamma, cursor and HUD | D14.282, D14.283 |
 | 5. Surface and swap chain: creation, re-creation, loss | D14.284, D14.285 |
-| 6. Present modes, image count and the sync interval | D14.286, D14.287, D14.288, D14.289 |
+| 6. Present modes, image count and the sync interval | D14.164, D14.286, D14.287, D14.288, D14.289 |
 | 7. Frame latency, the brake on the app thread | D14.290, D14.291 |
 | 8. Frame-rate limits at the pin | D14.62, D14.167, D14.292, D14.293, D14.294, D14.295, D14.296, D14.297 |
 | 9. Present timing (VK_EXT_present_timing) and frame statistics | D14.298, D14.299, D14.300, D14.301 |
@@ -287,7 +287,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · The profile file disagrees with the code | D14.313 |
 | 5. Optional features: what each one switches | (inside it) |
 | · Extensions | D14.314, D14.315 |
-| · Core features that are optional | D14.316 |
+| · Core features that are optional | **not cited yet**; staged as VMD29 |
 | 6. Driver workarounds | (inside it) |
 | · In the policy (disableUnusedFeatures) | D14.317 |
 | · In the device (getPerfHints, determineShaderOptions) | D14.318 |
@@ -295,7 +295,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Qualcomm and Turnip, in one list | D14.179, D14.180 |
 | 7. Device filtering and selection | D11.268, D14.319 |
 | 8. Tile-based GPUs: every place the core adapts | D14.64, D14.320, D14.321 |
-| 9. Feature levels | D14.322 |
+| 9. Feature levels | D14.316, D14.322 |
 | 10. The owner's phone | D12.377 |
 | Invariants | D14.181 |
 | Pitfalls | D14.323, D14.324 |
@@ -317,7 +317,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-10 |
 | 3. Where options come from, and who wins | D14.327, D14.328 |
 | 4. Syntax and value types | D14.329 |
-| 5. Built-in application profiles | D14.330, D14.331 |
+| 5. Built-in application profiles | D14.330, D14.331, D14.435 |
 | 6. Every environment variable DXVK reads | D14.63, D14.332 |
 | 7. The option reference | D11.270, D14.333, D14.334, D14.335 |
 | 8. Logs | D14.336, D14.337, D14.338, D14.339 |
@@ -344,17 +344,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map of the instruments | **not cited yet**; staged as VOD5 |
 | 3. The releases, one table each | (inside it) |
 | · v2.5 (tag 56b7c8cd, 11 Nov 2024) | D14.427, D14.428 |
-| · v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives | D14.429, D14.430 |
+| · v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives | D14.429, D14.430, D14.437 |
 | · v2.7 (tag 54e9c1ba, 5 Jul 2025) | D14.431 |
 | · v3.0 (tag 97fe0c66, 23 Jun 2026; release page 25 Jun) | **not cited yet**; staged as VOD10 |
 | · v3.1 (tag 70d7508c, 26 Aug 2026) | **not cited yet**; staged as VOD11 |
 | · v3.2 (tag 1011dd97, 26 Nov 2026) | **not cited yet**; staged as VOD12, VOD13 |
 | 4. The architecture story, and what to unlearn | D14.432 |
 | 5. After 3.2, up to the pin | D14.433 |
-| 6. Open pull requests and issues [web] | D14.434 |
+| 6. Open pull requests and issues [web] | D14.93, D14.434 |
 | 7. Who works on what | D14.182 |
 | 8. The shader compiler's own history | D14.67 |
-| 9. Watch list for the phone's path | D14.47, D14.48, D14.49, D14.93 |
+| 9. Watch list for the phone's path | D14.47, D14.48, D14.49 |
 | 10. Reading this folder for an older DXVK | D14.68 |
 | · Per area | D14.69, D14.70 |
 | · Two settings the owner's notes use, read against 2.4.1 | D14.71 |

@@ -78,7 +78,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Present IDs, waits and swapchain fixes | D14.91 |
 | 4. VK_EXT_present_timing in detail | D11.100 |
 | 5. Who supports present timing | D11.30, D12.55 |
-| 6. Translation layers | D14.164 |
+| 6. Translation layers | **not cited yet**; staged as ZND1 |
 | 7. Android specifics | D18.30 |
 | 8. Upscaling and frame generation on Vulkan | D15.56 |
 | 9. What it means for the Fold 7 | D12.344 |
@@ -225,7 +225,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Specification and registry | D11.273 |
 | Presentation | D12.341, D12.342, D15.57 |
 | Drivers | D11.51 |
-| Translation layers | **not cited yet**; staged as research-vulkan-link11-03 |
+| Translation layers | D14.65 |
 | Android, Adreno and Snapdragon | **not cited yet**; staged as research-vulkan-link11-03 |
 | Shaders, ML and tools | D10.303 |
 | Not confirmed (used only as leads) | **not cited yet**; staged as research-vulkan-link11-03 |

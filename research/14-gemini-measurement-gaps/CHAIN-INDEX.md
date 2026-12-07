@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 4; cited by the chain: 2; not cited: 2.
+- Files: 4; cited by the chain: 3; not cited: 1.
 - Sections: 46; in the chain: 24; not cited yet: 22.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-gemini-measurement-gaps`): 0 ready to fold in, 0 need a label first, 21 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -10,7 +10,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ## Files no chain line cites
 
 - `README.md`: Report 14 (Gemini, checked by Claude): error bars, the CPU side of the heat, three tools, platform and licence
-- `claims-ledger.md`: Report 14: claims ledger
 
 ## Files
 
@@ -91,4 +90,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Report 14: claims ledger
 - **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.43

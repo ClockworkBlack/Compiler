@@ -25053,7 +25053,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 34,
+   "staged": 33,
    "nothing to fold in": 5
   },
   "research/13-banana-native": {
@@ -25071,7 +25071,7 @@
   "research/13-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 23,
+   "staged": 21,
    "nothing to fold in": 3
   },
   "research/13-wine-proton": {
@@ -25101,14 +25101,14 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 93,
-   "nothing to fold in": 11
+   "staged": 84,
+   "nothing to fold in": 10
   },
   "research/gamenative": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 14,
-   "nothing to fold in": 2
+   "staged": 8,
+   "nothing to fold in": 1
   },
   "research/memory-maps": {
    "ready": 0,
@@ -25149,7 +25149,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 124,
+   "staged": 125,
    "nothing to fold in": 0
   },
   "expert/fex": {
@@ -25192,13 +25192,13 @@
    "ready": 0,
    "needs a label": 0,
    "staged": 0,
-   "nothing to fold in": 0
+   "nothing to fold in": 3
   },
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 0,
-   "nothing to fold in": 0
+   "staged": 1,
+   "nothing to fold in": 1
   },
   "chain-inbox/2026-12-04-queue": {
    "ready": 0,

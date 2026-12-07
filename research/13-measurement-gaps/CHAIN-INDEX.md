@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 10; not cited: 1.
-- Sections: 75; in the chain: 49; not cited yet: 26.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 23 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 75; in the chain: 51; not cited yet: 24.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 21 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -162,14 +162,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-error-bars.md (error bars on derived numbers: how sure each calculated figure is)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.88
 
 | Section | Chain lines |
 |---|---|
 | 1. Verdicts | D5.271, D5.272, D7.111, D7.113, D20.87, D20.90 |
-| 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
+| 2. Statements as the final report should carry them | (the file as a whole) |
 | 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D5.486, D7.112, D7.114, D7.115, D11.138 |
-| 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
+| 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md
 
