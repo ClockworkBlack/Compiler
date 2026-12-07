@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L14.31	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.32	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.33	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.34	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.35	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.36	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.37	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.38	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.39	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.40	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.41	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.42	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.43	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.44	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.45	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.46	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.47	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.48	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.49	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.50	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.51	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.52	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.53	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.54	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.55	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.56	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.57	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.58	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.59	wrong	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	The row says keys 'removed in 2.7, 3.2 or 3.2 (D14.245, D14.335)'. D14.245 is keys removed in 3.0; D14.335 is keys removed in 2.7 (enableStateCache) and 3.2 (latencySleep).	Replace 'keys removed in 2.7, 3.2 or 3.2 (D14.245, D14.335)' with 'keys removed in 2.7, 3.0 or 3.2 (D14.245, D14.335)'.
+L14.60	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.61	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.62	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
+L14.63	partly	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	Query polling forcing flushes is grounded on D14.210 (GetData S_FALSE considered an ImplicitSynchronization flush; expert/dxvk/06 section 8 table) and the tiler cap of D14.106; D14.211 is about d3d11.ignoreExplicitFlush for Flush(), not queries, so it does not support the third behaviour.	Replace '(D14.210, D14.211)' with '(D14.210, D14.106)' and add D14.106 to From in place of D14.211.
+L14.64	ok	chain show of every cited ID; expert/dxvk/06 s8-9, 08 s1,7; src: dxvk dxvk_graphics.cpp:1251-1340, hud_item.cpp:705 at pin 736e80b	none	none
