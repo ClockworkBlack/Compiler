@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D14.121	wrong	src: dxvk src/dxvk/dxvk_pipemanager.cpp:82-125 at the pin; expert/dxvk/02 section 8	Source clamps the core count with std::clamp(coreCount, 1u, 64u), not 1-60 (expert/dxvk/02: 'clamped to 1-64'). The rest (5/7, 2/7, lowest priority, log line) checks.	Replace 'clamped to 1–60' with 'clamped to 1–64'.
+D14.122	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.123	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.124	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.125	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.126	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.127	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.128	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.129	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.130	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.131	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.132	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.133	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.134	ok	expert/dxvk/02-device-context-and-cs-thread.md; src: dxvk at the pin and expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for each cited commit	none	none
+D14.135	wrong	git tag --contains f4c74339 at the pin (first tag v3.2); expert/dxvk/03 section 3.6 says 'Promoted (f4c74339, Oct 2026, 3.2)'; src dxvk_memory.cpp enforceBudget	'first in 3.6' is wrong: f4c74339 (27 Oct 2026) is first in v3.2; no 3.6 exists. Other commit dates/tags check.	Replace 'first in 3.6' with 'first in 3.2'.
+D14.136	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.137	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.138	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.139	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.140	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.141	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.142	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.143	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.144	ok	expert/dxvk/03-memory-and-resources.md; src: dxvk at the pin; git log/tags for cited commits	none	none
+D14.145	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.146	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.147	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.148	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.149	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.150	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.151	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.152	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.153	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.154	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
+D14.155	ok	research/upstream-dxvk/07, 08 or 09 sections cited; src: dxvk at the pin (dxvk_graphics.cpp, dxvk_options, dxvk_device_info.cpp:521-541, dxvk_limits.h, dxvk_sampler.h, dxvk_presenter.cpp:1305-1325); git tags	none	none
