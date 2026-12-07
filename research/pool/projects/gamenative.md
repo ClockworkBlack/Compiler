@@ -14,10 +14,12 @@
 - Signed builds of master are posted to the project's Discord, not to GitHub.
 - Forks cited for their findings (niceandeevee PRs #25 and #54, JuliusPinsker's release) are other projects, not release channels for GameNative.
 
-**The research is built on:** v1.4.1 (25 Nov 2026). **Newer:** v1.4.2-prerelease (3 Dec 2026)
+**The research is built on:** v1.4.1 (25 Nov 2026). **Newer:** v1.4.2 (7 Dec 2026), v1.4.2-prerelease (3 Dec 2026)
 
 ## Releases
 
+- [**v1.4.2**](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2) · 7 Dec 2026 · 2 files
+  - Downloads · gamenative-v1.4.2.apk — Standard build. Recommended for most users. · gamenative-v1.4.2-legacy-xr.apk — XR build for Quest headsets. What's Changed From prerelease · Anti-Cheat support in https://github.com/utkarshdalal/GameNative/pull/2548 · In-Game Upscaling Support (FSR 4.1 Lite, …
 - [**v1.4.2-prerelease**](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease) · 3 Dec 2026 · pre-release · 2 files
   - Downloads · gamenative-v1.4.2-prerelease.apk — Standard build. Recommended for most users. · gamenative-v1.4.2-prerelease-legacy-xr.apk — XR build for Quest headsets. What's Changed · Anti-Cheat support in https://github.com/utkarshdalal/GameNative/pull/2548 · In-Game Upscaling Support (FSR 4.1 …
 - [**v1.4.1**](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.1) · 25 Nov 2026 · 2 files
@@ -36,8 +38,6 @@
   - Downloads · gamenative-v1.2.1.apk — Standard build. Recommended for most users. · gamenative-v1.2.1-legacy-xr.apk — XR build for Quest headsets. What's Changed Added after prerelease · Fix Steam Input config generation for games with an "In Game Actions" manifest in …
 - [**v1.2.1-prerelease**](https://github.com/utkarshdalal/GameNative/releases/tag/v1.2.1-prerelease) · 6 Sep 2026 · pre-release · 2 files
   - Downloads · gamenative-v1.2.1-prerelease.apk — Standard build. Recommended for most users. · gamenative-v1.2.1-prerelease-legacy-xr.apk — XR build for Quest headsets. What's Changed · Fixed performance regression from FPS limiter (in games like Mewgenics) in …
-- [**v1.2.0**](https://github.com/utkarshdalal/GameNative/releases/tag/v1.2.0) · 25 Aug 2026 · 2 files
-  - Downloads · gamenative-v1.2.0.apk — Standard build. Recommended for most users. · gamenative-v1.2.0-legacy-xr.apk — XR build for Quest headsets. What's Changed Added since prerelease · Allow .bat files in container executable path dropdown in https://github.com/utkarshdalal/GameNative/pull/1837 · …
 
 ## Pull requests and issues the research follows
 
@@ -113,17 +113,21 @@
 - [#2567](https://github.com/utkarshdalal/GameNative/pull/2567) pull request: **merged** 5 Dec 2026 · “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on …” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 - [#2569](https://github.com/utkarshdalal/GameNative/pull/2569) pull request: **merged** 5 Dec 2026 · “Membership: keep the paid sign-in code when the plans dialog closes” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 - [#2570](https://github.com/utkarshdalal/GameNative/pull/2570) pull request: **merged** 5 Dec 2026 · “Quick menu suspends the game again under headless Steam” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2574](https://github.com/utkarshdalal/GameNative/pull/2574) pull request: **merged** 6 Dec 2026 · “EA: old-format titles install and launch” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2575](https://github.com/utkarshdalal/GameNative/pull/2575) pull request: **merged** 6 Dec 2026 · “Optimize: say what each plan includes, how long to play, and where to report a game with no fix” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2576](https://github.com/utkarshdalal/GameNative/pull/2576) pull request: **merged** 6 Dec 2026 · “Bumped version for 1.4.2 release” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2577](https://github.com/utkarshdalal/GameNative/pull/2577) pull request: **merged** 6 Dec 2026 · “Privacy policy: GameNative accounts, membership and Optimize data” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2578](https://github.com/utkarshdalal/GameNative/pull/2578) pull request: **merged** 6 Dec 2026 · “Fix four main-thread stalls reported as ANRs” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2579](https://github.com/utkarshdalal/GameNative/pull/2579) pull request: **merged** 6 Dec 2026 · “Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2580](https://github.com/utkarshdalal/GameNative/pull/2580) pull request: **merged** 6 Dec 2026 · “Pre-install: install XNA 3.x and older from the game's own redistributable” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#2581](https://github.com/utkarshdalal/GameNative/pull/2581) pull request: **merged** 6 Dec 2026 · “Library: keep the top bar clear of side navigation buttons” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 
 ## Merged in the last 30 days
 
-- [#2581](https://github.com/utkarshdalal/GameNative/pull/2581) “Library: keep the top bar clear of side navigation buttons” · 6 Dec 2026
-- [#2580](https://github.com/utkarshdalal/GameNative/pull/2580) “Pre-install: install XNA 3.x and older from the game's own redistributable” · 6 Dec 2026
-- [#2579](https://github.com/utkarshdalal/GameNative/pull/2579) “Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly” · 6 Dec 2026
-- [#2578](https://github.com/utkarshdalal/GameNative/pull/2578) “Fix four main-thread stalls reported as ANRs” · 6 Dec 2026
-- [#2577](https://github.com/utkarshdalal/GameNative/pull/2577) “Privacy policy: GameNative accounts, membership and Optimize data” · 6 Dec 2026
-- [#2576](https://github.com/utkarshdalal/GameNative/pull/2576) “Bumped version for 1.4.2 release” · 6 Dec 2026
-- [#2575](https://github.com/utkarshdalal/GameNative/pull/2575) “Optimize: say what each plan includes, how long to play, and where to report a game with no fix” · 6 Dec 2026
-- [#2574](https://github.com/utkarshdalal/GameNative/pull/2574) “EA: old-format titles install and launch” · 6 Dec 2026
+- [#2584](https://github.com/utkarshdalal/GameNative/pull/2584) “XR builds check for updates and get the XR APK” · 7 Dec 2026
+- [#2583](https://github.com/utkarshdalal/GameNative/pull/2583) “Point README download links at v1.4.2” · 7 Dec 2026
+- [#2582](https://github.com/utkarshdalal/GameNative/pull/2582) “bumped version code again for google play” · 7 Dec 2026
+- [#2371](https://github.com/utkarshdalal/GameNative/pull/2371) “download: survive a mainland-China network (CDN fallback, pre-flight probe, host cooldown)” · 7 Dec 2026
 - [#2564](https://github.com/utkarshdalal/GameNative/pull/2564) “Ubisoft sign-in: a failed helper download can be retried” · 4 Dec 2026
 - [#2563](https://github.com/utkarshdalal/GameNative/pull/2563) “Headless Steam: friends see the player as online and in the game” · 4 Dec 2026
 - [#2562](https://github.com/utkarshdalal/GameNative/pull/2562) “Wrapper driver: custom drivers load again on Samsung and Xiaomi” · 4 Dec 2026 · matches "Samsung"
@@ -146,6 +150,10 @@
 - [#2517](https://github.com/utkarshdalal/GameNative/pull/2517) “FEX code maps: indirect branch records and the session's FEX options” · 26 Nov 2026
 - [#2516](https://github.com/utkarshdalal/GameNative/pull/2516) “Store download and launch fixes from device runs (Epic, GOG, Ubisoft)” · 26 Nov 2026
 - [#2514](https://github.com/utkarshdalal/GameNative/pull/2514) “HTML5: RPG Maker MZ music starts right away on slow audio decoders” · 26 Nov 2026
+- [#2512](https://github.com/utkarshdalal/GameNative/pull/2512) “HTML5: Electron apps whose main serves the page over https” · 26 Nov 2026
+- [#2510](https://github.com/utkarshdalal/GameNative/pull/2510) “Optimize: Potato is done when Performance is done” · 26 Nov 2026 · matches "FPS limiter"
+- [#2507](https://github.com/utkarshdalal/GameNative/pull/2507) “Point README download links at v1.4.1” · 25 Nov 2026
+- [#2505](https://github.com/utkarshdalal/GameNative/pull/2505) “Bump version to 1.4.1” · 25 Nov 2026
 
 ## Issues and pull requests that match our questions
 
@@ -168,10 +176,8 @@ Reports, not facts: what users or developers say, unchecked.
 - [#2431](https://github.com/utkarshdalal/GameNative/pull/2431) “Run gamescope sessions on Wine's root desktop with Proton 11 or newer” · closed 15 Nov 2026 · matches "Gamescope"
 - [#2395](https://github.com/utkarshdalal/GameNative/pull/2395) “Gamescope: touch positions reach the compositor as positions” · open 10 Nov 2026 · matches "Gamescope"
 - [#2378](https://github.com/utkarshdalal/GameNative/pull/2378) “Keep the Samsung-only UBWC flag hint out of best configs on other devices” · closed 9 Nov 2026 · matches ocarina-picture, "Samsung", "Gamescope"
-- [#2364](https://github.com/utkarshdalal/GameNative/pull/2364) “Allow Export Files to browse hidden game folders” · open 7 Nov 2026 · matches "Rockstar", "GTA"
-- [#2362](https://github.com/utkarshdalal/GameNative/pull/2362) “Stage native preload libraries for child processes” · open 7 Nov 2026 · matches "Gamescope"
 
-## Commits that match our words (38 commits in the window)
+## Commits that match our words (42 commits in the window)
 
 - [27468b677a2f](https://github.com/utkarshdalal/GameNative/commit/27468b677a2f4806f83d4d666005a27a4dd00781) “Wrapper driver: custom drivers load again on Samsung and Xiaomi (#2562)” · 4 Dec 2026 · matches "Samsung"
 - [5ffc0f4b33b9](https://github.com/utkarshdalal/GameNative/commit/5ffc0f4b33b9b5f1b3a754d6cdfddf2ae434a8e8) “Hybrid: the experimental x86-64 mode always uses userspace ntsync (#2558)” · 3 Dec 2026 · matches "ntsync"

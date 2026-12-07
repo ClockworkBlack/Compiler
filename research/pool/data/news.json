@@ -93,6 +93,18 @@
    "title": "GE-Proton 11-16 brings upgrades for DXVK, VKD3D-Proton and more Wayland fixes",
    "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-16-brings-upgrades-for-dxvk-vkd3d-proton-and-more-wayland-fixes/"
   },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/": {
+   "date": "2026-12-07",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "GE-Proton 11-17 brings plenty more Wayland fixes",
+   "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/"
+  },
   "gamingonlinux|https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/": {
    "date": "2026-12-04",
    "feed": "gamingonlinux",

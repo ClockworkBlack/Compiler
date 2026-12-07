@@ -34,7 +34,6 @@
 ## Merged in the last 30 days that match our words
 
 - [#442](https://github.com/alondero/automobililamborghini-recomp/pull/442) “feat(audio): model each car's engine physically instead of a tonal synth” · 15 Nov 2026 · matches heat
-- [#396](https://github.com/alondero/automobililamborghini-recomp/pull/396) “refactor: migrate selectors, menu input and vehicle update to guest C” · 7 Nov 2026 · matches heat
 
 ## Issues and pull requests that match our questions
 

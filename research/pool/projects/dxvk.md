@@ -51,7 +51,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6068](https://github.com/doitsujin/dxvk/issues/6068) “Stutters when pausing the game - GTA IV” · open 26 Nov 2026 · matches "GTA"
 - [#6010](https://github.com/doitsujin/dxvk/issues/6010) “D3D9\]\[Windows\] GTA IV: Repeated "InitTexture: map failed" errors, DxvkError exceptions and NVIDIA shader-compiler crash” · closed 25 Nov 2026 · matches "GTA"
 - [#5552](https://github.com/doitsujin/dxvk/pull/5552) “add arm build” · closed 22 Nov 2026 · matches "ARM64"
-- [#5660](https://github.com/doitsujin/dxvk/issues/5660) “Every game I try with DXVK is over exposed.” · open 6 Nov 2026 · matches "GTA"
 - [#2623](https://github.com/doitsujin/dxvk/issues/2623) “Bully scholarship edition Crash while loading the game” · closed 16 Jun 2026 · matches "Rockstar"
 
 ## Code the research quotes

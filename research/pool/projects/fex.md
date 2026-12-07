@@ -74,7 +74,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6133](https://github.com/FEX-Emu/FEX/issues/6133) “ARM64EC/WOW64 builds with ENABLE\_FEXCORE\_PROFILER: CompileBlock's ProfilerBlock costs ~18% CPU under Wine, even with tracing off” · closed 16 Nov 2026 · matches windows-arm, "arm64ec"
 - [#6132](https://github.com/FEX-Emu/FEX/pull/6132) “Arm64EC: Process cross-process work inside a syscall callback” · closed 15 Nov 2026 · matches windows-arm, "arm64ec"
 - [#6127](https://github.com/FEX-Emu/FEX/issues/6127) “ARM64EC: MonoHacks breaks Harmony/MonoMod-modded Unity Mono games, stale code runs after detours are (re)written (wrong call targets / …” · closed 13 Nov 2026 · matches windows-arm, "arm64ec"
-- [#6107](https://github.com/FEX-Emu/FEX/issues/6107) “Dark Souls II: Scholar of the First Sin: stutter from code invalidation on VirtualProtect of unchanged code (ARM64EC)” · open 7 Nov 2026 · matches "arm64ec"
 
 ## Code the research quotes
 

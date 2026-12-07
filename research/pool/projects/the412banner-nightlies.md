@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/The412Banner/Nightlies · checked monthly · followed because the research cites it 4 times
+[doc] GitHub · https://github.com/The412Banner/Nightlies · checked monthly · followed because the research cites it 11 times
 
 ## Releases
 

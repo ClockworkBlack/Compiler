@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/seedds/nxnative · checked monthly · followed because the research cites it 10 times
+[doc] GitHub · https://github.com/seedds/nxnative · checked monthly · followed because the research cites it 21 times
 
 ## Releases
 

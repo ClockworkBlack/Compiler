@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] Forgejo · https://git.magicbean.dev/MagicBeanDev/Longshot · checked monthly · followed because the research cites it 17 times
+[doc] Forgejo · https://git.magicbean.dev/MagicBeanDev/Longshot · checked monthly · followed because the research cites it 23 times
 
 ## Releases
 

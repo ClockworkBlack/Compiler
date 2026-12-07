@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/ggml-org/llama.cpp · checked monthly · followed because the research cites it 2 times
+[doc] GitHub · https://github.com/ggml-org/llama.cpp · checked monthly · followed because the research cites it 12 times
 
 ## Releases
 

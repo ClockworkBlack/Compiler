@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/GrapheneOS/platform_frameworks_native · checked monthly · followed because the research cites it 1 time
+[doc] GitHub · https://github.com/GrapheneOS/platform_frameworks_native · checked monthly · followed because the research cites it 2 times
 
 ## Tags (newest first)
 

@@ -81,8 +81,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#129](https://github.com/GameNative/proton-wine/pull/129) “ntdll: keep RtlIsEcCode inside the ARM64EC code bitmap” · open 15 Nov 2026 · matches "arm64ec"
 - [#127](https://github.com/GameNative/proton-wine/pull/127) “Probably Stolen: bounded hang-context diagnostic” · open 11 Nov 2026 · matches heat, windows-arm, "arm64ec"
 - [#120](https://github.com/GameNative/proton-wine/pull/120) “server: place hot threads by core capacity on big.LITTLE hosts” · closed 8 Nov 2026 · matches heat
-- [#118](https://github.com/GameNative/proton-wine/pull/118) “ntdll: Stop non-progressing ARM64EC leaf exception walks” · open 7 Nov 2026 · matches windows-arm, "arm64ec"
-- [#117](https://github.com/GameNative/proton-wine/pull/117) “ntdll: Use unique temporary files for registry flushes” · open 6 Nov 2026 · matches windows-arm, "arm64ec", "launcher"
 - [#47](https://github.com/GameNative/proton-wine/pull/47) “ntdll, sechost: ARM64EC fixes for Blizzard games (Diablo II: Resurrected, Overwatch 2)” · closed 13 Oct 2026 · matches windows-arm, "arm64ec"
 
 ## Commits that match our words (11 commits in the window)
