@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D13.284	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.285	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.286	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.287	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.288	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.289	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.290	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.291	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.292	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.293	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.294	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.295	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.296	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.297	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.298	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.299	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.300	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.301	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.302	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.303	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.304	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.305	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.306	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.307	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.308	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.309	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.310	wrong	expert/fex/01 section 5; src: fex Source/Windows/Common/EnvironmentVariablesHandling.cpp; git log -1 efe2bb7 (2 Dec 2026)	The row dates the pin "2 Dec 2046"; the pin efe2bb7 is dated 2 Dec 2026.	Replace "2 Dec 2046" with "2 Dec 2026".
+D13.311	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.312	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.313	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.314	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.315	wrong	src: fex FEXCore/Source/Interface/Core/CPUID.cpp at FEX-2604 and FEX-2605 (ARM_ORYON_1 present in both); git show 856fb1e63; git log -S ARM_ORYON_1 -> 5f0427c25 (3 May 2024); expert/fex/11 section 3.9	The "Oryon-1" name for part 0x001 was already in CPUID before 856fb1e63: 5f0427c25 ("CPUID: Adds Qualcomm Oryon product name", 3 May 2024), and FEX-2604 has it. 856fb1e63 added only the "Oryon-3" name for part 0x002 (plus the notes about part ids). So "every FEX from 2605 on names ... Oryon-1" is true but the Oryon-1 name does not date from 856fb1e63 or 2605.	FEX named Qualcomm part 0x001 "Oryon-1" long before 2605 (`5f0427c25`, 3 May 2024); `856fb1e63` ("Snapdragon X2 Elite fixes", 19 Apr 2026; merge `59755ec11`, #5426, 20 Apr), first released in FEX-2605 (8 May 2026), added the "Oryon-3" name for part 2; its message says "Oryon-3 being CPU PartID 2 isn't a mistake" and "No distinction between Oryon-1 and Oryon-2, both are partid 1", so the 8 Elite's part 0x001 cores are "Oryon-1" in every FEX release since 2604 and earlier. Refines D13.286: the merge and the first release that brought the Oryon-3 name and the part-id notes.
+D13.316	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.317	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none
+D13.318	ok	src: fex tree at efe2bb7 (code, git tags, commits as cited) and the cited expert/fex section	none	none

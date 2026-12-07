@@ -8,3 +8,12 @@ D14.17	ok	20 section 8; fps/notes/gtav-translation-stack.md rows 06 and 09 (AYN 
 D14.18	ok	20 section 5; src: dxvk src/dxvk/dxvk_pipemanager.cpp:80-117 at the pin and at v2.4.1 (same formula, Lowest priority)	none	none
 D14.19	ok	06 section 4; 20 section 5; 01 lines 92, 99, 116; src: dxvk_shader_cache.cpp:213 (version discard)	none	none
 D14.20	ok	06-shader-compilation line 8; 20 sections 5 and 7 (lines 130, 151)	none	none
+D14.21	ok	research/upstream-dxvk/data/releases.tsv; 01-what-dxvk-is-and-history.md lines 83-106; adreno-830/README.md line 1008 (3.1.1 release page 19 Sep)	none	none
+D14.22	ok	20 section 7 table; 05/20 on 2.4.1 vs timeline semaphores; 01 line 91	none	none
+D14.23	ok	20 section 7; src: dxvk git show 27539fc (2024-10-18, Use timeline semaphores for GPU synchronization)	none	none
+D14.25	ok	20 section 7 'Recommendation' (lines 160-164); L14.27 refines it (hang-arm note)	none	none
+D14.26	ok	09 sections 3 and 4 (lines 62-64, 74-86); marks D14.62, D14.445 name lines that do state the version differences	none	none
+D14.27	ok	09 section 1 present-mode table; 20 line 101; src: dxvk src/dxvk/dxvk_presenter.cpp:223,1313-1325,2164 at the pin	none	none
+D14.28	wrong	Source cell: 'read 3 Dec 2022'; 20 section 2/4 (line 105), adreno-830 section 7, 09 section 5; src: git grep in dxvk v3.2 src (only VK_EXT_present_timing, no display_timing); the report's reading date is 3 Dec 2026 (D2.33/D2.34/D14.42 same session)	The Source cell dates the reading '3 Dec 2022'; DXVK 3.2 is of 26 Nov 2026, so the year is 2026. Rest checks out.	In the Source cell replace 'read 3 Dec 2022' with 'read 3 Dec 2026'.
+D14.29	ok	15-build-packaging-native-arm64x.md section 4 (timeline, 17 Sep 2026 commits 7dd5edc/0f5c295; 0776d76 9 Mar 2024); chain D2.34, D14.42; src: dxvk git tag --contains (v3.2 first for 7dd5edc1, v2.3.1 for 0776d764)	none	none
+D14.30	ok	14a-app-profile-list.md:89; src: dxvk src/util/config/config.cpp:386-389 (no Enhanced or launcher entry); 14-app-profiles.md line 9, 41	none	none
