@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 330; not cited yet: 164.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 149 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 334; not cited yet: 160.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 145 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -436,13 +436,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Verbatim quotes (25 words or fewer) | D8.71, D8.72 |
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled) | D8.69, D8.70 |
-| · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | **not cited yet**; staged as TUD3, TUD4, TUD5 |
+| · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | D8.73, D8.74 |
 | · C. ARM64EC against x64 wrapper builds (GameNative PR #2343, 4 Nov 2026) | D15.35 |
 | Decision table | **not cited yet**; staged as YBD11 |
 | First-test protocol for the owner | D8.56, D8.57, D8.58, D17.54 |
 | Levers | **not cited yet**; staged as TUD3, TUD6 |
 | Contradictions with the earlier reports | D8.59, D16.60 |
-| Dead ends | **not cited yet**; staged as UAD1, UAD2 |
+| Dead ends | D8.75 |
 | Open questions | **not cited yet**; staged as research-fps-link8-01 |
 | Sources | **not cited yet** |
 
@@ -489,7 +489,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
 | Levers | **not cited yet**; staged as YBD12, YBD13, YBD4 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TZD3 |
-| Dead ends | **not cited yet**; staged as TZD13 |
+| Dead ends | D8.76 |
 | Open questions | **not cited yet**; staged as XYD9 |
 | Sources | **not cited yet** |
 
@@ -502,7 +502,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146 |
+| Claims | D7.138, D7.139, D7.140, D7.141, D7.142, D7.143, D7.144, D7.145, D7.146, D8.77 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | D7.134, D7.161 |
@@ -551,8 +551,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | (the file as a whole) |
 | Claims | D13.3, D13.9 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
-| Measurement tables | (the file as a whole) |
-| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | (the file as a whole) |
+| Measurement tables | (inside it) |
+| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | D8.78 |
 | · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (the file as a whole) |
 | · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (the file as a whole) |
 | · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | (the file as a whole) |
@@ -676,7 +676,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
 | · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3, YCD4, YCD5 |
 | · 7. Vulkan driver and firmware | D12.347 |
-| · 8. In-game settings | **not cited yet**; staged as UCD5, UCD6 |
+| · 8. In-game settings | **not cited yet**; staged as UCD5 |
 | · 9. Phone, Android and Samsung settings | **not cited yet**; staged as TTD9 |
 | · 10. Frame cap strategy | **not cited yet**; staged as TRD20 |
 | · 11. A/B list, protocols and pass/fail rules | **not cited yet**; staged as research-fps-link13-02 |
@@ -684,7 +684,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 13. Status of the owner's copy | **not cited yet**; staged as research-fps-link8-01 |
 | · 14. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet**; staged as TVD7, TVD8, TVD9 |
 | Inconsistencies between reports | D1.46 |
-| Claims never sourced | **not cited yet**; staged as TPD9 |
+| Claims never sourced | D8.79 |
 | Open questions and planned experiments | **not cited yet**; staged as research-fps-link16-01 |
 | What a new study should check first | D7.190 |
 

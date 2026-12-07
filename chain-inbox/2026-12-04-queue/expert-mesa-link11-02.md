@@ -1,6 +1,6 @@
 # expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 
-> **Slice:** `expert-mesa-link11-02` · **Prefix:** `WJ` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 22 of 29 data lines (as staged: 22 of 29)
+> **Slice:** `expert-mesa-link11-02` · **Prefix:** `WJ` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 22 of 28 data lines (as staged: 22 of 29)
 
 The finding that matters most for GTA V: a Turnip package built the way Mesa's Android documentation shows (`-Dplatform-sdk-version=34`, strict by default) hides `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none`, which current DXVK requires, so such a package cannot start a DXVK game whatever the phone's Android level; which level GameNative's V30 and the other candidate packages were built at is unread. Read again at the pinned Mesa tree, the two November fixes that make the firmware rollover workaround reach KGSL are only on `main` and carry no stable trailer, so 26.3.0 and 26.3.1 run the A830 without it. One chain line needs a qualifier: D12.67 says only a VPC typo fix among main's Oct–Nov A8xx fixes has a stable trailer, but the 1 GiB descriptor fix also has one; it is true only of the fixes not already released.
 
@@ -54,7 +54,6 @@ The finding that matters most for GTA V: a Turnip package built the way Mesa's A
 | WJD26 | An Android-platform Mesa build exports only `HMI` (`src/vulkan/vulkan-android.sym`), the HAL module symbol Android's loader looks up; an ICD-style loader cannot use it. | [doc] | src | [expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), "Invariants" | link 12; a Linux Turnip and an Android Turnip package are not interchangeable |
 | WJD27 | Mesa's route for a KGSL change: edit `tu_knl_kgsl.cc` only, behind a probe in `tu_knl_kgsl_load()`, keep msm untouched, and say in the merge request that it was tested on a device, since no CI job runs KGSL. | [doc] | report | [expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), "How to change it" | link 12; no Turnip patch is planned here |
 | WJD28 | Mesa reworked its extension generator on 20 Nov 2026 (`20781acc45e` "vulkan: Convert vk_extensions.py to use data classes", `3895a783982` "Drop beta extensions from vk_device_extension_table"); the allow-list mechanics of WJD20 need a re-read at any newer pin. | [doc] | src | [expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), "In flux at the pin" | link 12 |
-| WJD29 | Android 17 crashes libadrenotools on BTI (branch target identification), with fixes open or in draft on 3 Dec 2026. | [doc] | report | [expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), "In flux at the pin" | link 12 (link 10); another reason not to take One UI 9 / Android 17 while custom drivers are in use |
 
 ## Logic
 

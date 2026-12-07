@@ -432,7 +432,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Pitfalls | D12.136, D12.145 |
 | How to change it | **not cited yet**; staged as WJD27 |
 | How to check | D12.146 |
-| In flux at the pin | **not cited yet**; staged as WJD28, WJD29 |
+| In flux at the pin | **not cited yet**; staged as WJD28 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-14 |
 | Not covered | **not cited yet**; staged as WXO2 |
 

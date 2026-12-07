@@ -52,7 +52,6 @@ The two researcher notes behind report 13 add little the earlier slice (XG, XH, 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | KZL2 | Under a cap, `f7 repeat` and `f7 compare` on the 1 % low judge a three-valued number, so repeats and A/Bs must be judged on late-frame counts per minute (D7.14), and at least five cool sessions per arm are the least that give a usable spread. | KZD51, KZD52, KZD55, D7.30, L7.28 | link 7 |
-| KZL4 | The readings that would split CPU heat by thread and clock (cpufreq ceilings, `time_in_state`, per-thread CPU time) are readable from an unrooted shell on stock Android 16, so they can ride on O9.1's adb session without root, while pinning threads must stay inside the apps. | KZD17, KZD19, XGD17, D10.28 | link 10 |
 
 ## Open items
 

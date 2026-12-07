@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1693,
-  "logic": 204,
+  "data": 1670,
+  "logic": 201,
   "open": 147,
-  "checked_src": 840,
-  "checked_repo": 155,
+  "checked_src": 836,
+  "checked_repo": 151,
   "contradictions": 5
  },
  "slices": [
@@ -304,36 +304,9 @@
      "contradicts": []
     },
     {
-     "id": "QBD5",
-     "kind": "D",
-     "line": 20,
-     "text": "The per-process memory-map limit on the Fold 7 is 65,530 by inference, not read: Banana Native's log shows `/proc/sys/vm/max_map_count could not be read (open, errno 13): 65530, the kernel's default, assumed`",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/memory-maps/02-the-fold-7-limit.md`, section 1",
-     "belongs_to": "link 10, link 18: every \"of 65530\" in a Banana Native log is the app's assumption",
-     "links": [
-      10,
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "QBD7",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Banana Native's memory-map arena (upstream #776) works on the Fold 7: the 1 Dec test build `775548b` held 2,236 arena blocks at 95 s and refused none, about 4,500 maps saved; the process had 31,063 real maps (47.4 %)",
      "label": "[F7]",
      "labels": [
@@ -357,64 +330,9 @@
      "contradicts": []
     },
     {
-     "id": "QBD9",
-     "kind": "D",
-     "line": 22,
-     "text": "Kit: `f7 maps log` reads a Banana Native log's map counts without the lines that are not maps; `f7 maps limit --probe f7-maplimit` (`kit/tools/maplimit/maplimit.c`) measures the real limit without root; the probe has not run on the phone",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `kit/f7kit/maps.py`, `kit/tools/maplimit/`",
-     "belongs_to": "link 10: the way to close QBO3",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QBD10",
-     "kind": "D",
-     "line": 23,
-     "text": "Samsung's firmware server lists build `F966U1UESECZK2` (Android 17) for the SM-F966U1 (USC and XAA), read 3 Dec",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-04-merged-branches/README.md",
-       "section": "",
-       "heading": "Data",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/pool/data/events.json` (event `fw:sm-f966u1:USC:…`)",
-     "belongs_to": "link 10: the one-way update the owner holds off (D10.4, C10.1)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.1",
-      "D10.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QBD11",
      "kind": "D",
-     "line": 24,
+     "line": 21,
      "text": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) re-reads every cited project, pull request, page and feed and commits what changed; its daily run stays off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
      "label": "[doc]",
      "labels": [
@@ -440,7 +358,7 @@
     {
      "id": "QBD12",
      "kind": "D",
-     "line": 25,
+     "line": 22,
      "text": "Report 13 (4 Dec) says whether adb can read the GPU clock or its cap \"has never been tested\" and that the kit's \"not readable\" line comes from a test fixture (`kit/tests/test_tools.py` line 138 holds that fixture). The 3 Dec doctor run on the phone did read `gpuclk` Permission denied and `max_pwrlevel` / `thermal_pwrlevel` readable (QAD4, from the owner's bundle, not stored)",
      "label": "[doc]",
      "labels": [
@@ -468,7 +386,7 @@
     {
      "id": "QBD13",
      "kind": "D",
-     "line": 26,
+     "line": 23,
      "text": "Report 13: Perfetto's `power/gpu_frequency` event is opened to adb on Android 16 retail builds and Qualcomm's driver (Galaxy S25+ kernel source, not the Fold 7's) emits it at every clock change; whether it exists on the Fold 7's kernel, and whether the phone reports measured energy, are unread",
      "label": "[doc]",
      "labels": [
@@ -497,7 +415,7 @@
     {
      "id": "QBL3",
      "kind": "L",
-     "line": 32,
+     "line": 29,
      "text": "The GPU clock over adb is refused but the KGSL power levels are not; with Perfetto's event untested, a GameNative or Dolphin run still has no logged GPU clock",
      "from_chain": [
       "C11.5"
@@ -515,7 +433,7 @@
     {
      "id": "QBO1",
      "kind": "O",
-     "line": 38,
+     "line": 35,
      "text": "Why Steam did not answer Show CD key",
      "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
      "needs": "phone, adb",
@@ -524,7 +442,7 @@
     {
      "id": "QBO2",
      "kind": "O",
-     "line": 39,
+     "line": 36,
      "text": "Whether Valve's updated client gets past its web helper",
      "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
      "needs": "phone",
@@ -533,7 +451,7 @@
     {
      "id": "QBO3",
      "kind": "O",
-     "line": 40,
+     "line": 37,
      "text": "The Fold 7's real memory-map limit",
      "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
      "needs": "phone, adb",
@@ -542,7 +460,7 @@
     {
      "id": "QBO4",
      "kind": "O",
-     "line": 41,
+     "line": 38,
      "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
      "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
      "needs": "phone, adb",
@@ -30123,36 +30041,9 @@
      "contradicts": []
     },
     {
-     "id": "WED14",
-     "kind": "D",
-     "line": 46,
-     "text": "FEX's `HideHybrid` option (`217d039bb`, #5277, 3 Feb 2026, FEX-2603) hides big.LITTLE from the guest and defaults to true at the pin (`Config.json.in`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.9",
-       "heading": "",
-       "found_at_line": 159
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.9",
-     "belongs_to": "link 13 (link 10); x86 code on the 8 Elite's 2+6 cores sees one core type by default",
-     "links": [
-      10,
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WED15",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "FEX removed its old non-unixlib Windows path (`51c241d1f`, Aug), the syscall optimisation (`a6e74cdbe`, Aug), the `FEXInterpreter` binary (`37265b109`, Jul) and, after FEX-2611, `CONTEXT_ARM64_FEX_YMMSTATE` (`15f30601b`, 11 Nov), `ExitOnHLT` and the backend synchronous-fault path (`065ea01e1`).",
      "label": "[doc]",
      "labels": [
@@ -30178,7 +30069,7 @@
     {
      "id": "WED16",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
      "label": "[lead]",
      "labels": [
@@ -30206,7 +30097,7 @@
     {
      "id": "WED17",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "FEX-2610 (7 Oct 2026) brought CHPEv2 for WOW64 suspension and exceptions, the disk cache on by default under Steam, the software RDRAND/RDSEED fallback and AVX-VNNI; FEX-2611 (5 Nov) brought faster synchronous faults on ARM64EC, a `CheckCall` bounds fix, SERIALIZE, the SHA256 peephole, inline 128-bit division and `46acbde3c` (#6074, guest loads with unused results kept, by GameNative's author).",
      "label": "[doc]",
      "labels": [
@@ -30234,7 +30125,7 @@
     {
      "id": "WED18",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "`46acbde3c` (FEX #6074, merged 29 Oct 2026, in FEX-2611 and 2611.1) keeps guest loads whose only use was a dead flag calculation, because the load can fault and HotSpot relies on that fault for null checks (`4e1ad46b1`).",
      "label": "[doc]",
      "labels": [
@@ -30260,7 +30151,7 @@
     {
      "id": "WED19",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "FEX-2611.1 (`4f9c1f1e3`, 11 Nov 2026) is FEX-2611 plus 7 commits on a side branch: six cherry-picks from main (the disk-cache hash with SVE and AVX moved to the process hash, a CPUID crash and a forced assert on Windows, the volatile-metadata switch `0ec72ac1a`, a FEXRootFSFetcher fix) and its docs commit.",
      "label": "[doc]",
      "labels": [
@@ -30286,7 +30177,7 @@
     {
      "id": "WED20",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "Missing from any FEX-2611 or 2611.1 build, on the Windows path: WOW64 AVX (`5009290f7`), WOW64 fault-free synchronous signals (`5b5ac681f`), WOW64 syscall-result truncation (`07a51e7f6`, \"Fixes #6145\"), `int 0x81` on WOW64 (`63ff922e7`, 30 Nov), reserve-only allocations untracked (`ba800514b`) and the `NtTerminateProcess` race (`71444c94b`); none is in a release tag at the pin.",
      "label": "[doc]",
      "labels": [
@@ -30312,7 +30203,7 @@
     {
      "id": "WED21",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "FEX's disk-cache folder name hashes `FormatVersion` into its machine bucket (`MachineBucketData` in `DiskCache.cpp`), and the version is 42 in FEX-2611, 43 in FEX-2611.1 and 52 at the pin, so FEX-2611, 2611.1 and pin builds share no disk cache.",
      "label": "[doc]",
      "labels": [
@@ -30338,7 +30229,7 @@
     {
      "id": "WED22",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "Between FEX-2611 and the pin, what a guest reads from FEX's CPUID changed: CPUID faulting, a claimed FRED, CPU-count and APIC-ID fixes, leaf 4 hidden when emulating AMD, a moved AVX flag and exposed ARM ID registers (`05293166c`, `9e860a852`, `eb7a9f233`, `65da98d64`, `f00813de7`, `834c97656`, `505d2502e`).",
      "label": "[doc]",
      "labels": [
@@ -30364,7 +30255,7 @@
     {
      "id": "WED23",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "GameNative commit `c199d70` (PR #2552, 2 Dec 2026) changes `DefaultVersion.java`'s FEXCORE string and adds a manifest entry that downloads a `.wcp` from `downloads.gamenative.app`; the manifest names no source repository.",
      "label": "[doc]",
      "labels": [
@@ -30393,7 +30284,7 @@
     {
      "id": "WED24",
      "kind": "D",
-     "line": 56,
+     "line": 55,
      "text": "GameNative's creator has a public fork, github.com/utkarshdalal/FEX, with branches `main`, `code-cache-wow64-fixes` (open PR #6072), `ir-keep-unused-guest-loads` (merged as #6074) and per-release branches such as `FEX-2609_1`; the list was last updated 28–29 Oct 2026 and has no 2611 branch (read 3 Dec). Whether GameNative's `.wcp` packages are built from it is unknown.",
      "label": "[lead]",
      "labels": [
@@ -30419,7 +30310,7 @@
     {
      "id": "WED25",
      "kind": "D",
-     "line": 57,
+     "line": 56,
      "text": "On FEX PR #6150 (22 Nov 2026) GameNative's FEX author writes that their numbers come \"from our FEX-2611 based build carrying this same logic\" (extended-volatile-metadata ranges that take effect without listed instructions), that \"that build also carries a downstream patch that fences plain loads before metadata-forced TSO loads; upstream doesn't have that\", and that `ImageTracker.cpp` \"is only covered by our downstream CI on FEX-2611/2611.1\".",
      "label": "[doc]",
      "labels": [
@@ -30447,7 +30338,7 @@
     {
      "id": "WED26",
      "kind": "D",
-     "line": 58,
+     "line": 57,
      "text": "FEX had 16 open pull requests and 272 open issues on 3 Dec 2026. Open on the phone's path: #6150 (TSO ranges), #6072 (WOW64 code cache), #6081 (compile a guest entry once when threads miss together), #6040 (lookup-cache memory on demand), #6195 (RDSEED on Oryon).",
      "label": "[doc]",
      "labels": [
@@ -30473,7 +30364,7 @@
     {
      "id": "WED28",
      "kind": "D",
-     "line": 59,
+     "line": 58,
      "text": "Open FEX issues on SMC under Wine at the pin: #6197 (execute access violation at a called block's entry with several threads in executable pages, `libwow64fex`, 2 Dec), #6185 (DIRT 5 crash: `NtReadFile` into a page write-protected for SMC tracking), #6107 (Dark Souls II stutter from invalidation on `VirtualProtect` of unchanged code, ARM64EC), #6023 (the SMC write trap visible through `NtQueryVirtualMemory`), #6022 (stepping through a rewritten RWX buffer costs a fault and recompile per step).",
      "label": "[doc]",
      "labels": [
@@ -30501,7 +30392,7 @@
     {
      "id": "WED29",
      "kind": "D",
-     "line": 60,
+     "line": 59,
      "text": "Other open FEX issues on ARM64EC: #6015 (AION 2: misaligned x86 calls pass stack arguments one slot early), #6041 (Planet Zoo 2: recursive access violation in ntdll exception dispatch), #6098 (PGA TOUR 2K25: access violation or hang at course load, FEX-2607), #5946 (Wine leaks non-canonical pointers to x86-64 processes), #6164 (x64 hardware execute breakpoints disabled).",
      "label": "[doc]",
      "labels": [
@@ -30527,7 +30418,7 @@
     {
      "id": "WED30",
      "kind": "D",
-     "line": 61,
+     "line": 60,
      "text": "FEX's Windows modules (`Source/Windows`) had 116 commits dated 2026, mostly by Ryan Houdek (51) and Jacek Caban (19, WOW64 and ARM64EC against Wine's interfaces); the disk cache is mostly Pierre-Loup A. Griffais's (27 of 35 commits to `DiskCache.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -30553,7 +30444,7 @@
     {
      "id": "WEL1",
      "kind": "L",
-     "line": 67,
+     "line": 66,
      "text": "Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred].",
      "from_chain": [
       "C13.5",
@@ -30573,7 +30464,7 @@
     {
      "id": "WEL2",
      "kind": "L",
-     "line": 68,
+     "line": 67,
      "text": "On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred].",
      "from_chain": [
       "D13.17"
@@ -30590,7 +30481,7 @@
     {
      "id": "WEL3",
      "kind": "L",
-     "line": 69,
+     "line": 68,
      "text": "The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred].",
      "from_chain": [
       "D8.15"
@@ -30609,7 +30500,7 @@
     {
      "id": "WEO1",
      "kind": "O",
-     "line": 75,
+     "line": 74,
      "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
      "how": "Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1",
      "needs": "desk; phone for the file",
@@ -30618,7 +30509,7 @@
     {
      "id": "WEO2",
      "kind": "O",
-     "line": 76,
+     "line": 75,
      "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
      "how": "Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log",
      "needs": "desk; phone for the probe",
@@ -31187,36 +31078,9 @@
      "contradicts": []
     },
     {
-     "id": "WFD10",
-     "kind": "D",
-     "line": 44,
-     "text": "FEX's `HideHybrid` (`8bfa6b817`, 1 Feb 2026, message \"Required for Denuvo?\"; FEX-2603) defaults to true from its first commit; when set, `CPUIDEmu::SetupHostHybridFlag()` clears the hybrid flag and gives every core core 0's MIDR. At the pin it is marked `\"AffectsCodeGen\": \"false\"`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/12-recipes-and-pitfalls.md",
-       "section": "3.4",
-       "heading": "",
-       "found_at_line": 117
-      }
-     ],
-     "source_text": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.4",
-     "belongs_to": "link 13 (link 10); Denuvo-protected x86 code on the phone sees one uniform core type",
-     "links": [
-      10,
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WFD11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "Since `8ccc8dab4` (#5865, 28 Aug 2026, FEX-2609) every FEX option must carry `AffectsCodeGen`, and `FEXCore/Scripts/config_generator.py` asserts \"All config options must be marked if they affect codegen.\"; an option that changes generated code enters the disk-cache key.",
      "label": "[doc]",
      "labels": [
@@ -31242,7 +31106,7 @@
     {
      "id": "WFD12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "FEX's `VXar` IR op (`9d3c38866`, 12 Jul 2026, FEX-2608) is used for SHA1NEXTE only when the host supports SVE128 (`CTX->HostFeatures.SupportsSVE128` in `Crypto.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -31270,7 +31134,7 @@
     {
      "id": "WFD13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "FEX `4e1ad46b1` (29 Oct 2026; merge `46acbde3c`, #6074; in FEX-2611 and 2611.1) marks guest load ops `\"HasSideEffects\": true` in `IR.json` (`LoadMem`, `LoadMemTSO`, `VLoadVectorMasked` and others), so the dead-flag pass no longer removes a load that can fault; HotSpot's C1 null checks rely on that fault.",
      "label": "[doc]",
      "labels": [
@@ -31296,7 +31160,7 @@
     {
      "id": "WFD14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "FEX `604f0188f` (25 Nov 2026, by K1r0h, main only; merge `2498816b3`, #6169) lowers SHUFPS with both sources the same register and 32-bit elements as PSHUFD (`SHUFOpImpl`, `FEXCore/Source/Interface/Core/OpcodeDispatcher/Vector.cpp`); its message justifies it with same-register SHUFPS counts from a real executable and the hot block they formed \"under FEX on Android\".",
      "label": "[doc]",
      "labels": [
@@ -31325,7 +31189,7 @@
     {
      "id": "WFD15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "The SHUFPS change's companion `257703d10` (109 files) moves `FormatVersion` from 47 to 48 and every InstructionCountCI JSON's `BinaryCacheVersion` with it.",
      "label": "[doc]",
      "labels": [
@@ -31351,7 +31215,7 @@
     {
      "id": "WFD16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "FEX's `CodeSizeValidation` prints \"InstcountCI results have changed but the FEXCore::DiskCache::FormatVersion hasn't been updated!\" and deletes the update file when listings change without a version bump (`Source/Tools/CodeSizeValidation/Main.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -31377,7 +31241,7 @@
     {
      "id": "WFD17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "FEX's behaviour test for the SHUFPS change, `unittests/ASM/FEX_bugs/shufps_single_source.asm` (`b5a4954f2`, 26 Nov 2026), loads sixteen YMM registers from random data and needs `\"HostFeatures\": [\"AVX\"]`; its expected values come from x86 hardware.",
      "label": "[doc]",
      "labels": [
@@ -31403,7 +31267,7 @@
     {
      "id": "WFD18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "A FEX assembly test generated by running FEX proves nothing (the harness compares against the header), and a test whose host features the runner lacks counts as a pass.",
      "label": "[inferred]",
      "labels": [
@@ -31429,7 +31293,7 @@
     {
      "id": "WFD19",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "FEX `07a51e7f6` (20 Nov 2026, \"Fixes #6145\") changes `WowSyscallHandler::HandleSyscallImpl` (`Source/Windows/WOW64/Module.cpp`) to keep `ReturnRIP`, `ReturnRSP` and `ReturnRAX` as `uint32_t` and to cast the results of `WineUnixCall` and `Wow64SystemServiceEx` to `uint32_t`; its message: \"in some cases it can return garbage in the upper-bits. In particular the UnixCalls are a bit weird.\" No test was added.",
      "label": "[doc]",
      "labels": [
@@ -31455,7 +31319,7 @@
     {
      "id": "WFD20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "FEX's Windows-module fixes ship with no run-time test, since the MinGW tests that would cover them are only built in CI.",
      "label": "[doc]",
      "labels": [
@@ -31481,7 +31345,7 @@
     {
      "id": "WFL1",
      "kind": "L",
-     "line": 60,
+     "line": 59,
      "text": "Every watch item on the phone's FEX path depends on which build runs: the TSO-range and volatile-metadata switches behave differently in FEX-2611, 2611.1, GameNative's gn series and the pin. So no FEX option A/B in GTA V's container means anything until the container's FEX build is read (O13.5, WEO2) [inferred].",
      "from_chain": [
       "O13.5"
@@ -31500,7 +31364,7 @@
     {
      "id": "WFL2",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "A protected Windows program that probes reserved group-7 encodings for an invalid-instruction fault sees none on a 2611-based FEX (they run as SERIALIZE), and SecuROM's `repne bsf`/`bsr` faults; both are fixed only on main. Neither is shown to matter for GTA V; they are candidates if a protected launcher dies on an illegal instruction [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -31851,39 +31715,9 @@
      "contradicts": []
     },
     {
-     "id": "WGD5",
-     "kind": "D",
-     "line": 34,
-     "text": "The facts the note lists for an upstream FEX report the owner writes: the launcher's FEX build name and the upstream `git describe` it reports (CPUID leaf 0x40000001), its downstream patches and whether upstream FEX-2611, 2611.1 or main reproduces the fault; ARM64EC or WOW64; Proton, Wine and the GPU driver; the one switch that changes the result; the CPU part as FEX names it (\"Oryon-1\" for Qualcomm part 0x001); a cool start; logs without personal details; nothing from the game.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/fex/12-recipes-and-pitfalls.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 269
-      }
-     ],
-     "source_text": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 6",
-     "belongs_to": "link 13 (link 9); the FEX counterpart of the WineHQ and GameNative reports (B13.5, B8.3)",
-     "links": [
-      9,
-      13
-     ],
-     "chain_ids": [
-      "B13.5",
-      "B8.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WGD6",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "FEX pitfall: a private patch written for 2025 FEX can build at the pin and still be wrong if it lacks the `AffectsCodeGen` field or predates the November 2026 synchronous-fault path.",
      "label": "[inferred]",
      "labels": [
@@ -31909,7 +31743,7 @@
     {
      "id": "WGD7",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "On the owner's phone FEX runs inside GameNative's Wine as two Windows modules, `libarm64ecfex.dll` (64-bit code, ARM64EC) and `libwow64fex.dll` (32-bit code, WOW64); FEX's Linux user-mode side (FEXInterpreter, FEXServer, thunks) is not on that path but shares the core.",
      "label": "[doc]",
      "labels": [
@@ -31937,7 +31771,7 @@
     {
      "id": "WGD8",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "FEX converts every integer and boolean option from text with `strtoull` (`FEXCore::StrConv::Conv`, `FEXCore/Source/Common/StringConv.h`), and its JSON loader reads option values as text (`json_getValue` in `Source/Common/Config.cpp`), so a value written `true` reads as 0, false; only `1` turns a boolean option on.",
      "label": "[doc]",
      "labels": [
@@ -31964,7 +31798,7 @@
     {
      "id": "WGD9",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Under Wine FEX turns SVE off, so AVX always runs on 128-bit Neon (`Source/Windows/Common/CPUFeatures.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -31992,7 +31826,7 @@
     {
      "id": "WGD10",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "A FEX disk code cache is tied to its format version: one written by FEX-2611 is not reused by a later build.",
      "label": "[doc]",
      "labels": [
@@ -32018,7 +31852,7 @@
     {
      "id": "WGD11",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Extended volatile-metadata entries that give only a range or only a module add to an image's own metadata and change nothing in an image without it (upstream FEX at the pin).",
      "label": "[doc]",
      "labels": [
@@ -32044,7 +31878,7 @@
     {
      "id": "WGD12",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Each file of `expert/fex/` was written from the pinned FEX tree (`efe2bb7c6`) and then checked claim by claim by an independent second reader; file 05 had a second full pass. Statements not read in the source carry [inferred], [lead], [web], [doc] or [F7].",
      "label": "[doc]",
      "labels": [
@@ -32070,7 +31904,7 @@
     {
      "id": "WGD13",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "Two statements in `expert/fex/` about the phone's runs are older than the chain: file 09 section 6 says the Rockstar service ran on FEX defaults before patch 0006 (overturned by D8.16, L8.9), and the folder's claim that `FEX_SMCCHECKS=full` keeps write faults contradicts `kit/wine/README.md` (FEX's source agrees with the folder). The second reading did not catch the first.",
      "label": "[inferred]",
      "labels": [
@@ -32097,7 +31931,7 @@
     {
      "id": "WGL1",
      "kind": "L",
-     "line": 48,
+     "line": 47,
      "text": "On the phone a FEX Windows-module fault is likelier to show as a slow or stalled launcher than as a crash, since Wine absorbs FEX's faults in its own handlers; D8.15's slow service messages are of the shape the taxonomy predicts, though they were traced to SMC write faults, not to a FEX bug [inferred].",
      "from_chain": [
       "D8.15"
@@ -32115,7 +31949,7 @@
     {
      "id": "WGL2",
      "kind": "L",
-     "line": 49,
+     "line": 48,
      "text": "Every FEX switch typed into a GameNative container (S13.5's `FEX_EXP_VOLATILE=1`, any TSO or SMC A/B) must use `1` and `0`: `true` silently means off. Whether GameNative's own preset writer uses numbers is unread (WGO1) [inferred].",
      "from_chain": [
       "D8.16",
@@ -35343,36 +35177,9 @@
      "contradicts": []
     },
     {
-     "id": "WJD29",
-     "kind": "D",
-     "line": 57,
-     "text": "Android 17 crashes libadrenotools on BTI (branch target identification), with fixes open or in draft on 3 Dec 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 330
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), \"In flux at the pin\"",
-     "belongs_to": "link 12 (link 10); another reason not to take One UI 9 / Android 17 while custom drivers are in use",
-     "links": [
-      10,
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WJL1",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "No Mesa release up to 26.3.1 applies the firmware rollover workaround on KGSL, and its working form reaches a release only with 27.0 unless someone adds a trailer or picks it by hand; a Turnip built from `main` after 12 Nov 2026 is the only package that has it [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -35387,7 +35194,7 @@
     {
      "id": "WJL2",
      "kind": "L",
-     "line": 64,
+     "line": 63,
      "text": "D12.67's \"only a VPC typo fix has a stable trailer\" is true of main's Oct–Nov A8xx fixes that were not yet released: `5b2db4b8e3e` (the 1 GiB descriptor fix) also carries `Fixes:` and is already in 26.3.0 (D12.10), and the KGSL repair `baa85bd0782` carries one too (D12.66's staged fix).",
      "from_chain": [],
      "from_staged": [
@@ -35402,7 +35209,7 @@
     {
      "id": "WJL3",
      "kind": "L",
-     "line": 65,
+     "line": 64,
      "text": "The allow list uses the API level the package was built for, not the phone's: a strict Turnip package built below 35 hides `maintenance5`, `maintenance6` and `load_store_op_none` and so cannot run current DXVK (GTA V Legacy), and one built for 36 still hides `maintenance8` and `maintenance9`; `-Dandroid-strict=false` removes the filter [inferred from both sources].",
      "from_chain": [],
      "from_staged": [
@@ -35419,7 +35226,7 @@
     {
      "id": "WJL4",
      "kind": "L",
-     "line": 66,
+     "line": 65,
      "text": "A Turnip device loss in a GameNative game leaves only the KGSL reset status and errno; `MESA_VK_ABORT_ON_DEVICE_LOSS=1` in the container's environment would turn the first loss into an abort with a native backtrace, a cheaper first step than flushall for locating it [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -35436,7 +35243,7 @@
     {
      "id": "WJL5",
      "kind": "L",
-     "line": 67,
+     "line": 66,
      "text": "Under KGSL the phone has no GPU performance counters (WID6), so the ir3 statistics from pipeline executable properties are the only per-shader cost numbers a Turnip A/B can read, and they are proxies, not frame times [inferred].",
      "from_chain": [],
      "from_staged": [
@@ -35451,7 +35258,7 @@
     {
      "id": "WJO2",
      "kind": "O",
-     "line": 73,
+     "line": 72,
      "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
      "how": "Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28)",
      "needs": "phone, wireless adb",
@@ -50702,36 +50509,9 @@
      "contradicts": []
     },
     {
-     "id": "YRD11",
-     "kind": "D",
-     "line": 31,
-     "text": "`python3 kit/f7.py maps log <file>` prints OK, WATCH or DANGER from real maps against 65,530 (or the log's own limit, or `--limit N`): OK under 32,765 (50 %), WATCH 32,765 to 49,147, DANGER 49,148 or more (75 %), exiting with code 4 on DANGER; it takes out `[page size compat]` lines and says whether the arena refused blocks. At DANGER: save and restart the game, keep the log. In WATCH in the first minutes, prewarm is the likely cause: `DM_VK_PREWARM=0` under Extra environment.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/memory-maps/04-what-to-watch-and-measure.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 5
-      }
-     ],
-     "source_text": "[memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 1; `kit/f7kit/maps.py` line 196; `kit/f7kit/cli.py` lines 20 and 931",
-     "belongs_to": "link 18 and link 9",
-     "links": [
-      9,
-      18
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "YRL1",
      "kind": "L",
-     "line": 37,
+     "line": 36,
      "text": "Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
      "from_chain": [
       "D7.23"
@@ -50750,7 +50530,7 @@
     {
      "id": "YRL2",
      "kind": "L",
-     "line": 38,
+     "line": 37,
      "text": "On the Fold 7 with the arena, the driver's blocks and kgsl maps follow image views as well as pipelines (0.63 to 0.68 blocks a pipeline in prewarm, 1.13 to 1.19 after an area load), which fits the Odin 3's block jumps at area changes (YOD1). A single \"0.63 to 1.19 blocks a pipeline\" (FPS 06, 3.4) mixes the two phases.",
      "from_chain": [],
      "from_staged": [
@@ -50767,7 +50547,7 @@
     {
      "id": "YRL3",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
      "from_chain": [],
      "from_staged": [
@@ -50783,7 +50563,7 @@
     {
      "id": "YRO1",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
      "how": "One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran",
      "needs": "The phone, a cool start",
@@ -50792,7 +50572,7 @@
     {
      "id": "YRO2",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
      "how": "At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
      "needs": "The phone; a log with `DM_VK_MAPS_HIST` tables",
@@ -50801,7 +50581,7 @@
     {
      "id": "YRO3",
      "kind": "O",
-     "line": 47,
+     "line": 46,
      "text": "What prewarm costs in maps on the Fold 7",
      "how": "One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
      "needs": "The phone",
@@ -50810,7 +50590,7 @@
     {
      "id": "YRO4",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
      "how": "Upstream only: the replay never destroys pipelines",
      "needs": "Banana Native upstream",
@@ -68939,27 +68719,9 @@
      ]
     },
     {
-     "id": "KZL4",
-     "kind": "L",
-     "line": 55,
-     "text": "The readings that would split CPU heat by thread and clock (cpufreq ceilings, `time_in_state`, per-thread CPU time) are readable from an unrooted shell on stock Android 16, so they can ride on O9.1's adb session without root, while pinning threads must stay inside the apps.",
-     "from_chain": [
-      "D10.28"
-     ],
-     "from_staged": [
-      "KZD17",
-      "KZD19",
-      "XGD17"
-     ],
-     "belongs_to": "link 10",
-     "links": [
-      10
-     ]
-    },
-    {
      "id": "KZO1",
      "kind": "O",
-     "line": 61,
+     "line": 60,
      "text": "Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time",
      "how": "Twice, 60 s apart, in play: `adb shell 'P=$(pidof dev.nxnative.android.f7); cd /proc/$P/task && for t in *; do echo \"$t $(cat $t/comm) $(sed \"s/.*) //\" $t/stat | cut -d\" \" -f12,13,37)\"; done'` (user ticks, kernel ticks, last CPU; 0–5 performance, 6–7 prime). Expect the frame threads busy most of the time outdoors, on either cluster",
      "needs": "The phone, cool, game in front, adb",
@@ -68968,7 +68730,7 @@
     {
      "id": "KZO2",
      "kind": "O",
-     "line": 62,
+     "line": 61,
      "text": "Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after five minutes of play; `adb shell 'dumpsys batterystats --power-profile | grep -i -E \"cpu|cluster\"'`. Expect both to answer (KZD17); expect real per-step values only if Samsung measured them (KZD23)",
      "needs": "The phone, adb",
@@ -68977,7 +68739,7 @@
     {
      "id": "KZO3",
      "kind": "O",
-     "line": 63,
+     "line": 62,
      "text": "The watts of one busy core at each step on this phone, the 4.47 GHz prime step included",
      "how": "A one-thread load pinned from inside an app at two or three ceilings, read with `f7 bench --sample-s 1` (mean `power_w`, A B B A); no kit tool does it yet. Expect about 0.45 W (performance) and 0.85 W (prime) near 2 GHz if the tuner's table holds",
      "needs": "A build change (an app-side load), the phone",
@@ -68986,7 +68748,7 @@
     {
      "id": "KZO4",
      "kind": "O",
-     "line": 64,
+     "line": 63,
      "text": "Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points",
      "how": "Samsung's open-source kernel package for the Fold 7 (`sun.dtsi` and `sun-thermal.dtsi`); expected the same as the reference, as the S25 releases' GPU items matched (D11.48)",
      "needs": "The Fold 7 kernel package (O10.9)",
@@ -85614,65 +85376,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD4",
-     "kind": "D",
-     "line": 37,
-     "text": "gamegpu's Windows test of GTA V Enhanced (4 Mar 2025; Core i9-13900K, 32 GB, Windows 11, Max Ray Tracing, 1920x1080): 7 GB of video memory and 11 GB of system RAM in all (13 GB with an 8 GB card); \"The game can load up to 16 streams\"; \"Uses up to 12 threads as efficiently as possible\". No figures with ray tracing off.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "B. Linux and Windows proxies for Enhanced (x86, no CPU translation)",
-       "found_at_line": 122
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"B. Linux and Windows proxies for Enhanced (x86, no CPU translation)\"",
-     "belongs_to": "link 8; adds to D8.14 (Enhanced costs more CPU than Legacy); memory with ray tracing off is unknown",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D8.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TUD5",
-     "kind": "D",
-     "line": 38,
-     "text": "A user-submitted Windows run of GTA V Enhanced on HowManyFPS (2 Aug 2026; Core i7-8700, RTX 3050 6 GB, Windows 11, 1920x1080 custom preset, DLSS Quality plus FSR 3 frame generation, 5 min 38 s): 132 fps average and 95 fps 1 % low with generated frames counted, CPU 90 % on average, GPU 95 %, 5.1 of 6 GB video memory, 56 % of 32 GB RAM.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "B. Linux and Windows proxies for Enhanced (x86, no CPU translation)",
-       "found_at_line": 122
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"B. Linux and Windows proxies for Enhanced (x86, no CPU translation)\"",
-     "belongs_to": "link 8; adds to D8.14: even on a desktop CPU Enhanced keeps the CPU near full",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D8.14"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TUD6",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "— A search snippet links FSR and VSync settings to start-up crashes of GTA V Enhanced on a Steam Deck (ProtonDB); the report page was not opened, so device, settings and count are missing.",
      "label": "[lead]",
      "labels": [
@@ -85700,7 +85406,7 @@
     {
      "id": "TUD7",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "GameNative v1.4.1's settings text says In-Game Power Control is \"enabled on tested devices: AYN Odin 3, Retroid Pocket 6/Nova\", but its `DeviceGate.kt` lists only Retroid Pocket 6 and Retroid Pocket Nova as tested (an Odin 3 model constant is defined and not listed), and its comment says the list \"decides the defaults a fresh profile starts with, never whether a feature is available\" (`strings.xml` line 1258 and `DeviceGate.kt`, raw files at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -85728,7 +85434,7 @@
     {
      "id": "TUD8",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "GameNative v1.4.1 shows a launch tip: \"Use the Turnip Gen8 V25/V30 or MrPurple T26 driver if you are on an 8 Elite device.\" (`strings.xml`, `game_launch_tip_18`, raw file at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -85756,7 +85462,7 @@
     {
      "id": "TUD9",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "GameNative v1.4.1's FPS limiter with LSFG frame generation \"Caps the base rate. On-screen rate is the cap times the LSFG multiplier.\" (`strings.xml` line 463, raw file at tag v1.4.1, read 4 Dec 2026): a 30 cap at 2x shows 60.",
      "label": "[doc]",
      "labels": [
@@ -85786,7 +85492,7 @@
     {
      "id": "TUD10",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "GameNative v1.4.1 describes its LSFG frame generation as \"Only known to work on Adreno 6xx and above\" (`strings.xml`, `lsfg_description`, raw file at tag v1.4.1, read 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -85814,7 +85520,7 @@
     {
      "id": "TUD11",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "Android Authority (19 Aug 2026, read in an Internet Archive copy of 16 Nov 2026) says GameNative's CPU and GPU clock controls \"work on Samsung Galaxy devices as well as AYN and Retroid handhelds\"; its author saw the feature only on a Retroid Pocket G2 and does not say what a Galaxy phone can set.",
      "label": "[report]",
      "labels": [
@@ -85842,7 +85548,7 @@
     {
      "id": "TUD12",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "GameNative v1.4.1's FEXCore presets set `FEX_X87REDUCEDPRECISION=1` in Intermediate (the default), Performance, Extreme and Denuvo, and `0` in Stability and Compatibility (`FEXCorePresetManager.java` lines 23–78, raw file at tag v1.4.1, read 4 Dec 2026); FEX's own default is false (`Config.json.in` at the pin `efe2bb7`).",
      "label": "[doc]",
      "labels": [
@@ -85871,7 +85577,7 @@
     {
      "id": "TUD13",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "GameNative v1.4.1's Extreme preset is Performance plus `FEX_SMALLTSCSCALE=1` and `FEX_VOLATILEMETADATA=1`, and Denuvo is Extreme plus `FEX_SMCCHECKS=full` and `FEX_HIDEHYPERVISORBIT=1` (`FEXCorePresetManager.java` lines 55–78, tag v1.4.1); in FEX at the pin `efe2bb7` `SmallTSCScale` and `VolatileMetadata` already default to true and `HideHypervisorBit` to false (`FEXCore/Source/Interface/Config/Config.json.in`).",
      "label": "[doc]",
      "labels": [
@@ -85900,7 +85606,7 @@
     {
      "id": "TUD21",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "On the AYN Thor (GameNative 1.3.0, GTA V Legacy benchmark, a FEX build with exception counters) FEX read zero fast traps and zero continues per second and 35 SMC queries per second: GTA V has no exception storm for FEX patches to fix (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
      "label": "[other]",
      "labels": [
@@ -85926,38 +85632,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD23",
-     "kind": "D",
-     "line": 48,
-     "text": "In GameNative discussion #2173 (17 Oct 2026, Xiaomi 17T Pro, Steam copy of Legacy) the user's \"Activation Required\" screen was a matter of which Rockstar account was linked: \"the Rockstar account has to be the one linked to the Steam copy\"; the first start after installing the app also needed one more launch.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-measurements.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 20
-      }
-     ],
-     "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 8; a second cause to rule out beside D8.10 (no Steam key for the owner's copy); D1.21 says the owner's stand-in finds the right account linked, so it does not overturn D8.10",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D1.21",
-      "D8.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TUD25",
      "kind": "D",
-     "line": 49,
+     "line": 46,
      "text": "Native C++ `.asi` plugins (the Script Hook V kind an autodrive route needs) load in GTA V Legacy under Proton 11.0-1 ARM64EC with FEXCore, while ScriptHookVDotNet crashes (FEX issue #6118, 10 Nov 2026; Winlator Ludashi on a Snapdragon 7+ Gen 2, FEXCore 2610, Turnip 27.0.0-R2, DXVK 3.1.1-1-gplasync-arm64ec).",
      "label": "[other]",
      "labels": [
@@ -85983,7 +85660,7 @@
     {
      "id": "TUD27",
      "kind": "D",
-     "line": 50,
+     "line": 47,
      "text": "faux123's Turnip release notes (November 2026) say that from the release after v1.2.9, on Adreno 8xx, \"large buffers over 1 GiB no longer wrap to almost nothing\" when created through vkd3d-proton, named for Unreal Engine 5.5+ games in GameNative; GTA V is not named.",
      "label": "[doc]",
      "labels": [
@@ -86010,37 +85687,9 @@
      "contradicts": []
     },
     {
-     "id": "TUD28",
-     "kind": "D",
-     "line": 51,
-     "text": "On the AYN Thor (GTA V Legacy benchmark, TSO on, GPU at its top clock, core pin and helpers parked) switching Social Club's overlay renderer to software (libcef patch 4) gave 55.4 fps in pass 4 with 65 frames over 50 ms, against 52.5 fps and 401 with the overlay on the GPU: the overlay's GPU helper had competed with the game for the GPU (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`, raw file read 4 Dec 2026).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-translation-stack.md",
-       "section": "",
-       "heading": "GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026\"",
-     "belongs_to": "link 8; adds to D1.9 and TPD9 (staged): the Rockstar overlay costs GPU time and long frames, not only CPU; staged again as TVD1",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D1.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TUD29",
      "kind": "D",
-     "line": 52,
+     "line": 48,
      "text": "ntsync-android's `NTSYNC_SPIN_TAIL_US` (default 0, capped at 2000) spins the last microseconds before a wait's deadline instead of parking; on an idle Snapdragon 8 Elite (Android 15, 1 ms frame budget) it cut the overshoot from p50 106 us to 1.1 us and p99 132 us to 1.4 us; the README calls it a quiet-device optimisation that burns its tail in CPU each frame (GameNative/ntsync-android, branch master, `README.md`, raw file read 4 Dec 2026).",
      "label": "[8E]",
      "labels": [
@@ -86068,7 +85717,7 @@
     {
      "id": "TUD30",
      "kind": "D",
-     "line": 53,
+     "line": 49,
      "text": "The note gives the cost of `WINE_SLEEP0_THROTTLE=100,50`: a throttled thread may wake up to about 110 us later, and code that relies on a fast Sleep(0) turns coarser.",
      "label": "[doc]",
      "labels": [
@@ -86096,7 +85745,7 @@
     {
      "id": "TUD31",
      "kind": "D",
-     "line": 54,
+     "line": 50,
      "text": "GameNative's proton-wine release page for proton-11.0-3-20261130, read on 2 Dec 2026, says \"Built from commit: `c1c93ec`\", while report 11 and the README's corrections log give `adeddb9`; the feed dates that release late on 30 Nov, so the earlier value may come from an earlier run of the same tag.",
      "label": "[doc]",
      "labels": [
@@ -86124,7 +85773,7 @@
     {
      "id": "TUL1",
      "kind": "L",
-     "line": 60,
+     "line": 56,
      "text": "GameNative's Extreme preset runs as Performance: its two extra variables set what FEX already does by default, so an Extreme-against-Performance A/B measures nothing, and Denuvo differs from Performance only by full SMC checks and the hidden hypervisor bit.",
      "from_chain": [
       "D17.21"
@@ -86140,7 +85789,7 @@
     {
      "id": "TUL2",
      "kind": "L",
-     "line": 61,
+     "line": 57,
      "text": "Only Stability and Compatibility give full 80-bit x87, and both also turn vector TSO on, FEX's \"HUGE\" cost; so a GTA V picture or physics fault suspected of x87 precision is tested with a custom preset copied from Intermediate with `FEX_X87REDUCEDPRECISION=0`, not by switching presets, which changes TSO too. GTA V is x86-64 code whose floating point is mostly SSE, so the default's 64-bit x87 most likely touches little [inferred].",
      "from_chain": [
       "D13.57",
@@ -86969,37 +86618,9 @@
      "contradicts": []
     },
     {
-     "id": "TZD13",
-     "kind": "D",
-     "line": 33,
-     "text": "GameNative's tracker searched for \"GTA V\" on 2 Dec 2026: 18 results, all pull requests about the Rockstar launcher stand-in; no issue or discussion about GTA V frame rate, stutter, memory, an Adreno 830 crash or \"Activation Required\", and no maintainer statement on expected GTA V performance on the Snapdragon 8 Elite.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gtav-gamenative-state.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 213
-      }
-     ],
-     "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Dead ends\"",
-     "belongs_to": "link 8; adds to D8.9 (the owner's Activation Required has no upstream report yet)",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D8.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TZL1",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "On the Fold 7 GameNative's Power Control can do no more than Samsung's SDK levels, and if the SDK fails to start it silently runs a driver that does nothing; the logcat line \"Samsung device detected but Performance SDK not available\" is the tell, while \"initialized successfully\" proves only that nothing threw.",
      "from_chain": [
       "D17.27",
@@ -87017,7 +86638,7 @@
     {
      "id": "TZL2",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "A GTA V container made before GameNative had the Display Server setting runs on X11, not Gamescope, whatever the Adreno default says; read Display Server in Edit container before a run that assumes Gamescope's limiter.",
      "from_chain": [
       "D17.1"
@@ -87192,37 +86813,9 @@
      "contradicts": []
     },
     {
-     "id": "UCD6",
-     "kind": "D",
-     "line": 21,
-     "text": "GTA V Enhanced's stated PC minimum includes a 4 GB GPU (GTX 1630 or RX 6400 class), beside 8 GB of RAM and 105 GB on an SSD (system requirements as report 01 read them, Nov 2026, via a third-party requirements page).",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 139
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 8",
-     "belongs_to": "link 8; adds to D1.12 and YFD13 (staged: the 8 GB RAM minimum)",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D1.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UCL1",
      "kind": "L",
-     "line": 27,
+     "line": 26,
      "text": "On the Fold 7 Ocarina has no switch that keeps game speed at low frame rates: where a scene runs under the 20 fps step (the porch at 11–12 fps in the runs of 3–4 Dec), the game itself runs slow, so a floor test there measures slow motion as well as low fps.",
      "from_chain": [],
      "from_staged": [
@@ -90265,39 +89858,9 @@
      "contradicts": []
     },
     {
-     "id": "TPD9",
-     "kind": "D",
-     "line": 34,
-     "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy) the Social Club overlay's web renderer alone took 59 % of a fast core during a benchmark; the project's launcher therefore parks the Rockstar launcher and the Social Club helpers on the slow cores at low priority while the game runs (`GTA_SC_MASK`, default `07`). Read in tarikbc/gtav-android, `README.md` on `main`, opened 4 Dec 2026",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-gtav.md",
-       "section": "",
-       "heading": "Claims never sourced",
-       "found_at_line": 275
-      }
-     ],
-     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), \"Claims never sourced\"",
-     "belongs_to": "link 8; adds to D1.9 and D7.5 (a launcher-side CPU cost the Fold 7 has no small cores to park, D10.18)",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D1.9",
-      "D10.18",
-      "D7.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TPL1",
      "kind": "L",
-     "line": 40,
+     "line": 39,
      "text": "On this phone the kit's thermal fail can never fire: adb is refused the GPU clock (C11.5), so `gpu_fail` stays empty, and even with a clock it would only add a sentence. A heat rule for a GameNative run has to come from the CPU caps, the skin reading or the app's own log, as FPS 07's gap 3 proposes",
      "from_chain": [
       "C11.5",
@@ -90314,7 +89877,7 @@
     {
      "id": "TPO1",
      "kind": "O",
-     "line": 46,
+     "line": 45,
      "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
      "how": "Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it",
      "needs": "the video, or the phone and the owner's charger",
@@ -92008,37 +91571,9 @@
      "contradicts": []
     },
     {
-     "id": "UAD2",
-     "kind": "D",
-     "line": 25,
-     "text": "— The repository of GameNative's Rockstar launcher stand-in (GameNative/rgschost) answered HTTP 404 on 2 Dec 2026, so how the stand-in handles Enhanced, `GTA5_Enhanced.exe` and `-nobattleye` could not be read.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-gtav-enhanced.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 214
-      }
-     ],
-     "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Dead ends\"",
-     "belongs_to": "link 8; adds to D8.48 (GameNative has never run Enhanced)",
-     "links": [
-      8
-     ],
-     "chain_ids": [
-      "D8.48"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UAL1",
      "kind": "L",
-     "line": 31,
+     "line": 30,
      "text": "The F7 side-by-side GameNative build signs with the owner's own key, so its known-config requests carry a signing hash GameNative's server has not seen from the official app; whether the server still answers them is unknown, and a container made in the F7 app may start from the plain defaults [inferred].",
      "from_chain": [
       "D16.38",
@@ -92765,150 +92300,9 @@
    ],
    "lines": [
     {
-     "id": "KBD1",
-     "kind": "D",
-     "line": 26,
-     "text": "Galaxy Z Fold 7 storage comes as 256 GB, 512 GB or 1 TB of UFS 4.0, with no microSD slot on any model (report 01's spec table, from Samsung's and spec sites' pages)",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 278
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 6",
-     "belongs_to": "link 10; with D1.12 (Legacy 125 GB, Enhanced 105 GB), so all storage is internal",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D1.12"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KBD2",
-     "kind": "D",
-     "line": 27,
-     "text": "The Galaxy Z Fold 7 charges at 25 W wired (report 01's spec table)",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 278
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 6",
-     "belongs_to": "link 10; adds to HD18 (staged: 4,400 mAh, 215 g) and D5.53 (bypass needs a 25 W PPS charger)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KBD3",
-     "kind": "D",
-     "line": 28,
-     "text": "Samsung's Galaxy Z Fold 8 launched on 22 July 2026 (report 01)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 278
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 6",
-     "belongs_to": "link 10; dates the Fold 8 of D2.13, D5.33 and D17.45",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D17.45",
-      "D2.13",
-      "D5.33"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KBD4",
-     "kind": "D",
-     "line": 29,
-     "text": "One UI 8.5 (Android 16 QPR2) went to beta for the Fold 7 in March 2026, with a stable rollout after (report 01; no date given for the stable build)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 278
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 6",
-     "belongs_to": "link 10; adds to D10.9 (the One UI 8.5 build BP4A.251205.006); the owner's phone is still on One UI 8.0 (D10.1)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.1",
-      "D10.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "KBD5",
-     "kind": "D",
-     "line": 30,
-     "text": "Bluetooth Xbox, DualSense and DualSense Edge controllers work on the Fold 7, per Samsung community posts showing a DualSense Edge in use (report 01)",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 278
-      }
-     ],
-     "source_text": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 6",
-     "belongs_to": "link 10; no chain line on controllers",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KBD6",
      "kind": "D",
-     "line": 31,
+     "line": 26,
      "text": "XDA (May 2026): phones with the same chip can work well on one maker's Android and badly on another's; on a Galaxy Z Fold 5 (Snapdragon 8 Gen 2) on One UI 8.5, switching to Turnip `turnip_v26.2.0_b3` fixed the problem",
      "label": "[other]",
      "labels": [
@@ -92936,7 +92330,7 @@
     {
      "id": "KBD8",
      "kind": "D",
-     "line": 32,
+     "line": 27,
      "text": "GameNative v1.4.0 fixed game launches on ColorOS 17 (report 02)",
      "label": "[report]",
      "labels": [
@@ -92964,7 +92358,7 @@
     {
      "id": "KBD9",
      "kind": "D",
-     "line": 33,
+     "line": 28,
      "text": "Banana Native's Donkey Kong Bananza wiki page shows 6.3–8.1 GB resident on a 16 GB phone; the phone is not named in report 06 (needs the wiki page)",
      "label": "[lead]",
      "labels": [
@@ -92992,7 +92386,7 @@
     {
      "id": "KBD10",
      "kind": "D",
-     "line": 34,
+     "line": 29,
      "text": "Banana Native v0.3.43 brought RAM saver's Strong level, a texture-cache cap and a per-category `[mem] rss:` log line (its release notes, as reports 06 and 07 read them)",
      "label": "[doc]",
      "labels": [
@@ -93018,7 +92412,7 @@
     {
      "id": "KBD11",
      "kind": "D",
-     "line": 35,
+     "line": 30,
      "text": "Banana Native has a low-memory mode for Fire Emblem (`DM_VK_LOW_RAM`); it is not confirmed for Ocarina (report 06, from the Fire Emblem wiki page)",
      "label": "[doc]",
      "labels": [
@@ -93044,7 +92438,7 @@
     {
      "id": "KBD12",
      "kind": "D",
-     "line": 36,
+     "line": 31,
      "text": "Banana Native's Ocarina game note splits the memory: texture pools of 1,737 and 232 MiB, shader-code pools of 345 MiB (file-backed by default), driver Vulkan images about 1.6–3.6 GiB, guest heap about 2 GiB; report 07 does not name the device (needs the game note)",
      "label": "[lead]",
      "labels": [
@@ -93072,7 +92466,7 @@
     {
      "id": "KBD13",
      "kind": "D",
-     "line": 37,
+     "line": 32,
      "text": "Starting a New Game raises Ocarina's PSS from 2.7 to 5.3 GB (report 07, labelled measured; no device or runner named, needs its source)",
      "label": "[lead]",
      "labels": [
@@ -93100,7 +92494,7 @@
     {
      "id": "KBD16",
      "kind": "D",
-     "line": 38,
+     "line": 33,
      "text": "Turnip's shader compiler peaks at 0.9–2.7 GB for single Ocarina shaders, the mesh shader `73dc0b90c4082e43` at about 2.7 GB (report 07, labelled measured, from Anka's compile out-of-memory reports; device not named)",
      "label": "[lead]",
      "labels": [
@@ -93128,7 +92522,7 @@
     {
      "id": "KBD17",
      "kind": "D",
-     "line": 39,
+     "line": 34,
      "text": "DroidPlay Core PR #296: the game's memory is anonymous, so untouched pages go to compressed swap, which still sits in RAM; backing Ocarina's about 2 GB of texture pools (written once per area load) with a file on phones under 14 GiB stopped the low-memory killer ending one scene on 12 GB phones",
      "label": "[report]",
      "labels": [
@@ -93152,38 +92546,9 @@
      "contradicts": []
     },
     {
-     "id": "KBD18",
-     "kind": "D",
-     "line": 40,
-     "text": "Android's lmkd ranks the foreground app at score 0 and cached processes at 900 and above, kills background first, and acts on memory-pressure stall; its default threshold for a complete stall is 700 ms (`ro.lmk.psi_complete_stall_ms`, AOSP lmkd README)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/07-closing-open-challenges-banana-anka.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 226
-      }
-     ],
-     "source_text": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-     "belongs_to": "link 10; with D3.11 and D7.11 (the kills)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D3.11",
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KBD19",
      "kind": "D",
-     "line": 41,
+     "line": 35,
      "text": "Android Authority's test on a Galaxy S25 Ultra found no storage swap at all, and the total zram pool stayed at 16 GB whatever the RAM Plus setting",
      "label": "[8E]",
      "labels": [
@@ -93212,7 +92577,7 @@
     {
      "id": "KBD20",
      "kind": "D",
-     "line": 42,
+     "line": 36,
      "text": "Banana Native 0.3.43 fixed audio going silent after a permanent audio-focus loss on a dual-screen device (report 07, from the release notes)",
      "label": "[doc]",
      "labels": [
@@ -93240,7 +92605,7 @@
     {
      "id": "KBD22",
      "kind": "D",
-     "line": 43,
+     "line": 37,
      "text": "Report 10 says Android's app seccomp filter kills `rseq`, `openat2`, `faccessat2` and `futex_waitv` with SIGSYS. Bionic's lists (AOSP mirror `aosp-mirror/platform_bionic`, branch main: `libc/SYSCALLS.TXT`, `SECCOMP_ALLOWLIST_COMMON.TXT`, `SECCOMP_ALLOWLIST_APP.TXT`) hold none of the four (only the older `faccessat`), and `seccomp_policy.cpp` answers an unlisted call with `SECCOMP_RET_TRAP`, a SIGSYS: so Wine's fsync path (`futex_waitv`) cannot run in an app",
      "label": "[doc]",
      "labels": [
@@ -93269,7 +92634,7 @@
     {
      "id": "KBD23",
      "kind": "D",
-     "line": 44,
+     "line": 38,
      "text": "Report 10 says Google Play enforced 16 KB load-segment alignment for native libraries on 31 May 2026; it gives no source",
      "label": "[lead]",
      "labels": [
@@ -93297,26 +92662,9 @@
      ]
     },
     {
-     "id": "KBL2",
-     "kind": "L",
-     "line": 50,
-     "text": "Developer options › Disable child process restrictions keeps Android from trimming Wine's child processes but does nothing against the low-memory killer, which ends a foreground game for memory alone: on 12 GB phones the levers stay memory ones (RAM saver, file-backed pools)",
-     "from_chain": [
-      "D13.32",
-      "D3.11"
-     ],
-     "from_staged": [
-      "KBD18"
-     ],
-     "belongs_to": "link 10 (L3.18)",
-     "links": [
-      10
-     ]
-    },
-    {
      "id": "KBO1",
      "kind": "O",
-     "line": 56,
+     "line": 49,
      "text": "Which device KBD12, KBD13, KBD15 and KBD16's memory figures come from",
      "how": "Read Banana Native's Ocarina game note and Anka Native's compile reports when their pages can be opened",
      "needs": "a desk read",
@@ -97227,37 +96575,9 @@
    ],
    "lines": [
     {
-     "id": "KJD1",
-     "kind": "D",
-     "line": 19,
-     "text": "Report 06's storage budget for a Fold 7 without microSD: GTA V Legacy 125 GB; GameNative containers with Proton and FEX about 5–10 GB (an estimate); a Banana Native pack about 1 GB plus 2 GB of temporary space when prepared on the phone; the Ocarina copy's size unmeasured. It was written for the 256 GB model.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/06-switch-2-games-natively-alongside-windows-stack.md",
-       "section": "6.2",
-       "heading": "",
-       "found_at_line": 291
-      }
-     ],
-     "source_text": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2",
-     "belongs_to": "link 10; adds to D1.12 (the 16 GB phone is the 1 TB model)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D1.12"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KJD2",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "In Banana Native, removing a picked GPU driver deletes the app's own copy of it and the game goes back to the system driver (report 06, from Banana Native's documentation; not re-read in source).",
      "label": "[doc]",
      "labels": [
@@ -97282,23 +96602,6 @@
       "D3.22"
      ],
      "contradicts": []
-    },
-    {
-     "id": "KJL1",
-     "kind": "L",
-     "line": 26,
-     "text": "Storage is no constraint on the owner's 1 TB phone: GTA V Legacy or Enhanced, GameNative's containers and one Switch runner's pack fit together, so report 06's \"one pack per game, prepare on the PC\" rule is a choice there, not a need.",
-     "from_chain": [
-      "D1.1",
-      "D1.12"
-     ],
-     "from_staged": [
-      "KJD1"
-     ],
-     "belongs_to": "link 10",
-     "links": [
-      10
-     ]
     }
    ]
   },

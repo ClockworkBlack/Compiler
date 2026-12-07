@@ -72,7 +72,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. After every session: read the log | D18.226, D18.227 |
+| 1. After every session: read the log | D18.226, D18.227, D18.228, D18.229 |
 | 2. Once: measure the limit (about 5 minutes) | (the file as a whole) |
 | 3. Tests that would settle the open questions | (the file as a whole) |
 | 4. What does not work without root | (the file as a whole) |

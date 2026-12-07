@@ -1,6 +1,6 @@
 # research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
 
-> **Slice:** `research-fps-link8-01` · **Prefix:** `UA` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (marked `src` or `repo`)
+> **Slice:** `research-fps-link8-01` · **Prefix:** `UA` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 1 of 2) (marked `src` or `repo`)
 
 Almost everything in these eight sections is already in link 8 (the owner's copy, the launcher runs, the CD key, the full Steam client: D8.1, D8.9, D8.20, D8.21, D8.28, D8.48) or in links 1 and 7 (the Thor test, the crowd telemetry), or was staged by earlier slices (TQD2, XYD1, YFD13, YED8, YFD10, TSD7, TRD19). One new fact, read in GameNative's v1.4.1 code: the known-config service that Auto-apply known config uses is a POST to GameNative's server that carries the app's signing-certificate hash, a key-attestation chain and, where available, a Play Integrity token. Also new: the stand-in's own repository answers 404, so how it handles Enhanced cannot be read. The device ledger's "the owner's Android 17 Fold 7" is wrong: the phone runs Android 16.
 
@@ -22,7 +22,6 @@ Almost everything in these eight sections is already in link 8 (the owner's copy
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | UAD1 | GameNative's known-config lookup (`BestConfigService.kt` at tag v1.4.1, raw file read 4 Dec 2026, lines 37 and 137-156) is a POST to `api.gamenative.app/api/best-config` that adds the app's signing-certificate SHA-256, a key-attestation nonce and certificate chain when the phone gives one, and a Play Integrity token in the `X-Integrity-Token` header when one is obtained; the content of GTA V's known config was not obtained. | [doc] | src | [fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), "Dead ends" | link 17; adds to D17.29 (Auto-apply known config) |
-| UAD2 | — The repository of GameNative's Rockstar launcher stand-in (GameNative/rgschost) answered HTTP 404 on 2 Dec 2026, so how the stand-in handles Enhanced, `GTA5_Enhanced.exe` and `-nobattleye` could not be read. | [report] | report | [fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), "Dead ends" | link 8; adds to D8.48 (GameNative has never run Enhanced) |
 
 ## Logic
 

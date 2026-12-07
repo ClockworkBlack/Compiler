@@ -379,7 +379,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
 - **Labels used:** [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 20 data, 2 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 20 data, 1 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
@@ -589,7 +589,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
 - **Labels used:** [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 19 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 15 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link13-02.md
 
@@ -601,16 +601,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link16-01.md
 
 - **Title:** research/fps, link 16: GameNative's state note, its check, and three open-question lists
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link17-01.md
 
 - **Title:** research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
-- **Labels used:** [doc] [vendor] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-01.md
 
@@ -652,7 +652,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
@@ -671,9 +671,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link8-01.md
 
 - **Title:** research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link11-01.md
 
@@ -713,9 +713,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link10.md
 
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 19 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 13 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
@@ -776,9 +776,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link3.md
 
 - **Title:** research, link 3: report 06's coexistence checklist, manifest example and measurement plan
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link4.md
 

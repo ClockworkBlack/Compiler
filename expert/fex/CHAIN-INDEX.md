@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 13; not cited: 0.
-- Sections: 255; in the chain: 159; not cited yet: 96.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 96 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 162; not cited yet: 93.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 93 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -319,7 +319,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.6 Vectors, SVE and new x86 extensions | **not cited yet**; staged as VTD1, VTD2, VTD3, VTD4 |
 | · 3.7 Memory use | D13.294, D13.295 |
 | · 3.8 Threads and locks | **not cited yet**; staged as WED11 |
-| · 3.9 CPU-specific work, Oryon included | **not cited yet**; staged as WED12, WED13, WED14 |
+| · 3.9 CPU-specific work, Oryon included | **not cited yet**; staged as WED12, WED13 |
 | · 3.10 Debugging features in the core | **not cited yet**; staged as expert-fex-link13-11 |
 | · 3.11 Removals | **not cited yet**; staged as WED15, WED16 |
 | 4. The monthly releases | D13.147 |
@@ -346,11 +346,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as WFD5 |
 | 2. Map: kind of change → files → tests → exemplar | **not cited yet**; staged as expert-fex-link13-12 |
-| 3. Walk-throughs | **not cited yet**; staged as WFD10, WFD11, WFD12, WFD13 … |
+| 3. Walk-throughs | (inside it) |
 | · 3.1 Supporting a new instruction: SERIALIZE (f256d97dd, 19 Oct 2026, and bfad5d692, 9 Nov) | **not cited yet**; staged as WFD6, WFD7 |
 | · 3.2 Fixing a decode: repne bsf and repne bsr (059a623b4, 11 Nov 2026) | **not cited yet**; staged as WFD8 |
 | · 3.3 Fixing a flags bug: SHLD by the operand size (6646a5cc7, 25 Aug 2026) | **not cited yet**; staged as WFD9 |
-| · 3.4 Adding a configuration option: HideHybrid (8bfa6b817, 1 Feb 2026; merge 217d039bb, #5277) | **not cited yet**; staged as WFD10, WFD11 |
+| · 3.4 Adding a configuration option: HideHybrid (8bfa6b817, 1 Feb 2026; merge 217d039bb, #5277) | D13.298 |
 | · 3.5 Adding an IR op: VXar (9d3c38866, 12 Jul 2026) | **not cited yet**; staged as WFD12 |
 | · 3.6 Changing an IR op's properties: guest loads kept (4e1ad46b1, 29 Oct 2026; merge 46acbde3c, #6074) | **not cited yet**; staged as WFD13 |
 | · 3.7 Changing code generation: SHUFPS with one source (604f0188f and 257703d10, 25 Nov 2026; merge 2498816b3, #6169) | **not cited yet**; staged as WFD14, WFD15, WFD16 |
@@ -359,7 +359,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.10 A syscall fix: 32-bit ftruncate (c7b6231cd, 26 Feb 2026) | **not cited yet**; staged as WGD3 |
 | 4. A taxonomy of real fixes, 2025–2026 | **not cited yet**; staged as WGD1, WGD2, WGD3 |
 | 5. Checklist: a private FEX patch for the owner's build | D13.292, D13.293 |
-| 6. Checklist: the facts for an upstream bug report the owner writes | **not cited yet**; staged as WGD5 |
+| 6. Checklist: the facts for an upstream bug report the owner writes | D13.297 |
 | Invariants | **not cited yet**; staged as WFD11 |
 | Pitfalls | **not cited yet**; staged as WGD6 |
 | How to change it | **not cited yet**; staged as expert-fex-link13-13 |

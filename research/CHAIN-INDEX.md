@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 199; not cited yet: 68.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 59 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 200; not cited yet: 67.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -34,7 +34,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59 |
 | · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | D7.190 |
 | · 5. "Massively downgrading": what you can and can't cut | D1.32 |
-| · 6. Galaxy Z Fold 7 specifics (verified) | **not cited yet**; staged as HD18, KBD1, KBD2, KBD3 … |
+| · 6. Galaxy Z Fold 7 specifics (verified) | D10.181, D10.182, D10.183, D10.184 |
 | · 7. Alternatives that are usually better | D1.20, M1.4 |
 | Recommendations | D1.20 |
 | · Step-by-step "best route" for GTA V on a Galaxy Z Fold 7 (GameNative, most aggressive downgrade) | (by its parent section) |
@@ -216,7 +216,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. What to build (ranked) | **not cited yet**; staged as UBD6 |
 | 6. One system for everything | (inside it) |
 | · 6.1 Architecture changes to report 05's tool | **not cited yet**; staged as research-link1 |
-| · 6.2 Coexistence checklist (Fold 7) | D3.51 |
+| · 6.2 Coexistence checklist (Fold 7) | D3.51, D10.185 |
 | · 6.3 Manifest example | D7.163 |
 | · 6.4 GTA V regression check (after the Switch-side set-up) | **not cited yet**; staged as research-nolink |
 | 7. Measurement plan (Fold 7) | **not cited yet**; staged as research-link3 |
@@ -237,7 +237,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2, D18.218 |
 | · 3.2 Driver path | D3.55 |
-| · 3.3 Memory on 12 GB | D3.52, D3.53 |
+| · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186 |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
 | · 3.6 Frame generation and upscaling | D2.71 |
