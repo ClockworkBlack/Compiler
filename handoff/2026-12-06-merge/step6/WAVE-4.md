@@ -16,3 +16,19 @@
 **Read from the reports only.** No upstream source trees (`~/.cache/expert-src`) and no Banana Native or GameNative source are in this container, so lines resting on Mesa, DXVK, AOSP or Banana Native code were checked against the reports and step 5's records; some agents read public READMEs and review pages on the web, read-only, where the proxy allowed (gsmarena.com, techadvisor.com, hothardware.com and git.eden-emu.dev were refused). Each row says which.
 
 **Cost.** 17 agents of 157k to 278k tokens each (MEASURED, completion notices); weekly 78 % (17:27 UTC) to 80 % (17:36 UTC, with 15 of 17 done) and 81 % (17:37 UTC, wave 4b launched at 17:36), MEASURED, with the lead's own work: about 0.13 point an agent, as in waves 1–3.
+
+## Wave 4b: W4-18 to W4-34 (links 5–11, D5.473 to D11.32)
+
+Launched at 17:36 UTC after a plan reading of 80 % (MEASURED) and the gate (80 + 2.4 ≤ 93, ESTIMATED).
+
+**Plants:** 34 of 34 caught (MEASURED), 33 as `wrong` and one as `partly` with the source's figure named.
+
+**Verdicts on the 557 real lines** (MEASURED): 454 ok, 84 partly, 5 wrong, 2 stale, 3 unsure, 9 unreadable. The 103 not ok are in [flagged-W4b.tsv](flagged-W4b.tsv); none is applied yet.
+- Wrong (real lines): D5.476 and D5.477 (cite report 06 section 6; their kernel facts were read in the battery-driver mirror on 7 Dec), D5.494 ("Android 16" has no source), D7.85 (its "Refines L7.39" mark describes D7.86; its Source holds none of the readings), D10.238 (its Source is raw Gemini output, which says the opposite; the line was staged from Linux v6.6's cpufreq.c).
+- Stale: D10.30 (answered by D10.57 and D11.107), D11.1 (L11.26 and D11.107: this phone runs revision 2).
+- Unreadable: Banana Native v0.3.54 docs (D7.150–D7.152), GameNative and proton-wine code (D8.16, D8.52), the workflow logs and build refs (D6.26), the 3 Dec bundle and chat (D10.59, D10.60, D10.63): none is in this container.
+- The partly lines are again mostly Source cells that miss the evidence file or fold record holding the figure, missing [inferred], [F7-other] or [doc] labels, and cites of replaced lines without their marks.
+
+**Upstream trees.** From wave 4d on, Mesa, FEX, DXVK and Dolphin are in `~/.cache/expert-src` at the pins of `expert/pins.json` (cloned with `expert/tools/fetch_sources.sh`, 916 MB, at 17:43 UTC), and the brief says to read code claims there. The lines of waves 4a–4c that were checked from the reports only, or left unsure for want of a tree, go to the fixers with the trees.
+
+**Scratch files.** From wave 4 on, the checkers' `tmp/` folders are left out of the repository ([.gitignore](.gitignore)): some held read-only copies of upstream files fetched for a check.

@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D13.117	ok	expert/fex/09 section 5; src: fex Source/Windows/WOW64/Module.cpp:547-571,668-682 at the pin	none	none
