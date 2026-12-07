@@ -456,7 +456,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - **Labels used:** [8E] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
@@ -512,7 +512,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
 - **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 11 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link16.md
 

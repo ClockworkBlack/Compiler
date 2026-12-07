@@ -1,6 +1,6 @@
 # expert/dxvk, link 14: reading DXVK 2.4.1 against the pin, the gplasync fork, and upstream's change recipes
 
-> **Slice:** `expert-dxvk-link14-12` · **Prefix:** `VP` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 12 of 15)
+> **Slice:** `expert-dxvk-link14-12` · **Prefix:** `VP` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 12 of 15)
 >
 > **Folded into the chain on 5 Dec 2026:** VPD1 is chain D14.67 (the commit counts of dxbc-spirv were not re-read and are left out), VPD2 D14.68, VPD3 D14.69, VPD4 D14.70 (the count of 90 keys is left out: a count here found a different number), VPD5 D14.71, VPD6 D14.72, VPD7 D14.73, VPD8 D14.74, VPD9 D14.75, VPD11 D14.76, VPD12 D12.335, VPD13 D14.77 (the claim of a device-creation failure was not found in the commits or the code, so only the commits, the release and the code's own comment are folded), VPD14 D14.78 and VPD15 D14.79. VPL1 is L14.28, VPL2 L14.29, VPL3 L14.30 (its `DXVK_SHADER_CACHE=0` alternative is dropped, as 2.4.1 does not read it) and VPO1 is O14.14. Not folded: VPD10 (the profile patterns' regex mode; D14.30 already holds that GTA5.exe matches and Enhanced's executable has none). The sections "Invariants", "Pitfalls", "In flux at the pin", "Terms", "Not covered" (its open item is O14.14) and dxvk/12 sections 2, 4 and 5 are cited from M22.4.
 
@@ -35,7 +35,6 @@ These sections say what of today's DXVK does not hold for GameNative's 2.4.1-gpl
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| VPD10 | Every one of DXVK's 261 profile patterns compiles under libstdc++'s `std::regex` in extended, case-insensitive mode at the pin; the patterns anchor on `\\` and end in `\.exe$`, so `GTA5.exe` in any folder matches and `GTA5_Enhanced.exe` does not. | [doc] | report | [expert/dxvk/12](../../expert/dxvk/12-recipes-and-pitfalls.md), section 4 | link 14; matches D14.30 |
 
 ## Logic
 

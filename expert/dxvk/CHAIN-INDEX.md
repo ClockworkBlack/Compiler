@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 144; not cited yet: 136.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 136 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 156; not cited yet: 124.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 124 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -322,10 +322,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. The option reference | D14.333, D14.334, D14.335 |
 | 8. Logs | D14.336, D14.337, D14.338, D14.339 |
 | 9. Debug modes and tools | **not cited yet**; staged as VND28, VND29 |
-| 10. Debugging method under DXVK's rules | **not cited yet**; staged as VND30 |
+| 10. Debugging method under DXVK's rules | D14.425 |
 | 11. Testing: what exists, and how changes are checked | **not cited yet**; staged as VOD1 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-11 |
-| Pitfalls | **not cited yet**; staged as VOD2 |
+| Pitfalls | D14.426 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-11 |
 | How to check | **not cited yet**; staged as expert-dxvk-link14-11 |
 | In flux at the pin | **not cited yet**; staged as VOD3 |
@@ -342,16 +342,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as VOD4 |
 | 2. Map of the instruments | **not cited yet**; staged as VOD5 |
-| 3. The releases, one table each | **not cited yet**; staged as VOD10, VOD11, VOD12, VOD13 … |
-| · v2.5 (tag 56b7c8cd, 11 Nov 2024) | **not cited yet**; staged as VOD6 |
-| · v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives | **not cited yet**; staged as VOD7, VOD8 |
-| · v2.7 (tag 54e9c1ba, 5 Jul 2025) | **not cited yet**; staged as VOD9 |
+| 3. The releases, one table each | (inside it) |
+| · v2.5 (tag 56b7c8cd, 11 Nov 2024) | D14.427, D14.428 |
+| · v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives | D14.429, D14.430 |
+| · v2.7 (tag 54e9c1ba, 5 Jul 2025) | D14.431 |
 | · v3.0 (tag 97fe0c66, 23 Jun 2026; release page 25 Jun) | **not cited yet**; staged as VOD10 |
 | · v3.1 (tag 70d7508c, 26 Aug 2026) | **not cited yet**; staged as VOD11 |
 | · v3.2 (tag 1011dd97, 26 Nov 2026) | **not cited yet**; staged as VOD12, VOD13 |
-| 4. The architecture story, and what to unlearn | **not cited yet**; staged as VOD14 |
-| 5. After 3.2, up to the pin | **not cited yet**; staged as VOD15 |
-| 6. Open pull requests and issues [web] | **not cited yet**; staged as VOD16, VOD18 |
+| 4. The architecture story, and what to unlearn | D14.432 |
+| 5. After 3.2, up to the pin | D14.433 |
+| 6. Open pull requests and issues [web] | D14.434 |
 | 7. Who works on what | D14.182 |
 | 8. The shader compiler's own history | D14.67 |
 | 9. Watch list for the phone's path | D14.47, D14.48, D14.49, D14.93 |
@@ -377,15 +377,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | D14.74 |
 | 2. Map of the recipes | **not cited yet**; staged as expert-dxvk-link14-12 |
 | 3. Adding a configuration option | D14.75 |
-| 4. Adding a per-game profile entry | **not cited yet**; staged as VPD10 |
+| 4. Adding a per-game profile entry | D14.435 |
 | 5. A game workaround in a front end | **not cited yet**; staged as expert-dxvk-link14-12 |
 | 6. A mapping or lifetime bug | D14.76 |
 | 7. Using an optional Vulkan feature | D12.335 |
 | 8. A driver workaround | D14.77 |
 | 9. A shader-compiler fix | D14.78, D14.79 |
 | 10. A presenter fix | **not cited yet**; staged as VQD1 |
-| 11. A CS-thread or queue-thread change | **not cited yet**; staged as VQD2, VQD3 |
-| 12. What broke in 2025–2026: a taxonomy | **not cited yet**; staged as VQD4, VQD5, VQD6 |
+| 11. A CS-thread or queue-thread change | D14.436 |
+| 12. What broke in 2025–2026: a taxonomy | D14.437, D14.438, D14.439 |
 | 13. Commit conventions, as the log shows them | **not cited yet**; staged as expert-dxvk-link14-13 |
 | 14. Checklist: before handing a DXVK patch to the owner | **not cited yet**; staged as expert-dxvk-link14-13 |
 | 15. Checklist: reviewing someone else's DXVK patch | **not cited yet**; staged as expert-dxvk-link14-13 |

@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 882,
-  "logic": 96,
+  "data": 859,
+  "logic": 93,
   "open": 147,
-  "checked_src": 440,
-  "checked_repo": 66,
+  "checked_src": 428,
+  "checked_repo": 65,
   "contradictions": 5
  },
  "slices": [
@@ -17294,38 +17294,9 @@
      "contradicts": []
     },
     {
-     "id": "VND30",
-     "kind": "D",
-     "line": 41,
-     "text": "DXVK's debugging order (its AGENTS.md): reproducer first, bisect if a regression, then a report filed by a human through `.github/ISSUE_TEMPLATE/bug_report.yml`, whose required tick box says the description is not a pasted language-model answer; when bisecting builds, test with `DXVK_SHADER_CACHE=0`, as two dirty builds can share a version string.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/10-config-debugging-testing.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 253
-      }
-     ],
-     "source_text": "[expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 10",
-     "belongs_to": "link 14; refines D14.34 and B14.7: a session may not draft the report text",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "B14.7",
-      "D14.34"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VNO1",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "Whether GTA V Legacy sizes its texture streaming from DXGI's `DedicatedVideoMemory` (which `dxgi.maxDeviceMemory` lowers) or from `QueryVideoMemoryInfo()` (which it does not)",
      "how": "One run with S14.4 against one without, from cool starts, reading DXVK_HUD's memory item for the same route; or a source-level reading of what DXVK's DXGI is asked, with `DXVK_LOG_LEVEL=trace` if those calls trace",
      "needs": "phone, GTA V in gameplay",
@@ -17334,7 +17305,7 @@
     {
      "id": "VNO2",
      "kind": "O",
-     "line": 53,
+     "line": 52,
      "text": "Whether DXVK's first info log on the phone prints Qualcomm's driver as 0.800.39 (as computed) and whether the Turnip heap's GiB figure is mangled by the format",
      "how": "S14.1's run on each driver",
      "needs": "phone, a Direct3D 11 program on DXVK",
@@ -17727,37 +17698,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD2",
-     "kind": "D",
-     "line": 37,
-     "text": "`findProfile()` in DXVK (`src/util/config/config.cpp`) catches only `std::bad_alloc`, so a profile pattern that throws `std::regex_error` escapes, and for DXGI `createDxgiFactory()` catches only `DxvkError`: start-up then fails for every program no earlier entry matches. Such a pattern (`7b2c3c2d`, 1 Jun 2026) was replaced the next day and reached no release.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/10-config-debugging-testing.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 284
-      }
-     ],
-     "source_text": "[expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), \"Pitfalls\"",
-     "belongs_to": "link 14; a self-built or snapshot DXVK from between releases can carry such a break; prefer tagged builds for C14.4's arms",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VOD3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "DXVK's `AGENTS.md` arrived on 1 Dec 2026 (`626ca91f`, after v3.2, in no release); five commits of Oct–Nov 2026 carry AI co-author trailers that it now forbids.",
      "label": "[doc]",
      "labels": [
@@ -17783,39 +17726,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD4",
-     "kind": "D",
-     "line": 39,
-     "text": "`DXVK_ASYNC` was never in upstream DXVK; it belongs to forks such as dxvk-gplasync. Anything about `DXVK_STATE_CACHE`, `.dxvk-cache` files, `DXVK_FRAME_RATE` or the `src/dxbc/` and `src/dxso/` compilers is wrong at the pin.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 1",
-     "belongs_to": "link 14; matches D17.19 and L14.13: no async on 3.1.1 or 3.2 arms of C14.4",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4",
-      "D17.19",
-      "L14.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VOD5",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "Commits per DXVK release, no merges, at the pin: v2.4.1..v2.5 460, v2.7..v3.0 898, v3.1..v3.2 274, v3.2..pin 16 (`git log --no-merges --oneline`). v3.0's range took almost a year (July 2025 to June 2026).",
      "label": "[doc]",
      "labels": [
@@ -17839,126 +17752,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD6",
-     "kind": "D",
-     "line": 41,
-     "text": "DXVK v2.5 (tag 11 Nov 2024) brought the new page allocator (`5efaa06c`), one present per frame whatever the sync interval (`c678e8c8`), D3D11 staging throttling (`bdf4cb76`, `d4f25c81`) and, by its notes, \"changes to improve performance on certain mobile GPUs (PR #4358)\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "v2.5 (tag 56b7c8cd, 11 Nov 2024)",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), \"v2.5 (tag 56b7c8cd, 11 Nov 2024)\"",
-     "belongs_to": "link 14; refines D14.21, D14.41 (the PR #4358 mobile change is unread [lead])",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.21",
-      "D14.41"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VOD7",
-     "kind": "D",
-     "line": 42,
-     "text": "DXVK's tiler hint was added for Turnip only (`4a92b92f`, 5 Feb 2025), extended to more drivers (`ac17d5f9`) and then to proprietary ones, Qualcomm's included (`60bf1f9e`, 24 Feb 2025, \"Not like it really hurts anyone.\"); all first in v2.6. The secondary-command-buffer recording (`00299b26`), `dxvk.tilerMode` (`821386ae`) and the flush heuristic (`80fb7e22`) also arrived in 2.6.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives",
-       "found_at_line": 72
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), \"v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives\"",
-     "belongs_to": "link 14; refines D14.5 with dates; none of it is in 2.4.1-gplasync (D14.22)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.22",
-      "D14.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VOD8",
-     "kind": "D",
-     "line": 43,
-     "text": "DXVK 2.6's release notes say it fixes a 2.5 UMA memory regression that hit Qualcomm's proprietary driver, adding \"This does not mean that DXVK will officially support Android\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives",
-       "found_at_line": 72
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), \"v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives\"",
-     "belongs_to": "link 14; a 2.5.x build is a poor arm on Qualcomm's driver; refines D14.23 and D14.34",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.23",
-      "D14.34"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VOD9",
-     "kind": "D",
-     "line": 44,
-     "text": "DXVK v2.7's state-cache removal (`57d5a1e4`) gives as its reason that \"everyone (bar some unsupported Android drivers) supports GPL\"; v2.7 also added budget enforcement and eviction on discrete GPUs (`6a785068`) and reworked the D3D11 render-pass submission heuristic for tilers (`a1456344`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "v2.7 (tag 54e9c1ba, 5 Jul 2025)",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), \"v2.7 (tag 54e9c1ba, 5 Jul 2025)\"",
-     "belongs_to": "link 14; the phone's own driver is such a driver (D14.8); refines L14.5 and L14.6",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.8",
-      "L14.5",
-      "L14.6"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VOD10",
      "kind": "D",
-     "line": 45,
+     "line": 39,
      "text": "DXVK v3.0's tiler and Qualcomm changes, with first releases: image barriers kept in tiler mode (`fd704f42`, Jan 2026), mapped allocations re-routed to cached memory on tilers (`e3d3f69f`, Apr 2026), the flush-drop heuristic back (`c276b56b`), and immediate constant buffers lowered on every driver outside a Mesa list, Qualcomm's included and Turnip not (`5264dcaa`, Sep 2025); all in v3.0, none in 2.4.1.",
      "label": "[doc]",
      "labels": [
@@ -17987,7 +17783,7 @@
     {
      "id": "VOD11",
      "kind": "D",
-     "line": 46,
+     "line": 40,
      "text": "DXVK v3.0.1 turned secondary command buffers off on desktop GPUs (`8b751b0b`); v3.0.2 added `DXVK_DEBUG=hang` (`c8117237`); v3.1 records every render pass on tilers into secondaries (\"Allows us to modify render area for trivial passes\", `d92226b6`, Aug 2026) and marks ARM64EC entry points hot-patchable (`DXVK_HOTPATCHABLE`).",
      "label": "[doc]",
      "labels": [
@@ -18014,37 +17810,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD12",
-     "kind": "D",
-     "line": 47,
-     "text": "DXVK v3.2 (`02e2028c`, 21 Oct 2026): on a unified-memory adapter, `QueryVideoMemoryInfo()` for the non-local segment group returns the device-local budget too (\"Unreal Engine decided that not having a non-local heap equates running on a 15-year old Intel IGP\"); before 3.2 a phone with no non-local heap got a non-local budget of 0.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "",
-       "heading": "v3.2 (tag 1011dd97, 26 Nov 2026)",
-       "found_at_line": 139
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), \"v3.2 (tag 1011dd97, 26 Nov 2026)\"",
-     "belongs_to": "link 14; refines D14.13: what a game reads as shared budget differs between 2.4.1-gplasync and a 3.2 arm",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VOD13",
      "kind": "D",
-     "line": 48,
+     "line": 41,
      "text": "DXVK v3.2 holds the ARM64X cross file (`7dd5edc1`, 17 Sep 2026), present timing, Reflex rewritten, the legacy frame limiter and latency trackers removed (`e7162359`, `a248e216`), eviction keeping one chunk free (`9c51dd8b`) and xlib removed (`aabbf004`).",
      "label": "[doc]",
      "labels": [
@@ -18071,64 +17839,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD14",
-     "kind": "D",
-     "line": 49,
-     "text": "DXVK's requirements and frame limits across versions: 2.4.1 asked Vulkan 1.3 (`apiVersion` 1.3.0 in `dxvk_instance.cpp`), robustness2 and swapchain; frame limits went from `DXVK_FRAME_RATE` and `util_fps_limiter` (2.4.1) to `dxvk.maxFrameRate` with front-end fallbacks paced in the presenter (3.0, 3.2); a latency tracker with `dxvk.latencySleep` came in 2.6, was removed and re-added within 3.0, and is gone in 3.2.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 154
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 4",
-     "belongs_to": "link 14; context for C14.4's arms and L14.13",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4",
-      "L14.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VOD15",
-     "kind": "D",
-     "line": 50,
-     "text": "The 16 DXVK commits after v3.2 to the pin (in no release) include `94c9033e` (tiler render flags no longer overwritten), `736e80be` (queue threads started only after their members are initialised; fixes #6092, a start-up race), three dxbc-spirv bumps and `2fd91e36` (D3D8 batching dropped).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 176
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 5",
-     "belongs_to": "link 14; a 3.2 build lacks the tiler flag fix and the start-up race fix",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VOD16",
      "kind": "D",
-     "line": 51,
+     "line": 42,
      "text": "Open DXVK PR #5929, \"Nuke descriptor buffer path\", a draft by the maintainer (25 Sep 2026), would remove the descriptor-buffer binding model, which 3.0's notes called deprecated.",
      "label": "[doc]",
      "labels": [
@@ -18155,37 +17868,9 @@
      "contradicts": []
     },
     {
-     "id": "VOD18",
-     "kind": "D",
-     "line": 52,
-     "text": "DXVK issues on Turnip and Adreno, read 3 Dec 2026: #6022 (Hedgehog Engine 2 games on Turnip, UNORM8 halfway rounding; closed 3 Nov 2026, the reporter's workaround subtracts 1/127500), #6077 (AC Syndicate missing terrain, Adreno 7xx through Winlator; closed 27 Nov 2026); a search for \"turnip\" gave 44 issues. Android reports are accepted and sometimes fixed, while 2.6's notes say Android is not officially supported.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/11-bleeding-edge-2026.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 203
-      }
-     ],
-     "source_text": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 6",
-     "belongs_to": "link 14; refines D14.34",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.34"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VOD19",
      "kind": "D",
-     "line": 53,
+     "line": 43,
      "text": "Of DXVK's 901 commits in 2026 (to the pin), Philip Rebohle wrote 688, Robin Kertels 82 and WinterSnowfall 40; ARM64X is Arkadiusz Hiler's, the ARM64EC hot-patch attribute Jacek Caban's.",
      "label": "[doc]",
      "labels": [
@@ -18211,45 +17896,9 @@
      "contradicts": []
     },
     {
-     "id": "VOL1",
-     "kind": "L",
-     "line": 59,
-     "text": "If a DXVK 2.6+ arm runs GTA V on Qualcomm's stock driver (C14.3's fallback) and freezes, the first single switch is `dxvk.tilerMode=False`, as on the Adreno 840 in #5899; on Turnip, tiler mode stays Auto (S14.5, L14.4). GameNative's 2.4.1-gplasync has no tiler mode, so the default arm cannot show this.",
-     "from_chain": [
-      "C14.3",
-      "D14.5",
-      "L14.4",
-      "S14.5"
-     ],
-     "from_staged": [
-      "VOD7",
-      "VOD17"
-     ],
-     "belongs_to": "link 14; refines S14.5",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VOL3",
-     "kind": "L",
-     "line": 60,
-     "text": "C14.4's arm order already skips 2.5.x, which by 2.6's notes carried a UMA memory regression on Qualcomm's driver; any extra arm should likewise avoid 2.5.x on that driver.",
-     "from_chain": [
-      "C14.4"
-     ],
-     "from_staged": [
-      "VOD8"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
-    },
-    {
      "id": "VOO1",
      "kind": "O",
-     "line": 66,
+     "line": 54,
      "text": "How DXVK issue #5899 was closed (a later Qualcomm driver, a DXVK change, or tiler mode off as the answer), and whether Qualcomm's 512.800.39 shows the freeze",
      "how": "Read github.com/doitsujin/dxvk/issues/5899 to its close; then, only if a 2.6+ arm on Qualcomm's driver is ever run, one run with tiler mode Auto",
      "needs": "a pc for the reading; the phone for the run",
@@ -18258,7 +17907,7 @@
     {
      "id": "VOO2",
      "kind": "O",
-     "line": 67,
+     "line": 55,
      "text": "What DXVK PR #4358 (\"performance on certain mobile GPUs\", v2.5) changed",
      "how": "Read the PR on github.com/doitsujin/dxvk",
      "needs": "a pc",
@@ -18616,36 +18265,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "VPD10",
-     "kind": "D",
-     "line": 38,
-     "text": "Every one of DXVK's 261 profile patterns compiles under libstdc++'s `std::regex` in extended, case-insensitive mode at the pin; the patterns anchor on `\\\\` and end in `\\.exe$`, so `GTA5.exe` in any folder matches and `GTA5_Enhanced.exe` does not.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/dxvk/12-recipes-and-pitfalls.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 66
-      }
-     ],
-     "source_text": "[expert/dxvk/12](../../expert/dxvk/12-recipes-and-pitfalls.md), section 4",
-     "belongs_to": "link 14; matches D14.30",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.30"
-     ],
-     "contradicts": []
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-13.md",
@@ -18919,65 +18539,9 @@
      "contradicts": []
     },
     {
-     "id": "VQD2",
-     "kind": "D",
-     "line": 32,
-     "text": "DXVK `508ad04f` (\"Throttle CS chunk submission\", 31 Oct 2026, first in v3.2): `DxvkCsThread::dispatchChunk()` synchronises once more than `MaxQueuedCsChunks` (256, `src/dxvk/dxvk_cs.h`) chunks are queued, because the \"Main thread can run away otherwise\"; before 3.2 only Present's frame-latency wait (`SyncFrameLatency`) and staging-memory throttling bounded how far the game thread ran ahead of `dxvk-cs` within a frame.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/12-recipes-and-pitfalls.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 208
-      }
-     ],
-     "source_text": "[expert/dxvk/12](../../expert/dxvk/12-recipes-and-pitfalls.md), section 11",
-     "belongs_to": "link 14; refines D14.16: the 3.1.1 → 3.2 step of C14.4 also changes CS back-pressure, relevant if GTA V is CPU-bound (O14.4)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4",
-      "D14.16",
-      "O14.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VQD3",
-     "kind": "D",
-     "line": 33,
-     "text": "DXVK `7e03c549` (18 Oct 2026, v3.2) makes the CS thread wake every waiter (`notify_all()`), as `injectCsChunk` could hang when the immediate context waited on another thread; `736e80be` (2 Dec 2026, after 3.2, in no release) starts the submission queue's threads only after their members are initialised (#6092, a start-up race found by stress testing).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/12-recipes-and-pitfalls.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 208
-      }
-     ],
-     "source_text": "[expert/dxvk/12](../../expert/dxvk/12-recipes-and-pitfalls.md), section 11",
-     "belongs_to": "link 14; 3.1.1 can carry the CS hang, 3.2 the start-up race; a hang or crash at start on those arms is a known class",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VQD4",
      "kind": "D",
-     "line": 34,
+     "line": 32,
      "text": "Of DXVK's commits under `src/` since 1 Jan 2025 (to the pin), 228 have a fix-like subject (fix, workaround, regression, crash, race, leak, hang, derp, broken); the expert file classes 159 of them as fixes: shader translation 27, barriers and layouts 20, crashes and integers 18, render-pass ordering 17, lifetime 14, front-end semantics 14, core logic 13, driver workarounds 11, presentation 9, state comparison 8, threading 5, profiles 3. (Labels: [doc]; the classes [inferred].)",
      "label": "[doc]",
      "labels": [
@@ -19001,75 +18565,6 @@
       "C14.4"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VQD5",
-     "kind": "D",
-     "line": 35,
-     "text": "DXVK `866228a3` (24 Feb 2025, first in v2.6, \"Fixes potential memory allocation issues on unified memory setups that have unique memory types for different resources\") fixed memory-type selection in the allocator 2.5 introduced (`m_memTypesByPropertyFlags`, absent at v2.4.1). It is most likely the 2.5 UMA regression on Qualcomm's driver named in 2.6's notes. (Labels: [doc]; the match with the notes [inferred].)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/12-recipes-and-pitfalls.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 224
-      }
-     ],
-     "source_text": "[expert/dxvk/12](../../expert/dxvk/12-recipes-and-pitfalls.md), section 12",
-     "belongs_to": "link 14; 2.4.1-gplasync never had the bug; 2.5.x had it, which VOL3 (slice `expert-dxvk-link14-11`) avoids",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VQD6",
-     "kind": "D",
-     "line": 36,
-     "text": "Two DXVK fixes from mobile use: `0cfe0898` (28 Oct 2026, v3.2), different vertex-input states comparing equal, found \"when running d3d8 traces on Android with DXVK natively compiled via clang\"; `c42bd323` (23 Feb 2026, v3.0), an out-of-bounds index when a device has no sparse queue, introduced five days earlier by `9157dcc0`, so no release carried it. A staging-allocation infinite loop (`3200bb10`, fixed 5 Oct 2026) likewise lived only inside the 3.2 cycle (introduced by `d6e0e947`, 30 Sep).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/12-recipes-and-pitfalls.md",
-       "section": "12",
-       "heading": "",
-       "found_at_line": 224
-      }
-     ],
-     "source_text": "[expert/dxvk/12](../../expert/dxvk/12-recipes-and-pitfalls.md), section 12",
-     "belongs_to": "link 14; 3.1.1 carries the vertex-input comparison bug (wrong pipelines reused), 3.2 does not; snapshot builds from inside a cycle can carry bugs no release had",
-     "links": [
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VQL2",
-     "kind": "L",
-     "line": 42,
-     "text": "Use tagged releases (or hub packages built from tags) for C14.4's arms: snapshot builds from inside a cycle carried bugs no release had (the staging loop, the sparse-queue index, the broken profile pattern).",
-     "from_chain": [
-      "C14.4"
-     ],
-     "from_staged": [
-      "VOD2",
-      "VQD6"
-     ],
-     "belongs_to": "link 14",
-     "links": [
-      14
-     ]
     }
    ]
   },
@@ -26771,38 +26266,9 @@
      "contradicts": []
     },
     {
-     "id": "WJD21",
-     "kind": "D",
-     "line": 32,
-     "text": "DXVK at its pin requires `khrLoadStoreOpNone`, `khrMaintenance5`, `khrMaintenance6` and `khrSwapchain` (`ENABLE_EXT(..., true)` in `src/dxvk/dxvk_device_info.cpp`) and otherwise refuses the device with \"Device does not support required feature '…'\"; `khrMaintenance7` to `11` are optional.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/15-turnip-on-android.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 4",
-     "belongs_to": "link 14; with D14.2, D14.3",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.2",
-      "D14.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WJD27",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "Mesa's route for a KGSL change: edit `tu_knl_kgsl.cc` only, behind a probe in `tu_knl_kgsl_load()`, keep msm untouched, and say in the merge request that it was tested on a device, since no CI job runs KGSL.",
      "label": "[doc]",
      "labels": [
@@ -26828,7 +26294,7 @@
     {
      "id": "WJD28",
      "kind": "D",
-     "line": 34,
+     "line": 33,
      "text": "Mesa reworked its extension generator on 20 Nov 2026 (`20781acc45e` \"vulkan: Convert vk_extensions.py to use data classes\", `3895a783982` \"Drop beta extensions from vk_device_extension_table\"); the allow-list mechanics of WJD20 need a re-read at any newer pin.",
      "label": "[doc]",
      "labels": [
@@ -26854,7 +26320,7 @@
     {
      "id": "WJO2",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
      "how": "Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28)",
      "needs": "phone, wireless adb",
@@ -34316,37 +33782,9 @@
    ],
    "lines": [
     {
-     "id": "XLD3",
-     "kind": "D",
-     "line": 24,
-     "text": "DXVK's v3.2 tag is commit 1011dd97, dated 26 Nov 2026 (pinned DXVK tree).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/13-wine-proton/01-deep-research-report.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 138
-      }
-     ],
-     "source_text": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 6",
-     "belongs_to": "link 14; beside D14.28 (3.2's present timing); GameNative ships 2.4.1-gplasync",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XLD8",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "GameNative changes by number: v1.4.1 (25 Nov) brought shared shader and FEX caching (#2356), \"Optimize\" (#2363), FEX overrides applied correctly (#2430), Gamescope fixes (#2393) and Rockstar launch without internet (#2491); #2515 makes Bionic Steam find the bundled lsteamclient by the \"proton-11.0-2 / 11.0-3\" prefix, so new Proton rebuilds need no app update; #2454 set 2611-gn-7 (built on FEX-2611.1) as the default.",
      "label": "[doc]",
      "labels": [
@@ -34375,7 +33813,7 @@
     {
      "id": "XLD11",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "Community graphics builds for the Adreno 830: VKD3D-Proton master 3.1-30b0eb9b (SeaNaxxx build, 24 Nov 2026) and an arm64ec 3.1-bfdb811c (17 Nov); weltenaichaos/FEX-D2-reforged 3.0b-arm64ec-fex (Oct 2026, frame-pacing and latency patches for GameNative); ShineeX1/A8xx-Mesa-Turnip \"A830 Tuned\" (Sep–Oct 2026, Vulkan 1.4.363, \"EXPERIMENTAL\"), which by date can only be a Mesa 26.3.0-devel snapshot.",
      "label": "[doc]",
      "labels": [
@@ -34401,7 +33839,7 @@
     {
      "id": "XLL2",
      "kind": "L",
-     "line": 32,
+     "line": 31,
      "text": "A container moved from Proton 11.0-2 to an 11.0-3 build meets ntsync-android's v10 shared-memory layout, so it is a new prefix in effect; a frame-rate comparison across that move mixes the Proton change with the sync change.",
      "from_chain": [
       "D13.35",
@@ -34901,38 +34339,9 @@
      "contradicts": []
     },
     {
-     "id": "XOD14",
-     "kind": "D",
-     "line": 36,
-     "text": "DXVK (pinned tree v3.2-16-g736e80be), `src/dxvk/dxvk_shader_cache.cpp`, `getDefaultFilePaths()` (lines 612–668): the cache folder is `DXVK_SHADER_CACHE_PATH`, else `%LOCALAPPDATA%` (Windows builds, so under Wine), else `XDG_CACHE_HOME`, else `$HOME/.cache`, each with `dxvk` appended; the files are `<16-hex FNV-1a hash of the executable's path from its parent folder>.dxvk.lut` and `.dxvk.bin`. With no path at all it logs \"No path found for shader cache, consider setting DXVK_SHADER_CACHE_PATH.\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Open questions",
-       "found_at_line": 367
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Open questions\"",
-     "belongs_to": "link 14; refines D14.19 and D16.16: the cache lives in the container's prefix, and moving or renaming the game's folder starts a new cache",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.19",
-      "D16.16"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XOL1",
      "kind": "L",
-     "line": 42,
+     "line": 41,
      "text": "On the Fold 7, BCn emulation is off with either driver (Turnip, and Qualcomm 512.800.39 above 512.530 with native BC), so the BCn cache, ASTC block, Quality and Transcoder settings do nothing for GTA V; changing them is not an A/B.",
      "from_chain": [
       "D11.39"
@@ -34950,7 +34359,7 @@
     {
      "id": "XOL2",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "DXVK 3.x's own shader cache sits in the prefix under the executable's hashed path, so a DXVK 3.x A/B on GTA V must keep the game's folder fixed and discard each version's first run, as D14.19 already asks.",
      "from_chain": [
       "D14.19"
@@ -34966,7 +34375,7 @@
     {
      "id": "XOL3",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "Same-chip games at about 60 fps draw 5.3–6.2 W, against the Fold 7's estimated 3–4 W sustained, so a 30 cap (about 3.3–4.1 W by the reference-phone figures) is the only frame rate near the budget for long sessions [inferred].",
      "from_chain": [
       "D5.9"
@@ -34982,7 +34391,7 @@
     {
      "id": "XOO1",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
      "how": "vkpeak or clpeak once, cool, unplugged",
      "needs": "A Vulkan or OpenCL benchmark app on the phone",
@@ -34991,7 +34400,7 @@
     {
      "id": "XOO2",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
      "how": "A teardown or the phone's own memory properties",
      "needs": "A source not yet found",
@@ -35796,38 +35205,9 @@
      "contradicts": []
     },
     {
-     "id": "XTD7",
-     "kind": "D",
-     "line": 22,
-     "text": "A handheld guide (overclockedhq, 20 Nov 2026) for 8 Elite handhelds: \"only use builds labelled a8xx or Gen8, or Qualcomm v8xx\"; \"some Turnip builds lose speed with DXVK newer than 2.4.1. Pair them with 2.4.1 builds\"; \"newer Qualcomm packages are sometimes faster in modern DX12 games\". No device, figure or method is given.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Summary",
-       "found_at_line": 12
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-     "belongs_to": "link 14: a weak hint for C14.4 (keep 2.4.1-gplasync first); its DX12 claim cannot apply to Enhanced, which needs Turnip (C15.2)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "C14.4",
-      "C15.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XTL1",
      "kind": "L",
-     "line": 28,
+     "line": 27,
      "text": "Installing a Turnip in Dolphin needs no log read to know it was refused: the dialog names the reason. Whether a driver that installed is the one a game ran on still needs the log (custom drivers load only through Vulkan, D19.13).",
      "from_chain": [
       "D16.20",
@@ -35845,7 +35225,7 @@
     {
      "id": "XTL2",
      "kind": "L",
-     "line": 29,
+     "line": 28,
      "text": "The Switch emulator nearest Banana Native prefers Turnip on this GPU while Banana Native measured faster on Qualcomm's driver; the difference is the emulator's own Qualcomm work-arounds and mesh path, so Eden's results carry over in kind (where the Qualcomm driver breaks), not as a driver choice for Ocarina, which stays C3.1.",
      "from_chain": [
       "C3.1",
@@ -57210,38 +56590,9 @@
      "contradicts": []
     },
     {
-     "id": "UED7",
-     "kind": "D",
-     "line": 36,
-     "text": "The VKD3D-Proton log of Hitman on an OPPO Find X8 Ultra (Android 17, DroidDeck 0.5.0, WN-Turnip-1.19-b) repeats \"Calibrated timestamps not supported by device\" (DroidDeck issue 1293, 22 Oct 2026).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 14; adds to D11.29 and D14.28: present timing needs calibrated timestamps, which that Turnip build did not give (quote read in the emulator fact-check, emu-eco-36)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D11.29",
-      "D14.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UED9",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "On an AYN Odin 3 Portal Max (fan, stock driver V@0800.72 in firmware), GameNative ran Dishonored at 28–35 fps against Winlator's 112–130 fps, its overlay saying the processor limited it; in a Cyberpunk benchmark GameNative averaged 8.18, then 3.33 fps (about 14–34 fps held) while DroidDeck's Turnip hit a GPU fault. ATN says GameNative \"draws through the stock driver\" but gives no version or driver setting (ATN fixes page, 30 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -57269,7 +56620,7 @@
     {
      "id": "UED14",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "PPSSPP at `a21c3f3` (2 Dec 2026), `Common/GPU/Vulkan/VulkanContext.cpp`: a Qualcomm Vulkan device starts as PerfClass SLOW but on Android is set to FAST when the system version is 30 or more (Android 11+), so a Fold 7 on Android 16 is rated FAST; the comment \"The roughest heuristic ever\" sits above that test (raw file of hrydgard/ppsspp at a21c3f3, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -57297,7 +56648,7 @@
     {
      "id": "UED15",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "PPSSPP master as fetched on 4 Dec 2026 (newer than the note's `a21c3f3`), `thin3d_vulkan.cpp`: Turnip is now detected by driver ID as well as by name, and none of the Qualcomm work-arounds, `SUBPASS_FEEDBACK_BROKEN` included, applies to it; a new entry sets `NO_DEPTH_CANNOT_DISCARD_STENCIL_ADRENO` on Qualcomm's own driver for Adreno 700–899 and X-series GPUs (\"Silent Hill: Origins lost its flashlight\", seen on an Adreno 840 with 512.842.19, the 7xx unchecked). At `a21c3f3` subpass feedback was marked broken for every Adreno, Turnip included, and nothing targeted the 7xx or 8xx.",
      "label": "[doc]",
      "labels": [
@@ -57325,7 +56676,7 @@
     {
      "id": "UED31",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Turnip exposes no device-local-only memory type by default, so VKD3D-Proton treats the GPU as unified memory; Mesa 26.3.0 added the drirc option `tu_expose_device_local_only_memory_type`, set only for Red Dead Redemption 2's native Vulkan renderer (application name \"Red Dead Redemption 2\"), while its Direct3D 12 path (\"RDR2.exe\") \"must keep UMA\" (`00-turnip-defaults.conf` and `tu_device.cc` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -57351,7 +56702,7 @@
     {
      "id": "UED33",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "GameNative v1.4.1's notes (25 Nov 2026): \"Support for Adreno 85x\" (#2503, default the Rutabaga-26.10.10 Turnip there) and \"Keep the Samsung-only UBWC flag hint out of best configs on other devices\" (#2379); the follow-up #2392, which drops a saved hint at launch, was open when the note read it.",
      "label": "[doc]",
      "labels": [
@@ -57380,7 +56731,7 @@
     {
      "id": "UED34",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "GameNative master pinned \"the Rockstar helper that starts Epic copies of GTA V\" (#2519, 26 Nov 2026), after v1.4.1; the commit was not re-checked by the fact-check.",
      "label": "[doc]",
      "labels": [
@@ -57408,7 +56759,7 @@
     {
      "id": "UEL1",
      "kind": "L",
-     "line": 48,
+     "line": 47,
      "text": "Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark.",
      "from_chain": [
       "D11.45",
@@ -57426,7 +56777,7 @@
     {
      "id": "UEL2",
      "kind": "L",
-     "line": 49,
+     "line": 48,
      "text": "What the Adreno 830 lacks against Qualcomm's newer GPUs cannot come by software: matrix cores (so no Neural Fusion upscaling or frame generation), a place in the ADRENO_8XX_GEN2 family, the Extreme's 18 MB of High Performance Memory against the 830's 12 MiB of GMEM, and, on the driver side, the 840 driver's mesh shaders and queue hint.",
      "from_chain": [
       "D11.35",
@@ -60509,66 +59860,9 @@
      "contradicts": []
     },
     {
-     "id": "UUD11",
-     "kind": "D",
-     "line": 25,
-     "text": "DXVK 3.0's notes (25 Jun 2026): its new shader compiler \"can save around 1 GiB of system memory\" in some games, while \"the new compiler is not expected to improve overall performance\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 14; adds to D14.19 (3.0's shader path); memory matters on the phone (L14.10)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.19",
-      "L14.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UUD12",
-     "kind": "D",
-     "line": 26,
-     "text": "DXVK 3.2's notes (26 Nov 2026): \"Improved behaviour D3D11 resource uploads in order to reduce stuttering in some cases.\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/translation-layers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 98
-      }
-     ],
-     "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-     "belongs_to": "link 14; adds to D14.21 (what 3.2 changed besides present timing)",
-     "links": [
-      14
-     ],
-     "chain_ids": [
-      "D14.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UUD13",
      "kind": "D",
-     "line": 27,
+     "line": 25,
      "text": "dxvk-gplasync's README warns that the graphics pipeline library \"can increase VRAM usage\".",
      "label": "[doc]",
      "labels": [
@@ -60596,7 +59890,7 @@
     {
      "id": "UUD14",
      "kind": "D",
-     "line": 28,
+     "line": 26,
      "text": "VKD3D-Proton 2.14.1 (10 Jan 2025), GameNative's bundled default, lists \"Fix a crash on start-up which affected GPUs without sparse support. E.g. Intel iGPU or Turnip.\"",
      "label": "[doc]",
      "labels": [
@@ -60625,7 +59919,7 @@
     {
      "id": "UUD15",
      "kind": "D",
-     "line": 29,
+     "line": 27,
      "text": "VKD3D-Proton 3.0 (17 Nov 2025): \"Emit render pass barriers as expected on tiled GPUs. Fixes misc rendering bugs reported on e.g. Turnip.\" (release page quoted in the verification, row translation-layers-45).",
      "label": "[doc]",
      "labels": [
@@ -60654,7 +59948,7 @@
     {
      "id": "UUD16",
      "kind": "D",
-     "line": 30,
+     "line": 28,
      "text": "GameNative's stored driver settings (`DEFAULT_GRAPHICSDRIVERCONFIG`, master of 3 Dec 2026) include `disablePresentWait=0`; at launch a Present Modes value with immediate adds `WRAPPER_MAX_IMAGE_COUNT=1`, Sync Every Frame adds `MESA_VK_WSI_DEBUG=forcesync`, and a GPU Name other than Device sets the wrapper's device name and IDs.",
      "label": "[doc]",
      "labels": [
@@ -60684,7 +59978,7 @@
     {
      "id": "UUL1",
      "kind": "L",
-     "line": 36,
+     "line": 34,
      "text": "V30 stops at shader model 6.6 because its branch lacks maximal reconvergence and quad control; a Turnip built from Mesa main after 8 Nov 2026 offers both on the Adreno 830, and the dump-free conditions for 6.6 are already met, so VKD3D-Proton would most likely report 6.7 there. It changes nothing while GameNative's default `VKD3D_SHADER_MODEL=6_0` stays in the container (L15.19), and a probe would have to show it.",
      "from_chain": [
       "D15.34",
@@ -60704,7 +59998,7 @@
     {
      "id": "UUL2",
      "kind": "L",
-     "line": 37,
+     "line": 35,
      "text": "On Qualcomm's own driver behind the public wrapper, DXVK 2.7 or newer would see a pipeline-library extension the driver does not have and no line rasterization; this touches only Legacy's System fallback (L15.8), and the phone's wrapper is most likely not this source (L16.18), so it is a thing to read in the first System run's DXVK log, not a known fault.",
      "from_chain": [
       "D14.32",

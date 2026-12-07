@@ -409,28 +409,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 6 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-11.md
 
 - **Title:** expert/dxvk, link 14: DXVK's testing gaps, and its releases from 2.5 to the pin, read against the phone
-- **Labels used:** [other] [doc] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 18 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-12.md
 
 - **Title:** expert/dxvk, link 14: reading DXVK 2.4.1 against the pin, the gplasync fork, and upstream's change recipes
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-13.md
 
 - **Title:** expert/dxvk, link 14: DXVK's thread and presenter fixes, its bug taxonomy, hand-over rules, and the folder index
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link4.md
 
@@ -591,7 +591,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 
@@ -766,7 +766,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-wine-proton, link 13: Wine, Proton, FEX, Box64 and graphics-layer versions to December 2026
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10.md
 
@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 6 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 5 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 
@@ -813,9 +813,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link19.md
 
 - **Title:** research/adreno-830, link 19: Dolphin's driver menu and what other emulators found on the Adreno 830
-- **Labels used:** [8E] [other] [doc] [report]
+- **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 4 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5.md
 

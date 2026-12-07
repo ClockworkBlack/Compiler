@@ -1,6 +1,6 @@
 # expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
 
-> **Slice:** `expert-dxvk-link14-10` · **Prefix:** `VN` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 6 data lines (as staged: 20 of 30)
+> **Slice:** `expert-dxvk-link14-10` · **Prefix:** `VN` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 5 data lines (as staged: 20 of 30)
 
 These sections add how DXVK reads its configuration (precedence, silent failures, a 259-character limit per environment variable under Wine), every variable and option it reads, what its start-up log says and in which file, and what upstream Turnip offers it. The main finding: `dxgi.maxDeviceMemory` changes only the adapter description's `DedicatedVideoMemory`, never the budget `QueryVideoMemoryInfo()` returns, in 2.4.1 and at the pin, so S14.4 reaches only a game that sizes its streaming from the description. Second: a `DXVK_CONFIG` of 260 characters or more is dropped whole, without a message.
 
@@ -38,7 +38,6 @@ These sections add how DXVK reads its configuration (precedence, silent failures
 | VND20 | `ENABLE_GAMESCOPE_WSI=1` makes DXVK's presenter assume Gamescope's fence-signal bug (`m_hasGamescopeFenceSignalBug`); `DXVK_WSI_DRIVER` is required only for native builds (Win32 by default on Windows builds); `DXVK_FRAME_RATE` was removed in `dae35be7` (17 Nov 2025, v3.0) and `DXVK_STATE_CACHE` with the state cache in 2.7. | [doc] | src | [expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 6 | link 14; matches L14.13 and D14.19 |
 | VND28 | `DXVK_DEBUG` is decided by an `else if` chain in `DxvkInstance::initVulkanInstance()`: `validation`, then `markers` (capture and markers), then `capture` or `dxvk.enableDebugUtils` or an implied capture, then `hang` (capture and hang). So `DXVK_DEBUG=hang` with `dxvk.enableDebugUtils = True` gives capture only, without hang tracking; with no flag VK_EXT_debug_utils is not enabled at all. | [doc] | src | [expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 9 | link 14; refines D14.37 and S14.6: run hang mode alone |
 | VND29 | DXVK forces `d3d11.cachedDynamicResources` to all when apitrace's `dxgitrace.dll` is loaded (`IsAPITracingDXGI()`, `d3d11_options.cpp`); an apitrace capture of a commercial game is game material and never enters this repository. | [doc] | report | [expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 9 | link 14; a traced run does not perform like an untraced one |
-| VND30 | DXVK's debugging order (its AGENTS.md): reproducer first, bisect if a regression, then a report filed by a human through `.github/ISSUE_TEMPLATE/bug_report.yml`, whose required tick box says the description is not a pasted language-model answer; when bisecting builds, test with `DXVK_SHADER_CACHE=0`, as two dirty builds can share a version string. | [doc] | report | [expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 10 | link 14; refines D14.34 and B14.7: a session may not draft the report text |
 
 ## Logic
 
