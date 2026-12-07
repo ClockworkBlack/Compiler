@@ -17,3 +17,20 @@ D18.286	ok	research/12-fold7-heat-fix/banana-f7/0004-...patch line 110 (symptoms
 D18.287	ok	0004 patch line 124 (docs/env_switches.tsv context)	none	none
 D18.288	ok	ocarina-banana-state.md summary item 6; thermal-governor-design.md line 169 (advanced_settings.tsv:462)	none	none
 D18.289	ok	ocarina-banana-state.md claim 21 and verify row 21	none	none
+D18.290	wrong	ocarina-banana-state.md 'Every frame-rate or pacing setting'; v0.3.54 41b24b42ee docs/env_switches.tsv:74 (DM_FPS_DECOUPLE default 1, fps_decouple sead or skip), game.tsv (no fps_decouple row)	The date reads 'read 7 Dec 2626'; the year is 2026. The rest checks out.	Replace 'read 7 Dec 2626' with 'read 7 Dec 2026'.
+D18.291	partly	v0.3.54 game.tsv:209 (option DM_OOT_FPS_UNLOCK, 'Does not raise fps', restart); README.md line 49 is blank, the option's README entry is line 60; recommend rows game.tsv:102-106 omit it	Pointer 'game note README.md line 49' is wrong: line 49 of the game note is blank; DM_OOT_FPS_UNLOCK is described at README.md line 60, and the words 'does not raise fps' are game.tsv line 209 only.	Replace '(game.tsv line 209; game note README.md line 49)' with '(game.tsv line 209; game note README.md line 60)'.
+D18.292	ok	ocarina-banana-state.md Dead ends (lines 234-235)	none	none
+D18.293	partly	ocarina-banana-state.md line 239 (Dead ends) against claim banana-state-51 (line 79) and prior-ocarina.md claim 22 / report 07 lines 57, 130	Dead ends lists all four branches as private, but claim banana-state-51 names only oot30-occ* and oot-30fps (and DM_VK_POOL_FB_EVERY) as staying private and says oot-perf, oot30-xlate and oot30-submit have open phone measurements; report 07 calls oot-perf merged. 'so their fixes cannot be picked from there' is not in the source.	Say: 'Banana Native's fps note (Dead ends, 2 Dec 2026) lists the Ocarina branches oot-perf, oot30-xlate, oot30-submit and oot-30fps as not in its public repository (the previous lead's private repository); its roadmap claim (banana-state-51) names only oot30-occ* and oot-30fps as parked there, and report 07 calls oot-perf merged, so which branches are public is unsettled.' Drop 'so their fixes cannot be picked from there into an F7 build'.
+D18.294	ok	prior-ocarina.md claim 23 (line 69) and line 312	none	none
+D18.295	ok	prior-ocarina.md claim 46 (line 97)	none	none
+D18.296	ok	ocarina-banana-state.md claim 20; verify row 20 (26.5 vs 31.9 ms, 49 mesh groups, n=4)	none	none
+D18.297	ok	ocarina-banana-state.md claim 20; verify row 20	none	none
+D18.298	ok	ocarina-banana-state.md claim 36; v0.3.54 wiki/Getting-Higher-FPS.md line 66	none	none
+D18.299	ok	v0.3.54 dm/games/0400486024DEC000/README.md lines 252, 254	none	none
+D18.300	ok	v0.3.54 README.md line 252; cross-memory-stability.md claim 15	none	none
+D18.301	ok	v0.3.54 README.md lines 293 and 309 (74 = 68+6, 7, 5; 42,766 of 42,852; 42,848 of 42,848); vulkan/06 line 81 (0x8034a02c = Adreno 840)	none	none
+D18.302	ok	research/06 line 91 (DroidPlay column), prior-ocarina.md claim 110 (line 196), report 07 line 99	none	none
+D18.303	ok	v0.3.54 docs/reference/frame-rate.md lines 420-426; verify cross-framegen finding 5	none	none
+D18.304	ok	frame-rate.md line 425; env_switches.tsv:531 (DM_VK_FG_REFRESH_CAP)	none	none
+D18.305	ok	ocarina-measurements.verify.md rows 11 and finding 5 (collaborator, Odin 3, 27 Nov, 100-200 pipelines, 15-23 s)	none	none
+D18.306	ok	ocarina-measurements.verify.md finding 8 (0.8.14, 25 Nov, TotK 160 MHz); chain show D3.66	none	none
