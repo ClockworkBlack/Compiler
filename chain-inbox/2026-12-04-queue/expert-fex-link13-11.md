@@ -46,8 +46,6 @@ These sections date FEX's 2026 changes against the build the phone can run (Game
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| WEO1 | Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies | Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1 | desk; phone for the file | Whether FEX step changes cost a cold cache on the phone (WDL2) and whether cache size is a storage concern |
-| WEO2 | Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry | Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log | desk; phone for the probe | Whether WCD23 (volatile-metadata switch), WED19 and WED25 hold for the phone's FEX; contradicts or confirms D13.17's "FEX 2611-gn-8" base |
 
 ## Corrections found
 

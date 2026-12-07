@@ -35,8 +35,6 @@ Link 18 already holds the build, Recommended, the cap and frame step, Keep cave 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| YFO1 | Why each Banana Native session on the phone ended | `adb shell dumpsys activity exit-info dev.nxnative.android.f7` right after the exit (run A and every later run) | Chromebook, wireless adb | lmkd against the map limit against a user stop (O18.4) |
-| YFO2 | What Draw distance 150 and 80 give in fps on an Adreno 830 (only draw counts and Adreno 840 times exist) | Run A's settings, then the same route at Medium and Short, one per cool start, `f7 bench` | Cool starts, build 4 | Whether C6.2's frame-rate profile buys 30 outdoors here |
 
 ## Corrections found
 

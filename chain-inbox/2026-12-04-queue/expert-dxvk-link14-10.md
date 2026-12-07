@@ -48,8 +48,6 @@ These sections add how DXVK reads its configuration (precedence, silent failures
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VNO1 | Whether GTA V Legacy sizes its texture streaming from DXGI's `DedicatedVideoMemory` (which `dxgi.maxDeviceMemory` lowers) or from `QueryVideoMemoryInfo()` (which it does not) | One run with S14.4 against one without, from cool starts, reading DXVK_HUD's memory item for the same route; or a source-level reading of what DXVK's DXGI is asked, with `DXVK_LOG_LEVEL=trace` if those calls trace | phone, GTA V in gameplay | Whether S14.4 is a lever at all for GTA V (L14.10) |
-| VNO2 | Whether DXVK's first info log on the phone prints Qualcomm's driver as 0.800.39 (as computed) and whether the Turnip heap's GiB figure is mangled by the format | S14.1's run on each driver | phone, a Direct3D 11 program on DXVK | VNL3's parsing rules for B14.1 |
 
 ## Corrections found
 

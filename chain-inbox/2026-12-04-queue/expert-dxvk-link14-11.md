@@ -51,8 +51,6 @@ These sections add the release-by-release history behind C14.4's arms (what each
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VOO1 | How DXVK issue #5899 was closed (a later Qualcomm driver, a DXVK change, or tiler mode off as the answer), and whether Qualcomm's 512.800.39 shows the freeze | Read github.com/doitsujin/dxvk/issues/5899 to its close; then, only if a 2.6+ arm on Qualcomm's driver is ever run, one run with tiler mode Auto | a pc for the reading; the phone for the run | VOL1, and whether S14.5's Auto holds on the Qualcomm fallback |
-| VOO2 | What DXVK PR #4358 ("performance on certain mobile GPUs", v2.5) changed | Read the PR on github.com/doitsujin/dxvk | a pc | Whether 2.5+ carries a mobile change that bears on L14.14's 2.5 break point |
 
 ## Corrections found
 

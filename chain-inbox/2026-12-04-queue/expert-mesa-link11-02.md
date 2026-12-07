@@ -41,7 +41,6 @@ The finding that matters most for GTA V: a Turnip package built the way Mesa's A
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| WJO2 | Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container | Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28) | phone, wireless adb | Whether a Turnip device loss can be located without a debug build (L12.11) |
 
 ## Corrections found
 

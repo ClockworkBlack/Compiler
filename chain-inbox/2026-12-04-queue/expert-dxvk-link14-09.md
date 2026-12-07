@@ -45,8 +45,6 @@ These sections add how DXVK's limiter actually waits (a host-clock grid, not vbl
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VMO2 | The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+ | An info-level run on a 2.5+ DXVK with the game's VSync Half: read "Enabling frame rate limiter (X FPS)" | phone, a 2.5+ DXVK arm running a Direct3D 11 game | Whether VSync Half gives 30 on 2.5+ arms (VML1) |
-| VMO3 | Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork) | A Vulkan capability report of V30 (O14.1's report) | phone or FauxVkDB | Whether Turnip's multi-draw advantage in L14.3 is real on the phone's build |
 
 ## Corrections found
 

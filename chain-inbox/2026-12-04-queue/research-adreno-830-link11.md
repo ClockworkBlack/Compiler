@@ -42,8 +42,6 @@ Most of the Adreno 830 report's summaries, grades and corrections are already in
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| XOO1 | The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone | vkpeak or clpeak once, cool, unplugged | A Vulkan or OpenCL benchmark app on the phone | The 1,536-lane question (XOD15) and any throughput-based estimate |
-| XOO2 | The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667) | A teardown or the phone's own memory properties | A source not yet found | The memory-bandwidth side of D11.6's votes |
 
 ## Corrections found
 

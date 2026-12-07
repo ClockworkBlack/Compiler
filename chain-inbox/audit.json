@@ -6228,45 +6228,6 @@
    "from": ""
   },
   {
-   "id": "VMO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, a 2.5+ DXVK arm running a Direct3D 11 game"
-  },
-  {
-   "id": "VMO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.3",
-    "O14.1"
-   ],
-   "from": "phone or FauxVkDB"
-  },
-  {
    "id": "VND5",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -6388,50 +6349,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "VNO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GTA V Legacy sizes its texture streaming from DXGI's `DedicatedVideoMemory` (which `dxgi.maxDeviceMemory` lowers) or from `QueryVideoMemoryInfo()` (which it does not)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.10",
-    "S14.4"
-   ],
-   "from": "phone, GTA V in gameplay"
-  },
-  {
-   "id": "VNO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether DXVK's first info log on the phone prints Qualcomm's driver as 0.800.39 (as computed) and whether the Turnip heap's GiB figure is mangled by the format",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.1",
-    "S14.1"
-   ],
-   "from": "phone, a Direct3D 11 program on DXVK"
   },
   {
    "id": "VOD1",
@@ -6633,48 +6550,6 @@
     "B14.5"
    ],
    "from": ""
-  },
-  {
-   "id": "VOO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How DXVK issue #5899 was closed (a later Qualcomm driver, a DXVK change, or tiler mode off as the answer), and whether Qualcomm's 512.800.39 shows the freeze",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.5"
-   ],
-   "from": "a pc for the reading; the phone for the run"
-  },
-  {
-   "id": "VOO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What DXVK PR #4358 (\"performance on certain mobile GPUs\", v2.5) changed",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.14"
-   ],
-   "from": "a pc"
   },
   {
    "id": "VQD1",
@@ -7086,29 +6961,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "VVO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: L13.17"
-   ],
-   "text": "Whether the phone's FEX reports RDTSCP and RDPID in CPUID (that is, whether Android's kernel fills `TPIDRRO_EL0` for it)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    13
-   ],
-   "touches": [
-    "L13.17"
-   ],
-   "from": "The phone, a probe rebuild"
   },
   {
    "id": "VWD3",
@@ -8134,44 +7986,6 @@
    "from": ""
   },
   {
-   "id": "WEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "desk; phone for the file"
-  },
-  {
-   "id": "WEO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.17"
-   ],
-   "from": "desk; phone for the probe"
-  },
-  {
    "id": "WFD1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -8604,44 +8418,6 @@
    "from": ""
   },
   {
-   "id": "QEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Turnip Gen8 V30's 15 fork commits include the uncached override",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "a PC"
-  },
-  {
-   "id": "QEO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4"
-   ],
-   "from": "a PC"
-  },
-  {
    "id": "QFD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -8710,42 +8486,6 @@
    "from": ""
   },
   {
-   "id": "QFO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether vkd3d-proton's `AGENTS.md` carries the same rules",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    15
-   ],
-   "touches": [],
-   "from": "a PC"
-  },
-  {
-   "id": "QFO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative's Wrapper filters device extensions by its reported 1.3.284",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "a PC, or phone with GTA V"
-  },
-  {
    "id": "WID9",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -8765,23 +8505,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "WIO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The full 32-bit `deviceID` Turnip reports on the phone, and whether KGSL offers cached-coherent memory there",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone"
   },
   {
    "id": "WJD8",
@@ -8891,29 +8614,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "WJO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    10,
-    12
-   ],
-   "touches": [
-    "D10.28",
-    "L12.11"
-   ],
-   "from": "phone, wireless adb"
   },
   {
    "id": "WKD11",
@@ -10553,44 +10253,6 @@
    "from": "XOD2, D5.9"
   },
   {
-   "id": "XOO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "A Vulkan or OpenCL benchmark app on the phone"
-  },
-  {
-   "id": "XOO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.6"
-   ],
-   "from": "A source not yet found"
-  },
-  {
    "id": "XPD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -10639,116 +10301,6 @@
    "from": ""
   },
   {
-   "id": "YBO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "A launch that reaches gameplay"
-  },
-  {
-   "id": "YBO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "Clones of both trees"
-  },
-  {
-   "id": "YBO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link13.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "A launch that reaches gameplay"
-  },
-  {
-   "id": "YEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "A launch that reaches gameplay"
-  },
-  {
-   "id": "YFO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Why each Banana Native session on the phone ended",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "O18.4"
-   ],
-   "from": "Chromebook, wireless adb"
-  },
-  {
-   "id": "YFO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link18.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What Draw distance 150 and 80 give in fps on an Adreno 830 (only draw counts and Adreno 840 times exist)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    6
-   ],
-   "touches": [
-    "C6.2"
-   ],
-   "from": "Cool starts, build 4"
-  },
-  {
    "id": "WYD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -10793,23 +10345,6 @@
    "from": ""
   },
   {
-   "id": "YPO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Fold 7's real map limit",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, adb"
-  },
-  {
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
@@ -10833,44 +10368,10 @@
    "from": "The phone, a cool start"
   },
   {
-   "id": "YRO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone; a log with `DM_VK_MAPS_HIST` tables"
-  },
-  {
-   "id": "YRO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What prewarm costs in maps on the Fold 7",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone"
-  },
-  {
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11375,27 +10876,6 @@
     "D5.3"
    ],
    "from": "ZAD22, D5.3, C5.1"
-  },
-  {
-   "id": "ZAO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-01.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How many queue families and queues the phone's own driver 512.800.39 exposes (whether DXVK gets a separate transfer queue there).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "O14.1"
-   ],
-   "from": "phone, adb"
   },
   {
    "id": "ZBD4",

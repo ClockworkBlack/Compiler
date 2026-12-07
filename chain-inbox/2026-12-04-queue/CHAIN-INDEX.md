@@ -402,21 +402,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's frame-rate limiter, present timing, HUD and the device gate at the pin
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-10.md
 
 - **Title:** expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-11.md
 
 - **Title:** expert/dxvk, link 14: DXVK's testing gaps, and its releases from 2.5 to the pin, read against the phone
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 8 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-12.md
 
@@ -465,7 +465,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: how FEX decodes x86 code and chooses memory ordering, and the tail of its configuration file
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 10 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 10 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-03.md
 
@@ -528,7 +528,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: FEX in 2026, release by release, and what a FEX-2611 build lacks
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-12.md
 
@@ -570,28 +570,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link14.md
 
 - **Title:** expert, link 14: DXVK's rules for AI help, what DXVK at the pin needs from a driver, and the stack's invariants
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link11-01.md
 
 - **Title:** expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link11-02.md
 
 - **Title:** expert/mesa, link 11: device loss, Mesa's 2026 releases for the A830, the KGSL back end and the Android allow list
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-01.md
 
@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 2 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 2 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 
@@ -843,7 +843,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 1 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link14.md
 
@@ -864,14 +864,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18.md
 
 - **Title:** research/fps, link 18: Banana Native's settings, memory on 12 and 16 GB, pacing and driver claims
 - **Labels used:** [F7] [8E]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-01.md
 
@@ -997,7 +997,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 10: the kernel's map limit on the Fold 7, and how to read it
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link11.md
 
@@ -1011,7 +1011,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 0 data, 0 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-memory-maps-link3.md
 
@@ -1074,7 +1074,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 1): DXVK's project, layers, threads, queues, command stream, render passes, barriers, submission and allocator
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 11 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 11 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-02.md
 

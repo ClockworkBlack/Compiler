@@ -27,8 +27,6 @@ Two sections of the expert stack note on the Windows path, re-read at the pinned
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QEO1 | Whether Turnip Gen8 V30's 15 fork commits include the uncached override | `git log` of StevenMXZ's mesa-tu8 at `d185f62a24` for `override_uncached` or `tu_drirc` | a PC | QEL1 |
-| QEO2 | Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64 | Read the PE machine field of `d3d11.dll` in each package (`file` or `objdump -f`) | a PC | QED6, C14.4 |
 
 ## Corrections found
 

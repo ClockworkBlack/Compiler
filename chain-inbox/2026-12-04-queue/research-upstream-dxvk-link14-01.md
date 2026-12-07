@@ -56,7 +56,6 @@ These sections are DXVK's machinery under the chain's link 14: who writes it, ho
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| ZAO1 | How many queue families and queues the phone's own driver 512.800.39 exposes (whether DXVK gets a separate transfer queue there). | Read `vkGetPhysicalDeviceQueueFamilyProperties` in a Vulkan capability report of the system driver (as O14.1), or the queue lines of an info-level DXVK log on it. | phone, adb | Whether ZAL1 holds on Qualcomm's driver too |
 
 ## Corrections found
 

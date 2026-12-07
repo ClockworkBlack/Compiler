@@ -29,8 +29,6 @@ DXVK's own rules for AI help, re-read in the pinned tree, and the precise form o
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QFO1 | Whether vkd3d-proton's `AGENTS.md` carries the same rules | Read `AGENTS.md` in vkd3d-proton at v3.1 and at master | a PC | link 15: how a VKD3D fault from Enhanced may be reported |
-| QFO2 | Whether GameNative's Wrapper filters device extensions by its reported 1.3.284 | Read the Wrapper's source in GameNative, or a DXVK 2.7+ log on the phone (`Enabled extensions:` and any `Skipping:` line) | a PC, or phone with GTA V | QFD12, QFL1 |
 
 ## Corrections found
 

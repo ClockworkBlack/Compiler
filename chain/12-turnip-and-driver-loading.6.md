@@ -35,6 +35,8 @@ Page 6 of [link 12](12-turnip-and-driver-loading.md), whose first page holds the
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O12.35 | Whether one of Turnip Gen8 V30's 15 fork commits on top of Mesa main of 25 Apr 2026 carries the drirc option `tu_override_uncached_as_cache_coherent`, which FEX sets under Wine | Search whitebelyash/mesa-tu8 (branch gen8 at `d185f62a24`, the tree StevenMXZ's V30 is built from) for `override_uncached` in `git log` and in `src/freedreno/vulkan/tu_drirc_gen.py` or its older place | a computer | No [inferred]: the option landed in Mesa on 8 May 2026, after V30's base of 25 Apr (D12.453, D12.199), and nothing shows the fork carrying it, so FEX's setting most likely does nothing on V30 | L12.68: whether a V30 against newer-Turnip A/B also changes FEX's host-memory caching |
+| O12.36 | Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace of a Turnip device loss in a GameNative container on the phone | Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28) | phone, wireless adb | A tombstone with a native backtrace, as the variable turns the first loss into an `abort()` (D12.300, L12.59) [inferred]; how many of its Turnip frames carry names in a release build is unknown | Whether a Turnip device loss can be located without a debug build (L12.59, L12.11) |
 
 ## Where the detail is
 

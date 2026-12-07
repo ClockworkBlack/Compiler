@@ -41,7 +41,6 @@ The chain holds the map crash only as "65,530 by default" (D7.23, D3.11). The me
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| YPO1 | The Fold 7's real map limit | On a cool phone with no game running: get `f7-maplimit` (Kit tests › Artifacts › `f7-maplimit-android-arm64`, or build it), then `python3 kit/f7.py maps limit --probe f7-maplimit` over wireless debugging (about 5 minutes) | The phone, adb | Whether YPD7's 65,530 holds; if not, `maps-limit-fold7`, `FOLD7_LIMIT` and STATE.md change |
 
 ## Corrections found
 

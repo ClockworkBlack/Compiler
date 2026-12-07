@@ -6,7 +6,7 @@
   "sections": 2469,
   "data": 486,
   "logic": 37,
-  "open": 52,
+  "open": 25,
   "checked_src": 252,
   "checked_repo": 21,
   "contradictions": 5
@@ -12623,24 +12623,6 @@
       "D14.4"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VMO2",
-     "kind": "O",
-     "line": 48,
-     "text": "The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+",
-     "how": "An info-level run on a 2.5+ DXVK with the game's VSync Half: read \"Enabling frame rate limiter (X FPS)\"",
-     "needs": "phone, a 2.5+ DXVK arm running a Direct3D 11 game",
-     "decides": "Whether VSync Half gives 30 on 2.5+ arms (VML1)"
-    },
-    {
-     "id": "VMO3",
-     "kind": "O",
-     "line": 49,
-     "text": "Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork)",
-     "how": "A Vulkan capability report of V30 (O14.1's report)",
-     "needs": "phone or FauxVkDB",
-     "decides": "Whether Turnip's multi-draw advantage in L14.3 is real on the phone's build"
     }
    ]
   },
@@ -13166,24 +13148,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "VNO1",
-     "kind": "O",
-     "line": 51,
-     "text": "Whether GTA V Legacy sizes its texture streaming from DXGI's `DedicatedVideoMemory` (which `dxgi.maxDeviceMemory` lowers) or from `QueryVideoMemoryInfo()` (which it does not)",
-     "how": "One run with S14.4 against one without, from cool starts, reading DXVK_HUD's memory item for the same route; or a source-level reading of what DXVK's DXGI is asked, with `DXVK_LOG_LEVEL=trace` if those calls trace",
-     "needs": "phone, GTA V in gameplay",
-     "decides": "Whether S14.4 is a lever at all for GTA V (L14.10)"
-    },
-    {
-     "id": "VNO2",
-     "kind": "O",
-     "line": 52,
-     "text": "Whether DXVK's first info log on the phone prints Qualcomm's driver as 0.800.39 (as computed) and whether the Turnip heap's GiB figure is mangled by the format",
-     "how": "S14.1's run on each driver",
-     "needs": "phone, a Direct3D 11 program on DXVK",
-     "decides": "VNL3's parsing rules for B14.1"
     }
    ]
   },
@@ -13768,24 +13732,6 @@
       "B14.5"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VOO1",
-     "kind": "O",
-     "line": 54,
-     "text": "How DXVK issue #5899 was closed (a later Qualcomm driver, a DXVK change, or tiler mode off as the answer), and whether Qualcomm's 512.800.39 shows the freeze",
-     "how": "Read github.com/doitsujin/dxvk/issues/5899 to its close; then, only if a 2.6+ arm on Qualcomm's driver is ever run, one run with tiler mode Auto",
-     "needs": "a pc for the reading; the phone for the run",
-     "decides": "VOL1, and whether S14.5's Auto holds on the Qualcomm fallback"
-    },
-    {
-     "id": "VOO2",
-     "kind": "O",
-     "line": 55,
-     "text": "What DXVK PR #4358 (\"performance on certain mobile GPUs\", v2.5) changed",
-     "how": "Read the PR on github.com/doitsujin/dxvk",
-     "needs": "a pc",
-     "decides": "Whether 2.5+ carries a mobile change that bears on L14.14's 2.5 break point"
     }
    ]
   },
@@ -15574,15 +15520,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "VVO1",
-     "kind": "O",
-     "line": 55,
-     "text": "Whether the phone's FEX reports RDTSCP and RDPID in CPUID (that is, whether Android's kernel fills `TPIDRRO_EL0` for it)",
-     "how": "Add the two CPUID bits (leaf 0x80000001 EDX bit 27; leaf 7 ECX bit 22) to the DirectX 12 probe's CPU line and run it once",
-     "needs": "The phone, a probe rebuild",
-     "decides": "Whether L13.17's inference holds, and whether a game that requires RDTSCP can run at all"
     }
    ]
   },
@@ -19926,24 +19863,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "WEO1",
-     "kind": "O",
-     "line": 49,
-     "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
-     "how": "Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1",
-     "needs": "desk; phone for the file",
-     "decides": "Whether FEX step changes cost a cold cache on the phone (WDL2) and whether cache size is a storage concern"
-    },
-    {
-     "id": "WEO2",
-     "kind": "O",
-     "line": 50,
-     "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
-     "how": "Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log",
-     "needs": "desk; phone for the probe",
-     "decides": "Whether WCD23 (volatile-metadata switch), WED19 and WED25 hold for the phone's FEX; contradicts or confirms D13.17's \"FEX 2611-gn-8\" base"
     }
    ]
   },
@@ -21281,24 +21200,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QEO1",
-     "kind": "O",
-     "line": 30,
-     "text": "Whether Turnip Gen8 V30's 15 fork commits include the uncached override",
-     "how": "`git log` of StevenMXZ's mesa-tu8 at `d185f62a24` for `override_uncached` or `tu_drirc`",
-     "needs": "a PC",
-     "decides": "QEL1"
-    },
-    {
-     "id": "QEO2",
-     "kind": "O",
-     "line": 31,
-     "text": "Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64",
-     "how": "Read the PE machine field of `d3d11.dll` in each package (`file` or `objdump -f`)",
-     "needs": "a PC",
-     "decides": "QED6, C14.4"
     }
    ]
   },
@@ -21466,24 +21367,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QFO1",
-     "kind": "O",
-     "line": 32,
-     "text": "Whether vkd3d-proton's `AGENTS.md` carries the same rules",
-     "how": "Read `AGENTS.md` in vkd3d-proton at v3.1 and at master",
-     "needs": "a PC",
-     "decides": "link 15: how a VKD3D fault from Enhanced may be reported"
-    },
-    {
-     "id": "QFO2",
-     "kind": "O",
-     "line": 33,
-     "text": "Whether GameNative's Wrapper filters device extensions by its reported 1.3.284",
-     "how": "Read the Wrapper's source in GameNative, or a DXVK 2.7+ log on the phone (`Enabled extensions:` and any `Skipping:` line)",
-     "needs": "a PC, or phone with GTA V",
-     "decides": "QFD12, QFL1"
     }
    ]
   },
@@ -21774,15 +21657,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "WIO1",
-     "kind": "O",
-     "line": 40,
-     "text": "The full 32-bit `deviceID` Turnip reports on the phone, and whether KGSL offers cached-coherent memory there",
-     "how": "`adb shell cmd gpu vkjson` cannot load Turnip; instead run the DirectX 12 probe or a Vulkan info tool inside a GameNative container on V30 with `TU_DEBUG=startup`, and read `deviceID` and the memory types (a type with HOST_CACHED and HOST_COHERENT)",
-     "needs": "phone",
-     "decides": "WIL4 (revision 2) and whether FEX's Turnip variable (WCD38) has any effect on this phone"
     }
    ]
   },
@@ -22190,15 +22064,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "WJO2",
-     "kind": "O",
-     "line": 44,
-     "text": "Whether `MESA_VK_ABORT_ON_DEVICE_LOSS=1` leaves a readable backtrace in a GameNative container",
-     "how": "Set it under the game's menu › Edit container › Environment for the session after a `DEVICE_LOST`, then read the tombstones in `adb bugreport` (D10.28)",
-     "needs": "phone, wireless adb",
-     "decides": "Whether a Turnip device loss can be located without a debug build (L12.11)"
     }
    ]
   },
@@ -30074,24 +29939,6 @@
      "links": [
       5
      ]
-    },
-    {
-     "id": "XOO1",
-     "kind": "O",
-     "line": 45,
-     "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
-     "how": "vkpeak or clpeak once, cool, unplugged",
-     "needs": "A Vulkan or OpenCL benchmark app on the phone",
-     "decides": "The 1,536-lane question (XOD15) and any throughput-based estimate"
-    },
-    {
-     "id": "XOO2",
-     "kind": "O",
-     "line": 46,
-     "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
-     "how": "A teardown or the phone's own memory properties",
-     "needs": "A source not yet found",
-     "decides": "The memory-bandwidth side of D11.6's votes"
     }
    ]
   },
@@ -31545,33 +31392,6 @@
       "S17.29"
      ],
      "contradicts": []
-    },
-    {
-     "id": "YBO1",
-     "kind": "O",
-     "line": 34,
-     "text": "Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1)",
-     "how": "One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2)",
-     "needs": "A launch that reaches gameplay",
-     "decides": "Whether `WINE_SLEEP0_THROTTLE` can touch GTA V at all"
-    },
-    {
-     "id": "YBO2",
-     "kind": "O",
-     "line": 35,
-     "text": "Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c`",
-     "how": "`git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed",
-     "needs": "Clones of both trees",
-     "decides": "Whether YBL1's confound exists"
-    },
-    {
-     "id": "YBO3",
-     "kind": "O",
-     "line": 36,
-     "text": "Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121)",
-     "how": "A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature",
-     "needs": "A launch that reaches gameplay",
-     "decides": "Whether a core mask is a heat lever for GTA V"
     }
    ]
   },
@@ -31840,17 +31660,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "YEO1",
-     "kind": "O",
-     "line": 32,
-     "text": "Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it",
-     "how": "At the first driver A/B: note `VideoCardDescription` and the resolution in `settings.xml` before and after the switch, once without and once with the switch",
-     "needs": "A launch that reaches gameplay",
-     "decides": "Whether YEL1's guard is needed in every A/B"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-fps-link18.md",
@@ -32103,26 +31913,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "YFO1",
-     "kind": "O",
-     "line": 38,
-     "text": "Why each Banana Native session on the phone ended",
-     "how": "`adb shell dumpsys activity exit-info dev.nxnative.android.f7` right after the exit (run A and every later run)",
-     "needs": "Chromebook, wireless adb",
-     "decides": "lmkd against the map limit against a user stop (O18.4)"
-    },
-    {
-     "id": "YFO2",
-     "kind": "O",
-     "line": 39,
-     "text": "What Draw distance 150 and 80 give in fps on an Adreno 830 (only draw counts and Adreno 840 times exist)",
-     "how": "Run A's settings, then the same route at Medium and Short, one per cool start, `f7 bench`",
-     "needs": "Cool starts, build 4",
-     "decides": "Whether C6.2's frame-rate profile buys 30 outdoors here"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md",
@@ -34747,15 +34538,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "YPO1",
-     "kind": "O",
-     "line": 44,
-     "text": "The Fold 7's real map limit",
-     "how": "On a cool phone with no game running: get `f7-maplimit` (Kit tests › Artifacts › `f7-maplimit-android-arm64`, or build it), then `python3 kit/f7.py maps limit --probe f7-maplimit` over wireless debugging (about 5 minutes)",
-     "needs": "The phone, adb",
-     "decides": "Whether YPD7's 65,530 holds; if not, `maps-limit-fold7`, `FOLD7_LIMIT` and STATE.md change"
     }
    ]
   },
@@ -34966,27 +34748,9 @@
      "decides": "Whether the Fold 7 needs anything beyond the arena"
     },
     {
-     "id": "YRO2",
-     "kind": "O",
-     "line": 34,
-     "text": "Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
-     "how": "At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
-     "needs": "The phone; a log with `DM_VK_MAPS_HIST` tables",
-     "decides": "Whether image views (descriptors) or pipelines (shader code) drive them"
-    },
-    {
-     "id": "YRO3",
-     "kind": "O",
-     "line": 35,
-     "text": "What prewarm costs in maps on the Fold 7",
-     "how": "One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
-     "needs": "The phone",
-     "decides": "Whether prewarm or the guest block is the early riser"
-    },
-    {
      "id": "YRO4",
      "kind": "O",
-     "line": 36,
+     "line": 34,
      "text": "Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
      "how": "Upstream only: the replay never destroys pipelines",
      "needs": "Banana Native upstream",
@@ -36520,15 +36284,6 @@
       5,
       14
      ]
-    },
-    {
-     "id": "ZAO1",
-     "kind": "O",
-     "line": 59,
-     "text": "How many queue families and queues the phone's own driver 512.800.39 exposes (whether DXVK gets a separate transfer queue there).",
-     "how": "Read `vkGetPhysicalDeviceQueueFamilyProperties` in a Vulkan capability report of the system driver (as O14.1), or the queue lines of an info-level DXVK log on it.",
-     "needs": "phone, adb",
-     "decides": "Whether ZAL1 holds on Qualcomm's driver too"
     }
    ]
   },

@@ -75,6 +75,7 @@ Page 2 of [link 15](15-vkd3d-proton.md), whose first page holds the question, wh
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
 | O15.5 | Whether wave operations are right on V30 at its own wave width, at 64 and at 128, and on System | The probe (version 2, the workflow's artifact) in the driver runs of `kit/wine/ENHANCED.md` step 2, item 5: V30, V30 with `FD_DEV_FEATURES=supports_double_threadsize=0`, System; read the Wave check lines | the phone; heat does not void it | V30's own width unknown (it offers lanes 64–128); at 128, at least the branch cases may fail, as Banners' failing tests on an AYANEO Pocket FIT Elite [8E] were subgroup and reconvergence tests [inferred, low confidence: the four operations here are simpler than conformance tests]; right at 64 and on System | S15.5 (keep the switch for Enhanced or not), L15.24 |
+| O15.6 | Whether VKD3D-Proton's own `AGENTS.md` carries DXVK's rules (no pull request or issue opened by an agent, no AI trailer on a commit) | Read `AGENTS.md` in VKD3D-Proton at v3.1 and at master | a computer | The same rules [inferred]: DXVK's `AGENTS.md` commit says its text was taken from VKD3D-Proton (D15.62) | How a VKD3D-Proton fault from GTA V Enhanced may be reported upstream, as D14.340 and B14.7 settle it for DXVK |
 
 ## Where the detail is
 

@@ -37,7 +37,6 @@ These sections describe how upstream Turnip (Mesa main at `d6cc2dc2e4`, 3 Dec 20
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| WIO1 | The full 32-bit `deviceID` Turnip reports on the phone, and whether KGSL offers cached-coherent memory there | `adb shell cmd gpu vkjson` cannot load Turnip; instead run the DirectX 12 probe or a Vulkan info tool inside a GameNative container on V30 with `TU_DEBUG=startup`, and read `deviceID` and the memory types (a type with HOST_CACHED and HOST_COHERENT) | phone | WIL4 (revision 2) and whether FEX's Turnip variable (WCD38) has any effect on this phone |
 
 ## Corrections found
 

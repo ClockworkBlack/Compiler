@@ -8,3 +8,28 @@ VOO2	fold	14	D14.427, L14.14, D14.41	none	yes
 VTO1	hold	13	D10.173, D13.23, L13.45	the open item is already answered by the 5 Dec cpuinfo read	yes
 VVO1	held	13	O13.20, O13.21, L13.41, L13.17	none	yes
 VWO2	hold	13	D17.50, D13.191, L13.77	none	yes
+WEO1	fold	13	O13.11, D13.60, D13.63, L13.36, L13.26, D13.84, D13.370	none; the desk read the staged line asks for was done and put in We expect	yes
+WEO2	held	13	O13.29, O13.16, O13.19, D16.90, D13.17, D13.323, D13.168, L13.37	none	no: held across two open items (O13.29 the base, O13.16 the patches); same_as can name only one
+QEO1	fold	12	L12.68, D12.199, D12.453, D13.146, D13.299, D12.60	staged names StevenMXZ's mesa-tu8; the fork is whitebelyash/mesa-tu8 (StevenMXZ's script builds it)	yes
+QEO2	fold	14	D15.41, D17.38, D14.394, L14.24, C14.4, O15.2, O14.8	staged method (machine field via file/objdump -f) cannot tell ARM64EC from x86-64; corrected to the CHPE pointer read; question narrowed to unread packages	yes
+QFO1	fold	15	D15.62, D14.340, D14.183, B14.7	none	yes
+QFO2	fold	14	O12.14, D14.344, L12.32, D17.78, D17.67, L12.73	none	no: close to O12.14 (whether the wrapper narrows extensions); folded as a refinement for the version filter and the log route, a lead may prefer held
+WIO1	held	12	O12.29, O12.21, O12.34, L11.40, D13.146, D12.199	the staged route via the DirectX 12 probe is wrong (it prints no Vulkan property; O12.29's correction of 6 Dec)	no: held across two open items (O12.29 the device id, O12.21 cached-coherent memory); same_as can name only one
+WJO2	fold	12	D12.300, D12.413, L12.59, L12.11, D10.28	none	yes
+WUO1	hold	12	L12.23, L12.26, D12.107, D12.110, D12.56	none	yes
+XGO1	hold	5	D5.199, D5.223, D5.259, D5.161, D5.105, L5.74	none; the question is answered by the 3-4 Dec runs	yes
+XOO1	fold	11	D11.197, D11.223, D11.224, D11.232	none	yes
+XOO2	fold	11	D11.6, D11.215, D11.216, L11.60, D11.7	none	yes
+YBO1	held	13	D13.364, D13.263, L13.20, D13.353	none	yes
+YBO2	held	12	QEO1, L12.68, D13.146, D12.453, D12.199	none; the FEX half is answered by ancestry	yes
+YBO3	fold	17	S17.16, O17.5, D13.264, D5.311, D17.96	none	yes
+YEO1	fold	17	D14.60, D17.81, D17.70, L12.68, C12.13	none	yes
+YFO1	held	18	O18.4, O10.22, D7.72, L7.43, L7.8	none	no: the map-limit cause sits in D7.72 and L7.8, not in O18.4's text
+YFO2	held	9	O9.40, O9.13, C5.30, D3.28, D7.3, C6.2	staged 'buys 30 outdoors' is older than the chain's 20-outdoors target (C5.17)	yes
+YPO1	held	10	O10.16, D10.118, D10.119, D20.75, D10.131	none	no: O10.16 lacks the probe's artifact name (f7-maplimit-android-arm64, in the kit's README) and the 'cool, no game running, about 5 minutes'; the rest is the repository's own fact keys
+YRO1	hold	18	L18.41, D18.317, D18.319, D5.75	the test it asks for has run (run A, about 40 minutes) and its log is stored; the answer is unstaged	yes
+YRO2	fold	18	D18.157, D18.158, L18.39, D11.261	none	yes
+YRO3	fold	18	D18.157, D18.158, D18.176, L18.41, D18.319	none	yes
+YRO4	hold	18	D18.237, D7.23, L18.41	none	yes
+YZO1	hold	14	S15.14, L14.70, D13.375, D13.376, D15.43	none	yes
+ZAO1	held	14	O14.17, D14.116, L14.35, D12.469, O14.1	none	yes

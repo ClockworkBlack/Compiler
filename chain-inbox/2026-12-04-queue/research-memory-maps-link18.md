@@ -31,8 +31,6 @@ With the F7 build's arena, the driver is no longer the largest user of memory ma
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
 | YRO1 | Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`) | One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran | The phone, a cool start | Whether the Fold 7 needs anything beyond the arena |
-| YRO2 | Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`) | At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size | The phone; a log with `DM_VK_MAPS_HIST` tables | Whether image views (descriptors) or pipelines (shader code) drive them |
-| YRO3 | What prewarm costs in maps on the Fold 7 | One session with `DM_VK_PREWARM=0`, the same route, read at the same times | The phone | Whether prewarm or the guest block is the early riser |
 | YRO4 | Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`) | Upstream only: the replay never destroys pipelines | Banana Native upstream | Whether a pipeline cache limit could also cap maps |
 
 ## Corrections found

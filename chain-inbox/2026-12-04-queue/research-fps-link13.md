@@ -31,9 +31,6 @@ Links 13, 14 and 17 already hold the container defaults, the measured costs of n
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| YBO1 | Whether GTA V's sleeping worker calls Sleep(0) or Sleep(1) | One session with Wine's sync debug channel or an strace-style trace on the worker (FPS translation note, question 2) | A launch that reaches gameplay | Whether `WINE_SLEEP0_THROTTLE` can touch GTA V at all |
-| YBO2 | Whether GameNative's FEX 2611-gn and Turnip V30 carry FEX `b7bfbc3fc` and Mesa `103887766c` | `git merge-base --is-ancestor` on GameNative's FEX branch and on V30's mesa-tu8 commit (`d185f62a24`, Adreno 830 report, section 3.2); no phone needed | Clones of both trees | Whether YBL1's confound exists |
-| YBO3 | Whether keeping GTA V off the two prime cores lowers heat without losing a 30 floor (the reverse of PR #121) | A cool-start A/B at a 30 cap with Processor Affinity cpu0–5 against all cores, `f7 bench` verdict and battery temperature | A launch that reaches gameplay | Whether a core mask is a heat lever for GTA V |
 
 ## Corrections found
 

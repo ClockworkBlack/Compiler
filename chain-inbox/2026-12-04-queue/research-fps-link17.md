@@ -29,7 +29,6 @@ The GTA V settings themselves are already chain lines (D7.22, L7.24, D7.8, D17.3
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| YEO1 | Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it | At the first driver A/B: note `VideoCardDescription` and the resolution in `settings.xml` before and after the switch, once without and once with the switch | A launch that reaches gameplay | Whether YEL1's guard is needed in every A/B |
 
 ## Corrections found
 

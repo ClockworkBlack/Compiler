@@ -12,7 +12,7 @@ Written on 3 December 2026 from the research tracks' checked extracts and the ki
 
 | Page | Holds |
 |---|---|
-| [2](17-gamenative-settings.2.md) | D17.46–D17.105 · L17.15–L17.19 · O17.11–O17.13 |
+| [2](17-gamenative-settings.2.md) | D17.46–D17.105 · L17.15–L17.19 · O17.11–O17.15 |
 
 ## How it works
 

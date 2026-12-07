@@ -52,7 +52,6 @@ These sections say how FEX turns the game's x86 code into its own code, and whic
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VVO1 | Whether the phone's FEX reports RDTSCP and RDPID in CPUID (that is, whether Android's kernel fills `TPIDRRO_EL0` for it) | Add the two CPUID bits (leaf 0x80000001 EDX bit 27; leaf 7 ECX bit 22) to the DirectX 12 probe's CPU line and run it once | The phone, a probe rebuild | Whether L13.17's inference holds, and whether a game that requires RDTSCP can run at all |
 
 ## Corrections found
 
