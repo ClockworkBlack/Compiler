@@ -22,3 +22,13 @@ L12.82	ok	chain show D12.284, D12.152, D12.381, D10.252; src: mesa src/freedreno
 L13.5	ok	chain show D13.2, D13.7, D13.10, D16.3, L13.59, D13.268, D13.360, D17.51	none	none
 L13.10	ok	chain show D13.256, D13.257, D13.258, D13.41, D13.11, D13.46, D13.47, D13.48, L13.7, B13.5	none	none
 L13.12	stale	chain show D13.33, D13.34, D13.35, D13.56, D10.9, D17.23, L10.8, L13.75, O13.1, D10.58, D10.172, D10.126, D13.259	'(the phone's kernel is unread: O13.1)' no longer holds: the phone's own kernel was read on 3 Dec ('f7 doctor ... kernel 6.6.57-android15-8-…-4k, page size 4,096 bytes', D10.58 [F7]) and again on 5 Dec (D10.172 [F7]); only whether /dev/ntsync exists is still unread (STATE.md 'Not read yet'). The step itself stands, and is now firmer: the SM-F966U kernel source holds no ntsync driver (D10.126) and android15-6.6 has no ntsync.c (D13.259). The line carries no mark for this.	Replace '(the phone's kernel is unread: O13.1)' with '(the phone's kernel is 6.6.57-android15-8 with 4 KB pages, read on 3 and 5 Dec: D10.58, D10.172; its source and android15-6.6 hold no ntsync driver: D10.126, D13.259; whether /dev/ntsync exists is unread: O13.1)'; add D10.58, D10.126, D13.259 to From.
+L13.13	ok	chain show D13.23, D13.25, D13.26, D13.27, D10.173, L13.52; research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt (Features: lrcpc, ilrcpc; no sve, sme, mte, lrcpc3)	none	none
+L13.15	ok	chain show D13.17, D17.22, D13.53, D17.28, D16.7, D1.28, L13.25	none	none
+L13.17	ok	chain show D13.20, L13.41	none	none
+L13.20	ok	chain show D13.4, D13.5, D16.17, D13.368	none	none
+L13.21	ok	chain show D1.10, L1.7, D13.22, D13.42, L13.62	none	none
+L13.22	ok	chain show D13.28, D13.29, D13.30, D13.31, D13.35, D13.32, D17.31, L17.16, D10.58	none	none
+L13.25	ok	chain show D13.69, D13.71, D13.53, L13.15, D17.28, D13.266, L13.58, O13.25	none	none
+L13.26	ok	chain show D13.60, D13.62, D13.64, D17.28, O17.5, D17.32, D13.266; kit/manifests/gtav-legacy.json:126-134 (fex-cache arm, FEX_DISKCACHE 1); src: fex FEXCore/Source/Interface/Config/Config.json.in:182, 254 at the pin	none	none
+L13.27	ok	chain show D13.70, D13.80, D13.280, D17.28, S17.29, L17.14, D13.53; src: fex Source/Windows/Common/ImageTracker.cpp:240 (CodeCacheConfigId = 0; // TODO) at the pin	none	none
+L13.28	ok	chain show D13.88, D13.97, D13.101, D13.104, D13.51, D13.29, D10.9, L13.23, D10.58	none	none

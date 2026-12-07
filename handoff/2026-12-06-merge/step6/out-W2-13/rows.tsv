@@ -19,3 +19,4 @@ L15.12	ok	chain show D15.26, D15.28, D15.39, D15.37, D15.44, D15.35, L15.9, D15.
 L15.16	ok	kit/wine/results/2026-12-02-d3d12-probe-1.txt:37-38, 85 (11327 MB; Enhanced lists 4096 MB); chain show D15.7, D8.23, D15.13, D14.13, D17.16, L15.26	none	none
 L15.19	ok	kit/wine/results/2026-12-02-d3d12-probe-1.txt:21, 82; chain show D15.34, L15.6, D17.3, D8.24, D8.56	none	none
 L15.20	ok	expert/mesa/07 sections 8 and 10 (conditional loads off with has_generic_clear; unaligned stores; DXVK's resetRenderPassOps() starts at LOAD_OP_LOAD; continue secondaries draw clears); chain show D12.229, D12.231, D14.6, D12.234, S15.11	none	none
+L15.21	ok	src: mesa src/freedreno/vulkan/tu_autotune.cc:270-297 at the pin (environment first, drirc only when unset); research/gamenative/03 line 128 (V30: 'a typed TU_AUTOTUNE_ALGO replaces' the prefer_sysmem profile); chain show D12.155, D15.15 (carries 'Refined by L15.21'), D17.40	none	none
