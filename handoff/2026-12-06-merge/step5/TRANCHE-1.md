@@ -94,6 +94,8 @@ T07's deferred TDL2 ran with T12, which folds its premise TDD1; T12's two deferr
   - out of scope: notes about the repository itself (TAD27, TCD8, WYD5);
   - premises the phone's runs or the kit have overturned (THL1, TJL1, TDL4, TEL4, JED2, JED3, KZD54, KZL2, JEL1, XOL3, ZAL2, TAL1, TRL1, KWL1);
   - TQD29: cannot be settled from the repository.
+- **Twins in a later batch:** batch L05a holds TBD14 and TBD17. Their twins are already folded: TED4 as D5.341–D5.342 and KZD4 as D5.356–D5.357. Hold the later copies, or fold only what is new.
+- **Long facts:** 124 of the 394 facts folded are over 350 bytes, against the brief's "about 300". They are accurate but long. Splitting a standing line means replacing it, so that is left for the owner to decide.
 - **Not in this tranche:**
   - the blind test's 264 lines (TED8 and TED9 among them, which T07's agent decided first and then dropped);
   - QTD20's citation fix.
@@ -108,4 +110,5 @@ T07's deferred TDL2 ran with T12, which folds its premise TDD1; T12's two deferr
 
 - **Wave 1:** at least 40.8 usd, MEASURED: the planning session's cost rose from 1,159.28 to 1,200.06 usd between 02:36 and 02:49 UTC. Counting its first minutes, about 50–70 usd (ESTIMATED).
 - **Wave 2:** 296K–346K tokens an agent, MEASURED by the harness. This session has no usage reader, so its cost and the lead's are ESTIMATED from wave 1's rate: about 65 usd for wave 2 and 25–40 usd for the lead.
+- **The weekly limit:** 44 % used at 02:25 UTC before the tranche, 46 % at 02:50 after wave 1 (MEASURED, as the planning session read it). At 17 usd a point, the lowest rate measured, that is at least 34 usd.
 - **The tranche:** about 140–175 usd (ESTIMATED), against 170. The weekly limit's own reading is the check.
