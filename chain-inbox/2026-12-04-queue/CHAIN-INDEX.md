@@ -451,7 +451,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13 (indexed as link 11): FEX's 2026 vector work, SVE256 and new x86 extensions
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-fex-link13-01.md
 
@@ -528,7 +528,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: FEX in 2026, release by release, and what a FEX-2611 build lacks
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 26 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 20 data, 3 logic, 2 open items (not in the chain yet)
 
 ### expert-fex-link13-12.md
 

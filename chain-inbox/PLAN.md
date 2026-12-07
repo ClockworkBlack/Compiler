@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,928 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,920 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -46,10 +46,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `12-turnip-and-driver-loading.3.md` | 58,093 | 57,344 | -749 | **full** |
 | `12-turnip-and-driver-loading.4.md` | 56,122 | 57,344 | 1,222 | **full** |
 | `12-turnip-and-driver-loading.5.md` | 49,925 | 57,344 | 7,419 |  |
-| `13-wine-proton-fex.md` | 58,359 | 57,344 | -1,015 | **full** |
-| `13-wine-proton-fex.2.md` | 57,588 | 57,344 | -244 | **full** |
-| `13-wine-proton-fex.3.md` | 57,027 | 57,344 | 317 | **full** |
-| `13-wine-proton-fex.4.md` | 31,841 | 57,344 | 25,503 |  |
+| `13-wine-proton-fex.md` | 58,379 | 57,344 | -1,035 | **full** |
+| `13-wine-proton-fex.2.md` | 57,648 | 57,344 | -304 | **full** |
+| `13-wine-proton-fex.3.md` | 57,067 | 57,344 | 277 | **full** |
+| `13-wine-proton-fex.4.md` | 35,894 | 57,344 | 21,450 |  |
 | `14-dxvk.md` | 59,877 | 57,344 | -2,533 | **full** |
 | `14-dxvk.2.md` | 56,353 | 57,344 | 991 | **full** |
 | `14-dxvk.3.md` | 31,135 | 57,344 | 26,209 |  |
@@ -85,16 +85,16 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 5 | 82 | 28 · 21 · 31 | 2026-12-04-queue-labels (52), 2026-12-04-queue (11), 2026-12-04-gemini-research (7) | 25,082 B | 1 | D5.3, D5.8, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24 … |
 | 6 | 19 | 11 · 5 · 3 | 2026-12-04-queue-labels (18), 2026-12-04-queue (1) | 14,198 B | - | D6.2, D6.5, D6.11, D6.18, D6.20, D6.22, D6.23, D6.33 … |
 | 7 | 86 | 48 · 21 · 17 | 2026-12-04-queue-labels (58), 2026-12-04-queue (25), 2026-12-05-expert-measurement-gaps (2) | 3,910 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.10 … |
-| 8 | 30 | 19 · 9 · 2 | 2026-12-04-queue (17), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
+| 8 | 29 | 18 · 9 · 2 | 2026-12-04-queue (16), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
 | 9 | 11 | 3 · 6 · 2 | 2026-12-04-queue-labels (6), 2026-12-04-queue (3), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 42 | 19 · 9 · 14 | 2026-12-04-queue-labels (24), 2026-12-04-queue (6), 2026-12-04-gemini-research (5) | 7,982 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
 | 11 | 55 | 22 · 11 · 22 | 2026-12-04-queue-labels (34), 2026-12-04-queue (12), 2026-12-05-fold7-reads (5) | 52,325 B | - | D11.6, D11.7, D11.10, D11.12, D11.18, D11.27, D11.28, D11.29 … |
 | 12 | 241 | 229 · 7 · 5 | 2026-12-04-queue (100), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (35) | 4,594 B | 2 | D12.2, D12.3, D12.7, D12.9, D12.10, D12.11, D12.12, D12.15 … |
-| 13 | 239 | 202 · 27 · 10 | 2026-12-04-queue (180), 2026-12-04-queue-labels (47), pool (12) | 24,561 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
+| 13 | 231 | 194 · 27 · 10 | 2026-12-04-queue (172), 2026-12-04-queue-labels (47), pool (12) | 20,388 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
 | 14 | 454 | 380 · 52 · 22 | 2026-12-04-queue (423), 2026-12-04-queue-labels (22), pool (8) | 24,667 B | 3 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 48 | 38 · 7 · 3 | 2026-12-04-queue-labels (24), 2026-12-04-queue (23), pool (1) | 39,658 B | - | D15.1, D15.3, D15.5, D15.8, D15.18, D15.20, D15.22, D15.26 … |
 | 16 | 48 | 44 · 4 · 0 | 2026-12-04-queue-labels (34), 2026-12-04-queue (10), pool (4) | 39,219 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
-| 17 | 68 | 59 · 8 · 1 | 2026-12-04-queue-labels (38), 2026-12-04-queue (29), pool (1) | 42,463 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.16, D17.17 … |
+| 17 | 67 | 58 · 8 · 1 | 2026-12-04-queue-labels (38), 2026-12-04-queue (28), pool (1) | 42,463 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.16, D17.17 … |
 | 18 | 218 | 179 · 24 · 15 | 2026-12-04-queue-labels (182), 2026-12-04-queue (26), pool (10) | 43,562 B | 1 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 307 | 269 · 27 · 11 | 2026-12-04-queue (279), 2026-12-04-queue-labels (27), pool (1) | 10,475 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,747 B (full) | - | - |
@@ -137,7 +137,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.4 | live | VHD9, VID12, VMD22, VMD27, VMD30, VND1 … (12) | DXVK tells Turnip (Vulkan driver ID 18) from Qualcomm's own driver (ID 8). Of the two, only Qualcomm's driver gets VK_EXT_multi_draw switched off ('broken on so |
 | D14.7 | live | JGD2, VHD2, VHD4, VMD30, VND10, VND23 … (12) | On both Adreno drivers DXVK binds resources with legacy descriptor sets ('Binding model: Legacy'). Descriptor heaps are kept only on RADV, NVK, llvmpipe, ANV an |
 | S14.6 | live | JGD1, VHD18, VHD5, VID9, VIL3, VJD1 … (12) | One-subsystem switches: dxvk.enableGraphicsPipelineLibrary, enableDescriptorHeap/Buffer, d3d11.relaxedBarriers, reproducibleCommandStream, DXVK_SHADER_CACHE=0,  |
-| D13.18 | live | UXD6, UXD8, UYL2, VTD2, VTD3, VUD16 … (10) | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | D14.6 | live | VFD24, VOD10, VOD11, XQD1, ZAD16, ZAD18 … (10) | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.22 | live | VCD12, VJD12, VJL2, VKL1, VKL3, VOD7 … (10) | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |
 | D14.30 | live | JGD8, JGD9, VED15, VED20, VEL2, VKD1 … (10) | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
@@ -159,6 +158,7 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | C5.13 | replaced | JAO7, KWL1, TAD27, TAL1, TAO3, TAO4 … (8) | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
 | C7.3 | live | JEL1, JFD4, JFL1, QED5, TUD9, VJL3 … (8) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D12.46 | live | KBD16, KCD21, TWD14, TXD12, WLD17, WMD12 … (8) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
+| D13.18 | live | UXD6, UXD8, UYL2, VUD16, VXD5, WFD14 … (8) | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | D14.2 | live | QFD6, QFD7, QFL1, VMD23, WJD21, ZAD10 … (8) | The 53 required rows: 22 core features (BC textures, geometry shaders, 16- and 64-bit shader integers among them), 2 of Vulkan 1.1, 14 of 1.2, 8 of 1.3, and 7 e |
 | D14.13 | live | VKD12, VMD28, VND24, VNL1, VOD12, VOL4 … (8) | **The two options lower only the adapter description, not the budget (D14.63).** DXGI reports the largest device-local heap as video memory and, when there is n |
 | D14.26 | live | VLD18, VLD9, VLL1, VLL2, VMD3, VMD5 … (8) | **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate |

@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1232,
+  "data": 1224,
   "logic": 151,
   "open": 147,
-  "checked_src": 651,
+  "checked_src": 646,
   "checked_repo": 75,
   "contradictions": 5
  },
@@ -23556,67 +23556,9 @@
      "contradicts": []
     },
     {
-     "id": "VTD2",
-     "kind": "D",
-     "line": 18,
-     "text": "FEX added AVX-VNNI (`4b652eb91`, #5947, FEX-2610) and AVX-NE-CONVERT (`3b7daa5e8`, #6048, FEX-2611); after FEX-2611, only on main at the pin: AVX-VNNI-INT8/16 (`fa9dac95e`, #6058, with SVE dot-product paths) and AVX-IFMA (`f243eeece`, #6190, 1 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.6",
-     "belongs_to": "link 13; refines D13.18: these reach GameNative only with a gn rebase past FEX-2611 (L13.16)",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.18",
-      "L13.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VTD3",
-     "kind": "D",
-     "line": 19,
-     "text": "FEX's SHA-256 peephole (`524a37c7a`, #6077, 2 Nov 2026) is in FEX-2611; the SHA-1 one (`cfc74fe80`, #6140) and K1r0h's SHUFPS-as-PSHUFD lowering (`2498816b3`, #6169, 26 Nov 2026) are after FEX-2611, on main only.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.6",
-       "heading": "",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.6",
-     "belongs_to": "link 13; anchors D13.21's \"1.9x for heavy SHA code\" in FEX-2611 to #6077, and D13.18's #6169",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.18",
-      "D13.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VTD4",
      "kind": "D",
-     "line": 20,
+     "line": 18,
      "text": "FEX detects and uses the ARM FEAT_MOPS memory-copy instructions (`a17d7ce6b`, #5351; `68480f6e4`, #5356), and `c0724d904` (#5317) lets the JIT avoid spilling the flags.",
      "label": "[doc]",
      "labels": [
@@ -23642,7 +23584,7 @@
     {
      "id": "VTL1",
      "kind": "L",
-     "line": 26,
+     "line": 24,
      "text": "On the 8 Elite FEX translates every AVX instruction as 128-bit ASIMD pairs; FEX's SVE256 and SVE dot-product work cannot apply (no SVE, D13.23), so FEX releases that advertise SVE gains change nothing for GTA V on this phone.",
      "from_chain": [
       "D13.23"
@@ -23659,7 +23601,7 @@
     {
      "id": "VTO1",
      "kind": "O",
-     "line": 32,
+     "line": 30,
      "text": "Whether the Fold 7's CPU reports SVE (expected not, D13.23) and FEAT_MOPS (`Features` flag `mops`)",
      "how": "`adb shell cat /proc/cpuinfo`",
      "needs": "phone, adb",
@@ -29020,141 +28962,9 @@
    ],
    "lines": [
     {
-     "id": "WED1",
-     "kind": "D",
-     "line": 35,
-     "text": "FEX releases monthly from main: a tag `FEX-YYMM` marks a main commit and its message lists the merged pull requests (`Scripts/generate_release.sh`); FEX-2605 is a lightweight tag (`git cat-file -t FEX-2605` prints `commit`), so its notes are not in git.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 1",
-     "belongs_to": "link 13; where to read what a FEX step brings before GameNative offers it",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WED3",
-     "kind": "D",
-     "line": 36,
-     "text": "FEX commits per release range in 2026 (ordinary, then merges): FEX-2609..2610 113 and 55; FEX-2610..2611 122 and 54; FEX-2611..pin 96 and 53. FEX-2610 was tagged 7 Oct, FEX-2611 5 Nov.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 2",
-     "belongs_to": "link 13; the size of the gap a gn rebase onto FEX-2612 crosses",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WED4",
-     "kind": "D",
-     "line": 37,
-     "text": "FEX's `FEXOfflineCompiler` has targeted the WOW64 and ARM64EC modules since `08ed4fb98` (#5546, FEX-2607), compiling a Windows image's code ahead of time keyed per loaded image; the WOW64 part of the code cache is still open upstream as PR #6072 (opened 28 Oct 2026 by GameNative's author).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.1",
-       "heading": "",
-       "found_at_line": 54
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.1",
-     "belongs_to": "link 13; the offline compiler GameNative ships as `FEXOfflineCompiler64.exe` (D13.53) is this tool",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.53"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WED5",
-     "kind": "D",
-     "line": 38,
-     "text": "FEX's disk cache (compiled blocks, including code in anonymous memory, stored by a low-priority thread and found by content key) is off by default in `Config.json.in` (`DiskCache` false) but on in FEX's Steam template (`Source/Steam/ConfigTemplate.json`, `\"DiskCache\": \"1\"`, from `0df84d384`, #5995, 28 Sep 2026, FEX-2610).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.2",
-       "heading": "",
-       "found_at_line": 64
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.2",
-     "belongs_to": "link 13; whether GameNative's FEX turns it on is unread (WEO1)",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WED6",
-     "kind": "D",
-     "line": 39,
-     "text": "FEX's Windows modules talk to Wine's unix side only through the FEX unix library since `51c241d1f` (#5881, 30 Aug 2026, FEX-2609) removed the old non-unixlib path; hardware TSO goes through it (`24da43f82`, #5613) and the legacy Proton path was fixed in `ebe7342d1` (#5677, FEX-2608).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.3",
-       "heading": "",
-       "found_at_line": 73
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.3",
-     "belongs_to": "link 13; with WCD39: a Wine that offers neither unix-library mechanism loses these helpers",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WED7",
      "kind": "D",
-     "line": 40,
+     "line": 35,
      "text": "FEX `788959a98` (27 Apr 2026) makes FIST operations avoid TSO on general registers, and `38cbd2aeb` and `8a4982383` let `FEXGetConfig` print the host's TSO-relevant facts.",
      "label": "[doc]",
      "labels": [
@@ -29178,38 +28988,9 @@
      "contradicts": []
     },
     {
-     "id": "WED8",
-     "kind": "D",
-     "line": 41,
-     "text": "FEX has two x87 engines: the default 80-bit soft-float engine, made more exact in 2026 (FXTRACT, FSCALE, FIST, FCOMI flags, tag word, full FXAM in FEX-2610), and the reduced-precision 64-bit engine, which gained inline JIT versions of sin, cos, tan, FSCALE, F2XM1, ATAN, FYL2X and FPREM (FEX-2604 to FEX-2607). The x87 last-instruction pointer (FIP, FEX-2611) is off by default.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/fex/11-bleeding-edge-2026.md",
-       "section": "3.5",
-       "heading": "",
-       "found_at_line": 113
-      }
-     ],
-     "source_text": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.5",
-     "belongs_to": "link 13 (link 17); the engine `FEX_X87REDUCEDPRECISION` picks; D8.17's launcher did not need full precision",
-     "links": [
-      13,
-      17
-     ],
-     "chain_ids": [
-      "D8.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WED9",
      "kind": "D",
-     "line": 42,
+     "line": 36,
      "text": "FEX replaced its own jemalloc allocator with rpmalloc in `57504f235` (#5236, 10 Feb 2026, FEX-2603), and `5285020de` (#6037, FEX-2611) commits rpmalloc memory on demand because of RLIMIT_DATA.",
      "label": "[doc]",
      "labels": [
@@ -29235,7 +29016,7 @@
     {
      "id": "WED11",
      "kind": "D",
-     "line": 43,
+     "line": 37,
      "text": "FEX issue #6073 (open, 28 Oct 2026) reports an ARM64EC process hanging under thread churn with the code-invalidation `WritePriorityMutex` stuck at \"1 waiting writer\"; that mutex type took over code invalidation in `51144c99a` (#5408, FEX-2604).",
      "label": "[doc]",
      "labels": [
@@ -29261,7 +29042,7 @@
     {
      "id": "WED12",
      "kind": "D",
-     "line": 44,
+     "line": 38,
      "text": "FEX `856fb1e63` (\"Snapdragon X2 Elite fixes\", 19 Apr 2026, FEX-2605) added Oryon product names to CPUID; its message says Oryon-1 and Oryon-2 both report CPU part 1 and Oryon-3 part 2. FEX's errata code disables RAND for Qualcomm parts 0x001 and 0x002 (`PartNum_Oryon1`, `PartNum_Oryon3` in `Source/Common/HostFeatures.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -29289,7 +29070,7 @@
     {
      "id": "WED13",
      "kind": "D",
-     "line": 45,
+     "line": 39,
      "text": "FEX's software fallback for RDRAND and RDSEED (`1405755a3`, #5968, 18 Sep 2026, FEX-2610) is behind `SoftwareRNG`, default false; open PR #6195 (1 Dec 2026) would use it on Oryon for RDSEED only.",
      "label": "[doc]",
      "labels": [
@@ -29315,7 +29096,7 @@
     {
      "id": "WED15",
      "kind": "D",
-     "line": 46,
+     "line": 40,
      "text": "FEX removed its old non-unixlib Windows path (`51c241d1f`, Aug), the syscall optimisation (`a6e74cdbe`, Aug), the `FEXInterpreter` binary (`37265b109`, Jul) and, after FEX-2611, `CONTEXT_ARM64_FEX_YMMSTATE` (`15f30601b`, 11 Nov), `ExitOnHLT` and the backend synchronous-fault path (`065ea01e1`).",
      "label": "[doc]",
      "labels": [
@@ -29341,7 +29122,7 @@
     {
      "id": "WED16",
      "kind": "D",
-     "line": 47,
+     "line": 41,
      "text": "FEX `15f30601b` (11 Nov 2026, in FEX-2612 of 4 Dec) drops the FEX-private YMM context flag and relies on Wine's Windows-compatible context flags, so pairing a FEX newer than 2611.1 with an older Wine is untested.",
      "label": "[lead]",
      "labels": [
@@ -29369,7 +29150,7 @@
     {
      "id": "WED17",
      "kind": "D",
-     "line": 48,
+     "line": 42,
      "text": "FEX-2610 (7 Oct 2026) brought CHPEv2 for WOW64 suspension and exceptions, the disk cache on by default under Steam, the software RDRAND/RDSEED fallback and AVX-VNNI; FEX-2611 (5 Nov) brought faster synchronous faults on ARM64EC, a `CheckCall` bounds fix, SERIALIZE, the SHA256 peephole, inline 128-bit division and `46acbde3c` (#6074, guest loads with unused results kept, by GameNative's author).",
      "label": "[doc]",
      "labels": [
@@ -29397,7 +29178,7 @@
     {
      "id": "WED18",
      "kind": "D",
-     "line": 49,
+     "line": 43,
      "text": "`46acbde3c` (FEX #6074, merged 29 Oct 2026, in FEX-2611 and 2611.1) keeps guest loads whose only use was a dead flag calculation, because the load can fault and HotSpot relies on that fault for null checks (`4e1ad46b1`).",
      "label": "[doc]",
      "labels": [
@@ -29423,7 +29204,7 @@
     {
      "id": "WED19",
      "kind": "D",
-     "line": 50,
+     "line": 44,
      "text": "FEX-2611.1 (`4f9c1f1e3`, 11 Nov 2026) is FEX-2611 plus 7 commits on a side branch: six cherry-picks from main (the disk-cache hash with SVE and AVX moved to the process hash, a CPUID crash and a forced assert on Windows, the volatile-metadata switch `0ec72ac1a`, a FEXRootFSFetcher fix) and its docs commit.",
      "label": "[doc]",
      "labels": [
@@ -29449,7 +29230,7 @@
     {
      "id": "WED20",
      "kind": "D",
-     "line": 51,
+     "line": 45,
      "text": "Missing from any FEX-2611 or 2611.1 build, on the Windows path: WOW64 AVX (`5009290f7`), WOW64 fault-free synchronous signals (`5b5ac681f`), WOW64 syscall-result truncation (`07a51e7f6`, \"Fixes #6145\"), `int 0x81` on WOW64 (`63ff922e7`, 30 Nov), reserve-only allocations untracked (`ba800514b`) and the `NtTerminateProcess` race (`71444c94b`); none is in a release tag at the pin.",
      "label": "[doc]",
      "labels": [
@@ -29475,7 +29256,7 @@
     {
      "id": "WED21",
      "kind": "D",
-     "line": 52,
+     "line": 46,
      "text": "FEX's disk-cache folder name hashes `FormatVersion` into its machine bucket (`MachineBucketData` in `DiskCache.cpp`), and the version is 42 in FEX-2611, 43 in FEX-2611.1 and 52 at the pin, so FEX-2611, 2611.1 and pin builds share no disk cache.",
      "label": "[doc]",
      "labels": [
@@ -29501,7 +29282,7 @@
     {
      "id": "WED22",
      "kind": "D",
-     "line": 53,
+     "line": 47,
      "text": "Between FEX-2611 and the pin, what a guest reads from FEX's CPUID changed: CPUID faulting, a claimed FRED, CPU-count and APIC-ID fixes, leaf 4 hidden when emulating AMD, a moved AVX flag and exposed ARM ID registers (`05293166c`, `9e860a852`, `eb7a9f233`, `65da98d64`, `f00813de7`, `834c97656`, `505d2502e`).",
      "label": "[doc]",
      "labels": [
@@ -29527,7 +29308,7 @@
     {
      "id": "WED23",
      "kind": "D",
-     "line": 54,
+     "line": 48,
      "text": "GameNative commit `c199d70` (PR #2552, 2 Dec 2026) changes `DefaultVersion.java`'s FEXCORE string and adds a manifest entry that downloads a `.wcp` from `downloads.gamenative.app`; the manifest names no source repository.",
      "label": "[doc]",
      "labels": [
@@ -29556,7 +29337,7 @@
     {
      "id": "WED24",
      "kind": "D",
-     "line": 55,
+     "line": 49,
      "text": "GameNative's creator has a public fork, github.com/utkarshdalal/FEX, with branches `main`, `code-cache-wow64-fixes` (open PR #6072), `ir-keep-unused-guest-loads` (merged as #6074) and per-release branches such as `FEX-2609_1`; the list was last updated 28–29 Oct 2026 and has no 2611 branch (read 3 Dec). Whether GameNative's `.wcp` packages are built from it is unknown.",
      "label": "[lead]",
      "labels": [
@@ -29582,7 +29363,7 @@
     {
      "id": "WED25",
      "kind": "D",
-     "line": 56,
+     "line": 50,
      "text": "On FEX PR #6150 (22 Nov 2026) GameNative's FEX author writes that their numbers come \"from our FEX-2611 based build carrying this same logic\" (extended-volatile-metadata ranges that take effect without listed instructions), that \"that build also carries a downstream patch that fences plain loads before metadata-forced TSO loads; upstream doesn't have that\", and that `ImageTracker.cpp` \"is only covered by our downstream CI on FEX-2611/2611.1\".",
      "label": "[doc]",
      "labels": [
@@ -29610,7 +29391,7 @@
     {
      "id": "WED26",
      "kind": "D",
-     "line": 57,
+     "line": 51,
      "text": "FEX had 16 open pull requests and 272 open issues on 3 Dec 2026. Open on the phone's path: #6150 (TSO ranges), #6072 (WOW64 code cache), #6081 (compile a guest entry once when threads miss together), #6040 (lookup-cache memory on demand), #6195 (RDSEED on Oryon).",
      "label": "[doc]",
      "labels": [
@@ -29636,7 +29417,7 @@
     {
      "id": "WED28",
      "kind": "D",
-     "line": 58,
+     "line": 52,
      "text": "Open FEX issues on SMC under Wine at the pin: #6197 (execute access violation at a called block's entry with several threads in executable pages, `libwow64fex`, 2 Dec), #6185 (DIRT 5 crash: `NtReadFile` into a page write-protected for SMC tracking), #6107 (Dark Souls II stutter from invalidation on `VirtualProtect` of unchanged code, ARM64EC), #6023 (the SMC write trap visible through `NtQueryVirtualMemory`), #6022 (stepping through a rewritten RWX buffer costs a fault and recompile per step).",
      "label": "[doc]",
      "labels": [
@@ -29664,7 +29445,7 @@
     {
      "id": "WED29",
      "kind": "D",
-     "line": 59,
+     "line": 53,
      "text": "Other open FEX issues on ARM64EC: #6015 (AION 2: misaligned x86 calls pass stack arguments one slot early), #6041 (Planet Zoo 2: recursive access violation in ntdll exception dispatch), #6098 (PGA TOUR 2K25: access violation or hang at course load, FEX-2607), #5946 (Wine leaks non-canonical pointers to x86-64 processes), #6164 (x64 hardware execute breakpoints disabled).",
      "label": "[doc]",
      "labels": [
@@ -29690,7 +29471,7 @@
     {
      "id": "WED30",
      "kind": "D",
-     "line": 60,
+     "line": 54,
      "text": "FEX's Windows modules (`Source/Windows`) had 116 commits dated 2026, mostly by Ryan Houdek (51) and Jacek Caban (19, WOW64 and ARM64EC against Wine's interfaces); the disk cache is mostly Pierre-Loup A. Griffais's (27 of 35 commits to `DiskCache.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -29716,7 +29497,7 @@
     {
      "id": "WEL1",
      "kind": "L",
-     "line": 66,
+     "line": 60,
      "text": "Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred].",
      "from_chain": [
       "C13.5",
@@ -29736,7 +29517,7 @@
     {
      "id": "WEL2",
      "kind": "L",
-     "line": 67,
+     "line": 61,
      "text": "On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred].",
      "from_chain": [
       "D13.17"
@@ -29753,7 +29534,7 @@
     {
      "id": "WEL3",
      "kind": "L",
-     "line": 68,
+     "line": 62,
      "text": "The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred].",
      "from_chain": [
       "D8.15"
@@ -29772,7 +29553,7 @@
     {
      "id": "WEO1",
      "kind": "O",
-     "line": 74,
+     "line": 68,
      "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
      "how": "Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1",
      "needs": "desk; phone for the file",
@@ -29781,7 +29562,7 @@
     {
      "id": "WEO2",
      "kind": "O",
-     "line": 75,
+     "line": 69,
      "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
      "how": "Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log",
      "needs": "desk; phone for the probe",

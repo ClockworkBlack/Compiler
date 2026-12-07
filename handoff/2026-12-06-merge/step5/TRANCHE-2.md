@@ -108,3 +108,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | Batch | Folded | Held | Kept staged | Lead's changes |
 |---|---|---|---|---|
 | V31 | 2 | 2 | 30 | VVD15 kept staged as out of scope (a FEX decoder invariant no program here meets); VVD5 kept staged also as wrong (its 0x10000 counts decoded instructions, not bytes) |
+| V32 | 8 | 0 | 26 | VTD1 and VTD4 kept staged as out of scope (SVE256 and FEAT_MOPS paths the phone's CPU cannot take; as VXD30); WED8's reduced x87 sentence corrected: the merges are titled "JIT-inline", but at the pin F64SIN calls a JIT-generated dispatcher routine, as D13.221 says |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 13; not cited: 0.
-- Sections: 255; in the chain: 164; not cited yet: 91.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 91 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 171; not cited yet: 84.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 84 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -308,15 +308,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D13.291 |
-| 2. Map | **not cited yet**; staged as WED3 |
+| 1. The model in one screen | D13.291, D13.304 |
+| 2. Map | D13.305 |
 | 3. What landed in 2026, by theme | (inside it) |
-| · 3.1 The AOT code cache and image tracking (December 2025 to August 2026) | **not cited yet**; staged as WED4 |
-| · 3.2 The disk cache (August to November 2026) | **not cited yet**; staged as WED5 |
-| · 3.3 ARM64EC and WOW64 | **not cited yet**; staged as WED6 |
+| · 3.1 The AOT code cache and image tracking (December 2025 to August 2026) | D13.306 |
+| · 3.2 The disk cache (August to November 2026) | D13.307 |
+| · 3.3 ARM64EC and WOW64 | D13.308 |
 | · 3.4 TSO and volatile metadata | **not cited yet**; staged as WED7 |
-| · 3.5 x87 | **not cited yet**; staged as WED8 |
-| · 3.6 Vectors, SVE and new x86 extensions | **not cited yet**; staged as VTD1, VTD2, VTD3, VTD4 |
+| · 3.5 x87 | D13.309 |
+| · 3.6 Vectors, SVE and new x86 extensions | D13.302, D13.303 |
 | · 3.7 Memory use | D13.294, D13.295 |
 | · 3.8 Threads and locks | **not cited yet**; staged as WED11 |
 | · 3.9 CPU-specific work, Oryon included | **not cited yet**; staged as WED12, WED13 |
@@ -325,14 +325,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The monthly releases | D13.147 |
 | 5. From FEX-2611 to the pin | **not cited yet**; staged as WED19, WED20, WED21, WED22 |
 | 6. The launcher's own build of FEX-2611 | **not cited yet**; staged as WED23, WED24, WED25 |
-| 7. Open at the pin | D13.296 |
+| 7. Open at the pin | D13.296, D13.306 |
 | 8. Who works on what | **not cited yet**; staged as WED30 |
 | 9. What to watch on the phone's path | D13.262 |
 | Invariants | **not cited yet**; staged as WFD3 |
 | Pitfalls | **not cited yet**; staged as WFD4 |
 | How to change it | **not cited yet**; staged as expert-fex-link13-12 |
 | How to check | **not cited yet**; staged as expert-fex-link13-12 |
-| In flux at the pin | **not cited yet**; staged as WED20 |
+| In flux at the pin | D13.306 |
 | Terms | **not cited yet**; staged as expert-fex-link13-12 |
 | Not covered | **not cited yet**; staged as WEO2 |
 
