@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D17.58	ok	adreno-830/notes/verification/translation-layers.verify.md section 2 (lines 80-100), row translation-layers-05	none	none
+D17.59	ok	adreno-830/notes/translation-layers.md line 301 (Exposed Vulkan Extensions row)	none	none
+D17.60	ok	fps/notes/cross-framegen-upscaling.md row 30; verification/cross-framegen-upscaling.verify.md framegen-upscaling-30	none	none
+D17.61	ok	cross-framegen-upscaling.md row 31; verify framegen-upscaling-31; chain show D1.14, D17.92, D17.103, D17.104	none	none
+D17.62	ok	cross-framegen-upscaling.md rows 44-46	none	none
+D17.63	ok	research/STALE-FIXED.md lines 1044, 1083, 1084	none	none
+D17.64	ok	research/STALE-FIXED.md line 1079; chain show D17.43, D16.87	none	none
+D17.65	ok	research/gamenative/05-anti-cheat-mode.md 'The answer first'; chain show D17.24	none	none
+D17.66	ok	src: dxvk src/util/config/config.cpp:1781 (log) and 1783 (split on ';') at the pin; fps/06 section 4.1; pool/data/projects.json #2170 (open, 2026-10-17)	none	none
+D17.67	ok	kit/wine/results/2026-12-02-d3d12-probe-1.txt lines 17-32; expert/01 section 7	none	none
+D17.68	partly	adreno-830/notes/platform-vendor-features.md lines 109-110, 134 (SGSR in GameNative seen only in a news summary, gamescope source not read); no research file names GamescopeScalingFilter.kt or says the filter shows only when Gamescope advertises it; research/gamenative/04 line 109 says 'on some phones, SGSR'	The cited section does not support the file name `GamescopeScalingFilter.kt` or the 'shown only when the Gamescope build advertises it' gate: the note says GameNative's SGSR filter 'was seen only in a news summary' and the gamescope source was not read.	Drop the file name and the gate, or cite the section that holds them: '... (VideoCardz, 7 Nov 2026) offers SGSR in the Gamescope tab's Scaling Filter list beside linear, nearest, integer, FSR and NIS; GameNative's own app list shows it on some phones only (gamenative/04), the gate was not read; ...' and add [gamenative/04](../research/gamenative/04-features-and-settings.md) to Source.
+D17.69	ok	kit/wine/tools/d3d12probe/README.md lines 21-26	none	none
+D17.70	ok	research/01-windows-pc-games-on-galaxy-z-fold-7.md lines 256-266 (section 5); chain show D1.20, D17.83, D17.102	none	none
+D17.71	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md lines 151, 168-169, 178, 257; fps/notes/gtav-translation-stack.md lines 100-104	none	none
+D17.72	ok	adreno-830/notes/translation-layers.md line 128 (translation-layers-27)	none	none
+D17.73	partly	adreno-830/notes/translation-layers.md line 155 (translation-layers-54: 'master 2026-12-03'), line 8 and 323 (v1.4.1 14c5905 read 3 Dec 2026); no line in the cited note dates a read of 4-6 Dec	The note read v1.4.1 (14c5905) and master on 3 Dec 2026 only; '3-6 Dec' is not in the cited section.	Replace '(`DEFAULT_GRAPHICSDRIVERCONFIG`, v1.4.1 and master of 3-6 Dec 2026)' with '(`DEFAULT_GRAPHICSDRIVERCONFIG`, v1.4.1 and master, read 3 Dec 2026)', unless a read of 4-6 Dec is cited.
+D17.74	ok	translation-layers.md lines 142, 258; verify translation-layers-40 and 41 (line 53)	none	none
+D17.75	ok	translation-layers.md lines 143, 263, 271	none	none
+D17.76	ok	translation-layers.md line 142 (Quality sets WRAPPER_ASTC_BLOCK 4x4 High / 8x8 Low), line 143 (8x8 4x smaller/softer); probe file line 30	none	none
+D17.77	ok	translation-layers.md lines 142, 253, 259-260 (WRAPPER_DISABLE_PLACED), verify line 53	none	none
+D17.78	ok	translation-layers.md lines 246, 248, 250	none	none
+D17.79	ok	fps/01-action-plan.md line 152 (section 3.1), header date 2 Dec 2026; fps/04 line 49; chain show D8.18	none	none
+D17.80	ok	fps/notes/gtav-gamenative-state.md lines 18, 32, 52, 78, 193; chain show D17.28	none	none
+D17.81	ok	fps/04-gta-v-in-gamenative.md line 174 (section 6)	none	none
+D17.82	ok	fps/04 line 172; verification/gtav-settings.verify.md gtav-settings-16	none	none
+D17.83	ok	fps/01 line 181 (section 3.3); fps/04 line 170; notes/gtav-settings.md lines 15, 37, 72	none	none
+D17.84	ok	fps/06 lines 178-180 (section 4.3); verify gtav-settings-05, gtav-settings.md lines 69, 64	none	none
+D17.85	ok	fps/06 line 177 (section 4.3)	none	none
+D17.86	partly	fps/notes/cross-pacing-measurement.md line 126 (section 'GameNative (GTA V)'; source read master 2 Dec 2026); the only mention of fpsCapApplier in any source file; XServerScreen not named there	The note says only that `PowerManager.applyFpsCapToEngines()` pushes the cap into the three limiters and that 'a `fpsCapApplier` reroutes it "while frame generation owns pacing"'. That XServerScreen installs it, that it routes to 'LSFG's limiter', and that this holds for v1.4.1 (the note read master on 2 Dec) are not in the source.	Write: '... unless `fpsCapApplier` reroutes it "while frame generation owns pacing" (read on master, 2 Dec 2026; not checked at v1.4.1 or in XServerScreen). Refines D17.27: the reduction's steps go to the quick menu's three limiters, or are rerouted while frame generation owns pacing.'
+D17.87	ok	cross-pacing-measurement.md line 127 and row 26; audit/2026-12-05/08-labels-sample.md line 62 (v1.4.1 PresentExtension.java: FIRE_EARLY_NS = 700_000L, line 81; CPU pacer when no Choreographer); chain show D14.368	none	none
+D17.88	partly	cross-pacing-measurement.md line 131 and row 30; verification/cross-pacing-measurement.verify.md line 18 (PCGamingWiki text read directly)	Quote and date match (page of 27 Nov 2026), but the line reads a third-party wiki's text, which this chain labels [doc] (third-party wiki) (as D17.62); [report] is the wrong class.	Label: [doc] (third-party wiki)
+D17.89	ok	fps/notes/device-samsung-software-levers.md rows 09 and 10 (lines 42-43); verification/gtav-gamenative-state.verify.md gamenative-state-17; chain show D16.88, D16.64	none	none
+D17.90	unsure	fps/notes/gap-gtav-enhanced.md line 217 ('Dead ends'): the known-config API 'is a POST that requires device attestation (BestConfigService.kt); it was not called'; grep of research/, kit/, expert/ for X-Integrity-Token, Play Integrity, signing-certificate found no source	The cited section supports only a POST that needs device attestation and that it was not called. The signing-certificate SHA-256, the key-attestation nonce and chain, the Play Integrity token and the 'X-Integrity-Token' header are in no file I could open; they may come from a source read not recorded here.	If the lead cannot reread BestConfigService.kt, cut to: 'GameNative v1.4.1's known-config lookup (`BestConfigService.kt`) is a POST to `api.gamenative.app/api/best-config` that requires device attestation; GTA V Enhanced's known config was not read (the API was not called).' (check the URL path too: not in any source I opened)
+D17.91	partly	fps/notes/gtav-gamenative-state.md lines 67 (heading), 76, 83; verify gamenative-state-16 (line 15: MODEL_ODIN_3 defined, not in list)	Content matches, but the section heading is 'Verbatim quotes (25 words or fewer)', not '(28 words or fewer)'.	Source cell: ... "Verbatim quotes (25 words or fewer)"
+D17.92	ok	fps/notes/gtav-gamenative-state.md lines 21, 77 (section 'Verbatim quotes (25 words or fewer)'); chain show D17.61	none	none

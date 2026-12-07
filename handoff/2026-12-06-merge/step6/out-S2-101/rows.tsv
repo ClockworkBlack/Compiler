@@ -1,0 +1,19 @@
+id	verdict	sources_read	finding	fix
+D18.272	ok	research/fps/notes/cross-framegen-upscaling.md rows 20-23 and verify row 20; chain show D18.141	none	none
+D18.273	partly	research/fps/notes/cross-framegen-upscaling.md rows 20-23 and verify row 20 (row 21, row 23, Contradictions 4)	Row 21 says the Upscaler row is hidden for Ocarina unless Tester settings are on; the line says Ocarina has an Upscaler row without that condition.	Replace 'Ocarina instead has resolution presets and an Upscaler row, SGSR 1 by default' with 'Ocarina instead has resolution presets and an Upscaler row (shown only with Tester settings on), SGSR 1 by default'.
+D18.274	ok	research/fps/notes/cross-memory-stability.md; verify rows 02,04,10; research/pool/projects/banana-native.md lines 25-31 (release dates), verify row 02; chain show D7.158	none	none
+D18.275	ok	research/fps/notes/cross-memory-stability.md; verify rows 02,04,10; research/pool/projects/banana-native.md (B-438 opened 2026-11-18, line 78 open 30 Nov; B-REL v0.3.50)	none	none
+D18.276	ok	research/fps/notes/cross-memory-stability.md; verify rows 02,04,10; research/pool/projects/banana-native.md section A table and claim 06	none	none
+D18.277	ok	verify row memory-stability-10 (54,975 and 54,322 same log, later than the aborted one; frame 9753, 412.37 s)	none	none
+D18.278	ok	research/fps/notes/cross-memory-stability.md; verify rows 02,04,10; research/pool/projects/banana-native.md claim 16; pool banana-native.md line 71 (#326 merged 15 Nov); objects/01 line 306	none	none
+D18.279	ok	cross-memory-stability.md claim 13 (HONOR PNM-N49 SM8850, 16 GB, 10 Nov)	none	none
+D18.280	ok	cross-memory-stability.md claim 18 and 14	none	none
+D18.281	ok	verify row memory-stability-04; section A table	none	none
+D18.282	ok	cross-memory-stability.md section A table	none	none
+D18.283	ok	banana/patches/0010-...patch lines 182,184; cross-pacing-measurement.md line 94	none	none
+D18.284	ok	cross-pacing-measurement.md claim 17, line 94; verify row 32	none	none
+D18.285	ok	verify row 43; cross-pacing-measurement.md claim 43	none	none
+D18.286	ok	research/12-fold7-heat-fix/banana-f7/0004-...patch line 110 (symptoms.md context); cross-pacing-measurement.md line 197, claim 61	none	none
+D18.287	ok	0004 patch line 124 (docs/env_switches.tsv context)	none	none
+D18.288	ok	ocarina-banana-state.md summary item 6; thermal-governor-design.md line 169 (advanced_settings.tsv:462)	none	none
+D18.289	ok	ocarina-banana-state.md claim 21 and verify row 21	none	none

@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D18.98	unsure	research/fps/notes/ocarina-banana-state.md:33 (banana-state-05); research/pool/projects/banana-native.md:246; upstream repo not in checkout	Substance matches (new package name recommended, not fixed; release app id dev.bananative.android; date announced first; at least two weeks after 28 Nov). The commit f906fa0, its date 4 Dec, handover.md L19-22 and build.gradle L270 cannot be opened here (no upstream copy).	none
+D18.99	ok	research/memory-maps/03-the-fold-7-map-budget.md:21,38,93; memory-maps/01-why-the-maps-fill.md:89-91; memory-maps/facts.json:37	none	none
+D18.100	ok	research/memory-maps/sources.md:85; memory-maps/01-why-the-maps-fill.md:71; facts.json maps-area-change-jumps (Odin 3, Android 15, 512.800.72)	none	none
+D18.101	wrong	research/memory-maps/01:77; memory-maps/facts.json:768; banana/picks.tsv:30,33; memory-maps/sources.md:84	Date typo: row says 'merged 1 Dec 2726'; every source says merged 1 Dec 2026.	Replace 'merged 1 Dec 2726' with 'merged 1 Dec 2026'.
+D18.102	ok	research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log:501; 2026-12-04-013335-fold7-oot-run-a.log:460; grep '(prewarm)' count 0 in both	none	none
+D18.103	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log lines 1401-1591 (replay 43.0-48.1, encoder 48.2-62.9, last three 60.4/62.9/61.2; CPU MHz 1996/1958 in 4 windows, 1785/1689 in 3: 1401,1546,1590); claims-ledger cpu-heat-24	none	none
+D18.104	ok	research/fps/06-memory-and-platform-stability.md:28 (section 1 table)	none	none
+D18.105	ok	research/fps/06-memory-and-platform-stability.md:31	none	none
+D18.106	ok	research/fps/06-memory-and-platform-stability.md:33	none	none
+D18.107	ok	research/fps/06-memory-and-platform-stability.md:54,285-286	none	none
+D18.108	ok	research/fps/06-memory-and-platform-stability.md:188 (section 5)	none	none
+D18.109	ok	research/memory-maps/01-why-the-maps-fill.md:7-17	none	none
+D18.110	ok	research/memory-maps/01-why-the-maps-fill.md:75-85	none	none
+D18.111	ok	research/memory-maps/01-why-the-maps-fill.md:84-85; memory-maps/03:85-90	none	none
+D18.112	ok	research/memory-maps/01-why-the-maps-fill.md:128-144 (section 6 table)	none	none
+D18.113	ok	research/memory-maps/02-the-fold-7-limit.md:80-81 (section 5)	none	none
+D18.114	ok	research/memory-maps/03-the-fold-7-map-budget.md:70-80 (section 4); chain D5.12 via f7 chain show	none	none
+D18.115	ok	report only: research/13-banana-native/design-patterns-and-engines/01-design-patterns.md P2 (lines 23-30); wiki line 21 not openable here	none	none
+D18.116	ok	report only: design-patterns 01 P3 (line 35); 06-licensing-and-legal.md:10; dm/third_party/README.md not openable here	none	none
+D18.117	ok	report only: design-patterns 01 P3 (lines 35-37)	none	none
+D18.118	unreadable	design-patterns 01 P4 (line 44) names only layer_watch.py on the Linux build; no local copy of LayerWatch.java at 41b24b42ee; grep for TICK_MS/RETRY_SLOW_MS found nothing in the sources	LayerWatch.java lines 14-24, the constants and the claim that v0.3.54 has no layer_watch.py cannot be checked; the cited report section does not contain them.	none
+D18.119	unreadable	design-patterns 01 P8 (lines 70-74) says only 'Issue digest: run by hand'; fps/notes/verification/ocarina-banana-state.verify.md:48 lists issue-digest.yml; no copy of the workflow or issue_digest_comment.py here	Triggers, docker label and ISSUE_DIGEST_TOKEN detail cannot be checked here.	none
+D18.120	ok	report only: design-patterns 01 P9 (lines 79-82); D18.3 (28 Nov)	none	none
+D18.121	unsure	research/fps/notes/prior-ocarina.md:110 (prior-ocarina-54); 07-closing-open-challenges-banana-anka.md:245; docs/env_switches.tsv not openable here	Partly corroborated (RAM_SAVER=2: cache at 1/6 MemTotal, two soft levels, one background compile; quarter-of-RAM cap). The =1 details (never under working set or 512 MiB, soft textures), the 'sixteenth of a texture' figure, DM_VK_PSO_SLOTS defaults and env_switches.tsv lines 695/700/759 cannot be checked.	none
+D18.122	unreadable	no local copy of docs/env_switches.tsv; reports mention DM_MEM_FILEBACK only in ocarina-banana-state.md:66 (an advanced row)	Default 1 for kind shader, DM_MEM_FILEBACK_MB 64 and lines 150-152 cannot be checked.	none
+D18.123	unreadable	no local copy of docs/env_switches.tsv line 664; grep for DM_VK_PLACED_PROBE finds nothing in research/kit/banana	DM_VK_PLACED_PROBE behaviour cannot be checked.	none
+D18.124	ok	research/fps/01-action-plan.md:101 (section 2.2)	none	none
+D18.125	ok	research/fps/06-memory-and-platform-stability.md:118-121 (section 3.3)	none	none
+D18.126	ok	research/fps/06-memory-and-platform-stability.md:102	none	none
+D18.127	ok	research/fps/06-memory-and-platform-stability.md:147 (section 3.5)	none	none
+D18.128	ok	research/fps/notes/cross-pacing-measurement.md:153 (Banana Native (Ocarina)); ocarina-banana-state.md:57	none	none
+D18.129	ok	research/fps/notes/cross-pacing-measurement.md:144,155	none	none
+D18.130	ok	research/fps/notes/ocarina-banana-state.md:247 (open question 5)	none	none
+D18.131	ok	research/fps/notes/prior-ocarina.md:176 (section 9, prior-ocarina-95)	none	none
+D18.132	ok	research/fps/06-memory-and-platform-stability.md:127 (section 3.4)	none	none
