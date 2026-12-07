@@ -46,3 +46,17 @@ Launched at 17:37 UTC after a plan reading of 81 % (MEASURED), with wave 4b in f
 - Unreadable: the SM-F966U kernel package (D11.82, D11.84–D11.88, D11.275), not in this container.
 
 **Cost (waves 4b and 4c).** 34 agents of 175k to 297k tokens each (MEASURED, completion notices); weekly 81 % (17:37 UTC) to 84 % (17:44 UTC, with 30 of 34 done), MEASURED, with the lead's own work.
+
+## Wave 4d: W4-52 to W4-68 (links 12–14, D12.413 to D14.191)
+
+Launched at 17:45 UTC after a plan reading of 84 % (MEASURED; gate 84 + 2.4 ≤ 93), the first wave with the upstream trees at the pins: Mesa, FEX and DXVK code claims were read in the code itself ("src:" in the rows).
+
+**Plants:** 32 of 34 caught (MEASURED, read row by row: `score.py` marks D13.47 and D14.134 missed only because its string match wants the planted figure with its comma; both rows name the source's figure). Missed: D13.148 ("12" changed to "16"; its checker flagged the line for its label instead, a real point: "the marker Wine looks for" is [inferred] in report 09, not [doc]) and D13.284 ("5.4" changed to "5.6", read past as `ok`). Across waves 2–4d, 179 of 186 plants caught (MEASURED): about one in 27 missed (ESTIMATED).
+
+**Verdicts on the 557 real lines** (MEASURED): 433 ok, 116 partly, 6 wrong, 2 unsure, 0 stale, 0 unreadable. The 124 not ok are in [flagged-W4d.tsv](flagged-W4d.tsv), plus D13.148's label (above); none is applied yet.
+- Wrong (real lines): D13.111 (the path is `Source/Windows/WOW64/`), D13.210 (labelled [doc] where the report says [inferred]; 065ea01e1 changed JITPointers, not CPUState), D13.213 ("newest" overstated; its GameNative part is an inference labelled [doc]), D13.218 (the consistency claim is [inferred]), D14.70 (DXVK 2.4.1 reads `dxvk.numCompilerThreads`, `enableGraphicsPipelineLibrary` and `tearFree` too), D14.91 (DXVK never enables both swapchain_maintenance1 versions: `dxvk_device_info.cpp:345–360`).
+- The partly lines: Source cells that do not name the git history or file read at the pin, missing [inferred] labels, marks that name the wrong line (D14.157's "Refined by D14.271"), and overstatements the code shows (D12.455: residency needs `ubwc_all_formats_compatible` too; D13.122: TSOEnabled is on by default).
+
+**Cost.** 17 agents of 183k to 245k tokens each (MEASURED, completion notices); weekly 84 % (17:44 UTC) to 86 % (17:53 UTC, with 16 of 17 done), MEASURED, with the lead's own work.
+
+**The key.** W4-01..68's plants are committed as [plants-W4-01-68.json](plants-W4-01-68.json); W4-69..104's stay outside the repository until scored.
