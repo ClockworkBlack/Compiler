@@ -1,0 +1,10 @@
+staged	action	link	compared_with	discrepancy	sure
+VMO2	fold	14	L14.65, D14.294, D14.307, D14.309, O14.2, O14.16, D8.27, D7.32	none (We expect added: the staged row has no such column)	yes
+VMO3	fold	14	D12.377, D14.111, L14.3, O14.1, O14.17, D12.60	none (We expect added)	yes
+VNO1	fold	14	L14.10, L14.47, S14.4, D14.63, D14.43	the staged trace route does not exist at the pin (neither call logs); dropped	yes
+VNO2	fold	14	L14.49, L14.43, L14.33, D14.92, D14.180, D14.338, O14.2	staged line does not say the GiB format is 2.7+ only (D14.338); added	yes
+VOO1	fold	14	D14.93, D14.434, L14.74, S14.5, C14.3	none (closing date added from the report)	yes
+VOO2	fold	14	D14.427, L14.14, D14.41	none	yes
+VTO1	hold	13	D10.173, D13.23, L13.45	the open item is already answered by the 5 Dec cpuinfo read	yes
+VVO1	held	13	O13.20, O13.21, L13.41, L13.17	none	yes
+VWO2	hold	13	D17.50, D13.191, L13.77	none	yes

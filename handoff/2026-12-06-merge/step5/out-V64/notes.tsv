@@ -1,0 +1,13 @@
+staged	action	link	compared_with	discrepancy	sure
+KGD4	fold	19	D19.367, D19.33, D1.16	staged attributes the resolution advice to Retro Game Corps; report 01 gives it as its own	yes
+KMD4	fold	19	D1.16, D19.367, D19.31	none	yes
+KGD5	fold	19	D19.272, D19.266, D19.37, S19.8	staged says the import restarts the app; the code exits the process (its comment: to restart and apply)	yes
+KGD6	fold	19	D1.5, D19.52, D1.16	none	yes
+KGD7	fold	19	D1.5	staged says the controller is mapped in Dolphin; report 02 says only map a Bluetooth controller	yes
+JWD1	fold	19	D1.16, D19.26, D1.5	staged says report 13 took it from the project site; report 13 names no source	yes
+NND15	fold	19	D19.47, D19.48, S19.13, S10.10	staged says ANGLE becomes the default OpenGL ES driver; the source list gives only the title, makes ANGLE the default; label lowered to [lead]	no: a bare headline from a source list; it could also be held as bearing on nothing on this phone
+KZD32	fold	19	D19.31, D19.90, D19.66, L19.51	none (staged [lead]; written as a missing-data line, its thread claim held by D19.90)	yes
+XTD1	fold	19	D19.10, D19.11, D19.257, D19.258, D19.331, D16.20	staged lists five failure strings for lines 937-949; line 949 holds a sixth (file not found), added	yes
+XTD2	fold	19	D19.11, D12.158, D19.54	staged says no other package was read; the verification file read five more (D19.11), so that part is left out	no: a driver that cannot run on the A830; it could be held as bearing on nothing on this phone
+UED1	fold	19	D19.15, D19.363, L19.19	none (label [report] written [other])	yes
+UED2	fold	19	D19.6, L19.2, S19.4, D19.110	none	yes
